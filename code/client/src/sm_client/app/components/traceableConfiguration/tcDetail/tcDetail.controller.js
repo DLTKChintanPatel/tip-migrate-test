@@ -1,4 +1,4 @@
-// LINT_TAG 7E846EB11C45D25441E37C752106E359E8D8783D76405CFC1179A25003EA732
+// LINT_TAG 745F7195AFCA8A2822CD1F238961ED873FEA3026BE38F2D61FD86E00664EE3E3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2047,6 +2047,7 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             this.messageDialogBoxService.show(this.getVariMessage('ALL_PASS_DEVICE_APPROVAL'), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+        this.domain.listRefreshForDetail = true;
     }
 
     triggerDeviceApprovalAfterTcComplete() {
@@ -2231,6 +2232,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.promptForPasswordValidation(upperLevels);
                 });
             }
+            this.domain.listRefreshForDetail = true;
         } else {
             this.warningMessage = this.vari[0].SKILL_LEVEL_REQUIRED_TO_PERFORM_DEVICE_APPROVAL.replace( "%1%", this.snSetupObj.deviceApprSkillLevel );
             angular.element( "#warningMessageTcDetail" ).modal( 'show' );
@@ -2619,6 +2621,7 @@ class TcDetailController extends TraceableConfigurationController {
                                 self.gridCanEdit = self.userCanEditLower;
                                 self.domain.snUpperLevel = self.snUpperLevel;
                             }
+                            this.domain.listRefreshForDetail = true;
                             self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
                             this.userCanEditLower = !this.configurationComplete;
                             // self.isScreenViewOnly = true;
@@ -2668,6 +2671,7 @@ class TcDetailController extends TraceableConfigurationController {
                     }).then(promises => {
                         this.$q.all(promises).then(results1 => {
                             this.domain.attemptedUpperLevels = results1;
+                            this.domain.listRefreshForDetail = true;
                             let completedUpperLevels = this.domain.attemptedUpperLevels.filter(upperLevel => upperLevel.completeSuccess == true).map(upperLevel => upperLevel.snUpperLevel);
                             this.getTcLowerLevelListForMassDataEntry().then(() => {
                                 self.$timeout( self.filterChange, 1000, true, self );
@@ -3074,6 +3078,12 @@ class TcDetailController extends TraceableConfigurationController {
         if (this.validateModifyKeyData()) {
             if (this.modifyTcRecord.upperLevelComments != this.snUpperLevel.upperLevelComments) {
                 this.isUpperLevelCommentsChange = true;
+            }
+            if (this.modifyTcRecord.isConfigComplete != this.snUpperLevel.isConfigComplete) {
+                this.domain.listRefreshForDetail = true;
+            }
+            if (this.modifyTcRecord.deviceApproved != this.snUpperLevel.deviceApproved) {
+                this.domain.listRefreshForDetail = true;
             }
             let updateOperation = this.modifyTcRecord.ulOperation != this.snUpperLevel.ulOperation;
             this.clickSave(this.modifyTcRecord).then(() => {

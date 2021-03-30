@@ -1,4 +1,4 @@
-// LINT_TAG B833BA394D8084DDD8B9E48C4B0C207DD2A49BD86B7E927C25EB05F868290203
+// LINT_TAG E0B25CEC046C0E1074B921904E2A71C92FAA160BDAE57286BBE075E4C3D16B87
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -296,7 +296,7 @@ class IpInspectInspectController extends IpInspectController {
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.domain.inspectDetails.ipPwadmin, this.$scope, this.$compile);
+        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.domain.inspectDetails.ipPwadmin, this.$scope, this.$compile, self);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -333,7 +333,11 @@ class IpInspectInspectController extends IpInspectController {
                             };
                         },
                         "valueExpr":   'defectCode',
-                        "displayExpr": 'defectCode',
+                        "displayExpr": (item) => {
+                            if (item) {
+                                return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
+                            }
+                        }
                     };
                 }
                 if ( col.dataField === 'serialNumber' ) {
@@ -817,7 +821,7 @@ class IpInspectInspectController extends IpInspectController {
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
-                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].piece != null && piece != "" && piece != null && this.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && serialNumber != "") {
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].piece != null && piece != "" && piece != null && this.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && serialNumber != "" && serialNumber != null && this.selectedRowIndex != i) {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1015,6 +1019,61 @@ class IpInspectInspectController extends IpInspectController {
                 });
             } else if ( self.ipType.reqResultText == "P" && self.ipInspectInspectWarningData > 0 ) {
                 let message = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                reject( message );
+            } else {
+                resolve( true );
+            }
+        });
+    }
+
+    requirePassFailValidation (self, rows) {
+        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
+        return new Promise( ( resolve, reject ) => {
+            if ( self.ipType.reqPassFail == "M" || self.ipType.reqPassFail == "P" ) {
+                self.ipInspectInspectWarningData = [];
+
+                for ( var i = 0; i < rows.length; i++) {
+                    if ( ( rows[i].passQty + rows[i].failQty ) < rows[i].sampleSize ) {
+                        self.ipInspectInspectWarningData = rows[i].critCode;
+                    }
+                }
+
+                if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "M" ) {
+                    let message = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", self.ipInspectInspectWarningData );
+                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve( true );
+                        } else {
+                            reject("");
+                        }
+                    });
+                } else if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "P" ) {
+                    let message = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%1%", self.ipInspectInspectWarningData );
+                    reject( message );
+                } else {
+                    resolve( true );
+                }
+            } else {
+                resolve( true );
+            }
+        });
+    }
+
+    measurementsValidation (self, rows) {
+        //Suppress required Criteria Measurements when used
+        return new Promise( ( resolve, reject ) => {
+            self.ipInspectInspectWarningData = [];
+
+            for ( var i = 0; i < rows.length; i++) {
+                if ( rows[i].measurementRequired == true ) {
+                    if ( rows[i].measure == '' || rows[i].measure == null ) {
+                        self.ipInspectInspectWarningData = rows[i].critCode;
+                    }
+                }
+            }
+
+            if ( self.ipInspectInspectWarningData.length > 0 ) {
+                let message = self.vari[0].MEASUREMENT_REQUIRED.replace( "%1%", self.ipInspectInspectWarningData );
                 reject( message );
             } else {
                 resolve( true );
@@ -3313,6 +3372,13 @@ class IpInspectInspectController extends IpInspectController {
 
     machineModalClickCancel() {
         this.isInPollingMode = false;
+    }
+
+    calculateCellValueForDefectCode(defectCode, businessUnit) {
+        if (!this.isNullOrUndefined(this.inspectionData.defectCodeList)) {
+            let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+        }
     }
 }
 

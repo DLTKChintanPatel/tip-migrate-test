@@ -1,4 +1,4 @@
-// LINT_TAG DA7A869C3ADCB706EC4B15108970EEACE7FD2F98EADEC4B664270936834E2AB9
+// LINT_TAG 92889DEE2E9465F0A9E539A374201FFC24A349E4AB31B1812CCB0CBFE995A468
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -22,7 +22,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
-        this.allowedFileTypes = [ "PNG", "JPG", "BMP", "JPEG", "GIF" ];
+        this.allowedFileTypes = [ "PNG", "BMP", "GIF" ];
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
@@ -175,15 +175,6 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
     convertFile(file) {
         let reader = new FileReader();
         let self = this;
-        reader.onload = (function(evt) {
-            self.domain.buHeaderImage = window.btoa( evt.target.result );
-            self.domain.currentBuRecord.reportHeaderImage = self.domain.buHeaderImage;
-            self.dataModified();
-            self.timeout( () => {
-                // just a sync
-            }, 0);
-        });
-
         let filenameSplit = file.name.split(".");
         let fileExtention = filenameSplit[filenameSplit.length - 1];
         if (this.allowedFileTypes.indexOf(fileExtention.toUpperCase()) == -1) {
@@ -191,8 +182,28 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             // angular.element('#businessSetupWarningModal1').modal('show');
             this.messageDialogBoxService.show(self.vari[0].INVALID_FILE_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
+            let oldReportHeaderImage = angular.copy(this.domain.currentBuRecord.reportImageFilename);
             this.domain.currentBuRecord.reportImageFilename = file.name;
             reader.readAsBinaryString(file);
+
+            reader.onload = (function(evt) {
+                let headerImage = window.btoa( evt.target.result );
+                var realImage = new Image();
+                realImage.onload = (function (e) {
+                    if (e.target.naturalHeight && e.target.naturalHeight <= 100 && e.target.naturalWidth && e.target.naturalWidth <= 300) {
+                        self.domain.buHeaderImage = headerImage;
+                        self.domain.currentBuRecord.reportHeaderImage = self.domain.buHeaderImage;
+                        self.dataModified();
+                    } else {
+                        self.domain.currentBuRecord.reportImageFilename = oldReportHeaderImage ? oldReportHeaderImage : "";
+                        self.messageDialogBoxService.show(self.vari[0].INVALID_IMAGE_SIZE, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+                realImage.src = "data:image/*;base64," + headerImage;
+                self.timeout( () => {
+                // just a sync
+                }, 0);
+            });
         }
     }
 

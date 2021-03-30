@@ -1,4 +1,4 @@
-// LINT_TAG FBF1CBD3B98B9962CE90BB93C38A013D28520F4715D2046B6B7ADEBF2AF64422
+// LINT_TAG F268FBB73234E05F24137F4D1C80229F6EFDDA0C3549CBB27CF535C7980585DA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -357,7 +357,6 @@ class IpInspectResultController extends IpInspectController {
         return gridConfig;
     }
 
-    
     nonOpenAllowed () {
         let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
         if (dataGrid) {
@@ -974,7 +973,6 @@ class IpInspectResultController extends IpInspectController {
                         }
                     });
             }
-
         }
         return isValid;
     }
@@ -1151,20 +1149,34 @@ class IpInspectResultController extends IpInspectController {
         //validate Measurement
         let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
         if (failedMeasurementCritCodes.length > 0) {
-
             this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
             ok = false;
-
         }
 
         //Check for Req Pass Fail Validation
-        if (("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
+        if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
+                if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
+                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                    ok = false;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (!this.warningMessage) {
+                                ok = true;
+                            } else {
+                                ok = false; //Previous messages exist. Hence need to account for them
+                            }
+                        } else {
+                            this.warningMessage = message + "\n\n" + this.warningMessage;
+                            ok = false;
+                        }
+                    });
+                } else if ("P" == this.inspectionData.ipTypeObj.reqPassFail) {
                     this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
                     ok = false;
+                }
             }
-
         }
 
         return ok;
@@ -1275,7 +1287,7 @@ class IpInspectResultController extends IpInspectController {
                 }
             }
             // populate data
-            this.faiComplete = true;
+            this.faiComplete = hasFailedCriteria ? false : true;
             this.faiPartType = "D";
             this.faiFaiType = hasFailedCriteria ? "P" : "F";
             if ( this.inspectionData.ipRec.lotQty == 1 &&
@@ -1375,87 +1387,91 @@ class IpInspectResultController extends IpInspectController {
                 if (data.message) {
                     reject(data.message);
                 } else {
-                    for (let result of data.results) {
-                        if (result.wecoResult) {
-                            let rulesViolated = [];
-                            if (result.wecoResult.xbar1OutsideZoneA === 'T' || result.wecoResult.range1OutsideZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
-                            }
-                            if (result.wecoResult.xbar2Of3SuccInZoneA === 'T' || result.wecoResult.range2Of3SuccInZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
-                            }
-                            if (result.wecoResult.xbar4Of5SuccInZoneB === 'T' || result.wecoResult.range4Of5SuccInZoneB === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
-                            }
-                            if (result.wecoResult.xbar8SuccInZoneC === 'T' || result.wecoResult.range8SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
-                            }
-                            if (result.wecoResult.xbar9SuccInZoneC === 'T' || result.wecoResult.range9SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
-                            }
-                            if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
-                                rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
-                            }
-                            if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
-                                rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
-                            }
-                            if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
-                            }
-                            if (result.wecoResult.xbar15ConsInZoneC === 'T' || result.wecoResult.range15ConsInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
-                            }
-                            let rulesViolatedMessage;
-                            if (rulesViolated.length > 0) {
-                                let rulesViolatedText = rulesViolated[0].join(', ');
-                                if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
-                                    let params_ = {
-                                        "loginid":      this.spcSetup.shopEmailRecipient,
-                                        "businessUnit": this.userData.businessUnit
-                                    };
-                                    this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
-                                        if (data_.message) {
-                                            reject(data_.message);
-                                            return;
-                                        } else {
-                                            if (data_.loginIdList && data_.loginIdList.length > 0) {
-                                                self.domain.loginIdGridData = data_.loginIdList;
-                                                let name = '';
-                                                if (data_.firstname) {
-                                                    if (data_.lastname) {
-                                                        name = `${data_.firstname} ${data_.lastname}`;
-                                                    } else {
-                                                        name = data_.firstname;
+                    if(data.results && data.results.length > 0) {
+                        for (let result of data.results) {
+                            if (result.wecoResult) {
+                                let rulesViolated = [];
+                                if (result.wecoResult.xbar1OutsideZoneA === 'T' || result.wecoResult.range1OutsideZoneA === 'T') {
+                                    rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
+                                }
+                                if (result.wecoResult.xbar2Of3SuccInZoneA === 'T' || result.wecoResult.range2Of3SuccInZoneA === 'T') {
+                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                }
+                                if (result.wecoResult.xbar4Of5SuccInZoneB === 'T' || result.wecoResult.range4Of5SuccInZoneB === 'T') {
+                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                }
+                                if (result.wecoResult.xbar8SuccInZoneC === 'T' || result.wecoResult.range8SuccInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                }
+                                if (result.wecoResult.xbar9SuccInZoneC === 'T' || result.wecoResult.range9SuccInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                }
+                                if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
+                                    rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                }
+                                if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
+                                    rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                }
+                                if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
+                                }
+                                if (result.wecoResult.xbar15ConsInZoneC === 'T' || result.wecoResult.range15ConsInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
+                                }
+                                let rulesViolatedMessage;
+                                if (rulesViolated.length > 0) {
+                                    let rulesViolatedText = rulesViolated[0].join(', ');
+                                    if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
+                                        let params_ = {
+                                            "loginid":      this.spcSetup.shopEmailRecipient,
+                                            "businessUnit": this.userData.businessUnit
+                                        };
+                                        this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                            if (data_.message) {
+                                                reject(data_.message);
+                                                return;
+                                            } else {
+                                                if (data_.loginIdList && data_.loginIdList.length > 0) {
+                                                    self.domain.loginIdGridData = data_.loginIdList;
+                                                    let name = '';
+                                                    if (data_.firstname) {
+                                                        if (data_.lastname) {
+                                                            name = `${data_.firstname} ${data_.lastname}`;
+                                                        } else {
+                                                            name = data_.firstname;
+                                                        }
+                                                    } else if (data_.lastname) {
+                                                        name = data_.lastname;
                                                     }
-                                                } else if (data_.lastname) {
-                                                    name = data_.lastname;
-                                                }
-                                                if (name) {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
-                                                        .replace('%1%', rulesViolatedText)
-                                                        .replace('%2%', this.spcSetup.shopEmailRecipient)
-                                                        .replace('%3%', name);
+                                                    if (name) {
+                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
+                                                            .replace('%1%', rulesViolatedText)
+                                                            .replace('%2%', this.spcSetup.shopEmailRecipient)
+                                                            .replace('%3%', name);
+                                                    } else {
+                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                    }
                                                 } else {
                                                     rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                                 }
-                                            } else {
-                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                             }
-                                        }
+                                        });
+                                    } else {
+                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                    }
+                                    this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                        resolve([]);
                                     });
                                 } else {
-                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
-                                }
-                                this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                     resolve([]);
-                                });
+                                }
                             } else {
-                                resolve([]);
+                                // reject('SPC_NO_CRITERIA');
+                                resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                             }
-                        } else {
-                            // reject('SPC_NO_CRITERIA');
-                            resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                         }
+                    } else {
+                        resolve([]);
                     }
                 }
             }).catch(err => reject(err));
@@ -2565,13 +2581,13 @@ class IpInspectResultController extends IpInspectController {
             if (row.serialNum) {
                 transactSN = lodash.find( this.serialList, { 'serialNum': row.serialNum } );
             } else if (row.lotCode) {
-                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.dateCode) {
-                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.heatCode) {
-                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.traceCode) {
-                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode, 'ipTransactPk' : row.ipTransactPk } );
+                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode, 'ipTransactPk': row.ipTransactPk } );
             }
             if (transactSN) {
                 traceableElements.push( {

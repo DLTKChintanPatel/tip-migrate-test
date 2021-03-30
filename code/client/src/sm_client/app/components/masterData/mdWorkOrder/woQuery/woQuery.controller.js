@@ -172,7 +172,8 @@ class WOQueryController extends MasterDataController {
                 self.workOrderQueryResult.forEach( function(elem) {
                     self.convertDates(elem);
                 } );
-                self.domain.setCurrentGridResults(self.workOrderQueryResult);
+                self.domain.setOriginalGridData(self.workOrderQueryResult);
+                self.domain.setCurrentGridResults(angular.copy(self.workOrderQueryResult));
                 self.domain.setIsWoUpdating(false);
                 self.domain.setIsWoCreating(false);
                 self.domain.active = self.dataObject.mdActive;

@@ -1,4 +1,4 @@
-// LINT_TAG 76816D42DED466764186F737D410311E6BEF20DA1C66EE124D097F3E44154D69
+// LINT_TAG DFF2EB58F22DE615A3C256B056A113C0682B4B0F6FE0C0DCA42BB010AAE61DAE
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -135,7 +135,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 return this.dataService.getMemo(memoTextReqDto)
                     .then(data => {
-                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                        if (data && !this.isNullOrEmpty(data.data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
                             data.data.memoHtml = this.removeDeleteButtonFromSpecInst(data.data.memoHtml);
                             this.domain.workInstructions.specificInstructionsText = data.data.memoHtml;

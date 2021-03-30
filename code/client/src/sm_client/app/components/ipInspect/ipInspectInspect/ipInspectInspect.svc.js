@@ -1,4 +1,4 @@
-// LINT_TAG 4EDFB9DF0CC064378D6F33A68957C49D3B6D999CB8E2DFB79AC3412320EF6F68
+// LINT_TAG 92FF7FBBE82C2BE95B61271D281E9841CA1CCFA5E1887AF4F45B929517AC0A85
 'use strict';
 import $log from 'hlog';
 
@@ -347,7 +347,7 @@ class ipInspectInspectService {
         ];
     }
 
-    getIpInspectInspectionColumns(lang, ipType, ipRec, ipPwadmin, $scope, $compile) {
+    getIpInspectInspectionColumns(lang, ipType, ipRec, ipPwadmin, $scope, $compile, thisScope) {
         return [
             {
                 "alignment":    "center",
@@ -529,9 +529,9 @@ class ipInspectInspectService {
                 "dataField":    'defectCode',
                 "caption":      lang.DEFECT_CODE,
                 "visible":      (ipType.allowDefectCode == 'T') ? true : false,
-                "cellTemplate": function (container, options) {
+                "cellTemplate": (container, options) => {
                     if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
-                        container[0].innerText = options.data.defectCode ? options.data.defectCode : "";
+                        container[0].innerText = options.data.defectCode ? thisScope.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
                         container[0].innerText = '';
                     }

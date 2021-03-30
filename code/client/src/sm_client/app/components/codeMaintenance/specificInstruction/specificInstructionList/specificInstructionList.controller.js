@@ -16,6 +16,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         if (!this.isFromMfgPlan) {
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         }
+        this.getSnSetUp();
         this.domain.deleteDisable = false;
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
@@ -331,6 +332,17 @@ class SpecificInstructionListController extends SpecificInstructionController {
         dataGrid.deselectRows(keys);
     }
 
+    getSnSetUp () {
+        this.specificInstructionListService.getSnSetup().then( data =>{
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                angular.element( "#specificInstructionWarningModal" ).modal( 'show' );
+            } else {
+                this.domain.snSetupObj = data.snSetup;
+            }
+        } );
+    }
+
     filterSpecInstGrid(firstLoad) {
         if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
@@ -382,7 +394,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             } else {
                 if (data.specificInstructionList && data.specificInstructionList.length > 0) {
                     data.specificInstructionList.forEach(specInst => {
-                        if (specInst.planNumber === 0) {
+                        if (specInst.planNumber == 0 && this.domain.snSetupObj && specInst.workOrder == this.domain.snSetupObj.substWorkOrder) {
                             this.specificInstructionGridData.push(specInst);
                         }
                     });

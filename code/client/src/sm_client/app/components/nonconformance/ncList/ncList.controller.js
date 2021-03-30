@@ -1,4 +1,4 @@
-// LINT_TAG 86EE87B1B3F7D02EB35AF6B24D8EF3FF014FBBC4C259ECA1FA84BED0C3466EBA
+// LINT_TAG 9E442428A259E882C84ECDFE3815395BD187B7C420AE74B42F8A0B086367B059
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -95,11 +95,9 @@ class NcListController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -414,7 +412,7 @@ class NcListController extends NonconformanceController {
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
 
-                if (self.ncListGridData && self.ncListGridData.length == 1 && this.domain.lastQuery.previewQuery != true && self.autoSelectFirst) {
+                if (self.ncListGridData && self.ncListGridData.length == 1 && (!this.domain.lastQuery || this.domain.lastQuery.previewQuery != true) && self.autoSelectFirst) {
                     self.autoSelectFirst = false;
                     self.listGridSelect(self.ncListGridData[0], true);
                 }
@@ -469,22 +467,22 @@ class NcListController extends NonconformanceController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    self.listGridSelect(e.data, true);
-                }
-            } else {
-                this.clickTimer = setTimeout(function () {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
                     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        self.listGridSelect(e.data, false, true);
+                        self.listGridSelect(e.data, true);
                     }
-                }, 350);
-            }
-            this.lastRowCLickedId = e.rowIndex;
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            self.listGridSelect(e.data, false, true);
+                        }
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowRemoving = (e) => {

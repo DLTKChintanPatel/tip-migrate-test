@@ -1,4 +1,4 @@
-// LINT_TAG CBF16B3BD0069FD6C9A59F1CAE9F46AF8604CAC7F7ECFD204BBBAE475D51D522
+// LINT_TAG B8E39B04DADD2EECE7529A9E3D0FAD8C990590DA10B83D4E2437353C7D20E502
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -15,7 +15,6 @@ class InternalCustSerialNumRelController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
         this.vari = this.dataService.returnLanguage();
-
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -77,14 +76,16 @@ class InternalCustSerialNumRelController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    setRecord ( record, scope ) {
+    setRecord (record, scope, doBroadcast = true) {
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        if (doBroadcast) {
+            this.parentScope.$broadcast('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+        }
     }
 
     // Navigation
@@ -128,12 +129,12 @@ class InternalCustSerialNumRelController extends ComponentController {
         }
     }
 
-    allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentInternalCustSerialNumRelRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentInternalCustSerialNumRelRecordIndex > 0);
     }
 
-    allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentInternalCustSerialNumRelRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    allowNext() {
+        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentInternalCustSerialNumRelRecordIndex < (this.domain.currentGridResults.length - 1));
     }
 
     cleanup ( eventType, event ) {
