@@ -30,8 +30,8 @@ public class WarehouseItemRelationDTO {
         traceBySerialNumber = (String) element[2];
         traceByLotCode = (String) element[3];
         traceByShelfLife = (String) element[4];
-        BigDecimal bd = ((BigDecimal) element[5]);
-        shelfLife = bd.longValue();
+        Number shelfLifeNum = ((Number) element[5]);
+        shelfLife = ((shelfLifeNum != null) ? shelfLifeNum.longValue() : 0L);
         traceByHeatCode = (String) element[6];
         traceByTraceCode = (String) element[7];
         traceByDateCode = (String) element[8];
