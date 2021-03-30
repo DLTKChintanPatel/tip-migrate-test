@@ -38,7 +38,6 @@ Begin
 	
 	WHILE @@FETCH_STATUS = 0
 	BEGIN
-		PRINT @BusinessUnit + CAST(@NcPwadminPk AS varchar);
 		IF NOT EXISTS (SELECT * FROM NC_PWADMIN_EXT WHERE NC_PWADMIN_PK = @NcPwadminPk)
 		BEGIN	
 			INSERT INTO NC_PWADMIN_EXT VALUES(@NcPwadminPk, @BusinessUnit, @SecurityGroup, 'T');
@@ -47,6 +46,8 @@ Begin
 		INTO @NcPwadminPk, @BusinessUnit, @SecurityGroup;
 	END;
 	
+	CLOSE @NcPwadminCursor;
+	DEALLOCATE @NcPwadminCursor;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
