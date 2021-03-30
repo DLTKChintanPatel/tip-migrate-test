@@ -196,6 +196,7 @@ public class UtilService {
                     BufferedImage image = getImageFromHtml(tag);
                     if (image != null) {
                         memoTextForReportDTOList.add(new MemoTextForReportDTO(image));
+                        startIndex = matcher.end();
                     }
                 } catch (Exception ex) {
                     System.out.println("Error generating image from HTML : " + ex.getMessage());
