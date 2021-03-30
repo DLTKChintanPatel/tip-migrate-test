@@ -31,7 +31,7 @@ class IpInspectController extends ComponentController {
     //     super(name, dataService, $state, $q, $scope);
     constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService ) {
         super( name, dataService, $state, $q, $scope, ipinspectdomain );
-        this.name = "ipInspect";
+        this.name = name;
         this.dataService = dataService;
         this.domain = ipinspectdomain;
         this.ipInspectService = ipinspectservice;
@@ -115,6 +115,7 @@ class IpInspectController extends ComponentController {
                 angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 self.domain.ipTypes = data.types;
+                self.checkAndInitiateCreation();
             }
         });
 
@@ -136,6 +137,17 @@ class IpInspectController extends ComponentController {
             this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], isSerializedData );
             this.ipTraceGridData = this.domain.ipDto && this.domain.ipDto.serialList ? angular.copy( this.domain.ipDto.serialList ) : [];
         } );
+    }
+
+    checkAndInitiateCreation() {
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("state"))  {
+            let stateName = url.searchParams.get("state");
+            if (stateName.includes("app.ipinspect.ipinspectlist") && this.parentScope && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
+                this.parentScope.createIPInspect();
+                this.domain.ignoreUrl = true;
+            }
+        }
     }
 
     getIpPwAdmin () {
