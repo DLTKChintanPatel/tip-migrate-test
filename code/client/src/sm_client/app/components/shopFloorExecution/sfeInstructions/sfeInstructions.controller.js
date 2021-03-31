@@ -1,4 +1,4 @@
-// LINT_TAG 9D9CDD18EB5BB00DDC5D48CBFD5A251AE89F90863B52DFCA64FF980F6A9D97A0
+// LINT_TAG CD6C433F9604982AA83D065E6B0699C624DE10FC3EE5AE90A9B6725F9BE04CB3
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -231,7 +231,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             if (this.customRecordDetail) {
                 this.setHasCustomElementData(this.customRecordDetail.moduleFk, this.customRecordDetail.moduleRev, this.customRecordDetail.moduleName);
             } else {
-                this.setHasCustomElementData(0, 0, "SN"); // No custom Element
+                this.setHasCustomElementData(0, 0, "SNS"); // No custom Element
             }
 
             this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView.length > 0;

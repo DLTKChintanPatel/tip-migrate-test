@@ -249,6 +249,9 @@ class TransferController extends ComponentController {
                             this.$state.go(state, paramsToIP, { "inherit": false });
                             return;
                         }
+                    } else if(state.includes("app.ipinspect.ipinspectlist")) {
+                        this.$state.go(state, {}, { "inherit": false });
+                        return;
                     }
                 }
             }

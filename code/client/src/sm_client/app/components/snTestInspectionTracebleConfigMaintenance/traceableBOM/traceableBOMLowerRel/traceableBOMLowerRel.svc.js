@@ -1,4 +1,4 @@
-// LINT_TAG BE23F897C69657CC8BF9F53C7EEF3D00D0985B352A8B26680269CFCB5D9D2E33
+// LINT_TAG C84E0BAAC25798465C1690CA5B38131985791AE95336B663910DB54BDEAFC89B
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -30,12 +30,14 @@ class TraceableBOMLowerRelService {
                 "allowEditing": false
             },
             {
-                "alignment": 'number',
+                "alignment": 'center',
+                "dataType":  'number',
                 "dataField": 'stepOrder',
                 "caption":   lang.STEP_ORDER
             },
             {
-                "alignment": 'number',
+                "alignment": 'center',
+                "dataType":  'number',
                 "dataField": 'stepOrderSub',
                 "caption":   lang.SUB_STEP_ORDER
             },

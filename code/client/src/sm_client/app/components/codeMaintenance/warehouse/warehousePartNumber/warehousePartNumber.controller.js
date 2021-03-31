@@ -1,4 +1,4 @@
-// LINT_TAG B90A406C10BC62FC699DF93553C61E6571B23798B2E710028804E76BDA4F0DA3
+// LINT_TAG 375034DBC2FA51863B8F360C7248A74D52C26B6F12BD01D4BB270E49334926F3
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -191,6 +191,11 @@ class WarehousePartNumberController extends WarehouseController {
     onFilterChange() {
         this.domain.partNumberChanged = false;
         this.domain.warehousePartNumberData = this.getFilteredData();
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.warehousePartNumberData.slice(),
+            "paginate": false
+        });
+        getGridInstance(this.warehouseGridContainer).refresh();
     }
 
     savePartChanges() {
@@ -287,7 +292,7 @@ class WarehousePartNumberController extends WarehouseController {
         this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
             if (data.success) {
                 this.dataService.getCurrentDBTime().then(result => {
-                    selectedRowsData = selectedRowsData.map(row => {
+                    selectedRowsData.forEach(row => {
                         row.traceByHeatCode = traceByHeatCode;
                         row.traceByTraceCode = traceByTraceCode;
                         row.traceByDateCode = traceByDateCode;
@@ -295,10 +300,10 @@ class WarehousePartNumberController extends WarehouseController {
                         row.whoModified = this.userData.loginId;
                         row.dateModified = result.data.currentDate;
                         this.updateOriginalData(row);
-                        return row;
                     });
+                }).then(() => {
+                    this.onFilterChange();
                 });
-                this.onFilterChange();
             } else {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warehousePartNumberWarningModal').modal('show');
@@ -309,7 +314,7 @@ class WarehousePartNumberController extends WarehouseController {
     updateOriginalData(updatedData) {
         for (let i = 0; i < this.domain.unchangedWarehouseData.length; i++) {
             if (this.domain.unchangedWarehouseData[i].partNumber === updatedData.partNumber) {
-                this.domain.unchangedWarehouseData[i] = updatedData;
+                angular.merge(this.domain.unchangedWarehouseData[i], updatedData);
                 break;
             }
         }

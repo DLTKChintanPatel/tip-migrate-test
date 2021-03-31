@@ -1,4 +1,4 @@
-// LINT_TAG A014EB6968F3D8AB5A9ED04234188F4D01DE982BBA0CF4D86A11C1F2932A0426
+// LINT_TAG 9ED5C708055466A6DDEE33CA7F4B0E32C34C358CE73A471761E5A130F71492AF
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class TraceableConfigurationDomain {
         this.snUpperLevelFromModal = {};
         this.allSelectedListRows = [];
         this.tcListLoadedFromSFE = false;
+        this.listRefreshForDetail = false;
     }
 
     clear () {

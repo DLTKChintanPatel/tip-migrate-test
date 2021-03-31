@@ -1,4 +1,4 @@
-// LINT_TAG 320F0A1F201D175F27BF2DAB535A214C88C6A455FAF6C804CC6A595147A87F8
+// LINT_TAG F0F448EE286B39382126058F40B76A6A5348C26A853AEC6D155052532A199D90
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -780,7 +780,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "enableDataCapture": true,
             "moduleFk":          this.specificInstructionRecord.snSpecInstructionsPk,
             "moduleRev":         this.specificInstructionRecord.specInstRev,
-            "moduleName":        "SN",
+            "moduleName":        "SNS",
             "loginId":           this.userData.loginId,
             "elementSpecData":   elementSpecs,
             "screenName":        "specificInstructions",
@@ -902,7 +902,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let params = {
             "moduleFk":   this.specificInstructionRecord.snSpecInstructionsPk,
             "moduleRev":  this.specificInstructionRecord.specInstRev,
-            "moduleName": "SN",
+            "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {

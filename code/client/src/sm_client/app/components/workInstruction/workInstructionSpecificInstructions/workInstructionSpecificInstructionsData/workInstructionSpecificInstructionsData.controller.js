@@ -1,4 +1,4 @@
-// LINT_TAG D33C996F46153E8EA5126F9A89540B8861FA32CD0317AA990EB922FBEC730801
+// LINT_TAG E79001CC5983030EBF465F888612006D8D47771EE528A69A30B61D2714D38BD0
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -319,7 +319,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
-            "moduleName": "SN",
+            "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -964,7 +964,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             "enableDataCapture": true,
             "moduleFk":          this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":         this.domain.workInstructions.specificInstructionsHeader.specInstRev,
-            "moduleName":        "SN",
+            "moduleName":        "SNS",
             "loginId":           this.userData.loginId,
             "elementSpecData":   elementSpecs,
             "screenName":        "specificInstructions",

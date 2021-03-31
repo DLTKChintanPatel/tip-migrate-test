@@ -1,4 +1,4 @@
-// LINT_TAG 42980D343C20F44249DDA0EE3EB3C8EED44688FED8EC37ACD92AC4CF96412D40
+// LINT_TAG D39842946E14177FFA606F7ECC3A070B7A67FA3A45B72D465C48725449939F39
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -96,10 +96,11 @@ class WOOpStepRelController extends WorkInstructionController {
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
-                "alignment": 'center',  //can edit
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE,
-                "cssClass":  'readonly'
+                "alignment":    'center',
+                "dataField":    'operationCode',
+                "caption":      lang.OPERATION_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
@@ -769,7 +770,7 @@ class WOOpStepRelController extends WorkInstructionController {
             "stepOrder",
             "stepOrderDesc",
             "stepOrderSub",
-            "operationCode",
+            // "operationCode",
             "operationStatus",
             "launchExternalType",
             "opControlOsp",
@@ -867,7 +868,7 @@ class WOOpStepRelController extends WorkInstructionController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
