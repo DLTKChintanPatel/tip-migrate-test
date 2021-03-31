@@ -1,4 +1,4 @@
-// LINT_TAG E4B63BFA66F634441917708E4527F743DD5D78DC3BA42444D3D4C769C0EFCB5A
+// LINT_TAG 89080FFE017A90FB366BF01A5A4199A3AE3AFECD6E0E42C32E020ECABA6A83A0
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -643,6 +643,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 if (this.screenIsViewOnly) {
                     $('.note-editable').attr('contenteditable', false);
                     $('#summernote').summernote('disable');
+                    this.enableSummerNoteFullScreenButton();
                 } else {
                     $('.note-editable').attr('contenteditable', true);
                     $('#summernote').summernote('enable');
@@ -2066,6 +2067,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $('#summernote').summernote('editor.saveRange');
         $('#summernote').summernote('editor.restoreRange');
         $('#summernote').summernote('editor.focus');
+    }
+
+    enableSummerNoteFullScreenButton() {
+        $('.btn-fullscreen').attr('disabled', false);
+        $('.btn-fullscreen').removeClass('disabled');
     }
 }
 
