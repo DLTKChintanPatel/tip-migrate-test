@@ -1,4 +1,4 @@
-// LINT_TAG 8226C783B19078916B142ED58779223C376908BEF9D77D48395DDA5F387937A
+// LINT_TAG 6F90D9BED5E8BB7F8A80C93B5F2D6CA42056AEDC242BE7F25B1341693A287346
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1348,8 +1348,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "FROM DM_CHILD_DOCS C \n" );
         sb.append( "LEFT JOIN DM_RELEASED R \n" );
         sb.append( "ON (C.BUSINESS_UNIT = R.BUSINESS_UNIT AND C.CHILD_DMSN = R.DMSN AND C.CHILD_DOC_REV = R.DOC_REV )\n");
-        sb.append( "AND R.DOC_REV_INDEX = \n" );
-        sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+        sb.append( "AND R.DM_RELEASED_PK = \n" );
+        sb.append( "(SELECT MAX (DM_RELEASED_PK) \n" );
         sb.append( "FROM DM_RELEASED x \n" );
         sb.append( "WHERE     x.DMSN = R.DMSN \n" );
         sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
@@ -1366,8 +1366,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND x.DMSN = D.DMSN \n" );
         sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT) \n" );
         if(!showAllDocs) {
-            sb.append( "AND R.DOC_REV_INDEX = \n" );
-            sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+            sb.append( "AND R.DM_RELEASED_PK = \n" );
+            sb.append( "(SELECT MAX (DM_RELEASED_PK) \n" );
             sb.append( "FROM DM_RELEASED x \n" );
             sb.append( "WHERE     x.DMSN = R.DMSN \n" );
             sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
