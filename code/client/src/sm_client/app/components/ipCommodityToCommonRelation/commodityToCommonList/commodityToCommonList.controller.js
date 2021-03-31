@@ -1,4 +1,4 @@
-// LINT_TAG 63DD60FA8FD883750FBA76142CE7D99E0B032CF2F79E07EDD74E3B0E8A32C9EC
+// LINT_TAG 90AB06FEDD1B63F8525349AF7C46F7C01BE8C7B7E8233A208DA9366A769923B0
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -67,12 +67,9 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['scrolling'] = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig['height'] = 500;
-        gridConfig['paging'] = {
-            "pageSize": 15
-        };
         gridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };
@@ -125,8 +122,11 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                 self.domain.currentSelectedCommodityRecord = null;
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -146,7 +146,6 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.commodityListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedCommodityRecord, false);
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

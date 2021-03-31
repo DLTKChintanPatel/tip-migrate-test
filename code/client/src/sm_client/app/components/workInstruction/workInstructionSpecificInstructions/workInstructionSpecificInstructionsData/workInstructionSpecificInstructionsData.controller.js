@@ -1,4 +1,4 @@
-// LINT_TAG E79001CC5983030EBF465F888612006D8D47771EE528A69A30B61D2714D38BD0
+// LINT_TAG 162221D9F736F9536BFDF4636FC060B7F122B6615D90B4305B8207EF2B0B2054
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -107,10 +107,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
-        });
-
-        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
-            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.domain.workInstructions.opListGridData;
         });
 
         $scope.$on('SAVE_ELEMENT_REL', function(event, arg) {

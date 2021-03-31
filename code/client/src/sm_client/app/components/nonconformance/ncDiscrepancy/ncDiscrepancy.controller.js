@@ -1,4 +1,4 @@
-// LINT_TAG C568D9F1B9DA57904540B1BB82A1E3B8A90ACF420AF12FAC98FB1868EEE659FF
+// LINT_TAG E4AD91733C7A3FFA2755D5DC84D3210987025DAB497216B2469016E71E8AB13A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -183,7 +183,8 @@ class ncDiscrepancyController extends NonconformanceController {
         //     this.ncData = this.dataService.tempNcData;
         // }else{
         this.ncData = this.domain.getNcData();
-        // }
+        this.ncData.nclines = this.sortByLetter(this.ncData.nclines, item => item.ncLetter);
+        // }nc
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();

@@ -63,9 +63,9 @@
                 <div class="equal-margin has-feedback" >
                     <label>{{ vm.vari[0].PART_NUMBER}}</label>
                     <input type="text" id="partNumberInput" list="partNumberMRUList" ng-change="vm.domain.dataModified()" maxlength="50" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true"
+                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"
                     ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:2')" >
-                    <datalist id="partNumberMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true">
+                    <datalist id="partNumberMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
                     <span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -99,7 +99,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{ vm.vari[0].PART_REVISION}}</label>
                     <input type="text" maxlength="20" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T' || vm.domain.isSpecficInstructionAddToPlan == true"
+                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
                     capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
                 </div>
                 <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">

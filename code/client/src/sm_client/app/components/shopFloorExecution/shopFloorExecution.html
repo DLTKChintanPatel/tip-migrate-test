@@ -362,7 +362,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.skillLevelValidationCancel()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-hide="vm.opValidateSkillFor=='WITNESS'"data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly" ng-hide="vm.opValidateSkillFor=='WITNESS'"data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
             </div>
         </div>
     </div>

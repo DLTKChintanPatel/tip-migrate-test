@@ -1,4 +1,4 @@
-// LINT_TAG BC8D673D8BC9F3614B14A102668A1E0E49081C97C31AC1FE8BC6958790B06A2C
+// LINT_TAG 884C050A106CE07019BAFB9D4414153F49C8EBDAF33AE68D57F2E4D48B774D1F
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -165,7 +165,7 @@ class MdManufacturingPlanController extends masterDataController {
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
 
         this.domain.isScreenReadOnly = this.domain.isScreenReadOnly
-        || this.domain.currentSelectedRecord.rStatus == 'I';
+        || this.domain.currentSelectedRecord.rStatus == 'I' || this.planAccessType != 'E';
         this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
 
@@ -277,7 +277,8 @@ class MdManufacturingPlanController extends masterDataController {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || !this.domain.ifMfgPlanLatest()
-        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 );
+        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 )
+        || this.planAccessType != 'E';
     }
 
     disabledPriorReleasedPlan() {
@@ -285,7 +286,8 @@ class MdManufacturingPlanController extends masterDataController {
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue === 'T'
         || !this.domain.ifMfgPlanLatest()
-        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwPriorRlsPlan == 'F';
+        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwPriorRlsPlan == 'F'
+        || this.planAccessType != 'E';
     }
 
     disabledPriorReleasedPlanCheckbox() {

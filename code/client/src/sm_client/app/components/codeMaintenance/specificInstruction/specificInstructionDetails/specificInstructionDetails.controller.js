@@ -1,4 +1,4 @@
-// LINT_TAG F0F448EE286B39382126058F40B76A6A5348C26A853AEC6D155052532A199D90
+// LINT_TAG 89080FFE017A90FB366BF01A5A4199A3AE3AFECD6E0E42C32E020ECABA6A83A0
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -298,17 +298,21 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
-            //if adding to plan save instruction right away
-            this.saveData();
+            if (!this.isInMfgPlanSpecificInstruction()) {
+                // if adding to plan save instruction right away
+                this.saveData();
+            } else {
+                this.checkForEditable();
+            }
         } else {
             this.specificInstructionRecord.specificInstruction = '';
             this.isSpecificInstructionCommentUpdated = true;
+            this.specificInstructionRecord.recordChanged = "F";
+            this.timeout( function () {
+                $('.note-editable').attr('contenteditable', true);
+                $('#summernote').summernote('enable');
+            }, 500 );
         }
-        this.specificInstructionRecord.recordChanged = "F";
-        this.timeout( function () {
-            $('.note-editable').attr('contenteditable', true);
-            $('#summernote').summernote('enable');
-        }, 500 );
     }
 
     cancelChanges () {
@@ -402,8 +406,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
         }
-        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
-        this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly;
+        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
+        this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
     }
 
     openAuditTrailModal () {
@@ -639,6 +643,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 if (this.screenIsViewOnly) {
                     $('.note-editable').attr('contenteditable', false);
                     $('#summernote').summernote('disable');
+                    this.enableSummerNoteFullScreenButton();
                 } else {
                     $('.note-editable').attr('contenteditable', true);
                     $('#summernote').summernote('enable');
@@ -688,7 +693,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else {
-                        if (this.isInMfgPlanSpecificInstruction() && this.domain.isCreatingNewSpecificInstruction == true) {
+                        if (this.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction == true || this.domain.isSpecficInstructionAddToPlan == true)) {
                             this.$scope.$emit("HIDE_HEADER", "HIDE_HEADER");
                         }
                         this.domain.isCreatingNewSpecificInstruction = false;
@@ -2062,6 +2067,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $('#summernote').summernote('editor.saveRange');
         $('#summernote').summernote('editor.restoreRange');
         $('#summernote').summernote('editor.focus');
+    }
+
+    enableSummerNoteFullScreenButton() {
+        $('.btn-fullscreen').attr('disabled', false);
+        $('.btn-fullscreen').removeClass('disabled');
     }
 }
 

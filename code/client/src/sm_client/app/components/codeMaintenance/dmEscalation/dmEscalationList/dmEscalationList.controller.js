@@ -1,4 +1,4 @@
-// LINT_TAG 54913F13608BBA76C05B0FE8697D1737D4C1B58734D696BBB1B9F06F7FB69618
+// LINT_TAG 172E0C3C169BB88BC667364220B65FF8ACC6164029AED74F2CB2637549EF0641
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
@@ -60,7 +60,7 @@ class dmEscalationListController extends dmEscalationController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -110,6 +110,12 @@ class dmEscalationListController extends dmEscalationController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.genericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);

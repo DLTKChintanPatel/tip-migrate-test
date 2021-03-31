@@ -1,4 +1,4 @@
-// LINT_TAG 28D790C8B63AF19C05A8C2DAA9C6D70A1F8709506F08D3D6CA9F7B88D1AD18A2
+// LINT_TAG 5BC4DD1DC69DFB3FD43BFCA20A16F541E9D6C7D1C8D8B5C7EBD2A26FDCE82A03
 /**
  * Base controller class
  */
@@ -2378,6 +2378,59 @@ class ComponentController {
             }
         }
         return memoText;
+    }
+
+    // Get the letter of a letter/line
+    letterOfLetterLine (letterLine) {
+        let letter = '';
+        for (let i = 0; i < letterLine.length; i++) {
+            if (letterLine[i] >= 'A' && letterLine[i] <= 'Z') {
+                letter = letter + letterLine[i];
+            }
+        }
+        return letter;
+    }
+
+    // Get the line of a letter/line
+    lineOfLetterLine (letterLine) {
+        return letterLine.substring(this.letterOfLetterLine(letterLine).length, letterLine.length);
+    }
+
+    // Sort objects by letter, such that A-Z come before AA-ZZ
+    sortByLetter (objects, func) {
+        let compareLetterLines = (a, b) => {
+            let letterA = this.letterOfLetterLine(func(a));
+            let letterB = this.letterOfLetterLine(func(b));
+            if (letterA < letterB) {
+                return -1;
+            } else if (letterA > letterB) {
+                return 1;
+            } else {
+                let lineA = this.lineOfLetterLine(func(a));
+                let lineB = this.lineOfLetterLine(func(b));
+                if (lineA && lineB) {
+                    if (parseInt(lineA, 10) < parseInt(lineB, 10)) {
+                        return -1;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 0;
+                }
+            }
+        };
+        let shortLetters = [];
+        let longLetters = [];
+        objects.forEach(item => {
+            if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
+                longLetters.push(item);
+            } else {
+                shortLetters.push(item);
+            }
+        });
+        shortLetters.sort(compareLetterLines);
+        longLetters.sort(compareLetterLines);
+        return shortLetters.concat(longLetters);
     }
 }
 
