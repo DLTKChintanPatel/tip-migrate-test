@@ -5420,15 +5420,15 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, ValidationType.Validation, "attachmentGrp", acceptedWarnings);
         }
 
-//        //Location Code
-//        if(!"N".equals(riSetup.getLocationValidate()) && !userAcceptedAllWarning) {
-//            resultPair = new ResultAndMessage();
-//            ValidationType validationType = ValidationType.Off;
-//            validationType = ValidationType.fromString(riSetup.getLocationAcceptValidate());
-//            String locationAccept = req.getRiRecord() != null ? req.getRiRecord().getLocationAccept() : null;
-//            resultPair = validationService.validateLocation(session, locationAccept, req.getBusinessUnit(), validationType, EnumTypes.MODULE_NAME.RI, "F", null);
-//            addThisFailure(fails, resultPair, validationType , "acceptanceLocation", acceptedWarnings);
-//        }
+        //Location Code
+        if(!"N".equals(riSetup.getLocationValidate()) && !userAcceptedAllWarning) {
+            resultPair = new ResultAndMessage();
+            ValidationType validationType = ValidationType.Off;
+            validationType = ValidationType.fromString(riSetup.getLocationAcceptValidate());
+            String locationAccept = req.getRiRecord() != null ? req.getRiRecord().getLocationAccept() : null;
+            resultPair = validationService.validateLocation(session, locationAccept, req.getBusinessUnit(), validationType, EnumTypes.MODULE_NAME.RI, "F", null);
+            addThisFailure(fails, resultPair, validationType , "acceptanceLocation", acceptedWarnings);
+        }
 
         // inspector remarks?
         if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning) {
