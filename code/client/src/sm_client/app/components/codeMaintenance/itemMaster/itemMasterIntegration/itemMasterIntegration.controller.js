@@ -5,6 +5,7 @@ import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
 import { openDesignAuthorityFindForm } from '../../../common/designAuthorityFindForm/designAuthorityFindForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -146,6 +147,21 @@ class ItemMasterIntegration extends ItemMasterController {
         angular.element( '#countryCodeQuery' ).modal( 'hide' );
         if (selectedRow && selectedRow[0].countryCode) {
             this.itemMasterRecord.countryCode = selectedRow[0].countryCode;
+            this.dataChanged();
+        }
+    }
+
+    openLocationCodeFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "RI";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal('hide');
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
+            this.itemMasterRecord.dfltLocationAccept = selectedRows[0].locateCode;
             this.dataChanged();
         }
     }
