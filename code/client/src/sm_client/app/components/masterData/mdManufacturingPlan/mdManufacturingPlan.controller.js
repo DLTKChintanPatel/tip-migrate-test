@@ -1,4 +1,4 @@
-// LINT_TAG BC8D673D8BC9F3614B14A102668A1E0E49081C97C31AC1FE8BC6958790B06A2C
+// LINT_TAG 829C2191D349EB7670C6D70223A81F980E7ED5DCE05525A27757BEF27C4A792C
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -165,7 +165,7 @@ class MdManufacturingPlanController extends masterDataController {
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
 
         this.domain.isScreenReadOnly = this.domain.isScreenReadOnly
-        || this.domain.currentSelectedRecord.rStatus == 'I';
+        || this.domain.currentSelectedRecord.rStatus == 'I' || !this.canUpdatePlan();
         this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
 
