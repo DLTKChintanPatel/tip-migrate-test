@@ -1,4 +1,4 @@
-// LINT_TAG E792E8FE8F9718F0D5F5544AE3A7E440D13D24B0A7AD08A64A9F78C32AA76E74
+// LINT_TAG 11C792F95F1772AD6120979949611F8F3017285848AD74AAB33EB447407F24B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -452,6 +452,10 @@ class SpecificInstructionListController extends SpecificInstructionController {
     }
 
     selectSpecificInstBasedOnOperationStepGridRecord() {
+        if (this.isInMfgPlanSpecificInstruction() && this.domain.isListCreatedOutsideOfPlan) {
+            return;
+        }
+
         this.domain.syncSpecificInstructionSelection = false;
         this.isAllInstructionMismatchedWithOperationStep = true; // to prevent selecting the first instruction in onContentReady()
         let selectedSpecificInstRecords = this.getMatchedSpecificInstRows();

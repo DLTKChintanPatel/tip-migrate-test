@@ -1,4 +1,4 @@
-// LINT_TAG 5B8E77E7FD77E3585DC8228D443ED24979D290DD93694A95B3703382AD6257EE
+// LINT_TAG CF099551F8F4246D7318661CB6FC047668682C4D1222904EC4C8178EF2F938AD
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -36,10 +36,6 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
                 self.specificListGridData = self.domain.workInstructions.specificInstructionList;
                 self.changeSeletedRow();
             }
-        });
-
-        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
-            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.domain.workInstructions.opListGridData;
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -110,7 +106,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE,
-                "cssClass":      'readonly'
+                "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',

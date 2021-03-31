@@ -1,4 +1,4 @@
-// LINT_TAG DDF1EF8030FFC28758B358C56618541DE5B4AB836255B37F6DE55BE3F0BE4B5D
+// LINT_TAG F428C1DAB05649317ED89411C92EDA96B75597CE96179ED9F592D3401C7FA066
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -129,6 +129,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 this.warningMessage = data.message;
                 angular.element("#specificInstructionQueryWarningModal").modal("show");
             } else {
+                this.domain.isListCreatedOutsideOfPlan = true;
                 if (data.specificInstructionList) {
                     this.domain.specificInstructionGridData = data.specificInstructionList;
                     this.domain.currentRecordIndex = 0;
