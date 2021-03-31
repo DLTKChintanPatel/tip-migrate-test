@@ -1,4 +1,4 @@
-// LINT_TAG 829C2191D349EB7670C6D70223A81F980E7ED5DCE05525A27757BEF27C4A792C
+// LINT_TAG A717F2B8A2AB9F5347770579BB07C9EBA08515498D5E41AF4D16152093A02A79
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -277,7 +277,8 @@ class MdManufacturingPlanController extends masterDataController {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || !this.domain.ifMfgPlanLatest()
-        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 );
+        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 )
+        || this.planAccessType != 'E';
     }
 
     disabledPriorReleasedPlan() {
@@ -285,7 +286,8 @@ class MdManufacturingPlanController extends masterDataController {
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue === 'T'
         || !this.domain.ifMfgPlanLatest()
-        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwPriorRlsPlan == 'F';
+        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwPriorRlsPlan == 'F'
+        || this.planAccessType != 'E';
     }
 
     disabledPriorReleasedPlanCheckbox() {
