@@ -211,5 +211,32 @@ public class GManufacturingPlan extends DomainBase{
     public void setMrpRouteRev(String mrpRouteRev) {
         this.mrpRouteRev = mrpRouteRev;
     }
-    
+
+    @Override
+    public String toString() {
+        return "GManufacturingPlan{" +
+                "gManufacturingPlanPk=" + gManufacturingPlanPk +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", priorPlanOnHold='" + priorPlanOnHold + '\'' +
+                ", auditRevision=" + auditRevision +
+                ", rStatus='" + rStatus + '\'' +
+                ", changeCommentsMtsn=" + changeCommentsMtsn +
+                ", changeCommentsAttachmentGrp=" + changeCommentsAttachmentGrp +
+                ", planCommentsMtsn=" + planCommentsMtsn +
+                ", planCommentsAttachmentGrp=" + planCommentsAttachmentGrp +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", planApprovalStatus='" + planApprovalStatus + '\'' +
+                ", planningApprovalType='" + planningApprovalType + '\'' +
+                ", planningType='" + planningType + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", alternate='" + alternate + '\'' +
+                ", dateModified=" + dateModified +
+                ", approvalMtsn=" + approvalMtsn +
+                ", attachGrpAppr=" + attachGrpAppr +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                '}';
+    }
 }
