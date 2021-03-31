@@ -1,4 +1,4 @@
-// LINT_TAG F1B742AC30A095D702AF6F667A35EEA7AC978305FB559CE8C8499AC586E5FE39
+// LINT_TAG 99EFDF3E41C6614261A6D7B10B12A789A79819AF4E90BE2D41D3C84C730B9173
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -603,6 +603,7 @@ class ncClosureController extends NonconformanceController {
                 } else {
                     self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber).then(() => {
                         self.ncData.nclinesCls = data.ncLineClsList;
+                        self.sortLines();
                         super.ncDataWasSaved();
                         self.dataLoading = true;
                         self.domain.lineItemUpdated = true;
