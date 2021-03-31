@@ -1,4 +1,4 @@
-// LINT_TAG F0F448EE286B39382126058F40B76A6A5348C26A853AEC6D155052532A199D90
+// LINT_TAG E4B63BFA66F634441917708E4527F743DD5D78DC3BA42444D3D4C769C0EFCB5A
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -298,17 +298,21 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
-            //if adding to plan save instruction right away
-            this.saveData();
+            if (!this.isInMfgPlanSpecificInstruction()) {
+                // if adding to plan save instruction right away
+                this.saveData();
+            } else {
+                this.checkForEditable();
+            }
         } else {
             this.specificInstructionRecord.specificInstruction = '';
             this.isSpecificInstructionCommentUpdated = true;
+            this.specificInstructionRecord.recordChanged = "F";
+            this.timeout( function () {
+                $('.note-editable').attr('contenteditable', true);
+                $('#summernote').summernote('enable');
+            }, 500 );
         }
-        this.specificInstructionRecord.recordChanged = "F";
-        this.timeout( function () {
-            $('.note-editable').attr('contenteditable', true);
-            $('#summernote').summernote('enable');
-        }, 500 );
     }
 
     cancelChanges () {
@@ -402,8 +406,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
         }
-        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
-        this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly;
+        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
+        this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
     }
 
     openAuditTrailModal () {
@@ -688,7 +692,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else {
-                        if (this.isInMfgPlanSpecificInstruction() && this.domain.isCreatingNewSpecificInstruction == true) {
+                        if (this.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction == true || this.domain.isSpecficInstructionAddToPlan == true)) {
                             this.$scope.$emit("HIDE_HEADER", "HIDE_HEADER");
                         }
                         this.domain.isCreatingNewSpecificInstruction = false;
