@@ -383,6 +383,9 @@
     <property name="receivingOpportunityCount" type="java.lang.Long">
       <column name="RECEIVING_OPPORTUNITY_COUNT" precision="4" scale="0"/>
     </property>
+    <property name="dfltLocationAccept" type="string">
+      <column length="60" name="DFLT_LOCATION_ACCEPT"/>
+    </property>
   </class>
 
   <database-object>

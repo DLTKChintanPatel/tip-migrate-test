@@ -10246,3 +10246,5 @@ NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED = No Charts are available to be added
 ALLOW_USER_MODIFY_WORKFLOW = Allow user to modify NC Workflow
 TRACEABLE_NON_BULK_ITEMS_ONLY = Traceable/Non-Bulk Items Only
 APPR_REJECT_COMMENT_MTSN = Approval Reject Comment
+ACCEPTANCE_LOCATION = Acceptance Location
+DEFAULT_ACCEPTANCE_LOCATION = Default Acceptance Location

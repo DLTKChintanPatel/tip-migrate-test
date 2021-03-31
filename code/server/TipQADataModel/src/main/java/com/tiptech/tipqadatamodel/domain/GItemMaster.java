@@ -111,6 +111,7 @@ public class GItemMaster  extends DomainBase {
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
     private Long lifeLimitDays;
+    private String dfltLocationAccept;
 
      // Non db fields
      private boolean itemMakeBoolean;
@@ -816,6 +817,14 @@ public class GItemMaster  extends DomainBase {
 
     public void setLifeLimitDays(Long lifeLimitDays) {
         this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public String getDfltLocationAccept() {
+        return dfltLocationAccept;
+    }
+
+    public void setDfltLocationAccept(String dfltLocationAccept) {
+        this.dfltLocationAccept = dfltLocationAccept;
     }
 
     @Override
