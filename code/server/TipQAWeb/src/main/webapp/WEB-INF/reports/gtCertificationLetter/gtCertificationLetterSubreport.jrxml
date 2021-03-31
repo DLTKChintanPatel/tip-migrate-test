@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationLetterSubreport" pageWidth="595" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationLetterSubreport" pageWidth="572" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -21,7 +29,7 @@
 	<columnHeader>
 		<band height="15">
 			<textField>
-				<reportElement x="7" y="0" width="122" height="15" uuid="2bbf99a0-39df-487c-9ec1-a8c5f8f7a34d">
+				<reportElement x="1" y="0" width="122" height="15" uuid="2bbf99a0-39df-487c-9ec1-a8c5f8f7a34d">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -33,7 +41,7 @@
 				<textFieldExpression><![CDATA["Criteria Code"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="133" y="0" width="129" height="15" uuid="b880b6e8-5f97-4f4f-a1ad-6b7227d8a008">
+				<reportElement x="127" y="0" width="129" height="15" uuid="b880b6e8-5f97-4f4f-a1ad-6b7227d8a008">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -46,7 +54,7 @@
 				<textFieldExpression><![CDATA["Criteria Desc"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="403" y="0" width="80" height="15" uuid="ad4ae414-c834-4a67-8493-4701795fbeda">
+				<reportElement x="397" y="0" width="80" height="15" uuid="ad4ae414-c834-4a67-8493-4701795fbeda">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -58,7 +66,7 @@
 				<textFieldExpression><![CDATA["Target"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="269" y="0" width="63" height="15" uuid="e5ff46b4-523b-4335-8dc5-f0bca4a7fa06">
+				<reportElement x="263" y="0" width="63" height="15" uuid="e5ff46b4-523b-4335-8dc5-f0bca4a7fa06">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -71,7 +79,7 @@
 				<textFieldExpression><![CDATA["Spec Min"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="337" y="0" width="61" height="15" uuid="d9728768-9d08-42bf-af0c-91b2998b85ae">
+				<reportElement x="331" y="0" width="61" height="15" uuid="d9728768-9d08-42bf-af0c-91b2998b85ae">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -83,7 +91,7 @@
 				<textFieldExpression><![CDATA["Spec Max"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="488" y="0" width="90" height="15" uuid="2b372c8d-f0b6-4382-b314-75a818783c0f">
+				<reportElement x="482" y="0" width="90" height="15" uuid="2b372c8d-f0b6-4382-b314-75a818783c0f">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -100,7 +108,7 @@
 	<detail>
 		<band height="17" splitType="Immediate">
 			<textField isBlankWhenNull="true">
-				<reportElement x="7" y="0" width="122" height="15" uuid="9e347a94-9745-40b0-bed7-1fc2c0a6845c">
+				<reportElement x="1" y="0" width="122" height="15" uuid="9e347a94-9745-40b0-bed7-1fc2c0a6845c">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -115,7 +123,7 @@
 				<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="133" y="0" width="129" height="15" uuid="09ec6c76-50d9-4ede-bf92-82d6708525d8">
+				<reportElement x="127" y="0" width="129" height="15" uuid="09ec6c76-50d9-4ede-bf92-82d6708525d8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -130,7 +138,7 @@
 				<textFieldExpression><![CDATA[$F{critDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="403" y="0" width="80" height="15" uuid="8919e0b0-ee2b-4edb-839f-906e5bd8d280">
+				<reportElement x="397" y="0" width="80" height="15" uuid="8919e0b0-ee2b-4edb-839f-906e5bd8d280">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -145,7 +153,7 @@
 				<textFieldExpression><![CDATA[$F{target}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="269" y="0" width="63" height="15" uuid="deff3216-af3c-4b91-9856-e0854f5675a6">
+				<reportElement x="263" y="0" width="63" height="15" uuid="deff3216-af3c-4b91-9856-e0854f5675a6">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -160,7 +168,7 @@
 				<textFieldExpression><![CDATA[$F{specMin}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="337" y="0" width="61" height="15" uuid="adb6ca75-258e-4a9a-b7cb-8ae45057bac9">
+				<reportElement x="331" y="0" width="61" height="15" uuid="adb6ca75-258e-4a9a-b7cb-8ae45057bac9">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -175,7 +183,7 @@
 				<textFieldExpression><![CDATA[$F{specMax}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="488" y="0" width="90" height="15" uuid="c275049f-ee8a-4d21-99fd-e85d85c4f7e8">
+				<reportElement x="482" y="0" width="90" height="15" uuid="c275049f-ee8a-4d21-99fd-e85d85c4f7e8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
