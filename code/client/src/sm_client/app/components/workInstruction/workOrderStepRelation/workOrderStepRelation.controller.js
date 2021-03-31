@@ -1,4 +1,4 @@
-// LINT_TAG 369F804649CB3E281AB709A3578230B20A32D54290893E8F93EFF88D2D62F5EF
+// LINT_TAG 999AE9EAD2F26C1B5B1DEFF8BE2FCFE63B325FD5A8EFE10091AFFC4E3EDAE627
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -350,8 +350,10 @@ class WOOpStepRelController extends WorkInstructionController {
             this.domain.workInstructions.selectedOperationStepIndex = 0;
             this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[0];
             this.selectedStepIndex = 0;
+            this.newRec = 0;
             this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
         } else {
+            this.newRec = 0;
             this.selectedStepIndex = 0;
             this.selectedStep = null;
         }
