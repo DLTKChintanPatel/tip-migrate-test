@@ -10245,6 +10245,7 @@ INVALID_IMAGE_SIZE = Invalid Image Size. Image must be smaller or equal to 100 x
 NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED = No Charts are available to be added
 ALLOW_USER_MODIFY_WORKFLOW = Allow user to modify NC Workflow
 TRACEABLE_NON_BULK_ITEMS_ONLY = Traceable/Non-Bulk Items Only
+APPR_REJECT_COMMENT_MTSN = Approval Reject Comment
 SCHEDULE_STATUS_MANAGEMENT=Schedule Status Management
 SCHEDULE_AUTOMATION=Schedule Automation
 AUTOMATED=Automated

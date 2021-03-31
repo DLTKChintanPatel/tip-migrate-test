@@ -97,6 +97,7 @@ public class RiPoDistributionsDAO {
             predicates.add(builder.equal(root.get("hostOrderNumber"), hostOrderNum));
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("riPoDistributionsPk")));
         List<RiPoDistributions> riPoDistributionsList = session.createQuery(criteria).list();
         for(RiPoDistributions riPO:riPoDistributionsList) {
             session.evict(riPO);

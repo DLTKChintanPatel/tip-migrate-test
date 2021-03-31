@@ -1,4 +1,4 @@
-// LINT_TAG 29D39E3E22DCFA8973AD34C4E3692CAFE4122C851806DA65181EBCE94935A88B
+// LINT_TAG 3FDE4368185E8B5DFCC61A81754775B656B26BE7B74E000631A3135C7300E6CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -669,7 +669,7 @@ public class CustomDataCaptureService {
             //updateRelation the relation table
             if(success) {
                 //This array is use to determine whether we need to save revision in GUiRecordsToElemets table or not.
-                String[] modulesToSaveRevision = {"SN", "IPS", "IPC", "RIS", "RIC"};
+                String[] modulesToSaveRevision = {"SN", "SNS", "IPS", "IPC", "RIS", "RIC"};
                 response.setCustomRecordDetail(customRecordToSave);
             
                 GUiRecordsToElements operationToCustomRecordRelation = null;
@@ -1594,7 +1594,6 @@ public class CustomDataCaptureService {
     
     public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
         boolean success = true;
-        
         //Check for locked revisions of element
         List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
         if(moduleSn != 0 && !StringHelper.isNullorEmpty(businessUnit)) {

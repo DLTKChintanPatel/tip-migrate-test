@@ -1,4 +1,4 @@
-// LINT_TAG 8C738F4704136447BE2B8C0C560FCFD40C44A1F1B756108E35638BB9386DCD03
+// LINT_TAG C5E475A2AEC3AB0FF998E2F6ACABD79752C24C2D4D48552990E18E9027C84BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,7 +132,6 @@ public class AccessService {
         if(ncPwadminExt == null) {
             ncPwadminExt = new NcPwadminExt();
         }
-        ncPwadminExt.setNcPwadminPk(request.getNcPwadmin().getNcPwadminPk());
         ncPwadminExt.setNcPwadmin(request.getNcPwadmin());
         request.getNcPwadmin().setNcPwadminExt(ncPwadminExt);
         securityDAO.saveOrUpdate(request.getNcPwadmin());
