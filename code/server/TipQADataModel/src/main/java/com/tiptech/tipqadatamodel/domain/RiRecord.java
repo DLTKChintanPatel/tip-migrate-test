@@ -162,6 +162,7 @@ public class RiRecord  extends DomainBase implements Cloneable {
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
     private String riApproved;
+    private String locationAccept;
 
     public RiRecord() {
         super();
@@ -1030,6 +1031,14 @@ public class RiRecord  extends DomainBase implements Cloneable {
 
     public void setDateSourceInspDue(Date dateSourceInspDue) {
         this.dateSourceInspDue = dateSourceInspDue;
+    }
+
+    public String getLocationAccept() {
+        return locationAccept;
+    }
+
+    public void setLocationAccept(String locationAccept) {
+        this.locationAccept = locationAccept;
     }
 
     @Override

@@ -1146,6 +1146,11 @@
               <comment>Receiver interface data segment custom 3 field's lock variable. If true Custom 3 field will be readonly in traceable grid</comment>
           </column>
       </property>
+      <property name="locationAcceptValidate" type="string">
+          <column length="1" name="LOCATION_ACCEPT_VALIDATE" default="'O'" not-null="true">
+              <comment>To validate Acceptance Location with values.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

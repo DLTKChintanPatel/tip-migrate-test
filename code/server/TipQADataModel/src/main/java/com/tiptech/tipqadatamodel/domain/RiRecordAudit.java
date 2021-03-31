@@ -156,6 +156,7 @@ public class RiRecordAudit  extends DomainBase {
      @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateSourceInspDue;
+    private String locationAccept;
 
     public RiRecordAudit() {
     }
@@ -201,7 +202,7 @@ public class RiRecordAudit  extends DomainBase {
             String partCriticalityCode, Long stepOrder, String stepOrderDesc, String salesOrderNumber, String salesOrderLineNumber, String hostMrpType, 
             Date hostLastImportDate, String customerNumber, String purchasingUom, String inventoryUom, BigDecimal ptiUomConvFactor, String ptiUomConvMethod, 
             String ptiInvUomConvRounding, String contract, Long receiptLine, Long riRecordPk, String mfgCageCode, String usedIn1916Samp, String traceFromHost, 
-            Date dateSourceInspDue) {
+            Date dateSourceInspDue, String locationAccept) {
        this.riRecordAuditPk = riRecordAuditPk;
        this.risn = risn;
        this.receiverNum = receiverNum;
@@ -322,6 +323,7 @@ public class RiRecordAudit  extends DomainBase {
        this.usedIn1916Samp = usedIn1916Samp;
        this.traceFromHost = traceFromHost;
        this.dateSourceInspDue = dateSourceInspDue;
+       this.locationAccept = locationAccept;
     }
    
     public long getRiRecordAuditPk() {
@@ -1169,5 +1171,13 @@ public class RiRecordAudit  extends DomainBase {
 
     public void setDateSourceInspDue(Date dateSourceInspDue) {
         this.dateSourceInspDue = dateSourceInspDue;
-    }    
+    }
+
+    public String getLocationAccept() {
+        return locationAccept;
+    }
+
+    public void setLocationAccept(String locationAccept) {
+        this.locationAccept = locationAccept;
+    }
 }
