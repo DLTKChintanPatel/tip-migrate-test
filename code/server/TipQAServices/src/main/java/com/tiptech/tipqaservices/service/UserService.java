@@ -631,7 +631,6 @@ public class UserService {
     }
 
     //mob: Added logout to remove GAudit for a loginId
-    @LoggableAccess
     public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId, boolean isRestrictedSupplier, String sessionId) throws Exception {
         if(isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
