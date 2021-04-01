@@ -1,4 +1,4 @@
-// LINT_TAG 6F812D75EC24697BD135E410FC4F9C17FB2E64C1447D9DFD21D7B9D85262E4CD
+// LINT_TAG D853364774CFA260297BBAFEEEC0A5B213EB29E26AAC5898B488D47D834AE23C
 'use strict';
 
 import $log from 'hlog';
@@ -418,7 +418,7 @@ class ApqTypeController extends ComponentController {
     }
 
     prepareDataForUi(record) {
-        record = this.dateToFrmtDateDetailed(record.dateModified);
+        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
         let dateTimeString = this.dateToFrmtDate(new Date());
         dateTimeString = dateTimeString + " " + record.timeOfDayToRun;
