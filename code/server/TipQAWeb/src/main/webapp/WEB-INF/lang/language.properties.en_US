@@ -10252,3 +10252,6 @@ SCHEDULE_STATUS_MANAGEMENT=Schedule Status Management
 SCHEDULE_AUTOMATION=Schedule Automation
 AUTOMATED=Automated
 TIME_OF_DAY_TO_RUN=Time of Day to Run
+PLEASE_SET_A_TIME_OF_DAY_TO_RUN=Please set a Time of Day to Run
+ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS=Allow Pending or Late Schedule Status to impact the APQ Schedule Status
+IMPACT_SCHEDULE_STATUS=Impact Schedule Status

@@ -446,6 +446,11 @@
                     be updated daily automatically.</comment>
             </column>
         </property>
+        <property name="timeOfDayToRun" type="string">
+            <column name="TIME_OF_DAY_TO_RUN" length="11">
+                <comment>Time of Day to Run: Indicates at what time each day the scheduler to update schedule status will run.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

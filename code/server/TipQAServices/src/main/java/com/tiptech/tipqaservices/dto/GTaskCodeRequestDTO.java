@@ -1,4 +1,4 @@
-// LINT_TAG 8AE171461710BE3A58B5F961379432C743E820A2DEB1B460BBFD347F1B41EEE7
+// LINT_TAG 636B61696986079652ED178DC535859AC56BD62CD906377F7112348FA9B2EB98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ public class GTaskCodeRequestDTO extends RequestDTO {
      private String appliesToAPQ;
      private String header;
      private String riskAssesmentRequired;
+    private String alwScheduleStatImpactApq;
 
     public String getAppliesToAPQ() {
         return appliesToAPQ;
@@ -142,7 +143,14 @@ public class GTaskCodeRequestDTO extends RequestDTO {
         this.isUpdate = isUpdate;
     }
 
-     
+    public String getAlwScheduleStatImpactApq() {
+        return alwScheduleStatImpactApq;
+    }
+
+    public void setAlwScheduleStatImpactApq(String alwScheduleStatImpactApq) {
+        this.alwScheduleStatImpactApq = alwScheduleStatImpactApq;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;

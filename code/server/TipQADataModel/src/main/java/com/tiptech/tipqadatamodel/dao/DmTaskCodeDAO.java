@@ -1,4 +1,4 @@
-// LINT_TAG 22A5476E1EED565EAA7A7C3CA1DB07B9F5DBA1A93AD80807A0592B38E0B1B690
+// LINT_TAG D5A055EBC4485C1D11569B0D468DB9C1114D21F70E4F3A38F1F599F4B965D93E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,7 +85,8 @@ public class DmTaskCodeDAO extends BaseDAO{
             String rStatus,
             String appliesToAPQ,
             String header,
-            String riskAssesmentRequired) {
+            String riskAssesmentRequired,
+            String alwScheduleStatImpactApq) {
         
         Session session = sessionFactory.getCurrentSession();
 //        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
@@ -130,6 +131,10 @@ public class DmTaskCodeDAO extends BaseDAO{
 
         if (!StringHelper.isNullorEmpty((riskAssesmentRequired))) {
             cr.add(Restrictions.eq("riskAssesmentRequired", riskAssesmentRequired));
+        }
+
+        if (!StringHelper.isNullorEmpty((alwScheduleStatImpactApq))) {
+            cr.add(Restrictions.eq("alwScheduleStatImpactApq", alwScheduleStatImpactApq));
         }
 
         cr.addOrder(Order.asc("taskCode"));
