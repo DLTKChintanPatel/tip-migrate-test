@@ -1,4 +1,4 @@
-// LINT_TAG 88EF8E03E0F9A6540C841C9CB8B3A0E734DBBDA8D9BB7E7284BB17B70462A864
+// LINT_TAG 6ACC05A6C7E027D2B396F4AA653D155CA34FE47EFDEEE670532EBD52CBCE5ECD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -480,10 +480,13 @@ class TraceableBOMController extends ComponentController {
                         this.domain.traceableBOMUpperGridResults.push(this.domain.currentSelectedRecord);
                     }
                     if (data.lowerLevels) {
-                        this.domain.traceableBOMLowerGridData = data.lowerLevels;
+                        this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+                        this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
+                        this.domain.currentSelectedLowerRecord = null;
                     }
                     this.domain.clearFlags();
                     this.domain.lowerRelDataEdited = false;
+                    this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
         } else {
@@ -667,7 +670,9 @@ class TraceableBOMController extends ComponentController {
                     this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
                     this.domain.memoText = '';
                     this.domain.modKeyMemo = '';
+                    this.domain.lowerRelDataEdited = false;
                     this.loadUlMemoText('#ulCommentsMemo');
+                    this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
         }
