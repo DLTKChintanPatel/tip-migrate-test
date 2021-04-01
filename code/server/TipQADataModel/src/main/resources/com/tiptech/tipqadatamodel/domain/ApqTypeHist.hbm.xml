@@ -446,9 +446,9 @@
                     be updated daily automatically.</comment>
             </column>
         </property>
-        <property name="timeOfDayToRun" type="string">
-            <column name="TIME_OF_DAY_TO_RUN" length="11">
-                <comment>Time of Day to Run: Indicates at what time each day the scheduler to update schedule status will run.</comment>
+        <property name="nextRunDate" type="timestamp">
+            <column name="NEXT_RUN_DATE" length="11">
+                <comment>Next Run Date: Indicates next run date of the scheduler to update schedule status.</comment>
             </column>
         </property>
     </class>

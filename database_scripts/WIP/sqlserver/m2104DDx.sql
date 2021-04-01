@@ -40,10 +40,10 @@ Begin
 		ALTER TABLE APQ_TYPE ADD SCHEDULE_AUTOMATION NVARCHAR(1) DEFAULT 'M' WITH VALUES;
 	end;
 	
-	set @ex = dbo.columnExists('APQ_TYPE', 'TIME_OF_DAY_TO_RUN');
+	set @ex = dbo.columnExists('APQ_TYPE', 'NEXT_RUN_DATE');
 	if @ex < 1
 	begin
-		ALTER TABLE APQ_TYPE ADD TIME_OF_DAY_TO_RUN NVARCHAR(11);
+		ALTER TABLE APQ_TYPE ADD NEXT_RUN_DATE datetime;
 	end;
 	
 	set @ex = dbo.columnExists('APQ_TYPE_HIST', 'SCHEDULE_AUTOMATION');
@@ -52,10 +52,10 @@ Begin
 		ALTER TABLE APQ_TYPE_HIST ADD SCHEDULE_AUTOMATION NVARCHAR(1) DEFAULT 'M' WITH VALUES;
 	end;
 	
-	set @ex = dbo.columnExists('APQ_TYPE_HIST', 'TIME_OF_DAY_TO_RUN');
+	set @ex = dbo.columnExists('APQ_TYPE_HIST', 'NEXT_RUN_DATE');
 	if @ex < 1
 	begin
-		ALTER TABLE APQ_TYPE_HIST ADD TIME_OF_DAY_TO_RUN NVARCHAR(11);
+		ALTER TABLE APQ_TYPE_HIST ADD NEXT_RUN_DATE datetime;
 	end;
 	
 	set @ex = dbo.columnExists('APQ_TASK_PLAN', 'SCHEDULE_STATUS');
