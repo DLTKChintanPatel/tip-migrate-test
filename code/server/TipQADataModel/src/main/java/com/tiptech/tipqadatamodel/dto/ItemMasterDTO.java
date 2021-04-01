@@ -136,6 +136,7 @@ public class ItemMasterDTO {
     private Long lifeLimitDays;
     private Long minimumWarmupMinutes;
     private String treatInventoryAsSingleItem;
+    private String dfltLocationAccept;
 
 
     // non-db fields
@@ -1059,5 +1060,13 @@ public class ItemMasterDTO {
 
     public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
         this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
+    }
+
+    public String getDfltLocationAccept() {
+        return dfltLocationAccept;
+    }
+
+    public void setDfltLocationAccept(String dfltLocationAccept) {
+        this.dfltLocationAccept = dfltLocationAccept;
     }
 }

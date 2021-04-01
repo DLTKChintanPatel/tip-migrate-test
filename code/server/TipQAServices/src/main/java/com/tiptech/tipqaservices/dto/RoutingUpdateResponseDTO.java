@@ -44,4 +44,13 @@ public class RoutingUpdateResponseDTO extends BaseDTO{
     public void setDuplicatePlanDetails(GManufacturingPlan duplicatePlanDetails) {
         this.duplicatePlanDetails = duplicatePlanDetails;
     }
+
+    @Override
+    public String toString() {
+        return "RoutingUpdateResponseDTO{" +
+                "routeCode=" + routeCode +
+                ", operationSteps=" + operationSteps +
+                ", duplicatePlanDetails=" + duplicatePlanDetails +
+                '}';
+    }
 }
