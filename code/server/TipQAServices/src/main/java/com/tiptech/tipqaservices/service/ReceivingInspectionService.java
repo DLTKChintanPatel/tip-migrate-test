@@ -6868,7 +6868,8 @@ public class ReceivingInspectionService {
                 }
                 }
                 gHostTrans.setCostpointQcInspectId(costpointQcInspectId);
-                gHostTrans.setLocationAccept(warehouse.getLocationAccept()); // need to check if these fields are populated properly, probably has the lowercase issue
+                gHostTrans.setLocationAccept(riRecord.getLocationAccept());
+//                gHostTrans.setLocationAccept(warehouse.getLocationAccept()); // need to check if these fields are populated properly, probably has the lowercase issue
                 gHostTrans.setLocationReject(warehouse.getLocationReject()); // need to check if these fields are populated properly, probably has the lowercase issue
                 gHostTrans.setLocationMrb(warehouse.getLocationMrb()); // need to check if these fields are populated properly, probably has the lowercase issue
                 gHostTrans.setReasonCdReject(warehouse.getReasonCdReject() == null ? null: warehouse.getReasonCdReject().toUpperCase());
@@ -7348,7 +7349,6 @@ public class ReceivingInspectionService {
         gHostTrans.setOpControlOsp( "F" );
 //        gHostTrans.setOrigLotQty(riRecord.getLotQty());
         gHostTrans.setQtyAccepted(riRecordQtyAccepted);
-        gHostTrans.setLocationAccept(riRecord.getLocationAccept());
         gHostTrans.setQtyRejected(riRecordQtyRejected);
         gHostTrans.setQtyMrb(riRecordQtyMrb);
         gHostTrans.setQtyScrap(riRecordQtyScrap);
@@ -7363,13 +7363,13 @@ public class ReceivingInspectionService {
         } else {
             gHostTrans.setDateCompleted( null );
         }
+        gHostTrans.setLocationAccept(riRecord.getLocationAccept());
 //
         List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
         GWarehouse warehouse = null;
         if (warehouses.size() == 1) {
             warehouse = warehouses.get(0);
             if (warehouse != null) {
-                gHostTrans.setLocationAccept(warehouse.getLocationAccept());
                 gHostTrans.setLocationReject(warehouse.getLocationReject());
                 gHostTrans.setLocationMrb(warehouse.getLocationMrb());
                 gHostTrans.setLocationScrap(warehouse.getLocationScrap());
