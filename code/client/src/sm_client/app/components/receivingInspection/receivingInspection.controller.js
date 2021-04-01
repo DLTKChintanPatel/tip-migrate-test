@@ -817,8 +817,11 @@ class ReceivingInspectionController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
-            this.domain.focusId = "";
+            let self = this;
+            setTimeout(function () {
+                $('#' + self.domain.focusId ).focus();
+                self.domain.focusId = "";
+            }, 300);
         }
     }
 

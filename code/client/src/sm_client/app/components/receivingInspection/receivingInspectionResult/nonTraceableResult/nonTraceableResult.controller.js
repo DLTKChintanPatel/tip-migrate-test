@@ -542,7 +542,7 @@ class NonTraceableResultController extends RIResultController {
             "ngChangeEventName": "valueChanged",
             "helpdoc_key":       "ADDITIONAL_CHANGES"
         }, {
-            "id":                "locationAccept",
+            "id":                "acceptanceLocation",
             "elementType":       "searchableinput",
             "displayLabelID":    "ACCEPTANCE_LOCATION",
             "isVisible":         true,

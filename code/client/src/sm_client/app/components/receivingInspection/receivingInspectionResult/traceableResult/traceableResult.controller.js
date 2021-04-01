@@ -542,7 +542,7 @@ class TraceableResultController extends RIResultController {
             "bindValue":         "dateInsp",
             "ngChangeEventName": "valueChanged",
         }, {
-            "id":                "locationAccept",
+            "id":                "acceptanceLocation",
             "elementType":       "searchableinput",
             "displayLabelID":    "ACCEPTANCE_LOCATION",
             "isVisible":         true,
