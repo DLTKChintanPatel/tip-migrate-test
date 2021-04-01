@@ -217,6 +217,7 @@ public class RiSetup  extends DomainBase {
      private String custom1Lock;
      private String custom2Lock;
      private String custom3Lock;
+     private String locationAcceptValidate;
 
     public String getReqApprPriorComplete() {
         return reqApprPriorComplete;
@@ -1605,6 +1606,14 @@ public class RiSetup  extends DomainBase {
 
     public void setCustom3Lock(String custom3Lock) {
         this.custom3Lock = custom3Lock;
+    }
+
+    public String getLocationAcceptValidate() {
+        return locationAcceptValidate;
+    }
+
+    public void setLocationAcceptValidate(String locationAcceptValidate) {
+        this.locationAcceptValidate = locationAcceptValidate;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG FC2F12DA80E473581BA4A1D8A5028B10C1CEB7C99425AE5721A27ABB8285C9D3
+// LINT_TAG 208E51C10AE7C58D574D05667C7B471FAB3465BDC0EA26017052D58449C08490
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4481,18 +4481,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 	
 
-    private List<Object[]> getHostLocationCodes(Session session, String viewName, Date lastRan, List<String> orgIds) {
+    private List<Object[]> getHostLocationCodes(Session session, String viewName, Date lastRan) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select LAST_UPDATE_DATE, " +
                 "INVENTORY_ORGANIZATION_ID, " +
                 "LOCATION_CODE, " +
                 "LOCATION_DESCRIPTION, " +
                 "LOCATION_ID from  ").append(viewName).append(" ");
-        sql.append("where INVENTORY_ORGANIZATION_ID  in :ORG_IDS ");
-        sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+        sql.append("where (LAST_UPDATE_DATE > :lastRan) ");
 
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameterList("ORG_IDS", orgIds);
         query.setParameter("lastRan", lastRan);
         return  query.list();
     }
@@ -4541,11 +4539,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                 currentDate = lastRan;
-                List<Object[]> hostLocationCodes = getHostLocationCodes(session, mainViewName, lastRan, orgIds);
+                List<Object[]> hostLocationCodes = getHostLocationCodes(session, mainViewName, lastRan);
                 for(Object[] queryResult : hostLocationCodes) {
                     StgLocationCodes stgLocationCodes = new StgLocationCodes();
                     hostRecordDate = (Date) queryResult[0];
-                    String hostOrganization =  queryResult[1].toString();
+                    String hostOrganization =  queryResult[1] == null ? null: queryResult[1].toString();
                     String locationCode = (String) queryResult[2];
                     String locationDesc = (String) queryResult[3];
                     BigDecimal locationId = (BigDecimal) queryResult[4];

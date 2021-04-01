@@ -142,6 +142,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -175,6 +177,9 @@ import static java.util.Objects.isNull;
 @Service(value = "ManufacturingPlanService")
 @Scope("singleton")
 public class ManufacturingPlanService {
+
+    final static Logger logger = LogManager.getLogger(ManufacturingPlanService.class);
+
     @Autowired
     private GdProgramToLoginDAO gdProgramToLoginDAO;
     
@@ -669,16 +674,11 @@ public class ManufacturingPlanService {
     }
 
     public RoutingUpdateResponseDTO addRouteToPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException, Throwable {
+
+        logger.error("TEMP : About to add route to plan : "+req);
+
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
-//        if(req.getRouteCode().getMrpRouteRev() != null) {
-//            List<GRouteCode> plansWithSameRouteCodeAndMrpRev = gRouteCodeDAO.getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(req.getRouteCode().getRouteCode(),
-//                    req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getBusinessUnit());
-//            if(plansWithSameRouteCodeAndMrpRev != null && plansWithSameRouteCodeAndMrpRev.size() > 0) {
-//                response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV");
-//                response.setRouteCode(plansWithSameRouteCodeAndMrpRev.get(0));
-//                return response;
-//            }
-//        }
+
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode routeCode = gRouteCodeDAO.getRouteCode(
                 req.getRouteCode().getRouteCode(),
@@ -688,25 +688,20 @@ public class ManufacturingPlanService {
                 req.getRouteCode().getPlanRevision(),
                 req.getRouteCode().getMrpRouteRev(), 
                 req.getRouteCode().getAlternate());
-        
-        /*TQ-1174 Now, whenever a route code record will be added to a plan, a new route reocord will be created
-        Even if it has plan number and plan revision of 0*/
+
+        logger.error("TEMP : Route Code Record retrieved from DB is : "+routeCode);
+
         boolean cloneRouteCode = true;
-        //boolean cloneRouteCode = routeCode.getPlanNumber() != 0;
-        //TQ-902 Now user can add routing from another Manufacturing Plan
-//        if(routeCode.getPlanNumber() != 0) {
-//            response.setMessage("A_PLAN_EXISTS_FOR_THIS_ROUTE");
-//            return response;
-//        }
 
         long planNumber = ((req.getPlanNumber() != null) ? req.getPlanNumber() : 0L);
         long planRevision = ((req.getPlanRevision() != null) ? req.getPlanRevision() : 0L);
 
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        logger.error("TEMP : Mfg Plan retrieved from DB is : "+plan);
         if(req.isOverwritePlanAlternate()) {
             plan.setAlternate(routeCode.getAlternate());
         }
-        if (!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
+        if (plan != null && routeCode != null && !isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
             plan.setMrpRouteRev(routeCode.getMrpRouteRev());
         }
 
@@ -716,14 +711,6 @@ public class ManufacturingPlanService {
             response.setDuplicatePlanDetails(duplicateManufacturingPlan);
             return response;
         }
-//        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
-//        savePlanReq.setManufacturingPlan(plan);
-//        savePlanReq.setPlanningApprovalType(plan.getPlanningApprovalType());
-//        String errMessage = manufacturingPlanValidationCheck(savePlanReq, businessUnitList);
-//        if (!isNullorEmpty(errMessage)) {
-//            response.setMessage(errMessage);
-//            return response;
-//        }
 
         List<SnSpecInstructions> instructionList = new ArrayList<>();
         //update specific instructions
@@ -741,6 +728,8 @@ public class ManufacturingPlanService {
                 req.getRouteCode().getPlanRevision(),
                 req.getRouteCode().getMrpRouteRev(),
                 req.getRouteCode().getAlternate());
+
+        logger.error("TEMP : Route Operation Steps retrieved from DB are : "+steps);
         List<Object> saveObjectList = new ArrayList<>();
 
         for (GRouteOperationSteps step : steps) {
@@ -751,7 +740,7 @@ public class ManufacturingPlanService {
             boolean continueCloneOperation = true;
 
             GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
-
+            logger.error("TEMP : origOperation retrieved from DB is : "+origOperation);
             cloneSpecInstForCurrentOpStep(step, plan, origOperation, instructionList, instuctionRelList, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), 0, 0);
 
             for(GOperation op: oldOperationList) {
@@ -767,6 +756,7 @@ public class ManufacturingPlanService {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
 
             GOperation gOperationByPlanCheck = operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            logger.error("TEMP : gOperationByPlanCheck retrieved from DB is : "+gOperationByPlanCheck);
 
             boolean shouldSaveOrUpdateOperation = gOperationByPlanCheck == null || "I".equals(gOperationByPlanCheck.getRStatus());
             GOperation gOp = new GOperation();
@@ -774,6 +764,7 @@ public class ManufacturingPlanService {
                 gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         planNumber, planRevision, userInfo.getLoginId(),
                         true, saveObjectList, customRecords);
+                logger.error("TEMP : cloneOperationCodeForPlan retrieved from DB is : "+gOp);
             } else {
                 gOp = gOperationByPlanCheck;
             }
@@ -813,7 +804,7 @@ public class ManufacturingPlanService {
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, cloneRouteCode);
-        
+        logger.error("TEMP : routeNew saved to  DB is : "+routeNew);
         plan.setAuditRevision(plan.getAuditRevision() + 1);
         saveObjectList.add(plan);
         GManufacturingPlanAudit planHist = new GManufacturingPlanAudit();
@@ -825,27 +816,32 @@ public class ManufacturingPlanService {
         if (!instructionList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "S", "NEW"));
         }
-        
+        logger.error("TEMP : Before saveObjectListOfOperationWithCapture");
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
-        
+        logger.error("TEMP : After saveObjectListOfOperationWithCapture");
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
-        
+        logger.error("TEMP : After convertMockDataToCloneDataSegmentForOperation");
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
                 routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate()));
+        logger.error("TEMP : response routeCode : "+response.getRouteCode());
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
                 routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
+        logger.error("TEMP : response OperationSteps : "+response.getOperationSteps());
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
+        logger.error("TEMP : After saving/updates to Route");
         GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
         manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
+        logger.error("TEMP : After saving MfgPlan");
         for (Map.Entry<Long, SnSpecInstructions> entry : instuctionRelList.entrySet()) {
              SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), gManufacturingPlan.getBusinessUnit(), null);
              if(newInst != null){
                 updateSnInstructionsDataSegments(newInst, entry.getValue());
             }
         }
+        logger.error("TEMP : Done adding route to plan");
         return response;
     }
 

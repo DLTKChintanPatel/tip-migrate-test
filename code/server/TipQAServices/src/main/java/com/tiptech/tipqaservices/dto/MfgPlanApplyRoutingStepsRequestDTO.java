@@ -113,4 +113,20 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "MfgPlanApplyRoutingStepsRequestDTO{" +
+                "planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", specInstSn=" + specInstSn +
+                ", operationCode='" + operationCode + '\'' +
+                ", routeCode=" + routeCode +
+                ", operationSteps=" + operationSteps +
+                ", initOperationSteps=" + initOperationSteps +
+                ", forceCloneOperationList=" + forceCloneOperationList +
+                ", overwritePlanAlternate=" + overwritePlanAlternate +
+                '}';
+    }
 }
