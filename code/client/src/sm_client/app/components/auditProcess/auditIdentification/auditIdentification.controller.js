@@ -1,4 +1,4 @@
-// LINT_TAG A6CBC7B6E954163455EDDE3CC085E28CE792A39E4F0F50A11414CFC7DCC566F9
+// LINT_TAG 8769975CF830F69448027B04BCB7989F42B529946BE64377609552E7117A3015
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -401,9 +401,8 @@ class AuditIdentificationController extends AuditProcessController {
                     });
                 }
                 this.drawAsterisks();
-                this.enableDisableTypeFields();
                 if (this.$state.current.name.includes('amtypeuiconfig')) {
-                    this.uiConfigSetup();
+                    this.enableDisableTypeFields();
                 }
                 this.loadCustomElementsData();
                 //Updating datasource may fire on change event
@@ -844,7 +843,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "ngChangeEventName":       "dataUpdated",
                 "dropdownselection":       "siteCodeList",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": true,
@@ -2672,7 +2671,7 @@ class AuditIdentificationController extends AuditProcessController {
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = (this.domain.isAuditReadOnly || (!this.isNullOrUndefined(editWoRevValue) && editWoRevValue != 'T'));
+            this.lookUpUIElementById[element].isReadOnly = !( this.domain.isAuditReadOnly || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -2712,7 +2711,7 @@ class AuditIdentificationController extends AuditProcessController {
         let amType = this.domain.getAmType();
         this.setElementState( "1", "F", "N", amType.forceSummary); //SUPPLIER
         this.setElementState( "4", "F", amType.supplierValidate, "F" ); //SUPPLIER
-        this.setElementState( "5", amType.lockSiteCode, amType.siteCodeValidate, amType.reqSupSiteCode ); //SITE_CODE
+        this.setElementState( "5", amType.lockSiteCode, amType.siteCodeValidate, "F" ); //SITE_CODE
         this.setElementState( "6", "F", "N", "T"); //DATE_AUDIT_DUE
         this.setElementState( "8", amType.lockDateCompleted, "O", "F" ); //DATE_COMPLETED
         this.setElementState( "10", "F", amType.locationValidate, "F" ); //LOCATION_CODE
@@ -2721,6 +2720,8 @@ class AuditIdentificationController extends AuditProcessController {
         this.setElementState( "15", amType.lockProjectFld, amType.projectValidate, "F" ); //PROJECT
         this.setElementState( "16", "F", amType.fracasValidate, "F" ); //FRACAS_IDENTIFIER
         this.setElementState( "20", this.userData.restrictCustomer ? "T" : "F", amType.customerValidate, "F" ); //CUSTOMER
+
+        this.uiConfigSetup();
     }
 
     /**Prepare for Am Type setup. This function will be called only if user is coming from Am Type setup */
@@ -2739,7 +2740,6 @@ class AuditIdentificationController extends AuditProcessController {
         self.lookUpUIElementById["6"].forceRequired = true;
         self.amTypeDomain.currentSelectedRecord.lockSiteCode = self.lookUpUIElementById["5"].isLocked ? "T" : "F";
         self.amTypeDomain.currentSelectedRecord.siteCodeValidate = self.lookUpUIElementById["5"].validationType;
-        self.amTypeDomain.currentSelectedRecord.reqSupSiteCode = self.lookUpUIElementById["5"].forceRequired ? "T" : "F";
         self.amTypeDomain.currentSelectedRecord.lockDateCompleted = self.lookUpUIElementById["8"].isLocked ? "T" : "F";
         self.amTypeDomain.currentSelectedRecord.locationValidate = self.lookUpUIElementById["10"].validationType;
         self.amTypeDomain.currentSelectedRecord.lockFactoryFld = self.lookUpUIElementById["11"].isLocked ? "T" : "F";
