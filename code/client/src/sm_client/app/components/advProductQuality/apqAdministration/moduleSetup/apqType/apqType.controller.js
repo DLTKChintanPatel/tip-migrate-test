@@ -1,4 +1,4 @@
-// LINT_TAG F12D3F6ABB57ED0A2541175004AD1AA8CB3D28BC8672FC87DBCB5EF5D40325A4
+// LINT_TAG 6F812D75EC24697BD135E410FC4F9C17FB2E64C1447D9DFD21D7B9D85262E4CD
 'use strict';
 
 import $log from 'hlog';
@@ -135,29 +135,29 @@ class ApqTypeController extends ComponentController {
 
     saveChanges() {
         this.convertDataForServer(this.domain.currentSelectedRecord);
+        this.domain.currentSelectedRecord.timeOfDayToRun = this.domain.currentSelectedRecord.timeOfDayToRunUi ?
+            this.dateToFrmtDateDetailedCorrectHours(this.domain.currentSelectedRecord.timeOfDayToRunUi)
+                .substr(11) : null;
         let params = {
             "apqType":           this.domain.currentSelectedRecord,
             "isNew":             this.domain.newRecord,
             "isCommentsUpdated": this.domain.isCommentsUpdated,
             "comments":          this.domain.comments
         };
-        if (!this.isNullOrEmpty(params.apqType.type)) {
+        if (this.validateApqType(params)) {
             this.apqTypeService.saveOrUpdateApqType(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    data.apqType.dateModified = this.dateToFrmtDateDetailed(data.apqType.dateModified);
                     this.domain.currentSelectedRecordOriginalData = data.apqType;
-                    this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.updateApqTypeGridData();
                     this.domain.clearFlags();
                     this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED", true);
                 }
             });
-        } else {
-            this.messageDialogBoxService.show("ENTER_APQ_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -223,8 +223,7 @@ class ApqTypeController extends ComponentController {
                         this.domain.savedApqTypeGridResults = this.domain.apqTypeGridResults;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
                         let dateModifiedData = data.apqTypeHistList.map(row => {
-                            this.convertDataForUi(row);
-                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                            this.prepareDataForUi(row);
                             return row;
                         });
                         this.domain.apqTypeGridOriginalData = dateModifiedData;
@@ -314,7 +313,9 @@ class ApqTypeController extends ComponentController {
             "programValidate":           'O',
             "ownerValidate":             'O',
             "businessUnit":              this.userData.businessUnit,
-            "useEmailForApq":            'T'
+            "useEmailForApq":            'T',
+            "scheduleAutomation":        'M',
+            "timeOfDayToRun":            null
         };
     }
 
@@ -389,6 +390,39 @@ class ApqTypeController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    validateApqType(params) {
+        if (this.isNullOrEmpty(params.apqType.type)) {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_APQ_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        if (params.apqType.scheduleAutomation == "A" && this.isNullOrEmpty(params.apqType.timeOfDayToRun)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (!this.$state.current.name.includes('apqtypeactivation')) {
+                    this.domain.timeOfDayWarn = true;
+                    this.$state.go('app.apqtype.apqtypeactivation');
+                } else {
+                    this.doFocus("timeOfDayToRun");
+                }
+            });
+            return false;
+        }
+        return true;
+    }
+
+    doFocus(focusId) {
+        if (focusId) {
+            $('#' + focusId).focus();
+        }
+    }
+
+    prepareDataForUi(record) {
+        record = this.dateToFrmtDateDetailed(record.dateModified);
+        this.convertDataForUi(record);
+        let dateTimeString = this.dateToFrmtDate(new Date());
+        dateTimeString = dateTimeString + " " + record.timeOfDayToRun;
+        record.timeOfDayToRunUi = this.frmtDateToDate(dateTimeString, true);
     }
 }
 

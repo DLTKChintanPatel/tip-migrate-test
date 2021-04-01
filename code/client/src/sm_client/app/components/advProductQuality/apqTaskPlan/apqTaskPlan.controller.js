@@ -1,4 +1,4 @@
-// LINT_TAG ED52B2EE536A1CB7CDDDF07560745DD265C905C123C27B54DB1AE217D909FBC6
+// LINT_TAG A34E1A3B9C0E637E313321A7D0995DDC45572DAC7FE794B1272462E5547452BA
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -75,8 +75,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             this.subscribeApqRecord();
         }
 
-        if(this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp))
-        {
+        if (this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp)) {
             this.isTaskPlanRestrictToClose = true;
         }
 
@@ -208,7 +207,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         gridConfig.onCellClick = (e) => {
             if (e.data) {
                 $log.info( 'onCellClick', e );
-                if (self.domain.apqData.apqType.editTaskPlanDateComplete =='T') {
+                if (self.domain.apqData.apqType.editTaskPlanDateComplete == 'T') {
                     e.component.columnOption("dateCompleted", "allowEditing", true);
                 } else {
                     e.component.columnOption("dateCompleted", "allowEditing", false);
@@ -258,6 +257,37 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 d.resolve();
             }
         };
+
+        // Drop Down
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'scheduleStatus') {
+                    col.lookup = {
+                        "dataSource": [ {
+                            "key":   'Pending',
+                            "value": 'Pending'
+                        },
+                        {
+                            "key":   'Late',
+                            "value": 'Late'
+                        },
+                        {
+                            "key":   '',
+                            "value": ''
+                        }
+                        ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+            });
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.apqTaskPlanGridContainer, self.apqTaskPlanGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.apqTaskPlanGridContainer, self.apqTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
