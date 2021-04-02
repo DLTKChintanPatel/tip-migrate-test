@@ -1,4 +1,4 @@
-// LINT_TAG 28F1E597E9E6BFAE0091E7E584D0B062596A27031967E97EF1FAFDAEBB7B1D20
+// LINT_TAG F0434BC602934417B267E15862AE2119E5B80EC68E5F44176E9BFEC24FFA51FF
 'use strict';
 import MasterDataController from '../../masterData.controller';
 
@@ -103,7 +103,7 @@ class WoPriorityController extends  MasterDataController {
     }
 
     isSfePriorityExist() {
-        return !this.isNullOrUndefined(this.sfePriority.priority);
+        return !this.objectIsEmpty(this.sfePriority) && !this.isNullOrEmpty(this.sfePriority.priority);
     }
 
     saveSfePriorityRecord() {
@@ -146,7 +146,9 @@ class WoPriorityController extends  MasterDataController {
                 if (data.data.message) {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.setSfePriority({});
+                    this.setSfePriority({
+                        "sfePriority": {}
+                    });
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].priority = null;
                 }
             });
