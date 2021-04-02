@@ -259,6 +259,7 @@ public class LicenseDAO extends BaseDAO {
                     gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     gAudit.setModuleid(moduleId);
                     gAudit.setBusinessUnit(businessUnit);
+                    gAudit.setSessionName(sessionId);
                     gAudit.setComments(dateUtils.getCurrentDBDate().toString());
                     session.update(gAudit);
                     logger.info("Syncing audit: login id "+ loginId + " updated");

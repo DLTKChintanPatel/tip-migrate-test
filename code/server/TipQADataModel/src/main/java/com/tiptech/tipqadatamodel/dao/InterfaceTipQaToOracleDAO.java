@@ -45,6 +45,7 @@ import javax.annotation.PreDestroy;
 import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -540,7 +541,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             Object statusId = aslQuery.uniqueResult();
 
                             if (statusId == null) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "The ASL Status " + status.getSupplierStatus() + " could not be found in Oracle ERP", logs);
+                                String logMsg = "The ASL Status " + status.getSupplierStatus() + " could not be found in Oracle ERP";
+                                setErrorStatusToHostVendorCommodityStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -557,7 +560,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             Object[] vendorSite = (Object[]) siteQuery.uniqueResult();
 
                             if (vendorSite == null) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "The vendor " + status.getSupplierNumber() + " and vendor site " + status.getSiteCode() + " could not be found in Oracle ERP.", logs);
+                                String logMsg = "The vendor " + status.getSupplierNumber() + " and vendor site " + status.getSiteCode() + " could not be found in Oracle ERP.";
+                                setErrorStatusToHostVendorCommodityStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -577,7 +582,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             Object categoryIdO = catQuery.uniqueResult();
                             if (categoryIdO == null) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "The Commodity " + status.getCommRefNum() + " could not be found in Oracle ERP.", logs);
+                                String logMsg = "The Commodity " + status.getCommRefNum() + " could not be found in Oracle ERP.";
+                                setErrorStatusToHostVendorCommodityStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -593,17 +600,23 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                      
                             if (orgIdForAsl == null || "0".equals(orgIdForAsl)) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No CATEGORY_ID information available to locate existing ASL records in Oracle ERP.", logs);
+                                String logMsg = "No CATEGORY_ID information available to locate existing ASL records in Oracle ERP.";
+                                setErrorStatusToHostVendorCommodityStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
                             if (vendorSite[0] == null || "0".equals(vendorSite[0])) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No Vendor information available to locate existing ASL records in Oracle ERP.", logs);
+                                String logMsg = "No Vendor information available to locate existing ASL records in Oracle ERP.";
+                                setErrorStatusToHostVendorCommodityStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
                             if (vendorSite[1] == null || "0".equals(vendorSite[1])) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No Vendor Site information available to locate existing ASL records in Oracle ERP.", logs);
+                                String logMsg = "No Vendor Site information available to locate existing ASL records in Oracle ERP.";
+                                setErrorStatusToHostVendorCommodityStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -810,7 +823,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             Object statusId = aslQuery.uniqueResult();
 
                             if (statusId == null) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "The ASL Status " + status.getSupplierStatus() + " could not be found in Oracle ERP", logs);
+                                String logMsg = "The ASL Status " + status.getSupplierStatus() + " could not be found in Oracle ERP";
+                                setErrorStatusToHostVendorPartStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -827,7 +842,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             Object[] vendorSite = (Object[]) siteQuery.uniqueResult();
 
                             if (vendorSite == null) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "The vendor " + status.getSupplierNumber() + " and vendor site " + status.getSiteCode() + " could not be found in Oracle ERP.", logs);
+                                String logMsg = "The vendor " + status.getSupplierNumber() + " and vendor site " + status.getSiteCode() + " could not be found in Oracle ERP.";
+                                setErrorStatusToHostVendorPartStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -847,7 +864,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             Object itemIdO = itemQuery.uniqueResult();
                             if (itemIdO == null) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "The part number " + status.getPartNumber() + " could not be found in Oracle ERP. For Organization ID " + orgIdKey, logs);
+                                String logMsg = "The part number " + status.getPartNumber() + " could not be found in Oracle ERP. For Organization ID " + orgIdKey;
+                                setErrorStatusToHostVendorPartStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -863,17 +882,23 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                            
                             if (orgIdForAsl == null || "0".equals(orgIdForAsl) ) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No CATEGORY_ID information available to locate existing ASL records in Oracle ERP.", logs);
+                                String logMsg = "No CATEGORY_ID information available to locate existing ASL records in Oracle ERP.";
+                                setErrorStatusToHostVendorPartStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
                             if (vendorSite[0] == null || "0".equals(vendorSite[0]) ) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No Vendor information available to locate existing ASL records in Oracle ERP.", logs);
+                                String logMsg = "No Vendor information available to locate existing ASL records in Oracle ERP.";
+                                setErrorStatusToHostVendorPartStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
                             if (vendorSite[1] == null || "0".equals(vendorSite[1])) {
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No Vendor Site information available to locate existing ASL records in Oracle ERP.", logs);
+                                String logMsg = "No Vendor Site information available to locate existing ASL records in Oracle ERP.";
+                                setErrorStatusToHostVendorPartStatus(status, logMsg);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, logMsg, logs);
                                 tx.commit();
                                 continue;
                             }
@@ -1048,6 +1073,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLog(logs, true);
         }
         return isSuccessful;
+    }
+
+    private void setErrorStatusToHostVendorCommodityStatus(GHostVendorCommodityStatus status, String errorMessage) throws SQLException {
+        status.setErrorMsg(errorMessage);
+        status.setHostTransDate(dateUtils.getCurrentDBDate());
+        status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
+        status.setTranstat("E");
+    }
+
+    private void setErrorStatusToHostVendorPartStatus(GHostVendorPartStatus status, String errorMessage) {
+        status.setErrorMsg(errorMessage);
+        status.setHostTransDate(dateUtils.getCurrentDBDate());
+        status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
+        status.setTranstat("E");
     }
 
     boolean isHostOrgDefaultInOrgId(String searching, String whereToSearch) {
