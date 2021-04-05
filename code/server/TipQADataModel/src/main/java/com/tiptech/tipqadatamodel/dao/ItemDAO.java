@@ -2095,7 +2095,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER.ALLOW_DUP_LL_FOR_QTY, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT");
+        sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT");
         cnt++;
         return cnt;
     }
