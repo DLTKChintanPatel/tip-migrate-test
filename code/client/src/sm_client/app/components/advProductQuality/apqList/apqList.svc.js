@@ -1,4 +1,4 @@
-// LINT_TAG ADF8802FE860EB18476E4116DC75E2A17BE259839D39289358F80D10AAA2D184
+// LINT_TAG 7B99F3BDEFF9C5DF6D72CFC25494ECBE743BF486A5973C45332AD57C99C4E82
 
 'use strict';
 
@@ -275,6 +275,201 @@ class apqListService {
                 "dataField": 'businessUnit',
                 "dataType":  'string',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_DUE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'apqExtension',
+                "dataType":  'date',
+                "caption":   lang.DATE_EXTENDED
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'scheduleStatus',
+                "dataType":     'string',
+                "caption":      lang.SCHEDULE_STATUS,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.scheduleStatus;
+                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
+                        if (options.data.scheduleStatus == 'Yellow') {
+                            container.addClass('tip-yellow-background');
+                        } else if (options.data.scheduleStatus == 'Red') {
+                            container.addClass('tip-red-background');
+                        } else if (options.data.scheduleStatus == 'Suspended') {
+                            container.addClass('tip-orange-background');
+                        }
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'category',
+                "dataType":  'string',
+                "caption":   lang.CATEGORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owner',
+                "dataType":  'string',
+                "caption":   lang.OWNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riskAssessmentLevel',
+                "dataType":  'string',
+                "caption":   lang.RISK_ASSESSMENT_LEVEL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riskCompletedBy',
+                "dataType":  'string',
+                "caption":   lang.RISK_ASSESSMENT_COMPLETED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRiskCompleted',
+                "dataType":  'date',
+                "caption":   lang.RISK_ASSESSMENT_COMPLETED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'apqDocumentCompleted',
+                "dataType":  'date',
+                "caption":   lang.APQP_DOCUMENT_COMPLETE
+            }
+        ];
+    }
+
+    getTaskPlanColumns (lang) {
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption":   lang.TASK_CODE_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'isHeader',
+                "caption":   lang.HEADER,
+                "dataType":  'boolean'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'percentComplete',
+                "caption":   lang.PERCENT_COMPLETE,
+                "dataType":  "number"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "caption":   lang.TASK_SEQUENCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanRiskAssessmentLevel',
+                "caption":   lang.TASK_PLANNING + " - " + lang.RISK_ASSESSMENT_LEVEL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.TASK_PLANNING + " - " + lang.ASSIGNED_TO
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'scheduledStartDate',
+                "caption":   lang.SCHEDULED_START_DATE,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'daysRequired',
+                "caption":   lang.DAYS_REQUIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateActionDue',
+                "caption":   lang.DATE_ACTION_DUE,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   lang.TASK_PLANNING + " - " + lang.DATE_EXTENDED,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "caption":   lang.DATE_COMPLETED,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'completedBy',
+                "caption":   lang.COMPLETED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanNextEscDate',
+                "caption":   lang.TASK_PLANNING + " - " + lang.NEXT_ESC_DATE,
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanLastEscLoginid',
+                "caption":   lang.TASK_PLANNING + " - " + lang.LAST_ESC_LOGINID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'extendedBy',
+                "caption":   lang.EXTENDED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanRevision',
+                "caption":   lang.TASK_PLANNING + " - " + lang.REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanDateModified',
+                "caption":   lang.TASK_PLANNING + " - " + lang.DATE_REVISED,
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanWhoModified',
+                "caption":   lang.TASK_PLANNING + " - " + lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'isTaskPlanTextRevised',
+                "caption":   lang.IS_TEXT_REVISED,
+                "dataType":  'boolean'
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'taskPlanScheduleStatus',
+                "caption":      lang.TASK_PLANNING + " - " + lang.SCHEDULE_STATUS,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.taskPlanScheduleStatus;
+                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
+                        if (options.data.taskPlanScheduleStatus == 'Pending') {
+                            container.addClass('tip-yellow-background');
+                        } else if (options.data.taskPlanScheduleStatus == 'Late') {
+                            container.addClass('tip-red-background');
+                        }
+                    }
+                }
             }
         ];
     }

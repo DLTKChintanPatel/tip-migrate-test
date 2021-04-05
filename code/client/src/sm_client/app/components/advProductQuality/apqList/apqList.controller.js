@@ -1,4 +1,4 @@
-// LINT_TAG C357152D722CBFB8960EB95370411B6CB6E2465CE361D3D3EE47712AFBE4F911
+// LINT_TAG 241018A360AEDC9A53973919ECEF647DF68F71F566D007253E9895E7F28B7B5
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -28,13 +28,22 @@ class ApqListController extends AdvProductQualityController {
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
         $log.info("autoload: ", this.autoload);
+
+        this.addCol = {};
+        this.addCol.showTaskPlanningDetail = {
+            "display": true,
+            "label":   'SHOW_TASK_PLANNING_DETAIL',
+            "val":     false
+        };
+
         this.queryArg = {
             "queryType":    'APQ',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.loadApqList,
             "autoLoad":     this.autoload,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         var self = this;
@@ -226,6 +235,7 @@ class ApqListController extends AdvProductQualityController {
     loadApqList (params) {
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
+        params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
         this.dataService.queryApqList( params )
             .then( data => {
                 $log.info( 'loadApqList Received: ', data );
@@ -249,6 +259,10 @@ class ApqListController extends AdvProductQualityController {
                     if (this.apqListGridData && this.apqListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedApqListRow);
                     }
+                }
+                if (params.showTaskPlanningDetail != this.domain.showTaskPlanningDetail) {
+                    this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
+                    this.addTaskPlanColumns(this);
                 }
             } );
     }
@@ -331,6 +345,22 @@ class ApqListController extends AdvProductQualityController {
             }
         }
         dataGrid.endUpdate();
+    }
+
+    addTaskPlanColumns(self) {
+        let dataGrid = getGridInstance(self.apqListGridContainer);
+        let columns = self.apqListService.getListGridColumns(self.vari[0]);
+        if (this.domain.showTaskPlanningDetail) {
+            columns = columns.concat(self.apqListService.getTaskPlanColumns(self.vari[0]));
+        }
+
+        let state = dataGrid.state();
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        dataGrid.refresh();
     }
 }
 

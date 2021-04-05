@@ -1,4 +1,4 @@
-// LINT_TAG 4AB65FA3FCA4D71878E452B0AA4AF8552A522C23A9349D2CCD662664D7A9F96A
+// LINT_TAG 516CE59A92F58F4B580089061E689426BDD3F23BBD5BF2C8EB0D41EA37796F80
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -485,7 +485,10 @@ class AdvProductQualityController extends ComponentController {
         this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
         this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(record);
         this.domain.setApqData({});
-        this.getApqData( record )
+        if (this.changeSelectedRow) {
+            this.changeSelectedRow(false);
+        }
+        return this.getApqData( record )
             .then( data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
@@ -494,9 +497,6 @@ class AdvProductQualityController extends ComponentController {
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
                 }
             } );
-        if (this.changeSelectedRow) {
-            this.changeSelectedRow(false);
-        }
     }
 
     showMessageBox(message, option) {

@@ -1,4 +1,4 @@
-// LINT_TAG 47CDC14E6788F99966B9077552818DEAF80A2615B96BDBA409F7C0289B781BAE
+// LINT_TAG AD4293BDF9A5C70918D4B5844B3885D55646643540411F29B55F3C1678FCDD3A
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,8 @@ class AdvProductQualityDomain {
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
+        this.showTaskPlanningDetail = false;
+        this.apqTaskPlanGridData = [];
     }
 
     getProcessEnabled () {
