@@ -2697,7 +2697,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-md-4">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.disableCreateNewGroup()" ng-click="vm.openGroupCreationOptionPrompt()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableCreateNewGroup()" ng-click="vm.openGroupCreationOptionPrompt()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
                     </div>
                     <div class="col-md-4">
                         <button type="button" class="btn btn-sm btn-primary" ng-click="vm.viewExistingGroups()">{{vm.vari[0].VIEW_EXISTING_GROUPS}}</button>
@@ -2862,8 +2862,8 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="vm.disableGroupNavFirst('groupManagementWo')" ng-click="vm.navThroughGroupListPrev('groupManagementWo')"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="vm.disableGroupNavLast('groupManagementWo')" ng-click="vm.navThroughGroupListNext('groupManagementWo')"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="vm.disableGroupNavLast('groupManagementWo')" ng-click="vm.navThroughGroupListLast('groupManagementWo')"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="New" ng-hide="!vm.domain.serializedGroup" ng-disabled="vm.disableNewGroupWoRow()" ng-click="vm.addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.disableDeleteGroupWoRow()" ng-click="vm.deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button> 
+                            <button class="btn btn-md btn-sm btn-default" title="New" ng-hide="!vm.domain.serializedGroup" ng-disabled="vm.domain.sfeViewOnly || vm.disableNewGroupWoRow()" ng-click="vm.addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.domain.sfeViewOnly || vm.disableDeleteGroupWoRow()" ng-click="vm.deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button> 
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-disabled="!vm.domain.allowGroupManagementWoGridCellEdit"  ng-click="vm.makeParamForSfeWorkOrderGroupCreation('addNewRowUnderGroup')"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-disabled="!vm.domain.allowGroupManagementWoGridCellEdit" ng-click="vm.cancelGroupMangementWoGridChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>      
                         </div>
@@ -2918,7 +2918,7 @@
                                 <div class="row" ng-if="vm.customDataCaptureInstView && vm.customDataCaptureInstView.length > 0">
                                     <!--TODO: need to update ng-properties according to prev implementation-->
                                     <div class="col-md-3" style="margin-top: 20px">
-                                        <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.domain.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
+                                        <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.domain.sfeViewOnly || vm.domain.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
                                         ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()"    ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelChangesFromGroupManagement()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
@@ -2929,7 +2929,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                                        <input type="number" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity" ng-disabled="vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
+                                        <input type="number" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity" ng-disabled="vm.domain.sfeViewOnly || vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
                                     </div>
                                     <div class="col-md-2">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
@@ -2968,19 +2968,19 @@
                 </div>
                 <div class="row" style="margin-top: 10px" ng-if="vm.domain.showGroupManagementFooter">
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.serializedGroup" ng-disabled="vm.disableSetWorkingQuantity()" ng-click="vm.setWorkingQuantity()"> {{ vm.vari[0].SET_WORKING_QUANTITY }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.serializedGroup" ng-disabled="vm.domain.sfeViewOnly || vm.disableSetWorkingQuantity()" ng-click="vm.setWorkingQuantity()"> {{ vm.vari[0].SET_WORKING_QUANTITY }}</button>                        
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStartGroup()" ng-click="vm.startOrStopGroup('start')"> {{ vm.vari[0].START_GROUP }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableStartGroup()" ng-click="vm.startOrStopGroup('start')"> {{ vm.vari[0].START_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2" ng-if="!vm.domain.serializedGroup">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.startOrStopGroup('stop')"> {{ vm.vari[0].STOP_GROUP }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableStopAndCompleteGroup()" ng-click="vm.startOrStopGroup('stop')"> {{ vm.vari[0].STOP_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2">
                         <button class="btn btn-md btn-sm btn-primary" ng-click="vm.openGroupNoteModal()"> {{ vm.vari[0].GROUP_NOTE }}</button>                        
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.confirmCompleteGroup()"> {{ vm.vari[0].COMPLETE_GROUP }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableStopAndCompleteGroup()" ng-click="vm.confirmCompleteGroup()"> {{ vm.vari[0].COMPLETE_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2">                      
                     </div>
@@ -3007,7 +3007,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12">
-                        <textarea  class="form-control" rows="15" ng-model="vm.groupNoteText" ng-change="vm.groupTextModified()"></textarea>
+                        <textarea  class="form-control" rows="15" ng-model="vm.groupNoteText" ng-change="vm.groupTextModified()" ng-disabled="vm.domain.sfeViewOnly"></textarea>
                         <attachmentbar class="dropup" settings="vm.groupNoteAttachSettings" save-parent="vm.saveGroupNoteAttachment(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>

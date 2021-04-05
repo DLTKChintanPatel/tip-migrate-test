@@ -1,4 +1,4 @@
-// LINT_TAG 78A381192796AA5462E385ABEB588C44F7317E57F0DCE93F3A2A77C1D59A0A69
+// LINT_TAG DFD42416253527E001D48FEF254300D4939C84950F4C1A43668E831077761FDE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13552,7 +13552,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.editing = {
             "mode":          "cell",
-            "allowUpdating": true
+            "allowUpdating": "vm.domain.sfeViewOnly"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -13697,9 +13697,9 @@ class ShopFloorExecutionController extends ComponentController {
             "viewingDoc":          false
         };
         this.groupNoteAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.sfeViewOnly,
             "moduleType":          "SN",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !this.domain.sfeViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
