@@ -1,4 +1,4 @@
-// LINT_TAG CF099551F8F4246D7318661CB6FC047668682C4D1222904EC4C8178EF2F938AD
+// LINT_TAG D7D77A79530868B61BC9C38AEB84CB6AA59557A0FD1E06C71FAD5B0AC7FF8A8
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -35,6 +35,13 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             if (self.domain.workInstructions.specificInstructionList) {
                 self.specificListGridData = self.domain.workInstructions.specificInstructionList;
                 self.changeSeletedRow();
+            }
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED, () => {
+            if (this.domain.workInstructions.specificInstructionList) {
+                this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+                this.changeSeletedRow();
             }
         });
 
