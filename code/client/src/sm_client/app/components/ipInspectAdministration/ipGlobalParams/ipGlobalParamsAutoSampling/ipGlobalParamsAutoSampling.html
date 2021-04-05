@@ -8,7 +8,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodRcpts" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodRcpts" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE, 'Number_of_Good_Insps', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:0')" />
                     </div>
                 </div>
@@ -17,7 +17,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR, 'Time_Frame_in_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:1')" />
                     </div>
                 </div>
@@ -26,7 +26,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadQty" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadQty" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE, 'Number_of_NCs', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:2')" />
                     </div>
                 </div>
@@ -35,7 +35,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadDays" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadDays" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR, 'Time_Frame_in_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:3')" />
                     </div>
                 </div>
@@ -44,7 +44,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dayOverrideTight" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dayOverrideTight" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED, 'Number_of_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:4')" />
                     </div>
                 </div>
@@ -53,7 +53,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapRcpts" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapRcpts" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE, 'Number_of_Scraps', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:5')" />
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapDays" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapDays" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR, 'Time_Frame_in_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:6')" />
                     </div>
                 </div>
@@ -123,7 +123,7 @@
                         <label style="float: right;">{{vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14NumStopSamp"
+                        <input type="text" validate-number class="form-control" max="99999" min="-99999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14NumStopSamp"
                         ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING, 'Number_of_Consecutive_Insp', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:11')" />
                     </div>
@@ -199,7 +199,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays1916"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays1916"
                         ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION, 'Time_Frame_in_NtR', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:17')" />
                     </div>
@@ -209,7 +209,7 @@
                         <label style="float: right;">{{vm.vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipBadDays1916"
+                        <input type="text" validate-number class="form-control" max="9999999999" min="-9999999999" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipBadDays1916"
                         ng-disabled="!vm.domain.setScreenAccess()"
                         ng-focus="vm.helpModalListener(vm.vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION, 'Time_Frame_in_RtN', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:18')"/>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG D39842946E14177FFA606F7ECC3A070B7A67FA3A45B72D465C48725449939F39
+// LINT_TAG 999AE9EAD2F26C1B5B1DEFF8BE2FCFE63B325FD5A8EFE10091AFFC4E3EDAE627
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -68,6 +68,10 @@ class WOOpStepRelController extends WorkInstructionController {
             } else {
                 self.springlogout();
             }
+        });
+
+        $scope.$on('OP_STEP_LIST_CHANGED', () => {
+            this.setOpStepListGridData(self.domain.workInstructions.opListGridData);
         });
 
         this.activate();
@@ -336,6 +340,23 @@ class WOOpStepRelController extends WorkInstructionController {
 
     isTrueValue(value) {
         return value && (value === 'T' || value === true);
+    }
+
+    setOpStepListGridData(stepList) {
+        this.opStepListGridData = stepList;
+        this.initOpStepListGridData = angular.copy(stepList);
+        this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
+        if (this.opStepListGridData && this.opStepListGridData.length > 0) {
+            this.domain.workInstructions.selectedOperationStepIndex = 0;
+            this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[0];
+            this.selectedStepIndex = 0;
+            this.newRec = 0;
+            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        } else {
+            this.newRec = 0;
+            this.selectedStepIndex = 0;
+            this.selectedStep = null;
+        }
     }
 
     activate() {

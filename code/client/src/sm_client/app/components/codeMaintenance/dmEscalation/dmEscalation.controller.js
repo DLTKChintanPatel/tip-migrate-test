@@ -1,4 +1,4 @@
-// LINT_TAG 5410FE8638B91C4C1A0960331684E52151A6BBC60A60D4B56FC4B41A4A7EC02E
+// LINT_TAG 51D4D802DA11197EA472B57B06CC4A9ECECEB633130E5AC67D8D3F636B38C3E1
 'use strict';
 import ComponentController from '../../components.controller';
 //import GridController from '../../../../grid/grid.controller';
@@ -38,6 +38,8 @@ class DMEscalationController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.dmescalation")) {
             this.domain.clear();
         }
+
+        this.validateUnAuthorizedAccess("DMfrmDmEscalation657", "NOT_AUTHORIZED");
 
         this.domain.screenReadOnly = true;
         if (this.userData.menuAccessMap["DMfrmDmEscalation657"].accessType == 'E') {

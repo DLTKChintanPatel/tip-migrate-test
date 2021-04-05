@@ -1,4 +1,4 @@
-// LINT_TAG DE9109B6A8AE243469F0AE36F7DB45740937DDB1BC321722A8B7A48FF442E117
+// LINT_TAG F65A87ED679D9C96C2C764D3555ED60B11BF050F4358C0F76F0AE13E6EDC4BEC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -242,6 +242,7 @@ class ncDispositionController extends NonconformanceController {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
                         this.ncData = this.domain.getNcData();
+                        this.ncData.nclines = this.sortByLetter(this.ncData.nclines, item => item.ncLetter);
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
@@ -672,17 +673,18 @@ class ncDispositionController extends NonconformanceController {
 
     generateLetterList () {
         if ( !this.isFromNcUIConfig && this.ncRecord ) {
-            this.letterList = [];
-            let i = 0;
-            let letter;
-            if ( this.ncData && this.ncData.nclines && this.ncData.nclines.length > 0 ) {
-                let highestLetter = this.ncData.nclines[this.ncData.nclines.length - 1].ncLetter;
-                do {
-                    letter = this.getLetterFromNumber( i );
-                    this.letterList.push( letter );
-                    i++;
-                } while ( letter != highestLetter );
-            }
+            this.letterList = this.sortByLetter(this.ncData.nclines, item => item.ncLetter).map(item => item.ncLetter);
+            // this.letterList = [];
+            // let i = 0;
+            // let letter;
+            // if ( this.ncData && this.ncData.nclines && this.ncData.nclines.length > 0 ) {
+            //     let highestLetter = this.ncData.nclines[this.ncData.nclines.length - 1].ncLetter;
+            //     do {
+            //         letter = this.getLetterFromNumber( i );
+            //         this.letterList.push( letter );
+            //         i++;
+            //     } while ( letter != highestLetter );
+            // }
         }
     }
 
@@ -1060,6 +1062,7 @@ class ncDispositionController extends NonconformanceController {
                 this.loadSerialAssignGridWithData();
             }
             this.updateWithNcRecord(this.ncRecord);
+            this.sortLines();
             if ( this.ncData.nclinesD && this.ncData.nclinesD.length > 0 ) {
                 this.scope.highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].lineNumber;
@@ -3188,17 +3191,9 @@ class ncDispositionController extends NonconformanceController {
     }
 
     sortLines () {
-        this.ncData.nclinesD.sort( function ( a, b ) {
-            if ( a.letterAndLine < b.letterAndLine ) {
-                return -1;
-            }
-
-            if ( a.letterAndLine > b.letterAndLine ) {
-                return 1;
-            }
-
-            return 0;
-        } );
+        if (!this.isNullOrEmpty(this.ncData.nclinesD)) {
+            this.ncData.nclinesD.splice(0, this.ncData.nclinesD.length, ...this.sortByLetter(this.ncData.nclinesD, item => item.letterAndLine));
+        }
     }
 
     getNCLine ( index ) {

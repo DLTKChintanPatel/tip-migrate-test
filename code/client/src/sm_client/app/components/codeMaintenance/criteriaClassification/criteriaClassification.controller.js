@@ -1,4 +1,4 @@
-// LINT_TAG B5A13D454B836693BE7AFE7882E796A3F91EDF7A5E10DED6D0D646289F6B4E43
+// LINT_TAG DF642FD36DF9F2576B9569D177427FA5EC37261B04558E8C23908C266F223797
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,7 +47,7 @@ class CriteriaClassificationController extends ComponentController {
 
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmCriteriaClassification953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.rstatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;

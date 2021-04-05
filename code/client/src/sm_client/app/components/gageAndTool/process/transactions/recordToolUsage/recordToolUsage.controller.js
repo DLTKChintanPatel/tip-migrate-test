@@ -1,4 +1,4 @@
-// LINT_TAG 826C417F595F3D7D30FF8D17F33A75BC8FE04EA8571D0AD037397EED09B83105
+// LINT_TAG B12C66C70ECA70B8A2C2305AE1FB14784663481E2CC37E6DC48FAAB6F58BC6B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -63,8 +63,8 @@ class RecordToolUsageController extends ComponentController {
     }
 
     setRecordToolTabAccess() {
-        if (this.userData.menuAccessMap.GTfrmGtRecordToolUsage233 &&
-            this.userData.menuAccessMap.GTfrmGtRecordToolUsage233.accessType == 'E') {
+        if (this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 &&
+            this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType == 'E') {
             this.recordToolIsScreenReadOnly = false;
         } else {
             this.recordToolIsScreenReadOnly = true;

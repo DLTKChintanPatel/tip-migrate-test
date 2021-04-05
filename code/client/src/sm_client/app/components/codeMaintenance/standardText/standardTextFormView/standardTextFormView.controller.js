@@ -1,4 +1,4 @@
-// LINT_TAG E0F86AE2B7AD7FB4537643BE906AB22D352801D0CB48C06B2E37E6CE235A975B
+// LINT_TAG 21490054C268D1B77D644A9A5716D9CF8EF455DA53E939C2B40C253E84994C2
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -108,7 +108,7 @@ class StandardTextFormViewController extends StandardTextController {
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if (this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.RStatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;

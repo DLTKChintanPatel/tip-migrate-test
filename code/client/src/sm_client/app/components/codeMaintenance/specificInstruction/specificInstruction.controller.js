@@ -1,4 +1,4 @@
-// LINT_TAG DA8843C1C557907B7D4FB097807F1E9365E8A95A22AEC576EB420DCADC4D9939
+// LINT_TAG E9B607D4666C62FDB29F1535CFDA808968074C919E2B0DC30B9817CFA6A5D652
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -307,6 +307,9 @@ class SpecificInstructionController extends ComponentController {
     addSpecificInstructionToPlan() {
         this.showWarningMessage("ADD_SPECIFIC_INSTRUCTION_TO_PLAN_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (this.isInMfgPlanSpecificInstruction()) {
+                    this.displayDetail = true;
+                }
                 this.domain.isSpecficInstructionAddToPlan = true;
                 this.specificInstructionScope.$broadcast('CREATE_SPECIFIC_INSTRUCTION');
             }
@@ -485,6 +488,10 @@ class SpecificInstructionController extends ComponentController {
     }
 
     selectOperationStepBasedOnSelectedInstructionRecord() {
+        if (this.isInMfgPlanSpecificInstruction() && this.domain.isListCreatedOutsideOfPlan) {
+            return;
+        }
+
         let curSpecificInst = this.domain.currentSelectedSpecificInstructionRecord;
         let selectedRowsData = this.getMatchedOperationStepRows(curSpecificInst);
         if (selectedRowsData && selectedRowsData.length > 0) {

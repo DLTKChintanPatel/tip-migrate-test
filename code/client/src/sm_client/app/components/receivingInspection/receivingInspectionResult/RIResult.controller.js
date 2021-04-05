@@ -843,7 +843,7 @@ class RIResultController extends ReceivingInspectionController {
             "userAcceptedWarnings": angular.copy(this.resultAcceptedWarnings),
             "approvalToggle":       approvalToggle ? true : false
         };
-        this.resultAcceptedWarnings = [];
+        // this.resultAcceptedWarnings = [];
         if ((this.isInspectionComplete || fai) && !approvalToggle) {
             params.completeInspection = true;
         }
@@ -884,6 +884,7 @@ class RIResultController extends ReceivingInspectionController {
                 if (data.message) {
                     this.handleValidationErrors(data.message, fai);
                 } else {
+                    this.resultAcceptedWarnings = [];
                     angular.element('#faiCompletionModal').modal('hide');
                     this.domain.setFlagChange(false);
                     if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
@@ -954,7 +955,7 @@ class RIResultController extends ReceivingInspectionController {
             this.domain.focusId = "";
             let validData = true;
             this.domain.savedDataConfirmMsgs = [];
-            this.resultAcceptedWarnings = [];
+            // this.resultAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
@@ -1007,11 +1008,29 @@ class RIResultController extends ReceivingInspectionController {
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-            this.confirmMessage = createWarningMessage;
-            angular.element('#riresultconfirmmodal').modal('show');
+                        
+            this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    var self = this;
+                    let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
+                        return element[0] == self.domain.focusId;
+                    });
+            
+                    if (index > -1) {
+                        this.domain.savedDataConfirmMsgs.splice(index, 1);
+                        this.resultAcceptedWarnings.push(this.domain.focusId);
+                    }
+                    this.showNextWarningMessage();
+                } else {
+                    this.resultAcceptedWarnings = [];
+                    this.doFocus();
+                }
+            });
+            return false;
         } else {
             this.domain.focusId = "";
             this.saveRiResult(this.faiSave);
+            return true;
         }
     }
 
@@ -1029,10 +1048,12 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     confirmModalClickNo() {
+        this.resultAcceptedWarnings = [];
         this.doFocus();
     }
 
     warningClickOk() {
+        this.resultAcceptedWarnings = [];
         this.doFocus();
     }
 

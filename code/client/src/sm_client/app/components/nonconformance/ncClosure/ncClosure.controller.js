@@ -1,4 +1,4 @@
-// LINT_TAG A229964D470468072774F82E75C24B63A821D1019989FB1F56ECA1698E7BA363
+// LINT_TAG 99EFDF3E41C6614261A6D7B10B12A789A79819AF4E90BE2D41D3C84C730B9173
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -409,6 +409,7 @@ class ncClosureController extends NonconformanceController {
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen () {
         if ( !this.isFromNcUIConfig && this.ncRecord ) {
+            this.sortLines();
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
@@ -438,6 +439,18 @@ class ncClosureController extends NonconformanceController {
         }
         // this.formatDate();
         this.loadUILayout();
+    }
+
+    sortLines () {
+        if (!this.isNullOrEmpty(this.ncData.nclines)) {
+            this.ncData.nclines.splice(0, this.ncData.nclines.length, ...this.sortByLetter(this.ncData.nclines, item => item.ncLetter));
+        }
+        if (!this.isNullOrEmpty(this.ncData.nclinesD)) {
+            this.ncData.nclinesD.splice(0, this.ncData.nclinesD.length, ...this.sortByLetter(this.ncData.nclinesD, item => item.letterAndLine));
+        }
+        if (!this.isNullOrEmpty(this.ncData.nclinesCls)) {
+            this.ncData.nclinesCls.splice(0, this.ncData.nclinesCls.length, ...this.sortByLetter(this.ncData.nclinesCls, item => item.letterAndLine));
+        }
     }
 
     getCurrentSelectedLetterIndex() {
@@ -590,6 +603,7 @@ class ncClosureController extends NonconformanceController {
                 } else {
                     self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber).then(() => {
                         self.ncData.nclinesCls = data.ncLineClsList;
+                        self.sortLines();
                         super.ncDataWasSaved();
                         self.dataLoading = true;
                         self.domain.lineItemUpdated = true;

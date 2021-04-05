@@ -14,6 +14,7 @@ import {
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
 import { openRiLabelModal } from '../../receivingInspectionModals/riLabel/riLabel.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
@@ -540,6 +541,17 @@ class NonTraceableResultController extends RIResultController {
             "bindValue":         "additionalChanges",
             "ngChangeEventName": "valueChanged",
             "helpdoc_key":       "ADDITIONAL_CHANGES"
+        }, {
+            "id":                "acceptanceLocation",
+            "elementType":       "searchableinput",
+            "displayLabelID":    "ACCEPTANCE_LOCATION",
+            "isVisible":         true,
+            "isReadOnly":        this.fieldReadOnly,
+            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "isLookupIconVisible":      true,
+            "bindValue":         "locationAccept",
+            "ngChangeEventName": "valueChanged",
+            "ngClickEventName":  "openLocationCodeFindForm",
         },
         ];
     }
@@ -785,6 +797,21 @@ class NonTraceableResultController extends RIResultController {
         this.timeout(() => {
             openRiLabelModal();
         }, 0);
+    }
+    
+    openLocationCodeFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "RI";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal('hide');
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
+            this.domain.modifiedRiIdentRec.riRecord.locationAccept = selectedRows[0].locateCode;
+            this.valueChanged();
+        }
     }
 }
 

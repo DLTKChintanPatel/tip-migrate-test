@@ -1,4 +1,4 @@
-// LINT_TAG 460903439D70F6D90D205F5003092089106082FC726627F3A36FD2ECCA64038A
+// LINT_TAG 180B155080A02F35296C10374A1943AAC4EA7557C7BD6826D0C8B809AFB9BDB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -70,6 +70,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "paginate": false
         });
         this.fieldReadOnly = true;
+        this.canEditCriteriaGridAndResults = false;
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.getAttachmentSettings();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
@@ -260,6 +261,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     setEditingStatus() {
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
+        this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
         this.fieldReadOnly = this.fieldReadOnly || lodash.get(this, "domain.riPwAdmin.insertCriteria", "F") == 'F' || this.getInspStatus() == 'W';
     }
 
@@ -267,6 +269,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.loading = true;
         if (this.domain.previewCriteria) {
             this.fieldReadOnly = true;
+            this.canEditCriteriaGridAndResults = false;
         } else {
             this.setEditingStatus();
         }
@@ -443,7 +446,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.resultAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
+            "isViewOnly":          !this.validatedCriteria || !this.canEditCriteriaGridAndResults,
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -512,7 +515,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getListGridConfig(self) {
         self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'), self);
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, this.canEditCriteriaGridAndResults, self);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -3512,11 +3515,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     getResultRemarksEditingState() {
-        let canEdit = true;
-        if (this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W') {
-            canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
-        }
-        return (this.getInspStatus() != 'W') && !this.fieldReadOnly && canEdit;
+        return (this.getInspStatus() != 'W') && this.canEditCriteriaGridAndResults;
     }
 
     getInsTextEditingState() {
@@ -3539,6 +3538,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     setScreenViewOnly() {
         this.fieldReadOnly = true;
+        this.canEditCriteriaGridAndResults = false;
         $('#instructionsContainer').attr('contenteditable', false);
         $('#resultRemarksContainer').attr('contenteditable', false);
         this.resultAttachSettings.isViewOnly = true;
