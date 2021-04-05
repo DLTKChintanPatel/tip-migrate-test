@@ -1,4 +1,4 @@
-// LINT_TAG 943989AC889D3A1D4AA896016A923327E5AF8EC8B37D1437D71410BFA9FF3DD0
+// LINT_TAG 3ABA05BD9F7ABE078FA379295D49C7343CE24E5797FF7543FA703081023A7385
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -43,13 +43,16 @@ public class AdvProductQualityDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
-        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0, null);
+    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions,
+                                             int limit, boolean showTaskPlanningDetail) {
+        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0,
+                null, showTaskPlanningDetail);
     }
 
     public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
-                                             long apqsn, List<Long> apqsnList) {
+                                             long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail) {
 
         List<ApqListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
