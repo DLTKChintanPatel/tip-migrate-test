@@ -1,4 +1,4 @@
-// LINT_TAG 8D92FC2DBE58941A333DBD3078D5798260B0B4771CFC9D03A344A75F8258F060
+// LINT_TAG 2F5A85DD5904125844A2AFEF5569189510803C9BC2647A891E2ABF73084D5BB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2142,8 +2142,10 @@ class CaIdentificationController extends CorrectiveActionController {
 
     doFocus() {
         if (this.focusId) { //set focus for validation.
-            $('#' + this.focusId).focus();
-            this.focusId = "";
+            setTimeout(() => {
+                $('#' + this.focusId).focus();
+                this.focusId = "";
+            }, 300);
         }
     }
 
