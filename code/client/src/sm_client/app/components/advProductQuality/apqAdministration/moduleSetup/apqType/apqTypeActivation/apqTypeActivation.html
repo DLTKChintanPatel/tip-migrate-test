@@ -98,7 +98,7 @@
                         <label>{{vm.vari[0].TIME_OF_DAY_TO_RUN}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="time" id="timeOfDayToRun" ng-model="vm.domain.currentSelectedRecord.timeOfDayToRunUi" 
+                        <input type="time" id="nextRunDate" ng-model="vm.domain.currentSelectedRecord.nextRunDate" 
                             ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.scheduleAutomation == 'M'" 
                             style="color: rgb(153, 153, 153);" ng-change="vm.dataModified()" step="1">
                     </div>

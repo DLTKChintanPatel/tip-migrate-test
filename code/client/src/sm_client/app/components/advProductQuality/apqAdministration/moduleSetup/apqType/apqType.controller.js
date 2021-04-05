@@ -1,4 +1,4 @@
-// LINT_TAG D853364774CFA260297BBAFEEEC0A5B213EB29E26AAC5898B488D47D834AE23C
+// LINT_TAG E595B4BD4C8D3FF5061338F5AB003A971276AFB312525F63574F1B8BED17E943
 'use strict';
 
 import $log from 'hlog';
@@ -135,9 +135,7 @@ class ApqTypeController extends ComponentController {
 
     saveChanges() {
         this.convertDataForServer(this.domain.currentSelectedRecord);
-        this.domain.currentSelectedRecord.timeOfDayToRun = this.domain.currentSelectedRecord.timeOfDayToRunUi ?
-            this.dateToFrmtDateDetailedCorrectHours(this.domain.currentSelectedRecord.timeOfDayToRunUi)
-                .substr(11) : null;
+        this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
         let params = {
             "apqType":           this.domain.currentSelectedRecord,
             "isNew":             this.domain.newRecord,
@@ -315,7 +313,7 @@ class ApqTypeController extends ComponentController {
             "businessUnit":              this.userData.businessUnit,
             "useEmailForApq":            'T',
             "scheduleAutomation":        'M',
-            "timeOfDayToRun":            null
+            "nextRunDate":               null
         };
     }
 
@@ -397,13 +395,13 @@ class ApqTypeController extends ComponentController {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_APQ_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
-        if (params.apqType.scheduleAutomation == "A" && this.isNullOrEmpty(params.apqType.timeOfDayToRun)) {
+        if (params.apqType.scheduleAutomation == "A" && this.isNullOrEmpty(params.apqType.nextRunDate)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (!this.$state.current.name.includes('apqtypeactivation')) {
                     this.domain.timeOfDayWarn = true;
                     this.$state.go('app.apqtype.apqtypeactivation');
                 } else {
-                    this.doFocus("timeOfDayToRun");
+                    this.doFocus("nextRunDate");
                 }
             });
             return false;
@@ -420,9 +418,7 @@ class ApqTypeController extends ComponentController {
     prepareDataForUi(record) {
         record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
-        let dateTimeString = this.dateToFrmtDate(new Date());
-        dateTimeString = dateTimeString + " " + record.timeOfDayToRun;
-        record.timeOfDayToRunUi = this.frmtDateToDate(dateTimeString, true);
+        record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
     }
 }
 

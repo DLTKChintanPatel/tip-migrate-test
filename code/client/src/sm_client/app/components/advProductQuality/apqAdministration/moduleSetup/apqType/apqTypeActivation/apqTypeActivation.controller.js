@@ -1,4 +1,4 @@
-// LINT_TAG DE6403E4CB2C782ED7271DC11E9F8B1B1ECC453B57A1F6C0836904582E51DB85
+// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -9,16 +9,16 @@ class ApqTypeActivationController extends ApqTypeController {
         this.apqTypeActivationService = apqTypeActivationService;
         if (this.domain.timeOfDayWarn) {
             this.domain.timeOfDayWarn = false;
-            this.doFocus("timeOfDayToRun");
+            this.doFocus("nextRunDate");
         }
     }
 
     scheduleStatusChanged() {
         if (this.domain.currentSelectedRecord.scheduleAutomation == "M") {
-            this.domain.currentSelectedRecord.timeOfDayToRunUi = null;
+            this.domain.currentSelectedRecord.nextRunDate = null;
         } else {
-            this.domain.currentSelectedRecord.timeOfDayToRunUi = new Date();
-            this.domain.currentSelectedRecord.timeOfDayToRunUi.setHours(1, 0, 0, 0);
+            this.domain.currentSelectedRecord.nextRunDate = new Date();
+            this.domain.currentSelectedRecord.nextRunDate.setHours(1, 0, 0, 0);
         }
         this.dataModified();
     }
