@@ -1,4 +1,4 @@
-// LINT_TAG 35AD2FC9B8C9EB77228FA17DB390A1937F0D8A6B1CF62FF13CFA121450C6F806
+// LINT_TAG 38ED43443B57F89FF2DA6D77D5AA7806007A0059DDE424EF30CE69D3D31CF511
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4547,7 +4547,7 @@ class IpInspectController extends ComponentController {
                     this.doRecordChange();
                 } else {
                     this.domain.currentIpRecordIndex = 0;
-                    this.$state.go("app.ipinspect.ipinspectlist");
+                    this.navigateToListTab();
                 }
             }
         });

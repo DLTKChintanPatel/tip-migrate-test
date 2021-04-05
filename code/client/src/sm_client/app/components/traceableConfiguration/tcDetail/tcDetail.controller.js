@@ -1,4 +1,4 @@
-// LINT_TAG 745F7195AFCA8A2822CD1F238961ED873FEA3026BE38F2D61FD86E00664EE3E3
+// LINT_TAG 8CEE4C92EF7F155A9AFF7257E980F1CEADB3E298C5B33D7530D7B1A9D19546
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1078,20 +1078,37 @@ class TcDetailController extends TraceableConfigurationController {
                                             console.log(data.message);
                                         } else {
                                             if (data.itemMaster) {
-                                                let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-                                                let i = dataGrid.getRowIndexByKey(options.key );
-                                                dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
-                                                dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
-                                                dataGrid.cellValue( i, "traceByTraceCode", data.itemMaster.traceByTraceCode );
-                                                dataGrid.cellValue( i, "traceByLotCode", data.itemMaster.traceByLotCode );
-                                                dataGrid.cellValue( i, "traceByHeatCode", data.itemMaster.traceByHeatCode );
-                                                dataGrid.cellValue( i, "traceByDateCode", data.itemMaster.traceByDateCode );
-                                                dataGrid.cellValue( i, "traceBySerialNumber", data.itemMaster.traceBySerialNumber );
-                                                dataGrid.cellValue( i, "traceByWorkOrder", data.itemMaster.traceByWorkOrder );
-                                                dataGrid.cellValue( i, "traceByShelfLife", data.itemMaster.traceByShelfLife );
-                                                dataGrid.cellValue( i, "traceByUid", data.itemMaster.traceByUid );
-                                                dataGrid.cellValue( i, "traceByReceiverNumber", data.itemMaster.traceByReceiverNumber );
-                                                dataGrid.cellValue( i, "traceByInventoryItemNumber", data.itemMaster.traceByInventoryItemNumber );
+                                                options.data.partDesc = data.itemMaster.partDesc;
+                                                options.data.partCriticality = data.itemMaster.partCriticalityCode;
+                                                options.data.externallyManaged = data.itemMaster.externallyManaged;
+                                                options.data.traceByTraceCode = data.itemMaster.traceByTraceCode;
+                                                options.data.traceByLotCode = data.itemMaster.traceByLotCode;
+                                                options.data.traceByHeatCode = data.itemMaster.traceByHeatCode;
+                                                options.data.traceByDateCode = data.itemMaster.traceByDateCode;
+                                                options.data.traceBySerialNumber = data.itemMaster.traceBySerialNumber;
+                                                options.data.traceByWorkOrder = data.itemMaster.traceByWorkOrder;
+                                                options.data.traceByShelfLife = data.itemMaster.traceByShelfLife;
+                                                options.data.traceByUid = data.itemMaster.traceByUid;
+                                                options.data.traceByReceiverNumber = data.itemMaster.traceByReceiverNumber;
+                                                options.data.traceByInventoryItemNumber = data.itemMaster.traceByInventoryItemNumber;
+                                                options.data.tcmOverConsumptionValid = data.itemMaster.tcmOverConsumptionValid;
+                                                options.data.temperatureControlledItem = data.itemMaster.temperatureControlledItem;
+                                                options.data.suppressMatAllocToHost = data.itemMaster.suppressMatAllocToHost;
+                                                options.data.treatInventoryAsSingleItem = data.itemMaster.treatInventoryAsSingleItem;
+                                                // let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+                                                // let i = dataGrid.getRowIndexByKey(options.key );
+                                                // dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
+                                                // dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                                                // dataGrid.cellValue( i, "traceByTraceCode", data.itemMaster.traceByTraceCode );
+                                                // dataGrid.cellValue( i, "traceByLotCode", data.itemMaster.traceByLotCode );
+                                                // dataGrid.cellValue( i, "traceByHeatCode", data.itemMaster.traceByHeatCode );
+                                                // dataGrid.cellValue( i, "traceByDateCode", data.itemMaster.traceByDateCode );
+                                                // dataGrid.cellValue( i, "traceBySerialNumber", data.itemMaster.traceBySerialNumber );
+                                                // dataGrid.cellValue( i, "traceByWorkOrder", data.itemMaster.traceByWorkOrder );
+                                                // dataGrid.cellValue( i, "traceByShelfLife", data.itemMaster.traceByShelfLife );
+                                                // dataGrid.cellValue( i, "traceByUid", data.itemMaster.traceByUid );
+                                                // dataGrid.cellValue( i, "traceByReceiverNumber", data.itemMaster.traceByReceiverNumber );
+                                                // dataGrid.cellValue( i, "traceByInventoryItemNumber", data.itemMaster.traceByInventoryItemNumber );
                                             }
                                         }
                                     });
@@ -3220,28 +3237,34 @@ class TcDetailController extends TraceableConfigurationController {
                 }
 
                 let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                let data = dataGrid.getSelectedRowsData()[0];
                 let keys = gridGetSelectedRowKeys(this.tcLowerLevelGridContainer);
                 let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-                dataGrid.cellValue(rowIndex, "llPartNumber", selectedRows[0].partNumber);
+                // dataGrid.cellValue(rowIndex, "llPartNumber", selectedRows[0].partNumber);
 
-                this.currentLowerRecord.llPartNumber = selectedRows[0].partNumber;
-                this.currentLowerRecord.partDesc = selectedRows[0].partDesc;
-                this.currentLowerRecord.traceByTraceCode = selectedRows[0].traceByTraceCode;
-                this.currentLowerRecord.traceByLotCode = selectedRows[0].traceByLotCode;
-                this.currentLowerRecord.traceByHeatCode = selectedRows[0].traceByHeatCode;
-                this.currentLowerRecord.traceByDateCode = selectedRows[0].traceByDateCode;
-                this.currentLowerRecord.traceByReceiverNumber = selectedRows[0].traceByReceiverNumber;
-                this.currentLowerRecord.traceBySerialNumber = selectedRows[0].traceBySerialNumber;
-                this.currentLowerRecord.traceByWorkOrder = selectedRows[0].traceByWorkOrder;
-                this.currentLowerRecord.traceByShelfLife = selectedRows[0].traceByShelfLife;
-                this.currentLowerRecord.traceByUid = selectedRows[0].traceByUid;
-                this.currentLowerRecord.traceByInventoryItemNumber = selectedRows[0].traceByInventoryItemNumber;
-                this.currentLowerRecord.partCriticality = selectedRows[0].partCriticalityCode;
+                data.llPartNumber = selectedRows[0].partNumber;
+                data.partDesc = selectedRows[0].partDesc;
+                data.traceByTraceCode = selectedRows[0].traceByTraceCode;
+                data.traceByLotCode = selectedRows[0].traceByLotCode;
+                data.traceByHeatCode = selectedRows[0].traceByHeatCode;
+                data.traceByDateCode = selectedRows[0].traceByDateCode;
+                data.traceByReceiverNumber = selectedRows[0].traceByReceiverNumber;
+                data.traceBySerialNumber = selectedRows[0].traceBySerialNumber;
+                data.traceByWorkOrder = selectedRows[0].traceByWorkOrder;
+                data.traceByShelfLife = selectedRows[0].traceByShelfLife;
+                data.traceByUid = selectedRows[0].traceByUid;
+                data.traceByInventoryItemNumber = selectedRows[0].traceByInventoryItemNumber;
+                data.partCriticality = selectedRows[0].partCriticalityCode;
+                data.externallyManaged = selectedRows[0].externallyManaged;
+                data.tcmOverConsumptionValid = selectedRows[0].tcmOverConsumptionValid;
+                data.temperatureControlledItem = selectedRows[0].temperatureControlledItem;
+                data.suppressMatAllocToHost = selectedRows[0].suppressMatAllocToHost;
+                data.treatInventoryAsSingleItem = selectedRows[0].treatInventoryAsSingleItem;
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
                 this.lowerLevelPartNumberEditingStart = true;
 
-                this.getWorkOrderForPNSN(this.currentLowerRecord.llPartNumber, this.currentLowerRecord.llSerialNumber, rowIndex);
+                this.getWorkOrderForPNSN(data.llPartNumber, data.llSerialNumber, rowIndex);
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
                 this.newTcRecord.ulPartRevision = selectedRows[0].partRevision;

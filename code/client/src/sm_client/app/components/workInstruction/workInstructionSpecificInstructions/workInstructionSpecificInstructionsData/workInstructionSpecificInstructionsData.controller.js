@@ -1,4 +1,4 @@
-// LINT_TAG 162221D9F736F9536BFDF4636FC060B7F122B6615D90B4305B8207EF2B0B2054
+// LINT_TAG 7EC89180F4C46B3A44B85F708950FBB905ABE2772FC19A118CADA2F0899A2892
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -85,18 +85,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.setSpecificInstructionData();
         this.initializeCustomVariable();
         var self = this;
-        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event, arg) {
-            //$('#summernote').summernote('reset');
-            setTimeout(() => {
-                self.customDataCaptureView = [];
-                self.setSpecificInstructionData();
-            }, 50);
-            self.visibleAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
-            self.specificAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
-            // if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
-            //     self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-            //     angular.element('#generalWorkInstructionDataWarningModal').modal('show');
-            // }
+
+        $scope.$on(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED, () => {
+            this.loadSpecificInstructionData();
+        });
+
+        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', () => {
+            this.loadSpecificInstructionData();
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
@@ -130,6 +125,15 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
         this.recordAssetGroupsGridContainer = this.enums.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+    }
+
+    loadSpecificInstructionData() {
+        setTimeout(() => {
+            this.customDataCaptureView = [];
+            this.setSpecificInstructionData();
+        }, 50);
+        this.visibleAttachSettings.isViewOnly = !this.canEditOrDeleteSpecificInstruction();
+        this.specificAttachSettings.isViewOnly = !this.canEditOrDeleteSpecificInstruction();
     }
 
     getSummerNoteConfig() {
