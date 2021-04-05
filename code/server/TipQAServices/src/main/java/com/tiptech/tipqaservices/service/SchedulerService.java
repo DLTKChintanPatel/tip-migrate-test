@@ -109,7 +109,7 @@ public class SchedulerService {
         }
         Long currentTime = System.currentTimeMillis();
         //Due to some reason this function is getting called twice by spring hence it needs special handling to run only once
-        if((lastAuditRecordTime + 5) > currentTime) {
+        if((lastAuditRecordTime + 3500000) > currentTime) {
             return;
         }
         lastAuditRecordTime = currentTime;
