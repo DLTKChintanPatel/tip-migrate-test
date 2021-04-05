@@ -1,4 +1,4 @@
-// LINT_TAG 3ABA05BD9F7ABE078FA379295D49C7343CE24E5797FF7543FA703081023A7385
+// LINT_TAG 503C2DB8F2E9D29F3F79E8AFE7189CA313EBD65F92AB20AFBA85CC5F2A9E0304
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -112,6 +112,31 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.DUE_DATE, \n");
             sql.append("    APQ_RECORD.OWNER \n");
 
+            if (showTaskPlanningDetail) {
+                sql.append(", \n");
+                sql.append("    APQ_TASK_PLAN.TASK_CODE, \n");
+                sql.append("    APQ_TASK_PLAN.TASK_DESC, \n");
+                sql.append("    APQ_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_COMPLETED, \n");
+                sql.append("    APQ_TASK_PLAN.COMPLETED_BY, \n");
+                sql.append("    APQ_TASK_PLAN.REVISION AS TASK_PLAN_REVISION, \n");
+                sql.append("    APQ_TASK_PLAN.WHO_MODIFIED AS TASK_PLAN_WHO_MODIFIED, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_MODIFIED AS TASK_PLAN_DATE_MODIFIED, \n");
+                sql.append("    APQ_TASK_PLAN.ASSIGN_TO, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_ACTION_DUE, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_EXTENDED, \n");
+                sql.append("    APQ_TASK_PLAN.EXTENDED_BY, \n");
+                sql.append("    APQ_TASK_PLAN.NEXT_ESC_DATE AS TASK_PLAN_NEXT_ESC_DATE, \n");
+                sql.append("    APQ_TASK_PLAN.LAST_ESC_LOGINID AS TASK_PLAN_LAST_ESC_LOGINID, \n");
+                sql.append("    APQ_TASK_PLAN.TASK_SEQUENCE, \n");
+                sql.append("    APQ_TASK_PLAN.IS_HEADER, \n");
+                sql.append("    APQ_TASK_PLAN.PERCENT_COMPLETE, \n");
+                sql.append("    APQ_TASK_PLAN.SCHEDULED_START_DATE, \n");
+                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TASK_PLAN_RISK_ASSESSMENT_LEVEL, \n");
+                sql.append("    APQ_TASK_PLAN.DAYS_REQUIRED, \n");
+                sql.append("    APQ_TASK_PLAN.SCHEDULE_STATUS TASK_PLAN_SCHEDULE_STATUS \n");
+            }
+
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
             // Only selecting those records but no database changes for APQ_CUSTOM_DATA in Q_JOIN
@@ -135,6 +160,10 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            if (showTaskPlanningDetail) {
+                sql.append("LEFT JOIN APQ_TASK_PLAN APQ_TASK_PLAN ON (APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN \n");
+                sql.append("        AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT) \n");
+            }
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyApqsnCondition = apqsn != 0;
             if(getRecordWithOnlyApqsnCondition) {
@@ -213,7 +242,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new ApqListResultDTO(item, selects));
+                response.add(new ApqListResultDTO(item, selects, showTaskPlanningDetail));
             }
         }
         return response;
