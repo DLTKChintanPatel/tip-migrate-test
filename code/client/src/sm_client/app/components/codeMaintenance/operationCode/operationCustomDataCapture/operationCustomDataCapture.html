@@ -87,7 +87,7 @@
                                             gridcontainer= "element.timeLapseEventListGridConainer" 
                                             gridconfig= "element.timeLapseEventListGridConfig" 
                                             results= "element.attributes" 
-                                            gridcanedit= "true"
+                                            gridcanedit= "!vm.screenIsViewOnly"
                                             stategenericname= "element.timeLapseEventListGenericName"
                                             lang= "vm.vari[0]"
                                             savestate= "vm.saveGridConfigOkClick"
@@ -107,10 +107,10 @@
                                     </div>
                                     <div class = "col-md-3"></div>
                                     <div class = "col-mid-3">
-                                        <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                        <button class="btn" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                        <button class="btn" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                        <button class="btn" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                     </div>
                                     <div class='col-xs-12' >
                                         <tipgrid
@@ -319,7 +319,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                <input type="checkbox" ng-model="vm.clickedElement.isRequired" ng-change="vm.dataModified()"/> {{vm.vari[0].REQUIRED}}
+                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.clickedElement.isRequired" ng-change="vm.dataModified()"/> {{vm.vari[0].REQUIRED}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
