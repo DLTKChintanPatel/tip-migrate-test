@@ -338,6 +338,7 @@ whenever sqlerror exit sql.sqlcode
 @o191028a.sql
 @o191029a.sql
 @o191030a.sql
+@o191030b.sql
 @o191030c.sql
 @o191103a.sql
 @o191103b.sql
@@ -388,6 +389,7 @@ whenever sqlerror exit sql.sqlcode
 @o191230a.sql
 @o200107a.sql
 @o200107b.sql
+@o200107c.sql
 @o200108a.sql
 @o200109a.sql
 @o200109b.sql
@@ -407,9 +409,12 @@ whenever sqlerror exit sql.sqlcode
 @o200131a.sql
 @o200131b.sql
 @o200131c.sql
+@o200131d.sql
 @o200207a.sql
 @o200211a.sql
+@o200211b.sql
 @o200212a.sql
+@o200212b.sql
 @o200214a.sql
 @o200214b.sql
 @o200214c.sql
@@ -781,7 +786,12 @@ whenever sqlerror exit sql.sqlcode
 @o210303a.sql
 @o210303b.sql
 @o210303c.sql
+@o210316a.sql
 @o210323a.sql
+@o210329a.sql
+@o210330a.sql
+@o210331a.sql
+@o210405a.sql
 spool off
 SET FEEDBACK ON
 exit

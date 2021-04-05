@@ -115,6 +115,7 @@ public class GetItemMasterQueryResponseObject {
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
+    private String dfltLocationAccept;
     // ext
     private Long shelfLifeWarningDays;
     private Long shelfLifeDaysWip;
@@ -256,27 +257,28 @@ public class GetItemMasterQueryResponseObject {
         this.allowDupLlForAQty = (String)queryResult[86];
         this.allowDupLlForQty = (queryResult[87] != null) ? ((BigDecimal)queryResult[87]).longValue() : null;
         this.receivingOpportunityCount = (queryResult[88] != null) ? ((BigDecimal)queryResult[88]).longValue() : null;
+        this.dfltLocationAccept = (String)queryResult[89];
         //ext fields
-        this.shelfLifeWarningDays = (queryResult[89] != null) ? ((BigDecimal)queryResult[89]).longValue() : null;
-        this.shelfLifeDaysWip = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
-        this.temperatureControlledItem = (String)queryResult[91];
-        this.roomLifeMinutes = (queryResult[92] != null) ? ((BigDecimal)queryResult[92]).longValue() : null;
-        this.roomLifeWarningMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
-        this.minimumWarmupMinutes = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
-        this.requalificationLimit = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
-        this.cureType = (String)queryResult[96];
-        this.planningApprovalType = (String)queryResult[97];
-        this.manufacturingPlanRequired = (String)queryResult[98];
-        this.traceByInventoryItemNumber = (String)queryResult[99];
-        this.coolerLifeMinutes = (queryResult[100] != null) ? ((BigDecimal)queryResult[100]).longValue() : null;
-        this.coolerLifeWarningMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
-        this.tcmOverConsumptionVld = (String)queryResult[102];
-        this.sendBuyerMatOverConsNotif = (String)queryResult[103];
-        this.requireManufactureDate = (String)queryResult[104];
-        this.warnDaysPastManufacture = (queryResult[105] != null) ? ((BigDecimal)queryResult[105]).longValue() : null;
-        this.suppressMatAllocToHost = (String)queryResult[106];
-        this.lifeLimitDays = (queryResult[107] != null) ? ((BigDecimal)queryResult[107]).longValue() : 0;
-        this.treatInventoryAsSingleItem = (String)queryResult[108];
+        this.shelfLifeWarningDays = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
+        this.shelfLifeDaysWip = (queryResult[91] != null) ? ((BigDecimal)queryResult[91]).longValue() : null;
+        this.temperatureControlledItem = (String)queryResult[92];
+        this.roomLifeMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
+        this.roomLifeWarningMinutes = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
+        this.minimumWarmupMinutes = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
+        this.requalificationLimit = (queryResult[96] != null) ? ((BigDecimal)queryResult[96]).longValue() : null;
+        this.cureType = (String)queryResult[97];
+        this.planningApprovalType = (String)queryResult[98];
+        this.manufacturingPlanRequired = (String)queryResult[99];
+        this.traceByInventoryItemNumber = (String)queryResult[100];
+        this.coolerLifeMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
+        this.coolerLifeWarningMinutes = (queryResult[102] != null) ? ((BigDecimal)queryResult[102]).longValue() : null;
+        this.tcmOverConsumptionVld = (String)queryResult[103];
+        this.sendBuyerMatOverConsNotif = (String)queryResult[104];
+        this.requireManufactureDate = (String)queryResult[105];
+        this.warnDaysPastManufacture = (queryResult[106] != null) ? ((BigDecimal)queryResult[106]).longValue() : null;
+        this.suppressMatAllocToHost = (String)queryResult[107];
+        this.lifeLimitDays = (queryResult[108] != null) ? ((BigDecimal)queryResult[108]).longValue() : 0;
+        this.treatInventoryAsSingleItem = (String)queryResult[109];
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }
@@ -1039,6 +1041,14 @@ public class GetItemMasterQueryResponseObject {
 
     public void setReceivingOpportunityCount(Long receivingOpportunityCount) {
         this.receivingOpportunityCount = receivingOpportunityCount;
+    }
+
+    public String getDfltLocationAccept() {
+        return dfltLocationAccept;
+    }
+
+    public void setDfltLocationAccept(String dfltLocationAccept) {
+        this.dfltLocationAccept = dfltLocationAccept;
     }
 
     @Override
