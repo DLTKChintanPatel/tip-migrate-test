@@ -1,4 +1,4 @@
-// LINT_TAG 6E52FB541087C26D770703A833389524C180156F6931E6F82F53B4385ABC46EB
+// LINT_TAG D72A630CE85CA8DC90C21D653229EE4B5BF0C4D48C94B485DB2776703FE8042B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -27,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachResponseDTO;
@@ -209,6 +211,9 @@ public class AdvProductQualityService extends BaseDAO {
     @Autowired
     private ApqTaskPlanDAO apqTaskPlanDAO;
 
+    @Autowired
+    private DmTaskCodeDAO dmTaskCodeDAO;
+
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
 
@@ -229,7 +234,9 @@ public class AdvProductQualityService extends BaseDAO {
         List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
         List<String> apqTypesToEdit = allowDenyMap.get("APQTypesEdit");
 
-        List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions, maxplus);
+        List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(userInfo.getSuppliers(),
+                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions,
+                maxplus, request.getShowTaskPlanningDetail());
         if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -583,7 +590,7 @@ public class AdvProductQualityService extends BaseDAO {
                 ? new QueryOptionsDTO()
                 : queryService.processQuery("APQ", conditions);
         List<ApqListResultDTO> apqResultList = advProductQualityDAO.getApqList(session, null, null,
-                businessUnit, businessUnitList, null, qOptions, 1, apqRecord.getApqsn(), null);
+                businessUnit, businessUnitList, null, qOptions, 1, apqRecord.getApqsn(), null, false);
         ApqListResultDTO apqListRow = new ApqListResultDTO();
         if(apqResultList != null && !apqResultList.isEmpty()) {
             apqListRow = apqResultList.get(0);
@@ -1357,16 +1364,36 @@ public class AdvProductQualityService extends BaseDAO {
             planListToSave.add(headerTaskPlan);
         }
 
+        String processingStatus = "";
+        Date currentDate = dateUtils.getCurrentDBDate();
+
         for (ApqTaskPlan taskPlanToSave : planListToSave) {
+            GTaskCode taskCode = dmTaskCodeDAO.getDMTaskCode(businessUnitList, taskPlanToSave.getTaskCode(), "A");
+            if ("T".equals(taskCode.getAlwScheduleStatImpactApq())) {
+                if ("Late".equals(taskPlanToSave.getScheduleStatus()) && !"Red".equals(processingStatus)) {
+                    processingStatus = "Red";
+                } else if ("Pending".equals(taskPlanToSave.getScheduleStatus()) && isNullorEmpty(processingStatus)) {
+                    processingStatus = "Yellow";
+                }
+            }
+
             taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
             taskPlanToSave.setWhoModified(req.getLoginId());
-            taskPlanToSave.setDateModified(dateUtils.getCurrentDBDate());
+            taskPlanToSave.setDateModified(currentDate);
             apqTaskPlanDAO.saveOrUpdateApqTaskPlan(taskPlanToSave);
 
             // Send email on assignedTo
             if ("T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave, false);
             }
+        }
+
+        if (!isNullorEmpty(processingStatus) && !processingStatus.equals(apqRecord.getScheduleStatus())) {
+            apqRecord.setScheduleStatus(processingStatus);
+            apqRecord.setWhoModified(req.getLoginId());
+            apqRecord.setDateModified(currentDate);
+            apqRecord.setRevision(apqRecord.getRevision() + 1);
+            advProductQualityDAO.updateApqRecord(apqRecord);
         }
 
         response.setApqTaskPlanList(responseTaskPlanList);
