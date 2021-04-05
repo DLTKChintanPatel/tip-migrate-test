@@ -1,4 +1,4 @@
-// LINT_TAG 6C7CDB2092EAF2403ACE9E6A3EC54D6166933C82C20B26EF00E36FF64CBEE2E6
+// LINT_TAG 7F900DB0A1DE7AA93910244E0319A4EE4C162E1A74B49FEB23059615AA5F2E6E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -94,7 +94,7 @@ class OperationFindFormController extends ComponentController {
             this.findForm.appliesToTc = lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : false;
             this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
             this.findForm.appliesToMfg = lookupParams.appliesTo.indexOf("APPLIES_TO_MFG") != -1 ? true : undefined;
-        } else if (!lookupParams.unsetAll) {
+        } else if (!lookupParams.unsetAll && lookupParams.disableAllAppliesToFields != 'T') {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = false;
             this.findForm.appliesToRouting = false;

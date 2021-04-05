@@ -1,4 +1,4 @@
-// LINT_TAG BFB0F560AE13A1E4D8CC62F3CAE554F9477E127B192F97A694B4BBD602B66A56
+// LINT_TAG EE7A685701C26D899C250B0165A516011918525C2EDC20ECB8D39283442C77EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -38,7 +38,6 @@ class AppController extends ComponentController {
         context = this;
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
-
         this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);
             switch (selectedModule) {
@@ -242,6 +241,7 @@ class AppController extends ComponentController {
                 this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
+                this.tabWorkFlow = this.userData.moduleId;
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
@@ -1293,6 +1293,12 @@ class AppController extends ComponentController {
         return;
     }
 
+    launchNewTab() {
+        window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
+        var url = this.$state.href('app.transfer');
+        window.open(url, '_blank');
+    }
+
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
         this.$state.go("app.dashboard");
@@ -1336,6 +1342,7 @@ class AppController extends ComponentController {
                 this.dataService.getUser().setUserData(result.data);
                 this.openedModules = [];
                 this.userData = this.dataService.getUser().getUserData();
+                this.tabWorkFlow = this.userData.moduleId;
                 this.openItemsArray = [];
                 if (this.userData.samlUser === true) {
                     window.localStorage.setItem('ssoapproverlogin', true);
