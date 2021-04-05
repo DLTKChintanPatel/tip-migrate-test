@@ -1,4 +1,4 @@
-// LINT_TAG 2FFB567E74F0C970B61BFC51FAFD4FA5FD60F51E151482E6209D6DE809BC5BE0
+// LINT_TAG F0DECC1E7C42D7181CE7FD32CFDF8588DC7ADD18731D57168708538B798A1397
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -3258,6 +3258,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" AND ROUTE_REV <= :routeRev \n ");
         sb.append(" AND R_STATUS = 'A' \n ");
         sb.append(" GROUP BY GROUP_ID) \n ");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) \n ");
 
         String sql = sb.toString();
         logger.debug(sql);
