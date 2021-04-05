@@ -1,4 +1,4 @@
-// LINT_TAG 1768F28B48265FB45A0B8C14E481EF172F555919B0CC25C4CEF3E4F446CAD6E8
+// LINT_TAG CCA0035C3D9268ADCA430F84B3AC5EE8FDDD480F77AB8F635A8039C77CFEBF46
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -92,7 +92,7 @@ class NcApprovalsController extends NonconformanceController {
             this.getDefaultContacts();
         }
 
-        if (!this.canEditThisRecord(this.ncRecord)) {
+        if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
             this.setScreenViewOnly(false);
         }
 

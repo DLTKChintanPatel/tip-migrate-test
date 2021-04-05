@@ -1,4 +1,4 @@
-// LINT_TAG 3382BC488D0A48422AF13E261C103321651A0FF9DB54F7823B3353B1EAC14C89
+// LINT_TAG 3DC5F5388AD31D26DF7569BBE15B81AF495677A614654477FBFFA645CA81542D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1123,7 +1123,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                 }
 
-                if (!this.canEditThisRecord(this.ncRecord)) {
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
                 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E4AD91733C7A3FFA2755D5DC84D3210987025DAB497216B2469016E71E8AB13A
+// LINT_TAG A64003C4782BFF18FEA2EBCFBFF8611C3C01F5307A608A17D77E2ABFDA82AABC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2839,8 +2839,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 }
 
-                if (!this.canEditThisRecord(this.ncRecord)) {
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
+                    this.canEditThisStatus = false;
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {

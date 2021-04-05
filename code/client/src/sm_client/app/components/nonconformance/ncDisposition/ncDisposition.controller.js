@@ -1,4 +1,4 @@
-// LINT_TAG F65A87ED679D9C96C2C764D3555ED60B11BF050F4358C0F76F0AE13E6EDC4BEC
+// LINT_TAG 1D9A8BDE43703F81C80F218D3403BB3DB7AA6AC12CE4099322A31581E4FCDA96
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3538,7 +3538,7 @@ class ncDispositionController extends NonconformanceController {
                 }
                 self.enableDisableFields();
 
-                if (!this.canEditThisRecord(this.ncRecord)) {
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
                 }
 

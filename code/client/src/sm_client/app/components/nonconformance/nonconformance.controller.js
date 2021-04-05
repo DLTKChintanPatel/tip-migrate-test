@@ -1,4 +1,4 @@
-// LINT_TAG 73D4F306F81481933F0DBD0DF3D7F56810C0CEF7772FDFFADDACE160D589DEC6
+// LINT_TAG 2BF9B0A5F5E2F9250AB89A4523682A73B6F1361ED466DDAE1C060C773F001C72
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -117,7 +117,8 @@ class NonconformanceController extends ComponentController {
     }
 
     getUserHasEditAccess(thisScope) {
-        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E');
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
+            && !thisScope.isShopFloorNcViewOnly();
     }
 
     getUserHasViewAccess(thisScope) {
@@ -686,6 +687,9 @@ class NonconformanceController extends ComponentController {
         if ((this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.ncData && this.domain.ncData.ncTypeObject && this.domain.ncData.ncTypeObject.alwRvrsFromCls !== 'T')) && row.ncStatus === 'CLS') {
             return false;
         }
+        if (this.isShopFloorNcViewOnly()) {
+            return false;
+        }
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCL' &&
             !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
@@ -1235,13 +1239,16 @@ class NonconformanceController extends ComponentController {
     }
 
     isProcessEnabled() {
-        if (this.domain.isNcUpdating) {
+        if (this.domain.isNcUpdating || this.isShopFloorNcViewOnly()) {
             return false;
         }
         return this.domain.getProcessEnabled();
     }
 
     isReassignEnabled() {
+        if (this.isShopFloorNcViewOnly()) {
+            return false;
+        }
         return this.domain.getReassignEnabled();
     }
 
@@ -4586,6 +4593,10 @@ class NonconformanceController extends ComponentController {
             }, 0);
         }
         return deferred.promise;
+    }
+
+    isShopFloorNcViewOnly() {
+        return this.domain.isShopFloorNc && lodash.get(this, 'userData.menuAccessMap.SFEfrmSfeProcess822.accessType', 'V') !== 'E';
     }
 }
 
