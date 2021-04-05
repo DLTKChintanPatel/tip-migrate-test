@@ -3922,6 +3922,13 @@ div[dx-chart] {
   color: $tipweb-normal-clr !important;
 }
 
+.tip-orange-background-dropdown{
+  background-color: $tipweb-orange-clr !important;
+  border-bottom: 1px solid $tipweb-orange-clr !important;
+  border-top: 1px solid $tipweb-orange-clr !important;
+  color: black !important;
+}
+
 .tip-required-traceability-blue-background{
   background-color: $tipweb-required-traceability-blue !important;
 }

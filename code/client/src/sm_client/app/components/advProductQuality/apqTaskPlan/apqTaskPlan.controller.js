@@ -1,4 +1,4 @@
-// LINT_TAG A34E1A3B9C0E637E313321A7D0995DDC45572DAC7FE794B1272462E5547452BA
+// LINT_TAG 5DDA6F2C248B4FF9C1F7B49887A5BE44770801BF8A55962683BF7094199730E7
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -26,16 +26,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.taskPlanTemplateUpperGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
         this.taskPlanTemplateLowerGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
 
-        this.activate();
+        this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             if (self.isModified) {
                 self.saveTaskPlans().then( () => {
                     self.isModified = false;
-                    self.activate();
+                    self.activate(true);
                 });
             } else {
-                self.activate();
+                self.activate(true);
             }
         } );
 
@@ -61,7 +61,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         });
     }
 
-    activate() {
+    activate(loadGridData) {
         this.apqRecord = this.domain.getApqRecord();
         this.apqTaskCodeList = [];
         this.taskPlanTemplateUpper = [];
@@ -102,7 +102,12 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
         this.getApqTaskCodeList();
         this.initAttachmentBars();
-        this.loadApqTaskPlanGrid();
+        if (loadGridData) {
+            this.loadApqTaskPlanGrid();
+        } else {
+            this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData;
+            this.apqTaskPlanGridData = this.filter('orderBy')(this.domain.apqTaskPlanGridData, 'taskSequence');
+        }
     }
 
     getApqTaskPlanGridConfig ( self ) {
@@ -699,7 +704,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 "tpsn":                  0,
                 "revision":              0,
                 "taskId":                1,
-                "escsn":                 1
+                "escsn":                 1,
+                "scheduleStatus":        ""
             };
 
             nullFields.forEach(field => {
@@ -821,7 +827,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     navBackToApqProcessing() {
-        this.$state.go('app.advproductquality.apqprocessing');
+        this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
+            this.$state.go('app.advproductquality.apqprocessing');
+        });
     }
 
     initDragging ( $gridElement, self ) {
@@ -893,6 +901,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                     this.apqTaskPlanGridData = this.filter('orderBy')(this.apqTaskPlanGridData, 'taskSequence');
+                    this.domain.apqTaskPlanGridData = this.apqTaskPlanGridData;
                 }
             } );
     }
