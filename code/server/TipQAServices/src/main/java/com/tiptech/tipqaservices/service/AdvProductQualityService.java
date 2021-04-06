@@ -1,4 +1,4 @@
-// LINT_TAG 5549C92CC0F590E1AC22DAF7681CF0B9173C704528C79EB76BFE2585CBF2E15A
+// LINT_TAG E60DB180C7FE2E0D954CBBF9E3F2083BBC0542216CE1D7D1E928579B5ADEEAE2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1495,7 +1495,7 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    private void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan headerTaskPlan) {
+    public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan headerTaskPlan) {
         if (isNull(taskPlanFromReq.getDateActionDue())) {
             taskPlanFromReq.setScheduleStatus("");
         } else if (!isNull(taskPlanFromReq.getDateCompleted())) {

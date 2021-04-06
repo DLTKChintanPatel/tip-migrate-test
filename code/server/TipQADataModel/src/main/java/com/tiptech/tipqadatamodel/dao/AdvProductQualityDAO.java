@@ -1,4 +1,4 @@
-// LINT_TAG 503C2DB8F2E9D29F3F79E8AFE7189CA313EBD65F92AB20AFBA85CC5F2A9E0304
+// LINT_TAG 559F33A9FBB5869910452D6A6578F3CE67546D6A33D147DC62C298797DF9FC3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -782,5 +782,26 @@ public class AdvProductQualityDAO extends BaseDAO {
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
+    }
+
+    public List<ApqRecord> getApqRecordsForScheduleStatusUpdate(Date date) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT ar.* \n");
+        sql.append(" FROM \n");
+        sql.append(" 	APQ_RECORD ar \n");
+        sql.append(" LEFT JOIN APQ_TYPE_HIST ath ON \n");
+        sql.append(" 	ath.TYPE = ar.APQ_TYPE \n");
+        sql.append(" 	AND ath.TYPE_REV = ar.TYPE_REV \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	ath.SCHEDULE_AUTOMATION = 'A' \n");
+        sql.append(" 	AND ath.NEXT_RUN_DATE <= :date \n");
+        sql.append(" 	AND ar.APQ_STATUS = 'WP' \n");
+        sql.append(" 	AND ar.SCHEDULE_STATUS != 'Suspended' \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ApqRecord.class);
+        query.setParameter("date", date);
+        List<ApqRecord> apqRecordList = query.list();
+        return apqRecordList;
     }
 }
