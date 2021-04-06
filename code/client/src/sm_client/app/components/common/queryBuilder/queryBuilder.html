@@ -56,7 +56,7 @@
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-3': element.width == null}" ng-repeat="element in vm.quickFindView">
                         <tipqaui element="element" lang="vm.lang"></tipqaui>
                     </div>
-                    <div class="col-xs-2" ng-if="vm.qbContext.addCol.showLine.display || vm.qbContext.addCol.showTrace.display || vm.qbContext.addCol.limitToLevelOne.display">
+                    <div class="col-xs-2">
                         <div style="display:inline-block" ng-if="vm.qbContext.addCol.showLine.display">
                             <input id="cb1" type="checkbox" ng-model="vm.qbContext.addCol.showLine.val" ng-change="vm.showLineClick()" />
                             <label for="cb1">{{vm.lang[vm.qbContext.addCol.showLine.display]}}</label>
@@ -69,9 +69,7 @@
                             <input id="cb3" type="checkbox" ng-model="vm.qbContext.addCol.limitToLevelOne.val"/>
                             <label for="cb3">{{vm.lang[vm.qbContext.addCol.limitToLevelOne.display]}}</label>
                         </div>
-                    </div>
-                    <div class="col-xs-3" ng-if="vm.qbContext.addCol.showTaskPlanningDetail.display">
-                        <div style="display:inline-block">
+                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.showTaskPlanningDetail.display">
                             <input type="checkbox" ng-model="vm.qbContext.addCol.showTaskPlanningDetail.val"/>
                             <label>{{vm.lang[vm.qbContext.addCol.showTaskPlanningDetail.label]}}</label>
                         </div>
