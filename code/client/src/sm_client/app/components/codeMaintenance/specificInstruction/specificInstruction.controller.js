@@ -1,4 +1,4 @@
-// LINT_TAG E9B607D4666C62FDB29F1535CFDA808968074C919E2B0DC30B9817CFA6A5D652
+// LINT_TAG A2753FFC38E0A1A04ADC9A32C4D7D80D03BC0FEFA1E298E538A76672249FCCD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,9 +32,11 @@ class SpecificInstructionController extends ComponentController {
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.domain.accessType =
-            ((!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType != "E") &&
-             (!this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 || this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType != 'E')) ? 'V' : 'E';
+
+        let currentAccessVariable = this.userData.moduleId === 'SFE'
+            ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 : this.userData.menuAccessMap.SNfrmSnSpecInstruct218;// Needs to be checked when iFrame module is implemented
+
+        this.domain.accessType = currentAccessVariable && currentAccessVariable.accessType === "E" ? 'E' : 'V';
 
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
