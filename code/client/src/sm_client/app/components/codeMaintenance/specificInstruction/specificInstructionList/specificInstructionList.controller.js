@@ -365,7 +365,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
         }
         if (this.isInMfgPlanSpecificInstruction() && this.domain.selectedStep && this.domain.selectedStep.operationCode &&
-            this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
+            this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'T') {
             this.getSpectInstForPlanZero();
         } else if (this.domain.syncSpecificInstructionSelection) {
             this.selectSpecificInstBasedOnOperationStepGridRecord();
