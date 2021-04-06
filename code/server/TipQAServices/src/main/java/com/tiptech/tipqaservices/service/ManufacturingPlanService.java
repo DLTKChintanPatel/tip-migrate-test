@@ -1309,6 +1309,8 @@ public class ManufacturingPlanService {
             latestPlan.setDateModified(dateUtils.getCurrentDBDate());
             latestPlan.setWhoModified(userInfo.getLoginId());
             latestPlan.setgManufacturingPlanPk(0);
+            latestPlan.setChangeCommentsMtsn(0);
+            latestPlan.setChangeCommentsAttachmentGrp(0);
             
             GManufacturingPlanAudit audit = new GManufacturingPlanAudit();
             saveObjectList.add(latestPlan);
