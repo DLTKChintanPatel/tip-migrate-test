@@ -1,4 +1,4 @@
-// LINT_TAG 6762BEBBDD6F965A07920883520F1B00813B65BE071C6950D7A42613FDC71E9A
+// LINT_TAG 4268D9B38E5D22A7C16C5C79E6B605C0C3658A2E184E6D858840891E2FAF2612
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2664,6 +2664,7 @@ public class ManufacturingPlanService {
                             for(SnSpecInstructions instruction : instructionList) {
                                 manufacturingPlanDAO.revertGInstruction(
                                         instruction.getSpecInstSn(),
+                                        changeEventNum,
                                         request.getBusinessUnit(),
                                         session);
                             }

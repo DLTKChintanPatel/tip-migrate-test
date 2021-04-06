@@ -161,10 +161,10 @@ public class DispositionCodesDAO {
         return defectCodeForNc;
     }
 
-    public GDispCodes getDisposition(String disCode, String businessUnit) {
+    public GDispCodes getActiveDisposition(String disCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.in("disCode", disCode));
         cr.add(Restrictions.eq("RStatus", "A"));
         GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();

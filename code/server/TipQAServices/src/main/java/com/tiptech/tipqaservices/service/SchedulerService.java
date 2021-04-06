@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
+import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -44,7 +45,6 @@ import org.springframework.stereotype.Service;
  * @author prashant
  */
 @Service(value = "SchedulerService")
-@Scope("singleton")
 @EnableScheduling
 public class SchedulerService {
 
@@ -84,6 +84,11 @@ public class SchedulerService {
     @Autowired
     private NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    private LicenseDAO licenseDao;
+
+    private static Long lastAuditRecordTime = 0L;
+
     // ToDo: We'll probably want to make the schedule run time configurable
     //  for customers, and give them a way of disabling it altogether
     //  Set a 10 min cycle time for now
@@ -93,6 +98,25 @@ public class SchedulerService {
         if (ConnectionStats.USED_DATABASE != null) {
             scheduleOverdueJobs();
             LOGGER.debug("scheduleDashboard run Server.DateTime: " + new Date(Calendar.getInstance().getTimeInMillis()));
+        }
+    }
+
+    //Run evey hour
+    @Scheduled(cron = "0 0 * * * *")
+    public synchronized void recordHourlyCount() {
+        if(lastAuditRecordTime == null) {
+            lastAuditRecordTime = 0L;
+        }
+        Long currentTime = System.currentTimeMillis();
+        //Due to some reason this function is getting called twice by spring hence it needs special handling to run only once
+        if((lastAuditRecordTime + 3500000) > currentTime) {
+            return;
+        }
+        lastAuditRecordTime = currentTime;
+        LOGGER.info("Recording hourly user count.");
+        boolean recorded = licenseDao.recordHourlyCount();
+        if (!recorded) {
+            LOGGER.error("Error in saving hourly user count.");
         }
     }
 

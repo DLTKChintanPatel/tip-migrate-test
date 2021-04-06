@@ -1,4 +1,4 @@
-// LINT_TAG F74496317D25EBCFF0C71E66F108FF5F2FE5A57ECEBA6714972D3A8EFA1711C0
+// LINT_TAG B086C3CEA85E8C6E6B1BDA79E59AFBEE6ACD304ADCB9FAF1349566E76C1D0C62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4103,11 +4103,16 @@ public class ShopFloorService {
        return response;
    }
     
-   public SuccessDTO deleteSpecificInstructionData(DeleteSpecificInstructionRequestDTO req){
+   public SuccessDTO deleteSpecificInstructionData(DeleteSpecificInstructionRequestDTO req) throws Exception {
        SuccessDTO response = new SuccessDTO();
        SnSpecInstructions instructions = req.getSpecInstructions();
        instructions.setRStatus("I");
-       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false, null);
+       SaveSpecificInstructionRequestDTO saveReq = new SaveSpecificInstructionRequestDTO();
+       saveReq.setSnSpecificInstruction(instructions);
+       saveReq.setIsSpecificInstructionDetailUpdated(true);
+       saveReq.setIsFromManufacturingPlan(false);
+       saveReq.setIsSpecificInstructionCommentUpdated(false);
+       saveOrUpdateSpecificInstruction(saveReq);
        return response;
    }
    

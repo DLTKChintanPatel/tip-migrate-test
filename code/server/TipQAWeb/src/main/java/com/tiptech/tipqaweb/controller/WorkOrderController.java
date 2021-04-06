@@ -1,4 +1,4 @@
-// LINT_TAG C29A42C1FBEEA45BD9C4F9842ACCB2F1BDB88A7A1F8E0C016601105C7A6FDABB
+// LINT_TAG 9B1F96FCFD62C6F760C543AD86C3C1918281B8E7236BC87709C9008B2549F576
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
@@ -773,6 +775,21 @@ public class WorkOrderController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new GworkOrderOperationStepListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "wo/getWorkOrderAssociatedPlan", method = RequestMethod.PUT)
+    public WorkOrderAssociatedPlanResponseDTO getWorkOrderAssociatedPlan(@RequestBody WorkOrderAssociatedPlanRequestDTO req) {
+        WorkOrderAssociatedPlanResponseDTO response = new WorkOrderAssociatedPlanResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.getWorkOrderAssociatedPlan(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderAssociatedPlanResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;

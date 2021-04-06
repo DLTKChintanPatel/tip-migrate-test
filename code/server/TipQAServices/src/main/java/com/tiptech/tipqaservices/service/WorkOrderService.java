@@ -1,4 +1,4 @@
-// LINT_TAG 6375519209AAD3DD7DE3F30C47A77B30462E360E018EDF76CDA18BC567D101D4
+// LINT_TAG 57E8B839166F74A248EF60CB02F8A5942580EE570918853F897D8A3FE7F7ED1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,8 @@ import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1148,6 +1150,9 @@ public class WorkOrderService {
             if(workOrder != null) {
                 response.setFracasIdentifier(workOrder.getFracasIdentifier());
             }
+
+            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(req.getPartNumber(), businessUnitList);
+            response.setManufacturingPlanRequired(gItemMasterExt.getManufacturingPlanRequired());
         }
         return response;
     }
@@ -2264,5 +2269,22 @@ public class WorkOrderService {
             specInstructionsDTOList.add(specInstruction);
         }
         return specInstructionsDTOList;
+    }
+
+    public WorkOrderAssociatedPlanResponseDTO getWorkOrderAssociatedPlan(WorkOrderAssociatedPlanRequestDTO req) {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<WorkOrderManufacturingDTO> woPlanList = workOrderDAO.getWorkOrderManufacturing(
+                req.getPartNumber(),
+                req.getPartRevision(),
+                req.getAlternate(),
+                req.getMrpRouteRev(),
+                businessUnits
+        );
+
+        WorkOrderAssociatedPlanResponseDTO response = new WorkOrderAssociatedPlanResponseDTO();
+        if (woPlanList != null && !woPlanList.isEmpty()) {
+            response.setMfgPlan(woPlanList.get(0));
+        }
+        return response;
     }
 }

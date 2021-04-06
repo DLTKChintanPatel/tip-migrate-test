@@ -42,6 +42,9 @@ public class NonconformanceDispositionManagerService {
     
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     public List<NonconformanceDispositionManagerDTO> getDispositionManagerData(NonconformanceGetRequestDTO aRequest) throws Exception {
         if (isNull(aRequest)){
@@ -125,7 +128,8 @@ public class NonconformanceDispositionManagerService {
                 (fetchedDispositionManager == null || isNullorEmpty(fetchedDispositionManager.getDisposition()) ||
                 (!isNullorEmpty(fetchedDispositionManager.getDisposition())) &&
                         !aRequest.getDisposition().equals(fetchedDispositionManager.getDisposition()))) {
-            GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(aRequest.getDisposition(), businessUnit);
+            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+            GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(aRequest.getDisposition(), businessUnitList);
             if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain())) {
                 List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(aRequest.getLoginId(), businessUnit);
                 NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);

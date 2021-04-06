@@ -1,4 +1,4 @@
-// LINT_TAG BBF0FB182C3DB33A420C123B7D395A44909AD02F1C2ACB19C2CFBDEBF4B21D10
+// LINT_TAG 15B591A9E94D7F05955603C0C93A45892B328FCE6C80FE6B430E305D80CA532B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6128,5 +6128,14 @@ public class NonconformanceDAO extends BaseDAO {
                 riSerialsDAO.saveSISerials(session, riSerial);
             }
         }
+    }
+
+    public List<Nonconform> getLinkedNcRecordList(String businessUnit, String modLinkFrom, Long modLinkSn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modLinkFrom", modLinkFrom));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modLinkSn", modLinkSn));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "ncStatus", "VD"));
+        return queryList(Nonconform.class, conditions);
     }
 }

@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
+import com.tiptech.tipqadatamodel.domain.GAuditHourlyCnt;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -105,7 +106,19 @@ public class LicenseDAO extends BaseDAO {
         List<GAudit> gAudits = cr.list();
         
         return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
-    }    
+    }
+
+    public boolean recordHourlyCount() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAudit.class);
+        List<GAudit> gAudits = cr.list();
+        GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
+        hourlyCount.setDateHour(dateUtils.getCurrentDBDate());
+        hourlyCount.setUserCount(new Long(gAudits.size()));
+        hourlyCount.setBusinessUnit("!!!");
+        session.save(hourlyCount);
+        return true;
+    }
 
     public int getUserCount(String moduleId) {
         Session session = sessionFactory.getCurrentSession();
