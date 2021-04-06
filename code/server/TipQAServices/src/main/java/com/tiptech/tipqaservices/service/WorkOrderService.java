@@ -1,4 +1,4 @@
-// LINT_TAG EBD030855F8BB8E60FA64E617A761DFE284D9B4A6CD2CC45D57E3FD5FD0B71BD
+// LINT_TAG 6375519209AAD3DD7DE3F30C47A77B30462E360E018EDF76CDA18BC567D101D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -72,6 +73,10 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -132,6 +137,7 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
+import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
@@ -291,6 +297,12 @@ public class WorkOrderService {
 
     @Autowired
     private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
+
+    @Autowired
+    private SnSetupDAO snSetUpDAO;
+
+    @Autowired
+    private TraceableConfigurationListService traceableConfigurationListService;
 
     private static final String TRUE_FLAG = "T";
 
@@ -763,8 +775,8 @@ public class WorkOrderService {
         workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
         workOrderNew.setDateModifiedRouting(now);
         workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision()+1L);
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
         if(request.isIsNew()) {
-            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
             //check for duplicate WO
             if(!isNull(workOrder)) {
                 response.setMessage("DUPLICATE_WORK_ORDER");
@@ -859,6 +871,11 @@ public class WorkOrderService {
 
                 List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
                 response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
+
+                TcBOMResponseDTO defaultBomCreateResponse = createWobomFromDefaultBom(workOrderNew, businessUnits);
+                if (isNullorEmpty(response.getMessage())) {
+                    response.setMessage(defaultBomCreateResponse.getMessage());
+                }
             }
         } else {
             //Update Work Order
@@ -925,7 +942,69 @@ public class WorkOrderService {
 
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
             response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
+
+            TcBOMResponseDTO defaultBomCreateResponse = handleBomCreationForWoUpdate(workOrderNew, workOrder, businessUnits);
+            if (isNullorEmpty(response.getMessage())) {
+                response.setMessage(defaultBomCreateResponse.getMessage());
+            }
         }
+    }
+
+    private TcBOMResponseDTO handleBomCreationForWoUpdate(GWorkOrders workOrderNew, GWorkOrders workOrder, List<String> businessUnits) throws SQLException, Exception {
+        TcBOMResponseDTO defaultBomCreateResponse = new TcBOMResponseDTO();
+        // check if Work Order part Number or Part Revision has been updated
+        if (workOrderNew.getPartNumber().equals(workOrder.getPartNumber()) && workOrderNew.getPartRevision().equals(workOrder.getPartRevision())) {
+            return defaultBomCreateResponse;
+        }
+
+        TcBOMUpperQueryRequestDTO tcBOMUpperQueryRequestDTO = new TcBOMUpperQueryRequestDTO();
+        tcBOMUpperQueryRequestDTO.setUlWorkOrder(workOrder.getWorkOrder());
+        tcBOMUpperQueryRequestDTO.setBusinessUnit(workOrder.getBusinessUnit());
+        tcBOMUpperQueryRequestDTO.setActive(true);
+        TcBOMUpperResponseDTO tcBOMUpperResponseDTO = traceableConfigurationListService.getTraceableBOMUpperList(tcBOMUpperQueryRequestDTO);
+
+        // check if BOM was applied for this Work Order previously and if not, apply default BOM
+        if (tcBOMUpperResponseDTO.getSnBOMUpperList().size() == 0) {
+            defaultBomCreateResponse = createWobomFromDefaultBom(workOrderNew, businessUnits);
+        }
+        return defaultBomCreateResponse;
+    }
+
+    private TcBOMResponseDTO createWobomFromDefaultBom(GWorkOrders workOrder, List<String> buList) throws SQLException, Exception {
+        TcBOMResponseDTO response = new TcBOMResponseDTO();
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
+        String defaultWo = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
+        SnBomUpper upper = itemDAO.getsnBomUpperLevel(workOrder.getPartNumber(), defaultWo, workOrder.getPartRevision(), buList);
+
+        if (upper == null) {
+            return response;
+        }
+
+        TcBOMRequestDTO currentBomReq = traceableConfigurationListService.buildTcBOMRequestDTO(upper);
+        TcBOMResponseDTO currentBom = traceableConfigurationListService.getTraceableBOM(currentBomReq);
+        long mtsn = upper.getUlBomMtsn() != null? upper.getUlBomMtsn(): 0L;
+        MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", mtsn, workOrder.getBusinessUnit());
+        MemoResponseDTO memo = memoService.getMemoText(memoReq, workOrder.getBusinessUnit());
+
+        TcBOMUpdateRequestDTO req = new TcBOMUpdateRequestDTO();
+        req.setOrignalRecord(currentBom.getUpperLevel());
+        req.setCopyUlsn(upper.getUlsn());
+        req.setUpper(upper);
+        // Making the BOM current WO specific WOBOM
+        req.getUpper().setWorkOrder(workOrder.getWorkOrder());
+        req.setLowerList(currentBom.getLowerLevels());
+        req.setBusinessUnit(workOrder.getBusinessUnit());
+        if (!isNullorEmpty(memo.getMemoHtml())) {
+            req.setUlMemoTextEdited(true);
+            req.setUlMemoText(memo.getMemoHtml());
+        } else {
+            req.setUlMemoTextEdited(false);
+        }
+        req.setIsNew(true);
+        req.setFromWo(true);
+        response = traceableConfigurationListService.updateTraceableBOM(req);
+
+        return response;
     }
     
     public void IntegrateRoutingWithWo(GWorkOrders workOrderNew, Long planNumber, Long planRevision, String alternate, boolean mfgPlanSpecific) throws SQLException {

@@ -1,4 +1,4 @@
-// LINT_TAG A358CA5AD25DC27C0DAAE5FE7EB248304AFE2963103F371E84BA2FCBC56BE08C
+// LINT_TAG 7B75382017E13CC3F4FF09FC76A9C4E614EEECB64D5B4AC79B8E3D4E10906788
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1544,7 +1544,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
     }
 
-    public BaseDTO revertGInstruction(Long specInstSn, String businessUnit, Session session) throws Exception{
+    public BaseDTO revertGInstruction(Long specInstSn, long changeEventNum, String businessUnit, Session session) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -1552,14 +1552,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
-        SnSpecInstructions snSpecInstructionRecord = querySingle(session, SnSpecInstructions.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.EQ, "changeEventNum", changeEventNum));
+        List<SnSpecInstructions> snSpecInstructionRecordList = queryList(SnSpecInstructions.class, conditions, session);
 
-        if(!isNull(snSpecInstructionRecord)) {
-            session.delete(snSpecInstructionRecord);
-
-//            snSpecInstructionRecord.setRStatus("I");
-//            session.update(snSpecInstructionRecord);
-
+        if(!isNull(snSpecInstructionRecordList)) {
+            for (SnSpecInstructions snSpecInstructionRecord : snSpecInstructionRecordList) {
+                SnSpecInstructionsExt ext = snSpecInstDAO.getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(),
+                        snSpecInstructionRecord.getSpecInstRev(),
+                        snSpecInstructionRecord.getBusinessUnit(),
+                        session);
+                session.delete(snSpecInstructionRecord);
+                session.delete(ext);
+            }
+            // After delete all the revision related to current change event, all the previous revision are left
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
             Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
@@ -1582,17 +1587,18 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 copyProperties(oldSnSpecInstructionRecord, newSnSpecInstructionRecord);
                 newSnSpecInstructionRecord.setSnSpecInstructionsPk(0L);
                 newSnSpecInstructionRecord.setRStatus("A");
-                newSnSpecInstructionRecord.setChangeEventNum(oldSnSpecInstructionRecord.getChangeEventNum() - 1);
-                newSnSpecInstructionRecord.setSpecInstRev(snSpecInstructionRecord.getSpecInstRev() + 1);
+                newSnSpecInstructionRecord.setChangeEventNum(changeEventNum - 1);
+                newSnSpecInstructionRecord.setSpecInstRev(oldSnSpecInstructionRecord.getSpecInstRev() + 1);
                 session.save(newSnSpecInstructionRecord);
-                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(), oldSnSpecInstructionRecord.getSpecInstRev(), snSpecInstructionRecord.getBusinessUnit());
+                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(oldSnSpecInstructionRecord.getSpecInstSn(),
+                        oldSnSpecInstructionRecord.getSpecInstRev(),
+                        businessUnit);
                 SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
                 copyProperties(oldExt, newExt);
                 copyProperties(newSnSpecInstructionRecord, newExt);
                 session.save(newExt);
             }
         }
-
         return response;
     }
 

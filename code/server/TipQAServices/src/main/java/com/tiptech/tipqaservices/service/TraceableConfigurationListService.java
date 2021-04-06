@@ -1,4 +1,4 @@
-// LINT_TAG 90A57F5D35FE36D19B458A51B5C8AE5C93755B612E9E2424B993B53ACD0D448A
+// LINT_TAG AFBB39BFA182A2214EC152C5ABC1F0796F1968F8018723F3C6EE5F2147D7508E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2483,10 +2483,11 @@ public class TraceableConfigurationListService {
             }
 
             if(req.getCopyUlsn() != null) {
-
-                boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
-                if(!checkConfigRequired) {
-                    return response;
+                if (!req.isFromWo()) {
+                    boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
+                    if(!checkConfigRequired) {
+                        return response;
+                    }
                 }
 
                 TcBOMRequestDTO currentBomReq = buildTcBOMRequestDTO(req.getOrignalRecord());
@@ -2511,7 +2512,7 @@ public class TraceableConfigurationListService {
                 }
 
                 boolean lowerValid = validateTcBomLower(bomLowerList, snSetup, buList);
-                if(!lowerValid) {
+                if(!lowerValid && !req.isFromWo()) {
                     response.setMessage("INVALID_PART_NUMBER");
                     return response;
                 }
@@ -2591,7 +2592,7 @@ public class TraceableConfigurationListService {
         return response;
     }
     
-    private TcBOMRequestDTO buildTcBOMRequestDTO(SnBomUpper snBomUpper) throws Exception {
+    public TcBOMRequestDTO buildTcBOMRequestDTO(SnBomUpper snBomUpper) throws Exception {
         TcBOMRequestDTO tcBOMRequestDTO =  new TcBOMRequestDTO();
         BeanUtils.copyProperties(tcBOMRequestDTO, snBomUpper);
         return tcBOMRequestDTO;
