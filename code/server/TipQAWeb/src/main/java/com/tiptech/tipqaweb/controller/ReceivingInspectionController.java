@@ -1,4 +1,4 @@
-// LINT_TAG 895F565E4E150F9B615C220FBF3C2ABCDFC4573C8481241EB6B44504BF097D5A
+// LINT_TAG 668A7F02A28E7325C952BFF84C009BC01668EE87B089CDCF2C11F9E14261785C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -1385,5 +1385,32 @@ public class ReceivingInspectionController {
         return response;
     }
 
+    @RequestMapping(value = "ri/getRiLotCertificationLetterReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getRiLotCertificationLetterReport(@RequestBody RiRecordRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = receivingInspectionService.getRiLotCertificationLetterReport(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
 }
 
