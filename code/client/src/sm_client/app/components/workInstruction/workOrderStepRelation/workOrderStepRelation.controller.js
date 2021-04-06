@@ -274,20 +274,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'routeNumber',
-            //     caption: lang.ROUTING_NUMBER,
-            //     allowEditing: false,
-            //     cssClass:     'readonly'
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'routingSequenceId',
-            //     allowEditing: false,
-            //     caption: lang.ROUTE_SEQ_ID,
-            //     cssClass:     'readonly'
-            // },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
@@ -491,12 +477,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
                 this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
                 this.updateSaveStepsList(this.selectedStep);
-
-                // row edited. set approval status to NEW if PLAN NUMBER is populated
-                /*console.log(this.domain.workInstructions.selectedWo);
-                if (this.domain.workInstructions.selectedWo.planNumber) {
-                    this.domain.workInstructions.header.approvalStatus = "NEW";
-                }*/
             }
         });
     }
@@ -762,13 +742,6 @@ class WOOpStepRelController extends WorkInstructionController {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-
-            // var keys = e.component.getSelectedRowKeys();
-            // if (keys.length != 0) {
-            //     self.newRec = self.opStepListGridData.indexOf(e.data);
-            //     e.component.selectRowsByIndexes(self.newRec);
-            // }
-            var index = self.opStepListGridData.indexOf(e.data);
             if ((self.opRecordedEdited == true && e.key != self.selectedStep)
             || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')) {
@@ -779,7 +752,6 @@ class WOOpStepRelController extends WorkInstructionController {
             "stepOrder",
             "stepOrderDesc",
             "stepOrderSub",
-            // "operationCode",
             "operationStatus",
             "launchExternalType",
             "opControlOsp",
