@@ -1,4 +1,4 @@
-// LINT_TAG DFD42416253527E001D48FEF254300D4939C84950F4C1A43668E831077761FDE
+// LINT_TAG B0E9CDB59B5675E2DEC5144518BCDAB48C57CEB0E7E2158CD881F4A6D61C14BA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11585,8 +11585,18 @@ class ShopFloorExecutionController extends ComponentController {
             });
             return;
         }
-        if (((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) || (!this.selectedLotCode && this.currentLowerRecord && this.currentLowerRecord.traceByLotCode == 'T')) {
-            this.domain.messageDialogBoxService.show(this.getVariMessage('THE_ASSOCIATED_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_CAN_OCCUR'), this.enums.MESSAGE_DIALOG_BOX.OK);
+        if ((this.snSetup.cnfgLSnValidate != 'O' && this.snSetup.cnfgLSnValidate != 'N') && !this.selectedSerialNumber) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_SERIAL_NUMBER'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    $('#selectedTransactMaterialSerialNumber').focus();
+                }, 100);
+            });
+        } else if (!this.selectedLotCode && this.currentLowerRecord && this.currentLowerRecord.traceByLotCode == 'T') {
+            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_LOT_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    $('#selectedTransactMaterialSerialLotCode').focus();
+                }, 100);
+            });
         } else {
             let rowdata = this.currentLowerRecord;
             let savedLlSerialNumber = rowdata.llSerialNumber;

@@ -1,4 +1,4 @@
-// LINT_TAG 43C8039C9ABA8323ED898E28A61A88F63EB27C32873690EBC11CF475747A7D64
+// LINT_TAG 1A9774ECF59806C7078F02AF7C1905B2C48A368CF44A850A081C13D7A65FD5CD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -44,6 +44,7 @@ class IpInspectIdentController extends IpInspectController {
         this.iptypeparamsdomain = iptypeparamsdomain;
         this.isFromIpUiConfig = false;
         this.canEditIpUiConfig = (this.userData.menuAccessMap.IPfrmIpType478 && this.userData.menuAccessMap.IPfrmIpType478.accessType === "E");
+        this.historyRecord = (this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory) ? true : false;
         this.findFormLoaded = {};
         this.domain.setIsStateFromIpUIConfig( false );
         if (this.$state.previousState.name.includes("app.iptypeparams")) {
@@ -314,6 +315,10 @@ class IpInspectIdentController extends IpInspectController {
                     self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     self.enableDisableShowHideFields( self );
                     self.assignViewDataSources( self.criticalView, self.adminDrawerView );
+                    if (!this.canEditIpUiConfig) {
+                        self.disableValidationIcons(self.criticalView);
+                        self.disableValidationIcons(self.adminDrawerView);
+                    }
                     if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
                     }
@@ -1339,7 +1344,7 @@ class IpInspectIdentController extends IpInspectController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin || !this.isFromIpUiConfig ) {
+        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig || this.historyRecord ) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -2102,6 +2107,9 @@ class IpInspectIdentController extends IpInspectController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.iptypeparamsdomain.saveDataDisable = false;
+                    this.iptypeparamsdomain.dataChanged = true;
+                    this.iptypeparamsdomain.deleteDisable = true;
                 }
             }
         }

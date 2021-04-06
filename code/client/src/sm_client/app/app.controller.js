@@ -1,4 +1,4 @@
-// LINT_TAG 23D69F4594F609537F0B387AA87F621E793095CB5FBF963ADD9F0BEA7BAFA43E
+// LINT_TAG B10A3C6D0C84715975C564434DA1230B1C556E9373F54DCCD87CB0D6F88EF7BC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1389,6 +1389,15 @@ class AppController extends ComponentController {
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
                 self.updateAssetTypeStockRoom();
+                //client need to switch from views to sfe vise versa
+                let link = window.location.href;
+                if (newModuleId == "SFE" && link.includes("/views/")) {
+                    window.location.replace("./../sfe/index.spa.html#!/app/transfer");
+                    //window.location.href = window.location.href.replace("/views/", "/sfe/");
+                } else if (link.includes("/sfe/")) {
+                    window.location.replace("./../views/index.spa.html#!/app/transfer");
+                    //window.location.href = window.location.href.replace("/sfe/", "/views/");
+                }
                 this.$state.go("app.transfer", {}, { "reload": 'app.transfer' });
             }
         });
