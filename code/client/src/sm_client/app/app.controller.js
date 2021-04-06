@@ -1,4 +1,4 @@
-// LINT_TAG EE7A685701C26D899C250B0165A516011918525C2EDC20ECB8D39283442C77EF
+// LINT_TAG 23D69F4594F609537F0B387AA87F621E793095CB5FBF963ADD9F0BEA7BAFA43E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2599,7 +2599,14 @@ class AppController extends ComponentController {
                                     "url":        "app.riwarning.riwarningschedule",
                                     "parentName": "app.riwarning",
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiWarning36 ? this.userData.menuAccessMap.RIfrmRiWarning36.accessType : "N"
-                                }
+                                },
+                                {
+                                    "isVisible":  this.userCanViewPage('RIfrmRiLotCertificationLetterRpt36'),
+                                    "name":       lang.LOT_CERTIFICATION_LETTER,
+                                    "url":        "app.rilotcertificationletter",
+                                    "parentName": "app.rilotcertificationletter",
+                                    "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiLotCertificationLetterRpt36 ? this.userData.menuAccessMap.RIfrmRiLotCertificationLetterRpt36.accessType : "N"
+                                },
                             ]
                         }
                     ]

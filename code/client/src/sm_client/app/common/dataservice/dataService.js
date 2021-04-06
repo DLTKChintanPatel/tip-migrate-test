@@ -1,5 +1,5 @@
 
-// LINT_TAG DE33C778DC7EE760DD8C86B4FE01743E19ABAA1C4930AA60E0E0CBDF940EF7E5
+// LINT_TAG 7D43901533CB45808C14A261323EE50C332E1484F6F96A0758430EA79B581054
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,7 +42,7 @@ class DataService {
     }
 
     getUserActivityCheckInterval() {
-        if(this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
             //If global product parameter timeout is less than 25 then reduce the activityCheckInterval
             this.activityCheckInterval = this.getUser().getUserData().setupObj.inactiveUserTime / 2;
         }
@@ -9674,6 +9674,14 @@ class DataService {
 
     getTcmInventoryListByInventories(params) {
         return this.doPut('tcm/getTcmInventoryListMassCompletion', params);
+    }
+
+    getRiRecord(params) {
+        return this.doPut('ri/getRiRecord', params);
+    }
+
+    getRiLotCertificationLetterReport(params) {
+        return this.doPut("ri/getRiLotCertificationLetterReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
