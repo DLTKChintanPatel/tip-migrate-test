@@ -1,4 +1,4 @@
-// LINT_TAG 89080FFE017A90FB366BF01A5A4199A3AE3AFECD6E0E42C32E020ECABA6A83A0
+// LINT_TAG 27AC0B78A4E2400695143C857738A4CED3ACCB6A1324FE0DC9281883E0522084
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -408,6 +408,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan;
+        this.timeout(() => {
+            if (this.screenIsViewOnly) {
+                $('.note-editable').attr('contenteditable', false);
+                $('#summernote').summernote('disable');
+                this.enableSummerNoteFullScreenButton();
+            } else {
+                $('.note-editable').attr('contenteditable', true);
+                $('#summernote').summernote('enable');
+            }
+            this.domain.isDataModified = false;
+        }, 500);
     }
 
     openAuditTrailModal () {
@@ -654,8 +665,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     updateSpecificInstructionText () {
-        this.domain.dataModified();
-        this.isSpecificInstructionCommentUpdated = true;
+        if (!this.screenIsViewOnly) {
+            this.domain.dataModified();
+            this.isSpecificInstructionCommentUpdated = true;
+        }
     }
 
     saveData () {
