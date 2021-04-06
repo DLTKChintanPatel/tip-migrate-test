@@ -2548,16 +2548,9 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <div class="row">
-                            <div class="col-md-5">
-                                <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
-                                <label class="switch">
-                                    <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
-                                    <span class="slider round"></span>
-                                </label>
-                            </div>
-                            <div class="col-md-4" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
+                            <div class="col-md-6" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                                 <label> {{vm.vari[0].TRACEABLE_ITEM}}
                                     <select class="form-control" ng-disabled="vm.domain.sfeViewOnly"
                                         ng-hide="vm.hideTraceableItemAndValue()"
@@ -2566,7 +2559,7 @@
                                     </select>
                                 </label>
                             </div>
-                            <div class="col-md-3" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
+                            <div class="col-md-6" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                                 <label> {{vm.vari[0].VALUE}}
                                     <input type="text" class="form-control" 
                                         ng-hide="vm.hideTraceableItemAndValue()"
@@ -2576,7 +2569,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4 text-center">
+                    <div class="col-md-5 text-center">
+                        <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
+                        <label class="switch">
+                            <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
+                            <span class="slider round"></span>
+                        </label>
                         <label>{{vm.vari[0].TCM_ITEMS_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
