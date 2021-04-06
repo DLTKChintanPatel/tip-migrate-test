@@ -1,5 +1,5 @@
 
-// LINT_TAG 7D43901533CB45808C14A261323EE50C332E1484F6F96A0758430EA79B581054
+// LINT_TAG FC85C61ED648969EB1FBCDE0517F158FCFC15D9FD6B168DE76713A8F143762CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9682,6 +9682,10 @@ class DataService {
 
     getRiLotCertificationLetterReport(params) {
         return this.doPut("ri/getRiLotCertificationLetterReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getWorkOrderAssociatedPlan(params) {
+        return this.doPut('wo/getWorkOrderAssociatedPlan', params);
     }
 
     static factory($q, $http, restService) {
