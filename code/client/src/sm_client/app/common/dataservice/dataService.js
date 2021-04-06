@@ -37,8 +37,16 @@ class DataService {
         this.mruMapLoaded = false;
         this.startMs = null;
         this.lastUserActivityUpdated = 0;
-        this.userActivityCheckInterval = 20 * 60 * 1000;
+        this.activityCheckInterval = 20; //In minutes
         this.sessionTimeout = {};
+    }
+
+    getUserActivityCheckInterval() {
+        if(this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
+            //If global product parameter timeout is less than 25 then reduce the activityCheckInterval
+            this.activityCheckInterval = this.getUser().getUserData().setupObj.inactiveUserTime / 2;
+        }
+        return this.activityCheckInterval * 60 * 1000;
     }
 
     isUndefinedOrNull(obj) {
@@ -324,7 +332,7 @@ class DataService {
 
     updateLoggedInUsers(api, bypassTime) {
         // this.updateRequests(hideLoadPanel);
-        if ((new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) && !bypassTime) {
+        if ((new Date().getTime() - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {
             return;
         }
         if (this.getUser() == undefined) {

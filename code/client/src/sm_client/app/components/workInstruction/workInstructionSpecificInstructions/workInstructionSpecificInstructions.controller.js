@@ -1,4 +1,4 @@
-// LINT_TAG DFF2EB58F22DE615A3C256B056A113C0682B4B0F6FE0C0DCA42BB010AAE61DAE
+// LINT_TAG D419708534A91FD400B4EC191452D998637BD3086EAA50B1161CF8BB66617293
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -28,6 +28,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.initializeStateVariables();
+        this.BROADCAST_MESSAGES = {
+            "SPECIFIC_INSTRUCTION_LIST_CHANGED": "SPECIFIC_INSTRUCTION_LIST_CHANGED"
+        };
     }
 
     navToSpecificInstructions() {
@@ -104,10 +107,6 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     setSpecificInstruction(data) {
         this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-        // if(this.domain.workInstructions.specificInstructions.partNumber == null || this.domain.workInstructions.specificInstructions.partNumber == "N/A"){
-        //     this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-        //     angular.element('#generalWorkSpecInstructionWarningModal').modal('show');
-        // }
         this.getInstructionText();
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
     }
@@ -401,6 +400,15 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     deleteSpecificInstruction() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.requestServerToDeleteSpecificInstruction();
+            }
+        });
+    }
+
+    requestServerToDeleteSpecificInstruction() {
         let params = {
             "specInstructions": this.domain.workInstructions.specificInstructions,
         };
@@ -411,7 +419,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkSpecInstructionWarningModal').modal('show');
                 } else {
-                    this.domain.workInstructions.specificInstructionList.splice(this.domain.workInstructions.specificInstructionsIndex, 1);
+                    let index = this.domain.workInstructions.specificInstructionList
+                        .findIndex(inst => inst.snSpecInstructionsPk == this.domain.workInstructions.specificInstructions.snSpecInstructionsPk);
+                    this.domain.workInstructions.specificInstructionList.splice(index, 1);
                     if (this.domain.workInstructions.specificInstructionList.length > 0) {
                         if (this.domain.workInstructions.specificInstructionsIndex > this.domain.workInstructions.specificInstructionList.length - 1) {
                             this.domain.workInstructions.specificInstructionsIndex--;
@@ -423,6 +433,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         //clear out specific instructions domain
                         this.clearSpecificInstructionDomain();
                     }
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED);
                 }
             });
 

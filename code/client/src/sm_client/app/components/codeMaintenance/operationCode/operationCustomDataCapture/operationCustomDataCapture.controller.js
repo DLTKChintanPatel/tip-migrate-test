@@ -1,4 +1,4 @@
-// LINT_TAG 417B12FF2CD6EF5CEC6E34D4C6D2E4B87B5FD61DBCD90BBA65C8856ADB17CA80
+// LINT_TAG 65C8A965268E068054C3908826DA4435EE94FD075F78E134A6CEE769E206ED5B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -396,7 +396,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = this.screenIsViewOnly;
         elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
@@ -526,6 +526,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     deleteElementGridClick(elementId) {
+        if (this.screenIsViewOnly) {
+            return;
+        }
         for ( var i = 0; i < this.customDataCaptureView.length; i++ ) {
             if ( this.customDataCaptureView[i] && this.customDataCaptureView[i].elementId === elementId ) {
                 this.deleteElement(this.customDataCaptureView[i]);
@@ -993,7 +996,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': true,
+            'allowUpdating': !this.screenIsViewOnly,
         };
         gridConfig.sorting = {
             "mode": "none"
@@ -1304,7 +1307,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
+            'editing.allowUpdating': !this.screenIsViewOnly
         };
 
         gridConfig['filterRow'] = {

@@ -1,4 +1,4 @@
-// LINT_TAG 99EFDF3E41C6614261A6D7B10B12A789A79819AF4E90BE2D41D3C84C730B9173
+// LINT_TAG F505416CF2CC1D8A247384FA8B84AFFC511699078B92C9000058FAA9BF6A952E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1024,7 +1024,7 @@ class ncClosureController extends NonconformanceController {
                     this.setScreenViewOnly();
                 }
 
-                if (!this.canEditThisRecord(this.ncRecord)) {
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly();
                 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7291F36B1E65427CC551E5066B1345484787E0EC6F5EC3E546E9D2F81F4B3B12
+// LINT_TAG C887C2A25017A5CCE0D348FD5664B40F4DCD2ADF884A8535ED0815D765E3648F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -60,6 +60,8 @@ class NcActionHistoryController extends NonconformanceController {
                 self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             } );
         }
+
+        this.getActionHistoryAttachmentSetting(null);
 
         $scope.$on('tip:logout', () => {
             $log.info("ncActionHistory tip:logout");

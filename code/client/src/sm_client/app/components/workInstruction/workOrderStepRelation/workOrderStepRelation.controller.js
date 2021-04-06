@@ -27,8 +27,6 @@ class WOOpStepRelController extends WorkInstructionController {
         this.findFormLoaded = {};
         this.$compile = $compile;
 
-        //this.domain.workInstructions.header.approvalStatus = "";
-
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -37,16 +35,6 @@ class WOOpStepRelController extends WorkInstructionController {
         $scope.$on('WO_RECORD_CHANGED', function (event, arg) {
             self.activate();
         });
-
-        // $scope.$on('ROUTING_CHANGED', function(event,arg){
-        //     self.opStepListGridData = self.domain.routingData.operationSteps;
-        //     if(self.opStepListGridData.length > 0){
-        //         self.selectedStepIndex = 0;
-        //         self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-        //         let dataGrid = getGridInstance( self.workOrderStepGridContainer );
-        //         dataGrid.selectRows(self.selectedStep, false );
-        //     }
-        // });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
             if (self.domain.recordEdited || self.opRecordedEdited) {
@@ -372,7 +360,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.domain.canEditCurrentOperationStep = true;
         this.operationCodes = [];
-        this.getOperationCodes();
+        this.setGridConfig();
         if (this.userData.businessUnitObj.allowEditRouteFromHost == "F") {
             this.allowEditRouteFromHost = false;
         } else {
@@ -866,35 +854,6 @@ class WOOpStepRelController extends WorkInstructionController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    /*col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":     options.data.operationCode,
-                                "inputAttr": {
-                                    'style': "text-transform: uppercase"
-                                },
-                                "onValueChanged": (e) => {
-                                    if (!self.opRecordedEdited) {
-                                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                                    }
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    options.data.operationCode = e.value ? e.value.toUpperCase() : '';
-                                    self.fillRowOpCodeDesc(options.data);
-                                    self.domain.recordEdited = true;
-                                    self.opRecordedEdited = true;
-                                    e.component.refresh();
-                                    e.component.repaint();
-                                }
-                            });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
-                            let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
-                            template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
-                        }
-                    };*/
                 }
                 if ( col.dataField === 'deptCode' ) {
                     col.cellTemplate = (container, options) => {
@@ -1011,21 +970,6 @@ class WOOpStepRelController extends WorkInstructionController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            // if (e.dataField == "operationCode") {
-            //     e.editorElement.addClass("uppercase");
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         if (!self.opRecordedEdited) {
-            //             self.selectedStepCopy = angular.copy(self.selectedStep);
-            //         }
-            //         e.row.data.operationCode = args.value.toUpperCase();
-            //         self.fillRowOpCodeDesc(options.data);
-            //         self.domain.recordEdited = true;
-            //         self.opRecordedEdited = true;
-            //         e.component.refresh();
-            //         e.component.repaint();
-            //     };
-            // } else {
             if (e.dataField !== "operationCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
@@ -1104,26 +1048,6 @@ class WOOpStepRelController extends WorkInstructionController {
         }
     }
 
-    fillRowOpCodeDesc (row) {
-        for (var i = 0; i < this.operationCodes.length; i++) {
-            if (row.operationCode == this.operationCodes[i].operationCode) {
-                row.operationDesc = this.operationCodes[i].operationDesc;
-                row.opcodeRevision = this.operationCodes[i].revision;
-                row.fromHost = this.operationCodes[i].opControlFromHost;
-                row.opControlInspection = this.operationCodes[i].opControlInspection;
-                row.opControlManufacturing = this.operationCodes[i].opControlManufacturing;
-                row.opControlOsp = this.operationCodes[i].opControlOsp;
-                row.reworkStep = this.operationCodes[i].reworkStep;
-                row.hostOrganization = this.operationCodes[i].hostOrganization;
-                row.hostMrpType = this.operationCodes[i].hostMrpType;
-                row.businessUnit = this.operationCodes[i].businessUnit;
-                row.launchExternalType = this.operationCodes[i].launchExternalType;
-                row.planNumber = this.operationCodes[i].planNumber;
-                row.planRevision = this.operationCodes[i].planRevision;
-            }
-        }
-    }
-
     getRouteCodeData() {
         if (this.domain.workInstructions.selectedWo && this.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.routeRev && this.auditTrailRouteRev != null) {
             let params = {
@@ -1151,34 +1075,17 @@ class WOOpStepRelController extends WorkInstructionController {
         }
     }
 
-    getOperationCodes() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-        };
-
-        this.dataService.getAllRoutingOpCodes(params).then(data => {
-            $log.info('routingList: ', data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element('#generalRoutingOpWarningModal').modal('show');
-            } else {
-                this.operationCodes = data.data.operationList;
-                if (!this.gridListConfig) {
-                    this.gridListConfig = this.woGetListGridConfigs(this);
-                } else {
-                    let datagrid = getGridInstance(this.workOrderStepGridContainer);
-                    let columns = [
-                    ];
-                    datagrid.beginUpdate();
-                    for (let column of columns) {
-                        datagrid.column(column, 'allowEditing', this.domain.workInstructions.selectedWo.planNumber == 0);
-                        datagrid.column(column, 'cssClass', this.domain.workInstructions.selectedWo.planNumber != 0 ? 'readonly' : null);
-                    }
-                    datagrid.option('editing.allowUpdating', this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW');
-                    datagrid.endUpdate();
-                }
+    setGridConfig() {
+        if (!this.gridListConfig) {
+            this.gridListConfig = this.woGetListGridConfigs(this);
+        } else {
+            let datagrid = getGridInstance(this.workOrderStepGridContainer);
+            if(datagrid) {
+                datagrid.beginUpdate();
+                datagrid.option('editing.allowUpdating', this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW');
+                datagrid.endUpdate();
             }
-        });
+        }
     }
 
     getOperationNotesData(data) {

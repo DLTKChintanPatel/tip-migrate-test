@@ -1,4 +1,4 @@
-// LINT_TAG 2045B47F8AAB5B248C874834F70AF3001764095F25D69B726BC3B196EEA25B06
+// LINT_TAG D6B3F2F2992042C0DE1C6A5630B088296A8FFA34F93A02EE914F326BAE50AE73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2235,7 +2235,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.lookUpUIElementById['owner'].isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
                 }
 
-                if (!this.canEditThisRecord(this.ncRecord)) {
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
                 }
 
@@ -7210,7 +7210,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isDueDateReadOnly() {
-        if (this.ncRecord && this.ncType) {
+        if (this.isShopFloorNcViewOnly()) {
+            return true;
+        } else if (this.ncRecord && this.ncType) {
             if (this.ncType.editDateDueWoReverse == "F" && this.ncRecord.ncStatus != "NEW" && this.ncRecord.ncStatus != "SPR" && this.ncRecord.ncStatus != "WPD") {
                 return true;
             } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus != "CLS" && this.ncRecord.ncStatus != "NEW" && this.ncPwAdmin.alwEditWoRev == "F") {
@@ -7226,7 +7228,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isFieldReadOnly(field) {
-        if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+        if (this.isShopFloorNcViewOnly()) {
+            return true;
+        } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
             let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
             return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {
