@@ -1,4 +1,4 @@
-// LINT_TAG 999AE9EAD2F26C1B5B1DEFF8BE2FCFE63B325FD5A8EFE10091AFFC4E3EDAE627
+// LINT_TAG 5EA6F6DCC4172301EAA7E780A4E731D1D821003E7331EF2F5B027E2008C82BFF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -655,6 +655,15 @@ class WOOpStepRelController extends WorkInstructionController {
         this.activate();
     }
 
+    isOperationStepReadOnly(operationStep) {
+        return lodash.get(this, "domain.workInstructions.selectedWo.planApprovalStatus", "APPROVED") != 'NEW'
+            || this.domain.screenIsViewOnly
+            || !operationStep
+            || (operationStep.fromHost == "T" && !this.allowEditRouteFromHost)
+            || (operationStep.operationStatus != 'W' && operationStep.operationStatus != 'A')
+            || (this.opRecordedEdited && operationStep != this.selectedStep);
+    }
+
     woGetListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -981,7 +990,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost) || (this.gridKey && this.gridKey.operationStatus != 'W' && this.gridKey.operationStatus != 'A')) {
+        if (this.isOperationStepReadOnly(this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1052,7 +1061,7 @@ class WOOpStepRelController extends WorkInstructionController {
             this.gridListConfig = this.woGetListGridConfigs(this);
         } else {
             let datagrid = getGridInstance(this.workOrderStepGridContainer);
-            if(datagrid) {
+            if (datagrid) {
                 datagrid.beginUpdate();
                 datagrid.option('editing.allowUpdating', this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW');
                 datagrid.endUpdate();
@@ -1150,10 +1159,8 @@ class WOOpStepRelController extends WorkInstructionController {
     workCenterFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.opRecordedEdited) {
-            if (this.selectedStep !== this.gridKey) {
-                return;
-            }
+        if (this.isOperationStepReadOnly(this.gridKey)) {
+            return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
         this.selectedStep = this.gridKey;
@@ -1180,10 +1187,8 @@ class WOOpStepRelController extends WorkInstructionController {
     openDepartmentFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.opRecordedEdited) {
-            if (this.selectedStep !== this.gridKey) {
-                return;
-            }
+        if (this.isOperationStepReadOnly(this.gridKey)) {
+            return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
         this.selectedStep = this.gridKey;
