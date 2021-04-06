@@ -1,4 +1,4 @@
-// LINT_TAG 14997A2C89F2F3EE74BACFD3F158AA61337397F475CDF8A0B1095246F9E9EF4A
+// LINT_TAG E10F713E08DC24ABC94A4105CA2E62F469FBCBB64469EE900DC77D00C4BF1DDB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -139,6 +139,7 @@ class IpTypeParamsController extends ComponentController {
         this.domain.deleteDisable  = false;
         this.domain.currentRecordReportMemoFetched = false;
         this.domain.currentRecordCommentMemoFetched = false;
+        this.useHistory = null;
     }
 
     checkSaveDataFlag () {
@@ -178,6 +179,7 @@ class IpTypeParamsController extends ComponentController {
                     $("#typeCodeFld").focus();
                 });
         } else {
+            this.useHistory = null;
             this.saveDataToDb(false);
             this.domain.savingRecord = true;
         }
@@ -195,16 +197,29 @@ class IpTypeParamsController extends ComponentController {
             "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
             "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
             "isDeleting":     isDeleting ? isDeleting : false,
-            "isReactivating": this.domain.isReactivating ? true : false
+            "isReactivating": this.domain.isReactivating ? true : false,
+            "useHistory":     this.useHistory
         };
         this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             this.domain.savingRecord = false;
             if ( data.data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(() => {
-                        $("#typeCodeFld").focus();
-                    });
+                if (data.data.message != "INACTIVE_IP_TYPE_EXISTS") {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            $("#typeCodeFld").focus();
+                        });
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then((response) => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.useHistory = true;
+                            } else {
+                                this.useHistory = false;
+                            }
+                            this.saveDataToDb(false);
+                        });
+                }
             } else {
                 // if(data.data.message == "NO_MODIFICATION_MADE"){
                 //     this.cancelEdit()

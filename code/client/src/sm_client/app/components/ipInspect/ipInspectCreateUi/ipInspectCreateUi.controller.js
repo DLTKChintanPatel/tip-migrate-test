@@ -1,4 +1,4 @@
-// LINT_TAG 882FD17CCB10B6ADCF0C285B655AEACA3954DEF8E4597AB5A8C54582FDBC2D32
+// LINT_TAG 25EB7EB3BF6860F30E7BE65F097491A4E2F7158D68C984EABBCCBF481815AB8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -13,8 +13,10 @@ class IpInspectCreateUiController extends IpInspectController {
         this.ipIdentService = ipInspectCreateUiService;
 
         this.iptypeparamsdomain = iptypeparamsdomain;
+        this.historyRecord = (this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory) ? true : false;
         this.domain.setIsStateFromIpUIConfig( true );
         this.isFromIpUiConfig = true;
+        this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
 
         this.loadUILayout(this);
 
@@ -97,7 +99,7 @@ class IpInspectCreateUiController extends IpInspectController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin || !this.isFromIpUiConfig ) {
+        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig || this.historyRecord) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
