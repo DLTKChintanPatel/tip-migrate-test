@@ -1,4 +1,4 @@
-// LINT_TAG CD3FBA447B3B864D19A5BC465608F23E26C986E63CE53286A55B303D1045231B
+// LINT_TAG 96891949E08074A81432AEBDC9B2685FE4AB5F646D53931D91A906603457E2DA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -121,6 +121,7 @@ public class GItemMaster  extends DomainBase {
      private String itemTypeFullName;
     private String planningApprovalType;
     private String traceByInventoryItemNumber;
+    private String manufacturingPlanRequired;
 
     public GItemMaster() {
         super();
@@ -825,6 +826,14 @@ public class GItemMaster  extends DomainBase {
 
     public void setDfltLocationAccept(String dfltLocationAccept) {
         this.dfltLocationAccept = dfltLocationAccept;
+    }
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
     }
 
     @Override
