@@ -1,4 +1,4 @@
-// LINT_TAG 7168337A32AB4AAA79EDD9B3523E29CD52B918AE628A4323B196418F981D5FB2
+// LINT_TAG 6D842C8984ADB3F5FBC2B23482D3D079C7A85BB5C793BA809AE41E6DDAE9AFFF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiReceiverClauseDAO;
+import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
@@ -161,6 +162,8 @@ import com.tiptech.tipqadatamodel.dto.RiPwadminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
@@ -542,6 +545,8 @@ public class ReceivingInspectionService {
     @Autowired
     private RiSerialsDAO riSerialsDAO;
 
+    @Autowired
+    private RiRecordDAO riRecordDAO;
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
             rt.setReceiverNum(riRecord.getReceiverNum());
@@ -9597,4 +9602,9 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    public RiRecordResponseDTO getRiRecord(RiRecordRequestDTO request) {
+        RiRecordResponseDTO response = new RiRecordResponseDTO();
+        response.setRiRecord(riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit()));
+        return response;
+    }
 }

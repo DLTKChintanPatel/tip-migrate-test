@@ -1,4 +1,4 @@
-// LINT_TAG 8334743212C4517306612BF68000BDDD3392800B023E46956ABAB4156A749F45
+// LINT_TAG 895F565E4E150F9B615C220FBF3C2ABCDFC4573C8481241EB6B44504BF097D5A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.RiPwadminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
@@ -1368,5 +1370,20 @@ public class ReceivingInspectionController {
 		}
         return response;
     }
+
+    @RequestMapping(value = "ri/getRiRecord", method = RequestMethod.PUT)
+    public RiRecordResponseDTO getRiRecord (@RequestBody RiRecordRequestDTO request){
+        RiRecordResponseDTO response = null;
+        try {
+            response = receivingInspectionService.getRiRecord(request);
+        } catch (Exception ex) {
+            logger.error("Exception Occured : " + ex.getMessage(), ex);
+            response = new RiRecordResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }
 
