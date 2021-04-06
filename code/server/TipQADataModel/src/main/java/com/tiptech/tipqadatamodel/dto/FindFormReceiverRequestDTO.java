@@ -1,3 +1,4 @@
+// LINT_TAG D48C11B59E524259A11930A91C3513CE8D7ECA5783871E8CC2EBFA621A70CF11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +33,7 @@ public class FindFormReceiverRequestDTO extends BaseRequestDTO{
     private boolean isNotTraceble;
     private boolean isSerialized;
     private boolean isLotControlled;
+    private Boolean dateCompletedCheck;
 
     public String getReceiverNumber() {
         return receiverNumber;
@@ -192,7 +194,12 @@ public class FindFormReceiverRequestDTO extends BaseRequestDTO{
     public void setIsLotControlled(boolean isLotControlled) {
         this.isLotControlled = isLotControlled;
     }
-    
-    
-    
+
+    public Boolean getDateCompletedCheck() {
+        return dateCompletedCheck;
+    }
+
+    public void setDateCompletedCheck(Boolean dateCompletedCheck) {
+        this.dateCompletedCheck = dateCompletedCheck;
+    }
 }
