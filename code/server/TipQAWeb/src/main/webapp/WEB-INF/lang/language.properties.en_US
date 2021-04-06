@@ -10251,3 +10251,4 @@ DEFAULT_ACCEPTANCE_LOCATION = Default Acceptance Location
 RECEIVER_NUMBER_CANNOT_BE_BLANK = The Receiver Number cannot be blank
 RECEIVER_NUMBER_NEEDS_INSPECTION_STATUS_OF_COMPLETED = The Receiver Number entered needs to have an Inspection Status of Completed
 RECEIVER_NUMBER_NOT_FOUND = The Receiver Number cannot be found
+MANUFACTURING_PLAN_IS_NOT_NEW = The Manufacturing Plan for this Specific Instruction is not in "NEW" Approval Status

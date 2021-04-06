@@ -1,4 +1,4 @@
-// LINT_TAG B086C3CEA85E8C6E6B1BDA79E59AFBEE6ACD304ADCB9FAF1349566E76C1D0C62
+// LINT_TAG B9CE785E758245135E4B4648E060AA03E88053A0F3798892A7EA41B6B20E8BA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -959,6 +959,10 @@ public class ShopFloorService {
                     existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getBusinessUnit(), businessUnits);
                     if(isNull(existingManufacturingPlanDto)){
                         response.setMessage("INVALID_PLAN_NUMBER");
+                        return response;
+                    } else if(!"NEW".equals(existingManufacturingPlanDto.getPlanApprovalStatus()) &&
+                            (isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) || "N/A".equals(request.getSnSpecificInstruction().getWorkOrder()))) {
+                        response.setMessage("MANUFACTURING_PLAN_IS_NOT_NEW");
                         return response;
                     }
                 }
