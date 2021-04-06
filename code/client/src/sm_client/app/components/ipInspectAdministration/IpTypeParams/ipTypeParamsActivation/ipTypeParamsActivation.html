@@ -10,7 +10,7 @@
                     <div class="col-md-3 col-sm-6 col-xs-6" >
                         <input id="typeCodeFld" type="text" class="form-control" maxlength="10" ng-change="vm.ipTypeChanged()"
                         ng-disabled="vm.domain.selectedListRow.ipTypePk > 0 ||!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeCode"
-                        ng-blur="vm.validateIpTypeExist()" capitalize="true" name="typeCodeFld" autocomplete="off"
+                        capitalize="true" name="typeCodeFld" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:0')" />
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
@@ -27,7 +27,7 @@
                         <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        <input type="text" min = "0" max = "9999999999" onkeypress="if(this.value.length == 10) return false;" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-model="vm.domain.selectedListRow.typeOrder"
                         ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:2')" />
                     </div>
