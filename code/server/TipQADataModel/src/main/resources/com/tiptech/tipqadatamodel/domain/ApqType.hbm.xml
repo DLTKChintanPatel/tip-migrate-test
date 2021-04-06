@@ -442,7 +442,7 @@
             </column>
         </property>
         <property name="nextRunDate" type="timestamp">
-            <column name="NEXT_RUN_DATE" length="11">
+            <column name="NEXT_RUN_DATE" length="7">
                 <comment>Next Run Date: Indicates next run date of the scheduler to update schedule status.</comment>
             </column>
         </property>

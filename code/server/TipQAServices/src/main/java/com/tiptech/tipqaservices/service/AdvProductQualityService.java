@@ -1,4 +1,4 @@
-// LINT_TAG D72A630CE85CA8DC90C21D653229EE4B5BF0C4D48C94B485DB2776703FE8042B
+// LINT_TAG 5549C92CC0F590E1AC22DAF7681CF0B9173C704528C79EB76BFE2585CBF2E15A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1323,7 +1323,7 @@ public class AdvProductQualityService extends BaseDAO {
                 ApqTaskPlan taskPlanOrig = apqTaskPlansFromDB.get(taskPlanFromReq.getIndex());
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
-                String headerStatus = isNull(headerTaskPlan) ? null : headerTaskPlan.getScheduleStatus();
+                String headerStatus = isNull(headerTaskPlan) ? "" : headerTaskPlan.getScheduleStatus();
                 updateTaskPlan(taskPlanFromReq, taskPlanOrig, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlan);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
 

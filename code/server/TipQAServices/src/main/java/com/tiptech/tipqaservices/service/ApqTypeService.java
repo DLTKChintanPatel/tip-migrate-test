@@ -1,4 +1,4 @@
-// LINT_TAG 75E196B7E19B3AD905D7A1ED3BEDEE90B45387FE9B385694FBF0DE12C8FB57FA
+// LINT_TAG 60815DC93D0ECA0E2F76F423AE01E8BF0DCC334F97C1B379355687D64EA848B0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -125,7 +125,7 @@ public class ApqTypeService {
         apqType.setTypeRev(apqType.getTypeRev() + 1);
 
         if ((isNull(existingRecord.getNextRunDate()) && !isNull(apqType.getNextRunDate()))
-                || (!isNull(existingRecord.getNextRunDate()) && existingRecord.getNextRunDate().equals(apqType.getNextRunDate()))) {
+                || (!isNull(existingRecord.getNextRunDate()) && !existingRecord.getNextRunDate().equals(apqType.getNextRunDate()))) {
             Calendar calNextRunDate = Calendar.getInstance();
             calNextRunDate.setTime(now);
             Calendar calTime = Calendar.getInstance();
