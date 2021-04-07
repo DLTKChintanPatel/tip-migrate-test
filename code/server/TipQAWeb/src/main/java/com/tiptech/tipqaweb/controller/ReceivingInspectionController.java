@@ -1,4 +1,4 @@
-// LINT_TAG 8334743212C4517306612BF68000BDDD3392800B023E46956ABAB4156A749F45
+// LINT_TAG 668A7F02A28E7325C952BFF84C009BC01668EE87B089CDCF2C11F9E14261785C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.RiPwadminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
@@ -1366,6 +1368,48 @@ public class ReceivingInspectionController {
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 		}
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiRecord", method = RequestMethod.PUT)
+    public RiRecordResponseDTO getRiRecord (@RequestBody RiRecordRequestDTO request){
+        RiRecordResponseDTO response = null;
+        try {
+            response = receivingInspectionService.getRiRecord(request);
+        } catch (Exception ex) {
+            logger.error("Exception Occured : " + ex.getMessage(), ex);
+            response = new RiRecordResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiLotCertificationLetterReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getRiLotCertificationLetterReport(@RequestBody RiRecordRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = receivingInspectionService.getRiLotCertificationLetterReport(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
         return response;
     }
 }

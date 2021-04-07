@@ -1,4 +1,4 @@
-// LINT_TAG A7DFD65EAD5AAB3D59B487C1BEE4E3615C35453B00ED9BB6A5D73E767BB2C24B
+// LINT_TAG D2D2F78F2FFDC59E3D93538923F7273D00334CBD9D245F35746D7CBC8957CDBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class validatePartNumAndPopulateResponseDTO extends BaseDTO {
     private String routeCodeSn;
     private String fracasIdentifier;
     private boolean isValid;
+    private String manufacturingPlanRequired;
 
     public String getPartRevision() {
         return partRevision;
@@ -94,6 +95,14 @@ public class validatePartNumAndPopulateResponseDTO extends BaseDTO {
 
     public void setIsValid(boolean isValid) {
         this.isValid = isValid;
+    }
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
     }
 
     @Override

@@ -603,7 +603,7 @@ public class DeviceApprovalDAO {
         if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
             sb.append(" and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
         }
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
+        if(!isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) && snSetup.getShowAllNonUniqTraceByRi().equals("F")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
             }
@@ -635,7 +635,7 @@ public class DeviceApprovalDAO {
             query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
         }
 
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
+        if(!isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) && snSetup.getShowAllNonUniqTraceByRi().equals("F")){
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
             }
