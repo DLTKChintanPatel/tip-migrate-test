@@ -15,7 +15,7 @@ DECLARE
   res NUMBER;
   cnt NUMBER;
 BEGIN
-  filename := 'O210407b';
+  filename := 'o210407b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
