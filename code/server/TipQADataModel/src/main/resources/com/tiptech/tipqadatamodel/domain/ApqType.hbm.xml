@@ -436,7 +436,7 @@
             <column name="USE_EMAIL_FOR_APQ" length="1" not-null="true"/>
         </property>
         <property name="scheduleAutomation" type="string">
-            <column name="SCHEDULE_AUTOMATION" length="1">
+            <column name="SCHEDULE_AUTOMATION" length="1" default="'M'">
                 <comment>Schedule Automation: Indicates if the schedule status of APQ Task Code and APQ Processing will
                     be updated daily automatically.</comment>
             </column>

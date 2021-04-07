@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 04/DD/2021
+       date: 04/07/2021
    versions: 10.0.0.16
       issue: TWJ-4577
        desc: Add column ALW_SCHEDULE_STAT_IMPACT_APQ to the G_TASK_CODE, 
@@ -13,7 +13,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm2104DDx'
+select @filename = 'm210407a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1

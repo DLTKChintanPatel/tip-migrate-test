@@ -68,7 +68,7 @@ and open the template in the editor.
         <comment>One character field indicating the type of APQ.</comment>
       </column>
     </property><property name="alwScheduleStatImpactApq" type="string">
-      <column length="1" name="ALW_SCHEDULE_STAT_IMPACT_APQ">
+      <column length="1" name="ALW_SCHEDULE_STAT_IMPACT_APQ" default="'F'">
         <comment>Allow schedule Status Impact Schedule Status of APQ: This field indicates if the Task Code schedule status
         should impact schdule status of apq record the task is associated with.</comment>
       </column>

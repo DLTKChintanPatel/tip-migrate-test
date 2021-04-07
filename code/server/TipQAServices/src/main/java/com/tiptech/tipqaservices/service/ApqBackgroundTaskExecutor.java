@@ -1,4 +1,4 @@
-// LINT_TAG 34E6A4DC05BEF3C17D43C807B08712FC7098C234B12C2B8ED7BBAE6486BA6016
+// LINT_TAG 5B1818DD72D589E1CC5EC339A7BD0AB90D694F0E16CCF94D20E64FCB80CAA3D8
 package com.tiptech.tipqaservices.service;
 
 import java.util.Map;
@@ -64,28 +64,19 @@ public class ApqBackgroundTaskExecutor implements Runnable {
             if (!isNull(apqRecordList) && !apqRecordList.isEmpty()) {
                 List<ApqRecord> apqRecordsToSave = new ArrayList<>();
                 for (ApqRecord apqRecord : apqRecordList) {
-                    String key = apqRecord.getApqType() + "#" + apqRecord.getTypeRev() + "#" + apqRecord.getBusinessUnit();
+                    String key = getApqTypeHistMapKey(apqRecord);
                     if (apqTypeHistMap.get(key) == null) {
                         ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), Arrays.asList(apqRecord.getBusinessUnit()));
                         apqTypeHistMap.put(key, apqTypeHist);
                     }
 
                     List<ApqTaskPlan> apqTaskPlanList = apqTaskPlanDAO.getApqTaskPlanListByApqsn(apqRecord.getBusinessUnit(), apqRecord.getApqsn());
-
                     if (!isNull(apqTaskPlanList) && !apqTaskPlanList.isEmpty()) {
+                        sortApqTaskPlanList(apqTaskPlanList);
                         ApqTaskPlan headerPlan = null;
                         List<ApqTaskPlan> taskPlansToSave = new ArrayList<>();
                         List<ApqTaskPlanDTO> listToGetProcessingStatus = new ArrayList<>();
                         StringBuilder headerPlanStatus = new StringBuilder();
-
-                        Collections.sort(apqTaskPlanList, new Comparator() {
-                            @Override
-                            public int compare(Object o1, Object o2) {
-                                ApqTaskPlan obj1 = (ApqTaskPlan) o1;
-                                ApqTaskPlan obj2 = (ApqTaskPlan) o2;
-                                return obj1.getTaskSequence().compareTo(obj2.getTaskSequence());
-                            }
-                        });
 
                         for (ApqTaskPlan apqTaskPlan : apqTaskPlanList) {
                             ApqTaskPlanDTO apqTaskPlanDTO = new ApqTaskPlanDTO();
@@ -107,7 +98,6 @@ public class ApqBackgroundTaskExecutor implements Runnable {
                                 taskPlansToSave.add(advProductQualityService.prepareTaskPlanBeforeSaving(apqTaskPlan,
                                         EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), now, null, null));
                             }
-
                         }
 
                         if (!isNull(headerPlan) && !headerPlanStatus.toString().equals(headerPlan.getScheduleStatus())) {
@@ -116,15 +106,10 @@ public class ApqBackgroundTaskExecutor implements Runnable {
                                     EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), now, null, null));
                         }
 
-
                         String processingStatus = advProductQualityService.getApqProcessingScheduleStatusFromTaskPlans(listToGetProcessingStatus);
-
                         if (!StringHelper.isNullorEmpty(processingStatus) && !processingStatus.equals(apqRecord.getScheduleStatus())) {
                             apqRecord.setScheduleStatus(processingStatus);
-                            apqRecord.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                            apqRecord.setDateModified(now);
-                            apqRecord.setRevision(apqRecord.getRevision() + 1);
-                            apqRecordsToSave.add(apqRecord);
+                            apqRecordsToSave.add(advProductQualityService.prepareApqRecordForSaving(apqRecord, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), now));
                         }
 
                         apqTaskPlanDAO.saveOrUpdateApqTaskPlanList(taskPlansToSave);
@@ -146,5 +131,20 @@ public class ApqBackgroundTaskExecutor implements Runnable {
         } catch (Exception e) {
             logger.error("ApqBackgroundTaskExecutor Exception: " + e.getMessage(), e);
         }
+    }
+
+    private String getApqTypeHistMapKey(ApqRecord apqRecord) {
+        return apqRecord.getApqType() + "#" + apqRecord.getTypeRev() + "#" + apqRecord.getBusinessUnit();
+    }
+
+    private void sortApqTaskPlanList(List<ApqTaskPlan> apqTaskPlanList) {
+        Collections.sort(apqTaskPlanList, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                ApqTaskPlan obj1 = (ApqTaskPlan) o1;
+                ApqTaskPlan obj2 = (ApqTaskPlan) o2;
+                return obj1.getTaskSequence().compareTo(obj2.getTaskSequence());
+            }
+        });
     }
 }

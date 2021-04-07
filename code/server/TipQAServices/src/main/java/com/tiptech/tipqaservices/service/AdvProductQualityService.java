@@ -1,4 +1,4 @@
-// LINT_TAG F70B769F8B912BC21D26AEC863B367A16C517EEF6E1071E61D9FFE694AED6C2F
+// LINT_TAG C6A480D13BDF7084DD5BB5501148CD6756DC4F88B6D865057033CDA423DFB7F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -653,9 +653,7 @@ public class AdvProductQualityService extends BaseDAO {
             apqRecord.setApprovalMtsn(0L);
             apqRecord.setRevision(0);
         }
-        apqRecord.setWhoModified(loginId);
-        apqRecord.setDateModified(dateNow);
-        apqRecord.setRevision(apqRecord.getRevision() + 1);
+        prepareApqRecordForSaving(apqRecord, loginId, dateNow);
     }
 
     public ApqAdditionalInfoDTO getApqAdditionalInfo(Session session, ApqRecord apqRecord, List<String> businessUnitList) {
@@ -941,9 +939,7 @@ public class AdvProductQualityService extends BaseDAO {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(errorMsg));
             } else {
-                apqRecord.setWhoModified(userInfo.getLoginId());
-                apqRecord.setDateModified(currentDate);
-                apqRecord.setRevision(apqRecord.getRevision() + 1);
+                prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), currentDate);
                 apqRecord.setApqStatus(nextStatus);
 
                 populateProcessDateBasedOnStatus(apqRecord, nextStatus, currentDate);
@@ -1120,9 +1116,8 @@ public class AdvProductQualityService extends BaseDAO {
                 response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
             } else {
                 Date currentDate = dateUtils.getCurrentDBDate();
-                apqRecord.setWhoModified(userInfo.getLoginId());
-                apqRecord.setDateModified(currentDate);
-                apqRecord.setRevision(apqRecord.getRevision() + 1);
+
+                prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), currentDate);
 
                 List<ApqAppr> apqApprList = advProductQualityDAO.getApprovalsForApqRecord(session, apqRecord.getApqsn(), apqRecord.getBusinessUnit(), false);
                 populateReassignFieldsAndSendEmail(apqRecord, typeHist, req.getNewApqWhoResp(), req.getCcLoginId(),
@@ -1165,9 +1160,8 @@ public class AdvProductQualityService extends BaseDAO {
                 response.setMessage("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING");
             } else {
                 Date currentDate = dateUtils.getCurrentDBDate();
-                apqRecord.setWhoModified(userInfo.getLoginId());
-                apqRecord.setDateModified(currentDate);
-                apqRecord.setRevision(apqRecord.getRevision() + 1);
+
+                prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), currentDate);
 
                 apqRecord.setApqStatus(newStatus);
                 apqRecord.setApqRev(IncRevLetter(apqRecord.getApqRev()));
@@ -1235,10 +1229,7 @@ public class AdvProductQualityService extends BaseDAO {
                 ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
                     populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
-                    apqRecord.setRevision(apqRecord.getRevision() + 1);
-                    apqRecord.setWhoModified(userInfo.getLoginId());
-                    apqRecord.setDateModified(now);
-                    advProductQualityDAO.updateApqRecord(apqRecord);
+                    advProductQualityDAO.updateApqRecord(prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), now));
                 }
                 response.setApqRecord(apqRecord);
             }
@@ -1257,10 +1248,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (request.getAttachGrp() != null) {
             apqRecord.setAttachGrpAppr(request.getAttachGrp());
         }
-        apqRecord.setDateModified(dateUtils.getCurrentDBDate());
-        apqRecord.setRevision(apqRecord.getRevision() + 1);
-        apqRecord.setWhoModified(userInfo.getLoginId());
-        advProductQualityDAO.updateApqRecord(apqRecord);
+        advProductQualityDAO.updateApqRecord(prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
         response.setApqRecord(apqRecord);
         return response;
     }
@@ -1365,6 +1353,7 @@ public class AdvProductQualityService extends BaseDAO {
         }
 
         if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
+            headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
             planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
                     apqRecord, apqType));
         }
@@ -1375,10 +1364,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         if (!processingStatus.equals(apqRecord.getScheduleStatus())) {
             apqRecord.setScheduleStatus(processingStatus);
-            apqRecord.setWhoModified(req.getLoginId());
-            apqRecord.setDateModified(currentDate);
-            apqRecord.setRevision(apqRecord.getRevision() + 1);
-            advProductQualityDAO.updateApqRecord(apqRecord);
+            advProductQualityDAO.updateApqRecord(prepareApqRecordForSaving(apqRecord, req.getLoginId(), currentDate));
         }
 
         response.setApqTaskPlanList(responseTaskPlanList);
@@ -1535,7 +1521,13 @@ public class AdvProductQualityService extends BaseDAO {
             notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(),
                     "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
         }
-
         return taskPlan;
+    }
+
+    public ApqRecord prepareApqRecordForSaving(ApqRecord apqRecord, String loginId, Date currentDate) {
+        apqRecord.setWhoModified(loginId);
+        apqRecord.setDateModified(currentDate);
+        apqRecord.setRevision(apqRecord.getRevision() + 1);
+        return apqRecord;
     }
 }

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 04/DD/2021
+       date: 04/07/2021
    versions: 10.0.0.16
       issue: TWJ-4577
        desc: Add column ALW_SCHEDULE_STAT_IMPACT_APQ to the G_TASK_CODE, 
@@ -19,7 +19,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o2104DDx';
+  filename := 'o210407a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
