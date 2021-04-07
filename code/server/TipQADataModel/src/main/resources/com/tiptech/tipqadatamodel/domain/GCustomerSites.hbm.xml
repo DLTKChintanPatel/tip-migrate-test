@@ -93,10 +93,10 @@
       <column length="40" name="INSTITUTION"/>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
+      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
     </property>
     <property name="useForComplaintReport" type="string">
-      <column length="1" name="USE_FOR_COMPLAINT_REPORT" not-null="true"/>
+      <column length="1" name="USE_FOR_COMPLAINT_REPORT" not-null="true" default = "'F'" />
     </property>
     <property name="address5" type="string">
       <column length="240" name="ADDRESS5">

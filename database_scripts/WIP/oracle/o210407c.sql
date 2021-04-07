@@ -27,12 +27,6 @@ BEGIN
             -- ----------------------------------------------------------------------
             --			Put all SQL statements here
             -- ----------------------------------------------------------------------
-           	execute immediate
-		    'ALTER TABLE STG_REPAIR_ORDER MODIFY TRANS_TYPE VARCHAR2(1 CHAR) DEFAULT ''A''';
-		    execute immediate
-		    'ALTER TABLE STG_REPAIR_ORDER MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR) DEFAULT ''TIPQA''';
-
-            'ALTER TABLE STG_BOM_UPPER MODIFY UL_PART_REV VARCHAR2(20 char) NOT NULL';
 
             -- Table Name : G_ALT_ITEM changes ---
 
@@ -164,13 +158,6 @@ BEGIN
 
              execute immediate
             'ALTER TABLE GT_CAL_RESULT MODIFY IS_TEXT_REVISED VARCHAR2(1 CHAR) DEFAULT ''F''';
-
-
-            -- Table Name : GT_CAL_STD_USED changes ---
-
-            execute immediate
-            'ALTER TABLE GT_CAL_STD_USED MODIFY R_STATUS VARCHAR2(1 CHAR) DEFAULT ''A''';
-
 
             -- Table Name : RI_PO_LINE_ITEM changes ---
              execute immediate
@@ -317,7 +304,6 @@ BEGIN
 
             -- Table Name : IP_CRITERIA changes ---
 
-
              execute immediate
             'ALTER TABLE IP_CRITERIA MODIFY MEASUREMENT_REQ VARCHAR2(1 CHAR) DEFAULT ''F''';
 
@@ -343,7 +329,7 @@ BEGIN
             'ALTER TABLE IP_CRITERIA MODIFY PERIOD_TYPE VARCHAR2(1 CHAR) DEFAULT ''N''';
 
             execute immediate
-            'ALTER TABLE IP_CRITERIA MODIFY ACCOUNTABILITY VARCHAR2(1 CHAR) DEFAULT ''N''';
+            'ALTER TABLE IP_CRITERIA MODIFY ACCOUNTABILITY VARCHAR2(1 CHAR) DEFAULT ''C''';
 
             execute immediate
             'ALTER TABLE IP_CRITERIA MODIFY MEASUREMENT_TYPE VARCHAR2(1 CHAR) DEFAULT ''A''';

@@ -235,13 +235,6 @@ Begin
 
 	ALTER TABLE GT_CAL_RESULT ADD DEFAULT 'F' FOR IS_TEXT_REVISED;
 
-    -- Table Name : GT_CAL_STD_USED changes ---
-
-    IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'GT_CAL_STD_USED'
-    AND column_name = 'R_STATUS' AND column_default is NULL)
-
-	ALTER TABLE GT_CAL_STD_USED ADD DEFAULT 'A' FOR R_STATUS;
-
     -- Table Name : RI_PO_LINE_ITEM changes ---
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'RI_PO_LINE_ITEM'
@@ -509,7 +502,7 @@ Begin
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'IP_CRITERIA'
     AND column_name = 'ACCOUNTABILITY' AND column_default is NULL)
 
-    ALTER TABLE IP_CRITERIA ADD DEFAULT 'N' FOR ACCOUNTABILITY;
+    ALTER TABLE IP_CRITERIA ADD DEFAULT 'C' FOR ACCOUNTABILITY;
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'IP_CRITERIA'
     AND column_name = 'MEASUREMENT_TYPE' AND column_default is NULL)

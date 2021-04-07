@@ -31,7 +31,7 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
+      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
     </property>
     <property name="bomRevision" type="java.lang.Long">
       <column name="BOM_REVISION" precision="10" scale="0">
