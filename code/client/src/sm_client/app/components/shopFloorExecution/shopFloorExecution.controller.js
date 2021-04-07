@@ -1,4 +1,4 @@
-// LINT_TAG F242383E586FFC6D9C6A314041FF73C5FF6F4BA6F62A7F02396D57F042182DF
+// LINT_TAG A7D42FDE7697C3A59EC744CFCD67F213BE3C8F4455091114915F4730FFE5FE2E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15201,10 +15201,10 @@ class ShopFloorExecutionController extends ComponentController {
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementData[element.id]" />
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" ng-model="vm.customElementData[element.id]" />
                         </div>
                         <div class="col-sm-1">
-                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
                                 {{vm.vari[0].STAMP}}
                             </button>
                             <button class="btn btn-default btn-sm" ng-if="vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
