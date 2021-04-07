@@ -1,4 +1,4 @@
-// LINT_TAG 5BC4DD1DC69DFB3FD43BFCA20A16F541E9D6C7D1C8D8B5C7EBD2A26FDCE82A03
+// LINT_TAG 64C4E1646E0F832BC32FAB2AC6A7C76314542F3DFE15FCEA5678014BB849D555
 /**
  * Base controller class
  */
@@ -1434,6 +1434,10 @@ class ComponentController {
 
     objectIsEmpty(obj) {
         return (!obj || Object.keys(obj).length <= 0);
+    }
+
+    isNullOrEmptyZeroAsNotNull(field) {
+        return field == undefined || field == null || field === "";
     }
 
     /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/

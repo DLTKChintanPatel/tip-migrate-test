@@ -1,4 +1,4 @@
-// LINT_TAG B0E9CDB59B5675E2DEC5144518BCDAB48C57CEB0E7E2158CD881F4A6D61C14BA
+// LINT_TAG A7D42FDE7697C3A59EC744CFCD67F213BE3C8F4455091114915F4730FFE5FE2E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12712,17 +12712,20 @@ class ShopFloorExecutionController extends ComponentController {
                     'recordAssets': [],
                     'businessUnit': this.userData.businessUnit
                 };
-                let recordAssetElement = recordAssetElements[0];
-                recordAssetElement.subElements.forEach(subElement => {
-                    let elementParams = this.getParamsForAssetNumberValidation(subElement);
-                    if (elementParams.assetNumber) {
-                        params.recordAssets.push(elementParams);
-                    }
+                let subElementsForLabel = [];
+                recordAssetElements.forEach(recordAssetElement => {
+                    recordAssetElement.subElements.forEach(subElement => {
+                        let elementParams = this.getParamsForAssetNumberValidation(subElement);
+                        if (elementParams.assetNumber) {
+                            params.recordAssets.push(elementParams);
+                            subElementsForLabel.push(subElement);
+                        }
+                    });
                 });
                 this.dataService.validateAllRecordAssetElementData(params).then(result => result.data).then(data => {
                     if (data.message) {
                         let errorMessage = this.vari[0].FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
-                            getErrorMessageFromErrorMap(JSON.parse(data.message), recordAssetElement.subElements, this.vari[0]));
+                            getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.vari[0]));
                         this.domain.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         deferred.reject();
                     } else {
@@ -12766,6 +12769,7 @@ class ShopFloorExecutionController extends ComponentController {
     getParamsForAssetNumberValidation(element) {
         let params = {
             'elementId':                  element.elementId,
+            'subElementId':               element.id,
             'assetInputType':             element.assetInputType,
             'assetNumber':                element.dataSource[element.bindValue],
             'businessUnit':               this.userData.businessUnit,
@@ -15197,10 +15201,10 @@ class ShopFloorExecutionController extends ComponentController {
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementData[element.id]" />
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" ng-model="vm.customElementData[element.id]" />
                         </div>
                         <div class="col-sm-1">
-                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
                                 {{vm.vari[0].STAMP}}
                             </button>
                             <button class="btn btn-default btn-sm" ng-if="vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
