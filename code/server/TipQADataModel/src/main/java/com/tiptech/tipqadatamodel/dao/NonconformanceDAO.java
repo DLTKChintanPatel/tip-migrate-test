@@ -1,4 +1,4 @@
-// LINT_TAG ABCF9F68F76371FE5C815ECEF2C11FB67729B5ECCE72AE0BF951DD8C43B1A9F1
+// LINT_TAG 15B591A9E94D7F05955603C0C93A45892B328FCE6C80FE6B430E305D80CA532B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -880,10 +880,10 @@ public class NonconformanceDAO extends BaseDAO {
         writeNcLineD(anNclineD); //, false);
     }
 
-    private void writeNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
+    public void writeNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
 //    private void writeNcLineD(NclineD anNclineD, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
-        Transaction tx = null;
         Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -6128,5 +6128,14 @@ public class NonconformanceDAO extends BaseDAO {
                 riSerialsDAO.saveSISerials(session, riSerial);
             }
         }
+    }
+
+    public List<Nonconform> getLinkedNcRecordList(String businessUnit, String modLinkFrom, Long modLinkSn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modLinkFrom", modLinkFrom));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modLinkSn", modLinkSn));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "ncStatus", "VD"));
+        return queryList(Nonconform.class, conditions);
     }
 }

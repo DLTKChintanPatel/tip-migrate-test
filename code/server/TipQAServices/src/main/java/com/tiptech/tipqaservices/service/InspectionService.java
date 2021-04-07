@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
@@ -75,6 +76,7 @@ import com.tiptech.tipqadatamodel.domain.IpSkipLot;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
@@ -457,6 +459,9 @@ public class InspectionService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private RiFirstArticleDAO riFirstArticleDAO;
 
     @Autowired
     private UtilService utilService;
@@ -938,8 +943,7 @@ public class InspectionService {
     }
 
     private Boolean isIncompletePriorStepOrder(WorkOrderOperationStepDTO woOpStep, List<WorkOrderOperationStepDTO> woOpStepRelList) {
-        return (!("T".equals(woOpStep.getPreventIfPriorIncomplete()) && isAlternateGroupComplete(woOpStep, woOpStepRelList) )
-                && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+        return (!isAlternateGroupComplete(woOpStep, woOpStepRelList) && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
     }
 
     private boolean isAlternateGroupComplete(WorkOrderOperationStepDTO woOpStep, List<WorkOrderOperationStepDTO> woOpStepRelList) {
@@ -1574,12 +1578,16 @@ public class InspectionService {
             if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null) {
                 ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
                 ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
+                ipResult.setCustomerApproval(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getCustomerApproval());
+                ipResult.setSpecialProcess(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getSpecialProcess());
             }
             if ("S".equals( ipResult.getCritType() ) && dto.getProcessCode() != null) {
                 GProcessCodes processCodeDetails = gProcessCodesDAO.getProcessCode(dto.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
                 if (processCodeDetails != null) {
                     ipResult.setProcessSpec(processCodeDetails.getProcessSpec());
                     ipResult.setProcessCategory(processCodeDetails.getProcessCategory());
+                    ipResult.setCustomerApproval(processCodeDetails.getCustomerApproval());
+                    ipResult.setSpecialProcess(processCodeDetails.getSpecialProcess());
                 }
             }
             if ( !"H".equals( ipResult.getCritType() ) ) {
@@ -3112,6 +3120,9 @@ public class InspectionService {
             ipRecord.setInspBy(req.getInspBy() );
             ipRecord.setDateModified( currentDBDate );
             ipRecord.setAttachmentGrp(req.getInspectorAttachment());
+            ipRecord.setDateInsp(req.getDateInsp());
+            ipRecord.setCountry(req.getCountry());
+            ipRecord.setAdditionalChanges(req.getAdditionalChanges());
             if(req.isRemarksUpdated()){
                 ipRecord.setLotResultMtsn(memoService.saveMemo("IP", req.getBusinessUnit(), req.getInspectorRemarks(), ipRecord.getLotResultMtsn()));
             }
@@ -6786,7 +6797,32 @@ public class InspectionService {
             }
 
             list = itemDAO.getSnLowerLevelAs9102(snUpper.getBusinessUnit(), snUpper.getUlsn(), snUpper.getUlRev(), buList);
-            list.stream().forEach( item -> item.setSn(rec.getSn()));
+            if (list != null || !list.isEmpty()) {
+                for(as9102form1DTO listRecord : list) {
+                    IpFirstReceipt ipFirstReceiptRecWithSn = inspectionDAO.getIpFirstReceiptForAs9102(listRecord.getPartNumber(), listRecord.getPartRevision(), listRecord.getSerialNum(), true);
+                    if(ipFirstReceiptRecWithSn != null) {
+                        listRecord.setSn(Long.toString(ipFirstReceiptRecWithSn.getIpsn()));
+                    } else {
+                        RiFirstArticle riFirstArticleRecWithSn = riFirstArticleDAO.getRiFirstArticleForAs9102(listRecord.getPartNumber(), listRecord.getPartRevision(), listRecord.getSerialNum(), true);
+                        if(riFirstArticleRecWithSn != null) {
+                            listRecord.setSn(Long.toString(riFirstArticleRecWithSn.getRisn()));
+                        } else {
+                            IpFirstReceipt ipFirstReceiptRec = inspectionDAO.getIpFirstReceiptForAs9102(listRecord.getPartNumber(), listRecord.getPartRevision(), listRecord.getSerialNum(), false);
+                            if(ipFirstReceiptRec != null) {
+                                listRecord.setSn(Long.toString(ipFirstReceiptRec.getIpsn()));
+                            } else {
+                                RiFirstArticle riFirstArticleRec = riFirstArticleDAO.getRiFirstArticleForAs9102(listRecord.getPartNumber(), listRecord.getPartRevision(), listRecord.getSerialNum(), false);
+                                if(riFirstArticleRec != null) {
+                                    listRecord.setSn(Long.toString(riFirstArticleRec.getRisn()));
+                                } else {
+                                    listRecord.setSn("");
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+//            list.stream().forEach( item -> item.setSn(rec.getSn()));
         }
 
         if (list == null) {
@@ -6890,104 +6926,90 @@ public class InspectionService {
                 // regular criteria
                 IpCriteria crit = inspectionDAO.getIpCriteria(res.getCritSn(), res.getOriginatingBusinessUnit());
 
-                if ("C".equals(crit.getAccountability()) && acceptanceReport == null) {
+                if ("C".equals(crit.getAccountability())) {
                     dto3.setCharNo(crit.getCritCode());
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
                     dto3.setRequirement(crit.getCritDesc());
-                    List<String>  toolNumList = toolList.stream()
-                            .filter( item -> crit.getCritCode().equals(item.getCritCode()))
-                            .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
+                    List<String> toolNumList = toolList.stream()
+                            .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null )
+                            .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
+                            .collect(Collectors.toList());
                     String toolNums = String.join(", ", toolNumList);
                     dto3.setTooling(toolNums);
-                    if(ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
-                        dto3.setResults(res.getFaiResultTrace());
-                    } else {
-                        String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
-                        comment = StringHelper.filterMemoTextForPdf(comment);
-                        dto3.setResults(comment);
-                    }
-                } else if ("P".equals(crit.getAccountability()) && acceptanceReport == null) {
+                } else if ("P".equals(crit.getAccountability())) {
                     dto.setProcessSpec(res.getProcessSpec());
                     dto.setProcessCategory(res.getProcessCategory());
                     dto.setProcessName(crit.getCritDesc());
+                    dto.setCustomerApproval(res.getCustomerApproval());
                 }
-                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
-                    List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
-                    int idx = 0;
-                    while (functionalTest == null && idx < numList.size()) {
-                        IpNumResult num = numList.get(idx);
-                        if (StringUtils.isNotBlank(num.getDataCollection())) {
-                            functionalTest = num.getDataCollection().trim();
-                        }
-                        idx += 1;
+                if ("F".equals(crit.getAccountability())) {
+                    String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                    if(!isNullorEmpty(functionalTest)) {
+                        functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
+                    } else {
+                        functionalTest = regCritFunctionaltestResult;
                     }
                 }
-                if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
-                    List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
-                    int idx = 0;
-                    while (acceptanceReport == null && idx < numList.size()) {
-                        IpNumResult num = numList.get(idx);
-                        if (StringUtils.isNotBlank(num.getDataCollection())) {
-                            acceptanceReport = num.getDataCollection().trim();
-                        }
-                        idx += 1;
+                if ("A".equals(crit.getAccountability())) {
+                    String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                    if(!isNullorEmpty(acceptanceReport)) {
+                        acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
+                    } else {
+                        acceptanceReport = regCritAcceptanceReportResult;
                     }
                 }
             } else {
                 // common criteria
                 IpCommCrit crit = inspectionDAO.getIpCommonCriteriaByCritCode(res.getCritCode(), res.getOriginatingBusinessUnit());
 
-                if ("C".equals(crit.getAccountability()) && acceptanceReport == null) {
+                if ("C".equals(crit.getAccountability())) {
                     dto3.setCharNo(crit.getCritCode());
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
                     dto3.setRequirement(crit.getCritDesc());
-                    List<String>  toolNumList = toolList.stream()
-                            .filter( item -> crit.getCritCode().equals(item.getCritCode()))
-                            .map(obj -> obj.getAssetNum()).collect(Collectors.toList());
+                    List<String> toolNumList = toolList.stream()
+                            .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null)
+                            .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
+                            .collect(Collectors.toList());
                     String toolNums = String.join(", ", toolNumList);
                     dto3.setTooling(toolNums);
-                    if( ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
-                        dto3.setResults(res.getFaiResultTrace());
-                    } else {
-                        String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
-                        comment = StringHelper.filterMemoTextForPdf(comment);
-                        dto3.setResults(comment);
-                    }
-                } else if ("P".equals(crit.getAccountability()) && acceptanceReport == null) {
+                } else if ("P".equals(crit.getAccountability())) {
                     dto.setProcessSpec(res.getProcessSpec());
                     dto.setProcessCategory(res.getProcessCategory());
                     dto.setProcessName(crit.getCritDesc());
+                    dto.setCustomerApproval(res.getCustomerApproval());
                 }
 
-                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
-                    List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
-                    int idx = 0;
-                    while (functionalTest == null && idx < numList.size()) {
-                        IpNumResult num = numList.get(idx);
-                        if (StringUtils.isNotBlank(num.getDataCollection())) {
-                            functionalTest = num.getDataCollection().trim();
-                        }
-                        idx += 1;
+                if ("F".equals(crit.getAccountability())) {
+                    String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                    if(!isNullorEmpty(functionalTest)) {
+                        functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
+                    } else {
+                        functionalTest = regCritFunctionaltestResult;
                     }
                 }
-                if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
-                    List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
-                    int idx = 0;
-                    while (acceptanceReport == null && idx < numList.size()) {
-                        IpNumResult num = numList.get(idx);
-                        if (StringUtils.isNotBlank(num.getDataCollection())) {
-                            acceptanceReport = num.getDataCollection().trim();
-                        }
-                        idx += 1;
+                if ("A".equals(crit.getAccountability())) {
+                    String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                    if(!isNullorEmpty(acceptanceReport)) {
+                        acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
+                    } else {
+                        acceptanceReport = regCritAcceptanceReportResult;
                     }
                 }
             }
 
+            if (ipTypeObj != null && "T".equals(ipTypeObj.getActivateFaiRslt())) {
+                dto.setCertificate(res.getFaiResultTrace());
+                dto3.setResults(res.getFaiResultTrace());
+            } else {
+                String comment = memoService.getMemoText(new MemoRequestDTO("IP", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
+                comment = StringHelper.filterMemoTextForPdf(comment);
+                dto.setCertificate(comment);
+                dto3.setResults(comment);
+            }
+
             dto.setSpecialProcess(res.getSpecialProcess());
-            dto.setCustomerApproval(res.getCustomerApproval());
-            dto.setCertificate(res.getFaiResultTrace());
             if(dto.getProcessName()!=null) {
                 form2List.add(dto);
             }
@@ -7008,6 +7030,37 @@ public class InspectionService {
                 new JREmptyDataSource());
 
         return jasperPrint;
+    }
+
+    public String getCriteriaFaiReportString(long ipsn, String critDesc, BigDecimal target, IpResult res) {
+        String result = null;
+        StringBuilder sb = new StringBuilder();
+        List<IpNumResult> numList = inspectionDAO.getIpNumResultByCrit ( ipsn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
+        if(critDesc != null) {
+            sb.append("Description : ").append(critDesc);
+        }
+        if (target!= null) {
+            sb.append(" - Target : ");
+            if(target.compareTo(BigDecimal.ZERO) != 0) {
+                sb.append(target);
+            } else {
+                sb.append("0");
+            }
+        }
+        int idx = 0;
+        String dataCollection = null;
+        while (dataCollection == null && idx < numList.size()) {
+            IpNumResult num = numList.get(idx);
+            if (StringUtils.isNotBlank(num.getDataCollection())) {
+                dataCollection = num.getDataCollection().trim();
+            }
+            idx += 1;
+        }
+        if (!isNullorEmpty(dataCollection) ) {
+            sb.append(" - Data Collection : ").append(dataCollection);
+        }
+        result = sb.toString();
+        return result;
     }
 
     public ReportResponseDTO getFirstPassYieldReport(IpFirstPassYieldReportRequestDTO req) throws Exception {

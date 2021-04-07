@@ -1,4 +1,4 @@
-// LINT_TAG 7168337A32AB4AAA79EDD9B3523E29CD52B918AE628A4323B196418F981D5FB2
+// LINT_TAG 2240F8865050A621487305B72C2ADB07617F979716C3740D5AB473019F475D8E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiReceiverClauseDAO;
+import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
@@ -135,6 +136,8 @@ import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
@@ -150,8 +153,10 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
+import com.tiptech.tipqadatamodel.dto.RiCriteriaForLotCertiReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiLotCertificationLetterReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiModifyKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
@@ -161,6 +166,8 @@ import com.tiptech.tipqadatamodel.dto.RiPwadminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
@@ -227,6 +234,7 @@ import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationRespDTO;
@@ -295,10 +303,14 @@ import org.springframework.transaction.annotation.Transactional;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.InputStream;
 import java.io.Reader;
 import java.io.StringReader;
 import java.lang.reflect.InvocationTargetException;
@@ -311,6 +323,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -541,6 +554,12 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiSerialsDAO riSerialsDAO;
+
+    @Autowired
+    private RiRecordDAO riRecordDAO;
+
+    @Autowired
+    private UtilService utilService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -2585,6 +2604,16 @@ public class ReceivingInspectionService {
                 }
                 if(StringUtils.isEmpty(riRecord.getPartFamily()) || "T".equals(riSetup.getUseItemMasterPartFamily())) {
                     riRecord.setPartFamily(itemMaster.getPartFamily());
+                }
+                if(!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
+                    riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
+                } else {
+                    if (!isNullorEmpty(riRecord.getWarehouse())) {
+                        List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), buList);
+                        if ( warehouseList!= null && warehouseList.size()>0) {
+                            riRecord.setLocationAccept(warehouseList.get(0).getLocationAccept());
+                        }
+                    }
                 }
             }
 
@@ -5410,6 +5439,16 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, ValidationType.Validation, "attachmentGrp", acceptedWarnings);
         }
 
+        //Location Code
+        if(!"N".equals(riSetup.getLocationValidate()) && !userAcceptedAllWarning) {
+            resultPair = new ResultAndMessage();
+            ValidationType validationType = ValidationType.Off;
+            validationType = ValidationType.fromString(riSetup.getLocationAcceptValidate());
+            String locationAccept = req.getRiRecord() != null ? req.getRiRecord().getLocationAccept() : null;
+            resultPair = validationService.validateLocation(session, locationAccept, req.getBusinessUnit(), validationType, EnumTypes.MODULE_NAME.RI, "F", null);
+            addThisFailure(fails, resultPair, validationType , "acceptanceLocation", acceptedWarnings);
+        }
+
         // inspector remarks?
         if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
@@ -6848,7 +6887,8 @@ public class ReceivingInspectionService {
                 }
                 }
                 gHostTrans.setCostpointQcInspectId(costpointQcInspectId);
-                gHostTrans.setLocationAccept(warehouse.getLocationAccept()); // need to check if these fields are populated properly, probably has the lowercase issue
+                gHostTrans.setLocationAccept(riRecord.getLocationAccept());
+//                gHostTrans.setLocationAccept(warehouse.getLocationAccept()); // need to check if these fields are populated properly, probably has the lowercase issue
                 gHostTrans.setLocationReject(warehouse.getLocationReject()); // need to check if these fields are populated properly, probably has the lowercase issue
                 gHostTrans.setLocationMrb(warehouse.getLocationMrb()); // need to check if these fields are populated properly, probably has the lowercase issue
                 gHostTrans.setReasonCdReject(warehouse.getReasonCdReject() == null ? null: warehouse.getReasonCdReject().toUpperCase());
@@ -7342,13 +7382,13 @@ public class ReceivingInspectionService {
         } else {
             gHostTrans.setDateCompleted( null );
         }
+        gHostTrans.setLocationAccept(riRecord.getLocationAccept());
 //
         List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
         GWarehouse warehouse = null;
         if (warehouses.size() == 1) {
             warehouse = warehouses.get(0);
             if (warehouse != null) {
-                gHostTrans.setLocationAccept(warehouse.getLocationAccept());
                 gHostTrans.setLocationReject(warehouse.getLocationReject());
                 gHostTrans.setLocationMrb(warehouse.getLocationMrb());
                 gHostTrans.setLocationScrap(warehouse.getLocationScrap());
@@ -9576,4 +9616,196 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    public RiRecordResponseDTO getRiRecord(RiRecordRequestDTO request) {
+        RiRecordResponseDTO response = new RiRecordResponseDTO();
+        response.setRiRecord(riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public ReportResponseDTO getRiLotCertificationLetterReport(RiRecordRequestDTO request) throws Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator
+                + "WEB-INF" + File.separator + "reports" + File.separator
+                + "riLotCertificationLetterReport" + File.separator + "RiLotCertificationLetter.jasper";
+        List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
+        List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
+        ReportResponseDTO responsePdf = fillRiLotCertificationLetterReport(compiledReportFilePath, request, attachmentList);
+        if (attachmentList.size() > 0) {
+            ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
+            reportToWrite.setReportResponse(responsePdf);
+            reportToWrite.setAttachmentList(attachmentList);
+            reportToWriteList.add(reportToWrite);
+            response = reportService.generateZipReport(reportToWriteList, "RiLotCertificationLetterReport", request.getBusinessUnit());
+        } else {
+            response = responsePdf;
+        }
+        return response;
+    }
+
+    public ReportResponseDTO fillRiLotCertificationLetterReport(String compiledReportFilePath, RiRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        RiLotCertificationLetterReportResponseDTO riLotCertificationLetter = new RiLotCertificationLetterReportResponseDTO();
+        RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(request.getReceiverNumber(), request.getBusinessUnit());
+        RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
+        if (riRecord != null) {
+            fillIdentificationSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord, riSetup);
+            fillCriteriaSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord, riSetup);
+            fillLotResultSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord, attachmentList);
+            fillAssociatedNcSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord);
+            fillRiTransactionSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord);
+        }
+
+        List<RiLotCertificationLetterReportResponseDTO> riLotCertificationLetterList = new ArrayList<>();
+        riLotCertificationLetterList.add(riLotCertificationLetter);
+
+        JRBeanCollectionDataSource lotCertificationLetterReportDataSource = new JRBeanCollectionDataSource(riLotCertificationLetterList, false);
+        Map<String, Object> parameters = new HashMap<>();
+        byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
+        if (companyLogoByteArray != null) {
+            InputStream companyLogoStream = new ByteArrayInputStream(companyLogoByteArray);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+            parameters.put("showGraphicHeader", true);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, lotCertificationLetterReportDataSource);
+        System.out.println("RI Lot Certi Letter Report filling time : " + (System.currentTimeMillis() - start));
+        reportService.exportToPdf(jasperPrint, response, "RI Lot Certification Letter Report.pdf");
+
+        return response;
+    }
+
+    private void fillIdentificationSectionOfLotCertiLetterReport(RiLotCertificationLetterReportResponseDTO riLotCertificationLetter,
+                                                                 RiRecord riRecord, RiSetup riSetup) {
+        riLotCertificationLetter.setReceiverNum(riRecord.getReceiverNum());
+        riLotCertificationLetter.setPartNumber(riRecord.getPartNumber());
+        riLotCertificationLetter.setSupplier(riRecord.getSupplier());
+        riLotCertificationLetter.setLineNumber(riRecord.getLineNumber());
+        riLotCertificationLetter.setLotQty(riRecord.getLotQty());
+        riLotCertificationLetter.setSiteCode(riRecord.getSiteCode());
+        riLotCertificationLetter.setPoNumber(riRecord.getPoNumber());
+        riLotCertificationLetter.setReceiptLine(riRecord.getReceiptLine());
+        riLotCertificationLetter.setDateInsp(riRecord.getDateInsp());
+        riLotCertificationLetter.setInspBy(riRecord.getInspBy());
+        if (!isNullorEmpty(riRecord.getPartNumber())) {
+            GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+            if( itemMaster != null) {
+                riLotCertificationLetter.setPartDesc(itemMaster.getPartDesc());
+            }
+        }
+        if (!isNullorEmpty(riRecord.getSupplier())) {
+            GVendor vendor = gVendorDAO.getGVendor(riRecord.getSupplier(), riRecord.getBusinessUnit());
+            if (vendor != null) {
+                riLotCertificationLetter.setVname(vendor.getVName());
+            }
+        }
+        if (riSetup != null && "T".equals(riSetup.getUseDefIfnoCrit())) {
+            riLotCertificationLetter.setShowDefaultCritLabel(true);
+        }
+    }
+
+    private void fillCriteriaSectionOfLotCertiLetterReport(RiLotCertificationLetterReportResponseDTO riLotCertificationLetter,
+                                                           RiRecord riRecord, RiSetup riSetup) {
+        List <RiCriteriaForLotCertiReportDTO> riCriteriaListForReport = new ArrayList<>();
+        List<String> buList = new ArrayList<>();
+        buList.add(riRecord.getBusinessUnit());
+        List<RICriteriaRecordDTO> riCriteriaList = receivingDAO.getRiCriteriaRecords(buList, riRecord.getRisn(),
+                "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
+        for (RICriteriaRecordDTO criteria : riCriteriaList) {
+            RiCriteriaForLotCertiReportDTO criteriaReport = new RiCriteriaForLotCertiReportDTO();
+            copyProperties(criteria, criteriaReport);
+            riCriteriaListForReport.add(criteriaReport);
+        }
+        populateAndSetMinMaxAvgMeasure(riCriteriaListForReport);
+        riLotCertificationLetter.setRiCriteriaList(riCriteriaListForReport);
+    }
+
+    private void fillLotResultSectionOfLotCertiLetterReport(RiLotCertificationLetterReportResponseDTO riLotCertificationLetter,
+                                                            RiRecord riRecord, List<AttachmentRequestDTO> attachmentList) {
+        riLotCertificationLetter.setQtyOpen(riRecord.getQtyOpen());
+        riLotCertificationLetter.setQtyAccepted(riRecord.getQtyAccepted());
+        riLotCertificationLetter.setQtyRejected(riRecord.getQtyRejected());
+        riLotCertificationLetter.setQtyMrb(riRecord.getQtyMrb());
+        riLotCertificationLetter.setQtyScrap(riRecord.getQtyScrap());
+        riLotCertificationLetter.setQtyStocked(riRecord.getQtyStocked());
+        riLotCertificationLetter.setDateCompleted(riRecord.getDateCompleted());
+        riLotCertificationLetter.setCountry(riRecord.getCountry());
+        riLotCertificationLetter.setShelfLifeExpire(riRecord.getShelfLifeExpire());
+        if (riRecord.getLotResultMtsn() != null && riRecord.getLotResultMtsn() > 0) {
+            String inspectorMemo = getRiInspectorRemarksMemo(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit());
+            List<MemoTextForReportDTO> inspectorRemarksForReport = utilService.getMemoTextForReportDTO(inspectorMemo);
+            riLotCertificationLetter.setInspectorRemarks(inspectorRemarksForReport);
+        }
+        if(riRecord.getAttachmentGrp() > 0) {
+            AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+            atReq.setAttachmentGrp(riRecord.getAttachmentGrp());
+            atReq.setModuleType("RI");
+            attachmentList.add(atReq);
+        }
+    }
+
+    private String getRiInspectorRemarksMemo(long mtsn, String businessUnit) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setModuleType("RI");
+        memoReq.setrStatus("A");
+        memoReq.setMtsn(mtsn);
+        memoReq.setBusinessUnit(businessUnit);
+        MemoResponseDTO memo = memoService.getMemoText(memoReq, businessUnit);
+        return memo.getMemoHtml();
+    }
+
+    private void fillAssociatedNcSectionOfLotCertiLetterReport(RiLotCertificationLetterReportResponseDTO riLotCertificationLetter, RiRecord riRecord) {
+        List <LinkedNcForLotCertLetterReportDTO> linkedNcList = new ArrayList<>();
+        List<Nonconform> nonconformList = nonconformanceDAO.getLinkedNcRecordList(riRecord.getBusinessUnit(), "RI", riRecord.getRisn());
+        for (Nonconform ncRecord : nonconformList) {
+            LinkedNcForLotCertLetterReportDTO linkedNc = new LinkedNcForLotCertLetterReportDTO();
+            copyProperties(ncRecord, linkedNc);
+            linkedNcList.add(linkedNc);
+        }
+        riLotCertificationLetter.setRiAssociatedNcList(linkedNcList);
+    }
+
+    private void fillRiTransactionSectionOfLotCertiLetterReport(RiLotCertificationLetterReportResponseDTO riLotCertificationLetter, RiRecord riRecord) {
+        List<String> buList = new ArrayList<>();
+        buList.add(riRecord.getBusinessUnit());
+        List<RiTransactDTO> riTransactList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getLotNumber(), buList);
+        riLotCertificationLetter.setRiTransactionList(riTransactList);
+        if (riTransactList != null && !riTransactList.isEmpty()) {
+            riLotCertificationLetter.setHighestSn(riTransactList.get(riTransactList.size() - 1).getBeginningSn());
+            riLotCertificationLetter.setLowestSn(riTransactList.get(0).getBeginningSn());
+        }
+    }
+
+    private void populateAndSetMinMaxAvgMeasure(List<RiCriteriaForLotCertiReportDTO> riCriteriaListForReport) {
+        for (RiCriteriaForLotCertiReportDTO criteriaForReport : riCriteriaListForReport) {
+            List<RiCriteriaForLotCertiReportDTO> matchedCriteriaList = riCriteriaListForReport.stream()
+                    .filter(item -> item.getCritCode().equals(criteriaForReport.getCritCode())
+                            && item.getCritSn().equals(criteriaForReport.getCritSn())
+                            && item.getMeasure() != null)
+                    .collect(Collectors.toList());
+
+            BigDecimal minMeasure = matchedCriteriaList.stream()
+                    .map(RiCriteriaForLotCertiReportDTO::getMeasure)
+                    .min(Comparator.naturalOrder())
+                    .orElse(BigDecimal.ZERO);
+
+            BigDecimal maxMeasure = matchedCriteriaList.stream()
+                    .map(RiCriteriaForLotCertiReportDTO::getMeasure)
+                    .max(Comparator.naturalOrder())
+                    .orElse(BigDecimal.ZERO);
+
+            BigDecimal totalMeasure = matchedCriteriaList.stream()
+                    .map(RiCriteriaForLotCertiReportDTO::getMeasure)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            BigDecimal avgMeasure = BigDecimal.ZERO;
+            if (!matchedCriteriaList.isEmpty()) {
+                avgMeasure = totalMeasure.divide(BigDecimal.valueOf(matchedCriteriaList.size()), 2, RoundingMode.HALF_UP);
+            }
+
+            criteriaForReport.setMinMeasure(minMeasure);
+            criteriaForReport.setMaxMeasure(maxMeasure);
+            criteriaForReport.setAvgMeasure(avgMeasure);
+        }
+    }
 }

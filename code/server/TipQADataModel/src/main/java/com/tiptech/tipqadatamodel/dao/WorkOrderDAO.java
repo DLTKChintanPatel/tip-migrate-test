@@ -1,4 +1,4 @@
-// LINT_TAG 9BE603B94A9FE5B7DD87632C0D0FA2A7E12F9CC3AE3840596FD7CDC3AD1B3554
+// LINT_TAG F0DECC1E7C42D7181CE7FD32CFDF8588DC7ADD18731D57168708538B798A1397
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1087,6 +1087,35 @@ public class WorkOrderDAO extends BaseDAO {
         List<String> workOrders = query.list();
         return workOrders;
     }
+
+    public List<Long> getGroupIdOfTheStepsThatAreChangedWithinChangeEventNum(List<Long> filterGroupIds,
+                                                                             long changeEventNumber, String workOrder,
+                                                                             String businessUnit) {
+        String sql = " SELECT DISTINCT GROUP_ID " +
+                " FROM G_WORK_ORDER_OPERATION_STEPS " +
+                " WHERE GROUP_ID IN (:filterGroupIds) " +
+                " AND CHANGE_EVENT_NUM > 0 " +
+                " AND CHANGE_EVENT_NUM <= :changeEventNumber " +
+                " AND WORK_ORDER = :workOrder " +
+                " AND BUSINESS_UNIT = :businessUnit ";
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        if (filterGroupIds.isEmpty()) {
+            filterGroupIds.add(0L);
+        }
+        query.setParameterList("filterGroupIds", filterGroupIds);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("changeEventNumber", changeEventNumber);
+        query.setParameter("workOrder", workOrder);
+        List<Object> results = query.list();
+        List<Long> groupIds = new ArrayList<>();
+        for (Object groupId : results) {
+            if (groupId != null) {
+                groupIds.add(((BigDecimal) groupId).longValue());
+            }
+        }
+        return groupIds;
+    }
  public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(WorkOrderOperationRequestDTO request, String businessUnit, List<String> businessUnitList, String showBatchOp) {
      return getWorkOrderOperationsItems(
              request.getWorkOrder(), 
@@ -1096,7 +1125,8 @@ public class WorkOrderDAO extends BaseDAO {
              request.getAllowQueryLbu().equals("T"),
              request.getPlanNumber(),
              request.getPlanRevision(),
-             0, showBatchOp);
+             0, showBatchOp,
+             (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
             String workOrder, 
@@ -1108,6 +1138,27 @@ public class WorkOrderDAO extends BaseDAO {
             long planRevision,
             long stepOrder,
             String showBatchOp) {
+        return getWorkOrderOperationsItems(
+                workOrder,
+                businessUnit,
+                businessUnitList,
+                routeRev,
+                allowQueryLbu,
+                planNumber,
+                planRevision,
+                stepOrder, showBatchOp, null);
+    }
+    public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
+            String workOrder,
+            String businessUnit,
+            List<String> businessUnitList,
+            long routeRev,
+            boolean allowQueryLbu,
+            long planNumber,
+            long planRevision,
+            long stepOrder,
+            String showBatchOp,
+            Long changeEventNumber) {
     
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
@@ -1276,6 +1327,9 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("            AND BUSINESS_UNIT = :businessUnit \n");
         }
         sb.append("            AND ROUTE_REV <= :routeRev \n");
+        if(changeEventNumber != null) {
+            sb.append("            AND CHANGE_EVENT_NUM <= :changeEventNumber \n");
+        }
         sb.append("            GROUP BY GROUP_ID) \n");
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder) \n");
         if (allowQueryLbu) {
@@ -1316,6 +1370,9 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("planRevision", planRevision);
         if(stepOrder != 0) {
             query.setParameter("stepOrder", stepOrder);
+        }
+        if(changeEventNumber != null) {
+            query.setParameter("changeEventNumber", changeEventNumber);
         }
         
         List<Object[]> queryResult = query.list();
@@ -3041,8 +3098,10 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
         sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
-        sb.append(" ON ( G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n ");
-        sb.append(" AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList) AND G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n");
+        sb.append(" ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n ");
+        sb.append(" AND G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)  \n");
+        sb.append(" AND (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER OR G_OPERATION_HIST.PLAN_NUMBER = 0) ");
+        sb.append(" AND (G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION OR G_OPERATION_HIST.PLAN_REVISION = 0) \n");
         sb.append(" AND G_OPERATION_HIST.REVISION = G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION ) \n ");
         sb.append(" LEFT JOIN G_OPERATION_EXT ON G_OPERATION_EXT.G_OPERATION_PK = G_OPERATION_HIST.G_OPERATION_PK \n ");
         sb.append(" AND G_OPERATION_EXT.BUSINESS_UNIT = G_OPERATION_HIST.BUSINESS_UNIT \n ");
@@ -3199,6 +3258,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" AND ROUTE_REV <= :routeRev \n ");
         sb.append(" AND R_STATUS = 'A' \n ");
         sb.append(" GROUP BY GROUP_ID) \n ");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) \n ");
 
         String sql = sb.toString();
         logger.debug(sql);
@@ -3472,5 +3532,46 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("changeEventNum", changeEventNum);
 
         return query.list();
+    }
+
+    public List<WorkOrderOperationStepModifiedResponseDTO> getStepsAtChangeEventNumWithDetails(Session session, String workOrder, String businessUnit, long changeEventNum) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT DISTINCT x.STEP_ORDER, x.WHO_MODIFIED_STEP, \n");
+        sql.append("     AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, x.STEP_ORDER_SUB \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS x \n");
+        sql.append(" LEFT JOIN AC_IDS ON x.WHO_MODIFIED_STEP = AC_IDS.LOGINID\n");
+        sql.append(" WHERE \n");
+        sql.append(" 	x.WORK_ORDER = :workOrder \n");
+        sql.append(" 	AND x.CHANGE_EVENT_NUM = :changeEventNum \n");
+        sql.append(" 	AND x.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND x.STEP_SN IN ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		MAX(y.STEP_SN) \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		G_WORK_ORDER_OPERATION_STEPS y \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		y.GROUP_ID = x.GROUP_ID \n");
+        sql.append(" 		AND y.BUSINESS_UNIT = x.BUSINESS_UNIT) \n");
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("changeEventNum", changeEventNum);
+        List<Object[]> queryResult = query.list();
+        List<WorkOrderOperationStepModifiedResponseDTO> modifiedOpInfoList = new ArrayList<>();
+        for (Object[] item : queryResult) {
+            int index = 0;
+            WorkOrderOperationStepModifiedResponseDTO modifiedOpInfo = new WorkOrderOperationStepModifiedResponseDTO();
+            modifiedOpInfo.setOperationStep(( item[index] != null ) ? ( (BigDecimal) item[index] ).longValue() : 0);
+            index++;
+            modifiedOpInfo.setLoginId((String) item[index++]);
+            modifiedOpInfo.setFirstName((String) item[index++]);
+            modifiedOpInfo.setLastName((String) item[index++]);
+            modifiedOpInfo.setOperationStepSub(( item[index] != null ) ? ( (BigDecimal) item[index] ).longValue() : 0);
+            modifiedOpInfoList.add(modifiedOpInfo);
+        }
+        return modifiedOpInfoList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C257E11549CD3D0F984150945FA85177FFF2A51F5D8E3FFE063341B30E1BF010
+// LINT_TAG 59B1DFB68FB390FCFDA8FBD0EE22687DD25DD34E56F3D543AECF89E0F25707DE
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -149,7 +149,7 @@ public class OperationCodeService {
     
     public OperationCodeAuditTrailResponseDTO getOperationCodeAuditTrail(OperationCodeAuditTrailRequestDTO request){
         OperationCodeAuditTrailResponseDTO response = new OperationCodeAuditTrailResponseDTO();
-        List<GOperationHist> historyList =  operationDAO.getOperationCodeAuditTrail(request.getOperationCode(), request.getBusinessUnit());
+        List<GOperationHist> historyList = operationDAO.getOperationCodeAuditTrail(request.getOperationCode(), request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
         response.setgOperationHistList(historyList);
         return response;
     }

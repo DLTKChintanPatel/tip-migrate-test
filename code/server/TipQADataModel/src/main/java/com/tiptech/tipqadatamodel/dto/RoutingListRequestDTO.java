@@ -1,4 +1,4 @@
-// LINT_TAG 151FD55D1CB1EA8D9E48F24FB5D3587105D4F8B68DC7DAD41B9299525C619B15
+// LINT_TAG B9F5177E84DEBFFED0098741D458C201F1D6EBAB009EBFDF77DE51B198667928
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String skillLevel;
     private long routingSequenceId;
     private Long planNumber;
+    private Long planRevision;
     private String workCenterDesc;
 
     public String getWorkCenterDesc() {
@@ -228,5 +229,12 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     public void setPlanNumber(Long planNumber) {
         this.planNumber = planNumber;
     }
-    
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
 }

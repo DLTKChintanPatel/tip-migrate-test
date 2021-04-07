@@ -6,6 +6,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -96,6 +97,7 @@ public class RiPoDistributionsDAO {
             predicates.add(builder.equal(root.get("hostOrderNumber"), hostOrderNum));
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("riPoDistributionsPk")));
         List<RiPoDistributions> riPoDistributionsList = session.createQuery(criteria).list();
         for(RiPoDistributions riPO:riPoDistributionsList) {
             session.evict(riPO);
@@ -113,4 +115,31 @@ public class RiPoDistributionsDAO {
         return (RiPoDistributions) cr.uniqueResult();
     }
 
+    public RiPoDistributions getRiPodistributionsByPoDistId( String businessUnit, long poDistribuionId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoDistributions.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
+        cr.addOrder(Order.desc("riPoDistributionsPk"));
+        List<RiPoDistributions> results = cr.list();
+        if(results.isEmpty()) {
+            return null;
+        } else {
+            return results.get(0);
+        }
+    }
+
+    public List<RiPoDistributions> getRiPodistributionsByPoDistIdList( String businessUnit, long poDistribuionId, String receiverNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoDistributions.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+//        cr.add(Restrictions.gt("riPoDistributionsPk", riPoDistributionsPk));
+        List<RiPoDistributions> results = cr.list();
+        for (RiPoDistributions status: results) {
+            session.detach(status);
+        }
+        return results;
+    }
 }

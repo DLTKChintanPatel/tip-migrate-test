@@ -30,6 +30,7 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
+	<field name="htmlTable" class="java.lang.String"/>
 	<field name="text" class="java.lang.String"/>
 	<field name="image" class="java.awt.Image"/>
 	<field name="dataSegmentTypesDTO" class="java.util.ArrayList"/>
@@ -37,6 +38,18 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
+		<band height="151" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{htmlTable} != null || !$F{htmlTable}.isEmpty()]]></printWhenExpression>
+			<componentElement>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="2" width="752" height="149" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" backcolor="#FFFFFF" uuid="332dd551-e8cd-4cb0-a11f-7325f481017b">
+					<property name="net.sf.jasperreports.export.html.class" value=""/>
+				</reportElement>
+				<hc:html xmlns:hc="http://jasperreports.sourceforge.net/htmlcomponent" xsi:schemaLocation="http://jasperreports.sourceforge.net/htmlcomponent http://jasperreports.sourceforge.net/xsd/htmlcomponent.xsd" scaleType="RealHeight" horizontalAlign="Left" verticalAlign="Middle">
+					<hc:htmlContentExpression><![CDATA[$F{htmlTable}]]></hc:htmlContentExpression>
+				</hc:html>
+			</componentElement>
+		</band>
 		<band height="30" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{text} != null || !$F{text}.isEmpty()]]></printWhenExpression>
@@ -50,7 +63,7 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{image} != null]]></printWhenExpression>
 			<image scaleImage="RealSize" hAlign="Center" vAlign="Middle">
-				<reportElement stretchType="ContainerBottom" x="0" y="0" width="752" height="30" isPrintWhenDetailOverflows="true" uuid="3152be24-2097-4223-b4e7-bbd64368e9a7"/>
+				<reportElement stretchType="ContainerBottom" x="0" y="0" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3152be24-2097-4223-b4e7-bbd64368e9a7"/>
 				<imageExpression><![CDATA[$F{image}]]></imageExpression>
 			</image>
 		</band>

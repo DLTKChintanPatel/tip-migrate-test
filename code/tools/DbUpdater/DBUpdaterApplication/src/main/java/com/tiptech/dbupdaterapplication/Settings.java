@@ -71,4 +71,7 @@ public class Settings {
     public static String hibernateHikariMaximumPoolSize = "250";
     //Maximum time that a connection is allowed to sit ideal in the pool
     public static String hibernateHikariIdleTimeout = "300000";
+
+
+    public static String ORACLE_SERVER_OUTPUT_SQL = "set serveroutput on;";
 }

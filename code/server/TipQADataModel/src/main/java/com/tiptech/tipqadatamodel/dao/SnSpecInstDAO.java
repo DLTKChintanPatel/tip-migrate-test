@@ -1,11 +1,13 @@
-// LINT_TAG 769710E21C46DF5FF7946ABA0C54888B6BE500FAD6DDBC4D0E1D00EA698F1C6C
+// LINT_TAG E7EC618D8332E8CA77892038148141CB3AD896CC32CA041302D9689DBBF0F616
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -13,6 +15,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -277,5 +280,136 @@ public class SnSpecInstDAO extends BaseDAO {
         query.setParameter("changeEventNum", changeEventNum);
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
         return snSpecInstructionsList;
+    }
+
+    public String getCombinedConditionForInstructionColumn(String columnName, String parameterName, boolean nullAllowed, String extraStaticValue) {
+        List<String> conditions = new ArrayList<>();
+        conditions.add(columnName + " = :" + parameterName);
+        if (extraStaticValue != null) {
+            conditions.add(columnName + " = " + extraStaticValue);
+        }
+        if (nullAllowed) {
+            conditions.add(columnName + " IS NULL ");
+        }
+        return " (" + String.join(" OR ", conditions) + ") ";
+    }
+
+    public List<SnSpecInstructions> getSnSpecInstructionUptoChangeEvent(Session session, String workOrder,
+                                                                        List<String> businessUnits,
+                                                                        long changeEventNum,
+                                                                        AdditionalParamsToFetchInstruction additionalParams) {
+        String naString = "'N/A'";
+        String zeroString = "0";
+        StringBuilder sql = new StringBuilder();
+        sql.append(
+                " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
+                        " WHERE sn1.WORK_ORDER = :workOrder  \n" +
+                        " AND sn1.BUSINESS_UNIT IN (:businessUnits) \n" +
+                        " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and (sn2.CHANGE_EVENT_NUM <= :changeEventNum OR sn2.CHANGE_EVENT_NUM IS NULL)) ");
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        if (additionalParams != null) {
+            if (!StringHelper.isNullorEmpty(additionalParams.getOperationCode())) {
+                sql.append(" AND sn1.OPERATION_CODE = :operationCode ");
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getPartNumber())) {
+                sql.append(" AND").append(getCombinedConditionForInstructionColumn("sn1.PART_NUMBER",
+                        "partNumber",
+                        false,
+                        additionalParams.isNaPartNumberAllowed() ? naString : null));
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getPartRevision())) {
+                sql.append(" AND").append(getCombinedConditionForInstructionColumn("sn1.PART_REVISION",
+                        "partRevision",
+                        false,
+                        additionalParams.isNaPartRevisionAllowed() ? naString : null));
+            }
+            if (additionalParams.getStepOrder() != null) {
+                sql.append(" AND ")
+                        .append(getCombinedConditionForInstructionColumn("sn1.STEP_ORDER",
+                                "stepOrder",
+                                additionalParams.isNullStepOrderAllowed(),
+                                additionalParams.isZeroStepOrderAllowed() ? zeroString : null));
+            }
+            if (additionalParams.getStepOrderSub() != null) {
+                sql.append(" AND ")
+                        .append(getCombinedConditionForInstructionColumn("sn1.STEP_ORDER_SUB",
+                                "stepOrderSub",
+                                additionalParams.isNullStepOrderSubAllowed(),
+                                additionalParams.isZeroStepOrderSubAllowed() ? zeroString : null));
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getRouteCode())) {
+                sql.append(" AND ")
+                        .append(getCombinedConditionForInstructionColumn("sn1.ROUTE_CODE",
+                                "routeCode",
+                                additionalParams.isNullRouteCodeAllowed(),
+                                additionalParams.isNaRouteCodeAllowed() ? naString : null));
+            }
+            if (additionalParams.getRouteNumber() != null) {
+                sql.append(" AND sn1.ROUTE_NUMBER = :routeNumber ");
+            }
+            if (additionalParams.getAlternate() != null) {
+                sql.append(" AND sn1.ALTERNATE = :alternate ");
+            }
+            if (additionalParams.getMrpRouteRev() != null) {
+                sql.append(" AND sn1.MRP_ROUTE_REV = :mrpRouteRev ");
+            }
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SnSpecInstructions.class);
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("changeEventNum", changeEventNum);
+        if (additionalParams != null) {
+            if (!StringHelper.isNullorEmpty(additionalParams.getOperationCode())) {
+                query.setParameter("operationCode", additionalParams.getOperationCode());
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getPartNumber())) {
+                query.setParameter("partNumber", additionalParams.getPartNumber());
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getPartRevision())) {
+                query.setParameter("partRevision", additionalParams.getPartRevision());
+            }
+            if (additionalParams.getStepOrder() != null) {
+                query.setParameter("stepOrder", additionalParams.getStepOrder());
+            }
+            if (additionalParams.getStepOrderSub() != null) {
+                query.setParameter("stepOrderSub", additionalParams.getStepOrderSub());
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getRouteCode())) {
+                query.setParameter("routeCode", additionalParams.getRouteCode());
+            }
+            if (additionalParams.getRouteNumber() != null) {
+                query.setParameter("routeNumber", additionalParams.getRouteNumber());
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getAlternate())) {
+                query.setParameter("alternate", additionalParams.getAlternate());
+            }
+            if (!StringHelper.isNullorEmpty(additionalParams.getMrpRouteRev())) {
+                query.setParameter("mrpRouteRev", additionalParams.getMrpRouteRev());
+            }
+        }
+        List<SnSpecInstructions> snSpecInstructionsList = query.list();
+        if (snSpecInstructionsList != null) {
+            for (SnSpecInstructions instruction : snSpecInstructionsList) {
+                session.detach(instruction);
+            }
+        }
+        return snSpecInstructionsList;
+    }
+
+    public Long maxRevisionOfASpecificInstruction(long specInstSn, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(SPEC_INST_REV) AS MAXREV FROM SN_SPEC_INSTRUCTIONS WHERE SPEC_INST_SN = :specInstSn AND BUSINESS_UNIT = :bu ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.setParameter("bu", businessUnit);
+        query.setParameter("specInstSn", specInstSn);
+        Long max = (Long) query.uniqueResult();
+        return max == null ? 0L : max;
     }
 }

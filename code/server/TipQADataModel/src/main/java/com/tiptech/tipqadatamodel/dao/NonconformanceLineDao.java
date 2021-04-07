@@ -1,9 +1,10 @@
-// LINT_TAG D279D018811E7A6C36EF4A2366F43544EDB700E52A6FBE1E7E6DDAB40DDC8F24
+// LINT_TAG 3B63703B4E50EA1613E71CBDA1B5B660FCA6E9B180CC7056A75A13E29D82777
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineClsHist;
+import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -597,5 +598,13 @@ public class NonconformanceLineDao extends BaseDAO {
             ncLineData = null;
         }
         return ncLineData;
+    }
+
+    public List<NclineD> getNclineDPerChildNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(NclineD.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("childDocNcsn", ncsn));
+        List <NclineD> list = cr.list();
+        return list;
     }
 }

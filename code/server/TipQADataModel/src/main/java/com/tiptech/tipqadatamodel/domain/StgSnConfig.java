@@ -1,4 +1,4 @@
-// LINT_TAG 3D911B72307D36DC838065A8477CDCD8CAA71658F836DDBB3F9AC8FD41900262
+// LINT_TAG C40FC98CE197633B361358547F2189CE06320EA9D090F62ECE936E3778D2C4D2
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -76,6 +76,14 @@ public class StgSnConfig extends StgMasterBase {
     private String ulTraceCode;
     private String ulWorkOrder;
     private String llSupplyType;
+    private String ulInventoryItemNumber;
+    private String llInventoryItemNumber;
+    private String llContainer;
+    private Date llShelfLifeExpiration;
+    private Date llShelfLifeWipExpiration;
+    private BigDecimal llIssuedQuantity;
+    private Long llStepOrder;
+
 
     public String getLlSupplyType() {
         return llSupplyType;
@@ -645,5 +653,59 @@ public class StgSnConfig extends StgMasterBase {
         this.ulWorkOrder = ulWorkOrder;
     }
 
-    
+    public String getUlInventoryItemNumber() {
+        return ulInventoryItemNumber;
+    }
+
+    public void setUlInventoryItemNumber(String ulInventoryItemNumber) {
+        this.ulInventoryItemNumber = ulInventoryItemNumber;
+    }
+
+    public String getLlInventoryItemNumber() {
+        return llInventoryItemNumber;
+    }
+
+    public void setLlInventoryItemNumber(String llInventoryItemNumber) {
+        this.llInventoryItemNumber = llInventoryItemNumber;
+    }
+
+    public String getLlContainer() {
+        return llContainer;
+    }
+
+    public void setLlContainer(String llContainer) {
+        this.llContainer = llContainer;
+    }
+
+    public Date getLlShelfLifeExpiration() {
+        return llShelfLifeExpiration;
+    }
+
+    public void setLlShelfLifeExpiration(Date llShelfLifeExpiration) {
+        this.llShelfLifeExpiration = llShelfLifeExpiration;
+    }
+
+    public Date getLlShelfLifeWipExpiration() {
+        return llShelfLifeWipExpiration;
+    }
+
+    public void setLlShelfLifeWipExpiration(Date llShelfLifeWipExpiration) {
+        this.llShelfLifeWipExpiration = llShelfLifeWipExpiration;
+    }
+
+    public BigDecimal getLlIssuedQuantity() {
+        return llIssuedQuantity;
+    }
+
+    public void setLlIssuedQuantity(BigDecimal llIssuedQuantity) {
+        this.llIssuedQuantity = llIssuedQuantity;
+    }
+
+    public Long getLlStepOrder() {
+        return llStepOrder;
+    }
+
+    public void setLlStepOrder(Long llStepOrder) {
+        this.llStepOrder = llStepOrder;
+    }
 }

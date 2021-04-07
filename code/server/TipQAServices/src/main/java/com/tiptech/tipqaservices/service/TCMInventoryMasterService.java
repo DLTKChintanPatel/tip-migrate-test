@@ -1,4 +1,4 @@
-// LINT_TAG CD2AD14163AAB39581394F6ECB21E604412ABFE7DAE11E61B3300038696DA659
+// LINT_TAG 1AE6A99CA6B981945B002CF0FAA43028223DD43BA4476637BDCB25A9501F9DA1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,8 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcmInventoryWorkOrderDataDTO;
 import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
@@ -113,6 +115,7 @@ import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryMassUpdateRespObj;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
@@ -152,6 +155,7 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
+import static java.lang.Long.max;
 import static java.util.Objects.isNull;
 
 /**
@@ -280,16 +284,16 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public TcmInventory createAndGetInventoryItemFromWorkOrder(String workOrder, String partNumber, String lotCode, String businessUnit, Date currentDate) throws Throwable {
+    public TcmInventory createAndGetInventoryItem(String workOrder, String partNumber, String lotCode, String businessUnit, Date currentDate) throws Throwable {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         TcmInventory inventory = new TcmInventory();
-        populateInventoryItemFieldsForWorkOrder(inventory, workOrder, partNumber, lotCode, businessUnit, currentDate, businessUnitList);
-        TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = getInventoryCreateRequestDtoForWorkOrder(inventory, businessUnit);
-        TCMInventorySaveOrUpdateResponseDTO response = saveOrUpdateInventoryFromWorkOrder(inventoryCreateReq);
+        populateInventoryItemFields(inventory, workOrder, partNumber, lotCode, businessUnit, currentDate, businessUnitList);
+        TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = getInventoryCreateRequestDto(inventory, businessUnit);
+        TCMInventorySaveOrUpdateResponseDTO response = saveOrUpdateInventory(inventoryCreateReq);
         return response == null ? null: response.getInventory();
     }
 
-    private void populateInventoryItemFieldsForWorkOrder(TcmInventory inventory, String workOrder, String partNumber, String lotCode,
+    private void populateInventoryItemFields(TcmInventory inventory, String workOrder, String partNumber, String lotCode,
                                                          String businessUnit, Date currentDate,
                                                          List<String> businessUnitList) {
         setDefaultValuesForNewInventory(inventory, businessUnit, currentDate, businessUnitList);
@@ -303,7 +307,7 @@ public class TCMInventoryMasterService {
         inventory.setInventoryItemNumber(inventory.getLotCode() + "/" + inventory.getContainer());
     }
 
-    private TCMInventorySaveOrUpdateRequestDTO getInventoryCreateRequestDtoForWorkOrder(TcmInventory inventory, String businessUnit) {
+    private TCMInventorySaveOrUpdateRequestDTO getInventoryCreateRequestDto(TcmInventory inventory, String businessUnit) {
         TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = new TCMInventorySaveOrUpdateRequestDTO();
         inventoryCreateReq.setInventory(inventory);
         inventoryCreateReq.setIsNew(true);
@@ -349,7 +353,7 @@ public class TCMInventoryMasterService {
         }
     }
 
-    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventoryFromWorkOrder(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
+    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
         Session session = sessionFactory.openSession();
         TCMInventorySaveOrUpdateResponseDTO response = null;
         Transaction tx = null;
@@ -1203,6 +1207,33 @@ public class TCMInventoryMasterService {
         } 
     }
 
+    private void populateMassRequalificationInventoryProperty(TcmInventory inventory, TcmRequalificationRequestDTO req) {
+        req.getRequalificationRecord().setCurrentShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+        req.getRequalificationRecord().setCurrentRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+        if(!isNull(req.getRequalificationRecord().getNewShelfLifeExpirationDate())) {
+            inventory.setShelfLifeExpirationDate(req.getRequalificationRecord().getNewShelfLifeExpirationDate());
+        }
+
+        if(!isNull(req.getNewShelfLifeWipExpirationDate())) {
+            inventory.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getNewInvnStatus())) {
+            inventory.setInventoryStatus(req.getNewInvnStatus());
+        }
+
+        if(!isNull(req.getRemainingRoomMinutesUpdate())) {
+            long newRemainingRoomMinutes = req.getRemainingRoomMinutesUpdate() + (inventory.getRemainingRoomMinutes() == null ? 0L : inventory.getRemainingRoomMinutes());
+            newRemainingRoomMinutes = max(newRemainingRoomMinutes, 0L);
+            inventory.setRemainingRoomMinutes(newRemainingRoomMinutes);
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewRemainingRoomMinutes())) {
+            inventory.setRemainingRoomMinutes(req.getRequalificationRecord().getNewRemainingRoomMinutes());
+        }
+        req.getRequalificationRecord().setNewRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+    }
+
     public TcmReQualificationResponseDTO requalifyInventory(TcmRequalificationRequestDTO request) throws Throwable {
         TcmReQualificationResponseDTO response = new TcmReQualificationResponseDTO();
         ValidationType validationType = ValidationType.Lookup;
@@ -1229,14 +1260,48 @@ public class TCMInventoryMasterService {
             }
         }
         if(inventory != null) {
-            inventory.setShelfLifeExpirationDate(request.getRequalificationRecord().getNewShelfLifeExpirationDate());
-            inventory.setRemainingRoomMinutes(request.getRequalificationRecord().getNewRemainingRoomMinutes());
+            populateMassRequalificationInventoryProperty(inventory, request);
             inventory.setRevisedBy(request.getRequalificationRecord().getRequalifiedBy());
             inventory.setRevision(inventory.getRevision() + 1);
             inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
             inventory.setDateRevised(dateUtils.getCurrentDBDate());
-            inventory.setShelfLifeWipExpirationDate(request.getNewShelfLifeWipExpirationDate());
             inventory.setLifeLimitExpDate(request.getRequalificationRecord().getNewLifeLimitExpDate());
+            if(!StringHelper.isNullorEmpty(request.getCommentText())){
+                String existingMemoText = "";
+                if(inventory.getCommentMtsn() > 0){
+                    MemoRequestDTO memoReq = new MemoRequestDTO();
+                    memoReq.setBusinessUnit(request.getBusinessUnit());
+                    memoReq.setModuleType("TCM");
+                    memoReq.setMtsn(inventory.getCommentMtsn());
+                    memoReq.setrStatus("A");
+                    MemoResponseDTO memoRes = memoService.getMemoText(memoReq, request.getBusinessUnit());
+                    existingMemoText = (!isNull(memoRes) && !isNull(memoRes.getMemoHtml())) ?  memoRes.getMemoHtml() : "";
+                    existingMemoText = existingMemoText.concat(" <br> <br>");
+                }
+                existingMemoText = existingMemoText.concat(request.getCommentText());
+                inventory.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn()));
+            }
+
+            if(!isNull(request.getAttachmentGroup()) && request.getAttachmentGroup() > 0 ){
+                AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO();
+                AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO();
+
+                copyFromAttachmentDTO.setModuleType("TCM");
+                copyFromAttachmentDTO.setrStatus("A");
+                copyFromAttachmentDTO.setBusinessUnit(request.getBusinessUnit());
+                copyFromAttachmentDTO.setAttachmentGrp(request.getAttachmentGroup());
+
+                copyToAttachmentDTO.setModuleType("TCM");
+                copyToAttachmentDTO.setrStatus("A");
+                copyToAttachmentDTO.setBusinessUnit(inventory.getBusinessUnit());
+                copyToAttachmentDTO.setAttachmentGrp(inventory.getAttachmentGrp() == null ? 0 : inventory.getAttachmentGrp() );
+
+                AttachmentCopyRequestDTO copyAttachmentReq = new AttachmentCopyRequestDTO();
+                copyAttachmentReq.setCopyFromAttachmentDTO(copyFromAttachmentDTO);
+                copyAttachmentReq.setCopyToAttachmentDTO(copyToAttachmentDTO);
+                Long  newAttachment = attachmentService.copyAttachments(copyAttachmentReq);
+                inventory.setAttachmentGrp(newAttachment);
+            }
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
             TcmInventoryHist inventoryHist = new TcmInventoryHist();
@@ -1247,7 +1312,6 @@ public class TCMInventoryMasterService {
             if(request.isCommentUpdated()) {
                 requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
             }
-
 
             saveObjectList.add(inventoryHist);
             saveObjectList.add(requalification);
@@ -1539,6 +1603,94 @@ public class TCMInventoryMasterService {
 
         return response;
     }
+
+    private void populateMassUpdateInventoryProperty(TcmInventory inventory, TCMInventoryMassUpdateRequestDTO req) {
+        if(!isNull(req.getNewShelfLifeExpirationDate())) {
+            inventory.setShelfLifeExpirationDate(req.getNewShelfLifeExpirationDate());
+        }
+
+        if(!isNull(req.getNewShelfLifeWipExpirationDate())) {
+            inventory.setShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getNewInvnStatus())) {
+            inventory.setInventoryStatus(req.getNewInvnStatus());
+        }
+
+        if(!isNull(req.getRemainingRoomMinutesUpdate())) {
+            long newRemainingRoomMinutes = req.getRemainingRoomMinutesUpdate() + (inventory.getRemainingRoomMinutes() == null ? 0L : inventory.getRemainingRoomMinutes());
+            newRemainingRoomMinutes = max(newRemainingRoomMinutes, 0L);
+            inventory.setRemainingRoomMinutes(newRemainingRoomMinutes);
+        }
+
+        if(!isNull(req.getNewRemainingRoomMinutes())) {
+            inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
+        }
+    }
+
+    public TCMInventoryMassUpdateResponseDTO massUpdateOrRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
+        TCMInventoryMassUpdateResponseDTO response = new TCMInventoryMassUpdateResponseDTO();
+        if("update".equals(req.getMassUpdateType())) {
+            response = massUpdateInventory(req);
+        } else {
+            response = massRequalificationInventory(req);
+        }
+        return response;
+    }
+
+    private TcmRequalificationRequestDTO prepareRequalificationRequestData(TCMInventoryMassUpdateRequestDTO req) {
+        TcmRequalificationRequestDTO requestDTO = new TcmRequalificationRequestDTO();
+        TcmInventoryRequalification requalificationRec = new TcmInventoryRequalification();
+        requestDTO.setCommentText(req.getMassComments());
+        requestDTO.setNewShelfLifeWipExpirationDate(req.getNewShelfLifeWipExpirationDate());
+        requestDTO.setAttachmentGroup(req.getAttachmentGroup());
+        requestDTO.setCommentUpdated(req.getCommentUpdated());
+        requestDTO.setNewInvnStatus(req.getNewInvnStatus());
+        requalificationRec.setNewShelfLifeExpirationDate(req.getNewShelfLifeExpirationDate());
+        requalificationRec.setAttachmentGrp(req.getAttachmentGroup());
+        requalificationRec.setRequalifiedBy(userInfo.getLoginId());
+        requalificationRec.setNewRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
+        requalificationRec.setDateOfRequalification(utilDAO.getDBCurrentDate());
+        requalificationRec.setrStatus("A");
+        requalificationRec.setBusinessUnit(req.getBusinessUnit());
+        requestDTO.setRequalificationRecord(requalificationRec);
+        requestDTO.setBusinessUnit(req.getBusinessUnit());
+        requestDTO.setRemainingRoomMinutesUpdate(req.getRemainingRoomMinutesUpdate());
+        return  requestDTO;
+    }
+
+    public void createResponseObjectOfMassUpdateReq(TcmInventoryMassUpdateRespObj respObj, TcmInventory inventory) {
+        respObj.setAttachmentGrp(inventory.getAttachmentGrp());
+        respObj.setCommentMtsn(inventory.getCommentMtsn());
+        respObj.setInventoryItemNumber(inventory.getInventoryItemNumber());
+        respObj.setInventoryStatus(inventory.getInventoryStatus());
+        respObj.setRevisedBy(inventory.getRevisedBy());
+        respObj.setDateRevised(inventory.getDateRevised());
+        respObj.setRevision(inventory.getRevision());
+        respObj.setTcmInventoryPk(inventory.getTcmInventoryPk());
+        respObj.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+        respObj.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
+        respObj.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+        respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
+    }
+
+    public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
+        TCMInventoryMassUpdateResponseDTO response = new TCMInventoryMassUpdateResponseDTO();
+
+        List<TcmInventoryMassUpdateRespObj> updatedInfo = new ArrayList<>();
+        List<Long> inventoryPkList = req.getInverntoryPkList();
+        TcmRequalificationRequestDTO requestDTO = prepareRequalificationRequestData(req);
+        for(Long inventoryPk : inventoryPkList){
+            requestDTO.getRequalificationRecord().setTcmInventoryPk(inventoryPk);
+            requalifyInventory(requestDTO);
+            TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
+            TcmInventory inventory = tcmInventoryDAO.getTCMInventory(inventoryPk);
+            createResponseObjectOfMassUpdateReq(respObj ,inventory);
+            updatedInfo.add(respObj);
+        }
+        response.setUpdatedInfo(updatedInfo);
+        return response;
+    }
     
     public TCMInventoryMassUpdateResponseDTO massUpdateInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
         TCMInventoryMassUpdateResponseDTO response = new TCMInventoryMassUpdateResponseDTO();
@@ -1550,7 +1702,7 @@ public class TCMInventoryMasterService {
             TcmInventory inventory = tcmInventoryDAO.getTCMInventory(inventoryPk);
             if(!isNull(inventory)) {
                 TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
-                inventory.setInventoryStatus(req.getNewInvnStatus());
+                populateMassUpdateInventoryProperty(inventory, req);
                 if(!StringHelper.isNullorEmpty(req.getMassComments())){
                     String existingMemoText = "";
                     if(inventory.getCommentMtsn() > 0){
@@ -1560,7 +1712,7 @@ public class TCMInventoryMasterService {
                         memoReq.setMtsn(inventory.getCommentMtsn());
                         memoReq.setrStatus("A");
                         MemoResponseDTO memoRes = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                        existingMemoText = !isNull(memoRes) ?  memoRes.getMemoHtml() : "";
+                        existingMemoText = (!isNull(memoRes)  && !isNull(memoRes.getMemoHtml())) ?  memoRes.getMemoHtml() : "";
                         existingMemoText = existingMemoText.concat(" <br> <br>");
                     }
                     existingMemoText = existingMemoText.concat(req.getMassComments());
@@ -1598,15 +1750,8 @@ public class TCMInventoryMasterService {
                 inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
                 inventoryHist.setTcmInventoryHistPk(0);
                 tcmInventoryDAO.saveObject(inventoryHist);
-                
-                respObj.setAttachmentGrp(inventory.getAttachmentGrp());
-                respObj.setCommentMtsn(inventory.getCommentMtsn());
-                respObj.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                respObj.setInventoryStatus(inventory.getInventoryStatus());
-                respObj.setRevisedBy(inventory.getRevisedBy());
-                respObj.setDateRevised(inventory.getDateRevised());
-                respObj.setRevision(inventory.getRevision());
-                respObj.setTcmInventoryPk(inventory.getTcmInventoryPk());
+
+                createResponseObjectOfMassUpdateReq(respObj, inventory);
                 updatedInfo.add(respObj);
             }
         }
@@ -1850,6 +1995,32 @@ public class TCMInventoryMasterService {
         }
         response.setDuplicateInventoryForSingleUseItemNumberList(duplicateInventoryForMatAllocList);
 
+        return response;
+    }
+
+    public TcmInventoryListResponseDTO getTcmInventoryListMassCompletion(TcmInventoryListMassCompeletionRequestDTO request) {
+        TcmInventoryListResponseDTO response = new TcmInventoryListResponseDTO();
+        List<TcmInventory> inventoryList = new ArrayList<>();
+        if (request.getInventoryWorkOrderDataDTOList() != null && request.getInventoryWorkOrderDataDTOList().size() > 0) {
+            for (TcmInventoryWorkOrderDataDTO inventoryWorkOrderDataDTO : request.getInventoryWorkOrderDataDTOList()) {
+                List<String> buList = new ArrayList<>();
+                buList.add(inventoryWorkOrderDataDTO.getBusinessUnit());
+                TcmInventory inventory = null;
+                if (!StringHelper.isNullorEmpty(inventoryWorkOrderDataDTO.getWorkOrder()) && !"N/A".equals(inventoryWorkOrderDataDTO.getWorkOrder())) {
+                    GWorkOrders workOrders = workOrderDAO.getGWorkOrder(inventoryWorkOrderDataDTO.getWorkOrder(), inventoryWorkOrderDataDTO.getBusinessUnit());
+                    inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, workOrders.getPartNumber(),
+                            inventoryWorkOrderDataDTO.getInventoryItemNumber(), null);
+                }
+                if (isNull(inventory) && !StringHelper.isNullorEmpty(inventoryWorkOrderDataDTO.getInventoryItemNumber())) {
+                    inventory = tcmInventoryDAO.getTCMInventory(buList, inventoryWorkOrderDataDTO.getInventoryItemNumber());
+                }
+                if (inventory != null) {
+                    inventoryList.add(inventory);
+                }
+            }
+        }
+
+        response.setInventoryList(inventoryList);
         return response;
     }
 }

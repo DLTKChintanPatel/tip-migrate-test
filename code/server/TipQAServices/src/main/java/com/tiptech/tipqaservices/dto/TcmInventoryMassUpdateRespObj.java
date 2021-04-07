@@ -1,3 +1,4 @@
+// LINT_TAG 86F5D63FB44725DA1B6A07F324074FC517B2361C9BE42369CA7B2BE2237CCE4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,10 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,10 +24,18 @@ public class TcmInventoryMassUpdateRespObj {
     private Long attachmentGrp;
     private String revisedBy;
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
     private Date dateRevised;
     private long revision;
     private long tcmInventoryPk;
-    
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    private Date shelfLifeExpirationDate;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    private Date shelfLifeWipExpirationDate;
+    private Long remainingRoomMinutes;
+    private Long requalificationPerformed;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -88,7 +100,36 @@ public class TcmInventoryMassUpdateRespObj {
     public void setTcmInventoryPk(long tcmInventoryPk) {
         this.tcmInventoryPk = tcmInventoryPk;
     }
-    
-    
-    
+
+    public Date getShelfLifeExpirationDate() {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+
+    public Long getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public Long getRequalificationPerformed() {
+        return requalificationPerformed;
+    }
+
+    public void setRequalificationPerformed(Long requalificationPerformed) {
+        this.requalificationPerformed = requalificationPerformed;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 731619BAB627044309BCD51AD736EAD9266C8CB26317D60317CC6D0D8B0B230B
+// LINT_TAG 695A6BCC459BF7085F5870B3A6A523BE354C8E68197CA3F45CFFFC1C0020A80F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
@@ -196,6 +197,13 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
+                if(pwadmin == null) {
+                    success = false;
+                    String errorMessage = PropertyUtil.getString("MODULE_SETUP_MISSING").replace("%s", "TCM");
+                    response.setMessage(errorMessage);
+                    response.setTakeConfirmation(false);
+                    break;
+                }
                 if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
@@ -296,7 +304,10 @@ public class TemperatureControlledMaterialService {
                 if (transactionInRecord != null) {
                     Date outDate = dateUtils.getCurrentDBDate();
                     Date inDate = transactionInRecord.getInDate();
-                    long diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
+                    long diffInMillies = 0;
+                    if (outDate != null && inDate != null) {
+                        diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
+                    }
                     long diff = TimeUnit.MINUTES.convert(diffInMillies, TimeUnit.MILLISECONDS);
                     materialAllocation.setRemainingCoolerMinutes(diff);
                 }

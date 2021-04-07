@@ -1,4 +1,4 @@
-// LINT_TAG F864701D6E424A1D8EDC4E718DC1F261C15C9E01761A526869A90C97A6603C2D
+// LINT_TAG A3E0E805B0110052996C5AF21D5D51C2FC78682A5398100D10128B7F666B0A6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private Long parentPlanNumber;
     private String partNumber;
     private String partRevision;
+    private String planApprovalStatus;
     
     public FindFormRouteCodeRequestDTO(){
         this.parentPlanNumber = -1L;
@@ -170,10 +171,18 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
     }
-    
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
+
     @Override
     public String toString() {
-        return "FindFormRouteCodeRequestDTO{" + "routeCode=" + routeCode + ", routingNumber=" + routingNumber + ", description=" + description + ", mrpRevision=" + mrpRevision + ", alternate=" + alternate + ", hostOrganization=" + hostOrganization + ", orgRouteCode=" + orgRouteCode + ", ncNumber=" + ncNumber + ", routingType=" + routingType + ", routingReleased=" + routingReleased + ", routeRev=" + routeRev + ", planNumber=" + planNumber + ", planRevision=" + planRevision + '}';
+        return "FindFormRouteCodeRequestDTO{" + "routeCode=" + routeCode + ", routingNumber=" + routingNumber + ", description=" + description + ", mrpRevision=" + mrpRevision + ", alternate=" + alternate + ", hostOrganization=" + hostOrganization + ", orgRouteCode=" + orgRouteCode + ", ncNumber=" + ncNumber + ", routingType=" + routingType + ", routingReleased=" + routingReleased + ", routeRev=" + routeRev + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus +'}';
     }
 
    

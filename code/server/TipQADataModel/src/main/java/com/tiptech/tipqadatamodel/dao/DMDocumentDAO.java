@@ -1,4 +1,4 @@
-// LINT_TAG 37C9AA745CC9D0F2A05133D5DE69D4500DDDE0DD2E7D307A68C73494C23191F4
+// LINT_TAG 6F90D9BED5E8BB7F8A80C93B5F2D6CA42056AEDC242BE7F25B1341693A287346
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1348,8 +1348,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "FROM DM_CHILD_DOCS C \n" );
         sb.append( "LEFT JOIN DM_RELEASED R \n" );
         sb.append( "ON (C.BUSINESS_UNIT = R.BUSINESS_UNIT AND C.CHILD_DMSN = R.DMSN AND C.CHILD_DOC_REV = R.DOC_REV )\n");
-        sb.append( "AND R.DOC_REV_INDEX = \n" );
-        sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+        sb.append( "AND R.DM_RELEASED_PK = \n" );
+        sb.append( "(SELECT MAX (DM_RELEASED_PK) \n" );
         sb.append( "FROM DM_RELEASED x \n" );
         sb.append( "WHERE     x.DMSN = R.DMSN \n" );
         sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
@@ -1366,8 +1366,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND x.DMSN = D.DMSN \n" );
         sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT) \n" );
         if(!showAllDocs) {
-            sb.append( "AND R.DOC_REV_INDEX = \n" );
-            sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+            sb.append( "AND R.DM_RELEASED_PK = \n" );
+            sb.append( "(SELECT MAX (DM_RELEASED_PK) \n" );
             sb.append( "FROM DM_RELEASED x \n" );
             sb.append( "WHERE     x.DMSN = R.DMSN \n" );
             sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
@@ -2751,5 +2751,27 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+
+    public List<DmDocument> getDmDocumentPerNcsnList(Session session, long ncsn, String businessUnit) {
+        Criteria ca = session.createCriteria( DmDocument.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "ncsn", ncsn ) );
+        List<DmDocument> result = ca.list();
+        return result;
+    }
+
+    public int clearNcsnDmRelease(Session session, long ncsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("UPDATE DM_RELEASED SET NCSN = NULL \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND NCSN = :ncsn ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
     }
 }

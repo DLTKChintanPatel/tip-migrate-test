@@ -82,5 +82,21 @@ public class TcmInventoryController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/api/tcm/saveOrUpdateInventory", method = RequestMethod.PUT)
+    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) {
+        TCMInventorySaveOrUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.saveOrUpdateInventory(req, true);
+            }
+        } catch (Throwable e) {
+            response = new TCMInventorySaveOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     
 }

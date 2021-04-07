@@ -473,13 +473,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
                 sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
                 sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
-            } else {
+            }
+            /*else {
                 sql.append("AND (N.NCSN IN ( \n");
                 sql.append("    SELECT NCSN \n");
                 sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
                 sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
                 sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit)) \n");
-            }
+            }*/
             sql.append("AND S.SN = :serialNumber \n");
             sql.append("AND N.NC_SERIALS = 'T' \n");
             sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD') \n");

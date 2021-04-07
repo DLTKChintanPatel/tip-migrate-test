@@ -1,4 +1,4 @@
-// LINT_TAG E318908C083B7903DD5F203A76CAA98FE37220C8EA7D067E6D1E96C7CAA733AB
+// LINT_TAG EDC8E87DAD515B64AC991EB21C67C399EB3BBCC324369EC25D0555121692CA69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
     private String partNumber;
     private long planNumber;
     private long planRevision;
+    private boolean checkChangeEventNumber;
+    private Long changeEventNumber;
 
     public long getPlanNumber() {
         return planNumber;
@@ -57,7 +59,23 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
     public String getPartNumber() {
         return partNumber;
     }
-    
+
+    public boolean isCheckChangeEventNumber() {
+        return checkChangeEventNumber;
+    }
+
+    public void setCheckChangeEventNumber(boolean checkChangeEventNumber) {
+        this.checkChangeEventNumber = checkChangeEventNumber;
+    }
+
+    public Long getChangeEventNumber() {
+        return changeEventNumber;
+    }
+
+    public void setChangeEventNumber(Long changeEventNumber) {
+        this.changeEventNumber = changeEventNumber;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.

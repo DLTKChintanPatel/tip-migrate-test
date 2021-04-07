@@ -1,4 +1,4 @@
-// LINT_TAG D489BAC19B2F03AAFD1F9B84E1BFC3868F4E1AAD7C8A5298495130D73163104E
+// LINT_TAG 469F0BBFE6666418022537A2C17673689F6FA5319032138D85CB7849C254E1DB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -111,6 +111,7 @@ public class AuditTrailService {
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCa");
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "PREVENTIVE_ACTION_DESCRIPTION", "preventMtsn", "attachGrpPa");
         caHistTables.put(CaAppr.class, "casn");
+        addMemoAttach(CaAppr.class.getSimpleName(), "APPR_REJECT_COMMENT_MTSN", "apprRejectCommentMtsn", "");
 //        caHistTables.put(CaFollowupHist.class, "casn");
         caHistTables.put(CaTaskPlanHist.class, "casn");
         addMemoAttach(CaTaskPlanHist.class.getSimpleName(), "CA_PA_DESCRIPTION", "taskPlanMtsn", "attachGrpTaskPlan");
@@ -266,7 +267,7 @@ public class AuditTrailService {
             String fieldName = null;
             for (Field field : allFields) {
                 fieldName = field.getName();
-                if (fieldName != null && !fieldName.toUpperCase().endsWith("PK") && (classType != CaAppr.class || "apprRejectReason".equals(fieldName))) {
+                if (fieldName != null && !fieldName.toUpperCase().endsWith("PK")) {
                     AuditTrailColumnDTO dataField = new AuditTrailColumnDTO();
                     dataField.setDataField(field.getName());
                     columnNames.add(dataField);

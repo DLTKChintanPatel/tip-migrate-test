@@ -1,4 +1,4 @@
-// LINT_TAG 156E460F8A670B030623198472B7C5D9D0A12F58FA184B0F9C7B3EBA87AA5B55
+// LINT_TAG 57CF818977DEE15AEF1D8059ADF03D1D69D97EF3BBB3AF8AB1A6806D6ED2CA5F
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class GetRouteCodeByPlanRequestDTO extends BaseRequestDTO{
     private Long planNumber;
     private Long planRevision;
+    private String routeCode;
 
     public GetRouteCodeByPlanRequestDTO() {
     }
@@ -24,6 +25,14 @@ public class GetRouteCodeByPlanRequestDTO extends BaseRequestDTO{
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
+
+    public String getRouteCode() {
+        return routeCode;
+    }
+
+    public void setRouteCode(String routeCode) {
+        this.routeCode = routeCode;
     }
     
     @Override

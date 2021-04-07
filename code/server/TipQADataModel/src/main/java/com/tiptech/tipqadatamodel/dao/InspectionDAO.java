@@ -1,4 +1,4 @@
-// LINT_TAG 7A3B8137C06372B16E810E8E2A00203452FE8F7F5F9F122C0D44BE7A4E823944
+// LINT_TAG ACCD5628A7D2A08EA201517FD016668680458B7EB5344EBC523BD0C92F1D9303
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -64,7 +64,6 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
@@ -3819,6 +3818,23 @@ public class InspectionDAO extends BaseDAO {
         return resultList;
     }
 
+    public IpFirstReceipt getIpFirstReceiptForAs9102(String partNumber, String partRevision, String serialNum, boolean useSerialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpFirstReceipt.class );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.eq( "partRevision", partRevision ) );
+        if ( useSerialNumber) {
+            cr.add( Restrictions.eq( "serialNum", serialNum ) );
+        }
+        cr.addOrder(Order.desc("ipFirstReceiptPk"));
+        List<IpFirstReceipt> results= cr.list();
+        if(results.isEmpty()) {
+            return null;
+        } else {
+            return results.get(0);
+        }
+    }
+
     @Transactional
     public List<IpSampLevelHist> getIpSampLevelHistList(long ipMasterPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -4015,11 +4031,20 @@ public class InspectionDAO extends BaseDAO {
         return result;
     }
 
+    public List<IpResult> getIpResultPerNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(IpResult.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("childNcsn", ncsn));
+
+        List<IpResult> ipResults = cr.list();
+        return ipResults;
+    }
+
     public List<ProcessCodeIPCriteriaDTO> getProcessCodeIpCritria(String[] processCodes, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         List<ProcessCodeIPCriteriaDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(128);
-        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
+        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category, p.customer_approval, p.special_process FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
         sql.append("WHERE (c.crit_code = x.crit_code)  \n");
         sql.append(" AND (x.process_code in (:PROCESS_CODE)) " );
         sql.append(" AND (x.process_code = p.process_code) " );
@@ -4040,6 +4065,8 @@ public class InspectionDAO extends BaseDAO {
                 dto.setProcessCode((String)result[1]);
                 dto.setProcessSpec((String)result[2]);
                 dto.setProcessCategory((String)result[3]);
+                dto.setCustomerApproval((String)result[4]);
+                dto.setSpecialProcess((String)result[5]);
                 response.add(dto);
             }
         }

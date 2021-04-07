@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtOverdueAssetsReportForSupplierTransaction" pageWidth="792" pageHeight="612" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="95"/>
 	<property name="ireport.y" value="14"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -227,7 +219,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="390" y="25" width="133" height="13" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
@@ -246,23 +238,23 @@
 	</title>
 	<detail>
 		<band height="25" splitType="Stretch">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="-11" y="0" width="211" height="20" uuid="c36e63db-5e66-47ba-aafe-0b227e0bcb5c"/>
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="208" y="0" width="215" height="20" uuid="eed93291-cf6f-47ef-b2f0-dfeb9aa115d0"/>
 				<textFieldExpression><![CDATA[$F{toolDesc}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="430" y="0" width="100" height="20" uuid="bea05f5c-0368-483c-9eed-b5ae4afa9a74"/>
 				<textFieldExpression><![CDATA[$F{stockRoomLoc}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" pattern="M/d/yyyy" isBlankWhenNull="true">
 				<reportElement x="623" y="0" width="60" height="20" uuid="34b15001-32f4-4c0d-89a9-2c89ffed0fde"/>
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" pattern="M/d/yyyy" isBlankWhenNull="true">
 				<reportElement x="692" y="0" width="60" height="20" uuid="024fa21b-4cc4-4060-9eee-8734de40983a"/>
 				<textFieldExpression><![CDATA[$F{dateDue}]]></textFieldExpression>
 			</textField>
@@ -308,7 +300,7 @@
 				</reportElement>
 				<text><![CDATA[Query]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField textAdjust="StretchHeight">
 				<reportElement stretchType="RelativeToTallestObject" x="2" y="26" width="750" height="51" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
 				<textElement textAlignment="Left">
 					<font size="8"/>

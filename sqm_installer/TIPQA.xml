@@ -319,7 +319,7 @@
                     </actionList>
                     <distributionFileList>
                         <distributionFile>
-                            <origin>sm_installation_root/apache-tomcat-9.0.39-windows-x64.zip</origin>
+                            <origin>sm_installation_root/apache-tomcat-9.0.44-windows-x64.zip</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/TipQAWeb.war</origin>
@@ -454,7 +454,7 @@
     <initializationActionList>
         <setInstallerVariable>
             <name>default_tomcat_directory</name>
-            <value>apache-tomcat-9.0.39</value>
+            <value>apache-tomcat-9.0.44</value>
         </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
@@ -659,7 +659,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}</destinationDirectory>
             <explanation>Unzipping Tomcat</explanation>
-            <zipFile>${installdir}\apache-tomcat-9.0.39-windows-x64.zip</zipFile>
+            <zipFile>${installdir}\apache-tomcat-9.0.44-windows-x64.zip</zipFile>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -1957,7 +1957,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </addTextToFile>
         <deleteFile>
-            <path>${installdir}\apache-tomcat-9.0.39-windows-x64.zip</path>
+            <path>${installdir}\apache-tomcat-9.0.44-windows-x64.zip</path>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>

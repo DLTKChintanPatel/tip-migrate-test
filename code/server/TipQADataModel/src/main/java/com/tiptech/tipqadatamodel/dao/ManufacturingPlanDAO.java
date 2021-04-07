@@ -1,4 +1,4 @@
-// LINT_TAG 8F596A371CDE2FBEDF3D7BBA35E39F55F36D1F848DA55EC55DB81DD9E697A8FA
+// LINT_TAG 7B75382017E13CC3F4FF09FC76A9C4E614EEECB64D5B4AC79B8E3D4E10906788
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -605,6 +605,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND EXT.SPEC_INST_REV = 1");
+        sql.append("        AND A.WORK_ORDER = 'N/A'");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -629,7 +630,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return specificInstructions;
     }
     
-    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList, boolean filterWoAssociatedInstruction, String substituteWo) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -644,7 +645,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
-        sql.append("        AND A.R_STATUS = 'A'");
+        if(filterWoAssociatedInstruction) {
+            sql.append("        AND A.WORK_ORDER = '" + substituteWo +"'");    //Manufacturing plan report should not have work order specific instruction
+        }
+        sql.append("        AND A.R_STATUS = 'A' ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -968,44 +972,46 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     item.getPlanRevision(),
                     item.getBusinessUnit()
             );
-            GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,session);
-            if(oldExt != null) {
-                BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+            if(operation != null) {
+                GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,session);
+                if(oldExt != null) {
+                    BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+                }
+                if(!"APPROVED".equals(operation.getPlanApprovalStatus())) {
+                    operation.setPlanApprovalStatus("APPROVED");
+                    GOperationExt ext = new GOperationExt();
+                    GOperationHist hist = new GOperationHist();
+
+                    operation.setRevision(operation.getRevision() + 1);
+                    item.setRevision(String.valueOf(operation.getRevision()));
+                    operation.setWhoModified(whoModified);
+                    operation.setDateModified(now);
+
+                    BeanUtils.copyProperties(operation, ext);
+                    BeanUtils.copyProperties(operation, hist);
+
+                    session.saveOrUpdate(operation);
+                    operation = operationDAO.getGOperationByPlanNumber(
+                            session,
+                            item.getItemValue(),
+                            item.getPlanNumber(),
+                            item.getPlanRevision(),
+                            item.getBusinessUnit()
+                    );
+                    ext.setGOperationPk(operation.getGOperationPk());
+                    session.save(ext);
+                    session.save(hist);
+                    updateRouteOperationStep(operation, session);
+                }
             }
-            if(!"APPROVED".equals(operation.getPlanApprovalStatus())) {
-                operation.setPlanApprovalStatus("APPROVED");
-                GOperationExt ext = new GOperationExt();
-                GOperationHist hist = new GOperationHist();
 
-                operation.setRevision(operation.getRevision() + 1);
-                item.setRevision(String.valueOf(operation.getRevision()));
-                operation.setWhoModified(whoModified);
-                operation.setDateModified(now);
-
-                BeanUtils.copyProperties(operation, ext);
-                BeanUtils.copyProperties(operation, hist);
-
-                session.saveOrUpdate(operation);
-                operation = operationDAO.getGOperationByPlanNumber(
-                        session,
-                        item.getItemValue(),
-                        item.getPlanNumber(),
-                        item.getPlanRevision(),
-                        item.getBusinessUnit()
-                );
-                ext.setGOperationPk(operation.getGOperationPk());
-                session.save(ext);
-                session.save(hist);
-                updateRouteOperationStep(operation, session);
-            }
-            
         } else if ("INSTRUCTIONS".equals(item.getPlanItem())) {
             SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
                     item.getSpecInstSn(),
                     item.getBusinessUnit(),
                     session
             );
-            if(!"APPROVED".equals(instruction.getPlanApprovalStatus())) {
+            if(instruction != null && !"APPROVED".equals(instruction.getPlanApprovalStatus())) {
                 SnSpecInstructions newInstruction = new SnSpecInstructions();
                 BeanUtils.copyProperties(instruction, newInstruction);
                 instruction.setRStatus("I");
@@ -1033,7 +1039,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());
             GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, session);
-            if(!"APPROVED".equals(routeCode.getPlanApprovalStatus())) {
+            if(routeCode != null && !"APPROVED".equals(routeCode.getPlanApprovalStatus())) {
                 routeCode.setPlanApprovalStatus("APPROVED");
                 routeCode.setWhoModified(whoModified);
                 routeCode.setDateModified(now);
@@ -1538,7 +1544,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
     }
 
-    public BaseDTO revertGInstruction(Long specInstSn, String businessUnit, Session session) throws Exception{
+    public BaseDTO revertGInstruction(Long specInstSn, long changeEventNum, String businessUnit, Session session) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -1546,14 +1552,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
-        SnSpecInstructions snSpecInstructionRecord = querySingle(session, SnSpecInstructions.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.EQ, "changeEventNum", changeEventNum));
+        List<SnSpecInstructions> snSpecInstructionRecordList = queryList(SnSpecInstructions.class, conditions, session);
 
-        if(!isNull(snSpecInstructionRecord)) {
-            session.delete(snSpecInstructionRecord);
-
-//            snSpecInstructionRecord.setRStatus("I");
-//            session.update(snSpecInstructionRecord);
-
+        if(!isNull(snSpecInstructionRecordList)) {
+            for (SnSpecInstructions snSpecInstructionRecord : snSpecInstructionRecordList) {
+                SnSpecInstructionsExt ext = snSpecInstDAO.getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(),
+                        snSpecInstructionRecord.getSpecInstRev(),
+                        snSpecInstructionRecord.getBusinessUnit(),
+                        session);
+                session.delete(snSpecInstructionRecord);
+                session.delete(ext);
+            }
+            // After delete all the revision related to current change event, all the previous revision are left
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
             Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
@@ -1576,17 +1587,18 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 copyProperties(oldSnSpecInstructionRecord, newSnSpecInstructionRecord);
                 newSnSpecInstructionRecord.setSnSpecInstructionsPk(0L);
                 newSnSpecInstructionRecord.setRStatus("A");
-                newSnSpecInstructionRecord.setChangeEventNum(oldSnSpecInstructionRecord.getChangeEventNum() - 1);
-                newSnSpecInstructionRecord.setSpecInstRev(snSpecInstructionRecord.getSpecInstRev() + 1);
+                newSnSpecInstructionRecord.setChangeEventNum(changeEventNum - 1);
+                newSnSpecInstructionRecord.setSpecInstRev(oldSnSpecInstructionRecord.getSpecInstRev() + 1);
                 session.save(newSnSpecInstructionRecord);
-                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(), oldSnSpecInstructionRecord.getSpecInstRev(), snSpecInstructionRecord.getBusinessUnit());
+                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(oldSnSpecInstructionRecord.getSpecInstSn(),
+                        oldSnSpecInstructionRecord.getSpecInstRev(),
+                        businessUnit);
                 SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
                 copyProperties(oldExt, newExt);
                 copyProperties(newSnSpecInstructionRecord, newExt);
                 session.save(newExt);
             }
         }
-
         return response;
     }
 

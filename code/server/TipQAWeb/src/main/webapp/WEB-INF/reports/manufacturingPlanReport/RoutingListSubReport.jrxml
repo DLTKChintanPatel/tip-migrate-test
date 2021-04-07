@@ -84,7 +84,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="35">
+		<band height="32">
 			<subreport>
 				<reportElement positionType="Float" x="0" y="0" width="752" height="32" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="b8ff4acd-c52b-4f13-afd4-a07e9027faea">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

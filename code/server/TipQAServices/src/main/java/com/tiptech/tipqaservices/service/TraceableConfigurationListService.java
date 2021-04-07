@@ -1,4 +1,4 @@
-// LINT_TAG 6A6787AFD8140BA8E269A6E8EAF83C8BB9B599583FBDC63C8A22F10F332D4043
+// LINT_TAG AFBB39BFA182A2214EC152C5ABC1F0796F1968F8018723F3C6EE5F2147D7508E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -48,7 +48,6 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
@@ -100,6 +99,7 @@ import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcCompletionApprovalRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
@@ -164,6 +164,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1360,7 +1361,11 @@ public class TraceableConfigurationListService {
             throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
         }
         imMaterialAllocation.setBusinessUnit(businessUnit);
-        imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        try {
+            imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        } catch (BeanCreationException ex) {
+            imMaterialAllocation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        }
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
@@ -1509,6 +1514,20 @@ public class TraceableConfigurationListService {
         parentTree.setParentId(0L);
         parentTree.setIndenturedData();
         tempTree.add(parentTree);
+        if(!isNullorEmpty(upperLevel.getUlPartNumber())) {
+            GItemMaster ulItemMaster = itemDAO.getItemMaster(upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit());
+            if(ulItemMaster != null) {
+                GItemMasterExt ext = itemDAO.getItemMasterExt(ulItemMaster.getPartNumber(), ulItemMaster.getBusinessUnit());
+                parentTree.setTraceBySerialNumber(ulItemMaster.getTraceBySerialNumber());
+                parentTree.setTraceByLotCode(ulItemMaster.getTraceByLotCode());
+                parentTree.setTraceByDateCode(ulItemMaster.getTraceByDateCode());
+                parentTree.setTraceByHeatCode(ulItemMaster.getTraceByHeatCode());
+                parentTree.setTraceByReceiverNumber(ulItemMaster.getTraceByReceiverNumber());
+                if(ext != null) {
+                    parentTree.setTraceByInventoryItemNumber(ext.getTraceByInventoryItemNumber());
+                }
+            }
+        }
         tempResponse.setTraceableIndenturedTreeView(tempTree);
 
         response = tempResponse;
@@ -2019,6 +2038,10 @@ public class TraceableConfigurationListService {
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
+                GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(traceableConfigurationItem.getUlPartNumber(), traceableConfigurationItem.getBusinessUnit());
+                if (itemMasterExt != null) {
+                    traceableConfigurationItem.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+                }
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
                     handleSnUpperLevelDTOConfigEffDate(traceableConfigurationItem);
                     tcList.add(traceableConfigurationItem);
@@ -2061,6 +2084,10 @@ public class TraceableConfigurationListService {
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
+                GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(traceableConfigurationItem.getUlPartNumber(), traceableConfigurationItem.getBusinessUnit());
+                if (itemMasterExt != null) {
+                    traceableConfigurationItem.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+                }
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
                     tcList.add(traceableConfigurationItem);
                 }
@@ -2456,10 +2483,11 @@ public class TraceableConfigurationListService {
             }
 
             if(req.getCopyUlsn() != null) {
-
-                boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
-                if(!checkConfigRequired) {
-                    return response;
+                if (!req.isFromWo()) {
+                    boolean checkConfigRequired = checkTcItemConfigurationRequired(req, response, buList);
+                    if(!checkConfigRequired) {
+                        return response;
+                    }
                 }
 
                 TcBOMRequestDTO currentBomReq = buildTcBOMRequestDTO(req.getOrignalRecord());
@@ -2484,7 +2512,7 @@ public class TraceableConfigurationListService {
                 }
 
                 boolean lowerValid = validateTcBomLower(bomLowerList, snSetup, buList);
-                if(!lowerValid) {
+                if(!lowerValid && !req.isFromWo()) {
                     response.setMessage("INVALID_PART_NUMBER");
                     return response;
                 }
@@ -2564,7 +2592,7 @@ public class TraceableConfigurationListService {
         return response;
     }
     
-    private TcBOMRequestDTO buildTcBOMRequestDTO(SnBomUpper snBomUpper) throws Exception {
+    public TcBOMRequestDTO buildTcBOMRequestDTO(SnBomUpper snBomUpper) throws Exception {
         TcBOMRequestDTO tcBOMRequestDTO =  new TcBOMRequestDTO();
         BeanUtils.copyProperties(tcBOMRequestDTO, snBomUpper);
         return tcBOMRequestDTO;
@@ -3253,6 +3281,9 @@ public class TraceableConfigurationListService {
                 listRow.setPartNumberDesc(printableItem.getLeft().getPartDesc());
                 listRow.setFolderLoc(printableItem.getRight().replace(topLevelFolderPath + File.separator, ""));
                 listRow.setInventoryItemNumber(printableItem.getLeft().getLlInventoryItemNumber());
+                listRow.setDateCode(printableItem.getLeft().getDateCode());
+                listRow.setHeatCode(printableItem.getLeft().getHeatCode());
+                listRow.setTraceCode(printableItem.getLeft().getTraceCode());
                 lowerLevelList.add(listRow);
             }
         }
@@ -3265,6 +3296,7 @@ public class TraceableConfigurationListService {
                 +"_"
                 +request.getUpperLevelRecord().getUlLotCode()
                 +".pdf";
+        pdfName = reportService.removeSpecialCharacters(pdfName);
         reportService.exportToPdf(jasperPrint, reportResponse, pdfName);
         return reportResponse;
     }
@@ -3296,6 +3328,7 @@ public class TraceableConfigurationListService {
                 +"_"
                 +request.getUpperLevelRecord().getUlLotCode()
                 +".csv";
+            fileName = reportService.removeSpecialCharacters(fileName);
             reportResponse =  csvFileGenerateService.generateCSV(fileName, header, entries);
         }
         return reportResponse;
@@ -3379,6 +3412,13 @@ public class TraceableConfigurationListService {
         headers.add(new CSVField("phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY"));
         headers.add(new CSVField("ecpNumber", "ECP_NUMBER"));
         headers.add(new CSVField("inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("container", "CONTAINER"));
+        headers.add(new CSVField("llInventoryItemNumber", "LOWER_LEVEL_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("traceByInventoryItemNumber", "TRACE_BY_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("shelfLifeExpiration", "SHELF_LIFE_EXPIRATION"));
+        headers.add(new CSVField("shelfLifeWipExpiration", "SHELF_LIFE_WIP_EXPIRATION"));
+        headers.add(new CSVField("cureStepOrder", "CURE_STEP_ORDER"));
+        headers.add(new CSVField("cureSubStepOrder", "CURE_SUB_STEP_ORDER"));
         headers.add(new CSVField("folderLocation", "Folder Location"));
         return headers;
     }
@@ -3602,6 +3642,27 @@ public class TraceableConfigurationListService {
             if(printableItem.getLeft().getInventoryItemNumber()!= null) {
                 entry.put("inventoryItemNumber", printableItem.getLeft().getInventoryItemNumber());
             }
+            if (printableItem.getLeft().getContainer() != null) {
+                entry.put("container", printableItem.getLeft().getContainer());
+            }
+            if (printableItem.getLeft().getLlInventoryItemNumber() != null) {
+                entry.put("llInventoryItemNumber", printableItem.getLeft().getLlInventoryItemNumber());
+            }
+            if (printableItem.getLeft().getTraceByInventoryItemNumber() != null) {
+                entry.put("traceByInventoryItemNumber", printableItem.getLeft().getTraceByInventoryItemNumber());
+            }
+            if (printableItem.getLeft().getShelfLifeExpiration() != null) {
+                entry.put("shelfLifeExpiration", printableItem.getLeft().getShelfLifeExpiration().toString());
+            }
+            if (printableItem.getLeft().getShelfLifeWipExpiration() != null) {
+                entry.put("shelfLifeWipExpiration", printableItem.getLeft().getShelfLifeWipExpiration().toString());
+            }
+            if (printableItem.getLeft().getCureStepOrder() != null) {
+                entry.put("cureStepOrder", printableItem.getLeft().getCureStepOrder().toString());
+            }
+            if (printableItem.getLeft().getCureSubStepOrder() != null) {
+                entry.put("cureSubStepOrder", printableItem.getLeft().getCureSubStepOrder().toString());
+            }
             if(printableItem.getLeft().getParentId() != 0) {
                 String folderPath = printableItem.getRight();
                 if (topLevelFolderPath != null) {
@@ -3618,7 +3679,7 @@ public class TraceableConfigurationListService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "tracebleConfigReports";
-        String topLevelFolderName = prepareFolderName(request.getSelectedIndenturedRecord());
+        String topLevelFolderName = prepareZipFileNameForTcReport(request.getSelectedIndenturedRecord());
         String strDate = getCurrentLocalDateTimeStamp();
         String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName + "_" + strDate;
         String topLevelFolderPath = topLevelTempFolderPath + File.separator + topLevelFolderName;
@@ -3898,6 +3959,37 @@ public class TraceableConfigurationListService {
         pdfOutStream.close();
     }
 
+    private String prepareZipFileNameForTcReport(TraceableIndenturedTreeView treeItem) {
+        String partNumber;
+        String serialNumber;
+        String lotCode;
+        String inventoryNumber;
+        if(treeItem.getUlsn() > 0) {
+            partNumber = treeItem.getUlPartNumber();
+            serialNumber = treeItem.getUlSerialNumber();
+            lotCode = treeItem.getUlLotCode();
+            inventoryNumber = treeItem.getInventoryItemNumber();
+        } else {
+            partNumber = treeItem.getLlPartNumber();
+            serialNumber = treeItem.getLlSerialNumber();
+            lotCode = treeItem.getLotCode();
+            inventoryNumber = treeItem.getLlInventoryItemNumber();
+        }
+        String folderName = partNumber != null ? partNumber: "";
+        String traceability = "";
+        if("T".equals(treeItem.getTraceBySerialNumber())) {
+            traceability = serialNumber != null ? serialNumber : "";
+        } else if("T".equals(treeItem.getTraceByInventoryItemNumber())) {
+            traceability = inventoryNumber != null ? inventoryNumber : "";
+        } else if("T".equals(treeItem.getTraceByLotCode())) {
+            traceability = lotCode != null ? lotCode : "";
+        }
+        if(!isNullorEmpty(folderName) && !isNullorEmpty(traceability)) {
+            folderName += "-";
+        }
+        return reportService.removeSpecialCharacters(folderName + traceability);
+    }
+
     private String prepareFolderName(TraceableIndenturedTreeView treeItem) {
         String folderName = "";
         if (treeItem.getUlsn() > 0) {
@@ -4012,12 +4104,12 @@ public class TraceableConfigurationListService {
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
         TcmInventory inventory = null;
-        if (!isNullorEmpty(request.getWorkOrder())) {
+        if (!isNullorEmpty(request.getWorkOrder()) && !"N/A".equals(request.getWorkOrder())) {
             GWorkOrders workOrders = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
             inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, workOrders.getPartNumber(),
-                    request.getInventoryItemNumber());
+                    request.getInventoryItemNumber(), null);
         }
-        if (isNull(inventory)) {
+        if (isNull(inventory) && !isNullorEmpty(request.getInventoryItemNumber())) {
             inventory = tcmInventoryDAO.getTCMInventory(buList, request.getInventoryItemNumber());
         }
         if (!isNull(inventory)) {
@@ -4031,11 +4123,11 @@ public class TraceableConfigurationListService {
 
     public TcLatestInventoryShelfLifeDataResponseDTO getLatestInventoryShelfLifeData(TcLatestInventoryShelfLifeDataRequestDTO request) {
         TcLatestInventoryShelfLifeDataResponseDTO response = new TcLatestInventoryShelfLifeDataResponseDTO();
-        TcmInventory latestInventory = tcmInventoryDAO.getLatestInventoryByUpperLevelWorkOrder(request.getWorkOrder(),
+        TcmInventory latestInventory = tcmInventoryDAO.getLatestInventoryByUpperLevelWorkOrder(request.getWorkOrderList(),
                 request.getBusinessUnit());
         TcmInventory currentInventory = tcmInventoryDAO.getTCMInventory(request.getTcmInventoryPk());
-        if (!isNull(latestInventory) && !isNull(currentInventory)
-                && latestInventory.getDateRevised().compareTo(currentInventory.getDateRevised()) > 0) {
+        if ((!isNull(latestInventory) && !isNull(currentInventory)
+                && latestInventory.getDateRevised().compareTo(currentInventory.getDateRevised()) > 0) || request.getTcmInventoryPk() == 0) {
             response.setLatestFound(true);
             response.setManufactureDate(latestInventory.getManufactureDate());
             response.setRemainingRoomMinutes(latestInventory.getRemainingRoomMinutes());
@@ -4049,17 +4141,24 @@ public class TraceableConfigurationListService {
 
     public BaseDTO updateInventoryFromTC(TcInventoryUpdateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(request.getTcmInventoryPk());
-        inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
-        inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
-        inventory.setManufactureDate(request.getManufactureDate());
-        inventory.setToolNum(request.getToolNum());
-        inventory.setDateRevised(dateUtils.getCurrentDBDate());
-        inventory.setRevisedBy(userInfo.getLoginId());
-        inventory.setRevision(inventory.getRevision() + 1);
-        tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
-        //transactionOut
-        processTransactionOut(inventory);
+        List<TcmInventory> inventoryList = null;
+        if (request.getTcmInventoryPkList().size() > 0) {
+            inventoryList = tcmInventoryDAO.getInventoryListByPks(request.getTcmInventoryPkList());
+        }
+        if (inventoryList != null) {
+            for (TcmInventory inventory : inventoryList) {
+                inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
+                inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
+                inventory.setManufactureDate(request.getManufactureDate());
+                inventory.setToolNum(request.getToolNum());
+                inventory.setDateRevised(dateUtils.getCurrentDBDate());
+                inventory.setRevisedBy(userInfo.getLoginId());
+                inventory.setRevision(inventory.getRevision() + 1);
+                tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
+                //transactionOut
+                processTransactionOut(inventory);
+            }
+        }
         return response;
     }
 
@@ -4191,10 +4290,10 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public SnUpperLevelListRepsonseDTO getTcCompletionApprovalRecords(BaseRequestDTO request) {
+    public SnUpperLevelListRepsonseDTO getTcCompletionApprovalRecords(TcCompletionApprovalRecordsRequestDTO request) {
         SnUpperLevelListRepsonseDTO response = new SnUpperLevelListRepsonseDTO();
         response.setSnUpperLevelHistList(traceableConfigurationListDAO.getNonCompletedOrNonApprovedTraceableConfigurationList(
-                request.getBusinessUnit()));
+                request.getBusinessUnit(), request.getSnUpperLevelPkList()));
         return response;
     }
 

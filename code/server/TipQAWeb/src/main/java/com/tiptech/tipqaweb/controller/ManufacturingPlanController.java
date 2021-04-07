@@ -1,4 +1,4 @@
-// LINT_TAG 83C1675944D490EAFB68F5702B552B3DB7E4884DBC66176177B89354497267D4
+// LINT_TAG 35E0097CEC891480406D831CA31A5C2429A3CF3271E3C8A4B56B3D73A0305B00
 package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -9,7 +9,9 @@ import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
@@ -74,6 +76,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 @RestController(value = "ManufacturingPlanController")
@@ -415,7 +420,7 @@ public class ManufacturingPlanController {
                 response = manufacturingPlanService.cancelChangeEvent(request);
                 if(response.getApprovedWorkOrders() != null) {
                     for(GWorkOrders wo: response.getApprovedWorkOrders()) {
-                        publishWorkOrderApprovedNotification(wo);
+                        publishWorkOrderApprovedNotification(wo, null, false);
                     }
                 }
             }
@@ -514,10 +519,10 @@ public class ManufacturingPlanController {
                     workOrderRequest.setWorkOrder(request.getWorkOrder());
                     workOrderRequest.setBusinessUnit(request.getBusinessUnit());
                     GWorkOrders wo = workOrderService.getWorkOrder(workOrderRequest).getWorkOrder();
-                    publishWorkOrderApprovedNotification(wo);
+                    publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), false);
                     if(response.getUpdatedChildWorkOrders() != null) {
                         for(GWorkOrders childWo: response.getUpdatedChildWorkOrders()) {
-                            publishWorkOrderApprovedNotification(childWo);
+                            publishWorkOrderApprovedNotification(childWo, response.getStepsChangedUnderLatestChangeEvent(), true);
                         }
                     }
                 }
@@ -571,10 +576,10 @@ public class ManufacturingPlanController {
                     response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
                 }
                 if (request.getPlanItem().equals("WORK ORDER") && "APPROVED".equals(response.getgWorkOrderResponse().getPlanApprovalStatus())) {
-                    publishWorkOrderApprovedNotification(response.getgWorkOrderResponse());
+                    publishWorkOrderApprovedNotification(response.getgWorkOrderResponse(), response.getStepsChangedUnderLatestChangeEvent(), false);
                     if(response.getUpdatedChildWorkOrders() != null) {
                         for(GWorkOrders wo: response.getUpdatedChildWorkOrders()) {
-                            publishWorkOrderApprovedNotification(wo);
+                            publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), true);
                         }
                     }
                 }
@@ -719,13 +724,28 @@ public class ManufacturingPlanController {
         return response;
     }
 
-    private void publishWorkOrderApprovedNotification(GWorkOrders workOrder) throws JsonProcessingException {
+    private void publishWorkOrderApprovedNotification(GWorkOrders workOrder, List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps,
+                                                      boolean updateWithCurrentLogin) throws JsonProcessingException {
         String businessUnit = workOrder.getBusinessUnit();
         WorkOrderUpdateNotificationDTO payload = new WorkOrderUpdateNotificationDTO();
         payload.setWorkOrderInfo(workOrder);
         payload.setAuthorInfo(userInfo);
         payload.setForApprStatus(true);
         payload.setWorkOrderRevision(workOrder.getWorkOrderRevision());
+        if(updatedSteps != null) {
+            List<WorkOrderOperationStepModifiedResponseDTO> clonedUpdatedSteps = new ArrayList<>();
+            for (WorkOrderOperationStepModifiedResponseDTO step : updatedSteps) {
+                WorkOrderOperationStepModifiedResponseDTO clonedStep = new WorkOrderOperationStepModifiedResponseDTO();
+                PropertyHelper.copyProperties(step, clonedStep);
+                if(updateWithCurrentLogin) {
+                    clonedStep.setLoginId(userInfo.getLoginId());
+                    clonedStep.setFirstName(userInfo.getFirstName());
+                    clonedStep.setLastName(userInfo.getLastName());
+                }
+                clonedUpdatedSteps.add(clonedStep);
+            }
+            payload.setUpdatedSteps(clonedUpdatedSteps);
+        }
         pushNotificationService.publish(businessUnit, payload);
     }
 

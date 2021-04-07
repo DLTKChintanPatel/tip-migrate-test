@@ -1,4 +1,4 @@
-// LINT_TAG B4B6F33B07AB0338C97B78D422D96D7C9F26DEC99EE521F722B02AA585D078B2
+// LINT_TAG 5366CBA7D4B13F04A96D565E508A861F6A995057393206A0233DE9FD7FA2CEB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,4 +93,25 @@ public class IpTypeDAO {
         
         return ipTypeList;
     }
+
+    public IpType getSingleIpTypeRecFromHistory(String typeCode, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpType> criteria = builder.createQuery(IpType.class);
+        Root<IpType> root = criteria.from(IpType.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), busUnit),
+                builder.equal(root.get("typeCode"), typeCode)
+        );
+
+        criteria.orderBy(builder.desc(root.get("typeRev")));
+        List<IpType> ipTypeList = session.createQuery(criteria).getResultList();
+        if(ipTypeList != null && ipTypeList.size() > 0) {
+            return ipTypeList.get(0);
+        }
+        return null;
+
+    }
+
 }

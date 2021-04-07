@@ -569,6 +569,9 @@
     <property name="dateSourceInspDue" type="timestamp">
       <column length="7" name="DATE_SOURCE_INSP_DUE"/>
     </property>
+    <property name="locationAccept" type="string">
+      <column length="60" name="LOCATION_ACCEPT"/>
+    </property>
   </class>
 
   <database-object>

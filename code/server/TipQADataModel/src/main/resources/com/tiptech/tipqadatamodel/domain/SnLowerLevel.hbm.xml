@@ -239,7 +239,7 @@
             </column>
         </property>
         <property name="llDesignRevision" type="string">
-            <column length="6" name="LL_DESIGN_REVISION"/>
+            <column length="20" name="LL_DESIGN_REVISION"/>
         </property>
         <property name="allowRevDifference" type="string">
             <column length="1" name="ALLOW_REV_DIFFERENCE" not-null="true"/>

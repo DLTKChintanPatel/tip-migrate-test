@@ -1,4 +1,4 @@
-// LINT_TAG 7268761E35B8973DB57093C73C351901957540302FD0212A949AC8A07F47102
+// LINT_TAG FE0A63AF576E0F72E3A04A28C47937897650FDE2301D483AAC41308259B30FBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1081,6 +1081,8 @@ public class ReportService {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
             if (!StringHelper.isNullorEmpty(memoTextForReportDTO.getText())) {
                 specInstructEditorDTO.setText(memoTextForReportDTO.getText());
+            } else if (memoTextForReportDTO.getHtmlTable() != null) {
+                specInstructEditorDTO.setHtmlTable(memoTextForReportDTO.getHtmlTable());
             } else if (memoTextForReportDTO.getImage() != null) {
                 specInstructEditorDTO.setImage(memoTextForReportDTO.getImage());
             } else if (memoTextForReportDTO.getCustomElementId() != null) {
@@ -1091,7 +1093,7 @@ public class ReportService {
                     specInstructEditorDTO = getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse, reportFrom);
                 }
             }
-            if (!StringHelper.isNullorEmpty(specInstructEditorDTO.getText()) || specInstructEditorDTO.getImage() != null || specInstructEditorDTO.getDataSegmentTypesDTO() != null) {
+            if (!StringHelper.isNullorEmpty(specInstructEditorDTO.getText()) || !StringHelper.isNullorEmpty(specInstructEditorDTO.getHtmlTable()) || specInstructEditorDTO.getImage() != null || specInstructEditorDTO.getDataSegmentTypesDTO() != null) {
                 specificInstructionEditorDTOList.add(specInstructEditorDTO);
             }
         }
@@ -1140,7 +1142,7 @@ public class ReportService {
     }
 
     private void prepareLabelValueTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
-        LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getLabel(), "");
+        LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getLabel(), "", element.getElementType());
         List<LabelValuePairDTO> labelValuePairDTOList = new ArrayList<>();
         labelValuePairDTOList.add(labelValuePairDTO);
         dataSegmentTypeReportDTO.setFieldLabelAndValueList(labelValuePairDTOList);

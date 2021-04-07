@@ -1,4 +1,4 @@
-// LINT_TAG ADF1D662A3FC34104DD6B7CE8A2B1CB8DFA1E98DB3C166D2E958672DC853280F
+// LINT_TAG C81D96BA79E0193DFC7CDA09D9A5997AF673F0D62297E2630E7E45E516A3805A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -913,9 +913,12 @@ public class SpcDAO extends BaseDAO {
                 sb.append("      AND S.MACHINE = :machine\n");
             }
         }
+        Date maxDate = new Date("12/31/9999");
         if (!isNull(request.getSessionDate())) {
             sb.append("      AND S.SESSION_DATE >= :sessionDateFrom\n");
-            sb.append("      AND S.SESSION_DATE < :sessionDateTo\n");
+            if (maxDate.compareTo(request.getSessionDate()) > 0) {
+                sb.append("      AND S.SESSION_DATE < :sessionDateTo\n");
+            }
         }
         if (!isNullorEmpty(request.getEmployee())) {
             if (request.getEmployee().contains("%") || request.getEmployee().contains("_")) {
@@ -959,7 +962,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNull(request.getSessionDate())) {
             query.setParameter("sessionDateFrom", request.getSessionDate());
-            query.setParameter("sessionDateTo", dateUtils.addDay(request.getSessionDate(), 1));
+            if (maxDate.compareTo(request.getSessionDate()) > 0) {
+                query.setParameter("sessionDateTo", dateUtils.addDay(request.getSessionDate(), 1));
+            }
         }
         if (!isNullorEmpty(request.getEmployee())) {
             query.setParameter("employee", request.getEmployee());

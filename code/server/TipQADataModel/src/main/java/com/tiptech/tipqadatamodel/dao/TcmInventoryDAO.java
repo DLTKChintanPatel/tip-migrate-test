@@ -1,4 +1,4 @@
-// LINT_TAG D1E4A1D676ECAFCBE9AD167EB6234ECDD938C5C2142F612D24A418688158BD2
+// LINT_TAG EB4E4071914020256504AB71202817F0977390133CADFD2B38286476CD7C2D8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1584,21 +1584,21 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public TcmInventory getLatestInventoryByUpperLevelWorkOrder(String workOrder, String businessUnit) {
+    public TcmInventory getLatestInventoryByUpperLevelWorkOrder(List<String> workOrderList, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT TCM_INVENTORY.* FROM SN_UPPER_LEVEL SN_UPPER_LEVEL \n");
         sql.append("    INNER JOIN TCM_INVENTORY TCM_INVENTORY \n");
         sql.append("        ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER \n");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT \n");
         sql.append("        WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("        AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder \n");
+        sql.append("        AND SN_UPPER_LEVEL.WORK_ORDER IN (:workOrderList) \n");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' \n");
         sql.append("        ORDER BY TCM_INVENTORY.DATE_REVISED DESC");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), TcmInventory.class);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("workOrder", workOrder);
+        query.setParameterList("workOrderList", workOrderList);
 
         List<TcmInventory> inventoryList = query.list();
 
@@ -1666,4 +1666,10 @@ public class TcmInventoryDAO extends BaseDAO{
         return result;
     }
 
+    @Transactional
+    public List<TcmInventory> getInventoryListByPks(List<Long> inventoryPks) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "tcmInventoryPk", inventoryPks));
+        return queryList(TcmInventory.class, conditions);
+    }
 }

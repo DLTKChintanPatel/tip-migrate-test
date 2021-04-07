@@ -1,4 +1,4 @@
-// LINT_TAG 55C3D0FF719431428742921A0860208736E3E1707C9F1B7F199445B78FE1B6C7
+// LINT_TAG 378B6D4F5DB54E99247D6C79C6ABB3DFA980ED1C24C62B323B405218906DB1E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTypeSaveDeleteRequestDTO;
 import static java.util.Objects.isNull;
+import static org.springframework.beans.BeanUtils.copyProperties;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -72,18 +74,26 @@ public class IpTypeService {
             ipType = new IpType();
         }
         else if(request.isIsCreating()){
-            ipType = ipTypeDAO.getIpTypeRecord(requestData.getTypeCode(),requestData.getBusinessUnit());
-            if(!isNull(ipType)){
-                request.setMessage("ACTIVE_IP_TYPE_EXISTS");
+            ipType = ipTypeDAO.getSingleIpTypeRecFromHistory(requestData.getTypeCode(),requestData.getBusinessUnit());
+            if(!isNull(ipType) && request.getUseHistory() == null){
+                request.setMessage("A".equals(ipType.getRStatus()) ? "ACTIVE_IP_TYPE_EXISTS" : "INACTIVE_IP_TYPE_EXISTS");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return request;
+            } else if(!isNull(ipType) && request.getUseHistory()){
+                copyProperties(ipType, requestData);
+            } else if(isNull(ipType)){
+                ipType = new IpType();
             }
-            ipType = new IpType();
+
         }
         
         if(isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
-            org.springframework.beans.BeanUtils.copyProperties(requestData, ipType);
-            
+            long typeRev = 0;
+            if(!isNull(ipType)) {
+                typeRev = ipType.getTypeRev();
+            }
+            copyProperties(requestData, ipType);
+
             if(ipTypePk != 0){
                 ipType.setIpTypePk(ipTypePk);
             }
@@ -122,7 +132,12 @@ public class IpTypeService {
                     ipType.setTypeRev(ipType.getTypeRev() + 1);
                 }
                 else{
-                    ipType.setTypeRev(new Long(1));
+                    if(request.getUseHistory() == null) {
+                        ipType.setTypeRev(new Long(1));
+                    } else {
+                        ipType.setTypeRev(typeRev + 1);
+                        ipType.getIpTypeExt().setTypeRev(typeRev + 1);
+                    }
                 }
                 ipType.setRStatus("A");
                 ipTypeDAO.saveUpdateDeleteIpType(ipType, null,true, false);
