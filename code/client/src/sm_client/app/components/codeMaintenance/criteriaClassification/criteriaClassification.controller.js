@@ -1,4 +1,4 @@
-// LINT_TAG DF642FD36DF9F2576B9569D177427FA5EC37261B04558E8C23908C266F223797
+// LINT_TAG FD2339901A113E07EFD98121BAB9CB8A17212FC50C0293B46288CE72A693D7E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -167,6 +167,10 @@ class CriteriaClassificationController extends ComponentController {
 
     dataModified() {
         this.domain.recordEdited = true;
+    }
+
+    disableReactivation() {
+        return !(this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit);
     }
 }
 
