@@ -10266,3 +10266,6 @@ MASS_REQUALIFICATION_HAS_BEEN_PERFORMED_SUCCESSFULLY=Mass Requalification has be
 INVALID_NEW_REMAINING_ROOM_MINUTES_OR_UPDATE =Please enter a New Remaining Room Minutes or Remaining Room Minutes Update
 ENTER_OP_CODE_FOR_SCRAP = Please Enter an Operation Code to Denote Scrap before continuing
 ENTER_VALID_SCRAP = Please enter a Valid Scrap before continuing
+ASSET_NUMBER_FAILED_CALIBRATION_INSPECTION_AND_CANNOT_BE_USED = The Asset Number currently has a failed calibration inspection. This Asset Number cannot be used and recorded at this time.
+ASSET_NUMBER_HAS_ASSET_STATUS_THAT_PREVENTS_USE = The Asset Number entered has an Asset Status %1% that Prevents Use
+ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM_CANNOT_BE_USED = The Asset Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.
