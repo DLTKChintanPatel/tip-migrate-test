@@ -1,4 +1,4 @@
-// LINT_TAG 3C830EDF1434197E24E004FF5001CDA0D67805BCE33E91D5D886D01C641E3A14
+// LINT_TAG F242383E586FFC6D9C6A314041FF73C5FF6F4BA6F62A7F02396D57F042182DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12712,18 +12712,20 @@ class ShopFloorExecutionController extends ComponentController {
                     'recordAssets': [],
                     'businessUnit': this.userData.businessUnit
                 };
+                let subElementsForLabel = [];
                 recordAssetElements.forEach(recordAssetElement => {
                     recordAssetElement.subElements.forEach(subElement => {
                         let elementParams = this.getParamsForAssetNumberValidation(subElement);
                         if (elementParams.assetNumber) {
                             params.recordAssets.push(elementParams);
+                            subElementsForLabel.push(subElement);
                         }
                     });
                 });
                 this.dataService.validateAllRecordAssetElementData(params).then(result => result.data).then(data => {
                     if (data.message) {
                         let errorMessage = this.vari[0].FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
-                            getErrorMessageFromErrorMap(JSON.parse(data.message), recordAssetElement.subElements, this.vari[0]));
+                            getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.vari[0]));
                         this.domain.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         deferred.reject();
                     } else {
@@ -12767,6 +12769,7 @@ class ShopFloorExecutionController extends ComponentController {
     getParamsForAssetNumberValidation(element) {
         let params = {
             'elementId':                  element.elementId,
+            'subElementId':               element.id,
             'assetInputType':             element.assetInputType,
             'assetNumber':                element.dataSource[element.bindValue],
             'businessUnit':               this.userData.businessUnit,
