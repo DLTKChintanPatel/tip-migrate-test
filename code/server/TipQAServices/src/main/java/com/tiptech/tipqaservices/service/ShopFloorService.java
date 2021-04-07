@@ -1,4 +1,4 @@
-// LINT_TAG 7EEC7BA61E1A1EDC4A0695DC7443530DF4850474C674E81C202F42B7DF14788E
+// LINT_TAG 1E946178448422933DF3D00AEE5E7DEADC63B97638B93ADF8029EFD3097F3A4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5163,11 +5163,11 @@ public class ShopFloorService {
 
     public BaseDTO validateAllRecordAssetElementData(ValidateAllRecordAssetElementDataRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        Map<Long, String> errorMap = new HashMap<>();
+        Map<String, String> errorMap = new HashMap<>();
         request.getRecordAssets().forEach(element -> {
             String errorMessage = validateRecordAssetInput(element).getMessage();
             if(!Strings.isBlank(errorMessage)) {
-                errorMap.putIfAbsent(element.getElementId(), errorMessage);
+                errorMap.putIfAbsent(element.getSubElementId(), errorMessage);
             }
         });
 
