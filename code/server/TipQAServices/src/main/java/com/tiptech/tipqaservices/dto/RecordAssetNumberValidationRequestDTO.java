@@ -1,4 +1,4 @@
-// LINT_TAG 14E0789843C33C1FB2FE5218F9B8008A0BB9C1D20A6982913E7DCEC61AEC2750
+// LINT_TAG 62D177CC466377BE681D273DC52D00550A9F3F93C5CEC72D31E8CA6AF7D37B31
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -9,6 +9,7 @@ public class RecordAssetNumberValidationRequestDTO extends BaseRequestDTO {
     private String assetNumber;
     private List<String> allowedAssetNumberOrFamily;
     private Long elementId;
+    private String subElementId;
 
     public Long getElementId() {
         return elementId;
@@ -42,4 +43,11 @@ public class RecordAssetNumberValidationRequestDTO extends BaseRequestDTO {
         this.allowedAssetNumberOrFamily = allowedAssetNumberOrFamily;
     }
 
+    public String getSubElementId() {
+        return subElementId;
+    }
+
+    public void setSubElementId(String subElementId) {
+        this.subElementId = subElementId;
+    }
 }

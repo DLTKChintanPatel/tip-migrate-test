@@ -1,4 +1,4 @@
-// LINT_TAG B9CE785E758245135E4B4648E060AA03E88053A0F3798892A7EA41B6B20E8BA3
+// LINT_TAG 1E946178448422933DF3D00AEE5E7DEADC63B97638B93ADF8029EFD3097F3A4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
@@ -74,6 +75,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
+import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
@@ -114,7 +117,6 @@ import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
@@ -533,6 +535,9 @@ public class ShopFloorService {
 
     @Autowired
     private SnSpecInstDAO snSpecInstDAO;
+
+    @Autowired
+    private ToolDAO toolDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -5108,53 +5113,49 @@ public class ShopFloorService {
 
     public BaseDTO validateRecordAssetInput(RecordAssetNumberValidationRequestDTO request) {
         BaseDTO response = new BaseDTO();
-        GtMasterRequestDTO gtMasterRequestDTO = new GtMasterRequestDTO();
-        gtMasterRequestDTO.setToolNum(request.getAssetNumber());
-        gtMasterRequestDTO.setRStatus("A");
-        List<GtMaster> gtMasters = gtMasterDAO.getGtMasterRecordWithAssocaitedStatusParamPreventModUsedNotCheckedByToolNum(request.getAssetNumber(), request.getBusinessUnit());
-        if(gtMasters == null || gtMasters.isEmpty()) {
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getAssetNumber(), "A");
+        if(gtMaster == null) {
             response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
             return  response;
         }
 
-        if("assetNumber".equals(request.getAssetInputType()) && request.getAllowedAssetNumberOrFamily() != null
+        if(("assetNumber".equals(request.getAssetInputType()) || "assetFamily".equals(request.getAssetInputType()))
+                && request.getAllowedAssetNumberOrFamily() != null
                 && request.getAllowedAssetNumberOrFamily().size() > 0) {
-            gtMasters = gtMasters.stream().filter(x -> request.getAllowedAssetNumberOrFamily().contains(x.getToolNum())).collect(Collectors.toList());
-            if(gtMasters.isEmpty()) {
+            boolean isAllowedAssetNumberOrFamily = request.getAllowedAssetNumberOrFamily().contains(gtMaster.getToolNum());
+            if(!isAllowedAssetNumberOrFamily) {
                 response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER_FOR_THE_SPECIFIED_GROUP");
                 return  response;
             }
         }
         Date currentDate = dateUtils.getCurrentDBDate();
-        gtMasters = gtMasters.stream().filter(x -> x.getCalDueDate() == null || currentDate.before(x.getCalDueDate())).collect(Collectors.toList());
-        if(gtMasters.isEmpty()) {
-            response.setMessage("ASSET_NUMBER_IS_OVERDUE_FOR_CALIBRATION");
+        boolean hasOverDueCal = gtMaster.getCalDueDate() != null && !currentDate.before(gtMaster.getCalDueDate());
+        if (hasOverDueCal) {
+            response.setMessage("ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM_CANNOT_BE_USED");
             return  response;
         }
 
-        List<GtMaster> validGtMasters = new ArrayList<>();
-        List<GtPreventMaintenance> preventMaintenances = null;
-        boolean hasOverDuePM = false;
-        for(GtMaster gtMaster : gtMasters) {
-            preventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
-            hasOverDuePM = preventMaintenances.stream().anyMatch(x -> x.getPmDueDate() != null && currentDate.before(x.getPmDueDate()));
-            if(!hasOverDuePM) {
-                validGtMasters.add(gtMaster);
-            }
-        }
-
-        if(validGtMasters.isEmpty()) {
-            response.setMessage("ASSET_NUMBER_OVERDUE_FOR_PM");
+        List<GtPreventMaintenance> preventMaintenances = gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
+        boolean hasOverDuePM = preventMaintenances.stream().anyMatch(x -> x.getPmDueDate() != null && currentDate.after(x.getPmDueDate()));
+        if(hasOverDuePM) {
+            response.setMessage("ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM_CANNOT_BE_USED");
             return  response;
         }
 
-        if("assetFamily".equals(request.getAssetInputType())  && request.getAllowedAssetNumberOrFamily() != null
-                && request.getAllowedAssetNumberOrFamily().size() > 0) {
-            validGtMasters = validGtMasters.stream().filter(x -> request.getAllowedAssetNumberOrFamily().contains(x.getToolFamily())).collect(Collectors.toList());
-            if(validGtMasters.isEmpty()) {
-                response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER_FOR_THE_SPECIFIED_GROUP");
-                return  response;
-            }
+        GtStatus gtStatus = toolDAO.getToolStatus(gtMaster.getGtStatusCode(), gtMaster.getBusinessUnit());
+        if (gtStatus != null && "T".equals(gtStatus.getPreventModUsage())) {
+            String message = PropertyUtil.getString("ASSET_NUMBER_HAS_ASSET_STATUS_THAT_PREVENTS_USE");
+            message = message.replace("%1%", gtStatus.getGtStatusCode());
+            response.setMessage(message);
+            return response;
+        }
+
+        List<String> buList = new ArrayList<>();
+        buList.add(gtMaster.getBusinessUnit());
+        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), buList);
+        if (gtType != null &&  "F".equals(gtType.getAlwRecToolIfCalFail()) && "F".equals(gtMaster.getPassFail())) {
+            response.setMessage("ASSET_NUMBER_FAILED_CALIBRATION_INSPECTION_AND_CANNOT_BE_USED");
+            return response;
         }
 
         return response;
@@ -5162,11 +5163,11 @@ public class ShopFloorService {
 
     public BaseDTO validateAllRecordAssetElementData(ValidateAllRecordAssetElementDataRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        Map<Long, String> errorMap = new HashMap<>();
+        Map<String, String> errorMap = new HashMap<>();
         request.getRecordAssets().forEach(element -> {
             String errorMessage = validateRecordAssetInput(element).getMessage();
             if(!Strings.isBlank(errorMessage)) {
-                errorMap.putIfAbsent(element.getElementId(), errorMessage);
+                errorMap.putIfAbsent(element.getSubElementId(), errorMessage);
             }
         });
 

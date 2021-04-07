@@ -1,4 +1,4 @@
-// LINT_TAG 513A9DD12E179FAD2445A1D17B4E97833CB38AC0778E94DB88F33B530C9C922A
+// LINT_TAG 6926C11BCBCE87FC69B33282961E4D0CF89F1A6B9508D5468E0556A2076B426A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,9 @@ public class QAToOracleOptions {
     @JsonProperty("SendOnlyCompletedReceiver")
     public Boolean sendOnlyCompletedReceiver;
 
+    @JsonProperty("TransactionOwner")
+    public Long transactionOwner;
+
     @Override
     public String toString() {
         return "QAToOracleOptions{" +
@@ -69,7 +72,8 @@ public class QAToOracleOptions {
                 ", logFileSize=" + logFileSize +
                 ", adminLoginId='" + adminLoginId + '\'' +
                 ", errorLoggingName='" + errorLoggingName + '\'' +
-                ", sendOnlyCompletedReceiver=" + sendOnlyCompletedReceiver +
+                ", sendOnlyCompletedReceiver=" + sendOnlyCompletedReceiver + '\'' +
+                ", transactionOwner=" + transactionOwner +
                 '}';
     }
 }
