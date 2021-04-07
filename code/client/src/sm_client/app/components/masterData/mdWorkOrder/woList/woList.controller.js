@@ -1,4 +1,4 @@
-// LINT_TAG C6DE459FACA7A0D205B06C922140013A7E472911F42431A7A974D5048F371794
+// LINT_TAG C37F430D0D603A8458E156CBE3EBF737D94CD1E1FE639679AD81099780312635
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -164,7 +164,7 @@ class WOListController extends MasterDataController {
                 if (gridDoubleClick(e)) {
                     this.$state.go('app.masterdata.mdworkorder.workorder');
                 } else {
-                    this.domain.currentWoRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.currentWoRecordIndex = this.domain.currentGridResults.findIndex((row) => row.gworkOrdersPk == e.data.gworkOrdersPk);
                     //this.domain.currentGridResults([this.domain.currentWORecordIndex]);
                     this.domain.setSelectedListRow(e.data);
                 }

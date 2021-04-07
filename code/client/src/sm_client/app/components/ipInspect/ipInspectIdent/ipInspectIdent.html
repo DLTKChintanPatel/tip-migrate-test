@@ -37,7 +37,7 @@
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin"
-                ng-disabled="!vm.canEditIpUiConfig" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                ng-disabled="!vm.canEditIpUiConfig || vm.historyRecord" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">

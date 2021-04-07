@@ -1,4 +1,4 @@
-// LINT_TAG D170F92779DEF742633BBB5BF644629DCADA5C8FF391429163D8099605550A04
+// LINT_TAG C3733A336CFC0739444C22454A53ABC7EFE8A4C1CEAA543C3708960477E349F8
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -179,6 +179,7 @@ import './accessControl/acAdministration/acGeneral/motd/motd';
 import './ipInspect/ipReport/ipFai/ipFai';
 import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import './receivingInspection/riReports/riFaiReport/riFaiReport';
+import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -390,6 +391,7 @@ export default angular.module('app.components', [
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
-    "app.datasegmentexport"
+    "app.datasegmentexport",
+    lotCertificationLetter.name
 ])
     .controller('ComponentController', ComponentController);

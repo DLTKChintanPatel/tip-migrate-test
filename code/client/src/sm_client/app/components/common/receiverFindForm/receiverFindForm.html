@@ -99,6 +99,15 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
+                            <label for="Receiver">{{vm.vari[0].DATE_COMPLETED}}</label>
+                        </div>
+                        <div class="col-sm-9 input-group add-on">
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.isDateCompletedCheckDisabled"}}' 
+                                ng-model="vm.findForm.dateCompletedCheck"></div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
                             <label for="Receiver">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">

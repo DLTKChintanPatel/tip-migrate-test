@@ -1,4 +1,4 @@
-// LINT_TAG 9545FA7CE7358D280D24428EAA3EB01F4D9334AE52E4518D9DFCC0434F6853A4
+// LINT_TAG FFC5966EE4B64E63F40665D4ED8DDB9C2D74A1B53DDF0F9A9B8CE4259EE5972A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -71,7 +71,8 @@ class ReceiverFindFormController {
             "businessUnit":        this.userData.businessUnit,
             "isNotTraceble":       false,
             "isSerialized":        false,
-            "isLotControlled":     false
+            "isLotControlled":     false,
+            "dateCompletedCheck":  this.findForm.dateCompletedCheck
         };
 
         if ( parentScope.addNewReceiversFlag ) {
@@ -313,6 +314,7 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
     parentScope = pageScope;
     modalScope.isPartNumReadOnly = false;
     modalScope.isSupplierReadOnly = false;
+    modalScope.isDateCompletedCheckDisabled = false;
     if (!pnValue) {
         if ( parentScope.addNewReceiversFlag == true ) {
             modalScope.findForm.partNumber = parentScope.ncRecord.ncPn;
@@ -337,6 +339,10 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
     } else if (pnValue) {
         modalScope.findForm.partNumber = pnValue;
         modalScope.isPartNumReadOnly = true;
+    }
+    if (parentScope.name == "rilotcertificationletter") {
+        modalScope.findForm.dateCompletedCheck = true;
+        modalScope.isDateCompletedCheckDisabled = true;
     }
     modalScope.$scope.$apply();
 }

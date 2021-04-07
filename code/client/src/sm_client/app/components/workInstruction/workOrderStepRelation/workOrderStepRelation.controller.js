@@ -1,4 +1,4 @@
-// LINT_TAG 999AE9EAD2F26C1B5B1DEFF8BE2FCFE63B325FD5A8EFE10091AFFC4E3EDAE627
+// LINT_TAG 5EA6F6DCC4172301EAA7E780A4E731D1D821003E7331EF2F5B027E2008C82BFF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -274,20 +274,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'routeNumber',
-            //     caption: lang.ROUTING_NUMBER,
-            //     allowEditing: false,
-            //     cssClass:     'readonly'
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'routingSequenceId',
-            //     allowEditing: false,
-            //     caption: lang.ROUTE_SEQ_ID,
-            //     cssClass:     'readonly'
-            // },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
@@ -491,12 +477,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
                 this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
                 this.updateSaveStepsList(this.selectedStep);
-
-                // row edited. set approval status to NEW if PLAN NUMBER is populated
-                /*console.log(this.domain.workInstructions.selectedWo);
-                if (this.domain.workInstructions.selectedWo.planNumber) {
-                    this.domain.workInstructions.header.approvalStatus = "NEW";
-                }*/
             }
         });
     }
@@ -675,6 +655,15 @@ class WOOpStepRelController extends WorkInstructionController {
         this.activate();
     }
 
+    isOperationStepReadOnly(operationStep) {
+        return lodash.get(this, "domain.workInstructions.selectedWo.planApprovalStatus", "APPROVED") != 'NEW'
+            || this.domain.screenIsViewOnly
+            || !operationStep
+            || (operationStep.fromHost == "T" && !this.allowEditRouteFromHost)
+            || (operationStep.operationStatus != 'W' && operationStep.operationStatus != 'A')
+            || (this.opRecordedEdited && operationStep != this.selectedStep);
+    }
+
     woGetListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -762,13 +751,6 @@ class WOOpStepRelController extends WorkInstructionController {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-
-            // var keys = e.component.getSelectedRowKeys();
-            // if (keys.length != 0) {
-            //     self.newRec = self.opStepListGridData.indexOf(e.data);
-            //     e.component.selectRowsByIndexes(self.newRec);
-            // }
-            var index = self.opStepListGridData.indexOf(e.data);
             if ((self.opRecordedEdited == true && e.key != self.selectedStep)
             || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')) {
@@ -779,7 +761,6 @@ class WOOpStepRelController extends WorkInstructionController {
             "stepOrder",
             "stepOrderDesc",
             "stepOrderSub",
-            // "operationCode",
             "operationStatus",
             "launchExternalType",
             "opControlOsp",
@@ -1009,7 +990,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if ((self.opRecordedEdited && this.gridKey != this.selectedStep) || (this.gridKey && this.gridKey.fromHost == "T" && !this.allowEditRouteFromHost) || (this.gridKey && this.gridKey.operationStatus != 'W' && this.gridKey.operationStatus != 'A')) {
+        if (this.isOperationStepReadOnly(this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1080,7 +1061,7 @@ class WOOpStepRelController extends WorkInstructionController {
             this.gridListConfig = this.woGetListGridConfigs(this);
         } else {
             let datagrid = getGridInstance(this.workOrderStepGridContainer);
-            if(datagrid) {
+            if (datagrid) {
                 datagrid.beginUpdate();
                 datagrid.option('editing.allowUpdating', this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW');
                 datagrid.endUpdate();
@@ -1178,10 +1159,8 @@ class WOOpStepRelController extends WorkInstructionController {
     workCenterFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.opRecordedEdited) {
-            if (this.selectedStep !== this.gridKey) {
-                return;
-            }
+        if (this.isOperationStepReadOnly(this.gridKey)) {
+            return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
         this.selectedStep = this.gridKey;
@@ -1208,10 +1187,8 @@ class WOOpStepRelController extends WorkInstructionController {
     openDepartmentFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.opRecordedEdited) {
-            if (this.selectedStep !== this.gridKey) {
-                return;
-            }
+        if (this.isOperationStepReadOnly(this.gridKey)) {
+            return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
         this.selectedStep = this.gridKey;
