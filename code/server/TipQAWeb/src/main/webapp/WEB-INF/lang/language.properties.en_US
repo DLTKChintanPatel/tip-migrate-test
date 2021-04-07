@@ -10252,3 +10252,5 @@ RECEIVER_NUMBER_NEEDS_INSPECTION_STATUS_OF_COMPLETED = The Receiver Number enter
 RECEIVER_NUMBER_NOT_FOUND = The Receiver Number cannot be found
 MANUFACTURING_PLAN_IS_NOT_NEW = The Manufacturing Plan for this Specific Instruction is not in "NEW" Approval Status
 PLEASE_ENTER_LOT_CODE = Please enter Lot Code
+OUTBOUND_TRANSACTION_OWNER = Outbound Transaction Owner
+SPECIFY_USER_ID_WITH_DEFAULT = Specify the User ID, if left blank %1% will be used.
