@@ -1,5 +1,5 @@
-// LINT_TAG F57735B450BA2361F0DEDFFBF209BF2F9A4B592D61A43E845FE5E22CC7E0D7A5
-// LINT_TAG 241A0258F7DF80A268309A7496DCEF0D01D9D8B7917FD57DB017FB029EDA040D
+// LINT_TAG 3609DC5063D401070ADA945921E7319728FA23E06E3AEB813EE648756A3EEB02
+// LINT_TAG BFA8A3EBEBA1271AC729F525AE4F563F65787F3C22EE99D4FB49F4CF10075DE5
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -26,6 +26,8 @@ class hostMappingController extends configurationInterface {
         this.gridAgentOrganizationIdContainer = this.enums.GRID_AGENT_ORGANIZATION_ID_CONTAINER;
         this.gridAgentWarehouseIdContainer = this.enums.GRID_AGENT_WAREHOUSE_ID_CONTAINER;
         this.mrpType = '';
+        this.transactionOwner = null;
+        this.outboundTransactionHelpMsg = this.getVariMessage("SPECIFY_USER_ID_WITH_DEFAULT").replace("%1%", "'-1'");
         if (this.domain.originalGridData && this.domain.originalGridData.length) {
             this.getMappingKeyForOptions(this.domain.originalGridData[0]);
         }
@@ -53,12 +55,11 @@ class hostMappingController extends configurationInterface {
 
     getOrganizationId() {
         const agent = this.domain.originalGridData[0];
-        let options = {};
-        if (agent.interfaceOptions[this.inboundOptionsDataKey]) {
-            options = agent.interfaceOptions[this.inboundOptionsDataKey];
-        } else if (agent.interfaceOptions[this.outboundOptionsDataKey]) {
-            options = agent.interfaceOptions[this.outboundOptionsDataKey];
-        }
+        let outboundAgents = this.domain.originalGridData.filter(agentItem => agentItem.interfaceType.includes('QATO'));
+        const outboundAgent = outboundAgents[0];
+        let options = this.getInterfaceOptions(agent, false);
+        let outboundOptions = this.getInterfaceOptions(outboundAgent, true);
+
         this.hostOrganization = options.OrganizationID;
         this.NLCharsForOrgFilter = options.NLCharsForOrgFilter;
         this.WarehouseID = options.WarehouseID;
@@ -67,9 +68,20 @@ class hostMappingController extends configurationInterface {
         this.warehouses = options.Warehouses;
         this.masterOrganizationCode = options.MasterItemOrganization;
         this.plantCodes = options.plantCodes;
+        this.transactionOwner = outboundOptions.TransactionOwner;
         if (agent.mrpType == 'DELTEK') {
             this.loadGridForDeltek(options);
         }
+    }
+
+    getInterfaceOptions(agent, isOutboundOnly) {
+        let options = {};
+        if (agent.interfaceOptions[this.inboundOptionsDataKey] && !isOutboundOnly) {
+            options = agent.interfaceOptions[this.inboundOptionsDataKey];
+        } else if (agent.interfaceOptions[this.outboundOptionsDataKey]) {
+            options = agent.interfaceOptions[this.outboundOptionsDataKey];
+        }
+        return options;
     }
 
     loadGridForDeltek() {
@@ -92,6 +104,7 @@ class hostMappingController extends configurationInterface {
             agentOptionsJson["TOracleToQAOptions.Data"].MasterItemOrganization = this.masterOrganizationCode;
         } else if (agent.interfaceType.includes('QATO')) {
             agentOptionsJson["TQAToOracleOptions.Data"].OrganizationID = this.hostOrganization;
+            agentOptionsJson["TQAToOracleOptions.Data"].TransactionOwner = this.transactionOwner;
         }
 
         return {
