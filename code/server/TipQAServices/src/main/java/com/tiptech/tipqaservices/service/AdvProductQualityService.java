@@ -1,4 +1,4 @@
-// LINT_TAG E60DB180C7FE2E0D954CBBF9E3F2083BBC0542216CE1D7D1E928579B5ADEEAE2
+// LINT_TAG F70B769F8B912BC21D26AEC863B367A16C517EEF6E1071E61D9FFE694AED6C2F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -111,6 +111,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1303,8 +1304,10 @@ public class AdvProductQualityService extends BaseDAO {
         boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
         ApqTaskPlan priorTaskPlan = new ApqTaskPlan();
         ApqTaskPlan headerTaskPlan = null;
+        StringBuilder headerTaskPlanStatus = new StringBuilder();
         boolean headerSave = false;
         List <ApqTaskPlan> planListToSave = new ArrayList<>();
+        Date currentDate = dateUtils.getCurrentDBDate();
 
         for (ApqTaskPlanDTO taskPlanFromReq : apqTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
@@ -1315,7 +1318,7 @@ public class AdvProductQualityService extends BaseDAO {
             if (isNew) {
                 canSave = true;
 
-                updateTaskPlan(taskPlanFromReq, taskPlanToSave, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlan);
+                updateTaskPlan(taskPlanFromReq, taskPlanToSave, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlanStatus);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
@@ -1323,11 +1326,8 @@ public class AdvProductQualityService extends BaseDAO {
                 ApqTaskPlan taskPlanOrig = apqTaskPlansFromDB.get(taskPlanFromReq.getIndex());
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
-                String headerStatus = isNull(headerTaskPlan) ? "" : headerTaskPlan.getScheduleStatus();
-                updateTaskPlan(taskPlanFromReq, taskPlanOrig, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlan);
+                updateTaskPlan(taskPlanFromReq, taskPlanOrig, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlanStatus);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
-
-                headerSave = headerSave || (!isNull(headerTaskPlan) && !headerStatus.equals(headerTaskPlan.getScheduleStatus()));
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
@@ -1346,13 +1346,17 @@ public class AdvProductQualityService extends BaseDAO {
             }
 
             if("T".equals(taskPlanToSave.getIsHeader())) {
-                if(!isNull(headerTaskPlan) && headerSave) {
-                    planListToSave.add(headerTaskPlan);
+                if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
+                    headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
+                    planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
+                            apqRecord, apqType));
                 }
                 headerTaskPlan = taskPlanToSave;
                 headerSave = canSave;
+                headerTaskPlanStatus.setLength(0);
             } else if (canSave) {
-                planListToSave.add(taskPlanToSave);
+                planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate,
+                        apqRecord, apqType));
             }
 
             priorTaskCompleted = taskComplete;
@@ -1360,35 +1364,16 @@ public class AdvProductQualityService extends BaseDAO {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
-        if(!isNull(headerTaskPlan) && headerSave) {
-            planListToSave.add(headerTaskPlan);
+        if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
+            planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
+                    apqRecord, apqType));
         }
 
-        String processingStatus = "";
-        Date currentDate = dateUtils.getCurrentDBDate();
+        apqTaskPlanDAO.saveOrUpdateApqTaskPlanList(planListToSave);
 
-        for (ApqTaskPlan taskPlanToSave : planListToSave) {
-            GTaskCode taskCode = dmTaskCodeDAO.getDMTaskCode(businessUnitList, taskPlanToSave.getTaskCode(), "A");
-            if ("T".equals(taskCode.getAlwScheduleStatImpactApq())) {
-                if ("Late".equals(taskPlanToSave.getScheduleStatus()) && !"Red".equals(processingStatus)) {
-                    processingStatus = "Red";
-                } else if ("Pending".equals(taskPlanToSave.getScheduleStatus()) && isNullorEmpty(processingStatus)) {
-                    processingStatus = "Yellow";
-                }
-            }
+        String processingStatus = getApqProcessingScheduleStatusFromTaskPlans(apqTaskPlans);
 
-            taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
-            taskPlanToSave.setWhoModified(req.getLoginId());
-            taskPlanToSave.setDateModified(currentDate);
-            apqTaskPlanDAO.saveOrUpdateApqTaskPlan(taskPlanToSave);
-
-            // Send email on assignedTo
-            if ("T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave, false);
-            }
-        }
-
-        if (!isNullorEmpty(processingStatus) && !processingStatus.equals(apqRecord.getScheduleStatus())) {
+        if (!processingStatus.equals(apqRecord.getScheduleStatus())) {
             apqRecord.setScheduleStatus(processingStatus);
             apqRecord.setWhoModified(req.getLoginId());
             apqRecord.setDateModified(currentDate);
@@ -1401,7 +1386,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private void updateTaskPlan(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan taskPlanOrig, ApqTypeHist apqType, String loginId,
-                                ApqTaskPlan priorTaskPlan, ApqTaskPlan headerTaskPlan) {
+                                ApqTaskPlan priorTaskPlan, StringBuilder headerTaskPlanStatus) {
         Date dateToday = dateUtils.getCurrentDBDate();
 
         // Clear escalation fields on clear of assignedTo field
@@ -1452,9 +1437,7 @@ public class AdvProductQualityService extends BaseDAO {
             }
             taskPlanFromReq.setScheduledStartDate(dateToday);
         }
-        if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
-            evaluateScheduleStatus(taskPlanFromReq, headerTaskPlan);
-        }
+        evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus);
     }
 
     private void updateTaskPlanMemoText(ApqTaskPlanDTO taskPlan, boolean isNew) {
@@ -1495,20 +1478,16 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan headerTaskPlan) {
-        if (isNull(taskPlanFromReq.getDateActionDue())) {
-            taskPlanFromReq.setScheduleStatus("");
+    public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus) {
+        Date endDate = isNull(taskPlanFromReq.getDateExtended()) ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+        Date currentDate = dateUtils.getCurrentDBDate();
+        if (isNull(endDate)) {
+            return;
         } else if (!isNull(taskPlanFromReq.getDateCompleted())) {
-            if (!isNull(taskPlanFromReq.getDateExtended())) {
-                taskPlanFromReq.setScheduleStatus(taskPlanFromReq.getDateExtended().before(taskPlanFromReq.getDateCompleted()) ? "Late" : "");
-            } else{
-                taskPlanFromReq.setScheduleStatus(taskPlanFromReq.getDateActionDue().before(taskPlanFromReq.getDateCompleted()) ? "Late" : "");
-            }
-        } else {
-            Date currentDate = dateUtils.getCurrentDBDate();
-            long timeRange = dateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(),
-                    isNull(taskPlanFromReq.getDateExtended()) ?  taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended());
-            long timeElapsed = dateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
+            taskPlanFromReq.setScheduleStatus(endDate.before(taskPlanFromReq.getDateCompleted()) ? "Late" : "");
+        } else if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
+            long timeRange = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), endDate);
+            long timeElapsed = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
             if (timeElapsed > timeRange) {
                 taskPlanFromReq.setScheduleStatus("Late");
             } else {
@@ -1516,13 +1495,47 @@ public class AdvProductQualityService extends BaseDAO {
                 taskPlanFromReq.setScheduleStatus(taskPlanFromReq.getPercentComplete().longValue() >= percentTimeRangeElapsed
                         ? "" : "Pending");
             }
+        } else {
+            taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "");
         }
-        if(!isNull(headerTaskPlan)) {
-            if ("Late".equals(taskPlanFromReq.getScheduleStatus()) && !"Late".equals(headerTaskPlan.getScheduleStatus())) {
-                headerTaskPlan.setScheduleStatus("Late");
-            } else if ("Pending".equals(taskPlanFromReq.getScheduleStatus()) && isNullorEmpty(headerTaskPlan.getScheduleStatus())) {
-                headerTaskPlan.setScheduleStatus("Pending");
+
+        if ("Late".equals(taskPlanFromReq.getScheduleStatus()) && !"Late".equals(headerTaskPlanStatus.toString())) {
+            headerTaskPlanStatus.setLength(0);
+            headerTaskPlanStatus.append("Late");
+        } else if ("Pending".equals(taskPlanFromReq.getScheduleStatus()) && isNullorEmpty(headerTaskPlanStatus.toString())) {
+            headerTaskPlanStatus.setLength(0);
+            headerTaskPlanStatus.append("Pending");
+        }
+    }
+
+    public String getApqProcessingScheduleStatusFromTaskPlans(List<ApqTaskPlanDTO> taskPlanList) {
+        String processingStatus = "Green";
+        for (ApqTaskPlanDTO taskPlan : taskPlanList) {
+            GTaskCode taskCode = dmTaskCodeDAO.getDMTaskCode(Arrays.asList(taskPlan.getBusinessUnit()), taskPlan.getTaskCode(), "A");
+            if ("T".equals(taskCode.getAlwScheduleStatImpactApq())) {
+                if ("Late".equals(taskPlan.getScheduleStatus())) {
+                    processingStatus = "Red";
+                } else if ("Pending".equals(taskPlan.getScheduleStatus()) && !"Red".equals(processingStatus)) {
+                    processingStatus = "Yellow";
+                }
             }
         }
+        return processingStatus;
+    }
+
+    public ApqTaskPlan prepareTaskPlanBeforeSaving(ApqTaskPlan taskPlan, String loginId, Date currentDate,
+                                                    ApqRecord apqRecord, ApqTypeHist apqType) {
+
+        taskPlan.setRevision(taskPlan.getRevision() + 1);
+        taskPlan.setWhoModified(loginId);
+        taskPlan.setDateModified(currentDate);
+
+        // Send email on assignedTo
+        if (!isNull(apqRecord) && "T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlan.getAssignTo())) {
+            notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(),
+                    "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
+        }
+
+        return taskPlan;
     }
 }

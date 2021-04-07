@@ -1,4 +1,4 @@
-// LINT_TAG 60815DC93D0ECA0E2F76F423AE01E8BF0DCC334F97C1B379355687D64EA848B0
+// LINT_TAG 9D4085F9F9D3F7517B6984BBB60FCF8A567125ECAB2B1F35CC87A9441F6E0BA8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -124,8 +124,10 @@ public class ApqTypeService {
         apqType.setWhoModified(userInfo.getLoginId());
         apqType.setTypeRev(apqType.getTypeRev() + 1);
 
-        if ((isNull(existingRecord.getNextRunDate()) && !isNull(apqType.getNextRunDate()))
-                || (!isNull(existingRecord.getNextRunDate()) && !existingRecord.getNextRunDate().equals(apqType.getNextRunDate()))) {
+        if (!isNull(apqType.getNextRunDate())
+                && (isNull(existingRecord) || isNull(existingRecord.getNextRunDate()) ||
+                (!existingRecord.getNextRunDate().equals(apqType.getNextRunDate()) &&
+                        DateUtils.addDay(existingRecord.getNextRunDate(), -1).equals(apqType.getNextRunDate())))) {
             Calendar calNextRunDate = Calendar.getInstance();
             calNextRunDate.setTime(now);
             Calendar calTime = Calendar.getInstance();
@@ -133,7 +135,7 @@ public class ApqTypeService {
 
             calNextRunDate.set(Calendar.HOUR, calTime.get(Calendar.HOUR));
             calNextRunDate.set(Calendar.MINUTE, calTime.get(Calendar.MINUTE));
-            calNextRunDate.set(Calendar.SECOND, calTime.get(Calendar.SECOND));
+            calNextRunDate.set(Calendar.SECOND, 0);
             calNextRunDate.set(Calendar.MILLISECOND,0);
             apqType.setNextRunDate(calNextRunDate.getTime());
         }

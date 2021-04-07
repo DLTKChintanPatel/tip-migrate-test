@@ -1,4 +1,4 @@
-// LINT_TAG 23A566617A8DDC7D2F201A88D3B47495A1084E87E27E3320107B4D3D81EC415F
+// LINT_TAG 8CA0B2DDF481860A56EDBF5D11247D8D95BC9FFBED006B005B2D3264DD5D3F08
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -113,6 +113,12 @@ public class ApqListResultDTO extends ApqRecord {
         this.setBusinessUnit((String) item[index++]);
         this.setDueDate((Date) item[index++]);
         this.setOwner((String) item[index++]);
+        this.setScheduleStatus((String) item[index++]);
+        this.setApqExtension((Date) item[index++]);
+        this.setRiskAssessmentLevel((String) item[index++]);
+        this.setRiskCompletedBy((String) item[index++]);
+        this.setDateRiskCompleted((Date) item[index++]);
+        this.setApqDocumentCompleted((String) item[index++]);
 
         if (showTaskPlanningDetail) {
             this.setTaskCode((String) item[index++]);

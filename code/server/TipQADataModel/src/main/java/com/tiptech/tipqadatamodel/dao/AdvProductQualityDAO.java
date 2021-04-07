@@ -1,4 +1,4 @@
-// LINT_TAG 559F33A9FBB5869910452D6A6578F3CE67546D6A33D147DC62C298797DF9FC3
+// LINT_TAG AAB5FA8A8ADF453294064AB1B3FDD5C0F4734F7C768C91B9282502ED80E12C65
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -62,7 +62,7 @@ public class AdvProductQualityDAO extends BaseDAO {
 
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT APQ_RECORD.APQSN, \n");
+            sql.append("SELECT DISTINCT APQ_RECORD.APQSN, \n");
             sql.append("    APQ_RECORD.APQNUMBER, \n");
             sql.append("    APQ_RECORD.APQ_STATUS, \n");
             sql.append("    APQ_RECORD.APQ_SUMMARY, \n");
@@ -110,7 +110,13 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.DATE_MODIFIED, \n");
             sql.append("    APQ_RECORD.BUSINESS_UNIT, \n");
             sql.append("    APQ_RECORD.DUE_DATE, \n");
-            sql.append("    APQ_RECORD.OWNER \n");
+            sql.append("    APQ_RECORD.OWNER, \n");
+            sql.append("    APQ_RECORD.SCHEDULE_STATUS, \n");
+            sql.append("    APQ_RECORD.APQ_EXTENSION, \n");
+            sql.append("    APQ_RECORD.RISK_ASSESSMENT_LEVEL, \n");
+            sql.append("    APQ_RECORD.RISK_COMPLETED_BY, \n");
+            sql.append("    APQ_RECORD.DATE_RISK_COMPLETED, \n");
+            sql.append("    APQ_RECORD.APQ_DOCUMENT_COMPLETED \n");
 
             if (showTaskPlanningDetail) {
                 sql.append(", \n");
@@ -149,9 +155,12 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append(" \n");
 
             sql.append("FROM APQ_RECORD \n");
+            boolean taskPlanTableJoined = false;
+
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
+                taskPlanTableJoined = taskPlanTableJoined || join.contains("JOIN APQ_TASK_PLAN");
             }
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (APQ_RECORD.APQ_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (APQ_RECORD.APQ_INSPECTOR = AC_IDS2.LOGINID) \n");
@@ -160,7 +169,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
-            if (showTaskPlanningDetail) {
+            if (showTaskPlanningDetail && !taskPlanTableJoined) {
                 sql.append("LEFT JOIN APQ_TASK_PLAN APQ_TASK_PLAN ON (APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN \n");
                 sql.append("        AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT) \n");
             }
@@ -803,5 +812,24 @@ public class AdvProductQualityDAO extends BaseDAO {
         query.setParameter("date", date);
         List<ApqRecord> apqRecordList = query.list();
         return apqRecordList;
+    }
+
+    public void updateApqRecordList(List <ApqRecord> apqRecordList) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            for (ApqRecord apqRecord : apqRecordList) {
+                updateApqRecord(session, apqRecord);
+            }
+            tx.commit();
+        }catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
 }
