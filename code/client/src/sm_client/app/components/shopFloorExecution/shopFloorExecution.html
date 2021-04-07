@@ -2571,7 +2571,7 @@
                     </div>
                     <div class="col-md-5 text-center">
                         <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
-                        <label class="switch">
+                        <label style="margin-right: 8px;" class="switch">
                             <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
                             <span class="slider round"></span>
                         </label>
@@ -2580,12 +2580,12 @@
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
                             <span class="slider round"></span>
                         </label>
-                        <label style="margin-left: 10px;">{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
+                        <label style="margin-left: 8px;">{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleOpenQuantityOnly()" ng-checked="vm.showOpenQuantityOnly" />
                             <span class="slider round"></span>
                         </label>
-                        <label style="margin-left: 10px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                        <label style="margin-left: 8px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.showCurrentOperationSelected" />
                             <span class="slider round"></span>
