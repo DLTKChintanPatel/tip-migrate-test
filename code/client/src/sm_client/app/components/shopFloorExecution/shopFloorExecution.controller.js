@@ -1,4 +1,4 @@
-// LINT_TAG B0E9CDB59B5675E2DEC5144518BCDAB48C57CEB0E7E2158CD881F4A6D61C14BA
+// LINT_TAG 3C830EDF1434197E24E004FF5001CDA0D67805BCE33E91D5D886D01C641E3A14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12712,12 +12712,13 @@ class ShopFloorExecutionController extends ComponentController {
                     'recordAssets': [],
                     'businessUnit': this.userData.businessUnit
                 };
-                let recordAssetElement = recordAssetElements[0];
-                recordAssetElement.subElements.forEach(subElement => {
-                    let elementParams = this.getParamsForAssetNumberValidation(subElement);
-                    if (elementParams.assetNumber) {
-                        params.recordAssets.push(elementParams);
-                    }
+                recordAssetElements.forEach(recordAssetElement => {
+                    recordAssetElement.subElements.forEach(subElement => {
+                        let elementParams = this.getParamsForAssetNumberValidation(subElement);
+                        if (elementParams.assetNumber) {
+                            params.recordAssets.push(elementParams);
+                        }
+                    });
                 });
                 this.dataService.validateAllRecordAssetElementData(params).then(result => result.data).then(data => {
                     if (data.message) {
