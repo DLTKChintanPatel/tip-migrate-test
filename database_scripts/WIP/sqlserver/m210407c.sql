@@ -31,12 +31,12 @@ Begin
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ALT_ITEM'
     AND column_name = 'R_STATUS' AND column_default is NULL)
 
-	 ALTER TABLE G_ALT_ITEM ADD DEFAULT 'F' FOR R_STATUS;
+	 ALTER TABLE G_ALT_ITEM ADD DEFAULT 'A' FOR R_STATUS;
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ALT_ITEM'
     AND column_name = 'PREFERRED_PART' AND column_default is NULL)
 
-	 ALTER TABLE G_ALT_ITEM ADD DEFAULT 'F' FOR PREFERRED_PART;
+	 ALTER TABLE G_ALT_ITEM ADD DEFAULT 'T' FOR PREFERRED_PART;
 
 
     -- Table Name : SN_BOM_LOWER changes ---
