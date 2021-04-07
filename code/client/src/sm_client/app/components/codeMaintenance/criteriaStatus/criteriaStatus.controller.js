@@ -1,4 +1,4 @@
-// LINT_TAG A5768585CD98313B0A4A7C19DE2A5FFA2E6E90DF968E57707486E80538816ADF
+// LINT_TAG E17051CE37274D1E00F7ECB9003A881B217F152B0646FF1FDA59D38447EF96A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -207,6 +207,10 @@ class CriteriaStatusController extends ComponentController {
         item.suppressCriteriaMeasureRi = item.suppressCriteriaMeasureRiValue == true ? 'T' : 'F';
         item.suppressCriteriaMeasureAm = item.suppressCriteriaMeasureAmValue == true ? 'T' : 'F';
         item.suppressCriteriaMeasureGt = item.suppressCriteriaMeasureGtValue == true ? 'T' : 'F';
+    }
+
+    disableReactivation() {
+        return !(this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit);
     }
 }
 
