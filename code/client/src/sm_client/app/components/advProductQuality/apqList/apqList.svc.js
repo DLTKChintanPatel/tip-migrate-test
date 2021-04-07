@@ -1,4 +1,4 @@
-// LINT_TAG 7B99F3BDEFF9C5DF6D72CFC25494ECBE743BF486A5973C45332AD57C99C4E82
+// LINT_TAG 3E6F32BB34D6AEEA432F7290FAFAC6145DC254865C214C677D5FF258399052D5
 
 'use strict';
 
@@ -295,14 +295,12 @@ class apqListService {
                 "caption":      lang.SCHEDULE_STATUS,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.scheduleStatus;
-                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
-                        if (options.data.scheduleStatus == 'Yellow') {
-                            container.addClass('tip-yellow-background');
-                        } else if (options.data.scheduleStatus == 'Red') {
-                            container.addClass('tip-red-background');
-                        } else if (options.data.scheduleStatus == 'Suspended') {
-                            container.addClass('tip-orange-background');
-                        }
+                    if (options.data.scheduleStatus == 'Yellow') {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.scheduleStatus == 'Red') {
+                        container.addClass('tip-red-background');
+                    } else if (options.data.scheduleStatus == 'Suspended') {
+                        container.addClass('tip-orange-background');
                     }
                 }
             },
@@ -345,129 +343,128 @@ class apqListService {
         ];
     }
 
-    getTaskPlanColumns (lang) {
+    getTaskPlanColumns (lang, self) {
         return [
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   lang.TASK_CODE
+                "caption":   lang.TASK + " - " + lang.TASK_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskDesc',
-                "caption":   lang.TASK_CODE_DESC
+                "caption":   lang.TASK + " - " + lang.TASK_CODE_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'isHeader',
-                "caption":   lang.HEADER,
+                "caption":   lang.TASK + " - " + lang.HEADER,
                 "dataType":  'boolean'
             },
             {
                 "alignment": 'center',
                 "dataField": 'percentComplete',
-                "caption":   lang.PERCENT_COMPLETE,
+                "caption":   lang.TASK + " - " + lang.PERCENT_COMPLETE,
                 "dataType":  "number"
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "caption":   lang.TASK_SEQUENCE
+                "caption":   lang.TASK + " - " + lang.TASK_SEQUENCE
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskPlanRiskAssessmentLevel',
-                "caption":   lang.TASK_PLANNING + " - " + lang.RISK_ASSESSMENT_LEVEL
+                "caption":   lang.TASK + " - " + lang.RISK_ASSESSMENT_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignTo',
-                "caption":   lang.TASK_PLANNING + " - " + lang.ASSIGNED_TO
+                "caption":   lang.TASK + " - " + lang.ASSIGNED_TO
             },
             {
                 "alignment": 'center',
                 "dataField": 'scheduledStartDate',
-                "caption":   lang.SCHEDULED_START_DATE,
+                "caption":   lang.TASK + " - " + lang.SCHEDULED_START_DATE,
                 "dataType":  "date"
             },
             {
                 "alignment": 'center',
                 "dataField": 'daysRequired',
-                "caption":   lang.DAYS_REQUIRED
+                "caption":   lang.TASK + " - " + lang.DAYS_REQUIRED
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateActionDue',
-                "caption":   lang.DATE_ACTION_DUE,
+                "caption":   lang.TASK + " - " + lang.DATE_ACTION_DUE,
                 "dataType":  "date"
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
-                "caption":   lang.TASK_PLANNING + " - " + lang.DATE_EXTENDED,
+                "caption":   lang.TASK + " - " + lang.DATE_EXTENDED,
                 "dataType":  "date"
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "caption":   lang.DATE_COMPLETED,
+                "caption":   lang.TASK + " - " + lang.DATE_COMPLETED,
                 "dataType":  "date"
             },
             {
                 "alignment": 'center',
                 "dataField": 'completedBy',
-                "caption":   lang.COMPLETED_BY
+                "caption":   lang.TASK + " - " + lang.COMPLETED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskPlanNextEscDate',
-                "caption":   lang.TASK_PLANNING + " - " + lang.NEXT_ESC_DATE,
+                "caption":   lang.TASK + " - " + lang.NEXT_ESC_DATE,
                 "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskPlanLastEscLoginid',
-                "caption":   lang.TASK_PLANNING + " - " + lang.LAST_ESC_LOGINID
+                "caption":   lang.TASK + " - " + lang.LAST_ESC_LOGINID
             },
             {
                 "alignment": 'center',
                 "dataField": 'extendedBy',
-                "caption":   lang.EXTENDED_BY
+                "caption":   lang.TASK + " - " + lang.EXTENDED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskPlanRevision',
-                "caption":   lang.TASK_PLANNING + " - " + lang.REVISION
+                "caption":   lang.TASK + " - " + lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskPlanDateModified',
-                "caption":   lang.TASK_PLANNING + " - " + lang.DATE_REVISED,
+                "caption":   lang.TASK + " - " + lang.DATE_REVISED,
                 "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskPlanWhoModified',
-                "caption":   lang.TASK_PLANNING + " - " + lang.REVISED_BY
+                "caption":   lang.TASK + " - " + lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'isTaskPlanTextRevised',
-                "caption":   lang.IS_TEXT_REVISED,
+                "caption":   lang.TASK + " - " + lang.IS_TEXT_REVISED,
                 "dataType":  'boolean'
             },
             {
                 "alignment":    "center",
                 "dataField":    'taskPlanScheduleStatus',
-                "caption":      lang.TASK_PLANNING + " - " + lang.SCHEDULE_STATUS,
+                "caption":      lang.TASK + " - " + lang.SCHEDULE_STATUS,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.taskPlanScheduleStatus;
-                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
-                        if (options.data.taskPlanScheduleStatus == 'Pending') {
-                            container.addClass('tip-yellow-background');
-                        } else if (options.data.taskPlanScheduleStatus == 'Late') {
-                            container.addClass('tip-red-background');
-                        }
+                    if (options.data.taskPlanScheduleStatus == 'Pending') {
+                        container.addClass('tip-yellow-background');
+                    } else if (self.isNullOrEmpty(options.data.dateCompleted)
+                        && options.data.taskPlanScheduleStatus == 'Late') {
+                        container.addClass('tip-red-background');
                     }
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 7A136C67B3E5B379A5C46192F5A464F7604C122713A99AEF07545DE686912A4C
+// LINT_TAG 649A159AFE082C51FC2CADBFCAEF68D5C3E7F562E98BE24486A005C727C29C91
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -333,28 +333,24 @@ class ApqProcessingController extends AdvProductQualityController {
             {
                 "id":       'Green',
                 "name":     'Green',
+                "disabled": this.domain.getApqType().scheduleAutomation == "A"
+            },
+            {
+                "id":       'Red',
+                "name":     'Red',
+                "disabled": this.domain.getApqType().scheduleAutomation == "A"
+            },
+            {
+                "id":       'Suspended',
+                "name":     'Suspended',
                 "disabled": false
             },
             {
                 "id":       'Yellow',
                 "name":     'Yellow',
                 "disabled": false
-            },
-            {
-                "id":       'Red',
-                "name":     'Red',
-                "disabled": false
-            },
-            {
-                "id":       'Suspended',
-                "name":     'Suspended',
-                "disabled": false
             }
         ];
-        if (this.domain.getApqType().scheduleAutomation == "A") {
-            this.apqRecord.scheduleStatusList[0].disabled = true;
-            this.apqRecord.scheduleStatusList[2].disabled = true;
-        }
     }
 
     getCategoryList() {

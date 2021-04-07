@@ -1,4 +1,4 @@
-// LINT_TAG 241018A360AEDC9A53973919ECEF647DF68F71F566D007253E9895E7F28B7B5
+// LINT_TAG D73182C98A37C8E6F9ABDCCBAECCC96E93EEE7D63F118D14BB74B80E7C798219
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -33,7 +33,7 @@ class ApqListController extends AdvProductQualityController {
         this.addCol.showTaskPlanningDetail = {
             "display": true,
             "label":   'SHOW_TASK_PLANNING_DETAIL',
-            "val":     false
+            "val":     this.domain.showTaskPlanningDetail
         };
 
         this.queryArg = {
@@ -83,6 +83,7 @@ class ApqListController extends AdvProductQualityController {
             } );
             setTimeout(() => {
                 self.buildAdditionalGridColumns(self);
+                self.addOrRemoveTaskPlanColumns(self);
             }, 0);
             this.domain.currentGridResults = this.apqListGridData;
         } else {
@@ -262,7 +263,7 @@ class ApqListController extends AdvProductQualityController {
                 }
                 if (params.showTaskPlanningDetail != this.domain.showTaskPlanningDetail) {
                     this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
-                    this.addTaskPlanColumns(this);
+                    this.addOrRemoveTaskPlanColumns(this);
                 }
             } );
     }
@@ -347,11 +348,11 @@ class ApqListController extends AdvProductQualityController {
         dataGrid.endUpdate();
     }
 
-    addTaskPlanColumns(self) {
+    addOrRemoveTaskPlanColumns(self) {
         let dataGrid = getGridInstance(self.apqListGridContainer);
         let columns = self.apqListService.getListGridColumns(self.vari[0]);
         if (this.domain.showTaskPlanningDetail) {
-            columns = columns.concat(self.apqListService.getTaskPlanColumns(self.vari[0]));
+            columns = columns.concat(self.apqListService.getTaskPlanColumns(self.vari[0], self));
         }
 
         let state = dataGrid.state();
