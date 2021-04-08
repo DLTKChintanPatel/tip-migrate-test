@@ -1,4 +1,4 @@
-// LINT_TAG 34570930246A599E5BC393ED227A6A8CA5882C8F9F414852772D8B8C21722A87
+// LINT_TAG AF09C97D85A5C0507681A7BAE164D4B4F83B085B6587918713ABBAD3B23BB864
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -277,14 +277,17 @@ class ShopFloorExecutionController extends ComponentController {
         });
 
         // rjw: need to reload the WO & operations when something changes in NC, IP or TI
-        promisePwadmin.then(function () {
-            if (!self.domain.refreshData) {
-                self.domain.refreshData = false;
-            } else {
-                self.refreshCurrentData();
-            }
+        this.refreshPromise = promisePwadmin.then(() => {
             self.sfeIPAccess = self.userCanViewPage(self.userData.menuAccessMap.IPfrmIpInspect4) && self.domain.sfePwAdmin && self.domain.sfePwAdmin.shopFloorInspection == 'T';
             self.sfeTestAccess = self.userCanViewPage(self.userData.menuAccessMap.SNfrmSnTestInsp5)  && self.domain.sfePwAdmin && self.domain.sfePwAdmin.shopFloorInspection == 'T';
+            let promise;
+            if (!self.domain.refreshData) {
+                self.domain.refreshData = false;
+                promise = self.$q.resolve();
+            } else {
+                promise = self.refreshCurrentData();
+            }
+            return promise;
         });
 
         //Auto focus input field when page opens
@@ -1304,8 +1307,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     refreshCurrentData(fromNotification) {
-        this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex, fromNotification);
+        let promise = this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex, fromNotification);
         this.domain.refreshData = false;
+        return promise;
     }
 
     setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex, fromNotification) {

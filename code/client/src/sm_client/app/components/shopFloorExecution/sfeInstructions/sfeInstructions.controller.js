@@ -1,4 +1,4 @@
-// LINT_TAG 581E9056082EBA2311F186A7C44096E48D78711FC40BC0B0AC0C0F6D668A9824
+// LINT_TAG 3A09F3EFE7F3065A90CA1977F9798C315307C3EA5B867B8FCBE8DDB7065B83FE
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -100,7 +100,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     activate () {
-        this.getSpecificInstructions();
+        this.refreshPromise.then(() => {
+            this.getSpecificInstructions();
+        });
         if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.orderQty) {
             this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         }
