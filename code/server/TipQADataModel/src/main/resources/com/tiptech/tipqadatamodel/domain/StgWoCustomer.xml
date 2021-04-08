@@ -14,7 +14,7 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="workOrder" type="string">
-            <column name="WORK_ORDER" length="240"/>
+            <column name="WORK_ORDER" length="240" not-null="true"/>
         </property>
         <property name="customerId" type="string">
             <column name="CUSTOMER_ID" length="30"/>
