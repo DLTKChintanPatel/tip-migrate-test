@@ -1,4 +1,4 @@
-// LINT_TAG F06B14DF87073DE4E65CE24BFAC85514CEC42A8C7D8BFFA2A9214A602E3E55A4
+// LINT_TAG DB6EC7C18465261DE049EDD7E8F0AFF4C0B73D7686FBC7F4FFFD4B9DF85F8A9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
@@ -542,6 +543,7 @@ public class BusinessUnitService {
         this.handleCaModuleDefaultData(businessUnit, session);
         this.handleSnModuleDefaultData(businessUnit, session);
         this.handleTmModuleDefaultData(businessUnit, session);
+        this.handleTcmModuleDefaultData(businessUnit, session);
         if (("T".equals(businessUnit.getBuIsMasterBu())) || 
             ("F".equals(businessUnit.getBuIsMasterBu()) && isNullorEmpty(businessUnit.getParentBu()))){
             this.handleSpcModuleDefaultData(businessUnit, session);                
@@ -714,6 +716,13 @@ public class BusinessUnitService {
             businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
         }
     }
+
+    private void handleTcmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws Exception {
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        ImSetup imSetup = new ImSetup();
+        this.getDefaultTcmSetup(imSetup, businessUnit);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(imSetup, session);
+    }
     
     private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
@@ -824,6 +833,24 @@ public class BusinessUnitService {
     private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultTmSetup(session, businessUnit, userInfo.getLoginId());
+    }
+
+    private void getDefaultTcmSetup(ImSetup imSetup, String businessUnit) throws SQLException {
+        imSetup.setAllowShelfLifeExpirationEntry("F");
+        imSetup.setAutoGenLabel("F");
+        imSetup.setBusinessUnit(businessUnit);
+        imSetup.setCommentsAttachmentGrp(0L);
+        imSetup.setCommentsMtsn(0L);
+        imSetup.setGtype("");
+        imSetup.setLocateCodeValidate("N");
+        imSetup.setMatlAllocProjectValidate("T");
+        imSetup.setMatlOverConsNotifTemplate("");
+        imSetup.setReqToolNum("T");
+        imSetup.setRevisedBy(userInfo.getLoginId());
+        imSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+        imSetup.setRevision(1);
+        imSetup.setStockRoom("");
+        imSetup.setToolNumValidate("N");
     }
         
     private void getDefaultIpType(IpType ipType, String businessUnit) throws SQLException{
