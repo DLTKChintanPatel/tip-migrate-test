@@ -1,4 +1,4 @@
-// LINT_TAG FA817DBB2ECD46470EBF3D5EA3EA4251D6893A73EB1D125C68B05A10FFD736D9
+// LINT_TAG 85FFA9111EB3C8B8F70E83B79EDD4B564965FB745F267E4ADC52F61900E6A3BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,9 +58,11 @@ import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSfeGroupNotesRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeBatchLockRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
@@ -94,6 +96,7 @@ import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseD
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
+import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
@@ -155,6 +158,9 @@ public class ShopFloorController {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
 
     @RequestMapping(value = "sf/getWorkOrderList", method = RequestMethod.PUT)
     public SFEWorkOrderListResponseDTO getWorkOrderList(@RequestBody QueryRequestDTO req) {
@@ -1482,6 +1488,41 @@ public class ShopFloorController {
             logger.error(e.getMessage(), e);
             response = new DataSegmentExportListResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/lockBatchRecord", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO lockSfeBatchRecord(@RequestBody SfeBatchLockRequestDTO request) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = recordLockingService.lockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit(), false);
+                if(response.isSuccess()) {
+                    pushNotificationService.publish("SNB" + request.getSfeBatchRecordsPk() + request.getBusinessUnit(), response.getLockStatus());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/unlockBatchRecord", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO unlockBatchRecord(@RequestBody SfeBatchLockRequestDTO request) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = recordLockingService.unLockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

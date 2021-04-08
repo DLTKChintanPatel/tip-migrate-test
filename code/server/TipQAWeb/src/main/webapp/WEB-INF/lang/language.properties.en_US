@@ -10269,3 +10269,4 @@ ASSET_NUMBER_FAILED_CALIBRATION_INSPECTION_AND_CANNOT_BE_USED = The Asset Number
 ASSET_NUMBER_HAS_ASSET_STATUS_THAT_PREVENTS_USE = The Asset Number entered has an Asset Status %1% that Prevents Use
 ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM_CANNOT_BE_USED = The Asset Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.
 YOU_ARE_CHANGING_SPECIFIC_INSTRUCTIONS_THAT_CAN_BE_APPLIED_TO_ONE_OR_MORE_WORK_ORDERS_WHERE_THE_AFFECTED_OPERATION_STATUS_IS_NOT_C_COMPLETE_PRESS_THE_APPLY_UPDATES_TO_UPDATE_THE_SELECTED_RECORDS_WITH_THIS_CHANGE=You are changing Specific Instructions that can be applied to one or more Work Orders where the affected Operation Status is not 'C' Complete. Press DONE button to update selected records.
+BATCH_RECORD_LOCK_INFO_MESSAGE = The batch record is currently locked by %1% (%2%) on %3%.
