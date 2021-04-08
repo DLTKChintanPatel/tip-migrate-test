@@ -1,4 +1,4 @@
-// LINT_TAG EEAD5A91BC4D41ABE2DBB09704E05E37B69791A9DA9BA5B4003FD45E29FA476E
+// LINT_TAG 7515CD23BF2D20440B1A574176704772E6ECBB9B8829D69C031629493D595EC0
 'use strict';
 
 class AdvProductQualityService {
@@ -94,6 +94,10 @@ class AdvProductQualityService {
 
     reassignApqRecord(params) {
         return this.dataService.reassignApqRecord(params).then(result => result.data);
+    }
+
+    getApqTaskPlanList ( request ) {
+        return this.dataService.getApqTaskPlanList( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

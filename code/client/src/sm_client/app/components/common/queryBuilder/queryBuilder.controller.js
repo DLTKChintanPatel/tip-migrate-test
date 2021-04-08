@@ -1,4 +1,4 @@
-// LINT_TAG 79CC9E2026C00F8C296AD6EFB311D6E633414AD7DF92BF3C54218C62FD623B6E
+// LINT_TAG FEA12B0F12890D86AB1CC62D76C981C00B0C5FAB414C12D53A8DB6163F7DE2FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -731,6 +731,7 @@ class QueryBuilderController extends ComponentController {
                             this.currentQueryId = newq.id;
                             this.isDefault = 'T';
                             this.selectQueryId = newq.id;
+                            this.updateCheckBoxValues(newq.details);
                         }
                     }
                 }
@@ -739,6 +740,7 @@ class QueryBuilderController extends ComponentController {
                     this.currentQuery = this.getSavedQueryById(eid);
                     this.currentQueryId = eid;
                     this.isDefault = this.currentQuery.isDefault;
+                    this.updateCheckBoxValues(this.currentQuery.details);
                     this.runQuery(this.currentQuery, 'QB');
                 }
                 if (data.data.securityGroupList) {
@@ -774,7 +776,11 @@ class QueryBuilderController extends ComponentController {
 
     runQuery(query, qsource) {
         var params = { "queryType": this.qbContext.queryType };
-        params.conditions = JSON.stringify(query.details);
+        let conditions = angular.copy(query.details);
+        if (conditions.checkBoxes) {
+            delete conditions.checkBoxes;
+        }
+        params.conditions = JSON.stringify(conditions);
         if ( this.qbContext.addCol ) {
             if ( this.qbContext.addCol.showLine ) {
                 params.showLine = this.qbContext.addCol.showLine.val;
@@ -1107,6 +1113,7 @@ class QueryBuilderController extends ComponentController {
         $log.info("onChangeOfSavedQueryDropdown", this.selectQueryId);
         if (this.selectQueryId != 0) {
             let query = this.getSavedQueryById(this.selectQueryId);
+            this.updateCheckBoxValues(query.details);
             this.runQuery(query, 'QB');
         }
     }
@@ -1510,6 +1517,10 @@ class QueryBuilderController extends ComponentController {
 
         this.newQuery.qDefault = qdef;
         this.newQuery.details = crit;
+        if (this.qbContext.addCol.showTaskPlanningDetail.display) {
+            this.newQuery.details.checkBoxes = {};
+            this.newQuery.details.checkBoxes['showTaskPlanningDetail'] = this.qbContext.addCol.showTaskPlanningDetail.val;
+        }
 
         this.saveQueryData(this.newQuery);
     }
@@ -2702,6 +2713,14 @@ class QueryBuilderController extends ComponentController {
             qbc.setFindValue(res);
         } else {
             qbc.setFindValue(rows[0].workShift);
+        }
+    }
+
+    updateCheckBoxValues(queryDetails) {
+        if (queryDetails.checkBoxes) {
+            for (let checkBox in queryDetails.checkBoxes) {
+                this.qbContext.addCol[checkBox].val = queryDetails.checkBoxes[checkBox];
+            }
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 47CDC14E6788F99966B9077552818DEAF80A2615B96BDBA409F7C0289B781BAE
+// LINT_TAG 46FC9A2241DF91F55B560FD7695E5C63EFF5B5F264B647BF42FF1BDD431B6F67
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,8 @@ class AdvProductQualityDomain {
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
+        this.showTaskPlanningDetail = false;
+        this.apqTaskPlanGridData = [];
     }
 
     getProcessEnabled () {
@@ -130,6 +132,7 @@ class AdvProductQualityDomain {
         this.headerInfo.apqSupplier = null;
         this.headerInfo.siteCode = null;
         this.headerInfo.businessUnit = null;
+        this.headerInfo.hasTaskPlan = false;
     }
 
     setOriginalCurrentSelectedRow(record) {

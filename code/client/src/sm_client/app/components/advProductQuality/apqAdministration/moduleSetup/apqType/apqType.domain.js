@@ -1,4 +1,4 @@
-// LINT_TAG B58EB6C8A6A686D74A61354433EFF9D2C404E33FE1A369CE5B7BE54856655E12
+// LINT_TAG D39A840C47B22CC50BA810B58FE76D68DCF6C073D4E057261F84A8BF44964712
 'use strict';
 
 const AP = new WeakMap();
@@ -63,6 +63,7 @@ class ApqTypeDomain {
         this.savedApqTypeGridResults = [];
         this.showHistory = false;
         this.mapSource = {};
+        this.timeOfDayWarn = false;
     }
 
     clearFlags() {

@@ -20,6 +20,7 @@ $tipweb-yellow-clr: #ffff00;
 $tipweb-purple-clr: #6600ff;
 $tipweb-orange-clr: #ff6600;
 $tipweb-gray: gray;
+$tipweb-black-clr: black;
 $tipweb-light-red: #b76e79;
 $tipweb-required-traceability-blue: #3693F8;
 
@@ -3922,6 +3923,13 @@ div[dx-chart] {
   color: $tipweb-normal-clr !important;
 }
 
+.tip-orange-background-dropdown{
+  background-color: $tipweb-orange-clr !important;
+  border-bottom: 1px solid $tipweb-orange-clr !important;
+  border-top: 1px solid $tipweb-orange-clr !important;
+  color: black !important;
+}
+
 .tip-required-traceability-blue-background{
   background-color: $tipweb-required-traceability-blue !important;
 }
@@ -4840,7 +4848,7 @@ a.title, a > span.title {
 }
 
 /**following changes are for AC > Business Unit > Interface > Overwrite Settings grid so that the lookup button is not overlapped by scroll bar*/
-#gridAgentOverwriteSettingsContainer, #menuItemAccessListGridContainer, #caTaskPlanTemplateResultListGridContainer {
+#gridAgentOverwriteSettingsContainer, #menuItemAccessListGridContainer, #caTaskPlanTemplateResultListGridContainer, #apqTaskPlanGridContainer{
      .dx-scrollbar-vertical,
      .dx-scrollbar-vertical .dx-scrollable-scroll {
          width: 10px !important;
@@ -4878,10 +4886,15 @@ a.title, a > span.title {
   }
 }
 
-.tip-gantt-red-blue-theme {
+.tip-gantt-black-blue-theme {
   $row-select-color : #e6e6e6;
-  $theme-red-color: $tipweb-red-clr;
+  $theme-black-color: $tipweb-black-clr;
   $theme-blue-color: $tipweb-bg-clr;
+  $theme-green-color: $tipweb-green-clr;
+  $theme-yellow-color: $tipweb-yellow-clr;
+  $theme-red-color: $tipweb-red-clr;
+  $theme-white-color: $tipweb-normal-clr;
+
   .dx-gantt-tPrg {
     position: absolute;
     top: 0;
@@ -4889,7 +4902,7 @@ a.title, a > span.title {
     z-index: 0;
     margin: 5px 0 5px 0 !important;
     border-radius: 0px !important;
-    background-color: $theme-red-color !important;
+    background-color: $theme-black-color !important;
     ::before, ::after {
       border-left-color: rgba(255,255,255,0);
       border-top-color: rgba(255,255,255,0);
@@ -4904,23 +4917,36 @@ a.title, a > span.title {
     border-top: 1px solid $row-select-color;
   }
   .dx-gantt-sel{
-    background-color: $row-select-color !important;
+    background-color: $row-select-color;
     border-top: 1px solid $row-select-color !important;
     border-bottom: 1px solid $row-select-color !important;
   }
   .dx-gantt-parent {
-    height: 19px;
-    line-height: 19px;
-    background-color: $theme-blue-color !important;
-    border-left-color: $theme-blue-color !important;
-    border-right-color: $theme-blue-color !important;
-    border-top-color: $theme-blue-color !important;
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
   }
-  .dx-gantt-task {
-    background-color: $theme-blue-color !important;
-    border-radius: 0px !important;
+
+  .dx-gantt-parent:before{
+    background-color: inherit !important;
+    border-right-color: $theme-white-color !important;
+    border-bottom-color: $theme-white-color !important;
+    border-left-color: transparent !important;
+    border-top-color: transparent !important;
+  }
+
+  .dx-gantt-parent:after{
+    background-color: inherit !important;
+    border-right-color: transparent !important;
+    border-bottom-color: $theme-white-color !important;
+    border-left-color: $theme-white-color !important;
+    border-top-color: transparent !important;
+  }
+
+  .dx-gantt-taskWrapper{
+    .dx-gantt-task {
+      background-color: $theme-blue-color;
+      border-radius: 0px !important;
+    }
   }
 }
 
