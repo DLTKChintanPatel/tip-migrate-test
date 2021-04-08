@@ -1,4 +1,4 @@
-// LINT_TAG 375A3E206550D8FAB34DB560A830AB8D2B350CF5496A23792A9637FE65D07EE0
+// LINT_TAG CF0F75A2E2C7463CD454E63822EEC18E47799722B4EF41C135A81119D3A43E61
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,7 +16,7 @@ import CustomerFindForm from '../common/customerFindForm/customerFindForm';
 import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
-let serialAssign = angular.module( 'serialAssign', [
+let serialAssign = angular.module( 'app.serialAssign', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform',
     'workorderfindform', 'customerfindform', 'operationfindform', 'tipqauicomponent',
     messageDialogBox.name
@@ -25,7 +25,7 @@ let serialAssign = angular.module( 'serialAssign', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'serialassign', {
+            .state( 'app.serialassign', {
                 "url":      '/serialassign',
                 "template": '<serialassign></serialassign>',
                 "params":   {

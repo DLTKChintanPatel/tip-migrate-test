@@ -1,4 +1,4 @@
-// LINT_TAG B10A3C6D0C84715975C564434DA1230B1C556E9373F54DCCD87CB0D6F88EF7BC
+// LINT_TAG 799D727CBE9E6A5FDE0E240627445A5344889A35525841B0690FFEF50AE7A341
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2154,8 +2154,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822'),
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
-                                        "url":        "serialassign",
-                                        "parentName": "serialassign",
+                                        "url":        "app.serialassign",
+                                        "parentName": "app.serialassign",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
                                     },
                                     {
@@ -2359,8 +2359,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmGSerialAssignments5'),
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
-                                        "url":        "serialassign",
-                                        "parentName": "serialassign",
+                                        "url":        "app.serialassign",
+                                        "parentName": "app.serialassign",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
