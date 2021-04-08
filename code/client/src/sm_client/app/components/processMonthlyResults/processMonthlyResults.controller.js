@@ -1,4 +1,4 @@
-// LINT_TAG FEB69818C926FA9A58F72A631BC8278E502CDB76D578EDE1862AEBE133606FA0
+// LINT_TAG A99F57E62F7776663D1BE5F7231920953205E69689FF070F02995757E76B9CAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -364,6 +364,260 @@ class ProcessMonthlyResultsController extends ComponentController {
         angular.element('#commodityQuery').modal('hide');
         if (selectedRow && selectedRow[0].commRefNum) {
             this.commodityCode = selectedRow[0].commRefNum;
+        }
+    }
+
+    showRatingCalculation(fieldName, result) {
+        this.domain.formulaMessage = "* " + this.getVariMessage(fieldName) + "\n\n";
+
+        let formulaStrings = {
+            "formula":     "Formula: ",
+            "value":       "Values: ",
+            "calculation": "Calculation: "
+        };
+
+        if (fieldName == "NC_RATING") {
+            this.prepareForumalaStringsForNc(formulaStrings);
+        } else {
+            this.prepareForumalaStringsForNonNc(fieldName, formulaStrings);
+        }
+
+        this.domain.formulaMessage += formulaStrings.formula;
+
+        if (fieldName != "QUALITATIVE_RATING") {
+            this.domain.formulaMessage += "\n\n" + formulaStrings.value.slice(0, -2) + "\n\n"
+            + formulaStrings.calculation;
+        }
+
+        this.domain.formulaMessage += "\n\n" + "* Result: " + (result ? result : "0");
+        angular.element('#formulaModal').modal('show');
+    }
+
+    prepareForumalaStringsForNc(formulaStrings) {
+        this.domain.formulaMessage += this.getVariMessage("QUAL_USES_DATE_REC") + " = "
+            + (this.domain.settings.qualUsesDateRec ? this.domain.settings.qualUsesDateRec : "F") + "\n\n";
+        let ncIfConditionLabel = this.getLabelsForRatingCalculation("NC_RATING_1");
+        let ncElseConditionLabel = this.getLabelsForRatingCalculation("NC_RATING_2");
+        let labels = (this.domain.settings.qualUsesDateRec && this.domain.settings.qualUsesDateRec == "T")
+            ? ncIfConditionLabel : ncElseConditionLabel;
+        let values = this.getValuesForRatingCalculation("NC_RATING");
+        let formula = this.getFormulaForValueCalculation("NC_RATING");
+        formulaStrings.formula += "\n if " + this.getVariMessage("BASE_QUALITY_RATINGS_ON_RECEIVED_DATE")
+            + " = T \n \t" + formula + "\n";
+        let ncElseConditionFormulaString = "Else \n \t" + formula;
+        formulaStrings.calculation += formula;
+
+        for (let i = 1; i <= labels.length; i++) {
+            formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%", ncIfConditionLabel[i - 1]);
+            ncElseConditionFormulaString = ncElseConditionFormulaString.replaceAll("%" + i + "%", ncElseConditionLabel[i - 1]);
+            formulaStrings.value += labels[i - 1] + " = " + (values[i - 1] ? values[i - 1] : "0.00") + ", ";
+            formulaStrings.calculation = formulaStrings.calculation.replaceAll("%" + i + "%", values[i - 1] ? values[i - 1] : "0.00");
+        }
+        formulaStrings.formula += ncElseConditionFormulaString;
+    }
+
+    prepareForumalaStringsForNonNc(fieldName, formulaStrings) {
+        this.domain.formulaMessage += this.getVariMessage("QUAL_USES_DATE_REC") + " = "
+            + (this.domain.settings.qualUsesDateRec ? this.domain.settings.qualUsesDateRec : "F") + "\n\n";
+        let labels = this.getLabelsForRatingCalculation(fieldName);
+        let values = this.getValuesForRatingCalculation(fieldName);
+        let formula = this.getFormulaForValueCalculation(fieldName);
+        formulaStrings.formula += formula;
+        formulaStrings.calculation += formula;
+
+        for (let i = 1; i <= labels.length; i++) {
+            formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%", labels[i - 1]);
+            formulaStrings.value += labels[i - 1] + " = " + (values[i - 1] ? values[i - 1] : "0.00") + ", ";
+            formulaStrings.calculation = formulaStrings.calculation.replaceAll("%" + i + "%", values[i - 1] ? values[i - 1] : "0.00");
+        }
+    }
+
+    getLabelsForRatingCalculation(fieldName) {
+        switch (fieldName) {
+            case "DELIVERY_PIECES_%_ONTIME":
+            case "DELIVERY_LOTS_%_ONTIME":
+                return [ "QtyTotal", "QtyEarly", "QtyLate" ];
+            case "DELIVERY_PIECES_%_EARLY":
+            case "DELIVERY_LOTS_%_EARLY":
+                return [ "QtyEarly", "QtyTotal" ];
+            case "DELIVERY_PIECES_%_LATE":
+            case "DELIVERY_LOTS_%_LATE":
+                return [ "QtyLate", "QtyTotal" ];
+            case "RI_DELIVERY_RATING":
+            case "RI_QUALITY_RATING":
+                return [ "PctPcs", "WtPcs", "PctLot", "WtLots" ];
+            case "QUALITY_PIECES_%_ACCEPTED":
+            case "QUALITY_LOTS_%_ACCEPTED":
+                return [ "Accepted", "Rejected" ];
+            case "PO_DELIVERY_PIECES_%_ONTIME":
+                return [ "OnTimePieces", "OrderedPieces" ];
+            case "PO_DELIVERY_PIECES_%_OUTSTANDING":
+                return [ "OutstandingPieces", "OrderedPieces" ];
+            case "PO_DELIVERY_PIECES_%_EARLY":
+                return [ "EarlyPieces", "OrderedPieces" ];
+            case "PO_DELIVERY_PIECES_%_LATE":
+                return [ "LatePieces", "OrderedPieces" ];
+            case "PO_LINE_RATING":
+                return [ "OrderedPieces", "EarlyPieces", "LatePieces" ];
+            case "CA_PENALTY":
+                return [ "TotalQty", "pmCa", "LateAction", "pmLa", "taskPlanLateAction", "LateResponse", "pmLr" ];
+            case "CA_RATING":
+                return [ "Monthsfound", "penalty" ];
+            case "NC_RATING_1":
+                return [ "DeliveryPcs", "NcPcsEval", "WtPcs", "DeliveryLots", "NcLotsEval", "WtLots" ];
+            case "NC_RATING_2":
+                return [ "QualityPcs", "NcPcsEval", "WtPcs", "QualityLots", "NcLotsEval", "WtLots" ];
+            case "QUALITATIVE_RATING":
+            default:
+                return [];
+        }
+    }
+
+    getValuesForRatingCalculation(fieldName) {
+        switch (fieldName) {
+            case "DELIVERY_PIECES_%_ONTIME":
+                return this.domain.riDelivery.deliveryPieces ?
+                    [ this.domain.riDelivery.deliveryPieces.qtyTotal,
+                        this.domain.riDelivery.deliveryPieces.qtyEarly,
+                        this.domain.riDelivery.deliveryPieces.qtyLate ] :
+                    [ "0.00", "0.00", "0.00" ];
+            case "DELIVERY_LOTS_%_ONTIME":
+                return this.domain.riDelivery.deliveryLots ?
+                    [ this.domain.riDelivery.deliveryLots.qtyTotal,
+                        this.domain.riDelivery.deliveryLots.qtyEarly,
+                        this.domain.riDelivery.deliveryLots.qtyLate ] :
+                    [ "0.00", "0.00", "0.00" ];
+            case "DELIVERY_PIECES_%_EARLY":
+                return this.domain.riDelivery.deliveryPieces ?
+                    [ this.domain.riDelivery.deliveryPieces.qtyEarly,
+                        this.domain.riDelivery.deliveryPieces.qtyTotal ] :
+                    [ "0.00", "0.00" ];
+            case "DELIVERY_LOTS_%_EARLY":
+                return this.domain.riDelivery.deliveryLots ?
+                    [ this.domain.riDelivery.deliveryLots.qtyEarly,
+                        this.domain.riDelivery.deliveryLots.qtyTotal ] :
+                    [ "0.00", "0.00" ];
+            case "DELIVERY_PIECES_%_LATE":
+                return this.domain.riDelivery.deliveryPieces ?
+                    [ this.domain.riDelivery.deliveryPieces.qtyLate,
+                        this.domain.riDelivery.deliveryPieces.qtyTotal ] :
+                    [ "0.00", "0.00" ];
+            case "DELIVERY_LOTS_%_LATE":
+                return this.domain.riDelivery.deliveryLots ?
+                    [ this.domain.riDelivery.deliveryLots.qtyLate,
+                        this.domain.riDelivery.deliveryLots.qtyTotal ] :
+                    [ "0.00", "0.00" ];
+            case "RI_DELIVERY_RATING":
+                return (this.domain.riDelivery.deliveryLots && this.domain.riDelivery.deliveryPieces) ?
+                    [ this.domain.riDelivery.deliveryPieces.resultOnTime,
+                        this.domain.riDelivery.weightPieces,
+                        this.domain.riDelivery.deliveryLots.resultOnTime,
+                        this.domain.riDelivery.weightLots ] :
+                    [ "0.00", "0.00", "0.00", "0.00" ];
+            case "QUALITY_PIECES_%_ACCEPTED":
+                return this.domain.riQuality.qualityPieces ?
+                    [ this.domain.riQuality.qualityPieces.qtyAccepted,
+                        this.domain.riQuality.qualityPieces.qtyRejected ] :
+                    [ "0.00", "0.00" ];
+            case "QUALITY_LOTS_%_ACCEPTED":
+                return this.domain.riQuality.qualityLots ?
+                    [ this.domain.riQuality.qualityLots.qtyAccepted,
+                        this.domain.riQuality.qualityLots.qtyRejected ] :
+                    [ "0.00", "0.00" ];
+            case "RI_QUALITY_RATING":
+                return (this.domain.riQuality.qualityLots && this.domain.riQuality.qualityPieces) ?
+                    [ this.domain.riQuality.qualityPieces.result,
+                        this.domain.riQuality.weightPieces,
+                        this.domain.riQuality.qualityLots.result,
+                        this.domain.riQuality.weightLots ] :
+                    [ "0.00", "0.00", "0.00", "0.00" ];
+            case "PO_DELIVERY_PIECES_%_ONTIME":
+                return this.domain.poDelivery.deliveryPieces ?
+                    [ this.domain.poDelivery.deliveryPieces.qtyOnTime,
+                        this.domain.poDelivery.deliveryPieces.qtyOrdered ] :
+                    [ "0.00", "0.00" ];
+            case "PO_DELIVERY_PIECES_%_OUTSTANDING":
+                return this.domain.poDelivery.deliveryPieces ?
+                    [ this.domain.poDelivery.deliveryPieces.qtyOutstanding,
+                        this.domain.poDelivery.deliveryPieces.qtyOrdered ] :
+                    [ "0.00", "0.00" ];
+            case "PO_DELIVERY_PIECES_%_EARLY":
+                return this.domain.poDelivery.deliveryPieces ?
+                    [ this.domain.poDelivery.deliveryPieces.qtyEarly,
+                        this.domain.poDelivery.deliveryPieces.qtyOrdered ] :
+                    [ "0.00", "0.00" ];
+            case "PO_DELIVERY_PIECES_%_LATE":
+                return this.domain.poDelivery.deliveryPieces ?
+                    [ this.domain.poDelivery.deliveryPieces.qtyLate,
+                        this.domain.poDelivery.deliveryPieces.qtyOrdered ] :
+                    [ "0.00", "0.00" ];
+            case "PO_LINE_RATING":
+                return this.domain.poDelivery.deliveryPieces ?
+                    [ this.domain.poDelivery.deliveryPieces.qtyOrdered,
+                        this.domain.poDelivery.deliveryPieces.qtyEarly,
+                        this.domain.poDelivery.deliveryPieces.qtyLate ] :
+                    [ "0.00", "0.00", "0.00" ];
+            case "CA_PENALTY":
+                return this.domain.caRate.demerit ?
+                    [ this.domain.caRate.demerit.qtyTotal,
+                        this.domain.caRate.demerit.pointModCA,
+                        this.domain.caRate.demerit.lateAction,
+                        this.domain.caRate.demerit.pointModLateAction,
+                        this.domain.caRate.demerit.taskPlanLateAction,
+                        this.domain.caRate.demerit.lateResponse,
+                        this.domain.caRate.demerit.pointModLateResponse ] :
+                    [ "0.00", "0.00", "0.00", "0.00", "0.00", "0.00", "0.00" ];
+            case "CA_RATING":
+                return this.domain.caRate.demerit ?
+                    [ this.domain.caRate.monthsFound,
+                        this.domain.caRate.demerit.result ] :
+                    [ "0.00", "0.00" ];
+            case "NC_RATING":
+                return [ this.domain.ncRate.totalPieces,
+                    this.domain.ncRate.ncPcsEval,
+                    this.domain.ncRate.wtPcs,
+                    this.domain.ncRate.totalLots,
+                    this.domain.ncRate.ncLotsEval,
+                    this.domain.ncRate.wtlots ];
+            case "QUALITATIVE_RATING":
+                return [];
+            default:
+                return [];
+        }
+    }
+
+    getFormulaForValueCalculation(fieldName) {
+        switch (fieldName) {
+            case "DELIVERY_PIECES_%_ONTIME":
+            case "DELIVERY_LOTS_%_ONTIME":
+            case "PO_LINE_RATING":
+                return "((%1% - (%2% + %3%)) / %1%) * 100";
+            case "DELIVERY_PIECES_%_EARLY":
+            case "DELIVERY_LOTS_%_EARLY":
+            case "DELIVERY_PIECES_%_LATE":
+            case "DELIVERY_LOTS_%_LATE":
+            case "PO_DELIVERY_PIECES_%_ONTIME":
+            case "PO_DELIVERY_PIECES_%_OUTSTANDING":
+            case "PO_DELIVERY_PIECES_%_EARLY":
+            case "PO_DELIVERY_PIECES_%_LATE":
+                return "(%1% / %2%) * 100";
+            case "RI_DELIVERY_RATING":
+            case "RI_QUALITY_RATING":
+                return "((%1% * %2%) + (%3% * %4%)) / 100";
+            case "QUALITY_PIECES_%_ACCEPTED":
+            case "QUALITY_LOTS_%_ACCEPTED":
+                return "(%1% / (%1% + %2%)) * 100";
+            case "CA_PENALTY":
+                return "(%1% * %2%) + (%3% * %4%) + (%5% * %4%) + (%6% * %7%)";
+            case "CA_RATING":
+                return "((100 * %1%) - %2%) / %1%";
+            case "NC_RATING":
+                return "((%1% - %2%) / %1%) * %3% + ((%4% - %5%) / %4%) * %6%";
+            case "QUALITATIVE_RATING":
+                return "\nQIC Score = (QIC Weight * QIC Rank)\n" +
+                    "Qualitative rating = Σ(QIC Score) for all QIC code associated with the Supplier";
+            default:
+                return "";
         }
     }
 }

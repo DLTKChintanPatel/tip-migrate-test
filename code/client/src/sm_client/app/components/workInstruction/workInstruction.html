@@ -76,7 +76,7 @@
                     <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.clear(vm.domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-erase "></i>
                     </button>
-                    <button class="btn btn-default" ng-disabled="false" title="Refresh" ng-click="vm.refresh(vm.domain.workInstructions.queryType)">
+                    <button class="btn btn-default" ng-disabled="vm.domain.recordEdited" title="Refresh" ng-click="vm.refresh(vm.domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-refresh "></i>
                     </button>
                     <button class="btn btn-primary" type="button" ng-disabled="!vm.massUpdateAllowed()" title="{{vm.vari[0].MASS_UPDATE}}" ng-click="vm.massUpdate()">

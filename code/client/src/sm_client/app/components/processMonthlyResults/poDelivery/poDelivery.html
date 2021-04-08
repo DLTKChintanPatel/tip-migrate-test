@@ -60,8 +60,14 @@
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].ONTIME}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentonTimePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOnTime" name="percentonTimePieces" name="percentonTimePieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ONTIME, 'On_Time', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:5')" />
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentonTimePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOnTime" name="percentonTimePieces" name="percentonTimePieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ONTIME, 'On_Time', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:5')" />
+                            <span ng-click="vm.showRatingCalculation('PO_DELIVERY_PIECES_%_ONTIME', vm.domain.poDelivery.deliveryPieces.resultOnTime)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -72,8 +78,14 @@
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].OUTSTANDING}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentOutstandingPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOutstanding" name="percentOutstandingPieces" name="percentOutstandingPieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].OUTSTANDING, 'Outstanding', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:7')" />
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentOutstandingPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultOutstanding" name="percentOutstandingPieces" name="percentOutstandingPieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].OUTSTANDING, 'Outstanding', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:7')" />
+                            <span ng-click="vm.showRatingCalculation('PO_DELIVERY_PIECES_%_OUTSTANDING', vm.domain.poDelivery.deliveryPieces.resultOutstanding)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -84,8 +96,14 @@
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].EARLY}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultEarly" name="percentEarlyPieces" name="percentEarlyPieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:9')" />
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultEarly" name="percentEarlyPieces" name="percentEarlyPieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:9')" />
+                            <span ng-click="vm.showRatingCalculation('PO_DELIVERY_PIECES_%_EARLY', vm.domain.poDelivery.deliveryPieces.resultEarly)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -96,13 +114,25 @@
                     </div>
                     <div class="col-md-4 col-sm-6"><label for="" style="float:right">% {{vm.vari[0].LATE}}</label></div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultLate" name="percentLatePieces" name="percentLatePieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:11')" />
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.poDelivery.deliveryPieces.resultLate" name="percentLatePieces" name="percentLatePieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:11')" />
+                            <span ng-click="vm.showRatingCalculation('PO_DELIVERY_PIECES_%_LATE', vm.domain.poDelivery.deliveryPieces.resultLate)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <div class="col-sm-10"><label for="" style="float:right">{{vm.vari[0].PO_LINE_RATING}}</label></div>
                     <div class="col-sm-2">
-                        <input type="text" size="8" class="form-control input-sm" id="poLineRating" readonly ng-model="vm.domain.poDelivery.result" name="poLineRating" name="poLineRating" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_RATING, 'PO_Line_Rating', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:12')" />
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="poLineRating" readonly ng-model="vm.domain.poDelivery.result" name="poLineRating" name="poLineRating" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_RATING, 'PO_Line_Rating', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:12')" />
+                            <span ng-click="vm.showRatingCalculation('PO_LINE_RATING', vm.domain.poDelivery.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
             </div>

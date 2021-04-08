@@ -44,20 +44,38 @@
 
                     <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].TOTAL_CA_PENALTY}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="totalCARating" readonly ng-model="vm.domain.caRate.demerit.result" name="totalCARating"
-                        name="totalCARating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_CA_PENALTY, 'Total_CA_Penalty', 'e9edd1b144b4b2d76129680911ab6e4ca7d8e71a7df960ead449a7040022636b:4')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="totalCARating" readonly ng-model="vm.domain.caRate.demerit.result" name="totalCARating"
+                            name="totalCARating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_CA_PENALTY, 'Total_CA_Penalty', 'e9edd1b144b4b2d76129680911ab6e4ca7d8e71a7df960ead449a7040022636b:4')" >
+                            <span ng-click="vm.showRatingCalculation('CA_PENALTY', vm.domain.caRate.demerit.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
 
                     <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].TRUE_CA_RATING}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="trueCARating" readonly ng-model="vm.domain.caRate.result" name="trueCARating"
-                        name="trueCARating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRUE_CA_RATING, 'True_CA_Rating', 'e9edd1b144b4b2d76129680911ab6e4ca7d8e71a7df960ead449a7040022636b:5')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="trueCARating" readonly ng-model="vm.domain.caRate.result" name="trueCARating"
+                            name="trueCARating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRUE_CA_RATING, 'True_CA_Rating', 'e9edd1b144b4b2d76129680911ab6e4ca7d8e71a7df960ead449a7040022636b:5')" >
+                            <span ng-click="vm.showRatingCalculation('CA_RATING', vm.domain.caRate.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
 
                     <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].FINAL_CA_RATING}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="finalCARating" readonly ng-model="vm.domain.caRate.result" name="finalCARating"
-                        name="finalCARating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING, 'Final_CA_Rating', 'e9edd1b144b4b2d76129680911ab6e4ca7d8e71a7df960ead449a7040022636b:6')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="finalCARating" readonly ng-model="vm.domain.caRate.result" name="finalCARating"
+                            name="finalCARating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING, 'Final_CA_Rating', 'e9edd1b144b4b2d76129680911ab6e4ca7d8e71a7df960ead449a7040022636b:6')" >
+                            <span ng-click="vm.showRatingCalculation('CA_RATING', vm.domain.caRate.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>
