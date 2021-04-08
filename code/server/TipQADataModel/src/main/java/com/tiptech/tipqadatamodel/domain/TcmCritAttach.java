@@ -1,4 +1,4 @@
-// LINT_TAG 5BB91A24EA4EB7B04B4B90883F670AEC5102EBD3327B955161913D5CC619C0C2
+// LINT_TAG 8AE2FA7D82E5D8074117EB582C2B27C459B3C12B8C9DC52940ECE0D6B861B278
 package com.tiptech.tipqadatamodel.domain;
 
 import java.sql.Blob;
@@ -18,6 +18,7 @@ public class TcmCritAttach extends DomainBase {
     private long tcmCritAttachPk;
     private String docRev;
     private String docViewed;
+    private Long page;
 
     public TcmCritAttach() {
     }
@@ -124,6 +125,14 @@ public class TcmCritAttach extends DomainBase {
 
     public void setDocViewed(String docViewed) {
         this.docViewed = docViewed;
+    }
+
+    public Long getPage() {
+        return page;
+    }
+
+    public void setPage(Long page) {
+        this.page = page;
     }
 
 }

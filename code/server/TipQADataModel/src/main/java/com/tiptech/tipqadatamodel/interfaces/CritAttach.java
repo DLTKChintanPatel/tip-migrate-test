@@ -1,4 +1,4 @@
-// LINT_TAG 88C227429CACF8AB3080923C44241B2096483D198BBEAB290AB828C0AAC05B60
+// LINT_TAG BD40F1958D53E0A52CCC2133BAC1A2AF8D8F0D9B95EACB735018869318DCE48C
 package com.tiptech.tipqadatamodel.interfaces;
 
 import java.sql.Blob;
@@ -59,4 +59,7 @@ public interface CritAttach {
 
     public void setStoreFile(String storeFile);
 
+    public Long getPage();
+
+    public void setPage(Long page);
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7A1EFBECE45B2FD30DA182B952ED9E0FB9C2DD9B4F2766D0E62B75E4CF04040C
+// LINT_TAG F011FB9CDB7E1C78A3363E39544372508076F8310807237B81CEB21AEBB68B6B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
@@ -18,6 +18,7 @@ public class ApqCritAttach extends DomainBase implements CritAttach {
     private String dmsnBusinessUnit;
     private String docRev;
     private String docViewed;
+    private Long page;
 
     public ApqCritAttach() {
     }
@@ -155,5 +156,13 @@ public class ApqCritAttach extends DomainBase implements CritAttach {
 
     public void setDocViewed(String docViewed) {
         this.docViewed = docViewed;
+    }
+
+    public Long getPage() {
+        return page;
+    }
+
+    public void setPage(Long page) {
+        this.page = page;
     }
 }
