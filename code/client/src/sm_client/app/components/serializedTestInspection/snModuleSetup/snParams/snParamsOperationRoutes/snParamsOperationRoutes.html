@@ -32,7 +32,7 @@
                         <label style="float:right" >{{ vm.vari[0].SCRAP }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
-                        <input type="text" ng-model="vm.domain.selectedListRow.dfltScrapOpCode" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.dfltScrapOpCode" capitalize = "true" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" name="none" autocomplete="off">
                         <span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal('S')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
