@@ -1,4 +1,4 @@
-// LINT_TAG 6A96BFF42B4302A2215462F53BDB61DECFB9A61397C4A23F9DF8E268D3C5AAC6
+// LINT_TAG ABB45E42AF4EDD73396E6BD38D478EE32091F77930D0E82E2CF15015487A41A3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
@@ -33,7 +34,6 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
@@ -116,6 +116,7 @@ import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -216,6 +217,9 @@ public class TestInspectService {
 
     @Autowired
     CustomDataCaptureService customdataCaptureService;
+
+    @Autowired
+    OperationCodeService operationCodeService;
 
     final static Logger logger = LogManager.getLogger(TestInspectService.class);
 
@@ -660,12 +664,37 @@ public class TestInspectService {
                 //potentiallyUpdatedSnSetup.setCommentsMtsn(memoService.saveMemoHtml("SN", reqSnSetup.getBusinessUnit(), reqSnSetup.getCommentsText(), reqSnSetup.getCommentsMtsn()));
             }
 
+            processScrapData(reqSnSetup.getDfltScrapOpCode(), reqSnSetup.getBusinessUnit(), response);
+            if(!isNullorEmpty(response.getMessage())) {
+                return response;
+            }
             reqSnSetup.setRevisedBy(userInfo.getLoginId());
             reqSnSetup.setSnsetupSn(snsetupSn + 1);
             snSetupDAO.saveSnSetup(session, reqSnSetup);
             response.setSnSetupRecord(reqSnSetup);
         }
         return response;
+    }
+
+    private void processScrapData(String dfltScrapOpCode, String businessUnit, UpdateSnSetupRequestDTO response) {
+
+        if(isNullorEmpty(dfltScrapOpCode)) {
+            response.setMessage(("ENTER_OP_CODE_FOR_SCRAP"));
+            return;
+        }
+        GOperation operationCodeWithExtension = operationDAO.getOperation(dfltScrapOpCode, new ArrayList<>(Arrays.asList(businessUnit)));
+        if(isNull(operationCodeWithExtension)) {
+            response.setMessage("ENTER_VALID_SCRAP");
+            return;
+        }
+        if("T".equals(operationCodeWithExtension.getAppliesToTc())) {
+            return;
+        }
+        operationCodeWithExtension.setRevision(operationCodeWithExtension.getRevision() + 1L);
+        operationCodeWithExtension.setAppliesToTc("T");
+        operationCodeWithExtension.setWhoModified(userInfo.getLoginId());
+        operationCodeWithExtension.setDateModified(dateUtils.getCurrentDBDate());
+        operationDAO.saveOrUpdateOperationCode(operationCodeWithExtension, false);
     }
 
     public SnProcReportTypeListDTO getSnRptTypeList() {

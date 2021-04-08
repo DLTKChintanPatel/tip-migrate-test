@@ -46,6 +46,11 @@
         <property name="docViewed" type="string">
             <column name="DOC_VIEWED" length="1" not-null="true"/>
         </property>
+        <property name="page" type="java.lang.Long">
+            <column name="PAGE" precision="10" scale="0">
+                <comment>A page number for attached PDF files.</comment>
+            </column>
+        </property>
 
     </class>
 

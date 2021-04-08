@@ -71,6 +71,11 @@
                 <comment>If doc viewed then T otherwise F</comment>
             </column>
         </property>
+        <property name="page" type="java.lang.Long">
+            <column name="PAGE" precision="10" scale="0">
+                <comment>A page number for attached PDF files.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

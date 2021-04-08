@@ -1,4 +1,4 @@
-// LINT_TAG AFBB39BFA182A2214EC152C5ABC1F0796F1968F8018723F3C6EE5F2147D7508E
+// LINT_TAG 9430FB291A01C169A53F7D9D4738CC5A3DAC7E721BBEDC909472F367D23F1D2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -318,6 +318,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private TemperatureControlledMaterialService temperatureControlledMaterialService;
+
+    @Autowired
+    private SnSetupDAO snSetupDAO;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -2088,7 +2091,7 @@ public class TraceableConfigurationListService {
                 if (itemMasterExt != null) {
                     traceableConfigurationItem.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
                 }
-                if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
+                if((!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true))) {
                     tcList.add(traceableConfigurationItem);
                 }
             }
@@ -2212,12 +2215,16 @@ public class TraceableConfigurationListService {
                 requestDTO.getUlTraceCode(),
                 requestDTO.getUlPartNumber(),
                 businessUnits);
-        if(snUpperLevelDtos != null && requestDTO.isExcludeCompletedConfigurations()) {
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+        if(snUpperLevelDtos != null ) {
             snUpperLevelDtos = snUpperLevelDtos
                     .stream()
-                    .filter(upperLevel -> !"T".equals(upperLevel.getIsConfigComplete()))
+                    .filter(upperLevel -> ((!"T".equals(upperLevel.getIsConfigComplete()) || !requestDTO.isExcludeCompletedConfigurations())
+                            && !(snSetup.getDfltScrapOpCode().equals(upperLevel.getUlOperation()))))
                     .collect(Collectors.toList());
         }
+
+
         for(SnUpperLevelDTO snUpperLevelDto : snUpperLevelDtos) {
             if(snUpperLevelDto.getUlConfigMtsn() == null) {
                 snUpperLevelDto.setUlConfigMtsn(0L);

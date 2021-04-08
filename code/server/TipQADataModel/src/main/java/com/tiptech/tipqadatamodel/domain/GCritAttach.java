@@ -1,4 +1,4 @@
-// LINT_TAG 35466FB2775D7804AE17F40D8CCFAF8CCB74880058E927A808B575A1B6992DB9
+// LINT_TAG 30E24694CB72DBC496E73476779CED36EE890B04CA335CD6C7E7B661F6FD4EB6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,6 +23,7 @@ public class GCritAttach extends DomainBase implements CritAttach {
     private String dmsnBusinessUnit;
     private String docRev;
     private String docViewed;
+    private Long page;
 
     public GCritAttach() {
     }
@@ -160,6 +161,14 @@ public class GCritAttach extends DomainBase implements CritAttach {
 
     public void setDocViewed(String docViewed) {
         this.docViewed = docViewed;
+    }
+
+    public Long getPage() {
+        return page;
+    }
+
+    public void setPage(Long page) {
+        this.page = page;
     }
 
 }

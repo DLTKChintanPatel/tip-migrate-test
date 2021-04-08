@@ -1,4 +1,4 @@
-// LINT_TAG 15B591A9E94D7F05955603C0C93A45892B328FCE6C80FE6B430E305D80CA532B
+// LINT_TAG FAAC2695AD22E3348F296C2C213FB97CF8E75DC7F142CF8E479D6FAF3933AAAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CAdataForNcToCaReport;
@@ -163,6 +164,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private RiSerialsDAO riSerialsDAO;
+
 
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     
@@ -6138,4 +6140,53 @@ public class NonconformanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.NOT_IN, "ncStatus", "VD"));
         return queryList(Nonconform.class, conditions);
     }
+
+    public List<String> getSerialNumberListOfNCDataByLetter(Long ncsn, String ncLetter, String businessUnit, Session session) throws Exception {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT DISTINCT A.SN");
+        sql.append(" FROM NC_SERIAL_MASTER A \n");
+        sql.append(" JOIN NC_SERIAL_CLS C\n");
+        sql.append(" ON C.BUSINESS_UNIT = A.BUSINESS_UNIT and C.NCSN = A.NCSN and C.NC_TRANSACT_SN = A.NC_TRANSACT_SN\n");
+        sql.append(" JOIN NC_SERIAL_DISP B \n");
+        sql.append(" ON A.NCSN = B.ncsn and A.NC_TRANSACT_SN = B.NC_TRANSACT_SN AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
+        sql.append(" AND A.BUSINESS_UNIT = :businessUnit AND B.NC_LETTER = :ncLetter and A.NCSN = :NCSN");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("ncLetter", ncLetter);
+        query.setParameter("NCSN", ncsn);
+
+        List<String> serialNumberList = query.list();
+        return serialNumberList;
+    }
+
+    public List<Nonconform> getLinkedNcRecordListIgnoringStatus(String businessUnit, String modLinkFrom, Long modLinkSn, Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if(isNull(session)) {
+            session = sessionFactory.getCurrentSession();
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modLinkFrom", modLinkFrom));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modLinkSn", modLinkSn));
+        return queryList(Nonconform.class, conditions, session);
+    }
+
+
+    public List<SnUpperLevel> getUpperLevelDataByPnSnCombination(String partNumber, String serialNumber, String businessUnit, Session session) {
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnUpperLevel> criteria = builder.createQuery(SnUpperLevel.class);
+        Root<SnUpperLevel> root = criteria.from(SnUpperLevel.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("ulPartNumber"), partNumber),
+                builder.equal(root.get("ulSerialNumber"), serialNumber),
+                builder.equal(root.get("RStatus"), "A")
+        );
+
+        return session.createQuery(criteria).getResultList();
+
+    }
+
 }

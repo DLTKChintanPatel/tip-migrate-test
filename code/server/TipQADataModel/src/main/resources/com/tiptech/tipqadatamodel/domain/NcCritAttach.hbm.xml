@@ -60,12 +60,17 @@
     <property name="dmsnBusinessUnit" type="string">
       <column length="3" name="DMSN_BUSINESS_UNIT"/>
     </property>
-    <property name="docRev" type="string">
+      <property name="docRev" type="string">
       <column length="5" name="DOC_REV"/>
     </property>
-    <property name="docViewed" type="string">
+      <property name="docViewed" type="string">
       <column length="1" name="DOC_VIEWED" not-null="true"/>
     </property>
+      <property name="page" type="java.lang.Long">
+          <column name="PAGE" precision="10" scale="0">
+              <comment>A page number for attached PDF files.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

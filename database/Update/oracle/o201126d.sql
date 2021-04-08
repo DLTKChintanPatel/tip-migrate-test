@@ -8,8 +8,6 @@
        desc: Fix precision of columns TREND_LOW, TREND_HIGH in G_DASHBOARD_CONFIG_WEB table
 */
 
-set serveroutput on;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

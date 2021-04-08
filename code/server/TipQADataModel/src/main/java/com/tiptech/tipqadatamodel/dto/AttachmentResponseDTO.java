@@ -1,4 +1,4 @@
-// LINT_TAG F2587A98D459EA72A3176CF2B21BE231AA5B0C8F2AEB3BFD2A479CFD1ABB18E4
+// LINT_TAG A14CB0D0518E0306C2F8C2155F40397C624707F2FAEE05EF86591B27AF349210
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -24,6 +24,7 @@ public class AttachmentResponseDTO extends BaseDTO {
     private String docRev;
     private String docViewed;
     private int index;
+    private Long page;
 
     public long getAttachmentGrp() {
         return this.attachmentGrp;
@@ -171,6 +172,14 @@ public class AttachmentResponseDTO extends BaseDTO {
 
     public void setIndex(int index) {
         this.index = index;
+    }
+
+    public Long getPage() {
+        return page;
+    }
+
+    public void setPage(Long page) {
+        this.page = page;
     }
 
     @Override
