@@ -1,4 +1,4 @@
-// LINT_TAG 6F517A7AACC823922E5CB675E25CBB9AEDD50732C0B4D12D6D0EAFC4F0A6AD72
+// LINT_TAG F46804D09E66BDEC9BA4E794C1EB56F14CBD3110CAD8FFE6509B2BDC322E56DF
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -42,8 +42,7 @@ class ApqTypeListController extends ApqTypeController {
                 } else {
                     if (data.apqTypeList) {
                         let dateModifiedData = data.apqTypeList.map(row => {
-                            this.convertDataForUi(row);
-                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                            this.prepareDataForUi(row);
                             return row;
                         });
                         this.domain.apqTypeGridOriginalData = angular.copy(dateModifiedData);

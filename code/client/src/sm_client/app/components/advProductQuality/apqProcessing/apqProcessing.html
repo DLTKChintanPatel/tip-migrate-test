@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button class="btn btn-primary btn-md" type="button" name="apqTaskPlanButton" ng-click="vm.openTaskPlanning()" ng-disabled="vm.apqRecord.apqStatus != 'WP'" ng-hide="vm.isFromUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="apqTaskPlanButton" ng-click="vm.openTaskPlanning()" ng-disabled="vm.apqRecord.apqStatus != 'WP' && vm.domain.apqTaskPlanGridData.length == 0" ng-hide="vm.isFromUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
                         ng-hide="!vm.isFromUIConfig"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>

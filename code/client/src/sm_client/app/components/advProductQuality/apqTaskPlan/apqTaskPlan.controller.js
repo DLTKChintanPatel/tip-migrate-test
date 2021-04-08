@@ -1,4 +1,4 @@
-// LINT_TAG ED52B2EE536A1CB7CDDDF07560745DD265C905C123C27B54DB1AE217D909FBC6
+// LINT_TAG 5DDA6F2C248B4FF9C1F7B49887A5BE44770801BF8A55962683BF7094199730E7
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -26,16 +26,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.taskPlanTemplateUpperGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
         this.taskPlanTemplateLowerGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
 
-        this.activate();
+        this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             if (self.isModified) {
                 self.saveTaskPlans().then( () => {
                     self.isModified = false;
-                    self.activate();
+                    self.activate(true);
                 });
             } else {
-                self.activate();
+                self.activate(true);
             }
         } );
 
@@ -61,7 +61,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         });
     }
 
-    activate() {
+    activate(loadGridData) {
         this.apqRecord = this.domain.getApqRecord();
         this.apqTaskCodeList = [];
         this.taskPlanTemplateUpper = [];
@@ -75,8 +75,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             this.subscribeApqRecord();
         }
 
-        if(this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp))
-        {
+        if (this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp)) {
             this.isTaskPlanRestrictToClose = true;
         }
 
@@ -103,7 +102,12 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
         this.getApqTaskCodeList();
         this.initAttachmentBars();
-        this.loadApqTaskPlanGrid();
+        if (loadGridData) {
+            this.loadApqTaskPlanGrid();
+        } else {
+            this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData;
+            this.apqTaskPlanGridData = this.filter('orderBy')(this.domain.apqTaskPlanGridData, 'taskSequence');
+        }
     }
 
     getApqTaskPlanGridConfig ( self ) {
@@ -208,7 +212,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         gridConfig.onCellClick = (e) => {
             if (e.data) {
                 $log.info( 'onCellClick', e );
-                if (self.domain.apqData.apqType.editTaskPlanDateComplete =='T') {
+                if (self.domain.apqData.apqType.editTaskPlanDateComplete == 'T') {
                     e.component.columnOption("dateCompleted", "allowEditing", true);
                 } else {
                     e.component.columnOption("dateCompleted", "allowEditing", false);
@@ -258,6 +262,37 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 d.resolve();
             }
         };
+
+        // Drop Down
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'scheduleStatus') {
+                    col.lookup = {
+                        "dataSource": [ {
+                            "key":   'Pending',
+                            "value": 'Pending'
+                        },
+                        {
+                            "key":   'Late',
+                            "value": 'Late'
+                        },
+                        {
+                            "key":   '',
+                            "value": ''
+                        }
+                        ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+            });
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.apqTaskPlanGridContainer, self.apqTaskPlanGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.apqTaskPlanGridContainer, self.apqTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
@@ -669,7 +704,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 "tpsn":                  0,
                 "revision":              0,
                 "taskId":                1,
-                "escsn":                 1
+                "escsn":                 1,
+                "scheduleStatus":        ""
             };
 
             nullFields.forEach(field => {
@@ -791,7 +827,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     navBackToApqProcessing() {
-        this.$state.go('app.advproductquality.apqprocessing');
+        this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
+            this.$state.go('app.advproductquality.apqprocessing');
+        });
     }
 
     initDragging ( $gridElement, self ) {
@@ -863,6 +901,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                     this.apqTaskPlanGridData = this.filter('orderBy')(this.apqTaskPlanGridData, 'taskSequence');
+                    this.domain.apqTaskPlanGridData = this.apqTaskPlanGridData;
                 }
             } );
     }

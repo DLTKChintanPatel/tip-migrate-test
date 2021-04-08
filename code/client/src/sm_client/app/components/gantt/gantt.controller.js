@@ -1,4 +1,4 @@
-// LINT_TAG 4A84EA725BF474817F920BF6094E8E9EE994D8C8D079FC3EFB4C2063E7362C69
+// LINT_TAG 301C33BDE163492CF01339969BA604C3B8430D88D426D529C93459D8BA662493
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,10 +23,13 @@ export function getRequestParamsForExport(taskList, headerFields, footerFields) 
     let clonedTaskList = lodash.cloneDeep(taskList);
     clonedTaskList = clonedTaskList.map(task => {
         return {
+            "id":         task.id,
+            "parentId":   task.parentId,
             "start":      task.start ? moment(task.start).format('MM/DD/YYYY hh:mm:ss') : undefined,
             "end":        task.end ? moment(task.end).format('MM/DD/YYYY hh:mm:ss') : undefined,
             "task":       task.title,
-            "percentage": task.progress / 100.0
+            "percentage": task.progress / 100.0,
+            "color":      task.color === '#3693F8' ? '#66ff66' : task.color
         };
     });
     return  {
@@ -101,7 +104,7 @@ export class GanttController {
                             exportGanttToPdf(ganttContainer, exportConfig);
                         }
                     }
-                },
+                }
             ]);
         }
         this.ganttDefaultConfig = {
@@ -147,16 +150,30 @@ export class GanttController {
  * @param {*} startTime start time of the task
  * @param {*} endTime end time of the task
  * @param {*} progress range 0 to 100, current progress of the task
+ * @param {*} color intended color of the bar
+ * @param {*} milestoneTime time value specified for a milestone task(Diamond on the chart)
  */
-export function makeGanttTask(id, parentId, title, startTime, endTime, progress) {
-    return {
-        id,
-        parentId,
-        title,
-        'start': startTime ? new Date(startTime) : undefined,
-        'end':   endTime ? new Date(endTime) : undefined,
-        progress
-    };
+export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime) {
+    if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
+        return {
+            id,
+            parentId,
+            title,
+            'start': new Date(startTime),
+            'end':   endTime ? new Date(endTime) : undefined,
+            progress,
+            'color': color,
+        };
+    } else if (milestoneTime) {
+        return {
+            id,
+            parentId,
+            title,
+            'start': new Date(milestoneTime),
+            'end':   new Date(milestoneTime),
+            'color': color,
+        };
+    }
 }
 
 export function makeGanttTaskDependency(id, predecessorId, successorId, type) {
@@ -176,6 +193,10 @@ export function makeGanttResourceAssignment(id, taskId, resourceId) {
 
 export function makeExportConfig(header, footer, legend) {
     return { header, footer, legend };
+}
+
+export function makeStripLine(tile, start, end, cssClass) {
+    return { tile, start, end, cssClass };
 }
 
 export default GanttController;

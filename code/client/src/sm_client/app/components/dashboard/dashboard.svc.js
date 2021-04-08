@@ -1,4 +1,4 @@
-// LINT_TAG 480EC7F445856576720DFCFAF74A5C6870E96D984CE57970C7B7F1F9D48B326D
+// LINT_TAG 2BA12191D308CFE54DBF2F948FFC46BA2BFC238C34FD7AD10F7FDC9E27CBA0C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -597,6 +597,10 @@ class DashboardService {
                                             "columnValue":    913,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        },
+                                        {
+                                            "columnValue":    1032,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
