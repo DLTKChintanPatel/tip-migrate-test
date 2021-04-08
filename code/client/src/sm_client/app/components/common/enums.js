@@ -1,5 +1,5 @@
 
-// LINT_TAG 43EEC80D22A67AD46137A58878F432D4871F863EDA8D6FC8186FC7937461218B
+// LINT_TAG E0F08E3BB448E116AF6593DE6569B7BBF94633FA2CEAF07F841B93CE59CE4093
 'use strict';
 
 class Enums {
@@ -1135,6 +1135,8 @@ class Enums {
         //Inventory Master
         this.INVENTORY_MASTER_LIST_GRID_CONTAINER = 'inventoryMasterListGridContainer';
         this.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName';
+        this.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER = "inventoryMasterMassListGridContainer";
+        this.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME = "inventoryMasterMassListGenericName";
 
         //TCM Transaction OUT
         this.TCM_TRANSACTION_OUT_GRID_CONTAINER = 'tcmTransactionOutGridContainer';
@@ -1510,8 +1512,8 @@ class Enums {
         //Standard Closure
         this.STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer";
         this.STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList";
-        
-	    // NC Disposition Code Grid
+
+        //NC Disposition Code Grid
         this.NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer";
         this.NC_DISPOSITION_CODE_GRID_GENERIC_NAME = "ncDispositionCodeGridGenericName";
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 65C8A965268E068054C3908826DA4435EE94FD075F78E134A6CEE769E206ED5B
+// LINT_TAG 1EF86F2BA972C64D61A9883E9052AFAE20BF25463E95624CE3B5E1591003062C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -249,6 +249,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.dateModified = null;
         this.whoModified = null;
         this.customRecordRev = null;
+        this.applyUserAccess();
         //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
@@ -297,7 +298,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         this.loadUILayout();
                     }
                     this.loadPieceLevelDataCaptureGrid();
-                    this.applyUserAccess();
                     let self = this;
                     setTimeout(function () {
                         self.originalCustomDataCaptureView = angular.copy(self.customDataCaptureView);
@@ -431,6 +431,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     let elem = angular.copy(elementToView);
                     elem.required = groupsToShow[i].isRequired == 'T';
                     elem.drawRedBorder = elem.required;
+                    elem.isReadOnly = this.screenIsViewOnly;
                     let label;
                     if (this.segmentRecord.assetInputType == 'assetNumber') {
                         label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;

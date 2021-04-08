@@ -1,4 +1,4 @@
-// LINT_TAG 5BC4DD1DC69DFB3FD43BFCA20A16F541E9D6C7D1C8D8B5C7EBD2A26FDCE82A03
+// LINT_TAG C28E0253910D7FD5FE5DB2F130E7FED26222E25230A11AD53E6A038DF8CCF8C5
 /**
  * Base controller class
  */
@@ -1436,6 +1436,10 @@ class ComponentController {
         return (!obj || Object.keys(obj).length <= 0);
     }
 
+    isNullOrEmptyZeroAsNotNull(field) {
+        return field == undefined || field == null || field === "";
+    }
+
     /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/
     isSameLoginIdOrValidApprGrpMember(loginId, approvalGrpOrLoginId, moduleName) {
         //See if current loginId is same as approvalGrpLoginId
@@ -1770,9 +1774,12 @@ class ComponentController {
         /** Trim the key first and then
          * if it exists in property file return value  else return key
          **/
-        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.vari[0][translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
         }
         return translatedi18nPropertyValue;
     }
@@ -1860,7 +1867,7 @@ class ComponentController {
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
         message = message.replace('%3%', this.dateToFrmtDateDetailedCorrectHours(this.frmtDateToDate(recordLockInfoObj.dateLocked)));
@@ -1974,6 +1981,7 @@ class ComponentController {
             "stepOrderDesc":     currRec.stepOrderDesc,
             "operationCode":     currRec.operationCode,
             "operationCodeDesc": currRec.operationCodeDesc,
+            "stepOrderSub":      currRec.stepOrderSub,
             "serialList":        []
         };
         return rec;
@@ -2431,6 +2439,62 @@ class ComponentController {
         shortLetters.sort(compareLetterLines);
         longLetters.sort(compareLetterLines);
         return shortLetters.concat(longLetters);
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn, {
+        updateMethod,
+        messageDialogBoxService
+    }) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message && messageDialogBoxService) {
+                    messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    //sends the whole data object to the parent, the parent will fetch necessary info from data
+                    updateMethod(data.data);
+                }
+            }
+        });
+    }
+
+    //Creates a general topic name for record lock subscription
+    createRecordLockSubscriptionTopic(moduleName, uniqueIdentifier, busienssUnit) {
+        return moduleName + uniqueIdentifier + busienssUnit;
+    }
+
+    processingSpecificOrCommonCriteriaDelete(parentScope, moduleName, reqCritApproval,
+        validApprovalGroup, softWarningMessageClickYes, softWarningMessageClickNo) {
+        let self = this;
+        let validateDeleteParams = {
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "moduleName":         moduleName,
+            "validApprovalGroup": validApprovalGroup
+        };
+        this.dataService.validatePermissionToDelete(validateDeleteParams).then(data => {
+            if (reqCritApproval != 'T' || data.data.isValid === true) {
+                let warningMessage = self.vari[0].DELETE_RECORD_CONFIRM;
+                self.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            softWarningMessageClickYes(parentScope);
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            softWarningMessageClickNo(parentScope);
+                        }
+                    });
+            } else {
+                let warningMessage = self.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                self.messageDialogBoxService
+                    .show(self.getVariMessage(warningMessage).replace("%1%", validApprovalGroup), self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 }
 

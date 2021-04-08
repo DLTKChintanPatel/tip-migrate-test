@@ -13,6 +13,14 @@
             ng-change="vm.valueChanged()"  name="none" autocomplete="off"/>
             <span class="help-block">{{vm.vari[0].SINGLE_ORGANIZATION_WARNING}}</span>
         </div>
+        <div class="col-xs-3 col-md-3">
+            <label>{{vm.vari[0].OUTBOUND_TRANSACTION_OWNER}}</label>
+            <input type="number" id="transactionOwner" ng-model="vm.transactionOwner" class="form-control" ng-disabled="vm.screenIsViewOnly"
+            ng-change="vm.valueChanged()" onkeypress="return event.charCode != 46" min="-9223372036854775808" max="9223372036854775807"/> 
+        </div>
+        <div class="col-xs-2 col-md-2">
+            <span class="help-block" style="margin-top:20px">{{vm.outboundTransactionHelpMsg}}</span>
+        </div>
     </div>
     <div class="row" ng-if="vm.mrpType == 'DELTEK'">
         <div class="col-xs-8">

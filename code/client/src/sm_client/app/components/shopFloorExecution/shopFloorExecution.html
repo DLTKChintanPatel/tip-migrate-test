@@ -597,6 +597,8 @@
                     <!-- Batch Header-->
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
+                            <button class="btn btn-primary" ng-attr-title="{{vm.domain.batchRecordLockStatusMessage}}" ng-hide="vm.domain.lockedBatchPk == 0 && !vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.domain.lockedBatchPk != 0 || vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -813,10 +815,10 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-sm-6">
-                                                        <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementData[element.id]" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')"/>
+                                                        <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate || element.isReadOnly" ng-model="vm.customElementData[element.id]" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')"/>
                                                     </div>
                                                     <div class="col-sm-1">
-                                                        <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                                                        <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
                                                             {{vm.vari[0].STAMP}}
                                                         </button>
                                                         <button class="btn btn-default btn-sm" ng-if="vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
@@ -2571,7 +2573,7 @@
                     </div>
                     <div class="col-md-5 text-center">
                         <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
-                        <label class="switch">
+                        <label style="margin-right: 8px;" class="switch">
                             <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
                             <span class="slider round"></span>
                         </label>
@@ -2580,12 +2582,12 @@
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
                             <span class="slider round"></span>
                         </label>
-                        <label style="margin-left: 10px;">{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
+                        <label style="margin-left: 8px;">{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleOpenQuantityOnly()" ng-checked="vm.showOpenQuantityOnly" />
                             <span class="slider round"></span>
                         </label>
-                        <label style="margin-left: 10px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                        <label style="margin-left: 8px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.showCurrentOperationSelected" />
                             <span class="slider round"></span>
@@ -2916,6 +2918,8 @@
                                 <div class="row" ng-if="vm.customDataCaptureInstView && vm.customDataCaptureInstView.length > 0">
                                     <!--TODO: need to update ng-properties according to prev implementation-->
                                     <div class="col-md-3" style="margin-top: 20px">
+                                        <button class="btn btn-primary" ng-attr-title="{{vm.domain.batchRecordLockStatusMessage}}" ng-hide="vm.domain.lockedBatchPk == 0 && !vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
+                                        <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.domain.lockedBatchPk != 0 || vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
                                         <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.domain.sfeViewOnly || vm.domain.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
                                         ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()"    ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

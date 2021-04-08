@@ -1,4 +1,4 @@
-// LINT_TAG 73364131148DB18A3CCAAFA53E16848EE81840945435893FDF2A7F91D1F07794
+// LINT_TAG 835F029783FA8315B9A6EF2C24AD93EBE3C83B438E450C10043A79674FADF40E
 export var protocol = 'ws';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -67,7 +67,7 @@ export class NotificationService {
     topicSubscribe(topic, scope) {
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
             console.log("Websocket: subscribed");
-            scope.onNotificationArrived(JSON.parse(data.body));
+            scope.onNotificationArrived(JSON.parse(data.body), topic);
         });
         let sub = this.getSubscription(topic, scope);
         if (sub) {

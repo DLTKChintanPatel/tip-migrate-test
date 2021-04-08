@@ -1,4 +1,4 @@
-// LINT_TAG 91B7C3D6F9B0BC5FEEA006FEDA63C803193255A273FF2367DA2726798D8B4FBD
+// LINT_TAG 32A936D37E760869D30F109857A812100AD0AF47A61E672E9888F708C841E386
 'use strict';
 
 class documentViewerQueryService {
@@ -271,6 +271,9 @@ class documentViewerQueryService {
                                     "ulsn":       options.data.ulsn
                                 };
                                 let navigateToState = 'app.traceableconfiguration.tcdetail';
+                                if (self.$state.current.name.includes('shopfloorexecution')) {
+                                    navigateToState = 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail';
+                                }
                                 self.domain.navigatingFromTcCompletionApprovalModal = true;
                                 angular.element('#tcCompletionApprovalModal').modal('hide');
                                 self.$state.go(navigateToState, params);

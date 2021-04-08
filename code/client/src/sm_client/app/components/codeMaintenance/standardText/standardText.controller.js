@@ -1,4 +1,4 @@
-// LINT_TAG 89E4C88518BAC63C26A5D51D304294CC0D93324EE8B50816C281E4ED9D9D378A
+// LINT_TAG AB3CF5452548AC01C799A2503B4046C852F0FFB3F2B3D2CB2853983B1478EFEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -212,6 +212,10 @@ class StandardTextController extends ComponentController {
         item.appliesToCaDiscrepancy = item.appliesToCaDiscrepancyValue == true ? 'T' : 'F';
         item.appliesToCaCause = item.appliesToCaCauseValue == true ? 'T' : 'F';
         item.appliesToCaFollowup = item.appliesToCaFollowupValue == true ? 'T' : 'F';
+    }
+
+    disableReactivation() {
+        return !(this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit);
     }
 }
 

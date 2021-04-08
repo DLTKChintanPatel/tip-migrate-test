@@ -1,4 +1,4 @@
-// LINT_TAG 38ED43443B57F89FF2DA6D77D5AA7806007A0059DDE424EF30CE69D3D31CF511
+// LINT_TAG 342480B590DF1DD6EFE708886E1BF75472C835D7D1D90122434FBA7AD71E31E4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2269,7 +2269,8 @@ class IpInspectController extends ComponentController {
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for ( let i = 0;i < selectedRowIndex;i++ ) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData)
+                && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
                     response = gridData[i].operationCode;
                     this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
@@ -2288,7 +2289,7 @@ class IpInspectController extends ComponentController {
         if (alternateGrp === null || alternateGrp === undefined) {
             return false;
         }
-        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.operationStatus === "C");
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.stepOrder != operationStep.stepOrder  && operation.operationStatus === "C");
         return !!completedAlternateOperation;
     }
 

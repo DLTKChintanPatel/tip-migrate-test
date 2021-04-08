@@ -1389,15 +1389,6 @@ class AppController extends ComponentController {
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
                 self.updateAssetTypeStockRoom();
-                //client need to switch from views to sfe vise versa
-                let link = window.location.href;
-                if (newModuleId == "SFE" && link.includes("/views/")) {
-                    window.location.replace("./../sfe/index.spa.html#!/app/transfer");
-                    //window.location.href = window.location.href.replace("/views/", "/sfe/");
-                } else if (link.includes("/sfe/")) {
-                    window.location.replace("./../views/index.spa.html#!/app/transfer");
-                    //window.location.href = window.location.href.replace("/sfe/", "/views/");
-                }
                 this.$state.go("app.transfer", {}, { "reload": 'app.transfer' });
             }
         });
