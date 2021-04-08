@@ -64,7 +64,7 @@
       </column>
     </property>
     <property name="attachmentGrp" type="long">
-      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0" default ="0">
         <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
       </column>
     </property>
@@ -84,22 +84,22 @@
       </column>
     </property>
     <property name="traceBySerialNumber" type="string">
-      <column length="1" name="TRACE_BY_SERIAL_NUMBER" not-null="true">
+      <column length="1" name="TRACE_BY_SERIAL_NUMBER" not-null="true" default = "'F'">
         <comment>Trace By Serial Number: When set (T)rue, it forces input of a Serial Number.</comment>
       </column>
     </property>
     <property name="traceByLotCode" type="string">
-      <column length="1" name="TRACE_BY_LOT_CODE" not-null="true">
+      <column length="1" name="TRACE_BY_LOT_CODE" not-null="true" default = "'F'">
         <comment>Trace By Lot Code: When set (T)rue, it forces input of a Lot Code.</comment>
       </column>
     </property>
     <property name="traceByDateCode" type="string">
-      <column length="1" name="TRACE_BY_DATE_CODE" not-null="true">
+      <column length="1" name="TRACE_BY_DATE_CODE" not-null="true" default = "'F'">
         <comment>Trace By Date Code: When set (T)rue, it forces input of a Date Code.</comment>
       </column>
     </property>
     <property name="traceByReceiverNumber" type="string">
-      <column length="1" name="TRACE_BY_RECEIVER_NUMBER" not-null="true">
+      <column length="1" name="TRACE_BY_RECEIVER_NUMBER" not-null="true" default = "'F'">
         <comment>Trace By Receiver Number: When set (T)rue, it forces input of a Receiver Number.</comment>
       </column>
     </property>
@@ -115,7 +115,7 @@
       </column>
     </property>
     <property name="traceByHeatCode" type="string">
-      <column length="1" name="TRACE_BY_HEAT_CODE" not-null="true">
+      <column length="1" name="TRACE_BY_HEAT_CODE" not-null="true" default = "'F'">
         <comment>Trace By Heat Code: When set True, it forces input of a Heat Code.</comment>
       </column>
     </property>
@@ -165,7 +165,7 @@
       </column>
     </property>
     <property name="llComponentRelease" type="string">
-      <column length="1" name="LL_COMPONENT_RELEASE" not-null="true">
+      <column length="1" name="LL_COMPONENT_RELEASE" not-null="true" default = "'F'">
         <comment>Component Release flag to denote that the component has been released. Default is 'T'.</comment>
       </column>
     </property>
@@ -180,7 +180,7 @@
       </column>
     </property>
     <property name="traceByUid" type="string">
-      <column length="1" name="TRACE_BY_UID" not-null="true">
+      <column length="1" name="TRACE_BY_UID" not-null="true" default = "'F'">
         <comment>Indicates if traceability by stored UID is activated for a particular item</comment>
       </column>
     </property>
@@ -190,7 +190,7 @@
       </column>
     </property>
     <property name="traceByWorkOrder" type="string">
-      <column length="1" name="TRACE_BY_WORK_ORDER" not-null="true"/>
+      <column length="1" name="TRACE_BY_WORK_ORDER" not-null="true" default = "'F'"/>
     </property>
     <property name="workOrder" type="string">
       <column length="50" name="WORK_ORDER">
@@ -198,22 +198,22 @@
       </column>
     </property>
     <property name="traceByShelfLife" type="string">
-      <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true"/>
+      <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true" default = "'F'"/>
     </property>
     <property name="lifeCycleDuration" type="java.lang.Long">
-      <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>
+      <column name="LIFE_CYCLE_DURATION" precision="10" scale="0" />
     </property>
     <property name="timeControlledItem" type="string">
-      <column length="1" name="TIME_CONTROLLED_ITEM" not-null="true"/>
+      <column length="1" name="TIME_CONTROLLED_ITEM" not-null="true" default = "'F'"/>
     </property>
     <property name="softwareRequired" type="string">
-      <column length="1" name="SOFTWARE_REQUIRED" not-null="true"/>
+      <column length="1" name="SOFTWARE_REQUIRED" not-null="true" default = "'F'"/>
     </property>
     <property name="itemType" type="string">
-      <column length="1" name="ITEM_TYPE" not-null="true"/>
+      <column length="1" name="ITEM_TYPE" not-null="true" default = "'F'"/>
     </property>
     <property name="softwareType" type="string">
-      <column length="1" name="SOFTWARE_TYPE" not-null="true"/>
+      <column length="1" name="SOFTWARE_TYPE" not-null="true" default = "'F'"/>
     </property>
     <property name="lineReplaceableUnit" type="string">
       <column length="1" name="LINE_REPLACEABLE_UNIT" not-null="true"/>

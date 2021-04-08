@@ -1,3 +1,4 @@
+// LINT_TAG B412184C554C736CB5611F35056D206C4A32381CA4FAF1BE549840A62B7E9447
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -18,6 +25,16 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     private Long attachmentGroup;
     private List<String> inverntoryList;
     private List<Long> inverntoryPkList;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date newShelfLifeExpirationDate;
+    private Long newRemainingRoomMinutes;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newShelfLifeWipExpirationDate;
+    private Long remainingRoomMinutesUpdate;
+    private String massUpdateType;
+    private boolean commentUpdated;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -58,6 +75,52 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     public void setInverntoryPkList(List<Long> inverntoryPkList) {
         this.inverntoryPkList = inverntoryPkList;
     }
-    
-    
+
+    public Date getNewShelfLifeExpirationDate() {
+        return newShelfLifeExpirationDate;
+    }
+
+    public void setNewShelfLifeExpirationDate(Date newShelfLifeExpirationDate) {
+        this.newShelfLifeExpirationDate = newShelfLifeExpirationDate;
+    }
+
+    public Long getNewRemainingRoomMinutes() {
+        return newRemainingRoomMinutes;
+    }
+
+    public void setNewRemainingRoomMinutes(Long newRemainingRoomMinutes) {
+        this.newRemainingRoomMinutes = newRemainingRoomMinutes;
+    }
+
+    public Date getNewShelfLifeWipExpirationDate() {
+        return newShelfLifeWipExpirationDate;
+    }
+
+    public void setNewShelfLifeWipExpirationDate(Date newShelfLifeWipExpirationDate) {
+        this.newShelfLifeWipExpirationDate = newShelfLifeWipExpirationDate;
+    }
+
+    public Long getRemainingRoomMinutesUpdate() {
+        return remainingRoomMinutesUpdate;
+    }
+
+    public void setRemainingRoomMinutesUpdate(Long remainingRoomMinutesUpdate) {
+        this.remainingRoomMinutesUpdate = remainingRoomMinutesUpdate;
+    }
+
+    public String getMassUpdateType() {
+        return massUpdateType;
+    }
+
+    public void setMassUpdateType(String massUpdateType) {
+        this.massUpdateType = massUpdateType;
+    }
+
+    public boolean getCommentUpdated() {
+        return commentUpdated;
+    }
+
+    public void setCommentUpdated(boolean commentUpdated) {
+        this.commentUpdated = commentUpdated;
+    }
 }
