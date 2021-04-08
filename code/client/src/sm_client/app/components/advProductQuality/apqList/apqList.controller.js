@@ -1,4 +1,4 @@
-// LINT_TAG D73182C98A37C8E6F9ABDCCBAECCC96E93EEE7D63F118D14BB74B80E7C798219
+// LINT_TAG DFFEF21552399F205077F9C528275E074E801E2B8AC06F92AA8FFC7CBFB3D90
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -306,7 +306,7 @@ class ApqListController extends AdvProductQualityController {
             addon = self.apqListGridData[0].additionalFields;
         }
 
-        let columns = self.apqListService.getListGridColumns(this.vari[0]);
+        let columns = self.apqListService.getListGridColumns(this.vari[0], self);
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();

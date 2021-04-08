@@ -1,4 +1,4 @@
-// LINT_TAG AD4293BDF9A5C70918D4B5844B3885D55646643540411F29B55F3C1678FCDD3A
+// LINT_TAG 46FC9A2241DF91F55B560FD7695E5C63EFF5B5F264B647BF42FF1BDD431B6F67
 'use strict';
 import $log from 'hlog';
 
@@ -132,6 +132,7 @@ class AdvProductQualityDomain {
         this.headerInfo.apqSupplier = null;
         this.headerInfo.siteCode = null;
         this.headerInfo.businessUnit = null;
+        this.headerInfo.hasTaskPlan = false;
     }
 
     setOriginalCurrentSelectedRow(record) {

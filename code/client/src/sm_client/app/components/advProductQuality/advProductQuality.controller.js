@@ -1,4 +1,4 @@
-// LINT_TAG 516CE59A92F58F4B580089061E689426BDD3F23BBD5BF2C8EB0D41EA37796F80
+// LINT_TAG 3EAEFDFF91AF38BB8C391896B922BC147D81CFC59A70666B2DB319B1046CACCF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,6 +10,7 @@ import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openApqStatusPresentationModal } from "./apqTaskPlan/apqStatusPresentationModal/apqStatusPresentationModal.controller";
 
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -33,6 +34,12 @@ class AdvProductQualityController extends ComponentController {
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
+
+        let self = this;
+
+        $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
+            self.updateTaskPlanData();
+        } );
     }
 
     doesUserHasEditMenuAccessOnScreen() {
@@ -995,6 +1002,7 @@ class AdvProductQualityController extends ComponentController {
             if (apqData.isApqViewOnly) {
                 this.makeScreenViewOnly();
             }
+            this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
         } else {
             this.setApqDataInScreen(this.getEmptyApqData());
         }
@@ -1682,6 +1690,28 @@ class AdvProductQualityController extends ComponentController {
 
     cancelReassignModal() {
         this.unlockApq(this.domain.apqData.apqRecord.apqsn);
+    }
+
+    updateTaskPlanData () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "apqsn":        this.domain.headerInfo.apqsn
+        };
+        let self = this;
+        this.advProductQualityService.getApqTaskPlanList( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if (data.message) {
+                    self.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.headerInfo.taskPlanData = data.apqTaskPlanList ? data.apqTaskPlanList.sort((a,b) => (a.taskSequence > b.taskSequence) ? 1 : -1 ) : [];
+                    self.domain.headerInfo.hasTaskPlan = self.domain.headerInfo.taskPlanData.length > 0;
+                }
+            } );
+    }
+
+    openPresentationModal() {
+        openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
     }
 }
 

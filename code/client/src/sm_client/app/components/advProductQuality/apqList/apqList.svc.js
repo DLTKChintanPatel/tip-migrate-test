@@ -1,4 +1,4 @@
-// LINT_TAG 3E6F32BB34D6AEEA432F7290FAFAC6145DC254865C214C677D5FF258399052D5
+// LINT_TAG 8FB2AE305E54F0A924A0D9F314DA77E794AA74F02C42F7E8F53D308B7A02C8D4
 
 'use strict';
 
@@ -7,7 +7,7 @@ class apqListService {
         this.dataService = dataService;
     }
 
-    getListGridColumns ( lang ) {
+    getListGridColumns ( lang, self = this ) {
         return [
             {
                 "alignment": 'center',

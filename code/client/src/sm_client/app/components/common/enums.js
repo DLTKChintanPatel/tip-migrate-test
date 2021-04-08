@@ -1,5 +1,5 @@
 
-// LINT_TAG E0F08E3BB448E116AF6593DE6569B7BBF94633FA2CEAF07F841B93CE59CE4093
+// LINT_TAG D2AB5804C23A60DBBA542D4673BC439E1B3E45BDB808C4E36A948908EEF9D17C
 'use strict';
 
 class Enums {
@@ -1480,7 +1480,8 @@ class Enums {
         this.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME = 'ipSkipLotAuditTrailListGenericName';
 
         this.TIP_GANTT_THEME = {
-            "RED_AND_BLUE": "tip-red-blue"
+            "RED_AND_BLUE":   "tip-red-blue",
+            'BLACK_AND_BLUE': "tip-black-blue"
         };
 
         //SFE Group Creation For serial number grid
