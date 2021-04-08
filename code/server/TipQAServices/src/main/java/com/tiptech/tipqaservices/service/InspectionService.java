@@ -1,4 +1,4 @@
-// LINT_TAG 97EC62A2F18121A35405ABCD3CE133C99CCDD7CDDE3EC11D1CF98013EFF74C49
+// LINT_TAG 4543982C9B9F7E7547011D8BDBEAD76F4C260B2DF99D9F8CBBE833BC2C79E265
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -939,7 +939,7 @@ public class InspectionService {
         if(woOpStepResult1 == null || woOpStepResult2 == null) {
             return false;
         }
-        return woOpStepResult1.getAlternateGrp() != null && woOpStepResult1.getAlternateGrp().equals(woOpStepResult2.getAlternateGrp());
+        return woOpStepResult1.getAlternateGrp() != null && woOpStepResult1.getAlternateGrp().equals(woOpStepResult2.getAlternateGrp()) && woOpStepResult1.getStepOrder() != woOpStepResult2.getStepOrder();
     }
 
     private Boolean isIncompletePriorStepOrder(WorkOrderOperationStepDTO woOpStep, List<WorkOrderOperationStepDTO> woOpStepRelList) {
@@ -953,7 +953,8 @@ public class InspectionService {
         }
         boolean isComplete = false;
         for(WorkOrderOperationStepDTO woOpStepResult : woOpStepRelList) {
-            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())) {
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())
+                    && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
                 isComplete = true;
                 break;
             }

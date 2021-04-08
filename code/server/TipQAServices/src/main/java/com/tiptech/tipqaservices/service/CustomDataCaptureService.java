@@ -1,4 +1,4 @@
-// LINT_TAG 3FDE4368185E8B5DFCC61A81754775B656B26BE7B74E000631A3135C7300E6CD
+// LINT_TAG DF91F71B94465CE6251E38583149D8CCDE178F90A03835EA620C2669B92FB10F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1030,7 +1030,9 @@ public class CustomDataCaptureService {
             if(!recordAssetElementIds.isEmpty()) {
                 List<Long> recordAssetCustomPks = snCustomData.stream().filter(record -> recordAssetElementIds.contains(record.getElementId())).collect(Collectors.toList())
                         .stream().map(record -> record.getSnCustomDataPk()).collect(Collectors.toList());
-                snAssetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkList(recordAssetCustomPks);
+                if(!recordAssetCustomPks.isEmpty()) {
+                    snAssetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkList(recordAssetCustomPks);
+                }
             }
         }
         return snAssetCustomData;

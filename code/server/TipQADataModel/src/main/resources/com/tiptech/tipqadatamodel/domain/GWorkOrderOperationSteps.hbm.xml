@@ -39,7 +39,7 @@
       </column>
     </property>
     <property name="altOperation" type="string">
-      <column length="1" name="ALT_OPERATION" not-null="true">
+      <column length="1" name="ALT_OPERATION" not-null="true" default = "'N'">
         <comment>Flag to specify whether the associated operation is an alternate on the routing or a mandatory step.</comment>
       </column>
     </property>
@@ -92,7 +92,7 @@
       </column>
     </property>
     <property name="launchExternalType" type="string">
-      <column length="1" name="LAUNCH_EXTERNAL_TYPE" not-null="true"/>
+      <column length="1" name="LAUNCH_EXTERNAL_TYPE" not-null="true" default = "'N'"/>
     </property>
     <property name="stepOrderDesc" type="string">
       <column length="60" name="STEP_ORDER_DESC">
@@ -100,7 +100,7 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
+      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
     </property>
     <property name="whoModifiedStep" type="string">
       <column length="8" name="WHO_MODIFIED_STEP"/>
@@ -140,13 +140,13 @@
       <column name="STEP_ORDER_ATTACHMENT_GRP" not-null="true" precision="10" scale="0"/>
     </property>
     <property name="opControlInspection" type="string">
-      <column length="1" name="OP_CONTROL_INSPECTION" not-null="true"/>
+      <column length="1" name="OP_CONTROL_INSPECTION" not-null="true" default = "'F'"/>
     </property>
     <property name="opControlManufacturing" type="string">
-      <column length="1" name="OP_CONTROL_MANUFACTURING" not-null="true"/>
+      <column length="1" name="OP_CONTROL_MANUFACTURING" not-null="true" default = "'F'"/>
     </property>
     <property name="opControlOsp" type="string">
-      <column length="1" name="OP_CONTROL_OSP" not-null="true"/>
+      <column length="1" name="OP_CONTROL_OSP" not-null="true" default = "'F'"/>
     </property>
     <property name="qtyAccepted" type="big_decimal">
       <column name="QTY_ACCEPTED" precision="14" scale="4"/>

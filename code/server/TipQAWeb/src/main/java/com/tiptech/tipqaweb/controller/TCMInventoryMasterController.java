@@ -1,4 +1,4 @@
-// LINT_TAG 9A648C362FD90B45B17D321715F6D244B01130CFC2D8127AA4110C9078CC30AA
+// LINT_TAG C0FAA98B8173B2B447B38106D1BBE9F044A400A848646D742B60629A535CD3EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -442,7 +442,7 @@ public class TCMInventoryMasterController {
         TCMInventoryMassUpdateResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.massUpdateInventory(req);
+                response = tcmInventoryMasterService.massUpdateOrRequalificationInventory(req);
             }
         } catch (Throwable e) {
             response = new TCMInventoryMassUpdateResponseDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG A9C40381564CA65E37905A7AC45E8C6D63BA9533EE3004B064E91802E57B5996
+// LINT_TAG 9D4085F9F9D3F7517B6984BBB60FCF8A567125ECAB2B1F35CC87A9441F6E0BA8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -37,6 +37,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -122,6 +123,23 @@ public class ApqTypeService {
         apqType.setDateModified(now);
         apqType.setWhoModified(userInfo.getLoginId());
         apqType.setTypeRev(apqType.getTypeRev() + 1);
+
+        if (!isNull(apqType.getNextRunDate())
+                && (isNull(existingRecord) || isNull(existingRecord.getNextRunDate()) ||
+                (!existingRecord.getNextRunDate().equals(apqType.getNextRunDate()) &&
+                        DateUtils.addDay(existingRecord.getNextRunDate(), -1).equals(apqType.getNextRunDate())))) {
+            Calendar calNextRunDate = Calendar.getInstance();
+            calNextRunDate.setTime(now);
+            Calendar calTime = Calendar.getInstance();
+            calTime.setTime(apqType.getNextRunDate());
+
+            calNextRunDate.set(Calendar.HOUR, calTime.get(Calendar.HOUR));
+            calNextRunDate.set(Calendar.MINUTE, calTime.get(Calendar.MINUTE));
+            calNextRunDate.set(Calendar.SECOND, 0);
+            calNextRunDate.set(Calendar.MILLISECOND,0);
+            apqType.setNextRunDate(calNextRunDate.getTime());
+        }
+
         if (request.isIsCommentsUpdated()) {
             apqType.setCommentsMtsn(memoService.saveMemo("APQ", apqType.getBusinessUnit(), request.getComments(), apqType.getCommentsMtsn()));
             // TODO: Update memo hist ?

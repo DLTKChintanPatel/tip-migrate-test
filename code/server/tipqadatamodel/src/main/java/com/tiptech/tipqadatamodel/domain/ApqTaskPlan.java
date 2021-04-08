@@ -49,6 +49,7 @@ public class ApqTaskPlan extends DomainBase {
     private String riskDesc;
     private String riskMitigations;
     private long apqTaskPlanPk;
+    private String scheduleStatus;
 
     public long getTpsn() {
         return tpsn;
@@ -384,5 +385,13 @@ public class ApqTaskPlan extends DomainBase {
 
     public void setApqTaskPlanPk(long apqTaskPlanPk) {
         this.apqTaskPlanPk = apqTaskPlanPk;
+    }
+
+    public String getScheduleStatus() {
+        return scheduleStatus;
+    }
+
+    public void setScheduleStatus(String scheduleStatus) {
+        this.scheduleStatus = scheduleStatus;
     }
 }
