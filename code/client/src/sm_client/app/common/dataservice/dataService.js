@@ -1,5 +1,5 @@
 
-// LINT_TAG FC85C61ED648969EB1FBCDE0517F158FCFC15D9FD6B168DE76713A8F143762CF
+// LINT_TAG D710BA28729BBDCFFE639E8FB84D74751496A997FAFF23DDD9C9F884E659B64
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9686,6 +9686,18 @@ class DataService {
 
     getWorkOrderAssociatedPlan(params) {
         return this.doPut('wo/getWorkOrderAssociatedPlan', params);
+    }
+
+    unlockBatchRecord(params, cleanup, hideLoadPanel) {
+        if (cleanup) {
+            return this.doSyncPut('sf/unlockBatchRecord', params, hideLoadPanel);
+        } else {
+            return this.doPut('sf/unlockBatchRecord', params, hideLoadPanel);
+        }
+    }
+
+    lockBatchRecord(params) {
+        return this.doPut('sf/lockBatchRecord', params, true);
     }
 
     static factory($q, $http, restService) {

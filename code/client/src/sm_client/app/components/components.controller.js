@@ -1,4 +1,4 @@
-// LINT_TAG EF9276F92DC13D21E8A6CD5C092C7A12BF0BEECC1189C55DB02D2A81ABA620DB
+// LINT_TAG 349346DF0494F04530160159A9F55D1F6D8999B37E46834A47A0AE3E6B99838A
 /**
  * Base controller class
  */
@@ -1864,7 +1864,7 @@ class ComponentController {
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
         message = message.replace('%3%', this.dateToFrmtDateDetailedCorrectHours(this.frmtDateToDate(recordLockInfoObj.dateLocked)));
@@ -2436,6 +2436,34 @@ class ComponentController {
         shortLetters.sort(compareLetterLines);
         longLetters.sort(compareLetterLines);
         return shortLetters.concat(longLetters);
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn, {
+        updateMethod,
+        messageDialogBoxService
+    }) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message && messageDialogBoxService) {
+                    messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    //sends the whole data object to the parent, the parent will fetch necessary info from data
+                    updateMethod(data.data);
+                }
+            }
+        });
+    }
+
+    //Creates a general topic name for record lock subscription
+    createRecordLockSubscriptionTopic(moduleName, uniqueIdentifier, busienssUnit) {
+        return moduleName + uniqueIdentifier + busienssUnit;
     }
 }
 
