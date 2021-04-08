@@ -38,13 +38,25 @@
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].TRUE_NC_RATING}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="8" class="form-control input-sm" id="trueNCRating" readonly ng-model="vm.domain.ncRate.trueRating" name="trueNCRating"
-                        name="trueNCRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRUE_NC_RATING, 'True_NC_Rating', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:3')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="trueNCRating" readonly ng-model="vm.domain.ncRate.trueRating" name="trueNCRating"
+                            name="trueNCRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRUE_NC_RATING, 'True_NC_Rating', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:3')" >
+                            <span ng-click="vm.showRatingCalculation('NC_RATING', vm.domain.ncRate.trueRating)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].FINAL_NC_RATING}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="8" class="form-control input-sm" id="finalNCRating" readonly ng-model="vm.domain.ncRate.finalRating" name="finalNCRating"
-                        name="finalNCRating" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING, 'Final_NC_Rating', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:4')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="finalNCRating" readonly ng-model="vm.domain.ncRate.finalRating" name="finalNCRating"
+                            name="finalNCRating" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING, 'Final_NC_Rating', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:4')" >
+                            <span ng-click="vm.showRatingCalculation('NC_RATING', vm.domain.ncRate.finalRating)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
