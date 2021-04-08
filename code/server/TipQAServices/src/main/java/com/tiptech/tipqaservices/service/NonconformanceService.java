@@ -1,4 +1,4 @@
-// LINT_TAG 89D8EDDADA3F98B3B5D24C5D060E91DCDC5CF08A98D6A68C41B32527F17ED309
+// LINT_TAG 38C38A52A336ACFA8C7184E00BE110734975AFFFD0B004EFD6797DAEAD13AEE4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7607,42 +7607,53 @@ public class NonconformanceService {
             }
 
             List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
-            for( RiTransact riTrans : riTransact) {
-                //get full closure traceable list
-                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
-                if(ncLineClsList != null && ncLineClsList.size() > 0){
-                    boolean firstTrans = true;
-                    for(NcSerialDataDTO ncLine : ncLineClsList) {
-                        RiTransact trans = new RiTransact();
-                        BeanUtils.copyProperties(riTrans, trans);
-                        trans.setAction(ncLine.getMrpDisCode());
-                        trans.setQtySn(ncLine.getQuantity());
-                        // Make new rows if qty was split in nc
-                        if(!firstTrans){
-                            trans.setRiTransactPk(0L);
-                            trans.setRiTransactSn(0L);
-                            if(proceed) {
-                                if ("L".equals(riSetup.getTraceCodeMethod())) {
-                                    List<String> businessUnits = new ArrayList<>();
-                                    businessUnits.add(riRecord.getBusinessUnit());
-                                    trans.setTraceCode(receivingInspectionService.generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                                    latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
-                                } else {
-                                    Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
-                                    if(isNull(latestShortTraceCode)) {
-                                        latestShortTraceCode = 0L;
+            //If RI_TRANSACT records are already split then don't do it again
+            int count = 0;
+            for(RiTransact riTrans : riTransact) {
+                if(new Long(nonconformRec.getNcsn()).equals(riTrans.getRiNcsn())) {
+                    count++;
+                }
+            }
+            if(!(count <= 1)) {
+                return riTransact;
+            } else {
+                for( RiTransact riTrans : riTransact) {
+                    //get full closure traceable list
+                    List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
+                    if(ncLineClsList != null && ncLineClsList.size() > 0){
+                        boolean firstTrans = true;
+                        for(NcSerialDataDTO ncLine : ncLineClsList) {
+                            RiTransact trans = new RiTransact();
+                            BeanUtils.copyProperties(riTrans, trans);
+                            trans.setAction(ncLine.getMrpDisCode());
+                            trans.setQtySn(ncLine.getQuantity());
+                            // Make new rows if qty was split in nc
+                            if(!firstTrans){
+                                trans.setRiTransactPk(0L);
+                                trans.setRiTransactSn(0L);
+                                if(proceed) {
+                                    if ("L".equals(riSetup.getTraceCodeMethod())) {
+                                        List<String> businessUnits = new ArrayList<>();
+                                        businessUnits.add(riRecord.getBusinessUnit());
+                                        trans.setTraceCode(receivingInspectionService.generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
+                                        latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
+                                    } else {
+                                        Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
+                                        if(isNull(latestShortTraceCode)) {
+                                            latestShortTraceCode = 0L;
+                                        }
+                                        latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
+                                        trans.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                                        riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                                        riSetupDAO.saveOrUpdate(riSetup);
                                     }
-                                    latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
-                                    trans.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
-                                    riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
-                                    riSetupDAO.saveOrUpdate(riSetup);
                                 }
                             }
+                            firstTrans = false;
+                            riTransactList.add(trans);
                         }
-                        firstTrans = false;
-                        riTransactList.add(trans);
-                    }
 
+                    }
                 }
             }
         }
