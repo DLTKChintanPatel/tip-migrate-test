@@ -1,4 +1,4 @@
-// LINT_TAG 1AE6A99CA6B981945B002CF0FAA43028223DD43BA4476637BDCB25A9501F9DA1
+// LINT_TAG B18D49C1690CA89DB8EC2FE190D2550D204689F239FCA9C8F28637F881036C93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -962,7 +962,7 @@ public class TCMInventoryMasterService {
                         new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())
                 );
                 if (!gLotTransResponse.isValid()) {
-                    throw new Exception("MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT");
+                    throw new Exception("MATERIAL_HAS_NO_INVENTORY_AVAILABLE_OR_NOT_ALLOCATED_TO_A_PROJECT_ASSOCIATED_TO_WO");
                 }
             }
         }
