@@ -51,7 +51,7 @@
       </column>
     </property>
     <property name="measurementReq" type="string">
-      <column length="1" name="MEASUREMENT_REQ" not-null="true" default = "'A'">
+      <column length="1" name="MEASUREMENT_REQ" not-null="true" default = "'F'">
         <comment>Measurement Required: The Units of Measure field defines the default unit of measure that will appear when creating criteria that have the measurements
                 required box checked (true). The user can change the value when creating the criteria. This parameter establishes a default unit of measurement that will be filled
                 in automatically when measurements are recorded as part of the planning criteria unless overridden at the criteria level.</comment>
