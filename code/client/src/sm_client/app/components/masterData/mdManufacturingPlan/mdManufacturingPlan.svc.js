@@ -1,4 +1,4 @@
-// LINT_TAG 35BC32FABA77569188D8294AE3CABB5A01124169162DA7F9B9581B7D6DC07A4C
+// LINT_TAG 5E86D8C3165D23D4B44CAEF87B90990C49F22AF7D323E49B0F9215B264BAD458
 'use strict';
 
 class MdManufacturingPlanService {
@@ -28,6 +28,14 @@ class MdManufacturingPlanService {
 
     downloadMfgPlanReport( params ) {
         return this.dataService.downloadMfgPlanReport(params);
+    }
+
+    getApprovalGroupRelationList(params) {
+        return this.dataService.getGPlanApprovalGroupList(params).then(result => result.data);
+    }
+
+    validatePermissionToDelete(param) {
+        return this.dataService.validatePermissionToDelete(param).then(result => result.data);
     }
 
     static factory(dataService) {

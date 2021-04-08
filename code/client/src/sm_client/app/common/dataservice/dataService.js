@@ -1,5 +1,5 @@
 
-// LINT_TAG D710BA28729BBDCFFE639E8FB84D74751496A997FAFF23DDD9C9F884E659B64
+// LINT_TAG ABFDE7C9A034F69E79BEE613B8E655AF277DBC9E217514153DE9F5ED99B9B732
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9698,6 +9698,10 @@ class DataService {
 
     lockBatchRecord(params) {
         return this.doPut('sf/lockBatchRecord', params, true);
+    }
+
+    validatePermissionToDelete(params) {
+        return this.doPut('ac/validatePermissionToDelete', params);
     }
 
     static factory($q, $http, restService) {

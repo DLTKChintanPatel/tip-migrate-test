@@ -1,4 +1,4 @@
-// LINT_TAG 349346DF0494F04530160159A9F55D1F6D8999B37E46834A47A0AE3E6B99838A
+// LINT_TAG C28E0253910D7FD5FE5DB2F130E7FED26222E25230A11AD53E6A038DF8CCF8C5
 /**
  * Base controller class
  */
@@ -1774,9 +1774,12 @@ class ComponentController {
         /** Trim the key first and then
          * if it exists in property file return value  else return key
          **/
-        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.vari[0][translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
         }
         return translatedi18nPropertyValue;
     }
@@ -2464,6 +2467,34 @@ class ComponentController {
     //Creates a general topic name for record lock subscription
     createRecordLockSubscriptionTopic(moduleName, uniqueIdentifier, busienssUnit) {
         return moduleName + uniqueIdentifier + busienssUnit;
+    }
+
+    processingSpecificOrCommonCriteriaDelete(parentScope, moduleName, reqCritApproval,
+        validApprovalGroup, softWarningMessageClickYes, softWarningMessageClickNo) {
+        let self = this;
+        let validateDeleteParams = {
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "moduleName":         moduleName,
+            "validApprovalGroup": validApprovalGroup
+        };
+        this.dataService.validatePermissionToDelete(validateDeleteParams).then(data => {
+            if (reqCritApproval != 'T' || data.data.isValid === true) {
+                let warningMessage = self.vari[0].DELETE_RECORD_CONFIRM;
+                self.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            softWarningMessageClickYes(parentScope);
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            softWarningMessageClickNo(parentScope);
+                        }
+                    });
+            } else {
+                let warningMessage = self.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                self.messageDialogBoxService
+                    .show(self.getVariMessage(warningMessage).replace("%1%", validApprovalGroup), self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 }
 
