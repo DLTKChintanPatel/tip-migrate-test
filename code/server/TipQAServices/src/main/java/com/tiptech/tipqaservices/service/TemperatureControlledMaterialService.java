@@ -1,4 +1,4 @@
-// LINT_TAG 695A6BCC459BF7085F5870B3A6A523BE354C8E68197CA3F45CFFFC1C0020A80F
+// LINT_TAG 786BAB7BC43112008F18CD3EC2BEBC3C28CCE2ABB10B26C5D047FF58A0B11209
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -254,9 +254,19 @@ public class TemperatureControlledMaterialService {
                     response.setMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN");
                 }
                 Calendar currentDate = Calendar.getInstance();
+                //update time to start of day because material is not expired till eod
                 currentDate.setTime(dateUtils.getCurrentDBDate());
+                currentDate.set(Calendar.HOUR_OF_DAY, 0);
+                currentDate.set(Calendar.MINUTE, 0);
+                currentDate.set(Calendar.SECOND, 0);
+                currentDate.set(Calendar.MILLISECOND, 0);
+
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.set(Calendar.HOUR_OF_DAY, 0);
+                compareDate.set(Calendar.MINUTE, 0);
+                compareDate.set(Calendar.SECOND, 0);
+                compareDate.set(Calendar.MILLISECOND, 0);
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
