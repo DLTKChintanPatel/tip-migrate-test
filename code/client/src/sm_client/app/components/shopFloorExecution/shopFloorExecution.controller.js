@@ -1,4 +1,4 @@
-// LINT_TAG A7D42FDE7697C3A59EC744CFCD67F213BE3C8F4455091114915F4730FFE5FE2E
+// LINT_TAG 29097DD7EFD2BC95732EAF7317B6EE0B9B11350D1F39F61E0E81A8235E54EA5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -924,7 +924,8 @@ class ShopFloorExecutionController extends ComponentController {
         }
         listOfOperationStep.forEach( (opStep) => {
             if (opStep.alternateGrp == selectedRow.alternateGrp &&
-                (opStep.operationStatus == 'C' || opStep.operationStatus == 'S')) {
+                (opStep.operationStatus == 'C' || opStep.operationStatus == 'S')
+                && opStep.stepOrder != selectedRow.stepOrder) {
                 this.domain.readonlyOpSteps = true;
             }
         });
@@ -8547,7 +8548,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (alternateGrp === null || alternateGrp === undefined) {
             return false;
         }
-        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && (operation.operationStatus === "C" || (!completeAll && operation.operationStatus === "S")));
+        let completedAlternateOperation = operationStepList.find(operation => operation.alternateGrp === alternateGrp && operation.stepOrder != operationStep.stepOrder
+            && (operation.operationStatus === "C" || (!completeAll && operation.operationStatus === "S")));
         return !!completedAlternateOperation;
     }
 
@@ -8560,7 +8562,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (this.isIncompletePriorStepOrder(gridData[i], gridData, completeAll) && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp)) {
+                if (this.isIncompletePriorStepOrder(gridData[i], gridData, completeAll)
+                 && !( row.alternateGrp && row.alternateGrp === gridData[i].alternateGrp && row.stepOrder != gridData[i].stepOrder)) {
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;

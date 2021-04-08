@@ -1,4 +1,4 @@
-// LINT_TAG 64C4E1646E0F832BC32FAB2AC6A7C76314542F3DFE15FCEA5678014BB849D555
+// LINT_TAG EF9276F92DC13D21E8A6CD5C092C7A12BF0BEECC1189C55DB02D2A81ABA620DB
 /**
  * Base controller class
  */
@@ -1978,6 +1978,7 @@ class ComponentController {
             "stepOrderDesc":     currRec.stepOrderDesc,
             "operationCode":     currRec.operationCode,
             "operationCodeDesc": currRec.operationCodeDesc,
+            "stepOrderSub":      currRec.stepOrderSub,
             "serialList":        []
         };
         return rec;
