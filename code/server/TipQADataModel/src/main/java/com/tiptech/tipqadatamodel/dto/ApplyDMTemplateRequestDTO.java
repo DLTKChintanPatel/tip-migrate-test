@@ -1,4 +1,4 @@
-// LINT_TAG 44B2A7FB99C832A5F4BEA55F172B2CDA2DC7B52337B97902E8E9533BB994F6B4
+// LINT_TAG CB94190A61CE67D8BB43E05DA451F06DCA024A7768D1E34DB5EF47662BEE2009
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -19,6 +19,7 @@ public class ApplyDMTemplateRequestDTO {
     private long attachmentGrp;
     private boolean reuseAttachGrp;
     private boolean dmTemplate;
+    private Long page;
 
     public ApplyDMTemplateRequestDTO() {
     }
@@ -110,7 +111,15 @@ public class ApplyDMTemplateRequestDTO {
     public void setDmTemplate(boolean dmTemplate) {
         this.dmTemplate = dmTemplate;
     }
-    
+
+    public Long getPage() {
+        return page;
+    }
+
+    public void setPage(Long page) {
+        this.page = page;
+    }
+
     public boolean validate() {
         return !(StringHelper.isNullorEmpty(this.getLoginId()) ||
                  StringHelper.isNullorEmpty(this.getBusinessUnit()) ||
