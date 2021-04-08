@@ -1,4 +1,4 @@
-// LINT_TAG 89D8EDDADA3F98B3B5D24C5D060E91DCDC5CF08A98D6A68C41B32527F17ED309
+// LINT_TAG B47707098CDA8DA4D6648CE124D297ECBD1A7F10BB40A043A379F40C0D6C681F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -81,6 +82,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcAging;
@@ -118,6 +120,7 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -158,6 +161,7 @@ import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -507,6 +511,11 @@ public class NonconformanceService {
 
     @Autowired
     private ComplaintHandlingDAO complaintHandlingDAO;
+
+
+    @Autowired
+    private SnSetupDAO snSetupDAO;
+
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -4405,6 +4414,7 @@ public class NonconformanceService {
             
             if (NonconformanceStatus.CLS.equals(finalStatus)) { // rjw 4/30/18: WR-II-35481-0169.16
                 doMrbUploadClose(nonconformRes);
+                processTraceableConfigurationUpdate(nonconformRes);
                 req.setUserAcceptedAllWarnings(false); // Should always be false so validations always happen for the first time. Then it will always perform validation on line 3782 and will never reach here
                 this.performClosingRitualsForLinkedRecords(req, nonconformRes, response, businessUnitList);
                 if ("T".equals(ncTypeHistObj.getNotifyAuthorWhenCls())) {
@@ -5196,6 +5206,143 @@ public class NonconformanceService {
             return false;
         }
     }*/
+
+    public void processRIRecordTraceableConfigurationUpdate(RiRecord riRecord) throws Exception {
+        processRIRecordTraceableConfigurationUpdate(riRecord, null);
+    }
+
+    public void processRIRecordTraceableConfigurationUpdate(RiRecord riRecord, Session session) throws Exception{
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(riRecord.getBusinessUnit());
+        if(isNullorEmpty(snSetup.getDfltScrapOpCode())) {
+            return;
+        }
+        if(isNull(session)){
+            session = sessionFactory.getCurrentSession();
+        }
+        List<RiTransact> riTransacts = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), riRecord.getReceiverNum(), session);
+        Set<String> serialNumberListForConfigUpdate = new HashSet<>();
+        Set<String> alreadyScrappedSerialNumberList = alreadyScrappedInLinkedNc(riRecord.getRisn(), "RI", riRecord.getBusinessUnit(), session);
+
+        for(RiTransact riTransact : riTransacts) {
+            if(!"S".equals(riTransact.getAction()) || isNullorEmpty(riTransact.getBeginningSn())
+                    || alreadyScrappedSerialNumberList.contains(riTransact.getBeginningSn())) {
+                continue;
+            }
+            serialNumberListForConfigUpdate.add(riTransact.getBeginningSn());
+        }
+        populateUpperLevelRecordWithScrapOperation(riRecord.getPartNumber(),
+                serialNumberListForConfigUpdate, riRecord.getBusinessUnit(), snSetup.getDfltScrapOpCode(), session);
+    }
+
+    public void processIPRecordTraceableConfigurationUpdate(IpRecord ipInspection) throws Exception{
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            SnSetupDTO snSetup = snSetupDAO.getSnSetup(session, ipInspection.getBusinessUnit());
+            if (isNullorEmpty(snSetup.getDfltScrapOpCode())) {
+                return;
+            }
+            Set<String> serialNumberListForConfigUpdate = new HashSet<>();
+            List<String> businessUnitList = new ArrayList<>(Arrays.asList(ipInspection.getBusinessUnit()));
+            List<Long> ipsnList = new ArrayList<>();
+            ipsnList.add(ipInspection.getIpsn());
+            List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(businessUnitList, ipsnList, session);
+            Set<String> alreadyScrappedSerialNumberList = alreadyScrappedInLinkedNc(ipInspection.getIpsn(), "IP", ipInspection.getBusinessUnit(), session);
+            for (IpTransact ipTransact : ipTransacts) {
+                if (!"S".equals(ipTransact.getMrpStatus()) || isNullorEmpty(ipTransact.getSerialNum())
+                        || alreadyScrappedSerialNumberList.contains(ipTransact.getSerialNum())) {
+                    continue;
+                }
+                serialNumberListForConfigUpdate.add(ipTransact.getSerialNum());
+            }
+            populateUpperLevelRecordWithScrapOperation(ipInspection.getPartNumber(),
+                    serialNumberListForConfigUpdate, ipInspection.getBusinessUnit(), snSetup.getDfltScrapOpCode(), session);
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+    }
+
+    public Set<String> alreadyScrappedInLinkedNc(long modLinkSn, String modLinkFrom, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return alreadyScrappedInLinkedNc(modLinkSn, modLinkFrom, businessUnit, session);
+    }
+
+    public Set<String> alreadyScrappedInLinkedNc(long modLinkSn, String modLinkFrom, String businessUnit, Session session) throws Exception {
+        Set<String> scrappedSerialOfNonconformRecord = new HashSet<>();
+        List<Nonconform> nonconformList = nonconformanceDAO.getLinkedNcRecordListIgnoringStatus(businessUnit, modLinkFrom, modLinkSn, session);
+        for(Nonconform nonconform : nonconformList) {
+            scrappedSerialOfNonconformRecord.addAll(getScrappedSerialNumberList(nonconform, session));
+        }
+        return scrappedSerialOfNonconformRecord;
+    }
+
+    public void populateUpperLevelRecordWithScrapOperation(String partNumber, Set<String> serialNumbers, String businessUnit, String dfltScrapOpCode) throws Exception {
+        populateUpperLevelRecordWithScrapOperation(partNumber, serialNumbers, businessUnit, dfltScrapOpCode, sessionFactory.getCurrentSession());
+    }
+
+    public void populateUpperLevelRecordWithScrapOperation(String partNumber, Set<String> serialNumbers, String businessUnit, String dfltScrapOpCode, Session session) throws Exception {
+
+        for(String serialNumber : serialNumbers) {
+            if(isNullorEmpty(serialNumber)) {
+                continue;
+            }
+            List<SnUpperLevel> snUpperLevels= nonconformanceDAO.getUpperLevelDataByPnSnCombination(partNumber, serialNumber, businessUnit, session);
+            for(SnUpperLevel snUpperLevel: snUpperLevels) {
+                updateSnUpperLevelWithScrapOperation(snUpperLevel, dfltScrapOpCode);
+            }
+        }
+    }
+
+    public void updateSnUpperLevelWithScrapOperation(SnUpperLevel snUpperLevel, String scrapOperation) throws Exception{
+        snUpperLevel.setUlOperation(scrapOperation);
+        snUpperLevel.setUlRev(snUpperLevel.getUlRev().add(new BigDecimal("0.001")));
+        snUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
+        snUpperLevel.setWhoModified(userInfo.getLoginId());
+        itemDAO.saveSnUpperLevel(snUpperLevel);
+    }
+
+    public Set<String> getScrappedSerialNumberList(Nonconform nonconformance) throws Exception{
+        return getScrappedSerialNumberList(nonconformance, sessionFactory.getCurrentSession());
+    }
+
+    public Set<String> getScrappedSerialNumberList(Nonconform nonconformance, Session session) throws Exception{
+        List<Ncline> ncLines = nonconformanceDAO.getNclines(session, nonconformance.getNcsn(), nonconformance.getBusinessUnit());
+        Set<String> serialNumberListForConfigUpdate = new HashSet<>();
+        List<String> businessUnitList = new ArrayList<> (Arrays.asList(nonconformance.getBusinessUnit()));
+        for(Ncline ncLine : ncLines) {
+            GDispCodes disposition = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), businessUnitList, session);
+            if( disposition != null && "S".equals(disposition.getMrpDisCode())) {
+                List<String> serialList = nonconformanceDAO.getSerialNumberListOfNCDataByLetter(nonconformance.getNcsn(),
+                        ncLine.getNcLetter(), nonconformance.getBusinessUnit(), session);
+                if(serialList != null) {
+                    serialNumberListForConfigUpdate.addAll(serialList);
+                }
+            }
+        }
+        return serialNumberListForConfigUpdate;
+    }
+
+    public void processTraceableConfigurationUpdate(Nonconform nonconformance) throws Exception {
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            SnSetupDTO snSetup = snSetupDAO.getSnSetup(session, nonconformance.getBusinessUnit());
+
+            if (isNullorEmpty(snSetup.getDfltScrapOpCode())) {
+                return;
+            }
+
+            Set<String> serialNumberListForConfigUpdate = getScrappedSerialNumberList(nonconformance, session);
+            populateUpperLevelRecordWithScrapOperation(nonconformance.getNcPn(),
+                    serialNumberListForConfigUpdate, nonconformance.getBusinessUnit(), snSetup.getDfltScrapOpCode(), session);
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+    }
 
     private Nonconform processNcToCLS(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO req, List<GCauseCodes> ncCauseCodes) throws Exception {
         // rjw 5/2/18: Changes here need to be reviewed for changes also in

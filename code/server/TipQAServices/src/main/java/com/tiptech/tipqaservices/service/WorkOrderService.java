@@ -1,4 +1,4 @@
-// LINT_TAG 57E8B839166F74A248EF60CB02F8A5942580EE570918853F897D8A3FE7F7ED1F
+// LINT_TAG 15123D2117F1F5369BAF3BCF609EC57F38E7149BBB25B3F59E9EB968E2B0FC7B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1660,7 +1660,7 @@ public class WorkOrderService {
         // Check for incomplete configurations associated to the work order
         if(prvntWoCloseIncompConfig) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
-            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(req.getOrderNum(), req.getBusinessUnit(), "F", "");
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(req.getOrderNum(), req.getBusinessUnit(), defaultScrapOperation,"F", "");
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
@@ -1680,7 +1680,7 @@ public class WorkOrderService {
 
         // Check for non device approved non-serialized configurations associated to the work order
         if(prvntWoCloseDeviceConfig) {
-            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(req.getOrderNum(), req.getBusinessUnit(), "", "F");
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(req.getOrderNum(), req.getBusinessUnit(),  defaultScrapOperation,"", "F");
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
