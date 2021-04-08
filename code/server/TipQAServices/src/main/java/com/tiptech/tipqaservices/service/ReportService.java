@@ -13,6 +13,7 @@ import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.TimeDurationTypeDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseEventTypeDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -114,8 +116,8 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
-import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 
 
 @Service(value = "ReportService")
@@ -147,6 +149,9 @@ public class ReportService {
 
     @Autowired
     private OperationDAO operationDAO;
+
+    @Autowired
+    DateUtils dateUtils;
     
     /**
      * Convert only one report to pdf stream
@@ -948,17 +953,23 @@ public class ReportService {
     public ReportResponseDTO exportGanttChart(GanttChartExportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
 
-        handleNullValeusInTaskData(request.getGanttChartTaskData());
-
-        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(handleNullValeusInTaskData(request.getGanttChartTaskData()));
         JRBeanCollectionDataSource headerFieldsData = new JRBeanCollectionDataSource(request.getHeaderFields());
         JRBeanCollectionDataSource footerFieldsData = new JRBeanCollectionDataSource(request.getFooterFields());
+        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(createParentChildAssociation(convertMilestones(request.getGanttChartTaskDataWithoutNull())));
+
+        List<String> seriesNamesWithColors = new ArrayList<>();
+        seriesNamesWithColors.add("Blank;#66ff66");
+        seriesNamesWithColors.add("Blank-Child;#3693F8");
+        seriesNamesWithColors.add("Pending;#ffff00");
+        seriesNamesWithColors.add("Late;#ff3333");
+        seriesNamesWithColors.add("Milestone;#990c99");
 
         Map<String, Object> parameters = new HashMap<>();
 
         parameters.put("taskData", ganttTaskDataSource);
         parameters.put("headerFieldsData", headerFieldsData);
         parameters.put("footerFieldsData", footerFieldsData);
+        parameters.put("seriesNamesWithColors", seriesNamesWithColors);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
@@ -969,36 +980,32 @@ public class ReportService {
         return response;
     }
 
-    private List<GanttChartDataDTO> handleNullValeusInTaskData(List<GanttChartDataDTO> taskData) {
-        Date minDate = null;
-        for(GanttChartDataDTO item: taskData) {
-            if(item.getStart() != null) {
-                if(minDate == null ) {
-                    minDate = item.getStart();
-                } else if(minDate.compareTo(item.getStart()) > 0) {
-                    minDate = item.getStart();
-                }
+    private List<GanttChartDataDTO> convertMilestones(List<GanttChartDataDTO> taskData){
+        taskData.forEach(task -> {
+            if(task.getStart().equals(task.getEnd())){
+                task.setEnd(dateUtils.addDay(task.getEnd(), 1));
+                task.setColor("#990c99");
             }
-        }
-        if(minDate == null) {
-            minDate = new Date();
-        }
-        for(GanttChartDataDTO item: taskData) {
-            if(item.getStart() == null || item.getEnd() == null) {
-                item.setStart(minDate);
-                item.setEnd(minDate);
-            }
-            if(item.getPercentage() == null) {
-                item.setPercentage(BigDecimal.ZERO);
-            }
-            if(StringHelper.isNullorEmpty(item.getTask())) {
-                item.setTask("");
-            }
-            if (StringHelper.isNullorEmpty(item.getSubTask())) {
-                item.setSubTask("");
-            }
-        }
+        });
+        return taskData;
+    }
 
+    private List<GanttChartDataDTO> createParentChildAssociation(List<GanttChartDataDTO> taskData){
+        List<GanttChartDataDTO> parentTasks = taskData.stream().filter(task -> BigDecimal.ZERO.compareTo(task.getParentId()) == 0).collect(Collectors.toList());
+        List<String> subTasks;
+        GanttChartDataDTO temp;
+        int currentIndex, nextTaskpos;
+        for (GanttChartDataDTO parentTask : parentTasks){
+            currentIndex = taskData.indexOf(parentTask);
+            nextTaskpos = 1;
+            subTasks = taskData.stream().filter(task -> parentTask.getId().compareTo(task.getParentId()) == 0).map(subTask -> subTask.getTask()).collect(Collectors.toList());
+            for(String subTask : subTasks){
+                temp = new GanttChartDataDTO();
+                copyProperties(parentTask, temp);
+                temp.setSubTask(subTask);
+                taskData.add(currentIndex + nextTaskpos++, temp);
+            }
+        }
         return taskData;
     }
 

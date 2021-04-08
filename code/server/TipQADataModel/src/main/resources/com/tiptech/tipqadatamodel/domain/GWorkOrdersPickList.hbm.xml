@@ -27,7 +27,7 @@
             </column>
         </property>
         <property name="RStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true"/>
+            <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
         </property>
         <property name="component" type="string">
             <column length="50" name="COMPONENT" not-null="true">

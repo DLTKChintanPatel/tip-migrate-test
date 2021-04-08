@@ -19,7 +19,7 @@
             </column>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true">
+            <column name="R_STATUS" length="1" not-null="true" default = "'A'">
                 <comment>Default Value should be A. After running the agent, it will be converted to C (Completed) or E (Error).</comment>
             </column>
         </property>
@@ -39,7 +39,7 @@
             </column>
         </property>
         <property name="preferredPart" type="string">
-            <column name="PREFERRED_PART" length="1" not-null="true">
+            <column name="PREFERRED_PART" length="1" not-null="true" default = "'T'">
                 <comment>A flag which denotes the preferrred Alternate Part Number.</comment>
             </column>
         </property>

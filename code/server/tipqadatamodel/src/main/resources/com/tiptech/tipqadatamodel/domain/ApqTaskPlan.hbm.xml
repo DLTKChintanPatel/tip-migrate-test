@@ -214,6 +214,11 @@
                 <comment>An alphanumeric field describing Risk Mitigations</comment>
             </column>
         </property>
+        <property name="scheduleStatus" type="string">
+            <column name="SCHEDULE_STATUS" length="8">
+                <comment>Schedule Status: The field indicated current schedule status of the task plan record.</comment>
+            </column>
+        </property>
 
     </class>
 

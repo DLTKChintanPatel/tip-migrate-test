@@ -1,4 +1,4 @@
-// LINT_TAG CD54DA2C727BB5114E4D19C0D25D89CB2891E1467388DBB3D8BCBD77CADF6F6C
+// LINT_TAG 56C671EB238F2BFD80B58AEB7EF73A55F5E23BA55A5443663CB5784EAF2FEB27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class IpTypeSaveDeleteRequestDTO extends BaseDTO{
     private boolean isUpdating;
     private boolean isDeleting;
     private boolean isReactivating;
+    private Boolean useHistory;
 
     public IpType getIpTypeRecord() {
         return ipTypeRecord;
@@ -68,7 +69,12 @@ public class IpTypeSaveDeleteRequestDTO extends BaseDTO{
     public void setIsReactivating(boolean isReactivating) {
         this.isReactivating = isReactivating;
     }
-    
-    
-    
+
+    public Boolean getUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(Boolean useHistory) {
+        this.useHistory = useHistory;
+    }
 }

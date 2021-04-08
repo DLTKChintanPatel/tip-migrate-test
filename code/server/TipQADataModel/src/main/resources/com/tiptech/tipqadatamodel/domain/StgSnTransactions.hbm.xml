@@ -42,7 +42,7 @@
             <column name="PART_REVISION" length="20"/>
         </property>
         <property name="subinventory" type="string">
-            <column name="SUBINVENTORY" length="20"/>
+            <column name="SUBINVENTORY" length="20" not-null="true"/>
         </property>
         <property name="locatorId" type="java.lang.Long">
             <column name="LOCATOR_ID" precision="10" scale="0"/>

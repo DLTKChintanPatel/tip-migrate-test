@@ -1,4 +1,4 @@
-// LINT_TAG 80E9F71FBF3BD6EC20D99B648C48631FBBDCF870BA886F21A382BABDED29A04E
+// LINT_TAG 7E96A29893060CA6E4C448E886BD82BEA0FABED5E13935EF3A3EA2EB9EFDC7CF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -200,7 +200,8 @@ public class AttachmentsDAO extends BaseDAO {
 
         sql.append("SELECT att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, \n");
         sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, \n");
-        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(" \n");
+        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(", \n");
+        sql.append("att.PAGE \n");
         sql.append("FROM ").append(grpTableName).append(" rel \n");
         sql.append("INNER JOIN ").append(critTableName).append(" att ");
         sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
@@ -232,6 +233,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocRev((String) attachment[9]);
             responseDTO.setDocViewed((String) attachment[10]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[11]);
+            responseDTO.setPage(!isNull(attachment[12]) ? ((Number)attachment[12]).longValue() : null);
             return responseDTO;
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
@@ -256,7 +258,8 @@ public class AttachmentsDAO extends BaseDAO {
 
         sql.append("SELECT att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, \n");
         sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, att.ATTACHMENT, \n");
-        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(" \n");
+        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(", \n");
+        sql.append("att.PAGE \n");
         sql.append("FROM ").append(grpTableName).append(" rel \n");
         sql.append("INNER JOIN ").append(critTableName).append(" att ");
         sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
@@ -294,6 +297,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocRev((String) attachment[10]);
             responseDTO.setDocViewed((String) attachment[11]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
+            responseDTO.setPage(!isNull(attachment[13]) ? ((Number)attachment[13]).longValue() : null);
             responseList.add( responseDTO );
         }
         return responseList;
@@ -1355,10 +1359,10 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(critTableName);
         sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
         sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-        sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED) ");
+        sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
         sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
         sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
-        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED)");
+        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, :PAGE)");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("AT_SN", newAtSn);
@@ -1373,6 +1377,7 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
         query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
+        query.setParameter("PAGE", aRequest.getPage());
         int rowCount = query.executeUpdate();
         if (rowCount == 1) {
             responseDTO.setMessage("Success: Insert " + critTableName);
@@ -1602,6 +1607,7 @@ public class AttachmentsDAO extends BaseDAO {
             newCrit.setProprietary(srcCrit.getProprietary());
             newCrit.setStoreDoc(srcCrit.getStoreDoc());
             newCrit.setStoreFile(srcCrit.getStoreFile());
+            newCrit.setPage(srcCrit.getPage());
             if(shouldFetchAttachmentFromFileStorage(gSetup, srcCrit.getDmsn(), srcCrit.getStoreFile(), srcCrit.getAttachment() == null)) {
                 byte[] attachment = FileUtils.convertBlobToBytesAndFreeBlob(srcCrit.getAttachment());
                 FileUtils.saveAttachmentToFile(gSetup.getFileStoragePath(),

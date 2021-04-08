@@ -1,4 +1,4 @@
-// LINT_TAG 8E5AA748AB9B153B186CFEB823560B9A6095051E63EF660062EFC8803B3B507C
+// LINT_TAG 27B8B3ECB084D420FDC12C0157222DCC15A0B4E29256A39D6A6B7FD34CF55268
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -812,7 +812,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public BigDecimal getSnUpperLevelConfigCount(String workOrder, String businessUnit, String isConfigComplete, String deviceApproved) {
+    public BigDecimal getSnUpperLevelConfigCount(String workOrder, String businessUnit, String scrapOperation, String isConfigComplete, String deviceApproved) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT count(*)  ");
         sb.append("from SN_UPPER_LEVEL  ");
@@ -820,7 +820,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("and ((UL_SERIAL_NUMBER IS NULL) or (UL_SERIAL_NUMBER = ''))  ");
         sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sb.append("and (R_STATUS = 'A') ");
-
+        sb.append("and UL_OPERATION <> :SCRAP_OPERATION) ");
         if (isConfigComplete.length() > 0) {
             sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
         }
@@ -833,6 +833,7 @@ public class ItemDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("SCRAP_OPERATION", scrapOperation);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
         Object result = (Number) query.uniqueResult();
         BigDecimal configCount = new BigDecimal(result.toString());
@@ -949,6 +950,7 @@ public class ItemDAO extends BaseDAO {
         BigDecimal dupCount = new BigDecimal(result.toString());
         return dupCount;
     }
+    
 
     @Transactional
     public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {

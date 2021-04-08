@@ -1,4 +1,4 @@
-// LINT_TAG ACCD5628A7D2A08EA201517FD016668680458B7EB5344EBC523BD0C92F1D9303
+// LINT_TAG 98BC5A3257FD8DD9A4A23C4589C9E81DB9D700DC451E54D2ECAA449768902547
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1352,9 +1352,11 @@ public class InspectionDAO extends BaseDAO {
         return criteria;
     }
 
-    public List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn ) {
+    public  List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn ) {
+        return getIpTransactionData ( businessUnit, ipsn, sessionFactory.getCurrentSession());
+    }
 
-        Session session = sessionFactory.getCurrentSession();
+    public List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn , Session session) {
         Criteria cr = session.createCriteria( IpTransact.class );
 
         cr.add( Restrictions.in( "businessUnit", businessUnit ) );

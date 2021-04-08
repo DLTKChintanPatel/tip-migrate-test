@@ -1,4 +1,4 @@
-// LINT_TAG 6FFA24C754AF92EFB0D73128B3D3F51D6267CBAAE0FB0B42BCD1F510E2C7AAEA
+// LINT_TAG A5CE38943805BB61D9CE6D9B462A3C999851C322A6E43C2EE787D57E128AE8ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -133,6 +134,7 @@ import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 
 import java.io.IOException;
+import java.net.UnknownHostException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -152,11 +154,16 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.naming.NamingException;
 
 /**
  *
@@ -181,7 +188,7 @@ public class InterfaceService {
     private DateUtils dateUtils;
 
     @Autowired
-    private GBusinessUnitDAO businessUnitDAO;
+    private GBusinessUnitDAO gBusinessUnitDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -204,6 +211,12 @@ public class InterfaceService {
     @Autowired
     private UtilDAO utilDAO;
 
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -217,15 +230,22 @@ public class InterfaceService {
         
         return response;
     }
-    
-    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws Exception {
+
+    @Transactional
+    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws Exception, SQLException, UnknownHostException, NamingException {
 
         String revisedBy = userInfo.getLoginId();
         if(request.isIsCreating() && interfaceDAO.getInterfaceProfile(request.getProfileName()) != null){
             throw new Exception("DUPLICATE_PROFILE_NAME");
         }
         Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
-        
+
+        if(response){
+            Session session = sessionFactory.getCurrentSession();
+            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit(), session);
+            businessUnitService.handleAgentsDefaultData(businessUnit, session, request.getMrpType());
+        }
+
         return response;
     }
     
@@ -414,7 +434,7 @@ public class InterfaceService {
     public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException, Exception {
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
         if(request.isUpdateVendorOptions() == true) {
-            GBusinessUnit bu = businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit());
+            GBusinessUnit bu = gBusinessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit());
 
             if(request.getOraPurchaseSupplierOnly() == null) {
                 request.setOraPurchaseSupplierOnly("F");
@@ -439,7 +459,7 @@ public class InterfaceService {
             businessUnitService.saveOrUpdateBusinessUnit(saveBuRequestDto);
             
             UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
-            response.setCurrentBusinsessUnit(businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit()));
+            response.setCurrentBusinsessUnit(gBusinessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit()));
             return response;
         }
         if(agentStatus == null) {

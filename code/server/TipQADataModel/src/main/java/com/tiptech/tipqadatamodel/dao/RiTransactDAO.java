@@ -1,4 +1,4 @@
-// LINT_TAG 4E9F41797C0C2752FB50B7F21E130654C282D48CDFFA92BB4824298CDECEE9B8
+// LINT_TAG 7932A89F64127428B0DF26E3A4D3ECBF7D09B0137BEDDC411D0C1586154A4104
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,12 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum) {
         Session session = sessionFactory.getCurrentSession();
+        return getRiTransactByReceiver(businessUnit, receiverNum, session);
+    }
+
+    @Transactional
+    public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum, Session session) {
+
         Criteria cr = session.createCriteria(RiTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("receiverNum", receiverNum));
