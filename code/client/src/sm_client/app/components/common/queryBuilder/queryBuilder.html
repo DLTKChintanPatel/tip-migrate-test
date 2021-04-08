@@ -56,7 +56,7 @@
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-3': element.width == null}" ng-repeat="element in vm.quickFindView">
                         <tipqaui element="element" lang="vm.lang"></tipqaui>
                     </div>
-                    <div class="col-xs-2">
+                    <div class="col-xs-2" style="padding: 0px 0px;">
                         <div style="display:inline-block" ng-if="vm.qbContext.addCol.showLine.display">
                             <input id="cb1" type="checkbox" ng-model="vm.qbContext.addCol.showLine.val" ng-change="vm.showLineClick()" />
                             <label for="cb1">{{vm.lang[vm.qbContext.addCol.showLine.display]}}</label>
@@ -68,6 +68,10 @@
                         <div style="display:inline-block" ng-if="vm.qbContext.addCol.limitToLevelOne.display">
                             <input id="cb3" type="checkbox" ng-model="vm.qbContext.addCol.limitToLevelOne.val"/>
                             <label for="cb3">{{vm.lang[vm.qbContext.addCol.limitToLevelOne.display]}}</label>
+                        </div>
+                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.showTaskPlanningDetail.display">
+                            <input type="checkbox" ng-model="vm.qbContext.addCol.showTaskPlanningDetail.val"/>
+                            <label style="font-size: 13px;">{{vm.lang[vm.qbContext.addCol.showTaskPlanningDetail.label]}}</label>
                         </div>
                     </div>
                     <div class="col-xs-4" ng-if="!vm.qbContext.addCol.activeOnly && (vm.qbContext.addCol.gtTypeStockroom.display || vm.qbContext.addCol.active.display)">
@@ -149,6 +153,10 @@
                         <div class="col-sm-3" ng-if="vm.qbContext.addCol.scheduledAssetsOnly.display">
                             <div dx-check-box='{value: true}' ng-model="vm.qbContext.addCol.scheduledAssetsOnly.val"></div>
                             <label> {{vm.lang[vm.qbContext.addCol.scheduledAssetsOnly.label]}}</label>
+                        </div>
+                        <div class="col-sm-3" ng-if="vm.qbContext.addCol.showTaskPlanningDetail.display">
+                            <div dx-check-box='{value: true}' ng-model="vm.qbContext.addCol.showTaskPlanningDetail.val"></div>
+                            <label> {{vm.lang[vm.qbContext.addCol.showTaskPlanningDetail.label]}}</label>
                         </div>
                     </div>
                 </div>

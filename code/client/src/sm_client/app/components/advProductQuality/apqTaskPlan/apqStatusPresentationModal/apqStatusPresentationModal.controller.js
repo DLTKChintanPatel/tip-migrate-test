@@ -1,8 +1,8 @@
-// LINT_TAG D5CA358F5B5776B59F22A8D71BE933689525AEE735275492D6E5331FFC3FC83F
+// LINT_TAG 1498216F0D7D4D4CFB9F39ABE574A0D27B3D9C93C43662000560279CC96E9FD5
 'use strict';
 import $log from 'hlog';
 
-import GridController from '../../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../../grid/grid.controller';
 import { gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 import Enums from '../../../common/enums';
 import lodash from 'lodash';
@@ -40,6 +40,12 @@ class ApqStatusPresentationController {
             "mode": "multiple"
         };
         gridConfig.height = 320;
+
+        let superContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superContentReady(e);
+            e.component.selectAll();
+        };
 
         return gridConfig;
     }

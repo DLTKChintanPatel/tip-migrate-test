@@ -1,4 +1,4 @@
-// LINT_TAG C3733A336CFC0739444C22454A53ABC7EFE8A4C1CEAA543C3708960477E349F8
+// LINT_TAG 1B249955F92100EA3E1D997DB6462487B6FDC94093BFD0BAB671F232BAC17B8E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -66,7 +66,7 @@ import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
 import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
-import './serialAssign/serialAssign';
+import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
@@ -243,7 +243,7 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.ipinspect',
     'app.fai',
-    'serialAssign',
+    serialAssign.name,
     'app.documentviewer',
     'app.specificcriteria',
     'app.ipcommoncriteria',

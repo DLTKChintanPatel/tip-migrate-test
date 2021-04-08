@@ -1,4 +1,4 @@
-// LINT_TAG 1900162F6ADB455C49733E6EC7DD26B79ADB8A0AAA925C316E543123DE88D19E
+// LINT_TAG EC4DBA1BB2586EC3752EECE6BAD09427322C5D2A9FF232BAAF2462149B2E011F
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from './../mdTaskCode.controller';
@@ -33,15 +33,16 @@ class MDTaskCodeQueryController extends MDTaskCodeController {
     queryData() {
         $log.info( 'queryData' );
         let params = {
-            "taskCode":                     this.domain.queryData.taskCode,
-            "taskDesc":                     this.domain.queryData.taskDesc,
-            "appliesToDM":                  this.domain.queryData.appliesToDM ? this.domain.queryData.appliesToDM === true ? "T" : "F" : this.domain.queryData.appliesToDM === false ? "F" : null,
-            "rstatus":                      this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit":                 this.userData.businessUnit,
-            "taskPlanCompletion":           this.domain.queryData.exportType,
-            "appliesToAPQ":                 this.domain.queryData.appliesToAPQ ? this.domain.queryData.appliesToAPQ === true ? "T" : "F" : this.domain.queryData.appliesToAPQ === false ? "F" : null,
-            "header":                       this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : null,
-            "riskAssesmentRequired":        this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : null,
+            "taskCode":                 this.domain.queryData.taskCode,
+            "taskDesc":                 this.domain.queryData.taskDesc,
+            "appliesToDM":              this.domain.queryData.appliesToDM ? this.domain.queryData.appliesToDM === true ? "T" : "F" : this.domain.queryData.appliesToDM === false ? "F" : null,
+            "rstatus":                  this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":             this.userData.businessUnit,
+            "taskPlanCompletion":       this.domain.queryData.exportType,
+            "appliesToAPQ":             this.domain.queryData.appliesToAPQ ? this.domain.queryData.appliesToAPQ === true ? "T" : "F" : this.domain.queryData.appliesToAPQ === false ? "F" : null,
+            "header":                   this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : null,
+            "riskAssesmentRequired":    this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : null,
+            "alwScheduleStatImpactApq": this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : null
         };
         this.dataService.getMDTaskCode( params )
             .then( data => {

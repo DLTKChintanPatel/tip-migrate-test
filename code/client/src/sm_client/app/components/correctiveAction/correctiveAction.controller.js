@@ -1,4 +1,4 @@
-// LINT_TAG 66B6A8C68A4444834729820F72AC8DD601F227CB865403E311BFE5B164DFAFA6
+// LINT_TAG D09DD4C3FB58993FDA9DD36FD7FD05B9F53E60199D641DE2AB1D8F9A32E32CA4
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -44,7 +44,7 @@ class CorrectiveActionController extends ComponentController {
             "printRelatedAttachments": false,
             "useEmail":                false,
             "headerImage":             true,
-            "businessUnit":             this.userData.businessUnit
+            "businessUnit":            this.userData.businessUnit
         };
         this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
@@ -920,6 +920,7 @@ class CorrectiveActionController extends ComponentController {
             "caStatus":     'NA',
             "whoModified":  'NA',
             "caWhoResp":    this.userData.loginId,
+            "caDeptResp":   this.userData.deptResp,
             "caSupplier":   this.userData.restrictSupplier,
             "siteCode":     this.userData.restrictSupplierSite,
             "businessUnit": this.userData.businessUnit,

@@ -1,4 +1,4 @@
-// LINT_TAG F3D5FB0D20F17AC9833AE53B1E958723ADBB0D935A6F5E14FFCDD5B8BD18D86A
+// LINT_TAG 195D6B542C832F0019F1E132862BE4BEB9384A9AC0B260EBB98EC843B377E54B
 'use strict';
 
 class mdTaskCodeListService {
@@ -76,6 +76,11 @@ class mdTaskCodeListService {
             "dataField": 'riskAssesmentRequired',
             "caption":   lang.RISK_ASSESMENT_REQUIRED
         },
+        {
+            "alignment": 'center',
+            "dataField": 'alwScheduleStatImpactApq',
+            "caption":   lang.IMPACT_SCHEDULE_STATUS
+        }
         ];
         return columns;
     }

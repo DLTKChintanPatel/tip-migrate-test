@@ -1,4 +1,4 @@
-// LINT_TAG 68589BDCCE49BA5C46740F61D2A12A97BDCEC6867D4923402A6E926FCB9CB5C
+// LINT_TAG CA3B27614DD9652BF322E61488497B20CBE833E90C16AA7E766C29E2EC1590CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -700,8 +700,8 @@ class MaterialAllocationController extends ComponentController {
                     let message = result.message;
                     if (message == "SHOW_OVER_CONSUMPTION_AUTHORIZATION") {
                         this.openOverConsumptionAuthorizationModal();
-                    } else if (message == "MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT") {
-                        let warningMessage = this.vari[0].MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT;
+                    } else if (message == "MATERIAL_HAS_NO_INVENTORY_AVAILABLE_OR_NOT_ALLOCATED_TO_A_PROJECT_ASSOCIATED_TO_WO") {
+                        let warningMessage = this.vari[0].MATERIAL_HAS_NO_INVENTORY_AVAILABLE_OR_NOT_ALLOCATED_TO_A_PROJECT_ASSOCIATED_TO_WO;
                         this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (message.includes("The Required Quantity for this item is")) {
                         this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {

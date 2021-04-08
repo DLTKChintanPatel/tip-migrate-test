@@ -72,6 +72,38 @@
                     </div>
                 </div>
             </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].SCHEDULE_STATUS_MANAGEMENT}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].SCHEDULE_AUTOMATION}}</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" ng-change="vm.scheduleStatusChanged()" ng-disabled="vm.domain.isScreenReadOnly"
+                                ng-model="vm.domain.currentSelectedRecord.scheduleAutomation" value="M">
+                                <label> {{vm.vari[0].MANUAL}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="radio" ng-change="vm.scheduleStatusChanged()" ng-disabled="vm.domain.isScreenReadOnly"
+                                ng-model="vm.domain.currentSelectedRecord.scheduleAutomation" value="A">
+                                <label> {{vm.vari[0].AUTOMATED}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].TIME_OF_DAY_TO_RUN}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="time" id="nextRunDate" ng-model="vm.domain.currentSelectedRecord.nextRunDate" 
+                            ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.scheduleAutomation == 'M'" 
+                            style="color: rgb(153, 153, 153);" ng-change="vm.dataModified()" step="60">
+                    </div>
+                </div>
+            </fieldset>
         </div>
     </div>
 </div>

@@ -200,7 +200,7 @@
             <div class="rotate-left-180">
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled=" vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
                     </div>
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
@@ -210,7 +210,7 @@
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="!vm.allowComplete()" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || !vm.allowComplete()" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
                         <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.configurationComplete || !vm.domain.snPwadmin.allowConfigComplete || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button> -->
                     </div>
                 </div>

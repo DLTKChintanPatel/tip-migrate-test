@@ -1,4 +1,4 @@
-// LINT_TAG 80FBEAC649C31DAA6D54FC97C1834F23F82C3E4838EEA750308D898A6C7C565A
+// LINT_TAG 649A159AFE082C51FC2CADBFCAEF68D5C3E7F562E98BE24486A005C727C29C91
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -77,25 +77,27 @@ class ApqProcessingController extends AdvProductQualityController {
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
-            this.initAttachmentBars();
-            this.initUISortingOptions();
-            this.assignUILayoutDataSources(this.adminDrawerView);
-            this.assignUILayoutDataSources(this.riskAssessmentView);
-            this.assignUILayoutDataSources(this.standardView);
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
-            this.enableDisableField();
-            this.setBackgroundColorForScheduleStatus();
-            if (this.isFromUIConfig) {
-                this.apqRecord = {};
-                this.uiConfigSetup();
-            } else {
-                this.loadCustomElementsData(this.apqRecord);
-                this.loadMemoTextOfProcessingTab();
-                this.getAllAttachments();
-            }
-            if (this.isProcessingViewOnly()) {
-                this.setScreenViewOnly();
-            }
+            this.getApqTaskPlanList().then(()=>{
+                this.initAttachmentBars();
+                this.initUISortingOptions();
+                this.assignUILayoutDataSources(this.adminDrawerView);
+                this.assignUILayoutDataSources(this.riskAssessmentView);
+                this.assignUILayoutDataSources(this.standardView);
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+                this.enableDisableField();
+                this.setBackgroundColorForScheduleStatus();
+                if (this.isFromUIConfig) {
+                    this.apqRecord = {};
+                    this.uiConfigSetup();
+                } else {
+                    this.loadCustomElementsData(this.apqRecord);
+                    this.loadMemoTextOfProcessingTab();
+                    this.getAllAttachments();
+                }
+                if (this.isProcessingViewOnly()) {
+                    this.setScreenViewOnly();
+                }
+            });
         });
     }
 
@@ -327,7 +329,28 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     getScheduleStatusList() {
-        this.apqRecord.scheduleStatusList = [ 'Green', 'Yellow', 'Red' ];
+        this.apqRecord.scheduleStatusList = [
+            {
+                "id":       'Green',
+                "name":     'Green',
+                "disabled": this.domain.getApqType().scheduleAutomation == "A"
+            },
+            {
+                "id":       'Red',
+                "name":     'Red',
+                "disabled": this.domain.getApqType().scheduleAutomation == "A"
+            },
+            {
+                "id":       'Suspended',
+                "name":     'Suspended',
+                "disabled": false
+            },
+            {
+                "id":       'Yellow',
+                "name":     'Yellow',
+                "disabled": false
+            }
+        ];
     }
 
     getCategoryList() {
@@ -471,6 +494,9 @@ class ApqProcessingController extends AdvProductQualityController {
             case 'Red':
                 this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-red-background-dropdown apq-schedule-status';
                 break;
+            case 'Suspended':
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-orange-background-dropdown apq-schedule-status';
+                break;
             default:
                 this.lookUpUIElementById['scheduleStatus'].cssClass = 'apq-schedule-status';
                 break;
@@ -530,7 +556,7 @@ class ApqProcessingController extends AdvProductQualityController {
         };
         return this.apqProcessingService.getApqTaskPlanList(params)
             .then(data => {
-                return data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
             });
     }
 
@@ -549,24 +575,21 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     isValidForRiskComplete() {
-        return this.getApqTaskPlanList()
-            .then((apqTaskPlanList = []) => {
-                let valid = true;
-                let errorMessage = '';
-                if (this.isNotCompletedTaskPlanExist(apqTaskPlanList)) {
-                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
-                    this.focusId = 'riskCompleted';
-                }
-                if (!this.isNonHeaderTaskExist(apqTaskPlanList)) {
-                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
-                    this.focusId = 'riskCompleted';
-                }
-                if (!this.isNullOrEmpty(errorMessage)) {
-                    this.showErrorMessageForInvalidFields(errorMessage);
-                    valid = false;
-                }
-                return valid;
-            });
+        let valid = true;
+        let errorMessage = '';
+        if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData)) {
+            errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
+            this.focusId = 'riskCompleted';
+        }
+        if (!this.isNonHeaderTaskExist(this.domain.apqTaskPlanGridData)) {
+            errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
+            this.focusId = 'riskCompleted';
+        }
+        if (!this.isNullOrEmpty(errorMessage)) {
+            this.showErrorMessageForInvalidFields(errorMessage);
+            valid = false;
+        }
+        return valid;
     }
 
     isNotCompletedTaskPlanExist(apqTaskPlanList) {
@@ -596,7 +619,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_DUE"
+                "helpdoc_key":             "DATE_DUE"
             },
             {
                 "id":                      "apqExtension",
@@ -614,11 +637,11 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_EXTENSION"
+                "helpdoc_key":             "DATE_EXTENSION"
             },
             {
                 "id":                      "scheduleStatus",
-                "elementType":             "dropdown",
+                "elementType":             "dropdownWithDisabledOptions",
                 "displayLabelID":          "SCHEDULE_STATUS",
                 "isVisible":               true,
                 "isRequired":              false,
@@ -633,7 +656,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SCHEDULE_STATUS"
+                "helpdoc_key":             "SCHEDULE_STATUS"
             },
             {
                 "id":                      "category",
@@ -651,7 +674,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CATEGORY_CODE"
+                "helpdoc_key":             "CATEGORY_CODE"
             },
             {
                 "id":                      "whoModified",
@@ -670,7 +693,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "dateModified",
@@ -687,7 +710,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "owner",
@@ -707,7 +730,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "OWNER"
+                "helpdoc_key":             "OWNER"
             },
             {
                 "id":                      "processingComment",
@@ -728,7 +751,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
         this.riskAssessmentView = [
@@ -751,7 +774,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
             {
                 "id":                      "riskCompletedBy",
@@ -769,7 +792,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMPLETED_BY"
+                "helpdoc_key":             "COMPLETED_BY"
             },
             {
                 "id":                      "riskAssessmentLevel",
@@ -787,7 +810,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RISK_ASSESSMENT_LEVEL"
+                "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
             },
             {
                 "id":                      "dateRiskCompleted",
@@ -805,7 +828,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":             "DATE_COMPLETED"
             },
             {
                 "id":                      "riskCompleted",
@@ -822,7 +845,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RISK_ASSESSMENT_COMPLETED"
+                "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
             },
 
         ];

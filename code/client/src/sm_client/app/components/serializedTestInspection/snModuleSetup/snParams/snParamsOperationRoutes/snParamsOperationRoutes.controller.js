@@ -1,4 +1,4 @@
-// LINT_TAG 95C842208DDBF4AE33825E39C642A939CF58982A6F93AA6CF6CA23684B4CF271
+// LINT_TAG 98E5EF088EC92EB3F4AE119D9E0F3E505A3F07B5151AA74EE88BA083130A3D25
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -68,9 +68,13 @@ class SnParamsOperationRoutesController extends SnParamsController {
                 case "U":
                     this.domain.selectedListRow.dfltUnAsgnOpcde = selectedRows[0].operationCode;
                     break;
+                case "S":
+                    this.domain.selectedListRow.dfltScrapOpCode = selectedRows[0].operationCode;
+                    break;
                 default:
                     break;
             }
+            this.dataChanged();
         }
     }
 

@@ -104,6 +104,15 @@
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="alwScheduleStatImpactApq" ng-model="vm.record.alwScheduleStatImpactApq" ng-change="vm.dataModified()"
+                    dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ"}}'></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}">{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}</label>
+            </div>
+        </div>
+    </div>
 
     <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" >
             <label ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:9')" >{{TASK_INSTRUCTIONS}}</label>
