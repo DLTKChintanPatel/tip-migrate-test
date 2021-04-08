@@ -1,4 +1,4 @@
-// LINT_TAG 1E946178448422933DF3D00AEE5E7DEADC63B97638B93ADF8029EFD3097F3A4F
+// LINT_TAG 765489D2A62BC3495A95E0A8ECD0AEEAEC5450AF0DE44E5A20828625FEA33A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3920,7 +3920,7 @@ public class ShopFloorService {
             return false;
         }
 
-        return woOpStepResult1.getAlternateGrp() != null && woOpStepResult1.getAlternateGrp().equals(woOpStepResult2.getAlternateGrp());
+        return woOpStepResult1.getAlternateGrp() != null && woOpStepResult1.getAlternateGrp().equals(woOpStepResult2.getAlternateGrp()) && woOpStepResult1.getStepOrder() != woOpStepResult2.getStepOrder();
     }
 
     private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
@@ -3934,7 +3934,8 @@ public class ShopFloorService {
         }
         boolean isComplete = false;
         for(WoOpStepResultDTO woOpStepResult : woOpStepRelList) {
-            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())) {
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())
+                && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
                 isComplete = true;
                 break;
             }
