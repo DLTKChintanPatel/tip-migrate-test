@@ -1,4 +1,4 @@
-// LINT_TAG 40891602C58CF51C368EB2AFEE8D20AD903DA296DA166260BFA20C0C81C4CA26
+// LINT_TAG FFC93FE3802CA88BFCE9953906FCAD6156138CA3D2D8A4823ECED3BD75F23DDC
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -1266,6 +1266,8 @@ class inventoryController extends InventoryMasterController {
                 d.setDate((d.getDate() + this.record.shelfLife));
                 this.record.shelfLifeExpirationDate = new Date(d);
             }
+        } else {
+            this.record.lifeLimitExpDate = null;
         }
         if (this.record.lifeLimitDays) {
             if (this.record.manufactureDate) {
