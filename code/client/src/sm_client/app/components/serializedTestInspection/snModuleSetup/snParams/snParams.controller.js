@@ -1,4 +1,4 @@
-// LINT_TAG A05FB0071961F711646C0E1398C194D5FFE50053867672E24960ED68B7302BF0
+// LINT_TAG 1B8F8A595CA912B18D34416F512CB2DCA25DE87C1A5BA64A7B869DF10A60B1A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -288,7 +288,7 @@ class SnParamsController extends ComponentController {
             };
             this.dataService.updateSnSetup(params).then(data =>{
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#snParamsParentWarningModal").modal("show");
                 } else {
                     if (data.data.snSetupRecord) {

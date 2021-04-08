@@ -27,6 +27,15 @@
                         <input type="text" ng-model="vm.domain.selectedListRow.dfltUnAsgnOpcde" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess('U')" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].UNASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:2')"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal('U')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <label style="float:right" >{{ vm.vari[0].SCRAP }}</label>
+                    </div>
+                    <div class="col-md-6 has-feedback">
+                        <input type="text" ng-model="vm.domain.selectedListRow.dfltScrapOpCode" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" name="none" autocomplete="off">
+                        <span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal('S')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
             </fieldset>
 
         </div>
