@@ -1,4 +1,4 @@
-// LINT_TAG 27E85B0F9403C6394AEC92CAC32730ACC4EB028EE77A760880A2BFC2E98D7B31
+// LINT_TAG 502344F4E422552F84F9168F41A0143F853555EB31B5B385BF724F5B6E93F174
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -10,6 +10,8 @@ import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.service.ApprovalGroupService;
 import org.apache.logging.log4j.LogManager;
@@ -112,7 +114,6 @@ public class ApprovalGroupController {
         return response;
     }
     
-    @RequestMapping(value = "ac/getApprGrpRelationOverview", method = RequestMethod.PUT)
     public ApprGroupsOverviewResponseDTO getApprGroupsOverview(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsOverviewResponseDTO response = null;
         try {
@@ -143,7 +144,7 @@ public class ApprovalGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ac/checkApprForceLoginId", method = RequestMethod.PUT)
     public ApprovalGroupResponseDTO checkApprForceLoginId(@RequestBody ApprovalGroupRequestDTO req) {
         ApprovalGroupResponseDTO response = null;
@@ -154,6 +155,21 @@ public class ApprovalGroupController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprovalGroupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ac/validatePermissionToDelete", method = RequestMethod.PUT)
+    public ValidatePermissionToDeleteResponseDTO validatePermissionToDelete(@RequestBody ValidatePermissionToDeleteRequestDTO request) {
+        ValidatePermissionToDeleteResponseDTO response = new ValidatePermissionToDeleteResponseDTO();
+        try {
+            if(request.validate()) {
+                response = approvalGroupService.getApprovalGroupsForLoginId(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
