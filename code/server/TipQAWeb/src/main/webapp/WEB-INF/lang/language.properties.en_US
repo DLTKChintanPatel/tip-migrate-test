@@ -10272,3 +10272,17 @@ YOU_ARE_CHANGING_SPECIFIC_INSTRUCTIONS_THAT_CAN_BE_APPLIED_TO_ONE_OR_MORE_WORK_O
 BATCH_RECORD_LOCK_INFO_MESSAGE = The batch record is currently locked by %1% (%2%) on %3%.
 USER_NOT_ALLOWED_TO_DELETE_CRITERIA = Warning. You do not belong to the Approval Group %1% that is authorized to delete Criteria
 USER_NOT_ALLOWED_TO_DELETE_MFG_PLAN = Warning. You do not belong to the Approval Group %1% that is authorized to delete a Manufacturing Plan
+DELIVERY_PIECES_%_ONTIME=Delivery Pieces % on Time
+DELIVERY_PIECES_%_EARLY=Delivery Pieces % Early
+DELIVERY_PIECES_%_LATE=Delivery Pieces % Late
+DELIVERY_LOTS_%_ONTIME=Delivery Lots % on Time
+DELIVERY_LOTS_%_EARLY=Delivery Lots % Early
+DELIVERY_LOTS_%_LATE=Delivery Lots % Late
+QUALITY_PIECES_%_ACCEPTED=Quality Pieces % Accepted
+QUALITY_LOTS_%_ACCEPTED=Quality Lots % Accepted
+PO_DELIVERY_PIECES_%_ONTIME=Po Delivery Pieces % on Time
+PO_DELIVERY_PIECES_%_EARLY=Po Delivery Pieces % Early
+PO_DELIVERY_PIECES_%_LATE=Po Delivery Pieces % Late
+PO_DELIVERY_PIECES_%_OUTSTANDING=Po Delivery Pieces % Outstanding
+CA_RATING=CA Rating
+NC_RATING=NC Rating
