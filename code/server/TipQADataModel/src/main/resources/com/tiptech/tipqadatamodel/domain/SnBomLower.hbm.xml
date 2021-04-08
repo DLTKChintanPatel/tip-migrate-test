@@ -165,7 +165,7 @@
       </column>
     </property>
     <property name="llComponentRelease" type="string">
-      <column length="1" name="LL_COMPONENT_RELEASE" not-null="true" default = "'T'">
+      <column length="1" name="LL_COMPONENT_RELEASE" not-null="true" default = "'F'">
         <comment>Component Release flag to denote that the component has been released. Default is 'T'.</comment>
       </column>
     </property>

@@ -1,7 +1,6 @@
-// LINT_TAG A6FFCD786D311E7380586698D55F86780A90DA28A9A094AF640910FA630CB060
+// LINT_TAG F0DECC1E7C42D7181CE7FD32CFDF8588DC7ADD18731D57168708538B798A1397
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -30,7 +29,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -69,9 +67,6 @@ public class WorkOrderDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-
-    @Autowired
-    private GSetupDAO gSetupDao;
 
     public GWorkOrders getGWorkOrder(Session session, String workOrder, String businessUnit) {
         Criteria cr = session.createCriteria(GWorkOrders.class);
@@ -1684,11 +1679,10 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard) {
         StringBuilder sb = new StringBuilder(2048);
-        Session session = sessionFactory.getCurrentSession();
-        sb.append("SELECT DISTINCT  ");
-        GSetup gSetup = gSetupDao.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
-            sb.append("TOP(:maxRecordCount) ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("SELECT DISTINCT  ");
+        }else{
+            sb.append("SELECT DISTINCT TOP(1000) ");
         }
         sb.append("G_WORK_ORDERS.WORK_ORDER, \n ");
         sb.append("G_WORK_ORDERS.PART_NUMBER, \n ");
@@ -2021,8 +2015,8 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" AND G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY = :hostWorkOrderPriority ");
         }
 
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sb.append("AND ROWNUM <= :maxRecordCount \n ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("AND ROWNUM <= 1000 \n ");
         }
 
         if ( !isNullorEmpty( req.getGroupNumber() ) ) {
@@ -2044,13 +2038,11 @@ public class WorkOrderDAO extends BaseDAO {
         
         logger.debug( sb.toString() );
         //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
-        if(gSetup.getMaxRecordCount() > 0 ) {
-            query.setParameter("maxRecordCount", gSetup.getMaxRecordCount());
-        }
         if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0){
             query.setParameterList("workOrderStatus", req.getWorkOrderStatus());
         }
@@ -2299,11 +2291,10 @@ public class WorkOrderDAO extends BaseDAO {
     
     public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, String mrpRouteRev, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(2048);
-        Session session = sessionFactory.getCurrentSession();
-        sb.append("SELECT  ");
-        GSetup gSetup = gSetupDao.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
-            sb.append("TOP(:maxRecordCount) ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("SELECT  ");
+        }else{
+            sb.append("SELECT  TOP(1000) ");
         }
         sb.append("G_MANUFACTURING_PLAN.PLAN_NUMBER, \n ");
         sb.append("G_MANUFACTURING_PLAN.PLAN_REVISION, \n ");
@@ -2330,20 +2321,18 @@ public class WorkOrderDAO extends BaseDAO {
         } else {
             sb.append("        AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV IS NULL ");
         }
-
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sb.append("AND ROWNUM <= :maxRecordCount \n ");
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("AND ROWNUM <= 1000 \n ");
         }
         sb.append("ORDER BY G_MANUFACTURING_PLAN.PLAN_REVISION DESC \n");
         
         logger.debug( sb.toString() );
-
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
-        if(gSetup.getMaxRecordCount() > 0 ) {
-            query.setParameter("maxRecordCount", gSetup.getMaxRecordCount());
-        }
         query.setParameter("rStatus", "A");
         //query.setParameter("businessUnit", req.getBusinessUnit());
         if (!isNullorEmpty(partNumber)) {
@@ -3019,11 +3008,10 @@ public class WorkOrderDAO extends BaseDAO {
     
     public String ProjectLoginID (String project, String loginId, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
-        Session session = sessionFactory.getCurrentSession();
-        sb.append("SELECT  ");
-        GSetup gSetup = gSetupDao.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
-            sb.append("TOP(:maxRecordCount) ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("SELECT  ");
+        }else{
+            sb.append("SELECT  TOP(1000) ");
         }
         sb.append("GD_PROJECT_TO_LOGIN.PROJECT, \n ");
         sb.append("GD_PROJECT_TO_LOGIN.LOGINID \n ");
@@ -3031,19 +3019,17 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("WHERE GD_PROJECT_TO_LOGIN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("      AND GD_PROJECT_TO_LOGIN.PROJECT = :project \n");
         sb.append("      AND GD_PROJECT_TO_LOGIN.LOGINID = :loginId \n");
-
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sb.append("AND ROWNUM <= :maxRecordCount \n ");
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("AND ROWNUM <= 1000 \n ");
         }
         
         logger.debug(sb.toString());
-
+        
+        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
-        if(gSetup.getMaxRecordCount() > 0 ) {
-            query.setParameter("maxRecordCount", gSetup.getMaxRecordCount());
-        }
         query.setParameter("project", project);
         query.setParameter("loginId", loginId);
         

@@ -1,4 +1,4 @@
-// LINT_TAG 6B80D412629903122E44F739B9E14C01436C94811B91516990F0A30F51A6AC6C
+// LINT_TAG E0DAAF133E1423897E42C5907CDD90E4002D3764C3FD15A95A0177E4BA3A0933
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,9 +25,6 @@ public class SpCaDemerit implements Cloneable{
     private BigDecimal taskPlanLateAction = BigDecimal.ZERO;
     private BigDecimal lateResponse = BigDecimal.ZERO;
     private BigDecimal result = BigDecimal.ZERO;
-    private BigDecimal pointModCA = BigDecimal.ZERO;
-    private BigDecimal pointModLateAction = BigDecimal.ZERO;
-    private BigDecimal pointModLateResponse = BigDecimal.ZERO;
 
     public BigDecimal getQtyTotal() {
         return qtyTotal;
@@ -63,30 +60,6 @@ public class SpCaDemerit implements Cloneable{
 
     public BigDecimal getResult() {
         return result;
-    }
-
-    public BigDecimal getPointModCA() {
-        return pointModCA;
-    }
-
-    public void setPointModCA(BigDecimal pointModCA) {
-        this.pointModCA = pointModCA;
-    }
-
-    public BigDecimal getPointModLateAction() {
-        return pointModLateAction;
-    }
-
-    public void setPointModLateAction(BigDecimal pointModLateAction) {
-        this.pointModLateAction = pointModLateAction;
-    }
-
-    public BigDecimal getPointModLateResponse() {
-        return pointModLateResponse;
-    }
-
-    public void setPointModLateResponse(BigDecimal pointModLateResponse) {
-        this.pointModLateResponse = pointModLateResponse;
     }
 
     public void setResult(BigDecimal result) {
@@ -125,11 +98,8 @@ public class SpCaDemerit implements Cloneable{
     }
 
     public void calculate(BigDecimal pointModCA, BigDecimal pointModLateAction, BigDecimal pointModLateResponse) {
-        this.pointModCA = pointModCA;
-        this.pointModLateAction = pointModLateAction;
-        this.pointModLateResponse = pointModLateResponse;
         this.result = SpCaDemerit.calculate(this.qtyTotal, this.lateAction, this.taskPlanLateAction, this.lateResponse,
-                this.pointModCA, this.pointModLateAction, this.pointModLateResponse);
+                pointModCA, pointModLateAction, pointModLateResponse);
     }
     
     @Override

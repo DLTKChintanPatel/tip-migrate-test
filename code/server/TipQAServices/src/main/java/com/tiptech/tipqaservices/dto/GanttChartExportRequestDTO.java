@@ -1,4 +1,4 @@
-// LINT_TAG FE9C7AAC8A02F01547E93C7F7F6EBB26E27588625D880E63F6FD9FF283A9F055
+// LINT_TAG B1A5F8F9A8E37272E67A7ED344D2B4134852FA60EE03882F5FDAFB560FC9D7D4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -17,6 +17,11 @@ public class GanttChartExportRequestDTO extends BaseRequestDTO {
 
     public void setGanttChartTaskData(List<GanttChartDataDTO> ganttChartTaskData) {
         this.ganttChartTaskData = ganttChartTaskData;
+    }
+
+    public List<GanttChartDataDTO> getGanttChartTaskDataWithoutNull() {
+        this.ganttChartTaskData.forEach(task -> task.handleNullValeusInTaskData());
+        return this.ganttChartTaskData;
     }
 
     public List<LabelValuePairDTO> getHeaderFields() {
