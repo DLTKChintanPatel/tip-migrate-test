@@ -1,4 +1,4 @@
-// LINT_TAG C6A480D13BDF7084DD5BB5501148CD6756DC4F88B6D865057033CDA423DFB7F9
+// LINT_TAG 8499B7D4FE82E835C37DC2FF1814E796AC41EBC9268945345771076B6EC17A5E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1259,7 +1259,7 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    public ApqTaskPlanListResponseDTO saveApqTaskPlans(ApqTaskPlanSaveRequestDTO req) {
+    public ApqTaskPlanListResponseDTO saveApqTaskPlans(ApqTaskPlanSaveRequestDTO req) throws Exception {
         ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(req.getApqsn(), req.getRecordBusinessUnit());
         List<String> businessUnitList = new ArrayList<>();
@@ -1510,7 +1510,12 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     public ApqTaskPlan prepareTaskPlanBeforeSaving(ApqTaskPlan taskPlan, String loginId, Date currentDate,
-                                                    ApqRecord apqRecord, ApqTypeHist apqType) {
+                                                   ApqRecord apqRecord, ApqTypeHist apqType) throws Exception {
+        return prepareTaskPlanBeforeSaving(null, taskPlan, loginId, currentDate, apqRecord, apqType);
+    }
+
+    public ApqTaskPlan prepareTaskPlanBeforeSaving(Session session, ApqTaskPlan taskPlan, String loginId, Date currentDate,
+                                                    ApqRecord apqRecord, ApqTypeHist apqType) throws Exception {
 
         taskPlan.setRevision(taskPlan.getRevision() + 1);
         taskPlan.setWhoModified(loginId);
@@ -1518,8 +1523,13 @@ public class AdvProductQualityService extends BaseDAO {
 
         // Send email on assignedTo
         if (!isNull(apqRecord) && "T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlan.getAssignTo())) {
-            notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(),
-                    "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
+            if (isNull(session)) {
+                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(),
+                        "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
+            } else {
+                notificationTemplateService.writeEmailRecordForApq(session, apqRecord, apqType.getNotifiTempltTaskCompleted(),
+                        "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
+            }
         }
         return taskPlan;
     }

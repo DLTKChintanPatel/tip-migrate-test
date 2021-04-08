@@ -1,4 +1,4 @@
-// LINT_TAG A9609A394D5D9D0540AE8DE7345AE4C9006D0C29F9BFE64308268A3A3392BE61
+// LINT_TAG 77C8DD6BE5282EB0DC844BAE185337C8C4BE1B4E04756404D421459FE4B124BA
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -69,10 +69,14 @@ public class ApqTaskPlanDAO extends BaseDAO {
     }
 
     public List<ApqTaskPlan> getApqTaskPlanListByApqsn(String businessUnit, Long apqsn) {
+        return getApqTaskPlanListByApqsn(null, businessUnit, apqsn);
+    }
+
+    public List<ApqTaskPlan> getApqTaskPlanListByApqsn(Session session, String businessUnit, Long apqsn) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
-        return queryList(ApqTaskPlan.class, conditions);
+        return session != null ? queryList(ApqTaskPlan.class, conditions, session) : queryList(ApqTaskPlan.class, conditions);
     }
 
     public void saveOrUpdateApqTaskPlanList(List<ApqTaskPlan> apqTaskPlanList) {

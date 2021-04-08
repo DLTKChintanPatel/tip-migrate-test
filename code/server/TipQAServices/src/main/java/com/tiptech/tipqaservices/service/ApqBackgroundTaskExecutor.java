@@ -1,6 +1,7 @@
-// LINT_TAG 5B1818DD72D589E1CC5EC339A7BD0AB90D694F0E16CCF94D20E64FCB80CAA3D8
+// LINT_TAG 9C94CE9E8FB220B5BA08CF67575D3B2D2BE3F9153B4DF83FC7EA45F5A3E54603
 package com.tiptech.tipqaservices.service;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Date;
 import java.util.List;
@@ -13,9 +14,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
-import org.apache.commons.collections.map.HashedMap;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -52,84 +55,93 @@ public class ApqBackgroundTaskExecutor implements Runnable {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private SessionFactory sessionFactory;
+
     @Override
     @Scheduled(fixedDelay = 60000)
     public void run() {
         logger.log(Level.DEBUG, "ApqBackgroundTaskExecutor Running");
         try {
             Date now = dateUtils.getCurrentDBDate();
-            Map<String, ApqTypeHist> apqTypeHistMap = new HashedMap();
+            Map<String, Boolean> apqTypeHistMap = new HashMap<>();
             List<ApqRecord> apqRecordList = advProductQualityDAO.getApqRecordsForScheduleStatusUpdate(now);
 
             if (!isNull(apqRecordList) && !apqRecordList.isEmpty()) {
-                List<ApqRecord> apqRecordsToSave = new ArrayList<>();
                 for (ApqRecord apqRecord : apqRecordList) {
-                    String key = getApqTypeHistMapKey(apqRecord);
-                    if (apqTypeHistMap.get(key) == null) {
-                        ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), Arrays.asList(apqRecord.getBusinessUnit()));
-                        apqTypeHistMap.put(key, apqTypeHist);
-                    }
-
-                    List<ApqTaskPlan> apqTaskPlanList = apqTaskPlanDAO.getApqTaskPlanListByApqsn(apqRecord.getBusinessUnit(), apqRecord.getApqsn());
-                    if (!isNull(apqTaskPlanList) && !apqTaskPlanList.isEmpty()) {
-                        sortApqTaskPlanList(apqTaskPlanList);
-                        ApqTaskPlan headerPlan = null;
-                        List<ApqTaskPlan> taskPlansToSave = new ArrayList<>();
-                        List<ApqTaskPlanDTO> listToGetProcessingStatus = new ArrayList<>();
-                        StringBuilder headerPlanStatus = new StringBuilder();
-
-                        for (ApqTaskPlan apqTaskPlan : apqTaskPlanList) {
-                            ApqTaskPlanDTO apqTaskPlanDTO = new ApqTaskPlanDTO();
-                            BeanUtils.copyProperties(apqTaskPlan, apqTaskPlanDTO);
-                            advProductQualityService.evaluateScheduleStatus(apqTaskPlanDTO, headerPlanStatus);
-                            listToGetProcessingStatus.add(apqTaskPlanDTO);
-
-                            if ("T".equals(apqTaskPlan.getIsHeader())) {
-                                if (!isNull(headerPlan) && !headerPlanStatus.toString().equals(headerPlan.getScheduleStatus())) {
-                                    headerPlan.setScheduleStatus(headerPlanStatus.toString());
-                                    taskPlansToSave.add(advProductQualityService.prepareTaskPlanBeforeSaving(headerPlan,
-                                            EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), now, null, null));
-                                }
-                                headerPlan = apqTaskPlan;
-                                headerPlanStatus.setLength(0);
-                            } else if (!isNull(apqTaskPlan.getScheduleStatus())
-                                        && !apqTaskPlan.getScheduleStatus().equals(apqTaskPlanDTO.getScheduleStatus())) {
-                                BeanUtils.copyProperties(apqTaskPlanDTO, apqTaskPlan);
-                                taskPlansToSave.add(advProductQualityService.prepareTaskPlanBeforeSaving(apqTaskPlan,
-                                        EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), now, null, null));
-                            }
+                    Transaction tx = null;
+                    Session session = sessionFactory.openSession();
+                    try {
+                        tx = session.beginTransaction();
+                        processApqRecordTaskPlans(session, apqRecord, now, apqTypeHistMap);
+                        tx.commit();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        if (tx != null) {
+                            tx.rollback();
                         }
-
-                        if (!isNull(headerPlan) && !headerPlanStatus.toString().equals(headerPlan.getScheduleStatus())) {
-                            headerPlan.setScheduleStatus(headerPlanStatus.toString());
-                            taskPlansToSave.add(advProductQualityService.prepareTaskPlanBeforeSaving(headerPlan,
-                                    EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), now, null, null));
-                        }
-
-                        String processingStatus = advProductQualityService.getApqProcessingScheduleStatusFromTaskPlans(listToGetProcessingStatus);
-                        if (!StringHelper.isNullorEmpty(processingStatus) && !processingStatus.equals(apqRecord.getScheduleStatus())) {
-                            apqRecord.setScheduleStatus(processingStatus);
-                            apqRecordsToSave.add(advProductQualityService.prepareApqRecordForSaving(apqRecord, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), now));
-                        }
-
-                        apqTaskPlanDAO.saveOrUpdateApqTaskPlanList(taskPlansToSave);
+                    } finally {
+                        session.close();
                     }
                 }
-
-                List<ApqTypeHist> apqTypeHistList = new ArrayList<>();
-                for (ApqTypeHist apqTypeHist : apqTypeHistMap.values()) {
-                    apqTypeHist.setNextRunDate(DateUtils.addDay(apqTypeHist.getNextRunDate(), 1));
-                    apqTypeHistList.add(apqTypeHist);
-                }
-
-                apqTypeDAO.saveOrUpdateObjects(apqTypeHistList);
-                advProductQualityDAO.updateApqRecordList(apqRecordsToSave);
             }
 
             logger.log(Level.DEBUG, "ApqBackgroundTaskExecutor Stopped");
 
         } catch (Exception e) {
             logger.error("ApqBackgroundTaskExecutor Exception: " + e.getMessage(), e);
+        }
+    }
+
+    private void processApqRecordTaskPlans(Session session, ApqRecord apqRecord, Date currentDate, Map<String, Boolean> apqTypeHistMap) throws Exception {
+        List<ApqTaskPlan> apqTaskPlanList = apqTaskPlanDAO.getApqTaskPlanListByApqsn(session, apqRecord.getBusinessUnit(), apqRecord.getApqsn());
+        if (!isNull(apqTaskPlanList) && !apqTaskPlanList.isEmpty()) {
+            sortApqTaskPlanList(apqTaskPlanList);
+            ApqTaskPlan headerPlan = null;
+            List<ApqTaskPlanDTO> listToGetProcessingStatus = new ArrayList<>();
+            StringBuilder headerPlanStatus = new StringBuilder();
+
+            for (ApqTaskPlan apqTaskPlan : apqTaskPlanList) {
+                ApqTaskPlanDTO apqTaskPlanDTO = new ApqTaskPlanDTO();
+                BeanUtils.copyProperties(apqTaskPlan, apqTaskPlanDTO);
+                advProductQualityService.evaluateScheduleStatus(apqTaskPlanDTO, headerPlanStatus);
+                listToGetProcessingStatus.add(apqTaskPlanDTO);
+
+                if ("T".equals(apqTaskPlan.getIsHeader())) {
+                    if (!isNull(headerPlan) && !headerPlanStatus.toString().equals(headerPlan.getScheduleStatus())) {
+                        headerPlan.setScheduleStatus(headerPlanStatus.toString());
+                        apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.prepareTaskPlanBeforeSaving(session, headerPlan,
+                                EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate, null, null));
+                    }
+                    headerPlan = apqTaskPlan;
+                    headerPlanStatus.setLength(0);
+                } else if (!isNull(apqTaskPlan.getScheduleStatus())
+                        && !apqTaskPlan.getScheduleStatus().equals(apqTaskPlanDTO.getScheduleStatus())) {
+                    BeanUtils.copyProperties(apqTaskPlanDTO, apqTaskPlan);
+                    apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.prepareTaskPlanBeforeSaving(session, apqTaskPlan,
+                            EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate, null, null));
+                }
+            }
+
+            if (!isNull(headerPlan) && !headerPlanStatus.toString().equals(headerPlan.getScheduleStatus())) {
+                headerPlan.setScheduleStatus(headerPlanStatus.toString());
+                apqTaskPlanDAO.saveOrUpdateApqTaskPlan(session, advProductQualityService.prepareTaskPlanBeforeSaving(session, headerPlan,
+                        EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate, null, null));
+            }
+
+            String processingStatus = advProductQualityService.getApqProcessingScheduleStatusFromTaskPlans(listToGetProcessingStatus);
+            if (!StringHelper.isNullorEmpty(processingStatus) && !processingStatus.equals(apqRecord.getScheduleStatus())) {
+                apqRecord.setScheduleStatus(processingStatus);
+                session.save(advProductQualityService.prepareApqRecordForSaving(apqRecord, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate));
+            }
+        }
+
+        String key = getApqTypeHistMapKey(apqRecord);
+        if (apqTypeHistMap.get(key) == null) {
+            ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(session, apqRecord.getApqType(), apqRecord.getTypeRev(), Arrays.asList(apqRecord.getBusinessUnit()));
+            apqTypeHist.setNextRunDate(DateUtils.addDay(apqTypeHist.getNextRunDate(), 1));
+            session.save(apqTypeHist);
+            apqTypeHistMap.put(key, true);
         }
     }
 

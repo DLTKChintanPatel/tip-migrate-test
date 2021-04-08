@@ -1,4 +1,4 @@
-// LINT_TAG AAB5FA8A8ADF453294064AB1B3FDD5C0F4734F7C768C91B9282502ED80E12C65
+// LINT_TAG D8FDA0D6D9871B4CDF0E98DDBE3AE1457F00351E69C2FD1BC7A0915B3E4481CA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -801,6 +801,7 @@ public class AdvProductQualityDAO extends BaseDAO {
         sql.append(" LEFT JOIN APQ_TYPE_HIST ath ON \n");
         sql.append(" 	ath.TYPE = ar.APQ_TYPE \n");
         sql.append(" 	AND ath.TYPE_REV = ar.TYPE_REV \n");
+        sql.append(" 	AND ath.BUSINESS_UNIT = ar.BUSINESS_UNIT \n");
         sql.append(" WHERE \n");
         sql.append(" 	ath.SCHEDULE_AUTOMATION = 'A' \n");
         sql.append(" 	AND ath.NEXT_RUN_DATE <= :date \n");
@@ -811,6 +812,11 @@ public class AdvProductQualityDAO extends BaseDAO {
         query.addEntity(ApqRecord.class);
         query.setParameter("date", date);
         List<ApqRecord> apqRecordList = query.list();
+        if (!isNull(apqRecordList)) {
+            for (ApqRecord apqRecord : apqRecordList) {
+                session.detach(apqRecord);
+            }
+        }
         return apqRecordList;
     }
 
