@@ -1,4 +1,4 @@
-// LINT_TAG 747FFEF6B48C9F5493B520806BDF9099A9B93EC508BF5C48B65A0755E5AC4871
+// LINT_TAG 2C70975C873B5848112A711F0EE55809739D42E42DD6CC4769E3CCA3C4D180D8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -233,71 +233,70 @@ class RiCommonCriteriaController extends ComponentController {
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element( "#riCommCriteriaYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord;
+        this.processingSpecificOrCommonCriteriaDelete(this, null, this.domain.riSetup.reqCritApproval,
+            this.domain.riSetup.approvalGroup, this.deleteRecord);
     }
 
-    deleteRecord() {
-        this.saveDataToDb(true);
+    deleteRecord(scope) {
+        scope.saveDataToDb(true, false, false, scope);
     }
 
-    saveDataToDb(isDeleting, isReactivating, useHistory) {
+    saveDataToDb(isDeleting, isReactivating, useHistory, self = this) {
         $log.info("saveDataToDb");
         let params = {
-            "critRecord":        this.domain.selectedListRow,
-            "requiredToolsList": this.domain.requiredToolsList,
-            "businessUnit":      this.userData.businessUnit,
-            "isCreating":        ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
-            "isUpdating":        !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
+            "critRecord":        self.domain.selectedListRow,
+            "requiredToolsList": self.domain.requiredToolsList,
+            "businessUnit":      self.userData.businessUnit,
+            "isCreating":        ( self.domain.selectedListRow.riCommCritPk != 0 && self.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
+            "isUpdating":        !isDeleting && self.domain.selectedListRow.riCommCritPk > 0 ? true : false,
             "isDeleting":        isDeleting ? true : false,
             "isReactivating":    isReactivating ? true : false,
             "useHistory":        useHistory ? true : false,
-            "customElement":     this.domain.customDataEdited ? this.domain.segmentRecord : null
+            "customElement":     self.domain.customDataEdited ? self.domain.segmentRecord : null
         };
-        return this.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
+        return self.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
                 if ( data.data.message == "ACTIVE_RI_COMM_CRIT_EXIST" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
+                    self.warningMessage = self.vari[0][data.data.message];
                     angular.element("#riCommCriteriaParentWarningModal").modal("show");
                 } else if (data.data.message == "DEACTIVE_RI_COMM_CRIT_EXIST") {
-                    this.warningMessage = this.vari[0][data.data.message];
+                    self.warningMessage = self.vari[0][data.data.message];
                     angular.element("#reactivateRiCommCriteriaParentWarningModal").modal("show");
                 } else if (data.data.message == "RI_COMMON_CRIT_NOT_FOUND") {
-                    this.warningMessage = this.vari[0][data.data.message];
+                    self.warningMessage = self.vari[0][data.data.message];
                     angular.element("#riCommCriteriaParentWarningModal").modal("show");
                 } else {
-                    this.warningMessage = data.data.message;
+                    self.warningMessage = data.data.message;
                     angular.element("#riCommCriteriaParentWarningModal").modal("show");
                 }
             } else {
-                this.fixDecimalPrecision(data.data.critRecord);
+                self.fixDecimalPrecision(data.data.critRecord);
                 if (params.isUpdating) {
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    self.domain.currentGridResults[self.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else if (params.isCreating) {
-                    this.domain.criteriaGridData.push( data.data.critRecord );
-                    this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                    self.domain.criteriaGridData.push( data.data.critRecord );
+                    self.domain.currentCritRecordIndex = self.domain.criteriaGridData.length - 1;
                 } else if (params.isDeleting) {
-                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                    if ( self.domain.criteriaGridData && self.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = self.domain.criteriaGridData.indexOf( self.domain.selectedListRow );
                         if ( rowIndex > -1 ) {
-                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                            self.domain.criteriaGridData.splice( rowIndex, 1 );
                         }
                     }
-                    if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
-                        let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+                    if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0) {
+                        let rowIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
                         if (rowIndex > -1) {
-                            this.domain.currentGridResults.splice(rowIndex, 1);
+                            self.domain.currentGridResults.splice(rowIndex, 1);
                         }
                     }
-                    this.domain.selectedListRow = null;
-                    this.domain.originalRecord = null;
-                    this.$state.go("app.ricommoncriteria.ricommoncriterialist", {}, { "reload": 'app.ricommoncriteria.ricommoncriterialist' });
+                    self.domain.selectedListRow = null;
+                    self.domain.originalRecord = null;
+                    self.$state.go("app.ricommoncriteria.ricommoncriterialist", {}, { "reload": 'app.ricommoncriteria.ricommoncriterialist' });
                     return;
                 }
 
-                this.setRecord( data.data.critRecord, this.Scope );
+                self.setRecord( data.data.critRecord, self.Scope );
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 329C96546260BF9D4376B650056872640922FB62D132D9571EC386CD2933A7C7
+// LINT_TAG F015261B285D40A6CECAEEC1E2E304A9E62DECCB2F09EB99B43452084E4E0BAC
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -400,11 +400,11 @@ class WorkInstructionController extends ComponentController {
         header.businessUnit = this.userData.businessUnit;
         if (type == "routing") {
             this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting).then(() =>{
-                this.navigateToOpStepTab();
+                this.navigateToSpecificInstructionTab();
             });
         } else {
             this.getWoStepRelation(this.domain.workInstructions.selectedWo).then(() =>{
-                this.navigateToOpStepTab();
+                this.navigateToSpecificInstructionTab();
             });
         }
 

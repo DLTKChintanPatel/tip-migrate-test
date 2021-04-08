@@ -63,12 +63,24 @@
                     </div>
                     <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].ON_TIME}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime" name="onTimePieces" name="onTimePieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ON_TIME, 'On_Time', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:5')">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime" name="onTimePieces" name="onTimePieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ON_TIME, 'On_Time', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:5')">
+                            <span ng-click="vm.showRatingCalculation('DELIVERY_PIECES_%_ONTIME', vm.domain.riDelivery.deliveryPieces.resultOnTime)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime" name="onTimeLots" name="onTimeLots" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ON_TIME, 'On_Time', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:6')">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime" name="onTimeLots" name="onTimeLots" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ON_TIME, 'On_Time', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:6')">
+                            <span ng-click="vm.showRatingCalculation('DELIVERY_LOTS_%_ONTIME', vm.domain.riDelivery.deliveryLots.resultOnTime)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-sm-12" style="padding: 2px;">
@@ -83,12 +95,24 @@
                     </div>
                     <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].EARLY}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultEarly" name="percentEarlyPieces" name="percentEarlyPieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:9')">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultEarly" name="percentEarlyPieces" name="percentEarlyPieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:9')">
+                            <span ng-click="vm.showRatingCalculation('DELIVERY_PIECES_%_EARLY', vm.domain.riDelivery.deliveryPieces.resultEarly)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentEarlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultEarly" name="percentEarlyLots" name="percentEarlyLots" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:10')">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentEarlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultEarly" name="percentEarlyLots" name="percentEarlyLots" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:10')">
+                            <span ng-click="vm.showRatingCalculation('DELIVERY_LOTS_%_EARLY', vm.domain.riDelivery.deliveryLots.resultEarly)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-sm-12" style="padding: 2px;">
@@ -103,20 +127,38 @@
                     </div>
                     <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].LATE}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultLate" name="percentLatePieces" name="percentLatePieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:13')">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultLate" name="percentLatePieces" name="percentLatePieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:13')">
+                            <span ng-click="vm.showRatingCalculation('DELIVERY_PIECES_%_LATE', vm.domain.riDelivery.deliveryPieces.resultLate)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate" name="percentLateLots" name="percentLateLots" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:14')">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate" name="percentLateLots" name="percentLateLots" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LATE, 'Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:14')">
+                            <span ng-click="vm.showRatingCalculation('DELIVERY_LOTS_%_LATE', vm.domain.riDelivery.deliveryLots.resultLate)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <hr class="sqm-hr">
                     <div class="col-sm-12">
                         <div class="col-sm-2"></div>
                         <div class="col-sm-4"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
                         <div class="col-sm-4">
-                            <input type="text" size="8" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result" name="riDeliveryRating"
-                            name="riDeliveryRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:15')" >
+                            <span>
+                                <input type="text" size="8" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result" name="riDeliveryRating"
+                                name="riDeliveryRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:15')" >
+                                <span ng-click="vm.showRatingCalculation('RI_DELIVERY_RATING', vm.domain.riDelivery.result)"
+                                    style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                    <i class="glyphicon glyphicon-info-sign" />
+                                 </span>
+                             </span>
                         </div>
                         
                     </div>

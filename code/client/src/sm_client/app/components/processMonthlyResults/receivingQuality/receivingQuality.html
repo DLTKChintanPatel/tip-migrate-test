@@ -70,17 +70,35 @@
                 <div class="col-sm-12">
                     <div class="col-sm-4"><label  style="float:right">% {{vm.vari[0].ACCEPTED}}</label></div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentAcceptedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.result" name="percentAcceptedPieces" name="percentAcceptedPieces" autocomplete="off"
-                        ng-focus="vm.helpModalListener('%' + vm.vari[0].PIECES_ACCEPTED, 'Pieces_Percentage_Acceptable', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:8')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentAcceptedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.result" name="percentAcceptedPieces" name="percentAcceptedPieces" autocomplete="off"
+                            ng-focus="vm.helpModalListener('%' + vm.vari[0].PIECES_ACCEPTED, 'Pieces_Percentage_Acceptable', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:8')" >
+                            <span ng-click="vm.showRatingCalculation('QUALITY_PIECES_%_ACCEPTED', vm.domain.riQuality.qualityPieces.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentAcceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.result" name="percentAcceptedLots" name="percentAcceptedLots" autocomplete="off"
-                        ng-focus="vm.helpModalListener('%' + vm.vari[0].LOTS_ACCEPTED, 'LOTS_PERCENTAGE_ACCEPTABLE', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:9')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentAcceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.result" name="percentAcceptedLots" name="percentAcceptedLots" autocomplete="off"
+                            ng-focus="vm.helpModalListener('%' + vm.vari[0].LOTS_ACCEPTED, 'LOTS_PERCENTAGE_ACCEPTABLE', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:9')" >
+                            <span ng-click="vm.showRatingCalculation('QUALITY_LOTS_%_ACCEPTED', vm.domain.riQuality.qualityLots.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                     <div class="col-sm-8"><label style="float:right">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="riQualityRating" readonly ng-model="vm.domain.riQuality.result" name="riQualityRating" name="riQualityRating" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:10')" >
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="riQualityRating" readonly ng-model="vm.domain.riQuality.result" name="riQualityRating" name="riQualityRating" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:10')" >
+                            <span ng-click="vm.showRatingCalculation('RI_QUALITY_RATING', vm.domain.riQuality.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign" />
+                             </span>
+                         </span>
                     </div>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>

@@ -150,6 +150,12 @@ class MassUpdateWorkOrderController {
             if (e.data.updated == true) {
                 e.cancel = true;
             }
+            let select = this.upperGridData.filter(r => r.selected == true);
+            let deselect = this.upperGridData.filter(r => r.selected != true);
+            if (e.component.getSelectedRowsData().length != select) {
+                e.component.selectRows(select);
+                e.component.deselectRows(deselect);
+            }
         };
 
         gridConfig.onRowClick = (e) => {

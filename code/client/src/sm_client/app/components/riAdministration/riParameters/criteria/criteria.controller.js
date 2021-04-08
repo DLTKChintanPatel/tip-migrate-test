@@ -1,4 +1,4 @@
-// LINT_TAG AF5518FA1CF3DA034D3E060D3AA0DDF501BE2604DBC5927AA93B10573A544A5B
+// LINT_TAG D62EE4F4AF11AE17EA3B9471CC1408CE875CF94252687626C12E582FF2334DB8
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -70,7 +70,10 @@ class CriteriaController extends RiParametersController {
     }
 
     approvalGroupFindFormGridClickOK(data) {
-        this.domain.currentSelectedRevision.approvalGroup = data.apprGrp;
+        if (data) {
+            this.domain.currentSelectedRevision.approvalGroup = data.apprGrp;
+            this.valueChanged();
+        }
     }
 }
 

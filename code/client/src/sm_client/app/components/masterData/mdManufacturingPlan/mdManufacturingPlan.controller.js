@@ -1,4 +1,4 @@
-// LINT_TAG 884C050A106CE07019BAFB9D4414153F49C8EBDAF33AE68D57F2E4D48B774D1F
+// LINT_TAG 36DA652EB33FA561B42E34C4975772E17442E6B427C2A9CA482F414D53851AB0
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -229,11 +229,40 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteOrReactivateManufacturingPlan('I');
+        let params = {
+            "planningApprovalType": this.domain.currentSelectedRecord.planningApprovalType,
+            "businessUnit":         this.userData.businessUnit,
+        };
+
+        let self = this;
+        let planningApprovalRelationList = [];
+        this.mdManufacturingPlanService.getApprovalGroupRelationList(params).then(data => {
+            if (data.gplanApprTypeApprGrpList) {
+                planningApprovalRelationList = data.gplanApprTypeApprGrpList.map(relation => relation.approvalGroup);
             }
+            let validateDeleteParams = {
+                "loginId":                      this.userData.loginId,
+                "businessUnit":                 this.userData.businessUnit,
+                "planningApprovalRelationList": planningApprovalRelationList
+            };
+            this.mdManufacturingPlanService.validatePermissionToDelete(validateDeleteParams).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.isValid === true) {
+                    let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+                    this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                self.deleteOrReactivateManufacturingPlan('I');
+                            }
+                        });
+                } else {
+                    let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_MFG_PLAN;
+                    this.messageDialogBoxService
+                        .show(self.getVariMessage(warningMessage).replace("%1%", data.missingApprovalGroupList.join()),
+                            self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         });
     }
 
