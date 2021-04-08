@@ -306,7 +306,7 @@ class InventoryMasterController extends ComponentController {
             if (!params.inventory.dateOfInventory) {
                 params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
             }
-            if (!params.inventory.shelfLifeExpirationDate) {
+            if (!params.inventory.shelfLifeExpirationDate && self.record.shelfLife) {
                 params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
             }
         }
