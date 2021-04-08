@@ -1,4 +1,4 @@
-// LINT_TAG 943989AC889D3A1D4AA896016A923327E5AF8EC8B37D1437D71410BFA9FF3DD0
+// LINT_TAG D8FDA0D6D9871B4CDF0E98DDBE3AE1457F00351E69C2FD1BC7A0915B3E4481CA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -43,13 +43,16 @@ public class AdvProductQualityDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
-        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0, null);
+    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions,
+                                             int limit, boolean showTaskPlanningDetail) {
+        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0,
+                null, showTaskPlanningDetail);
     }
 
     public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
-                                             long apqsn, List<Long> apqsnList) {
+                                             long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail) {
 
         List<ApqListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -59,7 +62,7 @@ public class AdvProductQualityDAO extends BaseDAO {
 
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT APQ_RECORD.APQSN, \n");
+            sql.append("SELECT DISTINCT APQ_RECORD.APQSN, \n");
             sql.append("    APQ_RECORD.APQNUMBER, \n");
             sql.append("    APQ_RECORD.APQ_STATUS, \n");
             sql.append("    APQ_RECORD.APQ_SUMMARY, \n");
@@ -107,7 +110,38 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.DATE_MODIFIED, \n");
             sql.append("    APQ_RECORD.BUSINESS_UNIT, \n");
             sql.append("    APQ_RECORD.DUE_DATE, \n");
-            sql.append("    APQ_RECORD.OWNER \n");
+            sql.append("    APQ_RECORD.OWNER, \n");
+            sql.append("    APQ_RECORD.SCHEDULE_STATUS, \n");
+            sql.append("    APQ_RECORD.APQ_EXTENSION, \n");
+            sql.append("    APQ_RECORD.RISK_ASSESSMENT_LEVEL, \n");
+            sql.append("    APQ_RECORD.RISK_COMPLETED_BY, \n");
+            sql.append("    APQ_RECORD.DATE_RISK_COMPLETED, \n");
+            sql.append("    APQ_RECORD.APQ_DOCUMENT_COMPLETED \n");
+
+            if (showTaskPlanningDetail) {
+                sql.append(", \n");
+                sql.append("    APQ_TASK_PLAN.TASK_CODE, \n");
+                sql.append("    APQ_TASK_PLAN.TASK_DESC, \n");
+                sql.append("    APQ_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_COMPLETED, \n");
+                sql.append("    APQ_TASK_PLAN.COMPLETED_BY, \n");
+                sql.append("    APQ_TASK_PLAN.REVISION AS TASK_PLAN_REVISION, \n");
+                sql.append("    APQ_TASK_PLAN.WHO_MODIFIED AS TASK_PLAN_WHO_MODIFIED, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_MODIFIED AS TASK_PLAN_DATE_MODIFIED, \n");
+                sql.append("    APQ_TASK_PLAN.ASSIGN_TO, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_ACTION_DUE, \n");
+                sql.append("    APQ_TASK_PLAN.DATE_EXTENDED, \n");
+                sql.append("    APQ_TASK_PLAN.EXTENDED_BY, \n");
+                sql.append("    APQ_TASK_PLAN.NEXT_ESC_DATE AS TASK_PLAN_NEXT_ESC_DATE, \n");
+                sql.append("    APQ_TASK_PLAN.LAST_ESC_LOGINID AS TASK_PLAN_LAST_ESC_LOGINID, \n");
+                sql.append("    APQ_TASK_PLAN.TASK_SEQUENCE, \n");
+                sql.append("    APQ_TASK_PLAN.IS_HEADER, \n");
+                sql.append("    APQ_TASK_PLAN.PERCENT_COMPLETE, \n");
+                sql.append("    APQ_TASK_PLAN.SCHEDULED_START_DATE, \n");
+                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TASK_PLAN_RISK_ASSESSMENT_LEVEL, \n");
+                sql.append("    APQ_TASK_PLAN.DAYS_REQUIRED, \n");
+                sql.append("    APQ_TASK_PLAN.SCHEDULE_STATUS TASK_PLAN_SCHEDULE_STATUS \n");
+            }
 
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
@@ -121,9 +155,12 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append(" \n");
 
             sql.append("FROM APQ_RECORD \n");
+            boolean taskPlanTableJoined = false;
+
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
+                taskPlanTableJoined = taskPlanTableJoined || join.contains("JOIN APQ_TASK_PLAN");
             }
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (APQ_RECORD.APQ_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (APQ_RECORD.APQ_INSPECTOR = AC_IDS2.LOGINID) \n");
@@ -132,6 +169,10 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            if (showTaskPlanningDetail && !taskPlanTableJoined) {
+                sql.append("LEFT JOIN APQ_TASK_PLAN APQ_TASK_PLAN ON (APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN \n");
+                sql.append("        AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT) \n");
+            }
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyApqsnCondition = apqsn != 0;
             if(getRecordWithOnlyApqsnCondition) {
@@ -210,7 +251,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new ApqListResultDTO(item, selects));
+                response.add(new ApqListResultDTO(item, selects, showTaskPlanningDetail));
             }
         }
         return response;
@@ -750,5 +791,51 @@ public class AdvProductQualityDAO extends BaseDAO {
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
+    }
+
+    public List<ApqRecord> getApqRecordsForScheduleStatusUpdate(Date date) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT ar.* \n");
+        sql.append(" FROM \n");
+        sql.append(" 	APQ_RECORD ar \n");
+        sql.append(" LEFT JOIN APQ_TYPE_HIST ath ON \n");
+        sql.append(" 	ath.TYPE = ar.APQ_TYPE \n");
+        sql.append(" 	AND ath.TYPE_REV = ar.TYPE_REV \n");
+        sql.append(" 	AND ath.BUSINESS_UNIT = ar.BUSINESS_UNIT \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	ath.SCHEDULE_AUTOMATION = 'A' \n");
+        sql.append(" 	AND ath.NEXT_RUN_DATE <= :date \n");
+        sql.append(" 	AND ar.APQ_STATUS = 'WP' \n");
+        sql.append(" 	AND ar.SCHEDULE_STATUS != 'Suspended' \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ApqRecord.class);
+        query.setParameter("date", date);
+        List<ApqRecord> apqRecordList = query.list();
+        if (!isNull(apqRecordList)) {
+            for (ApqRecord apqRecord : apqRecordList) {
+                session.detach(apqRecord);
+            }
+        }
+        return apqRecordList;
+    }
+
+    public void updateApqRecordList(List <ApqRecord> apqRecordList) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            for (ApqRecord apqRecord : apqRecordList) {
+                updateApqRecord(session, apqRecord);
+            }
+            tx.commit();
+        }catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
 }

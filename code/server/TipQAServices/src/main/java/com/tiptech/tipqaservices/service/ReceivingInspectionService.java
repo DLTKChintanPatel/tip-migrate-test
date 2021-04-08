@@ -1,4 +1,4 @@
-// LINT_TAG 2240F8865050A621487305B72C2ADB07617F979716C3740D5AB473019F475D8E
+// LINT_TAG 39B1AECE0BC1163C5424A7AD98E64F6CAE1AD8AC39C21C258BA1D7772E4C00A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -560,6 +560,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -5697,7 +5700,9 @@ public class ReceivingInspectionService {
             saveRiTransactList(session, riRecord, req.getTransactList());
         }
         response.setTransactList(tlist);
-
+        if("C".equals(riRecord.getInspStatus())) {
+            nonconformanceService.processRIRecordTraceableConfigurationUpdate(riRecord, session);
+        }
         // save firstArticle
         RiFirstArticle fa = req.getRiFirstArticle();
         if(fa != null) {
@@ -6484,6 +6489,7 @@ public class ReceivingInspectionService {
         }
 
         receivingDAO.saveRiRecord(session, riRecord);
+        nonconformanceService.processRIRecordTraceableConfigurationUpdate(riRecord, session);
         response.setRiRecord(riRecord);
 
         if(req.isSkipUsingCertifiedSupPart()) {
@@ -8548,6 +8554,7 @@ public class ReceivingInspectionService {
             riRecord.setDateInsp(now);
             riRecord.setInspBy("system");
             receivingDAO.saveRiRecord(session, riRecord);
+            nonconformanceService.processRIRecordTraceableConfigurationUpdate(riRecord, session);
         }
         if (sourceInspection != null) {
             automatedReceivers.put(riRecord.getReceiverNum(), sourceInspection.getReceiverNum());
@@ -9194,6 +9201,7 @@ public class ReceivingInspectionService {
             riRecord.setDateApproved(now);
         }
         receivingDAO.saveRiRecord(session, riRecord);
+        nonconformanceService.processRIRecordTraceableConfigurationUpdate(riRecord, session);
         this.peformOpearionsToSkipRI(riRecord, riRecord.getBusinessUnit(), oldRiRecord);
         return true;
     }

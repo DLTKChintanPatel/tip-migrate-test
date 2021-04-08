@@ -51,7 +51,9 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Date;
+
 import java.util.List;
+
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import org.apache.commons.beanutils.BeanUtils;
@@ -286,7 +288,7 @@ public class NonconformanceClosureService {
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
 
         nonconformanceService.doMrbUploadClose(nonconformToUpdate);
-
+        nonconformanceService.processTraceableConfigurationUpdate(nonconformToUpdate);
         if (nonconformToUpdate.getModLinkSn() != null && nonconformToUpdate.getModLinkSn() > 0 && "F".equals(nonconformToUpdate.getModLinkBroken())){
             //TODO: rjw - Only did IP for the GE iFrame, need to implement the
             //  close functionality for RI also.
@@ -551,7 +553,7 @@ public class NonconformanceClosureService {
             else{
                inspectionUtilService.updateWOAndWOOperationStepRecordsForNonSerializedIP(businessUnit, masterBusinessUnit, ncsn,ipInspection, loginId);
             }
-
+            nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipInspection);
         }
         if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
             nonconformanceClosureDAO.updateRecordAudit(ipInspection);

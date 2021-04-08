@@ -1,4 +1,4 @@
-// LINT_TAG A4515B5BFA3631DA6937621A75D6E157E406C0B801D75420084CA5EF22B787E6
+// LINT_TAG 6B01E384F3B3CCD1D6263C34E111ED7B2AC334FB4704807EB754DE3462CC7E7F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -149,7 +149,7 @@ public class WorkOrderCompleteService {
         }
         if((gBusinessUnit.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG))) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
-            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "F", "");
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), defaultScrapOperation, "F", "");
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
@@ -175,7 +175,7 @@ public class WorkOrderCompleteService {
             throw new IllegalArgumentException(objToString(gItemMaster, GItemMaster.class));
         }
         if((gBusinessUnit.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG))) {
-            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "", "F");
+            BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(),  defaultScrapOperation,"", "F");
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
             }
