@@ -1,4 +1,4 @@
-// LINT_TAG 41FE54F1EA1E12A8E6C0735EB3D510A24E9BD65FD1907A791C1ADC639273743F
+// LINT_TAG F06B14DF87073DE4E65CE24BFAC85514CEC42A8C7D8BFFA2A9214A602E3E55A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
@@ -545,7 +546,7 @@ public class BusinessUnitService {
             ("F".equals(businessUnit.getBuIsMasterBu()) && isNullorEmpty(businessUnit.getParentBu()))){
             this.handleSpcModuleDefaultData(businessUnit, session);                
         }
-        this.handleAgentsDefaultData(businessUnit, session); // TODO
+        this.handleAgentsDefaultData(businessUnit, session, null); // TODO
         this.handleLegacyPopupData(businessUnit, session);
         session.flush();
         
@@ -766,51 +767,53 @@ public class BusinessUnitService {
     private void handleSpcModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException{
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultSpcMachines(session, businessUnit);
-    }   
-    
-    private void handleAgentsDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, UnknownHostException, NamingException{
+    }
+
+    public void handleAgentsDefaultData(GBusinessUnit businessUnitObj, Session session, String mrpType) throws SQLException, UnknownHostException, NamingException{
+        Connection conn = getConnection();
+        long gAgentServersPk = getAgentServersKey(session);
         String businessUnit = businessUnitObj.getBusinessUnit();
-        businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
-        
-        Connection conn = null;
-        InitialContext ctx;
-        try {
-            ctx = new InitialContext();
-            Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
-            DataSource dataSourceObj = (DataSource) dsObj;
-            conn = dataSourceObj.getConnection();
-        } 
-        catch (NamingException ex) {
-            Logger.getLogger(BusinessUnitService.class.getName()).log(Level.SEVERE, null, ex);
-        } 
-        
         java.sql.Timestamp creationDate = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
-        
-        String serverName = InetAddress.getLocalHost().getHostName();
-        long gAgentServersPk = 0;
-        if(serverName != null && serverName.trim().length() > 0) {
-           gAgentServersPk = businessUnitHelperDao.insertAgentServer(session, serverName);
-        }
-        
-        if(gAgentServersPk > 0){
-            
-            businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultSapInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
-            businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+
+        if(isNullorEmpty(mrpType)){
+            businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
         }
 
+        if(gAgentServersPk > 0){
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.REPORTS.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.DELTEK.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.INFOR.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.MANUGISTICS.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.ORACLE.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultSapInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+            if (isNullorEmpty(mrpType)) {
+                businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
+        }
     }
 
     private void handleLegacyPopupData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
@@ -989,4 +992,29 @@ public class BusinessUnitService {
         return !isNullorEmpty(gBusinessUnit.getParentBu()) ? gBusinessUnit.getParentBu() : gBusinessUnit.getBusinessUnit();
     }
 
+    private Connection getConnection() throws SQLException, UnknownHostException, NamingException{
+        Connection conn = null;
+        InitialContext ctx;
+        try {
+            ctx = new InitialContext();
+            Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
+            DataSource dataSourceObj = (DataSource) dsObj;
+            conn = dataSourceObj.getConnection();
+        }
+        catch (NamingException ex) {
+            Logger.getLogger(BusinessUnitService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+        return conn;
+    }
+
+    private long getAgentServersKey(Session session)  throws SQLException, UnknownHostException, NamingException{
+        String serverName = InetAddress.getLocalHost().getHostName();
+        long gAgentServersPk = 0;
+        if(serverName != null && serverName.trim().length() > 0) {
+            gAgentServersPk = businessUnitHelperDao.insertAgentServer(session, serverName);
+        }
+
+        return gAgentServersPk;
+    }
 }

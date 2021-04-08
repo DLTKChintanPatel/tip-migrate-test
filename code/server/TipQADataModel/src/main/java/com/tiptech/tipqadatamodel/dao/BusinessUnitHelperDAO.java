@@ -1,4 +1,4 @@
-// LINT_TAG C5AA4C889C0F4DD30E46952DFC6DFAC71637F2FBE7163A1929BA534EB2A43FD6
+// LINT_TAG 10DC686C4B6D89BCF0E5A526D851521DB1AC9A742C376B4C53AAD60C0D3794F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1605,26 +1605,29 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "CRONS");
             query.setParameter("INTERFACE_TYPE", "CRONS");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
-        } 
-        
+        }
     }
     
     public void insertDefaultReportAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
@@ -1638,25 +1641,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "REPORTS");
             query.setParameter("INTERFACE_TYPE", "REPORTS");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
-        }    
+        }
         
     }
     
@@ -1674,24 +1682,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "DELTEK");
             query.setParameter("INTERFACE_TYPE", "DELTEKTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
-            if(!isNull(agentSettings)){
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
+            if (!isNull(agentSettings)) {
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+
         }
         
     }
@@ -1709,23 +1723,27 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
+            if(!isNull(agentSettings)) {
+                continue;
+            }
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "DELTEK");
             query.setParameter("INTERFACE_TYPE", "QATODELTEK");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
-            if(!isNull(agentSettings)){
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
+            if (!isNull(agentSettings)) {
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }  
       
@@ -1745,26 +1763,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "INFOR");
             query.setParameter("INTERFACE_TYPE", "INFORTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
-            agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
-            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        }  
 
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
+
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+        }
     }
     
     public void insertDefaultInforOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
@@ -1780,24 +1802,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "INFOR");
             query.setParameter("INTERFACE_TYPE", "QATOINFOR");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+
         }
         
     }
@@ -1815,25 +1843,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MANUGISTICS");
             query.setParameter("INTERFACE_TYPE", "QAVALIDATION");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -1848,25 +1881,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MANUGISTICS");
             query.setParameter("INTERFACE_TYPE", "MANUGISTICS");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -1884,25 +1922,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MSDAX");
             query.setParameter("INTERFACE_TYPE", "MSDAXTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -1919,26 +1962,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MSDAX");
             query.setParameter("INTERFACE_TYPE", "QATOMSDAX");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        }   
-        
+        }
     }
     
     public boolean checkDefaultOracleInboundAgents(String agentType, String interfaceType)
@@ -1969,25 +2016,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "ORACLE");
             query.setParameter("INTERFACE_TYPE", "ORACLETOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        }  
+        }
 
     }
     
@@ -2004,25 +2056,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "ORACLE");
             query.setParameter("INTERFACE_TYPE", "QATOORACLE");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
 
@@ -2038,6 +2095,11 @@ public class BusinessUnitHelperDAO {
                 "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "SAP");
             query.setParameter("INTERFACE_TYPE", "SAPTOQA");
@@ -2046,7 +2108,7 @@ public class BusinessUnitHelperDAO {
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
 
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
+            agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
@@ -2078,25 +2140,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "SAP");
             query.setParameter("INTERFACE_TYPE", "QATOSAP");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -2129,25 +2196,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "TIPQA");
             query.setParameter("INTERFACE_TYPE", "HOSTTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
