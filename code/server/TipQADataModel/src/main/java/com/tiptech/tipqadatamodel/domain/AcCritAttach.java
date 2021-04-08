@@ -1,4 +1,4 @@
-// LINT_TAG 5CBC3C45490E6786851BAA358439268F85B508BAEAED5BFCB4C9131446490730
+// LINT_TAG C633758965331E5DE5ABF7EE2CFAF6939E4281ACEAFC22EADBEEAB53A8AD52F8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,7 @@ public class AcCritAttach  extends DomainBase {
      private String dmsnBusinessUnit;
      private String docRev;
      private String docViewed;
+     private Long page;
 
     public AcCritAttach() {
     }
@@ -147,9 +148,13 @@ public class AcCritAttach  extends DomainBase {
         this.docViewed = docViewed;
     }
 
+    public Long getPage() {
+        return page;
+    }
 
-
-
+    public void setPage(Long page) {
+        this.page = page;
+    }
 }
 
 

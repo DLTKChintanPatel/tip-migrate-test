@@ -3190,6 +3190,9 @@ public class InspectionService {
             
             inspectionDAO.saveIpRecord( ipRecord );
             logger.debug( "IPRecord saved successfully :" + ipRecord );
+            if("C".equals(ipRecord.getInspStatus())) {
+                nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
+            }
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             if ( isSerializedInspection ) {
@@ -6638,6 +6641,9 @@ public class InspectionService {
         ipRecord.setRevision(ipRecord.getRevision() + 1);
         inspectionDAO.saveIpRecord(ipRecord);
         copyProperties(ipRecord, createdIp);
+
+        //Updating Upper Level When Serial is Scrapped
+        nonconformanceService.processIPRecordTraceableConfigurationUpdate(ipRecord);
 
         //Updating ip skip lot record
         ipSkipLot.setCurrentSkipped(ipSkipLot.getCurrentSkipped() + 1);
