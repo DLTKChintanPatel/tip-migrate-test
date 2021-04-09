@@ -1,4 +1,4 @@
-// LINT_TAG DF91F71B94465CE6251E38583149D8CCDE178F90A03835EA620C2669B92FB10F
+// LINT_TAG 46B91506B6D591559F5A76FCFBCB5D5D3AE5627748F4D33374A7C644DDD9DBEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1423,6 +1423,7 @@ public class CustomDataCaptureService {
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
         uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
         uiElement.setMachineDataTestName(request.getMachineDataTestName());
+        uiElement.setToleranceValidation(request.getToleranceValidation());
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
