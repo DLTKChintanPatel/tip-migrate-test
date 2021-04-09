@@ -1,4 +1,4 @@
-// LINT_TAG 9C94CE9E8FB220B5BA08CF67575D3B2D2BE3F9153B4DF83FC7EA45F5A3E54603
+// LINT_TAG 8644A3A139A09FFB17F6A782448445F41493EC7EBB616FE90E054EE23AD6B58B
 package com.tiptech.tipqaservices.service;
 
 import java.util.HashMap;
@@ -132,7 +132,7 @@ public class ApqBackgroundTaskExecutor implements Runnable {
             String processingStatus = advProductQualityService.getApqProcessingScheduleStatusFromTaskPlans(listToGetProcessingStatus);
             if (!StringHelper.isNullorEmpty(processingStatus) && !processingStatus.equals(apqRecord.getScheduleStatus())) {
                 apqRecord.setScheduleStatus(processingStatus);
-                session.save(advProductQualityService.prepareApqRecordForSaving(apqRecord, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate));
+                session.saveOrUpdate(advProductQualityService.prepareApqRecordForSaving(apqRecord, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), currentDate));
             }
         }
 
