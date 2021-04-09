@@ -1,4 +1,4 @@
-// LINT_TAG F690CAD736F64666FDCAA32FB16ECE32866CB2415421073141E3B52586AD93BA
+// LINT_TAG 1B7FE9532636A88089191807AE40F6C9D5E39844219E74732A88CBF1DC9ADC06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8930,7 +8930,8 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             stepNotComplete = (operationStep.operationStatus != "C" && operationStep.operationStatus != "S");
         }
-        return (!this.isAlternateGroupComplete(operationStep, operationStepList, completeAll) && stepNotComplete && operationStep.launchExternalType != "P");
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList, completeAll) && stepNotComplete
+                    && operationStep.launchExternalType != "P" && !(operationStep.altOperation == 'Y' && this.isNullOrEmpty(operationStep.alternateGrp)));
     }
 
     isAlternateGroupComplete(operationStep, operationStepList, completeAll) {
