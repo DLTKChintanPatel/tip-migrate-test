@@ -1,4 +1,4 @@
-// LINT_TAG 85FFA9111EB3C8B8F70E83B79EDD4B564965FB745F267E4ADC52F61900E6A3BD
+// LINT_TAG BB0CD2A553A4DFA215E6EBF3B1334B0B60911BE83F4B859EEC7A5715A836CF4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,8 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
@@ -1523,6 +1525,34 @@ public class ShopFloorController {
             response = new RecordLockingResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/dataSegmentOverride", method = RequestMethod.PUT) //todo
+    public BaseDTO dataSegmentOverride(@RequestBody DataSegmentOverrideRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.overrideDataSegment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getDataSegmentOverride", method = RequestMethod.PUT)
+    public DataSegmentOverrideResponseDTO getDataSegmentOverrideList(@RequestBody DataSegmentOverrideRequestDTO request) {
+        DataSegmentOverrideResponseDTO response = new DataSegmentOverrideResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getDataSegmentOverrideList(request);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

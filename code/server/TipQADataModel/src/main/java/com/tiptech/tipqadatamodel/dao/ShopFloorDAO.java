@@ -1,4 +1,4 @@
-// LINT_TAG 17F0257ED1986B49293A4AD2880C94DD6287234B15C5AE9283CA9A00D4AA2D66
+// LINT_TAG 669A03D1D230382586011AFE3D1635F8FFDC91261FCED99DC8C758219299BB24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -3120,5 +3121,14 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 			AND gucr2.MODULE_REV <= ssi.SPEC_INST_REV ) ))) \n");
         sql.append("  LEFT JOIN SN_ASSET_CUSTOM_DATA SN_ASSET_CUSTOM_DATA ON \n");
         sql.append("  SN_ASSET_CUSTOM_DATA.SN_CUSTOM_DATA_PK  = SN_CUSTOM_DATA.SN_CUSTOM_DATA_PK \n");
+    }
+
+    public List<DataSegmentSupOverride> getDataSegmentSupOverrideList(long batchPk, long elementId, long elementRevision, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchPk", batchPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "elementId", elementId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "elementRevision", elementRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(DataSegmentSupOverride.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4D8F21858CF4FFEED4D2B674A4DD1522DDBE2F49655ACA378D4D5BCEF7876546
+// LINT_TAG FEA861ABBC5338493727211DB5980710FBAB195A84536CC8E0F945E2F3213107
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -615,6 +615,7 @@ public class DMDocumentService {
         attachUpdateReq.setLoginId(userInfo.getLoginId());
         attachUpdateReq.setDmsn(req.getDmsn());
         attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
+        attachUpdateReq.setPage(req.getPage());
         AttachmentResponseDTO attachUpdateResponse;
         try {
             attachUpdateResponse = attachmentsDAO.updateAttachment( attachUpdateReq );

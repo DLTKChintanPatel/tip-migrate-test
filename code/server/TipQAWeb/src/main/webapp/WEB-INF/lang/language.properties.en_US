@@ -10306,4 +10306,10 @@ TASK_DATE_ACTION_DUE = Task Date Action Due
 TASK_SCHEDULE_STATUS = Task Schedule Status
 PENDING = Pending
 LATE = Late
-
+TOLERANCE_VALIDATION = Tolerance Validation
+N_NO_VALIDATION_WARNING = N - No Validation Warning
+M_MESSAGE_WARNING = M - Message Warning
+P_PREVENT_COMPLETION_WITHOUT_OVERRIDE = P - Prevent Completion Without Override
+WARN_ACCEPTABLE_TOLERANCE_MESSAGE = The recorded actual value is outside of the acceptable tolerance (%1%). Do you wish to continue?
+PREVENT_ACCEPTABLE_TOLERANCE_MESSAGE = The recorded actual value is outside of the acceptable tolerance (%1%). Elevated Permission to continue is required
+DATA_SEGMENT_OVERRIDE_MODAL = Data Segment Override Modal

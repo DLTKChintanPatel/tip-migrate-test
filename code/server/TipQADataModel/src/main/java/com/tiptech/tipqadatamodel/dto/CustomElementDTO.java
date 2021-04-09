@@ -1,4 +1,4 @@
-// LINT_TAG A377E45CB26C6F0B9C314BD55C771922FE830D34E8B18D72F818BCC4E329770
+// LINT_TAG A72429FD07FDCCF563473F6CCA6D450C17268B13B90BA6EE48E25007F2E254C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ public class CustomElementDTO extends BaseDTO{
     private String machineDataDeviceId;
     private String machineDataTestName;
     private String RStatus;
+    private String toleranceValidation;
 
     public long getElementId() {
         return elementId;
@@ -323,6 +324,14 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getToleranceValidation() {
+        return toleranceValidation;
+    }
+
+    public void setToleranceValidation(String toleranceValidation) {
+        this.toleranceValidation = toleranceValidation;
     }
 
     @Override

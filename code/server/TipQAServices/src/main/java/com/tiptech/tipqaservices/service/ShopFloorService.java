@@ -1,4 +1,4 @@
-// LINT_TAG 765489D2A62BC3495A95E0A8ECD0AEEAEC5450AF0DE44E5A20828625FEA33A1
+// LINT_TAG 2D088C8D7D04DA2AD9E380D7B95396D66946A2F7DC25953B114D01251BA6A863
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
@@ -199,6 +200,8 @@ import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
@@ -6149,6 +6152,33 @@ public class ShopFloorService {
             inst.setPlanNumber(planNumber);
             inst.setPlanRevision(planRevision);
         }
+    }
+
+    public BaseDTO overrideDataSegment(DataSegmentOverrideRequestDTO request) {
+        BaseDTO resp = new BaseDTO();
+        DataSegmentSupOverride dataSegmentSupOverride = new DataSegmentSupOverride();
+        BeanUtils.copyProperties(request, dataSegmentSupOverride);
+        dataSegmentSupOverride.setDateApproved(dateUtils.getCurrentDBDate());
+        if(!isNullorEmpty(request.getComments())) {
+            long mtsn = memoService.saveMemo("G", request.getBusinessUnit(), request.getComments(), new Long(0));
+            dataSegmentSupOverride.setOverrideMtsn(mtsn);
+        }
+        shopFloorDAO.saveObject(dataSegmentSupOverride);
+        return resp;
+    }
+
+    public DataSegmentOverrideResponseDTO getDataSegmentOverrideList(DataSegmentOverrideRequestDTO request) {
+        DataSegmentOverrideResponseDTO respose = new DataSegmentOverrideResponseDTO();
+        List<DataSegmentSupOverride> overrideList = shopFloorDAO.getDataSegmentSupOverrideList(request.getBatchPk(), request.getElementId(),
+                request.getElementRevision(), request.getBusinessUnit());
+        for(DataSegmentSupOverride dataSegmentSupOverride : overrideList) {
+            MemoRequestDTO memoDto = new MemoRequestDTO("G", "A", dataSegmentSupOverride.getOverrideMtsn());
+            memoDto.setBusinessUnit(dataSegmentSupOverride.getBusinessUnit());
+            String comment = memoService.getMemoText(memoDto, dataSegmentSupOverride.getBusinessUnit()).getText();
+            dataSegmentSupOverride.setComments(comment);
+        }
+        respose.setDataSegmentSupOverrideList(overrideList);
+        return respose;
     }
 }
 
