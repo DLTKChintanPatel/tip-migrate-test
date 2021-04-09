@@ -1,4 +1,4 @@
-// LINT_TAG 3695AE26419BC369EC36EAA408C874B331A0740886F8A648D7AC9EAEA90CB50C
+// LINT_TAG E9DD8F9C920B810BED56800288EFEA08929E6BB799D1A505DCC426167A884EFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -93,6 +94,7 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -2005,6 +2007,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
     StgPoLineItem getStgPoLineItemObject (Object[] queryResult, AgentInfoDTO agentInfo) throws Exception {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         String poNumber = Objects.toString(queryResult[3], null);
         StgPoLineItem stgPoLineItem = new StgPoLineItem();
         String poLineStatus = Objects.toString(queryResult[14], null);
@@ -2039,8 +2043,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItem.setPoLineStatus(poLineStatus);
         stgPoLineItem.setInspRequired(Objects.toString(queryResult[15], null));
         stgPoLineItem.setPurchaseType(Objects.toString(queryResult[18], null));
-        stgPoLineItem.setPurchaseHeaderText(Objects.toString(queryResult[16], null));
-        stgPoLineItem.setPurchaseText(Objects.toString(queryResult[17], null));
+        if("Oracle".equals(databaseType)) {
+            stgPoLineItem.setPurchaseHeaderText(stgPoLineItem.clobToString((Clob)queryResult[16]));
+            stgPoLineItem.setPurchaseText(stgPoLineItem.clobToString((Clob) queryResult[17]));
+        } else {
+            stgPoLineItem.setPurchaseHeaderText(Objects.toString(queryResult[16], null));
+            stgPoLineItem.setPurchaseText(Objects.toString(queryResult[17], null));
+        }
         stgPoLineItem.setContractHeader(Objects.toString(queryResult[19], null));
         stgPoLineItem.setContractLineItem((Long)queryResult[20]);
         stgPoLineItem.setPriorityRating(Objects.toString(queryResult[21], null));
@@ -2157,11 +2166,19 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
         return stgPoLineItemClause;
     }
-    StgClauseCode getStgClauseCodeObject(Object[] queryResults, AgentInfoDTO agentInfo) throws Exception {
+
+    private StgClauseCode getStgClauseCodeObject(Object[] queryResults, AgentInfoDTO agentInfo) throws Exception {
         StgClauseCode stgClauseCode = new StgClauseCode();
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         stgClauseCode.setClauseCode(Objects.toString(queryResults[4], null));
         stgClauseCode.setClauseDesc(Objects.toString(queryResults[5], null));
-        stgClauseCode.setClauseText(Objects.toString(queryResults[6], null));
+
+        if("Oracle".equals(databaseType)) {
+            stgClauseCode.setClauseText(stgClauseCode.clobToString((Clob)queryResults[6]));
+        } else {
+            stgClauseCode.setClauseText(Objects.toString(queryResults[6], null));
+        }
         stgClauseCode.setTransType("A");
         stgClauseCode.setrStatus("A");
         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
