@@ -1,4 +1,4 @@
-// LINT_TAG DBB67306A39F44D8920644C082AE729AF9E5054D13E37E1559CF4215178EDFA7
+// LINT_TAG 27EFE72114EF25D5B0AEFA183385E90638C588DBE66DA83903B5605E62247A31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -481,7 +481,7 @@ class ReceivingInspectionController extends ComponentController {
                             data.textValue = this.domain.customElementData[key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
