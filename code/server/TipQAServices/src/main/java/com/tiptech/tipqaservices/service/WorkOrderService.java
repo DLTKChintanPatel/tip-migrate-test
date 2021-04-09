@@ -116,6 +116,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -1710,6 +1711,11 @@ public class WorkOrderService {
                 if (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseRoutedQty()) && "A".equals(gWorkOrderOperationSteps.getRStatus()) && "A".equals(gWorkOrderOperationSteps.getOperationStatus())) {
                     continue;
                 }
+
+                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() != null) {
+                    continue;
+                }
+
                 orderQtySN = new BigDecimal(0L);
                 orderQtySNScrapped = new BigDecimal(0L);
                 orderQtyIP = new BigDecimal(0L);
