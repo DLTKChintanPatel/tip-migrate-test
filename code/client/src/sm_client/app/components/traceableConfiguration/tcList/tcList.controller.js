@@ -1,4 +1,4 @@
-// LINT_TAG 7F2FE9902DF5B5EB22D56F98F629026E6F9D0507730B486BB97610289D591228
+// LINT_TAG 3DD6B2073D3D7EABB50210CE20A6D983E29123F123454D3C10722CE5F7C50264
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -214,9 +214,8 @@ class TcListController extends TraceableConfigurationController {
             let filter = e.component.getCombinedFilter();
             $log.info('filter', filter);
             let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-            let selectedRows = e.component.getSelectedRowKeys();
             this.domain.currentRecordIndex = this.domain.tcSelectedRow ? e.component.getRowIndexByKey(this.domain.tcSelectedRow) : -1;
-            if (selectedRows.length == 0 && this.domain.currentRecordIndex == -1) {
+            if (self.domain.allSelectedListRows.length == 0 && this.domain.currentRecordIndex == -1) {
                 e.component.selectRowsByIndexes(0);
                 this.domain.tcSelectedRow = e.component.getSelectedRowsData()[0];
                 this.domain.partNumberList = [];
@@ -232,7 +231,7 @@ class TcListController extends TraceableConfigurationController {
                     });
                 }
             } else {
-                e.component.selectRowsByIndexes(this.domain.currentRecordIndex);
+                e.component.selectRows(self.domain.allSelectedListRows, false);
             }
 
             if (self.mapSource) {
@@ -283,6 +282,13 @@ class TcListController extends TraceableConfigurationController {
 
         gridConfig.onSelectionChanged = (e) => {
             self.domain.allSelectedListRows = e.selectedRowsData;
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.tcSelectedRow = self.domain.currentGridResults[self.domain.currentRecordIndex];
+            } else {
+                self.domain.tcSelectedRow = null;
+                self.domain.currentRecordIndex = -1;
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
@@ -295,6 +301,9 @@ class TcListController extends TraceableConfigurationController {
     getTcList(params, qsource) {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
+        }
+        if (qsource == 'QF' || qsource == 'QB') {
+            this.clearGridSelection();
         }
         if (this.domain.externalDomain) {
             if (this.domain.externalDomain.selectedWorkOrderData) {
@@ -799,6 +808,15 @@ class TcListController extends TraceableConfigurationController {
 
     isDisabledFromSFE() {
         return (this.domain.isShopFloorTc && lodash.get(this, 'domain.externalDomain.sfeViewOnly', true));
+    }
+
+    clearGridSelection() {
+        this.domain.tcSelectedRow = null;
+        this.domain.currentRecordIndex = -1;
+        this.domain.allSelectedListRows = [];
+        let dataGrid = getGridInstance(this.tcListGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        dataGrid.deselectRows(keys);
     }
 }
 
