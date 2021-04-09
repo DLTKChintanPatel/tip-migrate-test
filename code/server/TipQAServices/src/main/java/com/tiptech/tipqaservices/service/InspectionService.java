@@ -943,7 +943,8 @@ public class InspectionService {
     }
 
     private Boolean isIncompletePriorStepOrder(WorkOrderOperationStepDTO woOpStep, List<WorkOrderOperationStepDTO> woOpStepRelList) {
-        return (!isAlternateGroupComplete(woOpStep, woOpStepRelList) && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+        return (!isAlternateGroupComplete(woOpStep, woOpStepRelList) && (!"C".equals(woOpStep.getOperationStatus())
+                && !"P".equals(woOpStep.getLaunchExternalType())) && !("Y".equals(woOpStep.getAltOperation()) && isNull(woOpStep.getAlternateGrp())));
     }
 
     private boolean isAlternateGroupComplete(WorkOrderOperationStepDTO woOpStep, List<WorkOrderOperationStepDTO> woOpStepRelList) {

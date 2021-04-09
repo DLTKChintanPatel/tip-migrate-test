@@ -1,4 +1,4 @@
-// LINT_TAG 2D088C8D7D04DA2AD9E380D7B95396D66946A2F7DC25953B114D01251BA6A863
+// LINT_TAG 92427ECDBC8808A56385868EB0471C45E64D8652F850F8D18AA05A368B050371
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3927,7 +3927,9 @@ public class ShopFloorService {
     }
 
     private Boolean isIncompletePriorStepOrder(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
-        return (!isAlternateGroupComplete(woOpStep, woOpStepRelList) && (!"C".equals(woOpStep.getOperationStatus())  && !"P".equals(woOpStep.getLaunchExternalType())));
+        return (!isAlternateGroupComplete(woOpStep, woOpStepRelList) && (!"C".equals(woOpStep.getOperationStatus())
+                    && !"P".equals(woOpStep.getLaunchExternalType()))
+                        && !("Y".equals(woOpStep.getAltOperation()) && isNull(woOpStep.getAlternateGrp())));
     }
 
     private boolean isAlternateGroupComplete(WoOpStepResultDTO woOpStep, List<WoOpStepResultDTO> woOpStepRelList) {
