@@ -1,4 +1,4 @@
-// LINT_TAG 8F4AFB3414F276B7B2CF286D888F47CB846FA20ED45DCABE5227A2B1BAA3D1F0
+// LINT_TAG FE71825EDF8638C5FA14E1F0BC28D51205A0AD5A2266AC94D1A7E3021B1DB8B9
 /**
  * Base controller class
  */
@@ -2496,6 +2496,17 @@ class ComponentController {
                     .show(self.getVariMessage(warningMessage).replace("%1%", validApprovalGroup), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 

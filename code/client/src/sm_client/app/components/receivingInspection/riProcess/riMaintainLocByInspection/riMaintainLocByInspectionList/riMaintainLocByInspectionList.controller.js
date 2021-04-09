@@ -1,4 +1,4 @@
-// LINT_TAG 5277DAE6D4A4CD6472F7C32A0783872F9CC6547CA33651CD6706F8046F8162E8
+// LINT_TAG C8EB40935F865ADA470399C7A57384BD4E1E41AC3F49D8FFC51F936A112A4986
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -51,6 +51,10 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
         gridConfig.columns = this.riMaintainLocByInspectionListService.getListGridColumns(this.vari[0], this.segmentTypeList);
         gridConfig.scrolling = {
             "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -114,6 +118,13 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
                 }
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                self.scrollToSelectedListRow(e.component, self.domain.currentRecordIndex);
+            }
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.riMaintainLocByInspectionListGridContainer, self.riMaintainLocByInspectionListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.riMaintainLocByInspectionListGridContainer, self.riMaintainLocByInspectionListGenericName, self.gridConfigList, self.vari[0]);
