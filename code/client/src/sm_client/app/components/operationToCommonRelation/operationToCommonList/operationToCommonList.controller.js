@@ -1,4 +1,4 @@
-// LINT_TAG 2892FFCBBD9C5720945F02C4C0FC87C8FDD0C09C2EB0DA8DC31343B8ABEFBFCB
+// LINT_TAG 666A8090A943F1BEA7903EB043BDFFAD2B977278576170B6BF274E7A61EC9B0A
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -64,12 +64,9 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
-        gridConfig['paging'] = {
-            "pageSize": 15
-        };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -117,8 +114,11 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
                 self.domain.currentSelectedOperationRecord = null;
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -137,7 +137,6 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.operationToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedOperationRecord, false );
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

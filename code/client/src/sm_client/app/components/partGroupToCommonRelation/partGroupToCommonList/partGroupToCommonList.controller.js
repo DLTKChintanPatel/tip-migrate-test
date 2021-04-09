@@ -1,4 +1,4 @@
-// LINT_TAG 9A76CA30C645A7A839916F72C143BE38771DB4386C49236F87B7AF982350876C
+// LINT_TAG 4800421D689300E5F9971C974C70BB57C6FD9BB01BAF14D943A7EB6C265AE8BE
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -63,7 +63,7 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -106,14 +106,15 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
                     self.domain.currentRecordIndex = self.domain.currentPartGroupToCommonGridResults.indexOf( self.domain.currentSelectedPartGroupRecord );
                     this.changeSelectedRow();
                 }
-
             } else {
                 self.domain.currentPartGroupToCommonGridResults = [];
                 self.domain.currentSelectedPartGroupRecord = null;
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -132,7 +133,6 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.partGroupToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedPartGroupRecord, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentRecordIndex );
     }
 
     scrollToSelectedListRow ( dataGrid, rowIndex ) {
