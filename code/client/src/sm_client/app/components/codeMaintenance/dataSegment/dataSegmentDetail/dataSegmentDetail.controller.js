@@ -1,4 +1,4 @@
-// LINT_TAG 8B003C964CC4D8CAC847F827A67565301AB7FF7BA48089791A0F3A8106245B8D
+// LINT_TAG D865A1E8D3A918836497C8F42301208BA7BB559DC74954448E6263D800332153
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -34,6 +34,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.methods = [ '%', 'F' ];
         this.receiverIntefaceFieldList = [ 'CUSTOM1', 'CUSTOM2', 'CUSTOM3' ];
+        this.toleranceValidationList = this.getToleranceValidationList();
         this.filteredReceiverIntefaceFieldList = angular.copy(this.receiverIntefaceFieldList);
         this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE };
         this.methodDesc = '';
@@ -86,6 +87,23 @@ class DataSegmentDetailController extends DataSegmentController {
         //Record Asset
         this.recordAssetGroupsGridContainer = this.enums.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+    }
+
+    getToleranceValidationList() {
+        return [
+            {
+                'id':   'N',
+                'name': this.vari[0].N_NO_VALIDATION_WARNING
+            },
+            {
+                'id':   'M',
+                'name': this.vari[0].M_MESSAGE_WARNING
+            },
+            {
+                'id':   'P',
+                'name': this.vari[0].P_PREVENT_COMPLETION_WITHOUT_OVERRIDE
+            }
+        ];
     }
 
     getListInvItemNumberGridConfig(self) {
@@ -410,6 +428,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.machineCapable = "F";
         this.segmentRecord.machineDataRetrievalMethod = "S";
         this.segmentRecord.dataCaptureLevel = "O";
+        this.segmentRecord.toleranceValidation = "N";
         this.screenIsViewOnly = false;
         this.newRecord = true;
         this.isFirstTimeLapseRow = true;
@@ -596,7 +615,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
             newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
             newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
-
+            newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
             //Prepare data to send to server-- start
             let params = angular.copy(newElement);
             //create clob---Start
@@ -751,6 +770,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
         newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
         newElement.machineDataTestName = this.segmentRecord.machineDataTestName;
+        newElement.toleranceValidation = this.segmentRecord.toleranceValidation || "N";
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         //create clob---Start
@@ -928,6 +948,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
+        newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         // insert grid rows as attribute-- start
@@ -2100,6 +2121,11 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.domain.recordAssetGroupsGridData[idx].assetValue = assetValue.toUpperCase();
             }
         });
+    }
+
+    shouldValidateDataSegmentValue() {
+        let needToValidateElements = [ 'customDataCalculation', 'number', 'spcDataEntry', 'timeControlled', 'timeLapseEvent' ];
+        return needToValidateElements.includes(this.selectedElementType.id);
     }
 }
 

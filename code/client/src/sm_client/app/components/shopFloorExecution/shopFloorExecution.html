@@ -417,6 +417,55 @@
     </div>
 </div>
 
+
+
+
+<!-- data segment override modal -->
+<div class="modal2" id="supervisorOverrideForDataSegment" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].DATA_SEGMENT_OVERRIDE_MODAL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.getVariMessage(vm.authenticateWarningMessage) }}</span></div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label >{{ vm.vari[0].LOGIN_ID }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" id="loginIdInput" ng-model="vm.supervisorLoginId" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label >{{ vm.vari[0].PASSWORD }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="password" id="passwordInput" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class=" col-sm-offset-9 col-sm-2">
+                        <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
+                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
+                        <textarea  class="form-control" rows="6" ng-model="vm.overrideComments" ng-disabled="!vm.supervisorAuthenticateSuccess"  ng-class="{'required-field': vm.drawRedBorder}"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelDataSegmentOverride()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.performDataSegmentOverride()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- Assigned Serial Numbers Modal -->
 <div class="modal" id="serialNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -646,6 +695,7 @@
                             <!--Making data segments readonly based on selected batch-->
                             <a ng-hide = "true">{{vm.setElementReadOnly(element)}}</a>
                             <div>
+                                <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button>
                                 <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
                                         <div class='col-sm-3 text-left'>
                                                 <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
