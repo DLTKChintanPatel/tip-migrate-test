@@ -1,4 +1,4 @@
-// LINT_TAG 5DDA6F2C248B4FF9C1F7B49887A5BE44770801BF8A55962683BF7094199730E7
+// LINT_TAG 7D85991386B3FA8D9846C9D5696CBEB65DA96402108C3954DC62A601950EAD2B
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -107,6 +107,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         } else {
             this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData;
             this.apqTaskPlanGridData = this.filter('orderBy')(this.domain.apqTaskPlanGridData, 'taskSequence');
+            this.prepareApqTaskPlanGridData();
         }
     }
 
@@ -399,7 +400,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 } else {
                     this.isModified = false;
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
-                    this.resetTextRevisedFields();
+                    this.prepareApqTaskPlanGridData();
                     deferred.resolve(true);
                 }
             });
@@ -900,8 +901,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
-                    this.apqTaskPlanGridData = this.filter('orderBy')(this.apqTaskPlanGridData, 'taskSequence');
                     this.domain.apqTaskPlanGridData = this.apqTaskPlanGridData;
+                    this.prepareApqTaskPlanGridData();
                 }
             } );
     }
@@ -1072,7 +1073,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
         openApqStatusPresentationModal(this.apqTaskPlanGridData, this.apqRecord);
     }
 
-    resetTextRevisedFields() {
+    prepareApqTaskPlanGridData() {
+        this.apqTaskPlanGridData = this.filter('orderBy')(this.apqTaskPlanGridData, 'taskSequence');
         this.apqTaskPlanGridData.forEach(row => {
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
