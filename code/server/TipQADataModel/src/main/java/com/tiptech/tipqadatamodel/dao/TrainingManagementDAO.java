@@ -1,4 +1,4 @@
-// LINT_TAG 567692DD986BBF7C36D95739458DBAAB1BAB98F23CF48237E394BD0FD2589D50
+// LINT_TAG E2D833FDC734E24E900BF234917D069A4CFC929DDD544B80F3E6DB306CD338AC
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -937,7 +937,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<SelectDTO> selects = qOptions.getSelects();
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT ");
+        sql.append("SELECT DISTINCT ");
         sql.append("TM_PERSONNEL.ASSESSED_BY, \n");
         sql.append("TM_PERSONNEL.DATE_ASSESSED, \n");
         sql.append("TM_PERSONNEL.DATE_ASSIGNED, \n");
