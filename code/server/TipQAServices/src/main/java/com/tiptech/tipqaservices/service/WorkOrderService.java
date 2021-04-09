@@ -1,4 +1,4 @@
-// LINT_TAG 15123D2117F1F5369BAF3BCF609EC57F38E7149BBB25B3F59E9EB968E2B0FC7B
+// LINT_TAG 28ADCA2DC58ACBE9F2F23CBCBF3FB68B57A4CDC895939590DBB64119424E5BBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1274,10 +1274,14 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
 
         ReportResponseDTO response = new ReportResponseDTO();
+        logger.error("Traveler report debug -> Before fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
+        logger.error("Traveler report debug -> After fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         long start = System.currentTimeMillis();
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        logger.error("Traveler report debug -> Before exporting the joined traveler report, Time: " + dateUtils.getCurrentDBDate());
         reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
+        logger.error("Traveler report debug -> After exporting the joined traveler report, Time: " + dateUtils.getCurrentDBDate());
         return response;
     }
 
@@ -1843,7 +1847,9 @@ public class WorkOrderService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
+        logger.error("Traveler report debug -> Before fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
+        logger.error("Traveler report debug -> After fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         if (reportList.isEmpty()) {
             logger.info("Can not find any workOrder based on your inputs.");
             response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");
