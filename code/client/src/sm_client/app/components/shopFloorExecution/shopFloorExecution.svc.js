@@ -1,4 +1,4 @@
-// LINT_TAG 402232ABDC1A62342011D0C8C606921AFE613EDBA2E59C14FBD294481CE00BE3
+// LINT_TAG 2F78F8B749017CAEDC26736D1E05833A2E44CA769991245F89524D5E8F0277F5
 'use strict';
 import $log from 'hlog';
 
@@ -801,7 +801,7 @@ class ShopFloorExecutionService {
         return columns;
     }
 
-    getSpcDataEntryGridColumns(lang) {
+    getSpcDataEntryGridColumns(lang, element) {
         let columns = [
             {
                 "alignment":    'center',
@@ -817,7 +817,11 @@ class ShopFloorExecutionService {
                 "dataType":     'number',
                 "allowEditing": true,
                 "visible":      true,
-                "caption":      lang.VARIABLE
+                "caption":      lang.VARIABLE,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
+                    container[0].innerText = options.data.variable || "";
+                }
             },
             {
                 "alignment":    'center',
@@ -970,6 +974,18 @@ class ShopFloorExecutionService {
         ];
 
         return columns;
+    }
+
+    getSpcDataEntryCellClass(value, minValue, maxValue) {
+        if (value) {
+            if ((minValue === 0 || minValue) && (value < minValue)) {
+                return 'tip-red-background';
+            }
+            if ((maxValue === 0 || maxValue) && (value > maxValue)) {
+                return 'tip-red-background';
+            }
+        }
+        return "";
     }
 
     getTimeLapseCellBackgroundColor(value, minValue, maxValue, warnValue) {
@@ -1309,6 +1325,14 @@ class ShopFloorExecutionService {
 
     getItemMaster(params) {
         return this.dataService.getItemMaster(params).then(result => result.data);
+    }
+
+    overrideDataSegment(params) {
+        return this.dataService.overrideDataSegment(params).then(result => result.data);
+    }
+
+    getDataSegmentOverrideList(params) {
+        return this.dataService.getDataSegmentOverrideList(params).then(result => result.data);
     }
 }
 

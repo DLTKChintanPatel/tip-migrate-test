@@ -14,7 +14,7 @@
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
                     <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk || !vm.isAppliesToSelected() || vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()" ng-focus="vm.helpModalListener(SEGMENT_TYPE, 'Segment_Type')" ></select>
-                </div>  
+                </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.numMinValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">    
@@ -69,6 +69,10 @@
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"> 
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}">{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}</label>
+                </div>
+                <div class="equal-margin" ng-show="vm.shouldValidateDataSegmentValue()">
+                    <label>{{vm.vari[0].TOLERANCE_VALIDATION }}</label>
+                    <select ng-model="vm.segmentRecord.toleranceValidation" class="form-control" ng-options="type.id as type.name for type in vm.toleranceValidationList" ng-disabled="vm.screenIsViewOnly|| vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()" ></select>
                 </div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>

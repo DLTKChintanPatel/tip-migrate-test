@@ -1,4 +1,4 @@
-// LINT_TAG C28E0253910D7FD5FE5DB2F130E7FED26222E25230A11AD53E6A038DF8CCF8C5
+// LINT_TAG FE71825EDF8638C5FA14E1F0BC28D51205A0AD5A2266AC94D1A7E3021B1DB8B9
 /**
  * Base controller class
  */
@@ -2380,8 +2380,9 @@ class ComponentController {
                 let idx = memoText.indexOf("glyphicon-remove");
                 let firstPart = memoText.substring(0, idx);
                 let secondPart = memoText.substring(idx + 1);
-                let startingIndex = firstPart.lastIndexOf("<span");
-                let endingIdx = firstPart.length + secondPart.indexOf("</span") + 8;
+                //Remove the whole placeholder row span
+                let startingIndex = firstPart.lastIndexOf('<span class="row">');
+                let endingIdx = firstPart.length + secondPart.indexOf('<span class="row">') + 1;
                 memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
             }
         }
@@ -2495,6 +2496,17 @@ class ComponentController {
                     .show(self.getVariMessage(warningMessage).replace("%1%", validApprovalGroup), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 

@@ -66,7 +66,7 @@
                     <div class = "col-md-6">
                         <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
                         <input id="newRoomMinutes" ng-class="{'required-field': vm.massUpdateType != 'update' && !vm.remainingRoomMinutesUpdate}" type="text" validate-number class="form-control" ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.remainingRoomMinutesUpdate || vm.statusUpdateOnly" 
-                                ng-model="vm.newRemainingRoomMinutes"
+                                ng-model="vm.newRemainingRoomMinutes" onkeypress="return event.charCode > 47 && event.charCode < 58;"
                                 style="width:80%">
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                             <div class ="row">
                                 <div class = "col-md-6">
                                     <label class="formText">{{vm.vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
-                                    <input type="text" validate-number ng-model="vm.remainingRoomMinutesUpdate"
+                                    <input type="text" validate-number ng-model="vm.remainingRoomMinutesUpdate" onkeypress="return event.charCode > 47 && event.charCode < 58;"
                                             ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.newRemainingRoomMinutes || vm.statusUpdateOnly" class="form-control" ng-class="{'required-field': vm.massUpdateType != 'update'&& !vm.newRemainingRoomMinutes}" style="width:80%">
                                 </div>
                                 <div class ="col-md-6">

@@ -1,4 +1,4 @@
-// LINT_TAG C30688D8AA01DA8947299B8E4E2379DC2781F14B60AF10C424BCDBA4D50DE962
+// LINT_TAG 88D71F2FBAEBB456D223E792421A4B7EDB8430DCAC230D1C8C1F9F380D36A1D4
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -71,6 +71,10 @@ class GridViewController extends PurchasingDetailController {
             "mode":          "virtual",
             "showScrollbar": "always"
         };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         gridConfig.focusedRowEnabled = true;
         gridConfig.selection.mode = this.selectMode;
         gridConfig.keyExpr = [ "poNumber", "poLine", "releaseNumber", "businessUnit", "routeCode", "inspRequired", "poLineStatus", "hostOrganization", "revision" ];
@@ -79,7 +83,7 @@ class GridViewController extends PurchasingDetailController {
             $log.info('onContentReady');
             let dataGrid = e.component;
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if (sortOptions.length > 0) {
+            if (sortOptions && sortOptions.length > 0) {
                 let opt = sortOptions[0];
                 if (opt) {
                     if ((typeof opt.selector) == 'function') {
@@ -291,6 +295,8 @@ class GridViewController extends PurchasingDetailController {
 
         // let element = dataGrid.getRowElement(this.gridViewService.opLineIndex);
         // dataGrid.getScrollable().scrollToElement(element);
+
+        this.scrollToSelectedListRow(dataGrid, this.gridViewService.opLineIndex);
     }
 }
 

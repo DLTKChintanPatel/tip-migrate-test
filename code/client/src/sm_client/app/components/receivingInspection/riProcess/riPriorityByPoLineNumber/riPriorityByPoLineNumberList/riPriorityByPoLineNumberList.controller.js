@@ -1,4 +1,4 @@
-// LINT_TAG DD99A8CD43901CB0A21E83B81982F2ABD1AC18E42EE25D1C1653036B21E36866
+// LINT_TAG E90E0ACE1460E4516FC670C3FB73EDD614825C6EE5E76B447D4FE137CFBFE3F0
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
@@ -48,7 +48,11 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -114,6 +118,12 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
                     this.changeSelectedRow();
                 }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                self.scrollToSelectedListRow(e.component, self.domain.currentRecordIndex);
             }
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9DD68D57B293954B452ECD0E5E5738CE9AB6439ACBABA14F70A70D9C3708C00
+// LINT_TAG 9DE540DC692CD2A8F82E9B7951D767E50406AA95640EE84F9FF0F44362647179
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -31,7 +31,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         let self = this;
 
         $scope.$on('RI_MAINTENANCE_RECORD_CHANGED', function (event, arg) {
-            self.changeSelectedRow(true);
+            self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.riMaintenanceListData.slice(),
@@ -111,23 +111,9 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         // nothing at the moment
     }
 
-    changeSelectedRow(scroll) {
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.riMaintenanceGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRI, false);
-        if (scroll) {
-            this.scrollToSelectedListRow(dataGrid, this.domain.riMaintenanceListData.indexOf(this.domain.currentSelectedRI));
-        }
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
     }
 
     getListGridConfig(self) {
@@ -138,9 +124,9 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         gridConfig.export = {
             "enabled": true
         };
-        // gridConfig.scrolling = {
-        //     "mode": 'infinite'
-        // };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 8
@@ -250,6 +236,12 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                         }, 305);
                     }
                 }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                self.scrollToSelectedListRow(e.component, self.domain.riMaintenanceListData.indexOf(self.domain.currentSelectedRI));
             }
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 265BE35EECDF63C5C7DA93DA4CBF21A14863307A06D6908F6D58459177F7D1F3
+// LINT_TAG 2CB367C0330B30AD00F74547B933305AF6C0A6EFB0FA4FC03920A1BB14942BC1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -41,6 +41,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
+            self.initializeRiIdentificationFields();
         });
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
@@ -322,6 +323,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
         dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRIIndex);
     }
 
     buildAdditionalGridColumns(self) {
@@ -398,10 +400,14 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.selection = {
             "mode": 'multiple'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -547,7 +553,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     initializeRiIdentificationFields() {
-        if(this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
+        if (this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
             let params = {
                 "risn":         this.domain.currentSelectedRI.risn,
                 "businessUnit": this.userData.businessUnit
@@ -566,8 +572,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 }
             });
         }
-            this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
-        
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
     }
 
     formatDate(riRecord) {

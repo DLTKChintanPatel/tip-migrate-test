@@ -1,5 +1,5 @@
 
-// LINT_TAG ABFDE7C9A034F69E79BEE613B8E655AF277DBC9E217514153DE9F5ED99B9B732
+// LINT_TAG BAFAEDF1C530281546ED48BAFFE261EB505AE01B418358F2A1034D60F5E84A11
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9702,6 +9702,14 @@ class DataService {
 
     validatePermissionToDelete(params) {
         return this.doPut('ac/validatePermissionToDelete', params);
+    }
+
+    overrideDataSegment(params) {
+        return this.doPut('sf/dataSegmentOverride', params);
+    }
+
+    getDataSegmentOverrideList(params) {
+        return this.doPut('sf/getDataSegmentOverride', params);
     }
 
     static factory($q, $http, restService) {

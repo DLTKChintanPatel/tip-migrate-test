@@ -1,4 +1,4 @@
-// LINT_TAG 342480B590DF1DD6EFE708886E1BF75472C835D7D1D90122434FBA7AD71E31E4
+// LINT_TAG BA1C05191C3635B1CDC50DBBC1E0F4D4CE4CA945E18D846608CC5A68D277D3B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2281,7 +2281,8 @@ class IpInspectController extends ComponentController {
     }
 
     isIncompletePriorStepOrder(operationStep, operationStepList) {
-        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C" && operationStep.launchExternalType != "P"));
+        return (!this.isAlternateGroupComplete(operationStep, operationStepList) && (operationStep.operationStatus != "C"
+                && operationStep.launchExternalType != "P") && !(operationStep.altOperation == 'Y' && this.isNullOrEmpty(operationStep.alternateGrp)));
     }
 
     isAlternateGroupComplete(operationStep, operationStepList) {
