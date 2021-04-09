@@ -1,4 +1,4 @@
-// LINT_TAG E4AFB69A26DDDC70ED54E42215E4772DFFFE398E9FD61AC538B6D6EFB3F83AE
+// LINT_TAG C2C212C3A6D587ACDA6B57690DABF3A7566900DD6149387BF15B522D4D4BEFF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1168,7 +1168,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }
         };
         modalSettings.modalInitial = 1;
-        let modalInstance = showInputModal(modalSettings);
+        let modalInstance = showNumericModal(modalSettings);
         return modalInstance.result.then(function (value) {
             return value;
         }, function () {
