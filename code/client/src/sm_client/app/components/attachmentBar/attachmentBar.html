@@ -168,6 +168,20 @@
     </script>
 </div>
 
+<div ng-controller="AttachmentBarCtrl">
+    <script type="text/ng-template" id="modalNumericMessage.html">
+        <div class="modal-header">
+            <h4 class="modal-title">{{modalHeader}}</h4>
+        </div>
+        <div class="modal-body">
+          <label>{{modalMessage}}</label><input type="text" validate-number class="form-control" ng-model="modalInput"  name="none" autocomplete="off"/>
+        </div>
+          <button class="btn btn-primary" ng-attr-title="{{modalOkText}}" id="ok" type="button" ng-disabled="!modalInput || !modalValidate(modalInput)" ng-click="ok()">{{modalOkText}}</button>
+          <button class="btn btn-primary" ng-attr-title="{{modalCancelText}}" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+        </div>
+    </script>
+</div>
+
 <!-- <div ng-if="settings.useDmTemplate"> -->
 <tipdmtemplatefindform lang="vari[0]" ng-if="maintenanceMenuStatus.isopen || holdDmDocumentOpen"></tipdmtemplatefindform>
 <!-- </div> -->

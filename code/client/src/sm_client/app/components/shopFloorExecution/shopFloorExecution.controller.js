@@ -1,4 +1,4 @@
-// LINT_TAG 1B7FE9532636A88089191807AE40F6C9D5E39844219E74732A88CBF1DC9ADC06
+// LINT_TAG A85BCBC7E5C19C87E3A34168227459A54987F13C29C3A72351C3DA8E4F199134
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5959,18 +5959,19 @@ class ShopFloorExecutionController extends ComponentController {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C';
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(forInstructions = false) {
         let attachmentSetting = {
             // "isViewOnly":          false,
-            "isViewOnly":          this.isReadOnlyOrNoEditAccess(),
-            "moduleType":          "SN",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "isViewOnly":              this.isReadOnlyOrNoEditAccess(),
+            "moduleType":              "SN",
+            "canInsertAttachment":     true,
+            "maxAttachmentSize":       0,
+            "allowProprietary":        false,
+            "canShowProprietary":      false,
+            "businessUnit":            "",
+            "attachmentGrp":           0,
+            "viewingDoc":              false,
+            "requirePagesForPdfFiles": forInstructions
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;

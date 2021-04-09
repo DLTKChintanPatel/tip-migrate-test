@@ -1,4 +1,4 @@
-// LINT_TAG 3A09F3EFE7F3065A90CA1977F9798C315307C3EA5B867B8FCBE8DDB7065B83FE
+// LINT_TAG 7711F3254A5A2345774F0DD80E41A0C238F19926D0222E803D0D719DB5E7EA05
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -306,7 +306,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 //this.customElementData[element.bindValue4] = element.maxLimitTc;
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
-                    element.attachmentSettings = this.getAttachmentSettings();
+                    element.attachmentSettings = this.getAttachmentSettings(true);
                 }
                 if (element.elementType === 'spcDataEntry') {
                     this.customElementInstData[element.bindValue] = true;
@@ -1390,7 +1390,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if (this.customDataCaptureInstView.length > 0) {
             for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
                 if (this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
-                    this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings();
+                    this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings(true);
                 }
             }
         }

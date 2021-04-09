@@ -1,4 +1,4 @@
-// LINT_TAG A0A785D65F032266C978DE098F710AEA1BE1A5914CED099E987C80ADFD3461FA
+// LINT_TAG 88C26A3AA79857C5F9680D66D7E23EFD7DBCFCBF13A0B0A845E3AC2C89067F55
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -541,8 +541,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     loadCustomElementForAuditTrial() {
         if (this.specificInstructionAuditTrailSelectedRecord) {
             let params = {
-                "moduleFk": this.specificInstructionAuditTrailSelectedRecord.snSpecInstructionsPk,
-                "moduleRev": this.specificInstructionAuditTrailSelectedRecord.specInstRev,
+                "moduleFk":   this.specificInstructionAuditTrailSelectedRecord.snSpecInstructionsPk,
+                "moduleRev":  this.specificInstructionAuditTrailSelectedRecord.specInstRev,
                 "moduleName": "SNS",
                 "screenName": "specificInstructions"
             };
@@ -557,7 +557,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     } else {
                         if (data.elements && data.elements.length > 0) {
                             data.elements.forEach( (element, index) => {
-                                if(!isNaN(element.elementId)) {
+                                if (!isNaN(element.elementId)) {
                                     element.elementId = -1 * element.elementId;
                                 }  else {
                                     element.elementId = "-1" + element.elementId;
@@ -667,16 +667,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "insertFileOnly":         true
         };
         this.specificInstructionAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "SN",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "isViewOnly":              false,
+            "moduleType":              "SN",
+            "canInsertAttachment":     true,
+            "maxAttachmentSize":       0,
+            "allowProprietary":        false,
+            "canShowProprietary":      false,
+            "businessUnit":            "",
+            "attachmentGrp":           0,
+            "viewingDoc":              false,
+            "excludeDocRev":           true,
+            "requirePagesForPdfFiles": true
         };
         this.auditTrailVisibleAttachmentSettings = {
             "isViewOnly":          true,
@@ -1124,7 +1125,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     getDataSegmentHtml(isAuditTrail, fillElementId) {
         let html = "";
-        if(isAuditTrail) {
+        if (isAuditTrail) {
             html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
             if (isNaN(fillElementId)) {
                 html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
