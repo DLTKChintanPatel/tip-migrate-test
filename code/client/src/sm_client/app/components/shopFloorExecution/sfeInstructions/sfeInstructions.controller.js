@@ -1,4 +1,4 @@
-// LINT_TAG 7711F3254A5A2345774F0DD80E41A0C238F19926D0222E803D0D719DB5E7EA05
+// LINT_TAG 258BCEF07E1795D211B45F99C315FB9083B91E9A3B7229285B4331F3E23BB471
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -307,6 +307,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(true);
+                    element.attachmentSaveEvent = () => {
+                        this.customeElementDataInstUpdated();
+                        if (!this.customElementInstData[element.id]) {
+                            this.customElementInstData[element.id] = "";
+                        }
+                    };
                 }
                 if (element.elementType === 'spcDataEntry') {
                     this.customElementInstData[element.bindValue] = true;
@@ -1387,13 +1393,19 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.assignUILayoutDataSources(this.customDataCaptureInstView);
 
-        if (this.customDataCaptureInstView.length > 0) {
-            for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
-                if (this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
-                    this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings(true);
-                }
-            }
-        }
+        // if (this.customDataCaptureInstView.length > 0) {
+        //     for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
+        //         if (this.customElementInstData[this.customDataCaptureInstView[i].id] == undefined && this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
+        //             this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings(true);
+        //             this.customDataCaptureInstView[i].attachmentSaveEvent = () => {
+        //                 this.customeElementDataInstUpdated();
+        //                 if (!this.customElementInstData[this.customDataCaptureInstView[i].id]) {
+        //                     this.customElementInstData[this.customDataCaptureInstView[i].id] = "";
+        //                 }
+        //             };
+        //         }
+        //     }
+        // }
 
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
