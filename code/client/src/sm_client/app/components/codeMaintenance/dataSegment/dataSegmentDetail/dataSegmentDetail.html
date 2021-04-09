@@ -72,7 +72,7 @@
                 </div>
                 <div class="equal-margin" ng-show="vm.shouldValidateDataSegmentValue()">
                     <label>{{vm.vari[0].TOLERANCE_VALIDATION }}</label>
-                    <select ng-model="vm.segmentRecord.toleranceValidation" class="form-control" ng-options="type.id as type.name for type in vm.toleranceValidationList" ng-disabled="vm.screenIsViewOnlyt|| vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()" ></select>
+                    <select ng-model="vm.segmentRecord.toleranceValidation" class="form-control" ng-options="type.id as type.name for type in vm.toleranceValidationList" ng-disabled="vm.screenIsViewOnly|| vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()" ></select>
                 </div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
