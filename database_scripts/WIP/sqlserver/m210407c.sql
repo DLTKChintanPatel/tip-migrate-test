@@ -329,12 +329,12 @@ Begin
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_VENDOR'
     AND column_name = 'R_STATUS' AND column_default is NULL)
 
-    ALTER TABLE G_WORK_ORDERS ADD DEFAULT 'A' FOR R_STATUS;
+    ALTER TABLE G_VENDOR ADD DEFAULT 'A' FOR R_STATUS;
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_VENDOR'
     AND column_name = 'SUBTIER_TYPE' AND column_default is NULL)
 
-    ALTER TABLE G_WORK_ORDERS ADD DEFAULT 'P' FOR SUBTIER_TYPE;
+    ALTER TABLE G_VENDOR ADD DEFAULT 'P' FOR SUBTIER_TYPE;
 
     -- Table Name : G_VENDOR_SITES changes ---
 
