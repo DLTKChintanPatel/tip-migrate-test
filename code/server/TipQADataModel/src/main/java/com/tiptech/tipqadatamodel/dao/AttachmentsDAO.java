@@ -1,4 +1,4 @@
-// LINT_TAG C15E86160124DD9CD0D0C72244ABEB401DDE12D7C186C4D07BB35F2FA2651CDF
+// LINT_TAG 71BA52B76F7A08B1350A8CEE539360DB94F9A3501C68AB2D9C79D93A7F79DDFF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1356,14 +1356,26 @@ public class AttachmentsDAO extends BaseDAO {
         }
 
         StringBuilder sql = new StringBuilder(200);
-        sql.append("INSERT INTO ");
-        sql.append(critTableName);
-        sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
-        sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-        sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
-        sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
-        sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
-        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, :PAGE)");
+
+        if(!isNull(aRequest.getPage())) {
+            sql.append("INSERT INTO ");
+            sql.append(critTableName);
+            sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
+            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
+            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
+            sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
+            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
+            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, :PAGE)");
+        } else {
+            sql.append("INSERT INTO ");
+            sql.append(critTableName);
+            sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
+            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
+            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
+            sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
+            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
+            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, NULL)");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("AT_SN", newAtSn);
@@ -1378,7 +1390,9 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
         query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
-        query.setParameter("PAGE", aRequest.getPage());
+        if (!isNull(aRequest.getPage())) {
+            query.setParameter("PAGE", aRequest.getPage());
+        }
         int rowCount = query.executeUpdate();
         if (rowCount == 1) {
             responseDTO.setMessage("Success: Insert " + critTableName);
