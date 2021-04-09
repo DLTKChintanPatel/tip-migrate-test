@@ -1,5 +1,5 @@
 
-// LINT_TAG BAFAEDF1C530281546ED48BAFFE261EB505AE01B418358F2A1034D60F5E84A11
+// LINT_TAG 873A9C5AA70242DDEF40E55E27DDC29926154A89A01C826C5AEBBD770892DF0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -37,16 +37,34 @@ class DataService {
         this.mruMapLoaded = false;
         this.startMs = null;
         this.lastUserActivityUpdated = 0;
+        this.lastUserActivity = 0;
+        this.dateCalibration = null;
         this.activityCheckInterval = 20; //In minutes
         this.sessionTimeout = {};
+        this.pollForLoggedInUsersTimeout = null;
     }
 
     getUserActivityCheckInterval() {
-        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
-            //If global product parameter timeout is less than 25 then reduce the activityCheckInterval
-            this.activityCheckInterval = this.getUser().getUserData().setupObj.inactiveUserTime / 2;
+        return 60 * 1000;
+        // if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
+        //     //If global product parameter timeout is less than 25 then reduce the activityCheckInterval
+        //     this.activityCheckInterval = this.getUser().getUserData().setupObj.inactiveUserTime / 2;
+        // }
+        // return this.activityCheckInterval * 60 * 1000;
+    }
+
+    getDateCalibration () {
+        if (this.dateCalibration == null) {
+            let url = this.API_BASE_URL + "getCurrentDBDate";
+            let params = {};
+            let queryJson = angular.toJson(params);
+            return HTTP.get(this).put(url, queryJson).then(data => {
+                this.dateCalibration = new Date(data.data.currentDate).getTime() - new Date().getTime();
+                return this.dateCalibration;
+            });
+        } else {
+            return Promise.resolve(this.dateCalibration);
         }
-        return this.activityCheckInterval * 60 * 1000;
     }
 
     isUndefinedOrNull(obj) {
@@ -332,34 +350,105 @@ class DataService {
 
     updateLoggedInUsers(api, bypassTime) {
         // this.updateRequests(hideLoadPanel);
-        if ((new Date().getTime() - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {
-            return;
-        }
-        if (this.getUser() == undefined) {
-            return;
-        }
-        if (this.getUser().getUserData() == undefined) {
-            return;
-        }
-        if (this.getUser().getUserData().loginId == undefined) {
-            return;
-        }
-        if ((this.getUser().getUserData().businessUnit == undefined)) {
-            return;
-        } else {
+        this.getDateCalibration().then(dateCalibration => {
+            this.lastUserActivity = dateCalibration + new Date().getTime();
+            if ((this.lastUserActivity - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {
+                return;
+            }
+            if (this.getUser() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData().loginId == undefined) {
+                return;
+            }
+            if ((this.getUser().getUserData().businessUnit == undefined)) {
+                return;
+            } else {
+                let loginId = this.getUser().getUserData().loginId;
+                let businessUnit = this.getUser().getUserData().businessUnit;
+                let params = {
+                    "loginId":      loginId,
+                    "businessUnit": businessUnit,
+                    "api":          api
+                };
+                let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
+                let queryParams = angular.toJson(params);
+                this.lastUserActivityUpdated = this.lastUserActivity;
+                //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+                return HTTP.get(this).put(queryUrl, queryParams).then(data => {
+                }, response => {
+                    $log.error('Server Request Error: ', response);
+                    $log.info('response: ', response.statusText);
+                    if (response.status == 401 || response.statusText == 'Unauthorized') {
+                        if (!this.vari || !this.vari[0]) {
+                            this.vari = [];
+                            this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        }
+                        $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
+                    }
+                });
+            }
+        });
+    }
+
+    getLastActivityTime (api) {
+        let url = this.API_BASE_URL + "getLoggedInUsersList";
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().loginId && this.getUser().getUserData().businessUnit) {
             let loginId = this.getUser().getUserData().loginId;
             let businessUnit = this.getUser().getUserData().businessUnit;
             let params = {
                 "loginId":      loginId,
                 "businessUnit": businessUnit,
-                "api":          api
+                "api":          api,
+                "showAllBu":    true
             };
-            let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
-            let queryParams = angular.toJson(params);
-            this.lastUserActivityUpdated = new Date().getTime();
-            //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
-            return HTTP.get(this).put(queryUrl, queryParams);
+            let queryJson = angular.toJson(params);
+            return HTTP.get(this).put(url, queryJson).then(data => {
+                let actualLastActive = this.lastUserActivity;
+                data.data.loggedInUsersList.forEach(item => {
+                    if (item.loginId == this.getUser().getUserData().loginId) {
+                        let lastActive = new Date(item.lastActive).getTime();
+                        if (lastActive > actualLastActive) {
+                            actualLastActive = lastActive;
+                        }
+                    }
+                });
+                return actualLastActive;
+            }, response => {
+                $log.error('Server Request Error: ', response);
+                $log.info('response: ', response.statusText);
+                if (response.status == 401 || response.statusText == 'Unauthorized') {
+                    if (!this.vari || !this.vari[0]) {
+                        this.vari = [];
+                        this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    }
+                    $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
+                }
+                return null;
+            });
+        } else {
+            return Promise.resolve(null);
         }
+    }
+
+    pollForLoggedInUsers (api) {
+        this.pollForLoggedInUsersTimeout = setTimeout(() => {
+            this.getLastActivityTime(api).then(time => {
+                if (time != null) {
+                    if (time > this.lastUserActivity) {
+                        this.lastUserActivity = time;
+                        this.updateSessionTimout();
+                    }
+                    this.pollForLoggedInUsers(api);
+                } else {
+                    clearTimeout(this.pollForLoggedInUsersTimeout);
+                    this.pollForLoggedInUsersTimeout = null;
+                }
+            });
+        }, this.getUserActivityCheckInterval());
     }
 
     doPut(api, queryData, hideLoadPanel, customHeader) {
@@ -377,6 +466,9 @@ class DataService {
             $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
             this.updateSessionTimout();
+            if (!this.pollForLoggedInUsersTimeout) {
+                this.pollForLoggedInUsers("ServiceCall");
+            }
             return data;
         }, response => {
             $log.error('Server Request Error: ', response);
@@ -393,13 +485,25 @@ class DataService {
         });
     }
 
-    updateSessionTimout() {
+    updateSessionTimout(inactiveUserTime = null) {
         clearTimeout(this.sessionTimeout);
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
-            let inactiveUserTime = this.getInactiveUserTime();
-            this.sessionTimeout = setTimeout(function() {
-                $('#timeoutWarning').modal('show');
-            }, 1000 * 60 * (inactiveUserTime - .5));
+            if (inactiveUserTime == null) {
+                inactiveUserTime = 1000 * 60 * (this.getInactiveUserTime() - .5);
+            }
+            this.sessionTimeout = setTimeout(() => {
+                this.getLastActivityTime("ServiceCall").then(time => {
+                    if (time == null || time <= (this.lastUserActivity + 1000)) {
+                        $('#timeoutWarning').modal('show');
+                    } else if (time != null) {
+                        this.lastUserActivity = time;
+                        this.getDateCalibration().then(dateCalibration => {
+                            let currentTime = new Date().getTime() + dateCalibration;
+                            this.updateSessionTimout((1000 * 60 * (this.getInactiveUserTime() - .5)) - (currentTime - time));
+                        });
+                    }
+                });
+            }, inactiveUserTime);
         }
     }
 

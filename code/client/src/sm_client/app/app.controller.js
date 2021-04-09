@@ -1,4 +1,4 @@
-// LINT_TAG 799D727CBE9E6A5FDE0E240627445A5344889A35525841B0690FFEF50AE7A341
+// LINT_TAG 6D1AF58D9453DD78C1DBB039E0C80638A3785F539E73910984FAB7C374701A5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5887,16 +5887,17 @@ class AppController extends ComponentController {
 
     startSessionTimoutCountdown() {
         this.sessionTimoutCounter = 30;
-        this.$scope.$apply();
+        //        this.$scope.$apply();
         this.sessionTimoutCountdown();
     }
 
     sessionTimoutCountdown() {
         let self = this;
-        self.$scope.$apply();
+        // self.$scope.$apply();
         if (self.sessionTimoutCounter > 0) {
-            setTimeout(function() {
+            this.timeout(function() {
                 self.sessionTimoutCounter--;
+
                 self.sessionTimoutCountdown(self);
             }, 1000);
         } else if (self.sessionTimoutCounter == 0) {
