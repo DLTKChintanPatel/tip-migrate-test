@@ -1,4 +1,4 @@
-// LINT_TAG C28E0253910D7FD5FE5DB2F130E7FED26222E25230A11AD53E6A038DF8CCF8C5
+// LINT_TAG 8F4AFB3414F276B7B2CF286D888F47CB846FA20ED45DCABE5227A2B1BAA3D1F0
 /**
  * Base controller class
  */
@@ -2380,8 +2380,9 @@ class ComponentController {
                 let idx = memoText.indexOf("glyphicon-remove");
                 let firstPart = memoText.substring(0, idx);
                 let secondPart = memoText.substring(idx + 1);
-                let startingIndex = firstPart.lastIndexOf("<span");
-                let endingIdx = firstPart.length + secondPart.indexOf("</span") + 8;
+                //Remove the whole placeholder row span
+                let startingIndex = firstPart.lastIndexOf('<span class="row">');
+                let endingIdx = firstPart.length + secondPart.indexOf('<span class="row">') + 1;
                 memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
             }
         }

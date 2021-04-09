@@ -1,4 +1,4 @@
-// LINT_TAG 27AC0B78A4E2400695143C857738A4CED3ACCB6A1324FE0DC9281883E0522084
+// LINT_TAG A0A785D65F032266C978DE098F710AEA1BE1A5914CED099E987C80ADFD3461FA
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -880,6 +880,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         // remove unnecesary white spaces between the tags
         saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
         saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
+
+        // Remove invalid dotted border space holder
+        while (saveHtml.includes('<span style="padding-top:12px" class="tipqaui-dotted-border')) {
+            //only a single span with the custom element id will be saved in db
+            // all other html elements need to be cleared before saving, they will be added on runtime while rendering the instructon
+            let startIdx = saveHtml.indexOf('<span style="padding-top:12px" class="tipqaui-dotted-border');
+            //closing tags of tipquai
+            let closingString = "</tipqaui></span></span></span></span>";
+            let endIdx = saveHtml.substring(startIdx).indexOf(closingString);
+            saveHtml = saveHtml.replace(saveHtml.substring(startIdx, startIdx + endIdx + closingString.length), "");
+        }
+
         return saveHtml;
     }
 
