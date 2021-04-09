@@ -2819,8 +2819,8 @@ public class InspectionService {
         inspectionCriteriaDTO.setCritGroupOrder( ipType.getSpecGrpOrd() );
         inspectionCriteriaDTO.setCritCodeOrder( ipCriteria.getDisplayOrder() );
         inspectionCriteriaDTO.setMinimumDecimalPrecision( ipCriteria.getMinimumDecimalPrecision() );
-        inspectionCriteriaDTO.setPassQty( 0L );
-        inspectionCriteriaDTO.setFailQty( 0L );
+        inspectionCriteriaDTO.setPassQty( BigDecimal.ZERO );
+        inspectionCriteriaDTO.setFailQty( BigDecimal.ZERO );
         inspectionCriteriaDTO.setRevision( 0L );
         inspectionCriteriaDTO.setInternalCritType( "N" );
         inspectionCriteriaDTO.setProcessCode(ipCriteria.getProcessCode());
@@ -2867,8 +2867,8 @@ public class InspectionService {
             
             inspectionCriteriaDTO.setCritCodeOrder( ipCommCritIntfc.getCritCodeOrder() == null ? 0 : ipCommCritIntfc.getCritCodeOrder() );
             
-            inspectionCriteriaDTO.setPassQty( 0L );
-            inspectionCriteriaDTO.setFailQty( 0L );
+            inspectionCriteriaDTO.setPassQty( BigDecimal.ZERO );
+            inspectionCriteriaDTO.setFailQty( BigDecimal.ZERO );
             inspectionCriteriaDTO.setRevision( 0L );
             
             inspectionCriteriaDTO.setInternalCritType( "N" );
@@ -2913,8 +2913,8 @@ public class InspectionService {
             inspectionCriteriaDTO.setMinimumDecimalPrecision( ipCriteriaIntfc.getMinimumDecimalPrecision() );
             inspectionCriteriaDTO.setCritGroupOrder( ipType.getSpecGrpOrd() );
             
-            inspectionCriteriaDTO.setPassQty( 0L );
-            inspectionCriteriaDTO.setFailQty( 0L );
+            inspectionCriteriaDTO.setPassQty( BigDecimal.ZERO );
+            inspectionCriteriaDTO.setFailQty( BigDecimal.ZERO );
             inspectionCriteriaDTO.setRevision( 0L );
             
             inspectionCriteriaDTO.setInternalCritType( "N" );
@@ -6084,14 +6084,14 @@ public class InspectionService {
             
             if ( !isNullorEmpty(measurementData.getSerialNumber())) {
                 ipCriteriaData.setSerialNumber(measurementData.getSerialNumber());
-                ipCriteriaData.setPassQty(measurementData.getPassQty());
-                ipCriteriaData.setFailQty(measurementData.getFailQty());
+                ipCriteriaData.setPassQty(BigDecimal.valueOf(measurementData.getPassQty()));
+                ipCriteriaData.setFailQty(BigDecimal.valueOf(measurementData.getFailQty()));
             } else {
                 if (passQuantities != null && passQuantities.containsKey(measurementData.getCritCode())) {
-                    ipCriteriaData.setPassQty(passQuantities.get(measurementData.getCritCode()));
+                    ipCriteriaData.setPassQty(BigDecimal.valueOf(passQuantities.get(measurementData.getCritCode())));
                 }
                 if (failQuantities != null && failQuantities.containsKey(measurementData.getCritCode())) {
-                    ipCriteriaData.setFailQty(failQuantities.get(measurementData.getCritCode()));
+                    ipCriteriaData.setFailQty(BigDecimal.valueOf(failQuantities.get(measurementData.getCritCode())));
                 }
             }
             

@@ -1,4 +1,4 @@
-// LINT_TAG A8A928CCE570E1A32E734B0081F0C370379B2C00D3FF58E21086875608B78062
+// LINT_TAG AFE4FFC4454E47286F4241EA01F09747DE6290B9EE125097FD7BEE1F87484D59
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -41,8 +41,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private Long numResultSn;
     private String serialNumber;
     private String piece;
-    private Long passQty;
-    private Long failQty;
+    private BigDecimal passQty;
+    private BigDecimal failQty;
     private String operationStatus;
     private String defectCode;
     private Long childNcsn;
@@ -339,19 +339,19 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         this.piece = piece;
     }
 
-    public Long getPassQty() {
+    public BigDecimal getPassQty() {
         return passQty;
     }
 
-    public void setPassQty(Long passQty) {
+    public void setPassQty(BigDecimal passQty) {
         this.passQty = passQty;
     }
 
-    public Long getFailQty() {
+    public BigDecimal getFailQty() {
         return failQty;
     }
 
-    public void setFailQty(Long failQty) {
+    public void setFailQty(BigDecimal failQty) {
         this.failQty = failQty;
     }
 
