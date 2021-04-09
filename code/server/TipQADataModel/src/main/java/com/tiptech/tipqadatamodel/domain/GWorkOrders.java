@@ -108,6 +108,8 @@ public class GWorkOrders  extends DomainBase {
     private long workOrderRevision;
 
     private String lotCode;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
 
     public GWorkOrders() {
         super();
@@ -650,6 +652,22 @@ public class GWorkOrders  extends DomainBase {
 
     public void setChangeEventParentWorkOrder(String changeEventParentWorkOrder) {
         this.changeEventParentWorkOrder = changeEventParentWorkOrder;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 
     @Override

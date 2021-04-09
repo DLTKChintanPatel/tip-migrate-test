@@ -10307,3 +10307,6 @@ TASK_SCHEDULE_STATUS = Task Schedule Status
 PENDING = Pending
 LATE = Late
 
+HOLD_STEP = Hold Step
+YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2 = You cannot update a Step Order Sub Step Combination to less than the current Hold Step Order %1% Sub Step Order %2%
+ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2 = One or more selected Step Order Sub Step Order records to copy are less than the Hold Step Order %1% Sub Step Order %2%
