@@ -1,4 +1,4 @@
-// LINT_TAG AA7CA3445081C4B31A3AE3F3C1136E1DCF6DEDA8411D60B7918118350B36F28D
+// LINT_TAG B0B3494FED9320C28AABFBF9618B6E5E8160A3B74EE2977985B362D75B82E75B
 'use strict';
 import DMCategoryController from './../dmCategory.controller';
 import GridController from '../../../grid/grid.controller';
@@ -88,18 +88,6 @@ class DMCategoryListController extends DMCategoryController {
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             },
-            {
-                "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataType":  'date',
-                "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.DATE_REVISED
-            }
         ];
 
         return columns;
@@ -135,10 +123,12 @@ class DMCategoryListController extends DMCategoryController {
         };
 
         gridConfig.onRowClick = (e) => {
-            self.updateFocusedRow(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.updateFocusedRow(e.data);
 
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmcategory.dmcategoryformview');
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmcategory.dmcategoryformview');
+                }
             }
         };
 

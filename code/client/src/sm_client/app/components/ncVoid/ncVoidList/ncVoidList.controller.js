@@ -1,9 +1,9 @@
-// LINT_TAG D3C70D57098B2A03AB4952BF7EF17CB7E7AC1AAE5B2ECD44D01D410204D33080
+// LINT_TAG 287BC397197D78F755CDA6BE9C3FC74A6B112896E91AACB0EBD0F4048C4816B4
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from '../../grid/grid.controller';
 
 class ncVoidListController extends ncVoidController {
     constructor(ncVoidListService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $timeout) {
@@ -18,6 +18,18 @@ class ncVoidListController extends ncVoidController {
         $scope.$on('NC_VOID_CHANGED', function () {
             self.changeSelectedRow();
         });
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+        this.loadData();
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.domain.voidGridData = this.domain.originalGridData;
+        }
     }
 
     getNcVoidGridConfig(self) {
@@ -50,27 +62,61 @@ class ncVoidListController extends ncVoidController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            if (self.domain.voidGridData.length > 0) {
-                if (self.domain.currentVoidIndex < 0) {
-                    e.component.selectRowsByIndexes([ 0 ]);
-                    self.domain.currentVoidIndex = 0;
-                    self.domain.currentVoidRecord = self.domain.voidGridData[0];
-                } else {
-                    //Uncommenting following code take user to selected row hence use can't scroll where he/she want
-                    // $log.info("currentVoidIndex:", self.domain.currentVoidIndex)
-                    // this.scrollToListRow(e.component, this.domain.currentVoidIndex);
-                    // e.component.selectRows([self.domain.currentVoidRecord]);
-                    //e.component.selectRowsByIndexes([self.domain.currentVoidIndex]);
+            let dataGrid = getGridInstance(self.ncVoidGridContainer);
+            if (self.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.currentVoidRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedVoidGridData = e.component.getSelectedRowsData(0)[0];
+                    if (self.selectedVoidGridData) {
+                        self.domain.currentVoidIndex = 0;
+                        self.setRecord(self.selectedVoidGridData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.voidGridData = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.voidGridData = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentVoidRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentVoidIndex = 0;
+                                    self.setRecord(self.domain.voidGridData[self.domain.currentVoidIndex]);
+                                } else {
+                                    self.domain.currentVoidIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(e);
-            } else {
-                self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
-                self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab(e);
+                } else {
+                    self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
+                    self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                    self.changeSelectedRow();
+                }
             }
         };
 
@@ -87,8 +133,9 @@ class ncVoidListController extends ncVoidController {
         $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
         let dataGrid = getGridInstance(this.ncVoidGridContainer);
         // this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
-        dataGrid.selectRows([ this.domain.currentVoidRecord ]);
-        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
+        // dataGrid.selectRows([ this.domain.currentVoidRecord ]);
+        // dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
+        dataGrid.selectRows(this.domain.currentVoidRecord, false );
     }
 
     scrollToListRow(dataGrid, rowIndex) {

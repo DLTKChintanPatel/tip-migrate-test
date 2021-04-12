@@ -1,4 +1,4 @@
-// LINT_TAG 46ED9B44BA30F00CDC21F4CBEB992A2CC20ADB5EFD0BA1A26CDE523E78AEC903
+// LINT_TAG 51B509E282BFD9924DE02B7710E163316F2AF4C94E082A230619CFFFC056FE3A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -88,10 +88,12 @@ class CategoryCodeFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.categoryCodeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.categoryCodeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

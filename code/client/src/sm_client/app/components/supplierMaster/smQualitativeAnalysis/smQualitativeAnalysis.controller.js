@@ -1,4 +1,4 @@
-// LINT_TAG 9DFE154DA727A68208CCD15BCC47258CDF5CD1F34FFE6EA47F237714D5C2950A
+// LINT_TAG CD700C5F5DAE20D2F7EA3E9A3ED309853F73D27259F775D1888FA3DB60B6BA3C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -32,7 +32,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.qic == "E") {
+        } else if (this.domain.accessMap.qic == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
@@ -180,7 +180,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
@@ -211,7 +213,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
         };
         gridConfig['bindingOptions'] =  {
             "dataSource":            'vm.results',

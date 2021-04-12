@@ -1,7 +1,7 @@
-// LINT_TAG BD88D891BC42DC816453232311B06BD8774EDF8FE83F47638461CF562C27822D
+// LINT_TAG 89FBD2663FC62807DAD68D98E84D94A8C9836DADD24155FF23B1E9C4879FB186
 'use strict';
 import $log from 'hlog';
-import ChTypeController from '../chType.controller'
+import ChTypeController from '../chType.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class ChTypeListController extends ChTypeController {
     constructor(chTypeListService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, chTypeService, messageDialogBoxService) {
-        super("chTypeList", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chTypeList", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -40,15 +40,15 @@ class ChTypeListController extends ChTypeController {
         this.chTypeListCurrentGridConfig = this.getChTypeListCurrentGridConfig(this);
         if (!this.domain.chTypeGridOriginalData || this.domain.chTypeGridOriginalData.length < 1) {
             let params = {
-                allowQueryLbu: 'T',
-                businessUnit: this.userData.businessUnit
-            }
+                "allowQueryLbu": 'T',
+                "businessUnit":  this.userData.businessUnit
+            };
             this.chTypeListService.getChTypeCurrentList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.chTypeList) {
+                    if (data.chTypeList) {
                         let dateModifiedData = data.chTypeList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
@@ -72,14 +72,14 @@ class ChTypeListController extends ChTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -97,7 +97,7 @@ class ChTypeListController extends ChTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.chTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.chTypeRowData) {
-                        this.domain.currentSelectedRecord = self.chTypeRowData
+                        this.domain.currentSelectedRecord = self.chTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                         this.setAccess();
                     }
@@ -117,7 +117,7 @@ class ChTypeListController extends ChTypeController {
                             self.domain.chTypeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.chTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -125,7 +125,7 @@ class ChTypeListController extends ChTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -134,14 +134,16 @@ class ChTypeListController extends ChTypeController {
             getToolBarConfig(e, self, self.chTypeListGridContainer, self.chTypeListGenericName, self.chTypeListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.chtype.chactivation');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.chTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                this.setAccess();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.chtype.chactivation');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.chTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                    this.setAccess();
+                }
             }
         };
 
@@ -156,7 +158,7 @@ class ChTypeListController extends ChTypeController {
     chTypeFilter() {
         let previousLength = this.domain.chTypeGridData.length;
         this.domain.chTypeGridData = this.domain.chTypeGridOriginalData.filter(item => item.chType.startsWith(this.domain.chTypeFilterValue));
-        if(previousLength != this.domain.chTypeGridData.length) {
+        if (previousLength != this.domain.chTypeGridData.length) {
             let dataGrid = getGridInstance(this.chTypeListGridContainer);
             dataGrid.clearSelection();
             this.domain.currentSelectedRecord = {};

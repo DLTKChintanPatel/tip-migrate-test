@@ -65,7 +65,7 @@
                 </div>
             </div>
             <div class="col-sm-2 pull-right">
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled || vm.isCurrentSelectedWorkOrderInProcessOfChangeEvent()">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
@@ -264,8 +264,8 @@
 	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.reverseOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
-            <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-            <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+            <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()" ng-disabled="!vm.domain.userHasSkill"> <span class="glyphicon glyphicon-time"></button>
+            <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || !vm.domain.userHasSkill" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
@@ -362,7 +362,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.skillLevelValidationCancel()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-hide="vm.opValidateSkillFor=='WITNESS'"data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly" ng-hide="vm.opValidateSkillFor=='WITNESS'"data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
             </div>
         </div>
     </div>
@@ -386,19 +386,19 @@
                         <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
+                        <input type="text" id="loginIdInput" ng-model="vm.supervisorLoginId" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                        <input type="password" id="passwordInput" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class=" col-sm-offset-9 col-sm-2">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
+                        <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -416,6 +416,55 @@
         </div>
     </div>
 </div>
+
+
+
+
+<!-- data segment override modal -->
+<div class="modal2" id="supervisorOverrideForDataSegment" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].DATA_SEGMENT_OVERRIDE_MODAL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.getVariMessage(vm.authenticateWarningMessage) }}</span></div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label >{{ vm.vari[0].LOGIN_ID }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" id="loginIdInput" ng-model="vm.supervisorLoginId" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label >{{ vm.vari[0].PASSWORD }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="password" id="passwordInput" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class=" col-sm-offset-9 col-sm-2">
+                        <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
+                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
+                        <textarea  class="form-control" rows="6" ng-model="vm.overrideComments" ng-disabled="!vm.supervisorAuthenticateSuccess"  ng-class="{'required-field': vm.drawRedBorder}"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelDataSegmentOverride()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.performDataSegmentOverride()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- Assigned Serial Numbers Modal -->
 <div class="modal" id="serialNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -438,8 +487,73 @@
                 </div>
             </div>
             <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary pull-left" ng-disabled="vm.productIdentReportDisabled()" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.triggerProductIdentReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CREATE_CONFIGURATION}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.serialNumbersModalClickOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Ident Report -->
+<div class="modal" id="productIdentReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">{{vm.vari[0].PRINT_LABELS}}</h3>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <h5 class="modal-title">{{vm.vari[0].BARCODE_LABEL_OPTION}}</h5>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.barcodeLabelOption" 
+                                value="C">
+                            <label ">{{vm.vari[0].CODE_39}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="radio" ng-model="vm.productIdentReport.barcodeLabelOption"
+                                value="D">
+                            <label>{{vm.vari[0].DATA_MATRIX}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <h5 class="modal-title">{{vm.vari[0].LABEL_OPTION}}</h5>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.labelOption" 
+                                value="S" ng-disabled="vm.productIdentReport.optionDisabled"/>
+                            <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.labelOption"
+                                value="Q" ng-disabled="vm.productIdentReport.optionDisabled"/>
+                            <label>{{vm.vari[0].QUANTITY}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <h5 class="modal-title">{{vm.vari[0].PRINT_OPTION}}</h5>
+                        </div>
+                        <div class="row">
+                            <input type="radio"  ng-model="vm.productIdentReport.pdfType" 
+                                value="S" ng-disabled="vm.productIdentReport.optionDisabled || vm.productIdentReport.labelOption == 'Q'">
+                            <label ">{{vm.vari[0].SINGLE_PAGE}}</label>
+                        </div>
+                        <div class="row">
+                            <input type="radio" ng-model="vm.productIdentReport.pdfType"
+                                value="M" ng-disabled="vm.productIdentReport.optionDisabled || vm.productIdentReport.labelOption == 'Q'">
+                            <label>{{vm.vari[0].MULTIPLE_PAGE}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.prepProductIdentReportFunction()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -532,6 +646,8 @@
                     <!-- Batch Header-->
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
+                            <button class="btn btn-primary" ng-attr-title="{{vm.domain.batchRecordLockStatusMessage}}" ng-hide="vm.domain.lockedBatchPk == 0 && !vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.domain.lockedBatchPk != 0 || vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -579,6 +695,7 @@
                             <!--Making data segments readonly based on selected batch-->
                             <a ng-hide = "true">{{vm.setElementReadOnly(element)}}</a>
                             <div>
+                                <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button>
                                 <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
                                         <div class='col-sm-3 text-left'>
                                                 <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
@@ -748,10 +865,10 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-sm-6">
-                                                        <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementData[element.id]" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')"/>
+                                                        <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate || element.isReadOnly" ng-model="vm.customElementData[element.id]" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')"/>
                                                     </div>
                                                     <div class="col-sm-1">
-                                                        <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                                                        <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
                                                             {{vm.vari[0].STAMP}}
                                                         </button>
                                                         <button class="btn btn-default btn-sm" ng-if="vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
@@ -994,7 +1111,7 @@
 
 <!-- Custome data Warning Model -->
 <div class="modal3" id="customeDataWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog" style="width:50%;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.customeDatawarningMessage}}
@@ -1149,7 +1266,7 @@
                                     <label >{{ vm.vari[0].PASSWORD }}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="password" ng-model="vm.witnessPassword" class="form-control">
+                                    <input type="password" id="witnessPassword" ng-model="vm.witnessPassword" class="form-control">
                                 </div>
                             </div>
                         </div>
@@ -1164,10 +1281,10 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label>{{vm.vari[0].AUTHORIZED_APPROVAL_GROUP}}</label>
-                            <input type="text" id="approvalGrp" class="form-control" ng-readonly="true" ng-model="vm.domain.currentOperationInfo.operation.approvalGroup"  name="approvalGrp" autocomplete="off">
+                            <input type="text" tabindex="-1" id="approvalGrp" class="form-control" ng-readonly="true" ng-model="vm.domain.currentOperationInfo.operation.approvalGroup"  name="approvalGrp" autocomplete="off">
                         </div>
                         <div class="col-sm-offset-3 col-sm-2" style="padding-top:25px">
-                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
+                            <button type="button" id="witnessAuthenticate" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -1985,7 +2102,7 @@
                                 <label>{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input id="transactMaterialModalTransactionQuantity" type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off"/>
+                                <input id="transactMaterialModalTransactionQuantity" type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
                             </div>
                         </div>
                     </div>
@@ -2026,7 +2143,7 @@
                         <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true">
+                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="padding-top: 5px;">
@@ -2090,7 +2207,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true">
+                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -2105,6 +2222,52 @@
         </div>
     </div>
 </div>
+
+<!-- Transact Material Serial Number / Lot Code Prompt -->
+<div class="modal" id="transactMaterialSerialLotCodePrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; max-width: 450px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 style="font-weight: bold;">{{vm.vari[0].TRANSACT_MATERIAL}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="padding-top: 5px; text-align: left;">
+                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="text-align: left;">
+                        <label>{{vm.vari[0].LOT_CODE}}</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" ng-disabled="vm.selectedLotCodeDisabled" capitalize="true" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="transactMaterialSerialLotCodeOk" class="btn btn-primary" ng-click="vm.selectTransactMaterialSerialLotCode()" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div>{{vm.vari[0].OK }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clearTransactMaterialSerialLotCodeData()"  ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    <div>{{vm.vari[0].CANCEL }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal" id="inventoryItemNumberPrompt" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
         <div class="modal-content">
@@ -2425,7 +2588,7 @@
 </div>
 
 <!-- Record Traceability Modal -->
-<div class="modal" id="recordTraceabilityModal" style="z-index: 1049;" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal modal-auto-scroll" id="recordTraceabilityModal" style="z-index: 1049;" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:100%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -2437,14 +2600,9 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <div class="row">
-                            <div class="col-md-5">
-                                <label style="padding-top: 20px; padding-left: 0px; width: auto;">
-                                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
-                                </label>
-                            </div>
-                            <div class="col-md-4" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
+                            <div class="col-md-6" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                                 <label> {{vm.vari[0].TRACEABLE_ITEM}}
                                     <select class="form-control" ng-disabled="vm.domain.sfeViewOnly"
                                         ng-hide="vm.hideTraceableItemAndValue()"
@@ -2453,7 +2611,7 @@
                                     </select>
                                 </label>
                             </div>
-                            <div class="col-md-3" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
+                            <div class="col-md-6" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                                 <label> {{vm.vari[0].VALUE}}
                                     <input type="text" class="form-control" 
                                         ng-hide="vm.hideTraceableItemAndValue()"
@@ -2463,18 +2621,23 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4 text-center">
+                    <div class="col-md-5 text-center">
+                        <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
+                            <span class="slider round"></span>
+                        </label>
                         <label>{{vm.vari[0].TCM_ITEMS_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
                             <span class="slider round"></span>
                         </label>
-                        <label style="margin-left: 10px;">{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
+                        <label style="margin-left: 8px;">{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleOpenQuantityOnly()" ng-checked="vm.showOpenQuantityOnly" />
                             <span class="slider round"></span>
                         </label>
-                        <label style="margin-left: 10px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                        <label style="margin-left: 8px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
                         <label class="switch">
                             <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.showCurrentOperationSelected" />
                             <span class="slider round"></span>
@@ -2584,7 +2747,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-md-4">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.disableCreateNewGroup()" ng-click="vm.openGroupCreationOptionPrompt()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableCreateNewGroup()" ng-click="vm.openGroupCreationOptionPrompt()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
                     </div>
                     <div class="col-md-4">
                         <button type="button" class="btn btn-sm btn-primary" ng-click="vm.viewExistingGroups()">{{vm.vari[0].VIEW_EXISTING_GROUPS}}</button>
@@ -2749,8 +2912,8 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="vm.disableGroupNavFirst('groupManagementWo')" ng-click="vm.navThroughGroupListPrev('groupManagementWo')"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="vm.disableGroupNavLast('groupManagementWo')" ng-click="vm.navThroughGroupListNext('groupManagementWo')"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="vm.disableGroupNavLast('groupManagementWo')" ng-click="vm.navThroughGroupListLast('groupManagementWo')"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="New" ng-hide="!vm.domain.serializedGroup" ng-disabled="vm.disableNewGroupWoRow()" ng-click="vm.addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.disableDeleteGroupWoRow()" ng-click="vm.deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button> 
+                            <button class="btn btn-md btn-sm btn-default" title="New" ng-hide="!vm.domain.serializedGroup" ng-disabled="vm.domain.sfeViewOnly || vm.disableNewGroupWoRow()" ng-click="vm.addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.domain.sfeViewOnly || vm.disableDeleteGroupWoRow()" ng-click="vm.deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button> 
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-disabled="!vm.domain.allowGroupManagementWoGridCellEdit"  ng-click="vm.makeParamForSfeWorkOrderGroupCreation('addNewRowUnderGroup')"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-disabled="!vm.domain.allowGroupManagementWoGridCellEdit" ng-click="vm.cancelGroupMangementWoGridChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>      
                         </div>
@@ -2805,7 +2968,9 @@
                                 <div class="row" ng-if="vm.customDataCaptureInstView && vm.customDataCaptureInstView.length > 0">
                                     <!--TODO: need to update ng-properties according to prev implementation-->
                                     <div class="col-md-3" style="margin-top: 20px">
-                                        <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.domain.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
+                                        <button class="btn btn-primary" ng-attr-title="{{vm.domain.batchRecordLockStatusMessage}}" ng-hide="vm.domain.lockedBatchPk == 0 && !vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
+                                        <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.domain.lockedBatchPk != 0 || vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
+                                        <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.domain.sfeViewOnly || vm.domain.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
                                         ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()"    ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelChangesFromGroupManagement()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
@@ -2816,7 +2981,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                                        <input type="number" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity" ng-disabled="vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
+                                        <input type="number" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity" ng-disabled="vm.domain.sfeViewOnly || vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
                                     </div>
                                     <div class="col-md-2">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
@@ -2855,19 +3020,19 @@
                 </div>
                 <div class="row" style="margin-top: 10px" ng-if="vm.domain.showGroupManagementFooter">
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.serializedGroup" ng-disabled="vm.disableSetWorkingQuantity()" ng-click="vm.setWorkingQuantity()"> {{ vm.vari[0].SET_WORKING_QUANTITY }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.serializedGroup" ng-disabled="vm.domain.sfeViewOnly || vm.disableSetWorkingQuantity()" ng-click="vm.setWorkingQuantity()"> {{ vm.vari[0].SET_WORKING_QUANTITY }}</button>                        
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStartGroup()" ng-click="vm.startOrStopGroup('start')"> {{ vm.vari[0].START_GROUP }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableStartGroup()" ng-click="vm.startOrStopGroup('start')"> {{ vm.vari[0].START_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2" ng-if="!vm.domain.serializedGroup">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.startOrStopGroup('stop')"> {{ vm.vari[0].STOP_GROUP }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableStopAndCompleteGroup()" ng-click="vm.startOrStopGroup('stop')"> {{ vm.vari[0].STOP_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2">
                         <button class="btn btn-md btn-sm btn-primary" ng-click="vm.openGroupNoteModal()"> {{ vm.vari[0].GROUP_NOTE }}</button>                        
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.confirmCompleteGroup()"> {{ vm.vari[0].COMPLETE_GROUP }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.sfeViewOnly || vm.disableStopAndCompleteGroup()" ng-click="vm.confirmCompleteGroup()"> {{ vm.vari[0].COMPLETE_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2">                      
                     </div>
@@ -2894,7 +3059,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12">
-                        <textarea  class="form-control" rows="15" ng-model="vm.groupNoteText" ng-change="vm.groupTextModified()"></textarea>
+                        <textarea  class="form-control" rows="15" ng-model="vm.groupNoteText" ng-change="vm.groupTextModified()" ng-disabled="vm.domain.sfeViewOnly"></textarea>
                         <attachmentbar class="dropup" settings="vm.groupNoteAttachSettings" save-parent="vm.saveGroupNoteAttachment(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -2903,5 +3068,38 @@
     </div>
 </div>
 
+<!-- Duplicate inventory for single use part number warning modal for TC Lower Level -->
+<div class="modal" id="duplicateInventoryWarningModalForTCLower" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div style="margin-left: 20px;">
+                        <span>{{ vm.warningMessage }}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.duplicateInventoryForTcLowerGridContainer" 
+                            gridconfig="vm.duplicateInventoryModalGridConfig"
+                            results="vm.duplicateInventoryModalGridData"
+                            stategenericname="vm.duplicateInventoryForTcLowerGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.duplicateInventoryForTcLowerGridContainer]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick" 
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.duplicateInventoryModalClickOk()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>

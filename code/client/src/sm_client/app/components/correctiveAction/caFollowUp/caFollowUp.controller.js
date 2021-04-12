@@ -1,4 +1,4 @@
-// LINT_TAG 25EAF8FF2CEA5E6EE075AB9AAA6F876EF3D0DE6DF5D0C7D5E3845ECC60D5F8D
+// LINT_TAG 52693BF658AE1FD23A410C67676C4820A28D0552F4C4D109288977B702A4BDE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -31,9 +31,16 @@ class CaFollowUpController extends CorrectiveActionController {
             this.domain.clear();
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+            this.caType = this.domain.getCaType();
+            // this.caTypeOrig = angular.copy(this.caType);
 
             $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                // this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                // this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
             });
 
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
@@ -202,7 +209,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
         this.followupAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -251,7 +258,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "elementType":             "checkbox",
                 "displayLabelID":          "VERIFIED",
                 "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caFlwOk",
                 "isRequired":              true,
@@ -263,7 +270,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "VERIFIED"
+                "helpdoc_key":             "VERIFIED"
             },
             {
                 "id":                      "caFlwDate",
@@ -278,7 +285,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_VERIFIED"
+                "helpdoc_key":             "DATE_VERIFIED"
             },
             {
                 "id":                      "caFlwWho",
@@ -295,7 +302,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "VERIFIED_BY"
+                "helpdoc_key":             "VERIFIED_BY"
             },
             {
                 "id":                      "caFlwActionDue",
@@ -311,7 +318,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_ACTION_DUE"
+                "helpdoc_key":             "DATE_ACTION_DUE"
             },
             {
                 "id":                      "flwWhoModified",
@@ -328,7 +335,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "flwDateModified",
@@ -343,7 +350,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "followupText",
@@ -358,13 +365,13 @@ class CaFollowUpController extends CorrectiveActionController {
                 "dataSourceName":          "caRecord",
                 "bindValue":               "followupText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "FOLLOW_UP_COMMENTS"
+                "helpdoc_key":             "FOLLOW_UP_COMMENTS"
             },
         ];
         this.reinspectionResultView = [
@@ -382,7 +389,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REINSPECTION_RESULTS_GB"
+                "helpdoc_key":             "REINSPECTION_RESULTS_GB"
             },
             {
                 "id":                      "caReinAcc",
@@ -398,7 +405,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REINSPECTION_RESULTS_GB"
+                "helpdoc_key":             "REINSPECTION_RESULTS_GB"
             },
             {
                 "id":                      "caReinDiscr",
@@ -414,7 +421,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REINSPECTION_RESULTS_GB"
+                "helpdoc_key":             "REINSPECTION_RESULTS_GB"
             },
 
         ];
@@ -433,7 +440,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_EFFECTIVE_LOCAL"
+                "helpdoc_key":             "DATE_EFFECTIVE_LOCAL"
             },
             {
                 "id":                      "caEffectQty",
@@ -449,7 +456,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "QUANTITY_EFFECTIVE_LOCAL"
+                "helpdoc_key":             "QUANTITY_EFFECTIVE_LOCAL"
             },
             {
                 "id":                      "caEffectUnit",
@@ -465,7 +472,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "UNIT_EFFECTIVE_LOCAL"
+                "helpdoc_key":             "UNIT_EFFECTIVE_LOCAL"
             },
 
         ];
@@ -523,31 +530,39 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     drilldownCaFlwWho () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caRecord.caFlwWho, this.vari[0].VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caRecord.caFlwWho, this.vari[0].VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownWhoModified () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownPCAVerifiedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caRecord.pcaVerifiedBy, this.vari[0].PCA_REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caRecord.pcaVerifiedBy, this.vari[0].PCA_REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownEffectVerifiedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
@@ -698,6 +713,13 @@ class CaFollowUpController extends CorrectiveActionController {
             setTimeout(() =>{
                 $('#followupText').attr('contenteditable', !this.lookUpUIElementById["followupText"].isReadOnly);
             });
+        }
+        if (this.isFromCaUIConfig) {
+            this.lookUpUIElementById["caFlwOk"].isReadOnly = true;
+            this.lookUpUIElementById["pcaEffectivityVerified"].isReadOnly = true;
+            this.lookUpUIElementById["caReinOh"].isReadOnly = true;
+            this.lookUpUIElementById["caReinAcc"].isReadOnly = true;
+            this.lookUpUIElementById["caReinDiscr"].isReadOnly = true;
         }
     }
 
@@ -1492,7 +1514,9 @@ class CaFollowUpController extends CorrectiveActionController {
             this.$state.go(this.goingToStateWithoutSaving, {});
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
-            this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+            if (this.caRecord) {
+                this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+            }
         }
     }
 
@@ -1503,13 +1527,17 @@ class CaFollowUpController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Warn user if leaving without saving
-                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                    if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
+                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         angular.element('#warnOnUnSavedData').modal('show');
                         break;
+                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
+                        this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
+                        this.caTypeDomain.clearFlags();
                     }
                 }
                 super.cleanup();
@@ -1559,9 +1587,11 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     openZoomMemoForm ( element ) {
-        this.zoomElement = element;
-        angular.element( "#zoomMemo" ).modal( "show" );
-        openZoomMemoForm( this );
+        if (this.caRecord) {
+            this.zoomElement = element;
+            angular.element( "#zoomMemo" ).modal( "show" );
+            openZoomMemoForm( this );
+        }
     }
 
     displayErrorMessage ( message ) {

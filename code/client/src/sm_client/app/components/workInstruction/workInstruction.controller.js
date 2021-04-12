@@ -1,4 +1,4 @@
-// LINT_TAG 1B0CEDB3D697CDDD709C47471EA3079BA31A2E6743A00A4B79037CAFA2A4DA4F
+// LINT_TAG E4E4657A88C897C617823C5C23724CD8FCDC6433C4C6B12017B0509A60A2D45A
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -9,7 +9,8 @@ import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/mas
 import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import GridController, { gridDoubleClick } from '../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../grid/grid.controller';
-
+import { openStepOrderFindForm } from "../common/stepOrderFindForm/stepOrderFindForm.controller";
+import lodash from 'lodash';
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( 'workInstruction', dataService, $state, $q, $scope, workinstructiondomain );
@@ -136,6 +137,8 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
                     this.domain.workInstructions.header.changeEventNum = angular.copy(this.domain.workInstructions.selectedWo.changeEventNum);
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? angular.copy(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : angular.copy(this.domain.workInstructions.selectedWo.planningApprovalType);
+                    this.domain.workInstructions.header.holdStepOrder = angular.copy(this.domain.workInstructions.selectedWo.holdStepOrder);
+                    this.domain.workInstructions.header.holdStepOrderSub = angular.copy(this.domain.workInstructions.selectedWo.holdStepOrderSub);
                 }
                 break;
             default:
@@ -251,8 +254,8 @@ class WorkInstructionController extends ComponentController {
             "stepOrderSub":   selectedOpStep.stepOrderSub,
             "routeCode":      selectedRecord.routeCode,
             "routeNumber":    selectedRecord.routingNumber,
-            'planNumber':     selectedRecord ? selectedRecord.planNumber : null,
-            'planRevision':   selectedRecord ? selectedRecord.planRevision : null,
+            'planNumber':     selectedOpStep ? selectedOpStep.planNumber : null,
+            'planRevision':   selectedOpStep ? selectedOpStep.planRevision : null,
             'manageByRoute':  this.domain.workInstructions.queryType == 'routing' ? true : false,
             'opcodeRevision': selectedOpStep.opcodeRevision
 
@@ -400,11 +403,11 @@ class WorkInstructionController extends ComponentController {
         header.businessUnit = this.userData.businessUnit;
         if (type == "routing") {
             this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting).then(() =>{
-                this.navigateToOpStepTab();
+                this.navigateToSpecificInstructionTab();
             });
         } else {
             this.getWoStepRelation(this.domain.workInstructions.selectedWo).then(() =>{
-                this.navigateToOpStepTab();
+                this.navigateToSpecificInstructionTab();
             });
         }
 
@@ -461,6 +464,26 @@ class WorkInstructionController extends ComponentController {
                     && (this.domain.workInstructions.header.approvalStatus == 'NEW'
                     || this.domain.workInstructions.header.planNumber != 0)) {
                 flag = false;
+            }
+            // Mass update during Change event
+            if (this.domain.workInstructions.selectedWo &&
+                this.domain.workInstructions.queryType == 'workOrder' &&
+                this.domain.workInstructions.selectedWo.planNumber != 0 &&
+                this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW" &&
+                this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" &&
+                this.domain.workInstructions.selectedWo.changeEventParentWorkOrder == null) {
+                this.changeEventMassUpdateData = {
+                    "workOrder":         this.domain.workInstructions.selectedWo.workOrder,
+                    "planNumber":        this.domain.workInstructions.selectedWo.planNumber,
+                    "planRevision":      this.domain.workInstructions.selectedWo.planRevision,
+                    "woMaxStepOrder":    this.domain.woMaxStepOrder,
+                    "woMaxStepOrderSub": this.domain.woMaxStepOrderSub
+                };
+            } else {
+                this.changeEventMassUpdateData = null;
+            }
+            if (this.changeEventMassUpdateData) {
+                flag = true;
             }
         }
         return flag;
@@ -523,7 +546,7 @@ class WorkInstructionController extends ComponentController {
     cancelChangeEventEnabled() {
         let disabled = true;
         if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo &&
-            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
+            this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
             disabled = false;
         }
         return disabled;
@@ -549,10 +572,11 @@ class WorkInstructionController extends ComponentController {
                             fields.push(field);
                         }
                         for (let field of fields) {
-                            if (data.workOrder[field] === null) {
+                            if (field != "holdStepOrder" && field != "holdStepOrderSub" && data.workOrder[field] === null) {
                                 delete data.workOrder[field];
                             }
                         }
+                        this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         angular.merge(this.domain.workInstructions.selectedWo, data.workOrder);
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
@@ -920,6 +944,119 @@ class WorkInstructionController extends ComponentController {
                     this.domain.ipSetup = data.data.ipSetup;
                 }
             } );
+    }
+
+    hasChangeEventParent() {
+        return this.domain.workInstructions &&
+               this.domain.workInstructions.selectedWo &&
+               !this.isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
+    }
+
+    setWorkOrderMaxStepAndSubStep(opStepsList) {
+        this.domain.woMaxStepOrder = 0;
+        this.domain.woMaxStepOrderSub = 0;
+        if (opStepsList && opStepsList.length > 0) {
+            let tmpOpStepsList = angular.copy(opStepsList);
+            tmpOpStepsList.sort((a, b) => {
+                if (a.stepOrder == b.stepOrder) {
+                    return a.stepOrderSub > b.stepOrderSub ? -1 : 1;
+                } else {
+                    return a.stepOrder > b.stepOrder ? -1 : 1;
+                }
+            });
+            let opStep = tmpOpStepsList.find(item => item.operationStatus != 'W' && item.operationStatus != 'A');
+            if (opStep) {
+                this.domain.woMaxStepOrder = opStep.stepOrder;
+                this.domain.woMaxStepOrderSub = opStep.stepOrderSub;
+            }
+        }
+    }
+
+    updateHoldStep(stepOrder, stepOrderSub) {
+        let params = {
+            "workOrder":        this.getCurrentWorkOrderCode(),
+            "businessUnit":     this.userData.businessUnit,
+            "holdStepOrder":    stepOrder,
+            "holdStepOrderSub": stepOrderSub
+        };
+
+        this.dataService.updateWorkOrderHoldStep(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.handleUpdatedWorkOrders(data.updatedWorkOrderList);
+                    this.updateCurrentWorkOrderData(data.workOrder);
+                }
+            });
+    }
+
+    updateWorkOrderData(targetWorkOrderObj, sourceWorkOrderObj) {
+        if (targetWorkOrderObj && sourceWorkOrderObj) {
+            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
+            let nullAllowed = new Set([ "holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder" ]);
+            keysToUpdate
+                .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key))
+                .forEach(key => targetWorkOrderObj[key] = sourceWorkOrderObj[key]);
+        }
+    }
+
+    handleUpdatedWorkOrders(updatedWorkOrderList) { // this function has also been passed to mass update directive
+        if (updatedWorkOrderList) {
+            updatedWorkOrderList.forEach(wo => {
+                let woInList = this.domain.workInstructions.workOrderList.find(r => r.workOrder == wo.workOrder);
+                this.updateWorkOrderData(woInList, wo);
+            });
+        }
+    }
+
+    updateCurrentWorkOrderData(workOrderObj) {
+        let selectedWo = lodash.get(this, "domain.workInstructions.selectedWo", null);
+        if (selectedWo) {
+            this.updateWorkOrderData(selectedWo, workOrderObj);
+            // TODO: set extra fields, broadcast,
+            this.getWoStepRelation(selectedWo);
+            this.getWorkOrderSpecificInstructionList(selectedWo);
+            this.setHeader();
+            this.scope.$broadcast("UPDATE_WORK_ORDER_SELECTION");
+        }
+    }
+
+    getCurrentWorkOrderCode() {
+        return lodash.get(this, "domain.workInstructions.selectedWo.workOrder", null);
+    }
+
+    getCurrentApprovalStatus() {
+        return lodash.get(this, "domain.workInstructions.selectedWo.planApprovalStatus", null);
+    }
+
+    openStepOrderFindForm() {
+        openStepOrderFindForm(this, this.getCurrentWorkOrderCode(), null, {}, { "multipleSelection": false, "fromWorkOrderHoldStep": true });
+    }
+
+    stepOrderFindFormGridClickOK(selectedRows) {
+        let holdStep = selectedRows[0];
+        if (holdStep &&
+            (holdStep.stepOrder != this.domain.workInstructions.selectedWo.holdStepOrder ||
+                holdStep.stepOrderSub != this.domain.workInstructions.selectedWo.holdStepOrderSub)) {
+            this.updateHoldStep(holdStep.stepOrder, holdStep.stepOrderSub);
+        }
+    }
+
+    isHoldStepEditable() {
+        return (!this.domain.screenIsViewOnly) && this.getCurrentApprovalStatus() == "NEW" && !this.domain.recordEdited && !lodash.get(this, "domain.workInstructions.selectedWo.changeEventParentWorkOrder", null);
+    }
+
+    isOperationStepOnHold(operationStep) {
+        let holdStepOrder = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", null);
+        let holdStepOrderSub = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", null);
+        return holdStepOrder != null &&
+            holdStepOrderSub != null &&
+            operationStep &&
+            (operationStep.stepOrder < holdStepOrder ||
+                (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub <= holdStepOrderSub)
+            );
     }
 }
 

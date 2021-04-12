@@ -849,12 +849,12 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipworkorderfindform lang="vm.lang" pagescope="vm"></tipworkorderfindform>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
-<tipworkorderoperationstepsfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderoperationstepsfindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-<tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
+<tipworkorderfindform lang="vm.lang" ng-if="vm.findFormLoaded.workOrderFindForm" pagescope="vm"></tipworkorderfindform>
+<tipassetnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope="vm"></tipassetnumberfindform>
+<tipworkorderoperationstepsfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workOrderOperationStepsFindForm" pagescope="vm"></tipworkorderoperationstepsfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
+<tipoperationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.operationFindForm" pagescope="vm"></tipoperationfindform>
+<tipworkcenterfind lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfind>
 
-<tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm"></tipncworkflowholdstatusprompt>
+<tipncworkflowholdstatusprompt lang="vm.vari[0]" ng-if="vm.findFormLoaded.ncWorkflowHoldStatusPrompt" pagescope="vm"></tipncworkflowholdstatusprompt>
 

@@ -1,7 +1,7 @@
-// LINT_TAG C6CE016E89D4AC982BF88EB5E58D404DDF6F0B0A7FCE02A08D03B0E9EA2B339B
+// LINT_TAG C21B44F4F67DF7EEB4A5573220C4DCB3C57887053A4E27E1FBD68421ADC69520
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class RiPriorityByPartNumberListController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberListService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
-        super("riPriorityByPartNumberList", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPartNumberList", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPartNumberListService = riPriorityByPartNumberListService;
@@ -45,20 +45,26 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.riPriorityByPartNumberGridContainer);
+
+            self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -71,7 +77,7 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
                     e.component.selectRowsByIndexes(0);
                     self.riPriorityByPartNumberRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riPriorityByPartNumberRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByPartNumberRowData
+                        this.domain.currentSelectedRecord = self.riPriorityByPartNumberRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -79,8 +85,6 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()
@@ -105,13 +109,21 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
             getToolBarConfig(e, self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                self.scrollToSelectedListRow(e.component, self.domain.originalGridDataResults.indexOf(e.selectedRowsData[0]));
             }
         };
 

@@ -2,16 +2,16 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="dashboardSummaryTab" role="presentation" class="tablinks active"
-                onclick="openTab(event, 'dashboardSummary')">
+                onclick="openTab(event, 'dashboardSummary')" style="height: 40px">
                 <a id="dashboardSummaryLink" ng-attr-title="{{vm.vari[0].SUMMARY}}" class="inner_tab wrap-lablel "
-                    aria-controls="">
+                    aria-controls="" style="height: 40px">
                     {{vm.vari[0].SUMMARY}}
                 </a>
             </li>
             <li id="dashboardChartingTab" role="presentation" class="tablinks"
-                onclick="openTab(event, 'dashboardCharting')" ng-click="vm.reRenderChart()">
+                onclick="openTab(event, 'dashboardCharting')" ng-click="vm.reRenderChart()" style="height: 40px">
                 <a id="dashboardChartingLink" ng-attr-title="{{vm.vari[0].CHARTING}}" class="inner_tab wrap-lablel "
-                    aria-controls="">
+                    aria-controls="" style="height: 40px">
                     {{vm.vari[0].CHARTING}}
                 </a>
             </li>
@@ -62,13 +62,13 @@
                         <label>{{vm.vari[0].APPROVAL_GROUP_ASSIGNED_RECORDS}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.approvalGroupAssginedGridContainter" 
+                        <tipgrid gridcontainer="vm.approvalGroupAssginedGridContainter"
                             gridconfig="vm.approvalGroupAssginedGridConfig"
                             results="vm.approvalGroupAssginedGridData"
                             stategenericname="vm.approvalGroupAssginedGridGenericName"
                             selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.approvalGroupAssginedGridContainter]"
-                            lang="vm.vari[0]" 
-                            securitygroups="vm.securityGroups" 
+                            lang="vm.vari[0]"
+                            securitygroups="vm.securityGroups"
                             savestate="vm.saveGridConfigOkClick"
                             deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
                         </tipgrid>
@@ -109,7 +109,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].TOTAL}}:</label>
-                    
+
                         <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_ABBR}}:</label>
                         <label>{{vm.totalDashboardAssingedRecord['ncCount']}}</label>
                         <label style="padding-left: 15px;">{{vm.vari[0].NC_TASKS}}:</label>
@@ -122,7 +122,7 @@
 
                         <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">{{vm.vari[0].CH_ABBR}}:</label>
                         <label>{{vm.totalDashboardAssingedRecord['chCount']}}</label>
-                        
+
                         <label style="padding-left: 15px;" ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">{{vm.vari[0].AM_ABBR}}:</label>
                         <label>{{vm.totalDashboardAssingedRecord['amCount']}}</label>
 
@@ -291,9 +291,9 @@
                 </div>
             </div>
             <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
                     ng-click="vm.removeChartFromDashboard();">{{ vm.vari[0].REMOVE_CHART}}</button>
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -325,7 +325,7 @@
             </div>
             <div class="modal-body">
                 <select ng-model="vm.newChartId" class="form-control chart-type-select"
-                    ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable | orderBy: 'chartName' "></select>
+                    ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable"></select>
                 <!-- <form class="form-horizontal offset-top">
             <div class="form-group">
                 <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>
@@ -343,11 +343,12 @@
             </div>
             <div class="modal-footer">
                 <!-- <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChart();" ng-class="{ 'disable-cursor': vm.isAddChartModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartModalSubmitBtnDisabled();">{{ vm.vari[0].ADD_CHART_BTN_TEXT }}</button> -->
+                <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
                     ng-click="vm.addNewChartToDashboard();"
                     ng-class="{ 'disable-cursor': vm.isAddChartToDashboardModalSubmitBtnDisabled() }"
                     ng-disabled="vm.isAddChartToDashboardModalSubmitBtnDisabled();">{{ vm.vari[0].SAVE }}</button>
-                <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
+
             </div>
         </div>
     </div>
@@ -428,8 +429,8 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.selectDashboardConfigGridContainer" 
-                            gridconfig="vm.selectDashboardConfigGridConfig" 
+                        <tipgrid gridcontainer="vm.selectDashboardConfigGridContainer"
+                            gridconfig="vm.selectDashboardConfigGridConfig"
                             results="vm.selectDashboardConfigGridData">
                         </tipgrid>
                     </div>
@@ -441,12 +442,12 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertHighCheckBoxValue" 
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertHighCheckBoxValue"
                                 ng-change="vm.emailCheckboxChanged()"/>
                         <label style="margin-left:5px;">{{vm.vari[0].HIGH_ALERT}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertLowCheckBoxValue" 
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertLowCheckBoxValue"
                                 ng-change="vm.emailCheckboxChanged()"/>
                         <label style="margin-left:5px;">{{vm.vari[0].LOW_ALERT}}</label>
                     </div>
@@ -458,7 +459,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.selectDashboardConfigModalOkDisabled()" 
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.selectDashboardConfigModalOkDisabled()"
                     ng-click="vm.selectDashboardConfigModalOkClicked()" >{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
             </div>
@@ -476,8 +477,8 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12" ng-if="vm.showTrendDrillDownGrid">
-                        <tipgrid gridcontainer="vm.trendDrillDownGridContainer" 
-                            gridconfig="vm.trendDrillDownGridConfig" 
+                        <tipgrid gridcontainer="vm.trendDrillDownGridContainer"
+                            gridconfig="vm.trendDrillDownGridConfig"
                             results="vm.trendDrillDownGridData"
                             pagescope="vm">
                         </tipgrid>

@@ -1,4 +1,4 @@
-// LINT_TAG C268ECA6B0B244D5F694E18ABD484C0E7DBFA21CD298B7FF147975420376FBC9
+// LINT_TAG 23649BDB0957C73AF853A44BFA58911F9B2256D3BFD5DAA1DD539394AA93EB2F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2877,7 +2877,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
@@ -2906,7 +2908,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
@@ -3219,7 +3223,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

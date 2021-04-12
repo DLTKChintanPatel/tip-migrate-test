@@ -1,4 +1,4 @@
-// LINT_TAG DA5F60BDF0A7EC27E1E2A9F96FDF7B7D59952BFBD8BEECB5D73BFDE8930272D5
+// LINT_TAG C811B05C3C57D53E9F3208EED303A4355EA399B7A3ACFE1041FF1DC929961732
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -111,7 +111,7 @@ class AssetStatusFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.assetStatusGridClickOK();
                 }, 0);

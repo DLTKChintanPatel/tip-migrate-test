@@ -1,4 +1,4 @@
-// LINT_TAG A6797EFA9B0D7EA63F39E5E5835721F3A7BE217665533B415141C8889A8315A6
+// LINT_TAG 97427166D4962B88B6340E18CB0B79A978012BEB5062C7CD1CD6E751C9EE1B51
 'use strict';
 import $log from 'hlog';
 import TmTrainingMethodController from '../tmTrainingMethod.controller';
@@ -113,11 +113,13 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

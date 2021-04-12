@@ -1,4 +1,4 @@
-// LINT_TAG 6827C7600E454F5DBAE0BCFB4AB66E01062DD877DDDF74AC178C2995A9B3DB5E
+// LINT_TAG A0B6D36FB523356B824824F16A39DFF6CF515F32783BED57B00DB5313368B2A7
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -120,16 +120,18 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.setNcType( e.data );
-            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.indexOf(e.data);
-            if (gridDoubleClick(e)) {
-                this.getDispositionCodes().then(() => {
-                    this.$state.go("app.nctypesetup.nctypesetupactivation.general");
-                });
-            } else {
-                setTimeout(() => {
-                    this.getDispositionCodes();
-                }, 400);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setNcType( e.data );
+                this.domain.currentRecordIndex = this.domain.ncTypeListGridData.indexOf(e.data);
+                if (gridDoubleClick(e)) {
+                    this.getDispositionCodes().then(() => {
+                        this.$state.go("app.nctypesetup.nctypesetupactivation.general");
+                    });
+                } else {
+                    setTimeout(() => {
+                        this.getDispositionCodes();
+                    }, 400);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);

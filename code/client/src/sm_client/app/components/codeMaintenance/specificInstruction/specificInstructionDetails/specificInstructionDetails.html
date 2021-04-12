@@ -70,7 +70,7 @@
     </div> -->
     <div class="row">
         <div class="col-md-12 col-sm-12">
-            <button class="btn btn-md btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="vm.screenIsViewOnly || vm.domain.isSpecficInstructionAddToPlan" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
             <summernote class="form-control input-md" id="summernote" height="450" style="margin-bottom: 0px;" config="vm.summerNoteConfig" ng-model="vm.specificInstructionRecord.specificInstruction"></summernote>
             <attachmentbar class="dropup" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)"></attachmentbar>
         </div>
@@ -132,7 +132,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <div ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                            <div id="auditTrialDataSegment" ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
                             <attachmentbar class="dropdown" settings="vm.specificInstructionAuditTrailAttachmentSettings"
                             ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:8')" ></attachmentbar>
                         </div>

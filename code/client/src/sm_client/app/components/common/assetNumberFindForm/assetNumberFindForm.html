@@ -217,10 +217,10 @@
     </div>
 </div>
 
-<tipassetcategoryfindform lang="vm.vari[0]" pagescope="vm"></tipassetcategoryfindform>
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipassetfamilyfindform lang="vm.vari[0]" pagescope="vm"></tipassetfamilyfindform>
-<tipstockroomlocfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomlocfindform>
+<tipassetcategoryfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetCategoryFindForm" pagescope="vm"></tipassetcategoryfindform>
+<tipsupplierfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.supplierFindForm" pagescope='vm'></tipsupplierfindform>
+<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm"></tipcustomerfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
+<tipassetfamilyfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetFamilyFindForm" pagescope="vm"></tipassetfamilyfindform>
+<tipstockroomlocfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.stockRoomLocFindForm" pagescope="vm"></tipstockroomlocfindform>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9484A644816C5E68047E701CCED94EFC23F0CE6144BB1F6991E47D6FDB424923
+// LINT_TAG 724BA473FC78647F03B2B1A16C3708364D44FA5C66834476071EC3830D861EA4
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -128,10 +128,12 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!this.relationDataEdited) {
-                this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.currentSelectedRecord = e.data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);

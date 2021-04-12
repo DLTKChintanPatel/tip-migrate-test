@@ -480,6 +480,26 @@
                     </div>
                 </fieldset>
             </div>
+            <div ng-if="vm.queryData.agentType == 'WorkCenter'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].WORK_CENTER_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                ng-attr-title="{{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}">
+                                {{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}"
+                                    ng-model="vm.interfaceAgentOptionsData.AllowOrgIdFilteringWorkCenter"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
             <div ng-if="vm.queryData.agentType == 'Receiver'">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{vm.vari[0].ITEM_RELATED_SETTINGS}}</legend>

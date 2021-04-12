@@ -1,4 +1,4 @@
-// LINT_TAG 7ECED7D4F17B25A6B97DB018CC1F3D5ECA9B62962E644E8E87608FB387DB7E04
+// LINT_TAG D7D77A79530868B61BC9C38AEB84CB6AA59557A0FD1E06C71FAD5B0AC7FF8A8
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -38,8 +38,11 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             }
         });
 
-        $scope.$on('OP_STEP_LIST_CHANGED', function(event, arg) {
-            self.scope.$parent.vm.scope.$parent.vm.opStepListGridData = self.domain.workInstructions.opListGridData;
+        $scope.$on(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED, () => {
+            if (this.domain.workInstructions.specificInstructionList) {
+                this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+                this.changeSeletedRow();
+            }
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -97,7 +100,9 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToSpecificInstructions();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.navToSpecificInstructions();
+            }
         };
         return gridConfig;
     }
@@ -107,7 +112,8 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption":   lang.OPERATION_CODE,
+                "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
@@ -175,7 +181,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
     }
 
     changeSeletedRow() {
-        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+        if (this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
             let dataGrid = getGridInstance(this.specificListGridContainer);
             if (this.domain.workInstructions.specificInstructionList.length > 0 ) {
                 if (!this.domain.workInstructions || !this.domain.workInstructions.specificInstructionsHeader || this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {

@@ -1,4 +1,4 @@
-// LINT_TAG F1EBC498A5320C63D0423D9E212D84EFDA7DB9E98D5C725E3773F05EB57A606B
+// LINT_TAG 5C89DF3D1B016EEA6B81FC9EED847168BC02B26C7757A9DA6B1D9C174CC3BA45
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -114,12 +114,14 @@ class NcTaskCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.getTaskCodeNotesData(e.data);
-            this.taskCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickNcTaskCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getTaskCodeNotesData(e.data);
+                this.taskCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickNcTaskCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

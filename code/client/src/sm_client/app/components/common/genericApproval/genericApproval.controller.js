@@ -1,4 +1,4 @@
-// LINT_TAG 332D4DB886188814253FA36C098FCDE10547FABD14EF1B078D47DBD9B451CAFE
+// LINT_TAG F16D9D59480229D419DD29EB96BA6FC5FFD6C83BD972365951E788F7202B1140
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -164,11 +164,15 @@ class GaApprovalsController extends ComponentController {
         this.dateCompleted = null;
         this.whoCompleted = null;
         if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
-            if (this.parentObject.dateModifiedRouting && !this.fromMdWorkOrder) {
-                this.dateCompleted = new Date(this.parentObject.dateModifiedRouting);
-            }
-            if (this.parentObject.whoModifiedRouting && !this.fromMdWorkOrder) {
-                this.whoCompleted = this.parentObject.whoModifiedRouting;
+            if (this.planItem == 'ROUTING' || this.planItem == 'OPERATION CODE' || this.planItem == 'INSTRUCTIONS') {
+                this.setDateCompletedAndCompletedBy(this.parentObject);
+            } else {
+                if (this.parentObject.dateModifiedRouting && !this.fromMdWorkOrder) {
+                    this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModifiedRouting);
+                }
+                if (this.parentObject.whoModifiedRouting && !this.fromMdWorkOrder) {
+                    this.whoCompleted = this.parentObject.whoModifiedRouting;
+                }
             }
         }
     }
@@ -217,7 +221,9 @@ class GaApprovalsController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -312,14 +318,14 @@ class GaApprovalsController extends ComponentController {
     reload (data) {
         this.loadGAApprovalsGrid();
         if (this.parentVm.refreshWorkOrder) {
-            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
         }
         if (this.parentVm.refreshParentData) {
             this.parentVm.refreshParentData();
         }
         if (data.gWorkOrderResponse) {
             if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {
-                this.dateCompleted = new Date(data.gWorkOrderResponse.dateModifiedRouting);
+                this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(data.gWorkOrderResponse.dateModifiedRouting);
             }
             if (data.gWorkOrderResponse.whoModifiedRouting && !this.fromMdWorkOrder) {
                 this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
@@ -507,7 +513,7 @@ class GaApprovalsController extends ComponentController {
                         });
                         if (approved) {
                             if (this.parentVm.refreshWorkOrder) {
-                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
                             }
                             if (this.parentVm.refreshParentData) {
                                 this.parentVm.refreshParentData();
@@ -679,6 +685,17 @@ class GaApprovalsController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setDateCompletedAndCompletedBy(record) {
+        if (!this.fromMdWorkOrder) {
+            if (record.dateModified) {
+                this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(record.dateModified);
+            }
+            if (record.whoModified) {
+                this.whoCompleted = record.whoModified;
+            }
+        }
     }
 }
 

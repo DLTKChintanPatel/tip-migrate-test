@@ -1,4 +1,4 @@
-// LINT_TAG 8D2BE801C956A31E7C80AFCD5D72514849849C9402EA78DEB983AA97C4A4130A
+// LINT_TAG E4D023426A7C68EE1CB84BE7555B7D04AC36BA56BC33D96B180EAC43CDDA0BFE
 'use strict';
 import $log from 'hlog';
 import QualitativeIndicatorController from '../qualitativeIndicator.controller';
@@ -81,11 +81,13 @@ class QualitativeIndicatorListController extends QualitativeIndicatorController 
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

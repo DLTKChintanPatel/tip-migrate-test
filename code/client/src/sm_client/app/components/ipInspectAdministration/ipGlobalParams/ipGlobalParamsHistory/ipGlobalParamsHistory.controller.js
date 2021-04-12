@@ -1,4 +1,4 @@
-// LINT_TAG 8EFCADA02F1A95702F2F6C6134CF738A0F96BBAB81D416E3E0688A97907069A9
+// LINT_TAG 8AB63764D1B30BF45DB1687592AD80234E1BF68430B92BB65C37F9DDFFA37F5B
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -192,20 +192,22 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (!this.domain.dataChanged) {
-                if (gridDoubleClick(e)) {
-                    this.navigateToActivationPage();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.domain.dataChanged) {
+                    if (gridDoubleClick(e)) {
+                        this.navigateToActivationPage();
+                    } else {
+                        this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex];
+                        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                        this.changeSelectedRow();
+                        this.setSelectedRow();
+                    }
                 } else {
-                    this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex];
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow();
-                    this.setSelectedRow();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#ipGlobalParamsHistoryWarningModal' ).modal( 'show' );
+                    e.preventDefault();
                 }
-            } else {
-                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                angular.element( '#ipGlobalParamsHistoryWarningModal' ).modal( 'show' );
-                e.preventDefault();
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

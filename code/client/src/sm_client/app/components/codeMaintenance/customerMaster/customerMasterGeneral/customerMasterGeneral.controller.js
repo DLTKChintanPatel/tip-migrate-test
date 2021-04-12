@@ -1,4 +1,4 @@
-// LINT_TAG FDBC8E83247735E8513F1972FF9F25496B3847609AC151D7DB17FC28F2509C16
+// LINT_TAG 2315F510493F387FE65364763455F77EE6A174199733E9A3926C24A9D3DB832F
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -18,7 +18,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustGeneral964.accessType;
-        this.screenViewOnly = (this.accessType != 'E');
+        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
 
         this.agencyCodeList = [
             { "id": "D" },
@@ -93,6 +93,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
             self.generalDataObj = self.domain.currentSelectedRecord;
+            self.copyGeneralData = angular.copy(self.generalDataObj);
             self.domain.recordEdited = false;
         });
         //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
@@ -123,7 +124,6 @@ class CustomerMasterGeneralController extends CustomerMasterController {
     }
 
     dataModified() {
-        this.copyGeneralData = angular.copy(this.domain.currentSelectedRecord);
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
@@ -154,6 +154,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                     }
                     this.domain.saveCancel();
                     this.generalDataObj = this.domain.currentSelectedRecord;
+                    this.copyGeneralData = angular.copy(this.generalDataObj);
                 }
             } );
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 2D8AC5AB53C39661B557DB23DD45D146F055CA6A175535CABFB4E58FC2BE1118
+// LINT_TAG 2B99373F50B54A4986B1FFEF8AEA9E57D5BC67E52B9DD567D11D20C70249F6AE
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -195,7 +195,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     } else {
                         container.append(`${""} `);
                     }
-                    if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                    if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                     }
                 };
@@ -209,7 +209,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                 self.relationDataEdited = true;
                             }
                         });
-                    if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                    if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
@@ -443,7 +443,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(self.selectedRelation, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(self.selectedRelation, false);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -516,7 +518,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -538,7 +540,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                                     }
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;

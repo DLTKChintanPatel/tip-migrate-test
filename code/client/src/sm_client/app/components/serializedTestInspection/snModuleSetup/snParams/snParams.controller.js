@@ -1,4 +1,4 @@
-// LINT_TAG F51F3664E754D45EB35D5C2CC12304C67B52467BA3E19690C8E3E4B17A4A1382
+// LINT_TAG 1B8F8A595CA912B18D34416F512CB2DCA25DE87C1A5BA64A7B869DF10A60B1A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,41 +21,33 @@ class SnParamsController extends ComponentController {
     // Navigation
     prevRecord () {
         $log.info( 'prevRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 1 && this.domain.currentSnParamsRecordIndex > 0 ) {
-                this.domain.currentSnParamsRecordIndex--;
-                this.setRecord( this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex] );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSnParamsRecordIndex > 0 ) {
+            this.domain.currentSnParamsRecordIndex--;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
         }
     }
 
     nextRecord () {
         $log.info( 'nextRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 1 && this.domain.currentSnParamsRecordIndex < this.domain.snParamsGridData.length - 1 ) {
-                this.domain.currentSnParamsRecordIndex++;
-                this.setRecord( this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex] );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSnParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
+            this.domain.currentSnParamsRecordIndex++;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
         }
     }
 
     firstRecord () {
         $log.info( 'firstRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 1 ) {
-                this.domain.currentSnParamsRecordIndex = 0;
-                this.setRecord( this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex] );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentSnParamsRecordIndex = 0;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
         }
     }
 
     lastRecord () {
         $log.info( 'lastRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 1 ) {
-                this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.length - 1;
-                this.setRecord( this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex] );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentSnParamsRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
         }
     }
 
@@ -100,12 +92,12 @@ class SnParamsController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    allowPrev () {
-        return ( this.domain.snParamsGridData && this.domain.currentSnParamsRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnParamsRecordIndex > 0;
     }
 
-    allowNext () {
-        return ( this.domain.snParamsGridData && this.domain.currentSnParamsRecordIndex < ( this.domain.snParamsGridData.length - 1 ) ) ? true : false;
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnParamsRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
     createNewRevision() {
@@ -296,7 +288,7 @@ class SnParamsController extends ComponentController {
             };
             this.dataService.updateSnSetup(params).then(data =>{
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#snParamsParentWarningModal").modal("show");
                 } else {
                     if (data.data.snSetupRecord) {

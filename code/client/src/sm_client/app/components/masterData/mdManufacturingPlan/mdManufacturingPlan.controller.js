@@ -1,8 +1,10 @@
-// LINT_TAG 792A667F66188D9A2DBB8549C737DF3B7B47734A8511DE7CDB3A375B8941CF4
+// LINT_TAG 1FF108B7C226F0923F8ED81A09D8B81640A38D23ABD3D3AEA9BAE30C1DAA83EC
 'use strict';
 
 import masterDataController from '../masterData.controller';
 import { openWorkOrderFindForm } from './../../common/workOrderFindForm/workOrderFindForm.controller';
+import GridController from './../../grid/grid.controller';
+import { gridSelectAll, getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../grid/grid.controller';
 
 class MdManufacturingPlanController extends masterDataController {
     constructor(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -159,11 +161,11 @@ class MdManufacturingPlanController extends masterDataController {
     setRecord() {
         this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex];
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-
-        this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
+        this.getManufacturingPlanRouteCodeData();
+        // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
 
         this.domain.isScreenReadOnly = this.domain.isScreenReadOnly
-        || this.domain.currentSelectedRecord.rStatus == 'I';
+        || this.domain.currentSelectedRecord.rStatus == 'I' || this.planAccessType != 'E';
         this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
 
@@ -227,11 +229,40 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteOrReactivateManufacturingPlan('I');
+        let params = {
+            "planningApprovalType": this.domain.currentSelectedRecord.planningApprovalType,
+            "businessUnit":         this.userData.businessUnit,
+        };
+
+        let self = this;
+        let planningApprovalRelationList = [];
+        this.mdManufacturingPlanService.getApprovalGroupRelationList(params).then(data => {
+            if (data.gplanApprTypeApprGrpList) {
+                planningApprovalRelationList = data.gplanApprTypeApprGrpList.map(relation => relation.approvalGroup);
             }
+            let validateDeleteParams = {
+                "loginId":                      this.userData.loginId,
+                "businessUnit":                 this.userData.businessUnit,
+                "planningApprovalRelationList": planningApprovalRelationList
+            };
+            this.mdManufacturingPlanService.validatePermissionToDelete(validateDeleteParams).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.isValid === true) {
+                    let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+                    this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                self.deleteOrReactivateManufacturingPlan('I');
+                            }
+                        });
+                } else {
+                    let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_MFG_PLAN;
+                    this.messageDialogBoxService
+                        .show(self.getVariMessage(warningMessage).replace("%1%", data.missingApprovalGroupList.join()),
+                            self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         });
     }
 
@@ -274,22 +305,24 @@ class MdManufacturingPlanController extends masterDataController {
     disabledCancelPlanRivision() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
-        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
-        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 );
+        || !this.domain.ifMfgPlanLatest()
+        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 )
+        || this.planAccessType != 'E';
     }
 
     disabledPriorReleasedPlan() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue === 'T'
-        || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
-        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwPriorRlsPlan == 'F';
+        || !this.domain.ifMfgPlanLatest()
+        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwPriorRlsPlan == 'F'
+        || this.planAccessType != 'E';
     }
 
     disabledPriorReleasedPlanCheckbox() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.latest
+            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.ifMfgPlanLatest()
             || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
@@ -297,9 +330,9 @@ class MdManufacturingPlanController extends masterDataController {
         return (!this.objectIsEmpty(this.domain.sfeSetup)
             && this.domain.sfeSetup.alwEditMfgPlan == 'T'
             && (!this.objectIsEmpty(this.domain.currentSelectedRecord))
-            && this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision
+            && this.domain.ifMfgPlanLatest()
             && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
-            && this.planAccessType == 'E' && this.domain.latest
+            && this.planAccessType == 'E'
         );
     }
 
@@ -442,7 +475,7 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     isRecordChanged() {
-        return this.domain.recordEdited;
+        return this.domain.recordEdited && !this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
     }
 
     openAuditHistory() {
@@ -459,11 +492,7 @@ class MdManufacturingPlanController extends masterDataController {
 
     downloadManufacturingPlanReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('ManufacturingPlanReport');
-            if (allowPrint) {
-                form.submit();
-            }
-            document.body.removeChild(form);
+            this.addFieldsToDownloadForm();
         }
         return;
     }
@@ -494,33 +523,208 @@ class MdManufacturingPlanController extends masterDataController {
         };
     }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
+    addFieldsToDownloadForm () {
+        var params = this.prepParamsForReport();
+        this.mdManufacturingPlanService.downloadMfgPlanReport(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#mfgPlanReportModal').modal('hide');
         });
-        return params && params.planNumber && params.planRevision;
     }
 
     prepParamsForReport() {
+        let selectedRouteOpSteps = this.createOperationListForFilter();
         let params = {
-            'planNumber':   this.domain.currentSelectedRecord.planNumber,
-            'planRevision': this.domain.currentSelectedRecord.planRevision,
-            'businessUnit': this.userData.businessUnit
+            'planNumber':             this.domain.currentSelectedRecord.planNumber,
+            'planRevision':           this.domain.currentSelectedRecord.planRevision,
+            'businessUnit':           this.userData.businessUnit,
+            'isWasReport':            this.isWasReport,
+            'printSpecificInsDetail': this.printSpecificInsDetail,
+            'printOpCodeDetail':      this.printOpCodeDetail,
+            'printRoutingDetail':     this.printRoutingDetail,
+            'printSumRoutingList':    this.printSumRoutingList,
+            'printPlanApprovals':     this.printPlanApprovals,
+            "printPlanHeader":        this.printPlanHeader,
+            "printSumPlanApprovals":  this.printSumPlanApprovals,
+            'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null
+
         };
         return params;
     }
 
     isPlanTabActive() {
         return this.$state.current.name === "app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview";
+    }
+
+    createOperationListForFilter() {
+        if (!this.domain.selectedRouteOpSteps) {
+            return null;
+        }
+        let operationList = this.domain.selectedRouteOpSteps.map((opStep)=>{
+            return {
+                "stepOrder":     opStep.stepOrder,
+                "stepOrderSub":  opStep.stepOrderSub,
+                "operationCode": opStep.operationCode
+            };
+        });
+        return operationList;
+    }
+
+    resetReportPrintFlags() {
+        this.isWasReport = false;
+        this.printSpecificInsDetail = true;
+        this.printOpCodeDetail = true;
+        this.printRoutingDetail = true;
+        this.printSumRoutingList = true;
+        this.printPlanApprovals = true;
+        this.domain.mfgPlanReportOpStepGridCanEdit = true;
+        this.defaultSelectAll = true;
+        this.domain.selectedRouteOpSteps = this.domain.mfgPlanReportOpStepGridData;
+        this.printPlanHeader = true;
+        this.printSumPlanApprovals = true;
+    }
+
+    refreshDataGridAndSelectAll() {
+        let self = this;
+        this.timeout( () => {
+            let dataGrid = getGridInstance(self.domain.mfgPlanReportOpStepGridContainer);
+            if (dataGrid && self.domain.mfgPlanReportOpStepGridData) {
+                dataGrid.selectAll();
+                self.domain.selectedRouteOpSteps = self.domain.mfgPlanReportOpStepGridData;
+            }
+        }, 10);
+    }
+
+    printMfgPlanReport() {
+        this.domain.mfgPlanReportOpStepGridContainer = this.enums.MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER;
+        this.domain.mfgPlanReportOpStepGridGenericName = this.enums.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME;
+        this.resetReportPrintFlags();
+        this.domain.mfgPlanReportGridConfig = this.getMfgPlanReportGridConfig(this);
+        this.refreshDataGridAndSelectAll();
+        angular.element('#mfgPlanReportModal').modal('show');
+    }
+
+    getMfgPlanReportGridConfig(self) {
+        let mfgPlanReportGridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        mfgPlanReportGridConfig['columns'] =  [
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   this.vari[0].SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   this.vari[0].STEP_ORDER_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   this.vari[0].OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption":   this.vari[0].OPERATION_METHOD
+            }
+        ];
+        mfgPlanReportGridConfig['height'] = 400;
+        mfgPlanReportGridConfig['bindingOptions'] = {
+            "dataSource": 'vm.results',
+        };
+
+        mfgPlanReportGridConfig['onSelectionChanged'] = (e) => {
+            if (this.isWasReport) {
+                this.refreshDataGridAndSelectAll();
+            } else {
+                this.domain.selectedRouteOpSteps = e.selectedRowsData;
+            }
+        };
+        mfgPlanReportGridConfig.selection = {
+            "mode": 'multiple'
+        };
+
+        mfgPlanReportGridConfig['stateStoring'] = initGridStateStoring(this, this.domain.opGridContainer, this.domain.sfeOperationsGenericName);
+        mfgPlanReportGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.mfgPlanReportOpStepGridContainer, self.mfgPlanReportOpStepGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return mfgPlanReportGridConfig;
+    }
+
+    isWasButtonToggled() {
+        if (this.isWasReport) {
+            this.refreshDataGridAndSelectAll();
+        }
+    }
+
+    getManufacturingPlanRouteCodeData() {
+        let params = {
+            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
+            "businessUnit": this.userData.businessUnit,
+            "routeCode":    this.domain.currentSelectedRecord.routeCode
+        };
+        if (params.planNumber && params.planRevision && params.businessUnit) {
+            this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
+                console.log(data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!data.data) {
+                        data.data = {};
+                    }
+                    this.routingData = data.data;
+                    this.loadRoutingOperationsData(this.routingData.gRouteCode);
+                }
+            });
+        }
+    }
+
+    loadRoutingOperationsData(routeCode) {
+        if (!this.objectIsEmpty(routeCode)) {
+            this.getRouteCodeData(routeCode).then(data => {
+                if (data) {
+                    this.domain.mfgPlanReportOpStepGridData = angular.copy(data.operationSteps);
+                }
+            });
+        }
+    }
+
+    getRouteCodeData(routeData) {
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         routeData.routeCode,
+            "alternate":         routeData.alternate,
+            "routingSequenceId": routeData.routingSequenceId,
+            "routeRev":          routeData.routeRev,
+            "routeNumber":       routeData.routeNumber,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev,
+            "rStatus":           "A"
+        };
+        return this.dataService.getRoutingData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    return data.data;
+                }
+            });
     }
 }
 

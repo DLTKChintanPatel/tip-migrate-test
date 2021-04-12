@@ -1,11 +1,11 @@
-// LINT_TAG D5CA358F5B5776B59F22A8D71BE933689525AEE735275492D6E5331FFC3FC83F
+// LINT_TAG 3D37F4250BC59301E8C96ADEDDAA79159349CBFED82F71FB418610F2C390096B
 'use strict';
 import $log from 'hlog';
 
 import Enums from '../../../../common/enums'
-import lodash from 'lodash';
+import lodash, { isNil } from 'lodash';
 import moment from 'moment';
-import { makeGanttTask, GanttController, createHeaderFooterField } from '../../../../gantt/gantt.controller';
+import { makeGanttTask, GanttController, createHeaderFooterField, makeGanttTaskDependency ,makeStripLine } from '../../../../gantt/gantt.controller';
 
 let childScope = {};
 
@@ -66,20 +66,60 @@ class ApqRiskStatusGanttChartController {
         let currentId = 1000;
         let ganttTaskList = [];
         apqTaskList.forEach(task => {
-            ganttTaskList.push(makeGanttTask(currentId,
+            let taskToBeAdded = makeGanttTask(currentId,
                 task.isHeader == "T" ? 0: parentId,
                 this.getTaskTitle(task),
                 this.getStartTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getEndTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getPercentage(task, this.getChildTasks(task, childTaskListMap)),
-            ));
-            if(task.isHeader == "T") {
-                parentId = currentId;
+                this.getColor(task.scheduleStatus, task.isHeader),
+                task.dateActionDue,
+            )
+            if(taskToBeAdded){
+                ganttTaskList.push(taskToBeAdded);
+                if(task.isHeader == "T") {
+                    parentId = currentId;
+                }
+                currentId = currentId + 1;
             }
-            currentId = currentId + 1;
         });
         return ganttTaskList;
     }
+
+    getDependencyListForGantt(apqTaskList, childTaskListMap, ganttTaskList) {
+        let currentId = 0;
+        let dependencyList = [];
+        apqTaskList.forEach(task => {
+            let parentTask = ganttTaskList.find(x => x.title === this.getTaskTitle(task));
+            if(parentTask && parentTask.id > -1){
+                let childTaskList = childTaskListMap[task.tpsn];
+                if(childTaskList){
+                    childTaskList.forEach(task => {
+                        let childTask = ganttTaskList.find(x => x.title === this.getTaskTitle(task) && x.parentId === parentTask.id);
+                        if(childTask){
+                            dependencyList.push(makeGanttTaskDependency(childTask.id ? childTask.id : currentId, parentTask.id, null, '0'));
+                            currentId += 1;
+                        }
+                    })
+                }else{
+                    dependencyList.push(makeGanttTaskDependency(currentId, parentTask.id, null, '0'));
+                    currentId += 1;
+                }
+            }
+        })
+        return dependencyList;
+    }
+
+    getStripLines(ganttTaskList) {
+        let stripLines = []
+        ganttTaskList.forEach((task) => {
+            if(task.parentId == 0){
+                stripLines.push(makeStripLine(task.title, task.start, task.end, "progress-line"));
+            }
+        })
+        return stripLines;
+    }
+
 
     getTaskTitle(apqTask) {
         return apqTask.taskCode + (apqTask.taskDesc ? ": " + apqTask.taskDesc : "");
@@ -127,7 +167,7 @@ class ApqRiskStatusGanttChartController {
     getPercentage(apqTask, childTaskList) {
         let percentage = undefined;
         if(apqTask.isHeader == "T") {
-            percentage = lodash.max(
+            percentage = lodash.min(
                 childTaskList.map(childTask => childTask.percentComplete)
             )
         } else {
@@ -166,7 +206,18 @@ class ApqRiskStatusGanttChartController {
                 footerFields: this.getFooterFields()
             }
         });
-        ganttChartConfig.tasks.dataSource = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
+        ganttChartConfig.allowSelection = false;
+        let gaunttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
+        let parentIdxList = [];
+        let taskIdx = 0;
+        gaunttTaskList.forEach(task => {
+            if(task.parentId === 0){
+                parentIdxList.push(taskIdx);
+            }
+            taskIdx++;
+        });
+        ganttChartConfig.tasks.dataSource = gaunttTaskList;
+        ganttChartConfig.dependencies.dataSource = this.getDependencyListForGantt(this.apqTaskList, this.childTaskListMap, gaunttTaskList);
         ganttChartConfig.columns = [
             {
                 dataField: "title",
@@ -175,6 +226,17 @@ class ApqRiskStatusGanttChartController {
                 alignment: "center"
             }
         ];
+
+        let self = this;
+
+        ganttChartConfig.onContentReady = e =>{
+            let taskElementList = document.getElementsByClassName('dx-gantt-task');
+            parentIdxList.forEach(idx => {
+                taskElementList[idx].className.replace(' dx-gantt-parent', '');
+                taskElementList[idx].className += ' dx-gantt-parent';
+            });
+        }
+        
         return ganttChartConfig;
     }
 
@@ -190,6 +252,19 @@ class ApqRiskStatusGanttChartController {
     hideGanttChartModal() {
         this.chartVisible = false;
         angular.element("#apqStatusGanttChartModal").modal("hide");
+    }
+
+    getColor(scheduleStatus, isHeader){
+        switch(scheduleStatus){
+            case 'Pending':
+                return '#ffff00';
+            case 'Late':
+                return '#ff3333';
+            case null:
+            case "":
+            default:
+                return isHeader === "T" ? '#66ff66' : '#3693F8';
+        }
     }
 
 }

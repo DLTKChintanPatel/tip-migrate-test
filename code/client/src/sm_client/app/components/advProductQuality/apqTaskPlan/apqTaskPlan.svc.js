@@ -1,4 +1,4 @@
-// LINT_TAG C6EF74BC5588D107AE7E9AE2BAB7D03898A75FA25814831BF4E3306BB809F6DE
+// LINT_TAG D10D21D8D6FC91451AAA739F7FB9DA944E63C0C613AF4344411DE75734E98769
 'use strict';
 
 class ApqTaskPlanService {
@@ -111,7 +111,7 @@ class ApqTaskPlanService {
                         });
                     if (!self.isScreenReadOnly()) {
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append($compile(template)($scope));
@@ -190,7 +190,7 @@ class ApqTaskPlanService {
                         });
                     if (!self.isScreenReadOnly()) {
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append($compile(template)($scope));
@@ -222,7 +222,7 @@ class ApqTaskPlanService {
                         });
                     if (!self.isScreenReadOnly()) {
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append($compile(template)($scope));
@@ -253,12 +253,10 @@ class ApqTaskPlanService {
                 "dataType":  "date"
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCompleted',
-                "dataType":     "date",
-                "caption":      lang.DATE_COMPLETED,
-                "cssClass":     'readonly',
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "caption":   lang.DATE_COMPLETED,
+                "dataType":  "date"
             },
             {
                 "alignment":    'center',
@@ -323,6 +321,22 @@ class ApqTaskPlanService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    "center",
+                "dataField":    'scheduleStatus',
+                "caption":      lang.SCHEDULE_STATUS,
+                "allowEditing": self.domain.apqData.apqType.scheduleAutomation == "M",
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.scheduleStatus;
+                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
+                        if (options.data.scheduleStatus == 'Pending') {
+                            container.addClass('tip-yellow-background');
+                        } else if (options.data.scheduleStatus == 'Late') {
+                            container.addClass('tip-red-background');
+                        }
+                    }
+                }
+            }
         ];
         return columns;
     }

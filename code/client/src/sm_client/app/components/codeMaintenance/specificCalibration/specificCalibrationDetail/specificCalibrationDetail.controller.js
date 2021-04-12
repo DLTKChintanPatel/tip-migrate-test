@@ -1,4 +1,4 @@
-// LINT_TAG 9B82B7A1198BFBFED0F2030A7BB1695C7F6160D2C1B253BF7F1AFA41C8AD5701
+// LINT_TAG 420CDBD720F24B97AF16E3E99FF8F98BB531B1376EAFDEB5261BC33231724151
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -259,18 +259,20 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         gridConfig.onSelectionChanged = (e) => {
         };
         gridConfig.onRowClick = (e) => {
-            this.reToolsEditRowIndex = e.rowIndex;
-            if (this.critRecord.toolNumbersRequired === 'F') return;
-            if (gridDoubleClick(e)) {
-                this.requiredToolsEdit = true;
-                self.customEditField.assetName = e.data.assetName;
-                e.component.editRow(e.rowIndex);
-                this.toolNumberBtnDisable.add = true;
-                this.toolNumberBtnDisable.delete = true;
-                this.toolNumberBtnDisable.save = false;
-                this.toolNumberBtnDisable.cancel = false;
-                this.specificcalibrationdomain.requiredToolChanged = true;
-                this.dataChanged();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.reToolsEditRowIndex = e.rowIndex;
+                if (this.critRecord.toolNumbersRequired === 'F') return;
+                if (gridDoubleClick(e)) {
+                    this.requiredToolsEdit = true;
+                    self.customEditField.assetName = e.data.assetName;
+                    e.component.editRow(e.rowIndex);
+                    this.toolNumberBtnDisable.add = true;
+                    this.toolNumberBtnDisable.delete = true;
+                    this.toolNumberBtnDisable.save = false;
+                    this.toolNumberBtnDisable.cancel = false;
+                    this.specificcalibrationdomain.requiredToolChanged = true;
+                    this.dataChanged();
+                }
             }
         };
         //**End */
@@ -968,7 +970,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadAuditInstructionMemoText(e.data);
             }
         };

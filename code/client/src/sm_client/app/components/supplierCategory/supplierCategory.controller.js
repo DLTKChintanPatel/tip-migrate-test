@@ -1,10 +1,11 @@
-// LINT_TAG D139EB669A693996FB05A023B9DA3BB3521F95A3F50C6F7CF5113F8B26A3C731
+// LINT_TAG F01F28C5F45E94CF8BF9799BC7BB7BCBF66BFCDDD6B60009E1294974F9A6432B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick, getToolBarConfig,
+    initGridStateStoring } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
@@ -57,11 +58,15 @@ class SupplierCategoryController extends ComponentController {
         this.commodityCodeValidations = [ "O", "L", "V", "N" ];
 
         this.ncScaleGridContainer = 'ncScaleGridContainer';
+        this.ncScaleGridGenericName = 'ncScaleGridGenericName';
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
+        this.poDeliveryGridGenericName = 'poDeliveryGridGenericName';
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
+        this.qicWeightsGridGenericName = 'qicWeightsGridGenericName';
+        this.historyGridGenericName = 'supplierCategoryHistoryGridGenericName';
 
         this.ta = {};
 
@@ -341,6 +346,12 @@ class SupplierCategoryController extends ComponentController {
             this.isNcScaleUpdating = true;
             this.ncScaleData.length == 0 ? this.ncScaleData.push(e.data) : this.ncScaleData;
         };
+
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.ncScaleGridContainer, this.ncScaleGridGenericName);
+
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.ncScaleGridContainer, this.ncScaleGridGenericName, this.gridConfigList, this.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -374,17 +385,19 @@ class SupplierCategoryController extends ComponentController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('list onRowClick', e);
-            var dataGrid = getGridInstance(this.historyGridContainer);
-            this.historyGridData = [];
-            dataGrid.refresh();
-            if (this.categoryListGridData && e.data) {
-                this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
-                this.domain.currentSelectedCategoryRecord = e.data;
-                if (gridDoubleClick(e)) {
-                    this.getSrCategoryData(e.data);
-                    this.$timeout(()=> {
-                        angular.element('#genTab').trigger('click');
-                    }, 30);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                var dataGrid = getGridInstance(this.historyGridContainer);
+                this.historyGridData = [];
+                dataGrid.refresh();
+                if (this.categoryListGridData && e.data) {
+                    this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
+                    this.domain.currentSelectedCategoryRecord = e.data;
+                    if (gridDoubleClick(e)) {
+                        this.getSrCategoryData(e.data);
+                        this.$timeout(()=> {
+                            angular.element('#genTab').trigger('click');
+                        }, 30);
+                    }
                 }
             }
         };
@@ -453,6 +466,7 @@ class SupplierCategoryController extends ComponentController {
         this.useInSkipLotOriginal = this.srCategorySpecificData.supplierCategory.useInSkipLot;
         this.setResetCategoryForSkipLot = this.srCategorySpecificData.supplierCategory.setResetCategoryForSkipLot;
         this.setOrResetFlag = this.srCategorySpecificData.supplierCategory.setOrResetFlag;
+        this.skipLotRequiredRating = this.srCategorySpecificData.supplierCategory.skipLotRequiredRating;
         this.skipLotUseRating = this.srCategorySpecificData.supplierCategory.skipLotUseRating;
         this.skipFrequency = this.srCategorySpecificData.supplierCategory.skipFrequency;
         this.qualLotsReq = this.srCategorySpecificData.supplierCategory.qualLotsReq;
@@ -746,6 +760,12 @@ class SupplierCategoryController extends ComponentController {
             this.isPoScaleUpdating = true;
         };
 
+        let self = this;
+        poGridConfig.stateStoring = initGridStateStoring(self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName);
+        poGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.poDeliveryGridContainer, self.poDeliveryGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+
         return poGridConfig;
     }
 
@@ -761,8 +781,10 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
+        let superOnContentReady = historyGridConfig.onContentReady;
         historyGridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
@@ -781,8 +803,15 @@ class SupplierCategoryController extends ComponentController {
         };
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
-            this.getHistoryComments(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
+                this.getHistoryComments(e.data);
+            }
+        };
+
+        historyGridConfig.stateStoring = initGridStateStoring(this, this.historyGridContainer, this.historyGridGenericName);
+        historyGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.historyGridContainer, this.historyGridGenericName, this.gridConfigList, this.vari[0]);
         };
 
         return historyGridConfig;
@@ -901,6 +930,11 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowInserted', e);
             this.isQicWeightsUpdating = true;
             this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
+        };
+
+        qualitativeGridConfig.stateStoring = initGridStateStoring(self, self.qicWeightsGridContainer, self.qicWeightsGridGenericName);
+        qualitativeGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.qicWeightsGridContainer, self.qicWeightsGridGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return qualitativeGridConfig;
@@ -1502,10 +1536,10 @@ class SupplierCategoryController extends ComponentController {
 
     openHistoryTab(event2) {
         this.uiConfigTabActive = false;
-        var dataGrid = getGridInstance(this.historyGridContainer);
-        dataGrid.refresh();
+        let dataGrid = getGridInstance(this.historyGridContainer);
         this.$state.go("app.suppliercategory");
         this.$timeout(()=> {
+            dataGrid.refresh();
             openTab(event2, 'history');
         }, 300);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D8DB6CC04088D2122FD291BDC2CA71B33EEDB61CC07DB19696181A87381515A
+// LINT_TAG E10F713E08DC24ABC94A4105CA2E62F469FBCBB64469EE900DC77D00C4BF1DDB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -137,6 +137,9 @@ class IpTypeParamsController extends ComponentController {
         this.domain.saveDataDisable = true;
         this.domain.isReactivating  = false;
         this.domain.deleteDisable  = false;
+        this.domain.currentRecordReportMemoFetched = false;
+        this.domain.currentRecordCommentMemoFetched = false;
+        this.useHistory = null;
     }
 
     checkSaveDataFlag () {
@@ -176,6 +179,7 @@ class IpTypeParamsController extends ComponentController {
                     $("#typeCodeFld").focus();
                 });
         } else {
+            this.useHistory = null;
             this.saveDataToDb(false);
             this.domain.savingRecord = true;
         }
@@ -183,7 +187,7 @@ class IpTypeParamsController extends ComponentController {
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
-        this.domain.selectedListRow.commentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText );
+        this.domain.selectedListRow.commentsText = this.domain.selectedListRow.commentsText ? this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText ) : null;
         this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
         this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
         this.domain.selectedListRow.labelSn = this.domain.selectedListRow.labelSn === '1' ? 1 : 0;
@@ -193,16 +197,29 @@ class IpTypeParamsController extends ComponentController {
             "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
             "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
             "isDeleting":     isDeleting ? isDeleting : false,
-            "isReactivating": this.domain.isReactivating ? true : false
+            "isReactivating": this.domain.isReactivating ? true : false,
+            "useHistory":     this.useHistory
         };
         this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             this.domain.savingRecord = false;
             if ( data.data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(() => {
-                        $("#typeCodeFld").focus();
-                    });
+                if (data.data.message != "INACTIVE_IP_TYPE_EXISTS") {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            $("#typeCodeFld").focus();
+                        });
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then((response) => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.useHistory = true;
+                            } else {
+                                this.useHistory = false;
+                            }
+                            this.saveDataToDb(false);
+                        });
+                }
             } else {
                 // if(data.data.message == "NO_MODIFICATION_MADE"){
                 //     this.cancelEdit()

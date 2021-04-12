@@ -1,4 +1,4 @@
-// LINT_TAG C32F0A7E39D69E5DCCCBDBE8824FC6B2C73201A1AB13997B0031B1DB6DB4FD14
+// LINT_TAG CB650B5B32F5EC261355499969C7339D6CBCDB6C8DD898777EE01520A62D09B6
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -206,7 +206,7 @@ class ItemMasterControl extends ItemMasterController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e) && this.userData.businessUnit == this.itemMasterRecord.businessUnit) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e) && this.userData.businessUnit == this.itemMasterRecord.businessUnit) {
                 this.openCurrentRecordModal(e.data, this.isScreenReadOnly);
             }
         };

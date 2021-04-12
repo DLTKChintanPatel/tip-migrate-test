@@ -1,4 +1,4 @@
-// LINT_TAG 53DAF52E408BBDEE53015EA2B899BF277E5F219E5027091B8321AF248D678868
+// LINT_TAG 9C2A6107CE66339E9AFBB2C8C0B0CE51BA045579F86C8587BE0ACF725A3CCEA4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,7 +70,7 @@ class WorkShiftFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.workShiftGridClickOK();
                 }, 0);

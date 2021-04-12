@@ -1,4 +1,4 @@
-// LINT_TAG 80A452F1AD3A8C1A2968AC2EA6F3FD281183D626843598616253AA5F8A786
+// LINT_TAG 1DACD6312405694C697E5A84280272F13D3E93EC8047F51F32EED252327206CD
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -186,25 +186,27 @@ class dmListController extends dmProcessController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info(`onRowClick start: ${new Date().getTime() - this.domain.startMs}`);
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
+                    self.listGridSelect(e.key, true);
+                    //self.scope.$emit("DM_Record_Selected", e.data, true);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        // console.log('single');
+                        self.listGridSelect(e.key, false);
+                        //self.scope.$emit("DM_Record_Selected", e.data, false);
+                    }, 350);
+                }
+                self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
                 this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                self.listGridSelect(e.key, true);
-                //self.scope.$emit("DM_Record_Selected", e.data, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.listGridSelect(e.key, false);
-                    //self.scope.$emit("DM_Record_Selected", e.data, false);
-                }, 350);
+                $log.info(`onRowClick end: ${new Date().getTime() - this.domain.startMs}`);
             }
-            self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
-            this.lastRowCLickedId = e.rowIndex;
-            $log.info(`onRowClick end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);

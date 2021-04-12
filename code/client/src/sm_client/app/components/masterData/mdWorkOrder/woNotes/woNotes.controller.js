@@ -1,4 +1,4 @@
-// LINT_TAG E59ADEBFC044722CAF2E985269BFCD782F0AF29A413AF45B8172201E3E82A1B0
+// LINT_TAG 6D9D8815430100944230873AE10672A28BA10B662820080CD516A05D942C19B2
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -35,7 +35,7 @@ class WONotesController extends MasterDataController {
         });
 
         this.workOrderAttachSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly,
+            "isViewOnly":          this.domain.screenIsViewOnly || !this.domain.active,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -50,11 +50,11 @@ class WONotesController extends MasterDataController {
             this.saveWorkOrderNotesData();
         });
 
-        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
-            if(self.domain && self.domain.recordEdited){
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
+            if (self.domain && self.domain.recordEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessWorkOrder').modal('show');   
+                angular.element('#warningMessWorkOrder').modal('show');
             }
         });
 
@@ -67,17 +67,16 @@ class WONotesController extends MasterDataController {
         });
 
         this.activate();
-
     }
 
-    activate(){
+    activate() {
         super.activate();
-            this.tabSaved = true;
-            this.getWorkOrderNotes();
+        this.tabSaved = true;
+        this.getWorkOrderNotes();
     }
 
-    dataChanged(evnt){
-        if(!this.isDataLoading){
+    dataChanged(evnt) {
+        if (!this.isDataLoading) {
             this.domain.recordEdited = true;
         }
     }
@@ -87,39 +86,38 @@ class WONotesController extends MasterDataController {
         this.dataChanged();
     }
 
-    getWorkOrderNotes(){
-        if(this.domain.selectedListRow) {
+    getWorkOrderNotes() {
+        if (this.domain.selectedListRow) {
             this.dataLoading = true;
             let request = {
-                "workOrder": this.domain.selectedListRow.workOrder,
+                "workOrder":    this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit
-            }
+            };
 
             this.woNotesService.getWorkOrderNotes(request)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data.message });
-                    } 
-                    else{
+                        self.$state.go('error', { "data": data.message });
+                    } else {
                         this.workOrderNotes.text = data.text;
-                        this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp
+                        this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
                     }
                     setTimeout(() => {
                         this.isDataLoading = false;
-                    },600);
-            });
+                    }, 600);
+                });
         }
     }
-        
+
     saveWorkOrderNotesData() {
         if (this.domain.recordEdited) {
             this.isDataLoading = true;
             let request = {
-                "workOrder": this.domain.selectedListRow.workOrder,
-                "businessUnit": this.userData.businessUnit,
-                "text": this.workOrderNotes.text,
+                "workOrder":     this.domain.selectedListRow.workOrder,
+                "businessUnit":  this.userData.businessUnit,
+                "text":          this.workOrderNotes.text,
                 "attachmentGrp": this.workOrderAttachSettings.attachmentGrp
             };
 
@@ -127,21 +125,19 @@ class WONotesController extends MasterDataController {
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data.message });
-                    }
-                    else {
+                        self.$state.go('error', { "data": data.message });
+                    } else {
                         this.workOrderNotes.text = data.text;
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
                         this.domain.recordEdited = false;
-                        setTimeout(() => { this.isDataLoading = false; }, 600);
+                        setTimeout(() => {
+                            this.isDataLoading = false;
+                        }, 600);
                     }
                 });
         }
     }
-
-
-   
 }
 
 export default WONotesController;

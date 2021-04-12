@@ -1,4 +1,4 @@
-// LINT_TAG C7CD67DE3A685D1508D02C37D8B1E6793E2068F18783FE4E4798E6966317840F
+// LINT_TAG EE09918926D1301014E2FFA7AA9BC4B0EF26374C0E0E3DEE87C86E64C091A8E
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -23,17 +23,18 @@ class WarehouseQueryController extends WarehouseController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {};
+        this.domain.active = true;
     }
 
     queryData() {
         $log.info('queryData');
         let params = {
-            warehouse: this.domain.queryData.warehouse,
-            location: this.domain.queryData.location,
-            country: this.domain.queryData.country,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.includeChild
+            "warehouse":    this.domain.queryData.warehouse,
+            "location":     this.domain.queryData.location,
+            "country":      this.domain.queryData.country,
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "includeChild": this.domain.includeChild
         };
 
         if (!(this.domain.queryData.reqBaanAutomation == undefined || this.domain.queryData.reqBaanAutomation == null)) {
@@ -64,7 +65,7 @@ class WarehouseQueryController extends WarehouseController {
             });
     }
 
-    openLocationFindForm(){
+    openLocationFindForm() {
         openLocationFindForm(this);
         angular.element('#locationQuery').modal('show');
     }
@@ -75,7 +76,6 @@ class WarehouseQueryController extends WarehouseController {
         }
         angular.element('#locationQuery').modal('hide');
     }
-
 }
 
 export default WarehouseQueryController;

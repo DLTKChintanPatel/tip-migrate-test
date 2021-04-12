@@ -1,4 +1,4 @@
-// LINT_TAG 94C6AC2F28ED2A93A005CFC9AC85DE830A4CB30E21650DE1E85D084873563F87
+// LINT_TAG 4BFC6F037F41338F3369E7C43952AE3208A8E0FF0EA75B4309D9AE0783A659D9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -109,9 +109,11 @@ class CustomerMasterController extends ComponentController {
                             this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
+                        this.loadCustomerSiteData(false);
                     } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
+                        this.loadCustomerSiteData(false);
                         this.navToQueryTab();
                     }
                 }
@@ -147,9 +149,11 @@ class CustomerMasterController extends ComponentController {
                                         this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
+                                    this.loadCustomerSiteData(false);
                                 } else {
                                     this.domain.currentSelectedRecord = null;
                                     this.domain.saveCancel();
+                                    this.loadCustomerSiteData(false);
                                     this.navToQueryTab();
                                 }
                             }
@@ -192,6 +196,10 @@ class CustomerMasterController extends ComponentController {
                         }
                     }
                 });
+        } else {
+            this.domain.selectedCustomerPartRel = null;
+            this.domain.selectedCustomerSiteData = null;
+            this.customerScope.$broadcast('CUSTOMER_CHANGED');
         }
     }
 

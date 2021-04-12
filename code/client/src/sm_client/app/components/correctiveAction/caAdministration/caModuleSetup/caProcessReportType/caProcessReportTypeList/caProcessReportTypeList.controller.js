@@ -1,7 +1,7 @@
-// LINT_TAG 3DEA19F51363A0A01B2BF703F08BC059AAE0BAC8D3A303D304ED4E14F76A476C
+// LINT_TAG 8D54A03614664C45706B15BA5C85E892095B32B823B8CE9EE7515BB604DCA447
 'use strict';
 import $log from 'hlog';
-import CaProcessReportTypeController from '../caProcessReportType.controller'
+import CaProcessReportTypeController from '../caProcessReportType.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class CaProcessReportTypeListController extends CaProcessReportTypeController {
     constructor(caProcessReportTypeListService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, caProcessReportTypeService, messageDialogBoxService) {
-        super("caProcessReportTypeList", caProcessReportTypeService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caProcessReportTypeList", caProcessReportTypeService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.caProcessReportTypeListService = caProcessReportTypeListService;
@@ -33,14 +33,14 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
         this.caProcessReportTypeListGridConfig = this.getCaProcessReportTypeListGridConfig(this);
         if (!this.domain.caProcessReportTypeGridData || this.domain.caProcessReportTypeGridData.length < 1) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.caProcessReportTypeListService.getCaProcessReportList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caProcessReportList) {
+                    if (data.caProcessReportList) {
                         let dateModifiedData = data.caProcessReportList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
@@ -62,14 +62,14 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -87,7 +87,7 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.caProcessReportTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.caProcessReportTypeRowData) {
-                        this.domain.currentSelectedRecord = self.caProcessReportTypeRowData
+                        this.domain.currentSelectedRecord = self.caProcessReportTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -106,7 +106,7 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
                             self.domain.caProcessReportTypeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.caProcessReportTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -114,7 +114,7 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
                 this.setIsReadOnlyValue();
             }
@@ -124,14 +124,16 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
             getToolBarConfig(e, self, self.caProcessReportTypeListGridContainer, self.caProcessReportTypeListGridGenericName, self.caProcessReportTypeListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.caprocessreporttype.caprocessreporttypegeneral');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.caProcessReportTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                this.setIsReadOnlyValue();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.caprocessreporttype.caprocessreporttypegeneral');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.caProcessReportTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                    this.setIsReadOnlyValue();
+                }
             }
         };
 

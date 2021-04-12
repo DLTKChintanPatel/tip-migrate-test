@@ -1,4 +1,4 @@
-// LINT_TAG 806D701B75FE5506640A2F39F17F6DEB1CC1266A1622EA754A88329C7DECFE71
+// LINT_TAG AE54B70754F3EE9A22557248730C5EE731F37EF75C9BDE744F7D8D62ED0B6DC9
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -306,7 +306,7 @@ class InventoryMasterController extends ComponentController {
             if (!params.inventory.dateOfInventory) {
                 params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
             }
-            if (!params.inventory.shelfLifeExpirationDate) {
+            if (!params.inventory.shelfLifeExpirationDate && self.record.shelfLife) {
                 params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
             }
         }
@@ -321,6 +321,8 @@ class InventoryMasterController extends ComponentController {
 
         if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
             params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
+        } else if (this.isNullOrEmpty(params.inventory.shelfLifeExpirationDate)) {
+            params.inventory.shelfLifeExpirationDate = null;
         }
 
         if (typeof params.inventory.dateReceiverCompleted === 'object') {

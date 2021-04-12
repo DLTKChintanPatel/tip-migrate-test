@@ -1,4 +1,4 @@
-// LINT_TAG 254DBF0A333D0047E4E75197C067B1541EA87E5EDFD38ADF0571D6E1E1F37822
+// LINT_TAG 3D7AE780B264DC81F70FE0A3EEE8780186FC578212F5F5A3285A64E001B025E6
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -151,10 +151,12 @@ class AmTypeCATypeRelationController extends AmTypeController {
             getToolBarConfig(e, self, self.amTypeCATypeRelGridContainer, self.amTypeCATypeRelGenericName, self.amTypeCATypeRelationGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedCATypeRel = e.data;
-            this.currentSelectedCATypeRelOriginalData = angular.copy(this.currentSelectedCATypeRel);
-            this.currentCATypeRelIndex = this.amTypeCATypeRelGridResults.indexOf(e.data);
-            this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedCATypeRel = e.data;
+                this.currentSelectedCATypeRelOriginalData = angular.copy(this.currentSelectedCATypeRel);
+                this.currentCATypeRelIndex = this.amTypeCATypeRelGridResults.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onEditingStart = e => {
             if (this.relationDataEdited && e.key.amTypeCaTypeRelPk !== this.currentEditingRow.amTypeCaTypeRelPk) {

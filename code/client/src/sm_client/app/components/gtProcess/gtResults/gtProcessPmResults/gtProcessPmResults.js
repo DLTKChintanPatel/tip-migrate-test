@@ -1,4 +1,4 @@
-// LINT_TAG 2B8385DCB895CF8CFFEB341927BBA5DD0D3D1269D0C5818AC3098B6E39FC88F7
+// LINT_TAG 2789AE1DFB5A3CE21A555FD78F18859A1947C563BA23754EE66675CAF04F008C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,12 +10,14 @@ import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linke
 import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
+import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 
 let GtProcessPmResults = angular.module('gtProcessPmResults', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'standardtextfindform', 'assetnumberfindform', 'locationfindform', maintenanceDetailsModule.name,
     infoDrilldownForm.name,
-    LinkedNcCreationPrompt.name
+    LinkedNcCreationPrompt.name,
+    SupplierFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

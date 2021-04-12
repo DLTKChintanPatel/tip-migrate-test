@@ -1,4 +1,4 @@
-// LINT_TAG D82A75B6C4D241A6C233FB02A80A9F6CBD23CD8FBCB10DA4D6F5D2B27CD9BA47
+// LINT_TAG 3852CBC0E9C2A2E8E82CFB1220E9AFF698D2F3D13A5660B75C1FC60C64BFA6F
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -115,6 +115,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.defaultForNew = false;
             this.dfltOpnCntnrTransVal = true;
             this.alwTransAllocLabWorkOnly = false;
+            this.defaultForTraceConfig = false;
         } else {
             this.inActive = this.getCheckBoxValue(this.record.inActive);
             this.preReleaseState = this.getCheckBoxValue(this.record.preReleaseState);
@@ -123,6 +124,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.defaultForNew = this.getCheckBoxValue(this.record.defaultForNew);
             this.dfltOpnCntnrTransVal = this.getCheckBoxValue(this.record.dfltOpnCntnrTransVal);
             this.alwTransAllocLabWorkOnly = this.getCheckBoxValue(this.record.alwTransAllocLabWorkOnly);
+            this.defaultForTraceConfig = this.getCheckBoxValue(this.record.defaultForTraceConfig);
         }
     }
 
@@ -150,7 +152,8 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 "dfltOpnCntnrTransVal":     'T',
                 "inActive":                 'F',
                 "rStatus":                  "A",
-                "alwTransAllocLabWorkOnly": "F"
+                "alwTransAllocLabWorkOnly": "F",
+                'defaultForTraceConfig':    'F'
             };
 
             this.disabledState = {
@@ -220,6 +223,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         this.record.defaultForNew = this.defaultForNew ? 'T' : 'F';
         this.record.dfltOpnCntnrTransVal = this.dfltOpnCntnrTransVal ? 'T' : 'F';
         this.record.alwTransAllocLabWorkOnly = this.alwTransAllocLabWorkOnly ? 'T' : 'F';
+        this.record.defaultForTraceConfig = this.defaultForTraceConfig ? 'T' : 'F';
         this.record.rStatus = 'A';
         this.record.revisedAt = "";
     }
@@ -251,6 +255,9 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                             }
                         });
                     }
+                    if (inventoryStatusRecord.defaultForTraceConfig === "T") {
+                        this.updateDefaultTraceConfigRecord(inventoryStatusRecord);
+                    }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
                     inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
                     inventoryStatusRecord.desc = inventoryStatusRecord.description;
@@ -280,6 +287,9 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                             }
                         });
                     }
+                    if (inventoryStatusRecord.defaultForTraceConfig === "T") {
+                        this.updateDefaultTraceConfigRecord(inventoryStatusRecord);
+                    }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
                     inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
                     inventoryStatusRecord.desc = inventoryStatusRecord.description;
@@ -293,6 +303,34 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 }
             });
         }
+    }
+
+    outStatusChanged () {
+        this.valueChanged();
+        this.updateDefaultForTraceConfigValue();
+    }
+
+    preventCheckOutValueChanged () {
+        this.valueChanged();
+        this.updateDefaultForTraceConfigValue();
+    }
+
+    updateDefaultForTraceConfigValue() {
+        if (this.isDefaultForTraceDisable()) {
+            this.defaultForTraceConfig = false;
+        }
+    }
+
+    updateDefaultTraceConfigRecord(inventoryStatusRecord) {
+        this.domain.originalGridData.forEach(record => {
+            if (inventoryStatusRecord.title !== record.title) {
+                record.defaultForTraceConfig = "F";
+            }
+        });
+    }
+
+    isDefaultForTraceDisable() {
+        return this.disabledState.inventoryStatusDesc  || (this.record && (this.record.status !== "OUT" || this.preventCheckOut));
     }
 }
 

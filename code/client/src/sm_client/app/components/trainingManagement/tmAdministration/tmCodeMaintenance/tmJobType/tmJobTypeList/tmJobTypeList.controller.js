@@ -1,4 +1,4 @@
-// LINT_TAG E77C9AFAD1230571647C24EA80AB83B369E6DC1E18909D14E887EF102D37D81C
+// LINT_TAG F263C15C51EE38DB431095E584AE77633354EEAA3E4E523EB1DD735969E3DAEF
 'use strict';
 import $log from 'hlog';
 import TmJobTypeController from '../tmJobType.controller';
@@ -113,11 +113,13 @@ class TmJobTypeListController extends TmJobTypeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

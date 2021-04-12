@@ -1,9 +1,10 @@
-// LINT_TAG 24C413D039C9A3F14C691B6D386764F14994611CEA0217ECB76AD769648F766A
+// LINT_TAG 3F1D54F0567E2B41B7A79EC3646AF28525D2C1FE169D5B56067C1D28217AF89B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
 import { openCriticalityCodeFindForm } from '../../../common/criticalityCodeFindForm/criticalityCodeFindForm.controller';
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openAssetLimitaionFindForm } from '../../../common/assetLimitaionFindForm/assetLimitaionFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -15,6 +16,7 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 class GTMasterToolStatusController extends GTMasterController {
     constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
         super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
+        this.timeout = $timeout;
         this.stateName = $state.current.name;
         this.fromState = $stateParams.fromState;
         this.gtMasterToolStatusService = gtMasterToolStatusService;
@@ -572,7 +574,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "ASSET_STATUS"
+                "helpdoc_key":             "ASSET_STATUS"
             },
             {
                 "id":                      "statusCodeLogin",
@@ -591,7 +593,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "statusCodeLoginDrillDownOpen",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "statusCodeDate",
@@ -608,7 +610,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_STATUS_CHANGED_REVISED"
+                "helpdoc_key":             "DATE_STATUS_CHANGED_REVISED"
             },
             {
                 "id":                      "toolCriticalityCode",
@@ -627,7 +629,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "CRITICALITY_CODE"
+                "helpdoc_key":             "CRITICALITY_CODE"
             },
             {
                 "id":                      "toolLimitationCode",
@@ -646,7 +648,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "TOOL_LIMITATION_CODE"
+                "helpdoc_key":             "TOOL_LIMITATION_CODE"
             },
             {
                 "id":                      "locationCode",
@@ -665,7 +667,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "60",
-                "helpdoc_key": "LOCATION_CODE"
+                "helpdoc_key":             "LOCATION_CODE"
             },
             {
                 "id":                      "dueDate",
@@ -682,7 +684,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_EXPECTED_RETURN"
+                "helpdoc_key":             "DATE_EXPECTED_RETURN"
             },
             {
                 "id":                      "priority",
@@ -700,7 +702,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PRIORITY"
+                "helpdoc_key":             "PRIORITY"
             },
             {
                 "id":                      "transOutDisplayMessage",
@@ -721,7 +723,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isSummaryElement":        true,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
 
@@ -741,7 +743,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RECALCULATE_CALDUEDATE"
+                "helpdoc_key":             "RECALCULATE_CALDUEDATE"
             },
             {
                 "id":                      "recalcCalStatusDate",
@@ -759,7 +761,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RECALCULATE_CALDUEDATE"
+                "helpdoc_key":             "RECALCULATE_CALDUEDATE"
             }
         ];
 
@@ -784,7 +786,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
         ];
     }
@@ -941,30 +943,33 @@ class GTMasterToolStatusController extends GTMasterController {
         return doLogout;
     }
 
-    openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
-    }
+    // openContractFindForm() {
+    //     angular.element('#contractQuery').modal('show');
+    //     openContractFindForm(this);
+    // }
 
-    contractFindFormGridClickOK(selectedRow) {
-        angular.element('#contractQuery').modal('hide');
-        this.domain.gtMaster.owningContract = selectedRow[0].contract;
-    }
+    // contractFindFormGridClickOK(selectedRow) {
+    //     angular.element('#contractQuery').modal('hide');
+    //     this.domain.gtMaster.owningContract = selectedRow[0].contract;
+    // }
 
-    openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
-    }
+    // openCustomerFindForm() {
+    //     angular.element('#customerQuery').modal('show');
+    //     openCustomerFindForm(this);
+    // }
 
-    customerFindFormGridClickOK(selectedRow) {
-        angular.element('#customerQuery').modal('hide');
-        this.domain.gtMaster.owningOrganization = selectedRow[0].customer;
-        this.dataModified();
-    }
+    // customerFindFormGridClickOK(selectedRow) {
+    //     angular.element('#customerQuery').modal('hide');
+    //     this.domain.gtMaster.owningOrganization = selectedRow[0].customer;
+    //     this.dataModified();
+    // }
 
     openDepartmentFindForm() {
-        angular.element('#departmentQuery').modal('show');
-        openDepartmentFindForm(this);
+        this.findFormLoaded.departmentFindForm = true;
+        this.timeout(() => {
+            angular.element('#departmentQuery').modal('show');
+            openDepartmentFindForm(this);
+        }, 0);
     }
 
     departmentFindFormGridClickOK(selectedRows) {
@@ -975,8 +980,11 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     openCriticalityCodeFindForm() {
-        angular.element('#criticalityCodeQuery').modal('show');
-        openCriticalityCodeFindForm(this);
+        this.findFormLoaded.criticalityCodeFindForm = true;
+        this.timeout(() => {
+            angular.element('#criticalityCodeQuery').modal('show');
+            openCriticalityCodeFindForm(this);
+        }, 0);
     }
 
     criticalityCodeFindFormGridClickOK(selectedRow) {
@@ -986,10 +994,13 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     openLocationFindForm() {
-        angular.element( '#locationQuery' ).modal( 'show' );
-        let findFormParams = {};
-        findFormParams.moduleType = "GT";
-        openLocationFindForm( this, findFormParams );
+        this.findFormLoaded.locationFindForm = true;
+        this.timeout(() => {
+            angular.element( '#locationQuery' ).modal( 'show' );
+            let findFormParams = {};
+            findFormParams.moduleType = "GT";
+            openLocationFindForm( this, findFormParams );
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -999,8 +1010,11 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     assetLimitaionQuery() {
-        angular.element('#assetLimitaionQuery').modal('show');
-        openAssetLimitaionFindForm(this);
+        this.findFormLoaded.assetLimitationFindForm = true;
+        this.timeout(() => {
+            angular.element('#assetLimitaionQuery').modal('show');
+            openAssetLimitaionFindForm(this);
+        }, 0);
     }
 
     assetLimitaionFindFormGridClickOK(selectedRow) {
@@ -1020,7 +1034,10 @@ class GTMasterToolStatusController extends GTMasterController {
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
             };
+            // this.findFormLoaded.infoDrillDownForm = true;
+            // this.timeout(() => {
             showInfoDrilldown(this, caption, params);
+            // }, 0);
         }
     }
 }

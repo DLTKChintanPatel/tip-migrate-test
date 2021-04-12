@@ -1,4 +1,4 @@
-// LINT_TAG B7D42213063DCCD5D607EDF02084A5302CC3A24815E127A50A38A1D2ED2265CB
+// LINT_TAG 6745E9A828B2B5D379A175D36DD8A5B0B607EAEB26D6AEB1920704872D385051
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -41,7 +41,7 @@ class JobCodeFindFormController {
         angular.element('#findJobCodeListTab').trigger('click');
         this.jobCodeListGridData = [];
         let params = {
-            "jobCode":      this.findForm.jobCodeNumber ? this.findForm.jobCodeNumber : null,
+            "jobCode":      this.findForm.jobCode ? this.findForm.jobCode : null,
             "businessUnit": this.userData.businessUnit,
             "jobCodeDesc":  this.findForm.jobCodeDesc ? this.findForm.jobCodeDesc : null
         };
@@ -80,11 +80,13 @@ class JobCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.jobCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickJobCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.jobCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickJobCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

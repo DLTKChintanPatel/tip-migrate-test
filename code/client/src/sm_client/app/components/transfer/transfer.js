@@ -1,3 +1,4 @@
+// LINT_TAG 460DEAA68067248D7F0BB4616E20895FC21123615AC9FAF068E157FA219AFA90
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,17 +12,18 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import domain from './transfer.domain';
 
 let transferModule = angular.module('transfer', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap','infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.transfer', {
-                url: '/transfer',
-                template: '<transfer></transfer>',
-                "params": {
-                    "ncsn": null                },
+                "url":      '/transfer',
+                "template": '<transfer></transfer>',
+                "params":   {
+                    "ncsn": null,
+                },
             });
     })
     .directive('transfer', transferComponent)

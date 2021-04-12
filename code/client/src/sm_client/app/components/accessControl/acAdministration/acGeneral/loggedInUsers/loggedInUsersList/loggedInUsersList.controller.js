@@ -1,4 +1,4 @@
-// LINT_TAG C96D85879A38D6F6F53E29A16C0405DE77A89CACAB17B602631F66B4FA6EB47B
+// LINT_TAG CDD3AECE2992249BF55BC04930412F34F038DC832B5D875ED90E5C813B4A18B
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
@@ -131,7 +131,7 @@ class LoggedInUsersListController extends LoggedInUsersController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 self.domain.selectedRow = e.data;
                 self.domain.origRow = angular.copy(self.domain.selectedRow);
                 self.domain.currentRecordIndex = e.rowIndex;

@@ -1,4 +1,4 @@
-// LINT_TAG BCA5F4D24F2211DB346A3F815ADB60DB570F7124880A3B832AC9393684A25D39
+// LINT_TAG ED12A64DC7732659D9DAC99D2B4D2409E71B566DF8D450DCBD3668795F785757
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -588,10 +588,12 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            var dataGrid = getGridInstance(self.keywordDmGridContainer);
-            this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
-            this.keyWordRow = angular.copy(e.data);
-            e.component.selectRowsByIndexes(this.selectedRelationIndex);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                var dataGrid = getGridInstance(self.keywordDmGridContainer);
+                this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
+                this.keyWordRow = angular.copy(e.data);
+                e.component.selectRowsByIndexes(this.selectedRelationIndex);
+            }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -704,21 +706,6 @@ class DmParentDocumentController extends dmEvaluationController {
                         this.domain.dmData.attachedDocuments = uploadedAttachmentList;
                         params.uploadedAttachment = this.domain.dmData.attachedDocuments[0];
                         params.filename = this.domain.dmData.attachedDocuments[0].filename;
-
-                        if (this.domain.dmData.dmRecord.risn) {
-                            //link to risn. link document with RI;
-                            let dmToRiAttachmentUpdateParams = {
-                                'risn':         this.domain.dmData.dmRecord.risn,
-                                'businessUnit': this.userData.businessUnit,
-                            };
-                            return this.dataService.linkDmAttachmentToRi(uploadedFile, dmToRiAttachmentUpdateParams)
-                                .then(data => {
-                                    if (data.data.message) {
-                                        return false;
-                                    }
-                                    return true;
-                                });
-                        }
                         return true;
                     } else {
                         this.showUploadErrorMessage(errorUploadingFiles);
@@ -748,6 +735,18 @@ class DmParentDocumentController extends dmEvaluationController {
                             this.domain.deleteDisable = false;
                             this.domain.saveDataDisable = true;
                             this.dropAutoLink = false;
+                            if (this.domain.dmData.dmRecord.risn) {
+                                //link to risn. link document with RI;
+                                let dmToRiAttachmentUpdateParams = {
+                                    'risn':       this.domain.dmData.dmRecord.risn,
+                                    'dmDocument': {
+                                        ...this.domain.dmData.dmRecord,
+                                        'dmrsn': params.uploadedAttachment.dmrsn
+                                    },
+                                    'businessUnit': this.userData.businessUnit,
+                                };
+                                this.dataService.linkDmAttachmentToRi(dmToRiAttachmentUpdateParams);
+                            }
                             if (!doNotUnlock && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
                                 this.unlockDocument(this.domain.dmData.dmRecord.dmsn);
                             }
@@ -1390,8 +1389,10 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let dmsn = e.data.dmsn;
-            this.parentDmNumber = dmsn;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let dmsn = e.data.dmsn;
+                this.parentDmNumber = dmsn;
+            }
         };
 
         return gridConfig;
@@ -1905,18 +1906,18 @@ class DmParentDocumentController extends dmEvaluationController {
         //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         if (self.lookUpUIElementById[19]) {
             self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
-            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockContractFld = self.lookUpUIElementById[19].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[18]) {
             self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
-            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById[18].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[25]) {
             self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
         }
         if (self.lookUpUIElementById[20]) {
             self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
-            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById[20].isLocked ? "T" : "F";;
+            self.dmtypedomain.dmType.lockPriorityFld = self.lookUpUIElementById[20].isLocked ? "T" : "F";
         }
         if (self.lookUpUIElementById[8]) {
             self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;

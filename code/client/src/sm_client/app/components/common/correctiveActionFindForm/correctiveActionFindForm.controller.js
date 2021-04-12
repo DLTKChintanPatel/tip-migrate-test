@@ -1,4 +1,4 @@
-// LINT_TAG AAAA2424472E4780733318AE03BAE658D3907D549E5DCE1ADA26181CCBA316ED
+// LINT_TAG 53A3A3A92832579FB3A0B5BF07D820D1AE6FC8713D50A678BFA8FFE1AF2C94EB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -149,11 +149,13 @@ class CorrectiveActionFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.correctiveActionRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.correctiveActionGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.correctiveActionRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.correctiveActionGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

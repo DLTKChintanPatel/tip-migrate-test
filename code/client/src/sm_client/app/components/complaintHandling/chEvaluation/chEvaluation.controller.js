@@ -1,4 +1,4 @@
-// LINT_TAG FDD161E27064ADC5C9D2D4AF555D584A71223C0F61CF4772999446502C3A3DF8
+// LINT_TAG 45591F9AC1676C4288540561E1ED5B8BBE3547C1A233D73F3DD207FF91DED70F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1781,7 +1781,9 @@ class ChEvaluationController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar( e );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1870,7 +1872,9 @@ class ChEvaluationController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

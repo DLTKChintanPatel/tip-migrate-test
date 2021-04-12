@@ -74,6 +74,6 @@
     </div>
 </div>
 
-<maintenancedetails lang="vm.vari[0]" pagescope="vm"></maintenancedetails>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tipprocedurecodefindform lang="vm.vari[0]" pagescope="vm"></tipprocedurecodefindform>
+<maintenancedetails lang="vm.vari[0]" ng-if="vm.findFormLoaded.maintenanceDetails" pagescope="vm"></maintenancedetails>
+<tipsupplierfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.supplierFindForm" pagescope="vm"></tipsupplierfindform>
+<tipprocedurecodefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.procedureCodeFindForm" pagescope="vm"></tipprocedurecodefindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 1869219592C1EA348C46C261B7CA1F35A6D9931420DEFE1A0F394D9EF3484CC2
+// LINT_TAG 1A9774ECF59806C7078F02AF7C1905B2C48A368CF44A850A081C13D7A65FD5CD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -33,6 +33,7 @@ class IpInspectIdentController extends IpInspectController {
         this.name = "ipInspectIdent";
         this.domain = ipinspectdomain;
         this.ipIdentService = ipInspectIdentService;
+        this.timeout = $timeout;
         $log.info( "ipInspectController-state: ", $state );
 
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
@@ -42,7 +43,9 @@ class IpInspectIdentController extends IpInspectController {
 
         this.iptypeparamsdomain = iptypeparamsdomain;
         this.isFromIpUiConfig = false;
-        this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
+        this.canEditIpUiConfig = (this.userData.menuAccessMap.IPfrmIpType478 && this.userData.menuAccessMap.IPfrmIpType478.accessType === "E");
+        this.historyRecord = (this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory) ? true : false;
+        this.findFormLoaded = {};
         this.domain.setIsStateFromIpUIConfig( false );
         if (this.$state.previousState.name.includes("app.iptypeparams")) {
             this.isFromIpUiConfig = true;
@@ -175,16 +178,24 @@ class IpInspectIdentController extends IpInspectController {
             // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
             //     self.loadUILayout(self);
             // } else {
+
             this.getInspectionData().then(data => {
                 $log.info("getData: ", data);
-                this.checkNcWorkFlowValidation().then(() => {
+                if(this.domain.ncHoldStatusWorkflow != true) {
+                    this.checkNcWorkFlowValidation().then(() => {
+                        self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
+                        self.loadUILayout(self);
+                    });
+                } else {
+                    self.domain.inspectDetails.ipRec.enumTypes =  self.defaultIptype;
                     self.loadUILayout(self);
-                });
+                }
             });
             // }
         } else {
             this.domain.inspectDetails = {};
             this.domain.inspectDetails.ipRec = {};
+            this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
             this.loadUILayout( this );
         }
     }
@@ -224,7 +235,7 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.programValidate = self.lookUpUIElementById.programCode.validationType;
         self.iptypeparamsdomain.selectedListRow.projectValidate = self.lookUpUIElementById.project.validationType;
         self.iptypeparamsdomain.selectedListRow.alwDtEntOnLot = self.lookUpUIElementById.dateInsp.isLocked ? "T" : "F";
-        self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
+        self.iptypeparamsdomain.selectedListRow.editProject = self.lookUpUIElementById.project.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
@@ -304,6 +315,10 @@ class IpInspectIdentController extends IpInspectController {
                     self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     self.enableDisableShowHideFields( self );
                     self.assignViewDataSources( self.criticalView, self.adminDrawerView );
+                    if (!this.canEditIpUiConfig) {
+                        self.disableValidationIcons(self.criticalView);
+                        self.disableValidationIcons(self.adminDrawerView);
+                    }
                     if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
                     }
@@ -393,7 +408,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                "iptype",
-                "elementType":       "input",
+                "elementType":       "dropdownOper",
                 "displayLabelID":    "INSPECTION_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -401,6 +416,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "iptype",
+                "dropdownselection": "enumTypes",
                 "ngChangeEventName": "valChanged",
                 "helpdoc_key":       "INSPECTION_TYPE"
             },
@@ -1328,7 +1344,7 @@ class IpInspectIdentController extends IpInspectController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin || !this.isFromIpUiConfig ) {
+        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig || this.historyRecord ) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -1516,21 +1532,30 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     findPlanner () {
-        this.idSwitch = 'planner';
-        openLoginIdFindForm( this );
-        angular.element( '#loginIdQuery' ).modal( 'show' );
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            this.idSwitch = 'planner';
+            openLoginIdFindForm( this );
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+        }, 0);
     }
 
     findStartBy () {
-        this.idSwitch = 'started';
-        openLoginIdFindForm( this );
-        angular.element( '#loginIdQuery' ).modal( 'show' );
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            this.idSwitch = 'started';
+            openLoginIdFindForm( this );
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+        }, 0);
     }
 
     findSuper () {
-        this.idSwitch = 'super';
-        openLoginIdFindForm( this );
-        angular.element( '#loginIdQuery' ).modal( 'show' );
+        this.findFormLoaded.loginIdFindForm = true;
+        this.timeout(() => {
+            this.idSwitch = 'super';
+            openLoginIdFindForm( this );
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+        }, 0);
     }
 
     loginIdFindFormGridClickOK ( rowData ) {
@@ -1553,7 +1578,10 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openPartFind () {
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
@@ -1568,7 +1596,10 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openPartCriticalityFindForm() {
-        openPartCriticalityFindForm(this);
+        this.findFormLoaded.partCriticalityFindForm = true;
+        this.timeout(() => {
+            openPartCriticalityFindForm(this);
+        }, 0);
     }
 
     partCriticalityFindFormGridClickOK(rowData) {
@@ -1588,8 +1619,11 @@ class IpInspectIdentController extends IpInspectController {
         if ( this.domain.inspectDetails.ipRec.project ) {
             params.project = this.domain.inspectDetails.ipRec.project;
         }
-        openProgramFindForm( this, params );
-        angular.element( '#programQuery' ).modal( 'show' );
+        this.findFormLoaded.programFindForm = true;
+        this.timeout(() => {
+            openProgramFindForm( this, params );
+            angular.element( '#programQuery' ).modal( 'show' );
+        }, 0);
     }
 
     programFindFormGridClickOK ( rowData ) {
@@ -1603,8 +1637,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openCommodityFind () {
-        openCommodityFindForm( this );
-        angular.element( '#commodityQuery' ).modal( 'show' );
+        this.findFormLoaded.commodityFindForm = true;
+        this.timeout(() => {
+            openCommodityFindForm( this );
+            angular.element( '#commodityQuery' ).modal( 'show' );
+        }, 0);
     }
 
     commodityFindFormGridClickOK ( rowData ) {
@@ -1616,8 +1653,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openPartGroupFind () {
-        openPartGroupFindForm( this );
-        angular.element( '#partGroupQuery' ).modal( 'show' );
+        this.findFormLoaded.partGroupFindForm = true;
+        this.timeout(() => {
+            openPartGroupFindForm( this );
+            angular.element( '#partGroupQuery' ).modal( 'show' );
+        }, 0);
     }
 
     partGroupFindFormGridClickOK ( rowData ) {
@@ -1629,8 +1669,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openProdGroupFind () {
-        openProductGroupFindForm( this );
-        angular.element( '#productGroupQuery' ).modal( 'show' );
+        this.findFormLoaded.productGroupFindForm = true;
+        this.timeout(() => {
+            openProductGroupFindForm( this );
+            angular.element( '#productGroupQuery' ).modal( 'show' );
+        }, 0);
     }
 
     productGroupFindFormGridClickOK ( rowData ) {
@@ -1642,8 +1685,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openProdSubGroupFind () {
-        openProductSubGroupFindForm( this );
-        angular.element( '#productSubGroupQuery' ).modal( 'show' );
+        this.findFormLoaded.productSubGroupFindForm = true;
+        this.timeout(() => {
+            openProductSubGroupFindForm( this );
+            angular.element( '#productSubGroupQuery' ).modal( 'show' );
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK ( rowData ) {
@@ -1668,8 +1714,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openContractFind () {
-        openContractFindForm( this, 'IP' );
-        angular.element( '#contractQuery' ).modal( 'show' );
+        this.findFormLoaded.contractFindForm = true;
+        this.timeout(() => {
+            openContractFindForm( this, 'IP' );
+            angular.element( '#contractQuery' ).modal( 'show' );
+        }, 0);
     }
 
     contractFindFormGridClickOK ( rowData ) {
@@ -1681,10 +1730,13 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openProjectFind () {
-        let params = {};
-        params.programCode = this.domain.inspectDetails.ipRec.programCode;
-        openProjectFindForm( this, params );
-        angular.element( '#projectQuery' ).modal( 'show' );
+        this.findFormLoaded.projectFindForm = true;
+        this.timeout(() => {
+            let params = {};
+            params.programCode = this.domain.inspectDetails.ipRec.programCode;
+            openProjectFindForm( this, params );
+            angular.element( '#projectQuery' ).modal( 'show' );
+        }, 0);
     }
 
     projectFindFormGridClickOK ( rowData ) {
@@ -1698,8 +1750,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openWorkCenterFind () {
-        openWorkCenterFindForm( this );
-        angular.element( '#workCenterQuery' ).modal( 'show' );
+        this.findFormLoaded.workCenterFindForm = true;
+        this.timeout(() => {
+            openWorkCenterFindForm( this );
+            angular.element( '#workCenterQuery' ).modal( 'show' );
+        }, 0);
     }
 
     workCenterFindFormGridClickOK ( rowData ) {
@@ -1711,8 +1766,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openCustomerFind () {
-        openCustomerFindForm( this, "IP" );
-        angular.element( '#customerQuery' ).modal( 'show' );
+        this.findFormLoaded.customerFindForm = true;
+        this.timeout(() => {
+            openCustomerFindForm( this, "IP" );
+            angular.element( '#customerQuery' ).modal( 'show' );
+        }, 0);
     }
 
     customerFindFormGridClickOK ( rowData ) {
@@ -1724,15 +1782,21 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openSupPartFindForm() {
-        this.focusId = 'supplierPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.domain.inspectDetails.ipRec.partNumber);
+        this.findFormLoaded.alternatePartFindForm = true;
+        this.timeout(() => {
+            this.focusId = 'supplierPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.domain.inspectDetails.ipRec.partNumber);
+        }, 0);
     }
 
     openMfgPartFindForm() {
-        this.focusId = 'mfgPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.domain.inspectDetails.ipRec.partNumber);
+        this.findFormLoaded.alternatePartFindForm = true;
+        this.timeout(() => {
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.domain.inspectDetails.ipRec.partNumber);
+        }, 0);
     }
 
     alternatePartGridClickOK(selectedRow) {
@@ -1750,8 +1814,11 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     openFracasIdentifierFindForm() {
-        angular.element('#fracasIdentifierQuery').modal('show');
-        openFracasIdentifierFindForm(this, false);
+        this.findFormLoaded.fracasIdentifierFindForm = true;
+        this.timeout(() => {
+            angular.element('#fracasIdentifierQuery').modal('show');
+            openFracasIdentifierFindForm(this, false);
+        }, 0);
     }
 
     fracasIdentifierFindFormGridClickOK(selectedRows) {
@@ -1817,6 +1884,7 @@ class IpInspectIdentController extends IpInspectController {
 
         params.ipRec.orderDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
         params.ipRec.dueDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
+        params.isFromIpMaintainance = false;
 
         this.ipIdentService.saveIPInspectDTO( params ).then( data => {
             $log.info( "saveIpIdent: ", data );
@@ -2013,10 +2081,13 @@ class IpInspectIdentController extends IpInspectController {
 
     /**Called when user click on Add Data segment from IP Type setup */
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "IP"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.findFormLoaded.dataSegmentFindForm = true;
+        this.timeout(() => {
+            let findFormParams = {
+                "appliesTo": "IP"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     /**Called when user click on Ok button in data segment find form*/
@@ -2036,6 +2107,9 @@ class IpInspectIdentController extends IpInspectController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.iptypeparamsdomain.saveDataDisable = false;
+                    this.iptypeparamsdomain.dataChanged = true;
+                    this.iptypeparamsdomain.deleteDisable = true;
                 }
             }
         }

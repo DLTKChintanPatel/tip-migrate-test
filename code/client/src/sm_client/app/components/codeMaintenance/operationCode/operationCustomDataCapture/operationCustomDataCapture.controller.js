@@ -1,4 +1,4 @@
-// LINT_TAG 51867552D115FA03E59880CDE52A5E885422CB570D4D77C4C77709F3D957E8E4
+// LINT_TAG 1EF86F2BA972C64D61A9883E9052AFAE20BF25463E95624CE3B5E1591003062C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -109,6 +109,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         isValidated = this.checkValidity(this.customDataCaptureView);
 
         if ( isValidated ) {
+            if (this.enableCustomDataCapture && (!this.customDataCaptureView || this.customDataCaptureView.length == 0)) {
+                this.messageDialogBoxService.show(this.getVariMessage("THE_OPERATION_IS_ENABLED_FOR_CUSTOM_DATA_CAPTURE_BUT_NO_DATA_SEGMENT_HAS_BEEN_ASSOCIATED"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             let elementSpecData = [];
             let operationTimeLapseDataList = [];
             for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
@@ -245,6 +249,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.dateModified = null;
         this.whoModified = null;
         this.customRecordRev = null;
+        this.applyUserAccess();
         //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
@@ -293,7 +298,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         this.loadUILayout();
                     }
                     this.loadPieceLevelDataCaptureGrid();
-                    this.applyUserAccess();
                     let self = this;
                     setTimeout(function () {
                         self.originalCustomDataCaptureView = angular.copy(self.customDataCaptureView);
@@ -392,7 +396,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = this.screenIsViewOnly;
         elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
@@ -427,6 +431,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     let elem = angular.copy(elementToView);
                     elem.required = groupsToShow[i].isRequired == 'T';
                     elem.drawRedBorder = elem.required;
+                    elem.isReadOnly = this.screenIsViewOnly;
                     let label;
                     if (this.segmentRecord.assetInputType == 'assetNumber') {
                         label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
@@ -522,6 +527,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     deleteElementGridClick(elementId) {
+        if (this.screenIsViewOnly) {
+            return;
+        }
         for ( var i = 0; i < this.customDataCaptureView.length; i++ ) {
             if ( this.customDataCaptureView[i] && this.customDataCaptureView[i].elementId === elementId ) {
                 this.deleteElement(this.customDataCaptureView[i]);
@@ -989,7 +997,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': true,
+            'allowUpdating': !this.screenIsViewOnly,
         };
         gridConfig.sorting = {
             "mode": "none"
@@ -1300,7 +1308,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
+            'editing.allowUpdating': !this.screenIsViewOnly
         };
 
         gridConfig['filterRow'] = {
@@ -1541,7 +1549,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.rowIndex != null) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
                 e.component.selectRowsByIndexes(e.rowIndex);
             }
         };

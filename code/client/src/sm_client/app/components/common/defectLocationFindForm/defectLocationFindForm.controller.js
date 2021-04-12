@@ -1,4 +1,4 @@
-// LINT_TAG E30B8C13E25D5499401C59D306FCF961FA0E512C6A771C818531A32B5D3119EB
+// LINT_TAG B79FF0EC72D494E058FE295014742EDD7673A4572F4A9FA98E719723C06B5864
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -92,11 +92,13 @@ class DefectLocationFindFormController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.defectLocationRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.defectLocationGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.defectLocationRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.defectLocationGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

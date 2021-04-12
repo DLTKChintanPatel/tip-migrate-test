@@ -1,9 +1,9 @@
-// LINT_TAG 1900EBC7998848723C71FC1250EA229EC69D3A217666160074694DC44CB01970
+// LINT_TAG 39D489982C1DE40BC099380F1A34661CF371DB7F6465A8AA5B0DFA4F9678FDE8
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class projectToNcrApprovalRelationListController extends projectToNcrApprovalRelationController {
     constructor(projectToNcrApprovalRelationListService, dataService, $state, projecttoncrapprovalrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -38,13 +38,17 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
             }
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+
         this.activate();
     }
 
-
     activate() {
-        if (this.domain.projectList) {
-            this.projectListGridData = this.domain.projectList;
+        if (this.domain.originalGridData) {
+            this.projectListGridData = this.domain.originalGridData;
         }
     }
 
@@ -61,36 +65,76 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedProject == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedProjectIndex = 0;
-                self.domain.selectedProject = (self.domain.projectList && self.domain.projectList.length > 0) ? self.domain.projectList[0] : {};
-                self.getProjectData(self.domain.selectedProject, false);
-            } else {
-               // if (self.domain.projectList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.projectList.indexOf(self.domain.selectedProject));
-                    self.domain.selectedProjectIndex = self.domain.projectList.indexOf(self.domain.selectedProject);
-                    self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(self.domain.selectedProject)];
-                //}
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
 
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
+            if (self.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.selectedProject;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedProjectData = e.component.getSelectedRowsData(0)[0];
+                    if (self.selectedProjectData) {
+                        self.domain.selectedProjectIndex = 0;
+                        self.setRecord(self.selectedProjectData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.projectList = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.projectList = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.selectedProject);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.selectedProjectIndex = 0;
+                                    self.setRecord(self.domain.projectList[self.domain.selectedProjectIndex]);
+                                } else {
+                                    self.domain.selectedProjectIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(e.selectedRowsData[0])];
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navigateToResultRelTab();
-                // self.getProjectData(self.domain.selectedProject, true);
-            } else {
-                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
-                self.domain.selectedProject = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navigateToResultRelTab();
+                    // self.getProjectData(self.domain.selectedProject, true);
+                } else {
+                    self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
+                    self.domain.selectedProject = e.data;
+                    self.updateGridRow();
+                }
             }
         };
         return gridConfig;
@@ -99,24 +143,24 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             },
-			{
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
-            },
-			{
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY_RATING
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'priorityRating',
+                "caption":   lang.PRIORITY_RATING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

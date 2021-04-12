@@ -1,4 +1,4 @@
-// LINT_TAG F2E5E153A6988BF1DAC1B8670CC6C9D5C7EFB4D76BBAA22138B6E960763448A2
+// LINT_TAG CADC997BCE4B7E29919191FD99C8CC17D682E4D623FE6B96261BC620DF9486AE
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -196,7 +196,9 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
             "dataSource": 'vm.results',
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedSNRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedSNRecord = e.data;
+            }
         };
         return gridConfig;
     }

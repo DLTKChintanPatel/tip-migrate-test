@@ -1,4 +1,4 @@
-// LINT_TAG 9FB5F5753A1DBE67696D97B0EC827CCC791A9DEEC69F5C1904C0D6676179DA61
+// LINT_TAG DFC6A5267D0F6927EF7DB6FE79A06767A0E9AAEB3697561C44A18F4C8867670F
 'use strict';
 import $log from 'hlog';
 import FindingCodeController from '../findingCode.controller';
@@ -110,13 +110,15 @@ class FindingCodeListController extends FindingCodeController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.findingcode.findingcodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.findingcode.findingcodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

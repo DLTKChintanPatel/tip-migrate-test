@@ -1,4 +1,4 @@
-// LINT_TAG F0AE6E53BE082AC56A636C20A23972380CFF5BDC471D34DC6C36A725A5D6F3B
+// LINT_TAG 4800421D689300E5F9971C974C70BB57C6FD9BB01BAF14D943A7EB6C265AE8BE
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -63,7 +63,7 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -82,16 +82,6 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
 
                 let lastSelectedRow = self.domain.currentSelectedPartGroupRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.partGroupToCommonRowData = e.component.getSelectedRowsData( 0 )[0];
-                    if ( self.partGroupToCommonRowData ) {
-                        this.domain.currentSelectedPartGroupRecord = self.partGroupToCommonRowData;
-                    }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
-
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
 
@@ -103,27 +93,38 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.currentPartGroupToCommonGridResults = items;
-                            if ( !self_.domain.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.currentPartGroupToCommonGridResults[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                            } else {
-                                self_.domain.firstLoad = false;
-                            }
                         } );
                 }
+
+                if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.partGroupToCommonRowData = e.component.getSelectedRowsData( 0 )[0];
+                    if ( self.partGroupToCommonRowData ) {
+                        this.domain.currentSelectedPartGroupRecord = self.partGroupToCommonRowData;
+                    }
+                } else if ( lastSelectedRow ) {
+                    self.domain.currentRecordIndex = self.domain.currentPartGroupToCommonGridResults.indexOf( self.domain.currentSelectedPartGroupRecord );
+                    this.changeSelectedRow();
+                }
+            } else {
+                self.domain.currentPartGroupToCommonGridResults = [];
+                self.domain.currentSelectedPartGroupRecord = null;
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.$state.go( "app.partgrouptocommonrelation.partgrouptocommoncriteria" );
-            } else {
-                this.domain.currentSelectedPartGroupRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentPartGroupToCommonGridResults.indexOf( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go( "app.partgrouptocommonrelation.partgrouptocommoncriteria" );
+                } else {
+                    this.domain.currentSelectedPartGroupRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentPartGroupToCommonGridResults.indexOf( e.data );
+                }
             }
         };
         return gridConfig;
@@ -132,6 +133,18 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.partGroupToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedPartGroupRecord, false );
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            if (pgSize) {
+                let pageIndex = Math.floor( rowIndex / pgSize );
+                if ( pageIndex !== dataGrid.pageIndex() ) {
+                    dataGrid.pageIndex( pageIndex );
+                }
+            }
+        }
     }
 }
 

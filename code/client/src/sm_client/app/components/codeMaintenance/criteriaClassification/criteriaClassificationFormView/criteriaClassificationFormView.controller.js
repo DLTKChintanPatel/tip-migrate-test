@@ -1,4 +1,4 @@
-// LINT_TAG 483EB9A29C0131F3899CF0DEE63D3B306C45E69AD3A69E66EC75D2AF5B22D53B
+// LINT_TAG 47E37B0E938BF0B6C32FD85B52961265A1486567B0D58678B4DD5AF999A30F4C
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller';
@@ -39,7 +39,7 @@ class CriteriaClassificationFormViewController extends CriteriaClassificationCon
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rstatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;

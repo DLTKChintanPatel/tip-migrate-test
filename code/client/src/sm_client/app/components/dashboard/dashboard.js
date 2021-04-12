@@ -1,4 +1,4 @@
-// LINT_TAG 179CA255B077A7C4874EA622F875D03E5FFF90C0FDADBFA5C1FC75342B174E6A
+// LINT_TAG E64738F3A7E92153658B0901983A049A4D18541C95296C0E8221B44AE0CA0A50
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,15 +13,15 @@ import DashboardService from './dashboard.svc';
 import DashboardDomain from './dashboard.domain';
 
 let dashboardModule = angular.module('dashboard', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.dashboard', {
-                url: '/dashboard',
-                template: '<dashboard></dashboard>'
+                "url":      '/dashboard',
+                "template": '<dashboard></dashboard>'
             });
     })
     .directive('dashboard', dashboardComponent)

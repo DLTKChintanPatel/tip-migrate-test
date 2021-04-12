@@ -1,4 +1,4 @@
-// LINT_TAG 3E31C5A0DD69D39DEE5B8B9EAE76FDD46ED3672382CE89328BAAD392D5BAC354
+// LINT_TAG D6B3F2F2992042C0DE1C6A5630B088296A8FFA34F93A02EE914F326BAE50AE73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -155,11 +155,9 @@ class NcIdentificationController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -985,27 +983,27 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     getDefaultContacts() {
-        if(this.ncRecord && this.ncRecord.ncSupplier) {
-        let params = {
-            "supplier":     this.ncRecord.ncSupplier,
-            "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
-            "businessUnit": this.ncRecord.businessUnit
-        };
+        if (this.ncRecord && this.ncRecord.ncSupplier) {
+            let params = {
+                "supplier":     this.ncRecord.ncSupplier,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            };
 
-        this.dataService.getSupplierDefaultContacts(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                if (data.data.contactList.length > 0) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if (data.data.contactList[1]) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+            this.dataService.getSupplierDefaultContacts(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    if (data.data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if (data.data.contactList[1]) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
-    }
+            });
+        }
     }
 
     /**Set screen in view only mode */
@@ -1810,21 +1808,21 @@ class NcIdentificationController extends NonconformanceController {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
             angular.element('#warningMessForSerial').modal('show');
         } else {*/
-            this.traceBySerialGridData = [];
-            for (let i = 0; i < this.assigned.length; i++) {
-                let obj = {
-                    "serialNumber": this.assigned[i],
-                    "transactSn":   transactSnBySerial[this.assigned[i]]
-                };
-                this.traceBySerialGridData.push(obj);
-            }
-            if (!this.disSerial) {
-                this.domain.isNcUpdating = true;
-                this.isNcUpdating = true;
-            }
-            this.processNextFromSerialModel();
-        //}
+        this.traceBySerialGridData = [];
+        for (let i = 0; i < this.assigned.length; i++) {
+            let obj = {
+                "serialNumber": this.assigned[i],
+                "transactSn":   transactSnBySerial[this.assigned[i]]
+            };
+            this.traceBySerialGridData.push(obj);
         }
+        if (!this.disSerial) {
+            this.domain.isNcUpdating = true;
+            this.isNcUpdating = true;
+        }
+        this.processNextFromSerialModel();
+        //}
+    }
 
     processNextFromSerialModel() {
         if (this.traceBySerialGridData.length != 0) {
@@ -1997,7 +1995,7 @@ class NcIdentificationController extends NonconformanceController {
         this.startSerialNum = null;
         this.endSerialNum = null;
     }
-    
+
     validateTraceBySerial() {
         if (this.traceBySerialGridData.length == 0) {
             if (this.domain.ncTypeObject.invokeTraceControl == 'M') {
@@ -2237,7 +2235,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.lookUpUIElementById['owner'].isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
                 }
 
-                if (!this.canEditThisRecord(this.ncRecord)) {
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
                 }
 
@@ -2702,7 +2700,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.dueDate = (woData.schCompleteDate ? this.frmtDateToDate(woData.schCompleteDate) : null);
     }
 
-    loadPartNumberDetails(partNumber) {
+    loadPartNumberDetails(partNumber, modLink) {
         if (partNumber) {
             let params = {
                 "partNumber":   partNumber,
@@ -2710,7 +2708,7 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster);
+                    this.partInfoFromItemMaster(data.data.itemMaster, modLink);
                 }
             });
         }
@@ -2831,7 +2829,7 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "isSummaryElement":        true,
-            "helpdoc_key": "SUMMARY"
+            "helpdoc_key":             "SUMMARY"
         },
         {
             "id":                      "workOrder",
@@ -2853,7 +2851,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "WORK_ORDER"
+            "helpdoc_key":             "WORK_ORDER"
         },
         {
             "id":                      "ncRecNum",
@@ -2875,7 +2873,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "RECEIVER_NUMBER"
+            "helpdoc_key":             "RECEIVER_NUMBER"
         },
         {
             "id":                      "ncPo",
@@ -2896,7 +2894,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PO_NUMBER"
+            "helpdoc_key":             "PO_NUMBER"
         },
         {
             "id":                      "ncLn",
@@ -2914,7 +2912,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PO_LINE_NUMBER"
+            "helpdoc_key":             "PO_LINE_NUMBER"
         },
         {
             "id":                      "releaseNum",
@@ -2928,12 +2926,12 @@ class NcIdentificationController extends NonconformanceController {
             "ngBlurEventName":         "lookUpPO",
             "ngChangeEventName":       "dataModified",
             "minimum":                 0,
-            "isLockIconVisible":       false,
+            "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "RELEASE_NUMBER"
+            "helpdoc_key":             "RELEASE_NUMBER"
         },
         {
             "id":                      "ncSupplier",
@@ -2955,7 +2953,7 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": true,
             "isDrilldown":             true,
             "drilldownClickEventName": "supplierDrillDownOpen",
-            "helpdoc_key": "SUPPLIER"
+            "helpdoc_key":             "SUPPLIER"
         },
         {
             "id":                      "siteCode",
@@ -2972,7 +2970,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "SITE_CODE"
+            "helpdoc_key":             "SITE_CODE"
         },
         {
             "id":                      "workSupervisor",
@@ -2993,7 +2991,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "WORK_SUPERVISOR"
+            "helpdoc_key":             "WORK_SUPERVISOR"
         },
         {
             "id":                      "ncSupPn",
@@ -3012,7 +3010,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "SUPPLIER_PART_NUMBER"
+            "helpdoc_key":             "SUPPLIER_PART_NUMBER"
         },
         {
             "id":                      "mfgPartNumber",
@@ -3031,7 +3029,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "MFG_PART_NUMBER"
+            "helpdoc_key":             "MFG_PART_NUMBER"
         },
         {
             "id":                      "operationCode",
@@ -3051,7 +3049,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "OPERATION_CODE"
+            "helpdoc_key":             "OPERATION_CODE"
         },
         {
             "id":                      "stepOrder",
@@ -3069,7 +3067,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER"
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
         },
         {
             "id":                      "stepOrderSub",
@@ -3087,7 +3085,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "STEP_ORDER_SUB_STEP_ORDER"
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
         },
         {
             "id":                      "workCenter",
@@ -3106,7 +3104,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "WORK_CENTER"
+            "helpdoc_key":             "WORK_CENTER"
         },
         {
             "id":                "workCenterDesc",
@@ -3118,7 +3116,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "workCenterDesc",
             "ngChangeEventName": "dataModified",
-            "helpdoc_key": "WORK_CENTER"
+            "helpdoc_key":       "WORK_CENTER"
         },
         {
             "id":                      "ncInspector",
@@ -3136,7 +3134,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "AUTHOR"
+            "helpdoc_key":             "AUTHOR"
         },
         {
             "id":                      "ncDateCreat",
@@ -3154,7 +3152,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "DATE_CREATED"
+            "helpdoc_key":             "DATE_CREATED"
         },
         {
             "id":                      "dueDate",
@@ -3172,7 +3170,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "DATE_DUE"
+            "helpdoc_key":             "DATE_DUE"
         },
         {
             "id":                      "ncDocumentPriority",
@@ -3190,7 +3188,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PRIORITY"
+            "helpdoc_key":             "PRIORITY"
         },
         ];
         this.quantityView = [ {
@@ -3210,7 +3208,7 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key": "LOT_QUANTITY"
+            "helpdoc_key":             "LOT_QUANTITY"
         },
         {
             "id":                      "ncQtyInsp",
@@ -3229,7 +3227,7 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key": "INSPECTION_QUANTITY"
+            "helpdoc_key":             "INSPECTION_QUANTITY"
         },
         {
             "id":                      "ncQtyNc",
@@ -3248,7 +3246,7 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key": "QUANTITY_NONCONFORMING"
+            "helpdoc_key":             "QUANTITY_NONCONFORMING"
         },
         {
             "id":                      "ncPnCost",
@@ -3265,7 +3263,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PART_STANDARD_COST"
+            "helpdoc_key":             "PART_STANDARD_COST"
         },
         {
             "id":                      "partExtendedCost",
@@ -3282,7 +3280,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "EXTENDED_COST"
+            "helpdoc_key":             "EXTENDED_COST"
         }
 
         ];
@@ -3306,7 +3304,7 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": true,
             "isDrilldown":             true,
             "drilldownClickEventName": "partNumberDrillDownOpen",
-            "helpdoc_key": "PART_NUMBER"
+            "helpdoc_key":             "PART_NUMBER"
         },
         {
             "id":             "ncPnDesc",
@@ -3317,7 +3315,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "ncPnDesc",
-            "helpdoc_key": "PART_DESCRIPTION"
+            "helpdoc_key":    "PART_DESCRIPTION"
         },
         {
             "id":                      "ncPnRev",
@@ -3335,7 +3333,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PART_REVISION"
+            "helpdoc_key":             "PART_REVISION"
         },
         {
             "id":                      "ncCommodity",
@@ -3354,7 +3352,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "COMMODITY_CODE"
+            "helpdoc_key":             "COMMODITY_CODE"
         },
         {
             "id":                      "ncModelNumber",
@@ -3373,7 +3371,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "END_USE_PART_MODEL_NUMBER"
+            "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
         },
         {
             "id":                      "ncPartCriticality",
@@ -3391,7 +3389,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PART_CRITICALITY"
+            "helpdoc_key":             "PART_CRITICALITY"
         },
         {
             "id":                      "partFamily",
@@ -3409,7 +3407,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PART_FAMILY"
+            "helpdoc_key":             "PART_FAMILY"
         },
         {
             "id":                      "mslLevel",
@@ -3425,7 +3423,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
+            "helpdoc_key":             "MOISTURE_SENSITIVITY_LVL"
         },
         {
             "id":                      "unitOfMeasure",
@@ -3441,7 +3439,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "UNIT_OF_MEASURE"
+            "helpdoc_key":             "UNIT_OF_MEASURE"
         },
         {
             "id":                      "productGroup",
@@ -3460,7 +3458,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PRODUCT_GROUP"
+            "helpdoc_key":             "PRODUCT_GROUP"
         },
         {
             "id":                      "productSubgroup",
@@ -3479,7 +3477,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PRODUCT_SUB_GROUP"
+            "helpdoc_key":             "PRODUCT_SUB_GROUP"
         },
         {
             "id":                      "ncEndItemSn",
@@ -3497,7 +3495,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "ENDING_SERIAL_NUMBER"
+            "helpdoc_key":             "ENDING_SERIAL_NUMBER"
         },
         ];
         this.standardView = [ {
@@ -3518,7 +3516,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "BUYER"
+            "helpdoc_key":             "BUYER"
         },
         {
             "id":                      "planner",
@@ -3538,7 +3536,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PLANNER"
+            "helpdoc_key":             "PLANNER"
         },
         {
             "id":                      "customerNumber",
@@ -3557,7 +3555,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "CUSTOMER"
+            "helpdoc_key":             "CUSTOMER"
         },
         {
             "id":                      "customerNcnumber",
@@ -3575,7 +3573,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "CUSTOMER_NUM"
+            "helpdoc_key":             "CUSTOMER_NUM"
         },
         {
             "id":                      "ncDrawNum",
@@ -3593,7 +3591,7 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": true,
             "maxlength":               30,
-            "helpdoc_key": "DRAWING_NUMBER"
+            "helpdoc_key":             "DRAWING_NUMBER"
         },
         {
             "id":                      "ncDrawRev",
@@ -3611,7 +3609,7 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "maxlength":               10,
-            "helpdoc_key": "DRAWING_REVISION"
+            "helpdoc_key":             "DRAWING_REVISION"
         },
         {
             "id":                      "ncReferenceDoc",
@@ -3629,7 +3627,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "REFERENCE_DOCUMENT"
+            "helpdoc_key":             "REFERENCE_DOCUMENT"
         },
         {
             "id":                      "manufacturer",
@@ -3648,7 +3646,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "MANUFACTURER"
+            "helpdoc_key":             "MANUFACTURER"
         },
         {
             "id":                      "ncContract",
@@ -3667,7 +3665,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "CONTRACT"
+            "helpdoc_key":             "CONTRACT"
         },
         {
             "id":                      "ncProject",
@@ -3686,7 +3684,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PROJECT_NUMBER"
+            "helpdoc_key":             "PROJECT_NUMBER"
         },
         {
             "id":                      "ncPriority",
@@ -3704,7 +3702,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PRIORITY_RATING" 
+            "helpdoc_key":             "PRIORITY_RATING"
         },
         {
             "id":                      "salesOrderNumber",
@@ -3722,7 +3720,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "SALES_ORDER_NUMBER"
+            "helpdoc_key":             "SALES_ORDER_NUMBER"
         },
         {
             "id":                      "salesOrderLineNumber",
@@ -3740,7 +3738,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "SALES_ORDER_LINE_ITEM"
+            "helpdoc_key":             "SALES_ORDER_LINE_ITEM"
         },
         {
             "id":                      "processCode",
@@ -3777,7 +3775,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "FRACAS_IDENTIFIER"
+            "helpdoc_key":             "FRACAS_IDENTIFIER"
         },
         {
             "id":                      "ncProgramcode",
@@ -3796,7 +3794,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PROGRAM_CODE"
+            "helpdoc_key":             "PROGRAM_CODE"
         },
         {
             "id":                      "ncLocation",
@@ -3815,7 +3813,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "LOCATION_CODE"
+            "helpdoc_key":             "LOCATION_CODE"
         },
         {
             "id":                      "ncFactoryCode",
@@ -3834,7 +3832,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "FACTORY_CODE"
+            "helpdoc_key":             "FACTORY_CODE"
         },
         {
             "id":                      "ncToolNum",
@@ -3852,7 +3850,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "TOOL_NUMBER"
+            "helpdoc_key":             "TOOL_NUMBER"
         },
         {
             "id":             "ncToolDesc",
@@ -3879,7 +3877,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "PROCEDURE_CODE"
+            "helpdoc_key":             "PROCEDURE_CODE"
         },
         {
             "id":                      "binLocationCode",
@@ -3898,7 +3896,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key": "BIN_LOCATION_CODE"
+            "helpdoc_key":             "BIN_LOCATION_CODE"
         },
         {
             "id":                      "ncFailChain",
@@ -3916,7 +3914,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "FAILURE_CHAIN"
+            "helpdoc_key":             "FAILURE_CHAIN"
         },
         {
             "id":                "ncFailChainLvl",
@@ -3928,7 +3926,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncFailChainLvl",
             "ngChangeEventName": "dataModified",
-            "helpdoc_key": "NC_FAILURE_CHAIN_LVL"
+            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL"
         },
         {
             "id":                      "modLinkFrom",
@@ -3944,7 +3942,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "MODULE"
+            "helpdoc_key":             "MODULE"
         },
         {
             "id":                      "modLinkSn",
@@ -3961,7 +3959,7 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "externalLinkEventName":   "navigateToChildNc",
-            "helpdoc_key": "SEQUENCE_NUMBER"
+            "helpdoc_key":             "SEQUENCE_NUMBER"
         },
         {
             "id":                      "dmDocRev",
@@ -3978,7 +3976,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "REVISION"
+            "helpdoc_key":             "REVISION"
         },
         {
             "id":                      "originatingWorkOrder",
@@ -3995,7 +3993,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "ORIGINATING_WORK_ORDER"
+            "helpdoc_key":             "ORIGINATING_WORK_ORDER"
         },
         {
             "id":                      "splitFromNc",
@@ -4011,7 +4009,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
+            "helpdoc_key":             "SPLIT_FROM_NC_NUMBER"
         },
         {
             "id":                "lotNumber",
@@ -4023,8 +4021,8 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEventName": "dataModified",
-            "maxlength":          50,
-            "helpdoc_key": "LOT_CODE"
+            "maxlength":         50,
+            "helpdoc_key":       "LOT_CODE"
         },
         {
             "id":                      "owner",
@@ -4044,7 +4042,7 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
             "drilldownClickEventName": "drillDownOwner",
-            "helpdoc_key": "OWNER"
+            "helpdoc_key":             "OWNER"
         }
         ];
     }
@@ -4781,9 +4779,10 @@ class NcIdentificationController extends NonconformanceController {
         //     "mode": 'cell'
         // };
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode":               'multiple',
+            "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 350;
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
@@ -5090,8 +5089,11 @@ class NcIdentificationController extends NonconformanceController {
         }, 0);
     }
 
-    partInfoFromItemMaster(rec) {
-        this.ncRecord.ncBuyer = rec.partBuyer;
+    partInfoFromItemMaster(rec, modlink) {
+        //dont fill buyer if coming from RI and buyer is already entered
+        if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
+            this.ncRecord.ncBuyer = rec.partBuyer;
+        }
         this.ncRecord.ncPn = rec.partNumber;
         this.ncRecord.ncPnDesc = rec.partDesc;
         this.ncRecord.planner = rec.partPlanner;
@@ -6793,7 +6795,7 @@ class NcIdentificationController extends NonconformanceController {
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadCustomDataFromOtherModule = true;
         this.saveCustomDataFromOtherModule = true;
-        this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.loadPartNumberDetails(this.ncRecord.ncPn, true);
 
         if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
             this.getGtMasterRecord(this.ncRecord.ncToolNum);
@@ -7208,7 +7210,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isDueDateReadOnly() {
-        if (this.ncRecord && this.ncType) {
+        if (this.isShopFloorNcViewOnly()) {
+            return true;
+        } else if (this.ncRecord && this.ncType) {
             if (this.ncType.editDateDueWoReverse == "F" && this.ncRecord.ncStatus != "NEW" && this.ncRecord.ncStatus != "SPR" && this.ncRecord.ncStatus != "WPD") {
                 return true;
             } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus != "CLS" && this.ncRecord.ncStatus != "NEW" && this.ncPwAdmin.alwEditWoRev == "F") {
@@ -7224,7 +7228,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isFieldReadOnly(field) {
-        if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+        if (this.isShopFloorNcViewOnly()) {
+            return true;
+        } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
             let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
             return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {

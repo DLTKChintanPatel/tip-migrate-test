@@ -1,4 +1,4 @@
-// LINT_TAG 70E42C6603E7DD022453D1120FCEA689B922B0A941777E3D25D2022CC9DBE2B7
+// LINT_TAG F2D45BF364C71C51E7524CDEBAA13259818C00F221CE21BF92256200471DC1D0
 'use strict';
 
 import $log from 'hlog';
@@ -131,13 +131,15 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.clearDomainFlags();
-                this.$state.go('app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.clearDomainFlags();
+                    this.$state.go('app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5EF9E93198320209D25F78C03BA08D273E33DFF3ADB146AA067D22BF01C8A22E
+// LINT_TAG 69252A926D805E1FB2516004AA93125DE884403BC5FF463741E574EDA74A6E37
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -79,6 +79,13 @@ class NonConformanceModuleController {
         data.ncPwadmin.allowEditKeyTaskData = data.ncPwadmin.allowEditKeyTaskData == 'T' ? true : false;
         if (!data.ncPwadmin.allowEditInvestigation) data.ncPwadmin.allowEditInvestigation = 0;
         if (!data.ncPwadmin.allowTaskPlanWoSkill) data.ncPwadmin.allowTaskPlanWoSkill = 2;
+        if (data.ncPwadmin.ncPwadminExt) {
+            data.ncPwadmin.allowModifyNcWorkflow = data.ncPwadmin.ncPwadminExt.allowModifyNcWorkflow === 'T' ? true : false;
+            data.ncPwadmin.ncPwadminExtPk =  data.ncPwadmin.ncPwadminExt.ncPwadminPk;
+        } else {
+            data.ncPwadmin.allowModifyNcWorkflow = 'T';
+            data.ncPwadmin.ncPwadminExtPk = 0;
+        }
         return data;
     }
 
@@ -140,6 +147,12 @@ class NonConformanceModuleController {
         nonConformance.allowEditInvestigation = nonConformance.allowEditInvestigation;
         if (!nonConformance.securityGroup) nonConformance.securityGroup = parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!nonConformance.businessUnit) nonConformance.businessUnit = this.userData.businessUnit;
+        nonConformance.ncPwadminExt = {
+            'businessUnit':          nonConformance.businessUnit,
+            'securityGroup':         nonConformance.securityGroup,
+            'allowModifyNcWorkflow': nonConformance.allowModifyNcWorkflow ? 'T' : 'F',
+            'ncPwadminPk':           nonConformance.ncPwadminExtPk
+        };
         return nonConformance;
     }
 

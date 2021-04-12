@@ -1,4 +1,4 @@
-// LINT_TAG C17FDCCEAA58324FCB849B5C4D686CA47C3A34767112683EDAD11E03E69F325D
+// LINT_TAG 1533347F5172F122F67D63A2252BCE708A1D1617DD543E86725DA2712687577E
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -85,11 +85,13 @@ class defectLocationToDefectRelationListController extends defectLocationToDefec
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getDefectLocationData(self.domain.selectedDefectLocation, true);
-            } else {
-                self.domain.selecteDefectLocationIndex = self.domain.defectLocationList.indexOf(e.data);
-                self.domain.selectedDefectLocation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getDefectLocationData(self.domain.selectedDefectLocation, true);
+                } else {
+                    self.domain.selecteDefectLocationIndex = self.domain.defectLocationList.indexOf(e.data);
+                    self.domain.selectedDefectLocation = e.data;
+                }
             }
         };
         return gridConfig;

@@ -22,14 +22,16 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
                  ng-disabled="vm.domain.workInstructions.recordEdited == true 
                  || vm.domain.accessType != 'E' 
-                 || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus != 'W' && vm.domain.workInstructions.selectedOperationStep.operationStatus != null)) 
+                 || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus != 'W' && vm.domain.workInstructions.selectedOperationStep.operationStatus != null && vm.domain.workInstructions.selectedOperationStep.operationStatus != 'A')) 
                  || (vm.domain.workInstructions.selectedWo && (vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && vm.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED')) 
                  || (vm.domain.workInstructions.specificInstructionsHeader && (vm.domain.workInstructions.specificInstructionsHeader.workOrder && vm.domain.workInstructions.specificInstructionsHeader.workOrder != 'N/A' && vm.domain.workInstructions.queryType != 'routing'))
-                 || (vm.domain.workInstructions.queryType == 'routing' && vm.domain.workInstructions.selectedRouting && vm.domain.workInstructions.selectedRouting.planNumber !== 0)" 
+                 || (vm.domain.workInstructions.queryType == 'routing' && vm.domain.workInstructions.selectedRouting && vm.domain.workInstructions.selectedRouting.planNumber !== 0)
+                 || vm.hasChangeEventParent()
+                 || !vm.isEditableBasedOnHoldStep()" 
                  ng-click="vm.createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' || !vm.canEditOrDeleteSpecificInstruction() " ng-click="vm.deleteSpecificInstruction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' || !vm.canEditOrDeleteSpecificInstruction() || vm.hasChangeEventParent()" ng-click="vm.deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.workInstructions.recordEdited != true || vm.domain.accessType != 'E' " ng-click="vm.saveSpecificInstruction()">

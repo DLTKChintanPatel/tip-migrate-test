@@ -1,4 +1,4 @@
-// LINT_TAG 8B8D46EBB3DB986BB725BB818BC7C8FD3DB57ACC45AC6E216201585896D04B87
+// LINT_TAG EABB7B92966D15D312EAA00532C7D4E7596D62C0CE118B17E369EE5B03A0DBBD
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -158,12 +158,14 @@ class TitleOccupationListController extends TitleOccupationController {
         };
 
         gridConfig['onRowClick'] = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
-            } else {
-                this.domain.currentSelectedTitleOccupationRecord = e.data;
-                this.domain.currentRecordIndex = this.titleOccupationGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
+                } else {
+                    this.domain.currentSelectedTitleOccupationRecord = e.data;
+                    this.domain.currentRecordIndex = this.titleOccupationGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

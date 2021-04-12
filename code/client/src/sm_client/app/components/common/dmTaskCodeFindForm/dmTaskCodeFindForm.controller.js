@@ -1,4 +1,4 @@
-// LINT_TAG 59D29DA79F29D061351A0C64482D21C53EB053EDA97755C6D5382E1C0560353C
+// LINT_TAG E14BE58817504D7532E0140D01F8F34AA18A5608AEA2E96D2F981378E5C533C5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -152,12 +152,14 @@ class DmTaskCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.getTaskCodeNotesData(e.data);
-            this.taskCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickDmTaskCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getTaskCodeNotesData(e.data);
+                this.taskCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickDmTaskCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

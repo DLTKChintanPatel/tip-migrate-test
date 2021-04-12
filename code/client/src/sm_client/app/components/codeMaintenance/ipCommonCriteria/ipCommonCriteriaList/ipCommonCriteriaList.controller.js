@@ -1,4 +1,4 @@
-// LINT_TAG C85A719F3F21710B22C994585D7A18EC158A62FDB3948063AD3D916E9C8C3253
+// LINT_TAG B018B8326E2F101EDF6D9E38A1A34CB1A4F5B37641337A61BEA3FF8AA1F8DD78
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -117,6 +117,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
             if ( this.ipcommoncriteriadomain.criteriaGridData && this.ipcommoncriteriadomain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
                 this.firstLoad = false;
+                this.ipcommoncriteriadomain.setCurrentGridResults( angular.copy(this.ipcommoncriteriadomain.criteriaGridData) );
                 var dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
@@ -128,15 +129,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.ipcommoncriteriadomain.setSelectedListRow( this.critRowData );
-                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
-                    dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
                 } else if ( lastSelectedRow ) {
-                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( lastSelectedRow );
-                    this.changeSelectedRow();
+                    this.ipcommoncriteriadomain.setSelectedListRow( lastSelectedRow );
                 }
 
-                this.ipcommoncriteriadomain.setCurrentGridResults( angular.copy(this.ipcommoncriteriadomain.criteriaGridData) );
-
+                this.changeSelectedRow();
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
 
@@ -171,15 +168,21 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            this.ipcommoncriteriadomain.createNewDisable = false;
+            if (!this.objectIsEmpty(this.ipcommoncriteriadomain.selectedListRow)) {
+                this.ipcommoncriteriadomain.deleteDisable = false;
+            }
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
-            } else {
-                this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
-                this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
+                } else {
+                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
+                    this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -206,6 +209,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let key = [ this.ipcommoncriteriadomain.selectedListRow.ipCommCritPk, this.ipcommoncriteriadomain.selectedListRow.businessUnit ];
         dataGrid.selectRows([ key ], false);
         // this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
+        this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults
+            .findIndex( record => record.ipCommCritPk === key[0] && record.businessUnit === key[1] );
+
         dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
     }

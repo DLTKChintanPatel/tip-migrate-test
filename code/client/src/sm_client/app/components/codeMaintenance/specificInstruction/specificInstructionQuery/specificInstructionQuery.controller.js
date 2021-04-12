@@ -1,4 +1,4 @@
-// LINT_TAG DDF1EF8030FFC28758B358C56618541DE5B4AB836255B37F6DE55BE3F0BE4B5D
+// LINT_TAG F428C1DAB05649317ED89411C92EDA96B75597CE96179ED9F592D3401C7FA066
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -105,7 +105,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
+            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         );
     }
 
@@ -129,6 +129,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 this.warningMessage = data.message;
                 angular.element("#specificInstructionQueryWarningModal").modal("show");
             } else {
+                this.domain.isListCreatedOutsideOfPlan = true;
                 if (data.specificInstructionList) {
                     this.domain.specificInstructionGridData = data.specificInstructionList;
                     this.domain.currentRecordIndex = 0;

@@ -1,9 +1,9 @@
-// LINT_TAG 80C87F3A384CE34FF939ED68477577BD6EDE4D939471B6F9AD6CF91AEF7B6EB2
+// LINT_TAG B7603BD13BA8B17AD3D0FB4D1DC0CE0FCD84043909E5F0A414D70830D3285FF9
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class ncEscalationListController extends ncEscalationController {
     constructor(ncEscalationListService, dataService, $state, ncescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -23,6 +23,7 @@ class ncEscalationListController extends ncEscalationController {
         var self = this;
         $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
             self.updateGridRow();
+            self.activate();
         });
 
         $scope.$on('tip:logout', () => {
@@ -39,12 +40,17 @@ class ncEscalationListController extends ncEscalationController {
             }
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+
         this.activate();
     }
 
     activate() {
-        if (this.domain.EscalationList) {
-            this.EscalationListGridData = this.domain.EscalationList;
+        if (this.domain.originalGridData) {
+            this.EscalationListGridData = this.domain.originalGridData;
         }
     }
 
@@ -67,33 +73,75 @@ class ncEscalationListController extends ncEscalationController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedEscalation == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedEscalationIndex = 0;
-                self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
-            } else {
-                // if (self.domain.EscalationList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
-                self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
-                //}
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
+            if (this.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions =  getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.selectedEscalation;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0  && self.objectIsEmpty(lastSelectedRow)) {
+                    e.component.selectRowsByIndexes(0);
+                    self.escalationRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.escalationRowData) {
+                        self.domain.selectedEscalationIndex = 0;
+                        this.domain.selectedEscalation = self.escalationRowData;
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.EscalationList = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.EscalationList = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.selectedEscalation);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.selectedEscalationIndex = 0;
+                                    self.setRecord(self.domain.EscalationList[self.domain.selectedEscalationIndex]);
+                                } else {
+                                    self.domain.selectedEscalationIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.ncescalation.ncescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.ncescalation.ncescalationresult');
+                } else {
+                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
+                    self.domain.selectedEscalation = e.data;
+                    self.updateGridRow();
+                }
             }
         };
         return gridConfig;

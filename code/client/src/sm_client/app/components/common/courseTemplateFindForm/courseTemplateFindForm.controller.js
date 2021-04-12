@@ -1,4 +1,4 @@
-// LINT_TAG 676BBE6C9CC8637E00EEE78EF9EBA4A4A84C3605EBE5686B2614958D703AF2F0
+// LINT_TAG D6A7BBD8C3E32CA1DE89564BAB1303E78DB6EB3729BA72323111FB6AC9466888
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -89,13 +89,15 @@ class CourseTemplateFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!multipleSelect) {
-                this.courseTemplateRowData = e.data;
-            }
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.courseTemplateGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!multipleSelect) {
+                    this.courseTemplateRowData = e.data;
+                }
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.courseTemplateGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

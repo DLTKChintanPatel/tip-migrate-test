@@ -1,4 +1,4 @@
-// LINT_TAG EB974C49EDF7F4D64BEC55A336FC16EE75712BD76C1A9E5E4021A4A4B99F1DC
+// LINT_TAG 2F78F8B749017CAEDC26736D1E05833A2E44CA769991245F89524D5E8F0277F5
 'use strict';
 import $log from 'hlog';
 
@@ -150,6 +150,11 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opcodeRevision',
+                "caption":   lang.OPERATION_CODE_REVISION
             },
             {
                 "alignment": 'center',
@@ -354,7 +359,7 @@ class ShopFloorExecutionService {
     }
 
     // merge problem?
-    getLowerLevelGridColumns(self, userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
+    getLowerLevelGridColumns(self, userCanEdit, isSerialized, sendWoMaterialTransactToOracle) {
         let lang = self.vari[0];
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
         let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
@@ -436,7 +441,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'llSerialNumber',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
                 "cellTemplate": function (container, options) {
@@ -449,7 +454,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'lotCode',
-                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.LOT_CODE,
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
                 "cellTemplate": function (container, options) {
@@ -463,7 +468,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "dataType":     'number',
-                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.ISSUED_QUANTITY
             },
             {
@@ -608,7 +613,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataType":     'date',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "dataField":    'shelfLifeExpiration',
                 "caption":      lang.SHELF_LIFE_EXPIRATION
             },
@@ -622,7 +627,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'inventoryItemNumber',
-                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.INVENTORY_ITEM_NUMBER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.inventoryItemNumber;
@@ -634,7 +639,7 @@ class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'container',
-                "allowEditing": userCanEdit,
+                "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang.CONTAINER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.container;
@@ -796,7 +801,7 @@ class ShopFloorExecutionService {
         return columns;
     }
 
-    getSpcDataEntryGridColumns(lang) {
+    getSpcDataEntryGridColumns(lang, element) {
         let columns = [
             {
                 "alignment":    'center',
@@ -812,7 +817,11 @@ class ShopFloorExecutionService {
                 "dataType":     'number',
                 "allowEditing": true,
                 "visible":      true,
-                "caption":      lang.VARIABLE
+                "caption":      lang.VARIABLE,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
+                    container[0].innerText = options.data.variable || "";
+                }
             },
             {
                 "alignment":    'center',
@@ -965,6 +974,18 @@ class ShopFloorExecutionService {
         ];
 
         return columns;
+    }
+
+    getSpcDataEntryCellClass(value, minValue, maxValue) {
+        if (value) {
+            if ((minValue === 0 || minValue) && (value < minValue)) {
+                return 'tip-red-background';
+            }
+            if ((maxValue === 0 || maxValue) && (value > maxValue)) {
+                return 'tip-red-background';
+            }
+        }
+        return "";
     }
 
     getTimeLapseCellBackgroundColor(value, minValue, maxValue, warnValue) {
@@ -1191,6 +1212,11 @@ class ShopFloorExecutionService {
                 "alignment": "center",
                 "dataField": 'planningGroup',
                 "caption":   lang.PLANNING_GROUP
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             }
 
         ];
@@ -1254,6 +1280,44 @@ class ShopFloorExecutionService {
         return this.dataService.getAllCustomElementsInBatch(params).then(result => result.data);
     }
 
+    validateLowerTcForSingleUseItemNumber(params) {
+        return this.dataService.validateLowerTcForSingleUseItemNumber(params).then(result => result.data);
+    }
+
+    getDuplicateInventoryWarningGridConfigColumns(lang) {
+        return [ {
+            "alignment":    "center",
+            "dataField":    "ulPartNumber",
+            "caption":      lang.UPPER_LEVEL_PART_NUMBER,
+            "allowEditing": false
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "ulSerialNumber",
+            "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "workOrder",
+            "caption":      lang.UPPER_LEVEL_WORK_ORDER,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "lotCode",
+            "caption":      lang.LOT_CODE,
+            "allowEditing": false,
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "inventoryItemNumber",
+            "caption":      lang.INVENTORY_ITEM_NUMBER,
+            "allowEditing": false,
+        }
+        ];
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ShopFloorExecutionService(dataService);
@@ -1261,6 +1325,14 @@ class ShopFloorExecutionService {
 
     getItemMaster(params) {
         return this.dataService.getItemMaster(params).then(result => result.data);
+    }
+
+    overrideDataSegment(params) {
+        return this.dataService.overrideDataSegment(params).then(result => result.data);
+    }
+
+    getDataSegmentOverrideList(params) {
+        return this.dataService.getDataSegmentOverrideList(params).then(result => result.data);
     }
 }
 

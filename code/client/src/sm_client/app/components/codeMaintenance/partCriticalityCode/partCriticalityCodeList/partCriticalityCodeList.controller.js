@@ -1,7 +1,7 @@
-// LINT_TAG 2135C633CE0095D5D18B688620D879C7ADDCD9F1202F89D694E8231F23F6A3B7
+// LINT_TAG D3A5D313831A8982D2753A5E6D4B4218A63F97711996C54C8E687437CE041D8E
 'use strict';
 import $log from 'hlog';
-import PartCriticalityCodeController from '../partCriticalityCode.controller'
+import PartCriticalityCodeController from '../partCriticalityCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class PartCriticalityCodeListController extends PartCriticalityCodeController {
     constructor(partCriticalityCodeListService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $location, $timeout, partCriticalityCodeService, messageDialogBoxService) {
-        super("partCriticalityCodeList", partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("partCriticalityCodeList", partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.partCriticalityCodeListService = partCriticalityCodeListService;
@@ -44,14 +44,14 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.partCriticalityCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.partCriticalityCodeRowData) {
-                        this.domain.currentSelectedRecord = self.partCriticalityCodeRowData
+                        this.domain.currentSelectedRecord = self.partCriticalityCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -104,14 +104,20 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
             getToolBarConfig(e, self, self.partCriticalityCodeGridContainer, self.partCriticalityCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

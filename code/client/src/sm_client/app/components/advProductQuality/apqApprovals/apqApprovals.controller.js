@@ -1,4 +1,4 @@
-// LINT_TAG D35FA879AF3F045E316FBCAA6B0B1145A52BCA92AFCA12B2E4857183BF7212B6
+// LINT_TAG 8DB029398BB630E4166B954122DCA09559D458736013FEF35CD0DDD557681CE8
 'use strict';
 
 import $log from 'hlog';
@@ -454,7 +454,9 @@ class ApqApprovalsController extends AdvProductQualityController {
             this.selectedRowData = e.component.getSelectedRowsData()[0];
         };
         gridConfig.onRowClick = (e) => {
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         gridConfig.onRowPrepared = (e) => {
             if (e.rowType != 'data') {

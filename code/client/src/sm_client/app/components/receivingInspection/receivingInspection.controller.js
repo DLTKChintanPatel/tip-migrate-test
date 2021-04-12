@@ -1,4 +1,4 @@
-// LINT_TAG 56EB39161CE140ED86528F7C7B036B67FE46EB3BBA32A376B9AF0E554DD4DE89
+// LINT_TAG 27EFE72114EF25D5B0AEFA183385E90638C588DBE66DA83903B5605E62247A31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -481,7 +481,7 @@ class ReceivingInspectionController extends ComponentController {
                             data.textValue = this.domain.customElementData[key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
@@ -817,8 +817,11 @@ class ReceivingInspectionController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
-            this.domain.focusId = "";
+            let self = this;
+            setTimeout(function () {
+                $('#' + self.domain.focusId ).focus();
+                self.domain.focusId = "";
+            }, 300);
         }
     }
 
@@ -857,8 +860,7 @@ class ReceivingInspectionController extends ComponentController {
     updateHostOrderNumber(transactList) {
         let hostNumberByQty = {};
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
-            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
-            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) {
+            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
                     hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
@@ -970,6 +972,7 @@ class ReceivingInspectionController extends ComponentController {
                     // If there are Errors, user cannot continue.
                     this.domain.savedDataConfirmMsgs = [];
                     this.warningMessage = errorMsg;
+                    this.isModifyKeyDataOkClicked = false;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             reject(response);
@@ -980,6 +983,7 @@ class ReceivingInspectionController extends ComponentController {
                     if (this.domain.savedDataConfirmMsgs != []) {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     } else {
+                        this.isModifyKeyDataOkClicked = false;
                         resolve();
                     }
                 }
@@ -1022,6 +1026,8 @@ class ReceivingInspectionController extends ComponentController {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     }
                 });
+            } else if (this.isModifyKeyDataOkClicked) {
+                this.saveKeyDataToDbFunction();
             } else {
                 this.saveFunction(serialOnly, true).then(res => resolve(res)).catch(err => reject(err));
             }

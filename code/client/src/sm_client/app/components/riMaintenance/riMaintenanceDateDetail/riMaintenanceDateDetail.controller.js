@@ -1,4 +1,4 @@
-// LINT_TAG 902ACB5157C82ACF5BF166BC36378B63D7DFB816E5ABF5241BF9EA6F77B18597
+// LINT_TAG 1773E0B65BE3ACDE1BA2A66AC3DF623FB4635E61C791B645E23665F522C1F241
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -370,7 +370,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (!this.editedDateDetail) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedDateDetail) {
                 this.setDateDetail(e.data);
                 this.currentDateDetailIndex = e.rowIndex;
             }
@@ -393,7 +393,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.riMaintenanceDateDetailListGridConfig, this.vari[0], this.qyeryButton );
+            getToolBarConfig( e, this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
         };
         return gridConfig;
     }
@@ -668,7 +668,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_RECEIVED"
+                "helpdoc_key":             "DATE_RECEIVED"
             },
             {
                 "id":                      "dateInsp",
@@ -687,7 +687,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_STARTED"
+                "helpdoc_key":             "DATE_STARTED"
             },
             {
                 "id":                      "dueDate",
@@ -706,7 +706,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_MRP_NEEDS"
+                "helpdoc_key":             "DATE_MRP_NEEDS"
             },
             {
                 "id":                      "dateCompleted",
@@ -725,7 +725,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":             "DATE_COMPLETED"
             },
             {
                 "id":                      "srcDateInserted",
@@ -744,7 +744,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_INSERTED"
+                "helpdoc_key":             "DATE_INSERTED"
             },
             {
                 "id":                      "dateSourceInspDue",
@@ -763,7 +763,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "helpdoc_key": "DATE_DUE"
+                "helpdoc_key":             "DATE_DUE"
             },
         ];
     }

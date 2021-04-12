@@ -1,7 +1,7 @@
-// LINT_TAG 9921F47B780E136A68B79DE6BA8D2FDE45DC2C7552E433E75B50345401C785F0
+// LINT_TAG FE72EF295CC33209278E1E14206CDDF4B91A21E982D3F9BF09D698397A32132
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller'
+import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberController {
     constructor(riPriorityByPoLineNumberListService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPoLineNumberService, messageDialogBoxService) {
-        super("riPriorityByPoLineNumberList", riPriorityByPoLineNumberService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPoLineNumberList", riPriorityByPoLineNumberService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPoLineNumberListService = riPriorityByPoLineNumberListService;
@@ -45,20 +45,26 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.riPriorityByPoLineNumberGridContainer);
+
+            self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -71,7 +77,7 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
                     e.component.selectRowsByIndexes(0);
                     self.riPriorityByPoLineNumberRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riPriorityByPoLineNumberRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByPoLineNumberRowData
+                        this.domain.currentSelectedRecord = self.riPriorityByPoLineNumberRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -79,8 +85,6 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()
@@ -105,13 +109,21 @@ class RiPriorityByPoLineNumberListController extends RiPriorityByPoLineNumberCon
             getToolBarConfig(e, self, self.riPriorityByPoLineNumberGridContainer, self.riPriorityByPoLineNumberGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riprioritybypolinenumber.riprioritybypolinenumberformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riprioritybypolinenumber.riprioritybypolinenumberformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                self.scrollToSelectedListRow(e.component, self.domain.originalGridDataResults.indexOf(e.selectedRowsData[0]));
             }
         };
 

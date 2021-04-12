@@ -1,4 +1,4 @@
-// LINT_TAG CE8FCAEC14904031C1B9217009F2A088928D08188FAD419E4273505E20CD815
+// LINT_TAG BCD2B6714CB87CC4B139CCAF937344C14043A267F84228F916CCBA8C5E3A851D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -81,11 +81,13 @@ class AssetLimitaionFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.assetLimitaionRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.assetLimitaionGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.assetLimitaionRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.assetLimitaionGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 8323AA5EA1BE7E0072CB131DB92C0517B5B5E6F265F8C2F3F16E2751A165983C
+// LINT_TAG 44C842D392152BD38E9FB18CC8C54A5576FF842103874833FF2F767E636F65FC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -93,11 +93,13 @@ class ProjectFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.projectRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickProjectOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.projectRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickProjectOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

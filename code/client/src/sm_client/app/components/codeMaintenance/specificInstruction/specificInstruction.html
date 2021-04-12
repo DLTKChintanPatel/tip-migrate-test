@@ -22,7 +22,7 @@
             <button class="btn btn-md btn-primary" ng-disabled = "vm.disableAddToPlan()"  ng-click="vm.addSpecificInstructionToPlan()" ng-hide = "vm.hideAddToPlan">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable || vm.domain.accessType != 'E' || !vm.specificInstructionRecord.operationCode || this.screenIsViewOnly" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
-            <button class="btn btn-md btn-primary" ng-hide="vm.userData.menuAccessMap.MDfrmOperation953.accessType == 'N'" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>
+            <button class="btn btn-md btn-primary" ng-hide="vm.userData.menuAccessMap.MDfrmOperation953.accessType == 'N'" ng-click="vm.openOperationCodeDetails()" ng-disabled="vm.domain.selectedStep && vm.domain.selectedStep.commonOperation == 'T'">{{vm.vari[0].OPERATION_CODE}}</button>
             <button class="btn btn-md btn-primary" ng-hide="!vm.isFromMfgPlan" ng-click="vm.goToRoutingOperationSteps()">{{vm.vari[0].ROUTING}}</button>
             <!-- <div ng-hide = "vm.hideCurrentOpFilter"> -->
                 <label ng-hide = "vm.hideCurrentOpFilter">{{vm.vari[0].CURRENT_OPERATION}}</label>
@@ -39,10 +39,8 @@
             <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-click="vm.nextRecord()"  ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.createNewDisable || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
-            || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || !vm.canCurrentSelectedRecordBeDeleted() || vm.domain.deleteDisable || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
-            || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="New" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.isCreateButtonDisabled()" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.isDeleteButtonDisabled()" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <!-- <button class="btn" title="Reactivate" ng-hide="vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E'|| vm.domain.deleteDisable  || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button> -->
             <button class="btn" title="Save" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -65,9 +63,9 @@
                 <div class="equal-margin has-feedback" >
                     <label>{{ vm.vari[0].PART_NUMBER}}</label>
                     <input type="text" id="partNumberInput" list="partNumberMRUList" ng-change="vm.domain.dataModified()" maxlength="50" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true"
+                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"
                     ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:2')" >
-                    <datalist id="partNumberMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true">
+                    <datalist id="partNumberMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
                     <span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -101,7 +99,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{ vm.vari[0].PART_REVISION}}</label>
                     <input type="text" maxlength="20" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T' || vm.domain.isSpecficInstructionAddToPlan == true"
+                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
                     capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
                 </div>
                 <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">

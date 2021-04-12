@@ -1,4 +1,4 @@
-// LINT_TAG 16D95B0FD1E8CCA2B9CA9BD5AE35981C64E4B364BDBB7C8BE85E3F16BDAB361F
+// LINT_TAG C37F430D0D603A8458E156CBE3EBF737D94CD1E1FE639679AD81099780312635
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -139,9 +139,13 @@ class WOListController extends MasterDataController {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
                             if ( !self_.firstLoad ) {
-                                self_.domain.currentWoRecordIndex = 0;
-                                //self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex] ), self_.parentScope );
-                                self.changeSelectedRow();
+                                self_.domain.currentWoRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.getSelectedListRow());
+                                if (self_.domain.currentWoRecordIndex < 0) {
+                                    self_.domain.currentWoRecordIndex = 0;
+                                }
+                                let record = self_.domain.getCurrentGridResults()[self_.domain.currentWoRecordIndex];
+                                self_.domain.setSelectedListRow(record ? record : null);
+                                self_.changeSelectedRow();
                             } else {
                                 self_.firstLoad = false;
                             }
@@ -156,11 +160,11 @@ class WOListController extends MasterDataController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            if (e.data) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.$state.go('app.masterdata.mdworkorder.workorder');
                 } else {
-                    this.domain.currentWoRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.currentWoRecordIndex = this.domain.currentGridResults.findIndex((row) => row.gworkOrdersPk == e.data.gworkOrdersPk);
                     //this.domain.currentGridResults([this.domain.currentWORecordIndex]);
                     this.domain.setSelectedListRow(e.data);
                 }

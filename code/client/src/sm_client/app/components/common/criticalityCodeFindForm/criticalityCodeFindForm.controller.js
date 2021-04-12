@@ -1,4 +1,4 @@
-// LINT_TAG A5F3FE2307AC1D420E211E22EB663C95095EE8AB70E4572D1893DA104464D122
+// LINT_TAG 1E0B1D845CFB282777BA831EEE78096073B2030044744D84DCA72CC883489E59
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -94,11 +94,13 @@ class CriticalityCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.criticalityCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickCriticalityCodeOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.criticalityCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickCriticalityCodeOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 31A47E8C6F0C26941DEDF5978C4C51A5C649DFCB666BCDD39ED7B80B38A7E75C
+// LINT_TAG A74BF53818A601E463026AA721BB8D177A67DD36E85FE4ABABC1A0E33AA2E257
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -33,28 +33,27 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
 
     queryProgram() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
-            programDesc: this.queryData.programDesc ? this.queryData.programDesc : "",
-            useProgramMrbAppr: this.queryData.useProgramMrbAppr == true ? 'T' : (this.queryData.useProgramMrbAppr == false ? 'F' : this.queryData.useProgramMrbAppr),
-        }
+            "businessUnit":      this.userData.businessUnit,
+            "programCode":       this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
+            "programDesc":       this.queryData.programDesc ? this.queryData.programDesc : "",
+            "useProgramMrbAppr": this.queryData.useProgramMrbAppr == true ? 'T' : (this.queryData.useProgramMrbAppr == false ? 'F' : this.queryData.useProgramMrbAppr),
+        };
         this.dataService.getNCProgramList(params)
             .then(data => {
                 $log.info('ProgramList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProgramWarningModal').modal('show');
-                }
-                else {
-                    this.domain.programCodeList = data.data.programList;
+                } else {
+                    this.domain.originalGridData = data.data.programList;
                     this.domain.selectedProgram = null;
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.programtoncrapprovalrelation.programtoncrapprovalrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.programtoncrapprovalrelation.programtoncrapprovalrelationlist');
     }
 
     //Find Form Start
@@ -71,7 +70,7 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
 
     //Find Form End
 
-    clearProgram(){
+    clearProgram() {
         this.queryData = [];
     }
 }

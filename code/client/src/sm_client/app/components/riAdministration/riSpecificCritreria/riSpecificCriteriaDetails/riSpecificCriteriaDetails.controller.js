@@ -1,4 +1,4 @@
-// LINT_TAG A31374D3FA09DF0EFD93525EE821EF013D852448F92C0121420CFCBC7A7ED091
+// LINT_TAG C6E346D5C51023AFC63AB912D1D607E60FFDA5CC14EB57E151DE59C38D5EC3AE
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -88,7 +88,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.qtyTypeList = [ "", "P", "L" ];
         this.accountabilityValues = [
             { "label": "", "value": "" },
+            { "label": "A - Acceptance Report", "value": "A" },
             { "label": "C - Characteristic", "value": "C" },
+            { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ];
 
@@ -1122,7 +1124,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( e.data ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.loadAuditInstructionMemoText(e.data);
             }
         };
@@ -1371,16 +1373,18 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         };
         gridConfig.onRowClick = (e) => {
-            this.reToolsEditRowIndex = e.rowIndex;
-            if (this.critRecord.toolNumbersRequired === 'F') return;
-            if (gridDoubleClick(e)) {
-                this.requiredToolsEdit = true;
-                self.customEditField.assetName = e.data.assetName;
-                e.component.editRow(e.rowIndex);
-                this.toolNumberBtnDisable.add = true;
-                this.toolNumberBtnDisable.delete = true;
-                this.toolNumberBtnDisable.save = false;
-                this.toolNumberBtnDisable.cancel = false;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.reToolsEditRowIndex = e.rowIndex;
+                if (this.critRecord.toolNumbersRequired === 'F') return;
+                if (gridDoubleClick(e)) {
+                    this.requiredToolsEdit = true;
+                    self.customEditField.assetName = e.data.assetName;
+                    e.component.editRow(e.rowIndex);
+                    this.toolNumberBtnDisable.add = true;
+                    this.toolNumberBtnDisable.delete = true;
+                    this.toolNumberBtnDisable.save = false;
+                    this.toolNumberBtnDisable.cancel = false;
+                }
             }
         };
 

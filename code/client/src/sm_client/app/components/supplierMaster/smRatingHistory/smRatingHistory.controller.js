@@ -1,4 +1,4 @@
-// LINT_TAG 4BE631CBD16536B1A59BE07B20483487A095D1A21FAE8FD4107E3E5A7D293808
+// LINT_TAG 4A3ED80172143D5DE78B6021C29A3D22D5BFAF7781C7066869B12EFA04A03FF1
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -23,7 +23,7 @@ class SmRatingHistoryController extends SupplierMasterController {
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsRatingHistory7 == "E") {
+        } else if (this.domain.accessMap.tsRatingHistory7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
@@ -83,22 +83,26 @@ class SmRatingHistoryController extends SupplierMasterController {
 
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['scrolling'] = true;
+        gridConfig['scrolling'] = {
+            'mode': 'virtual'
+        };
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let params = {
-                "ratingBySupplier":      true,
-                "ratingByPartNumber":    false,
-                "ratingByCommodityCode": false,
-                "supplier":              e.data.supplier,
-                "ratingMonth":           e.data.ratingMonth,
-                "ratingYear":            e.data.ratingYear,
-                "businessUnit":          e.data.businessUnit,
-                "doNotCalculateRating":  true
-            };
-            if (this.userData.suppliers) {
-                this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let params = {
+                    "ratingBySupplier":      true,
+                    "ratingByPartNumber":    false,
+                    "ratingByCommodityCode": false,
+                    "supplier":              e.data.supplier,
+                    "ratingMonth":           e.data.ratingMonth,
+                    "ratingYear":            e.data.ratingYear,
+                    "businessUnit":          e.data.businessUnit,
+                    "doNotCalculateRating":  true
+                };
+                if (this.userData.suppliers) {
+                    this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+                }
             }
         };
         let superOnContentReady = gridConfig['onContentReady'];

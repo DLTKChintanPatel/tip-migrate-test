@@ -1,4 +1,4 @@
-// LINT_TAG 25DFB1947522A91D3E8ED04EBC76EC4959DAA32E36BF59904F42555648F5EDED
+// LINT_TAG E51F643B4AB410F0EC5F4F8F15D0F1CA6696C52ED3F1CBCC7B2778FE40608E77
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -827,7 +827,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "numMinValue":             0,
                 "maxlength":               255,
                 "bindValue":               "lotQty",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEventName":       "lotQtyChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2006,6 +2006,24 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             },
+            {
+                "id":                      "inspRequired",
+                "elementType":             "uicheckbox",
+                "displayLabelID":          "INSPECTION_REQUIRED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":               255,
+                "bindValue":               "inspRequired",
+                "ngChangeEventName":       "valueChanged",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
         ];
     }
 
@@ -2014,9 +2032,13 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         this.valueChanged();
     }
 
+    lotQtyChanged () {
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.domain.modifiedRiIdentRec.riRecord.lotQty;
+        this.valueChanged();
+    }
+
     valueChanged() {
         this.domain.isIdentificationTabEdited = true;
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.domain.modifiedRiIdentRec.riRecord.lotQty;
         super.valueChanged();
     }
 

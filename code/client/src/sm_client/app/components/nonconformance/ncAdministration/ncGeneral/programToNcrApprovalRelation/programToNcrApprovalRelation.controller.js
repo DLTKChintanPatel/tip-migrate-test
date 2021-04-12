@@ -1,4 +1,4 @@
-// LINT_TAG 2A5D17C1F4CA6E6ED4F960817E3FECAD39C00ADA970FF36553893D143790F3E0
+// LINT_TAG 1392250EADD6F01931B0CD83F1B8A0ABFDDA806F9175A618A037AE4E6FB8B8FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,29 +22,27 @@ class ProgramToNcrApprovalRelationController extends ComponentController {
 
     getProgramData(programData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: programData.programCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "programCode":  programData.programCode,
+        };
         this.dataService.getProgramNcrApprovalData(params)
             .then(data => {
                 $log.info('programNcrApprovalData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProgramNcrApprovalWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.programNcrApprovalData){
+                } else {
+                    if (data.data.programNcrApprovalData) {
                         this.domain.programCodeNcrApprovalData = data.data.programNcrApprovalData;
-                    }else{
+                    } else {
                         this.domain.programCodeNcrApprovalData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToResultRelTab();
                     } else {
                         this.Scope.$broadcast('PROGRAM_CODE_CHANGED');
                     }
-
                 }
             });
     }
@@ -56,39 +54,33 @@ class ProgramToNcrApprovalRelationController extends ComponentController {
     navigateToResultRelTab() {
         this.$state.go('app.programtoncrapprovalrelation.programtoncrapprovalrelationresult');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex > 0) {
             this.domain.selectedProgramIndex--;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.setRecord(this.domain.programCodeList[this.domain.selectedProgramIndex]);
         }
     }
 
     nextRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex < this.domain.programCodeList.length - 1) {
             this.domain.selectedProgramIndex++;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.setRecord(this.domain.programCodeList[this.domain.selectedProgramIndex]);
         }
-
     }
 
     firstRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
             this.domain.selectedProgramIndex = 0;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.setRecord(this.domain.programCodeList[this.domain.selectedProgramIndex]);
         }
-
     }
 
     lastRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
             this.domain.selectedProgramIndex = this.domain.programCodeList.length - 1;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.setRecord(this.domain.programCodeList[this.domain.selectedProgramIndex]);
         }
     }
 
@@ -128,6 +120,11 @@ class ProgramToNcrApprovalRelationController extends ComponentController {
             }
         }
         return result;
+    }
+
+    setRecord(record) {
+        this.domain.selectedProgram = record;
+        this.getProgramData(this.domain.selectedProgram);
     }
 }
 export default ProgramToNcrApprovalRelationController;

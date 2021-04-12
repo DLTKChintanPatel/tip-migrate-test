@@ -1,4 +1,4 @@
-// LINT_TAG 9E7DE3149F8AFBE0E7E5D359D8E7E2466972576B0A16241ABEF0D0ED9B7B1B10
+// LINT_TAG 689B487625F7D95F35D4C71DB9E2BD6DFB2A77715DFA102DCFFD4DAC3F9C0C1C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -129,11 +129,13 @@ class CriteriaClassCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.criteriaClassRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickCriteriaClassOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.criteriaClassRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickCriteriaClassOkFunction();
+                    }, 0);
+                }
             }
         };
         // gridConfig.stateStoring = initGridStateStoring(self, self.findCriteriaClassListGridContainer, self.findCriteriaClassListGenericName);

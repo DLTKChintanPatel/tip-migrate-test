@@ -1,4 +1,4 @@
-// LINT_TAG 855701AC1C6160CBB69D4DBBB8F073A5E9E182A95D1CBC16044316A77F8F9D60
+// LINT_TAG 764C5CDCE3FFA588D74EF39203C7079EB50FBC3FE3403DBE8D2BE1C175D21A04
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -101,13 +101,15 @@ class dmTypeListController extends dmTypeController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.setDMType( e.data );
-            this.domain.currentRecordIndex = this.domain.dmTypeListGridData.indexOf(e.data);
-            this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
-            this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
-            this.formatDate();
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.dmtype.dmtypeactivation");
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setDMType( e.data );
+                this.domain.currentRecordIndex = this.domain.dmTypeListGridData.indexOf(e.data);
+                this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
+                this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
+                this.formatDate();
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.dmtype.dmtypeactivation");
+                }
             }
         };
         return gridConfig;

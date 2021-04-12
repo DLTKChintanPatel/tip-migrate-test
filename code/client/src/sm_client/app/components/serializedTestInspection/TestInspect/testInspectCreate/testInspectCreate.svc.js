@@ -1,4 +1,4 @@
-// LINT_TAG 90ED5CFBED69A4FD9A6BD90578F5D30CD63F33FFC5EDFCFBB95D7F90A41E7587
+// LINT_TAG 6F7E69BF3A31598A1D2CE2EE69A2671CEF6007F0056E788147DF7FC2D39C4AB4
 'use strict';
 
 class TestInspectCreateService {
@@ -211,16 +211,17 @@ class TestInspectCreateService {
                 "viewingDoc":          false
             },
             "resultAttachSettings": {
-                "isViewOnly":          false,
-                "moduleType":          "SN",
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false,
-                "reuseAttachGrp":      true
+                "isViewOnly":              false,
+                "moduleType":              "SN",
+                "canInsertAttachment":     true,
+                "maxAttachmentSize":       0,
+                "allowProprietary":        false,
+                "canShowProprietary":      false,
+                "businessUnit":            "",
+                "attachmentGrp":           0,
+                "viewingDoc":              false,
+                "excludeDocRev":           true,
+                "requirePagesForPdfFiles": true
             },
             "standardRemarkAttachSettings": {
                 "isViewOnly":          true,

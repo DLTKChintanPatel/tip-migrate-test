@@ -1,4 +1,4 @@
-// LINT_TAG 7A2D1A55FE1EA7709A629013775BC29BB1DC576EC6474750E7D6DD2058B324A3
+// LINT_TAG 313C19254156E8FFC13B74ECF94E2FAF7CBA0AC577C7A2855725D51C01FE4371
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1305,8 +1305,8 @@ class GTMasterController extends CodeMaintenanceController {
 
     /**Called when user click on Add Data segment from GT Type setup */
     addDataSegment() {
-        this.findFormLoaded.dataSegment = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.findFormLoaded.dataSegmentFindForm = true;
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {
                 "appliesTo": "GT"
             };

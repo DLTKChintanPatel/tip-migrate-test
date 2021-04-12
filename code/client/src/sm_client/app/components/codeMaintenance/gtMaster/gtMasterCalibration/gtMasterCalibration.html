@@ -23,11 +23,11 @@
         </div> -->
     </div>
 </div>
-<tipprocedurecodefindform lang="vm.vari[0]" pagescope="vm"></tipprocedurecodefindform>
-<tipassetFamilyfindform lang="vm.vari[0]" pagescope="vm"></tipassetFamilyfindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipprocedurecodefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.procedureCodeFindForm" pagescope="vm"></tipprocedurecodefindform>
+<tipassetFamilyfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetFamilyFindForm" pagescope="vm"></tipassetFamilyfindform>
+<tipsupplierfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.supplierFindForm" pagescope="vm"></tipsupplierfindform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+<tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'></tipdatasegmentfindform>
 
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

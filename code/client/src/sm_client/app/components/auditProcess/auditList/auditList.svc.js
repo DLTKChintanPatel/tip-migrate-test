@@ -1,4 +1,4 @@
-// LINT_TAG EF2B27A8258FB1DC3B9B7FA779721C1F2A30A23A43662D45F06E3F7C6B457BA
+// LINT_TAG BA47B7F0AC9A42F8F794A5DAFB39766DC4A51D89D37A82AEED70E2DED621C62B
 'use strict';
 import $log from 'hlog';
 
@@ -178,9 +178,10 @@ class AuditListService {
 
             },
             {
-                "alignment": 'center',
-                "dataField": 'summary',
-                "caption":   lang.SUMMARY,
+                "alignment":  'center',
+                "dataField":  'summary',
+                "encodeHtml": false,
+                "caption":    lang.SUMMARY,
 
             },
             {

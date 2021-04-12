@@ -1,4 +1,4 @@
-// LINT_TAG 707B9F27180D23FC048B0D669A5DF10F0848F98D81E65D572B21F0050D166EEC
+// LINT_TAG 311E7BD8A26A03DC145477762D9B6438F23F18CF4E96B6AE0E86E3DA5DB1585C
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -62,8 +62,17 @@ class AllocationStatusListController extends AllocationStatusController {
     }
 
     changeSelectedRow() {
+        // let dataGrid = getGridInstance(this.allocationStatusGridContainer);
+        // dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+
         let dataGrid = getGridInstance(this.allocationStatusGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        let key = {
+            'allocStatus':  this.domain.currentSelectedRecord.allocStatus,
+            'businessUnit': this.domain.currentSelectedRecord.businessUnit
+        };
+        dataGrid.selectRows(key, false);
+        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+
         this.domain.setBrowseModeBtnState();
     }
 
@@ -82,6 +91,8 @@ class AllocationStatusListController extends AllocationStatusController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
+        gridConfig.keyExpr = [ 'allocStatus', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -97,6 +108,7 @@ class AllocationStatusListController extends AllocationStatusController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
+                    e.component.option(0);
                     self.allocationStatusRowData = e.component.getSelectedRowsData()[0];
                     if (self.allocationStatusRowData) {
                         this.domain.currentSelectedRecord = self.allocationStatusRowData;
@@ -139,14 +151,16 @@ class AllocationStatusListController extends AllocationStatusController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.clearDomainFlags();
-                this.$state.go('app.codemaintenance.allocationstatus.allocationstatusformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.checkDifferentBusinessUnit(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.clearDomainFlags();
+                    this.$state.go('app.codemaintenance.allocationstatus.allocationstatusformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.checkDifferentBusinessUnit(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
         return gridConfig;

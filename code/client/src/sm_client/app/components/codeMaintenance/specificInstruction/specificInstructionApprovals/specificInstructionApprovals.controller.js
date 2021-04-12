@@ -1,4 +1,4 @@
-// LINT_TAG 22D1D826B7D2A15F6BABBF019885A92374FFA7488772C20C664454645E2984FC
+// LINT_TAG 5D39288E5C616DDF93ABE9841305B0A74C90051D11772249B76BA603F5C2CC4C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class SpecificInstructionApprovalsController extends SpecificInstructionController {
-    constructor(specificInstructionApprovalsService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope) {
-        super('specificInstructionApprovals', dataService, specificInstructionDomain, specificInstructionApprovalsService, $state, $stateParams, $q, $scope);
+    constructor(specificInstructionApprovalsService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
+        super('specificInstructionApprovals', dataService, specificInstructionDomain, specificInstructionApprovalsService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
         this.specificInstructionApprovalsService = specificInstructionApprovalsService;

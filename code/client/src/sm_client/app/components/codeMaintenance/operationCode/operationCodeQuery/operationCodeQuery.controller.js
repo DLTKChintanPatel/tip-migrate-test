@@ -1,4 +1,4 @@
-// LINT_TAG EF9279104590CF72E6330CDB0F8334843FFC7EFA67EE422FFE9ECBE99A9323F6
+// LINT_TAG 19ABB6A28DC471F0710DED7DAF5DB5D2F5D1C539807F2121437600B3348852D9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -32,6 +32,10 @@ class OperationCodeQueryController extends OperationCodeController {
 
         if ($stateParams.operationCode) {
             this.operationCode = $stateParams.operationCode;
+            if ($stateParams.planNumber) {
+                this.planNumber = $stateParams.planNumber;
+                this.planRevision = $stateParams.planRevision;
+            }
             this.performQuery();
         }
     }
@@ -57,6 +61,8 @@ class OperationCodeQueryController extends OperationCodeController {
         this.appliesToNc = undefined;
         this.appliesToRouting = undefined;
         this.appliesToSpc = undefined;
+        this.appliesToTc = undefined;
+        this.appliesToMfg = undefined;
         this.useAsDevhistRec = undefined;
         this.opControlFromHost = undefined;
         this.opControlInspection = undefined;
@@ -105,6 +111,7 @@ class OperationCodeQueryController extends OperationCodeController {
             "useForFaiProcessing":       this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
             "reqSfeWitness":             this.reqSfeWitness,
             "planNumber":                this.planNumber,
+            "planRevision":              this.planRevision,
             "commonOperation":           this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation),
             "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst === true ? 'T' : (this.cloneAssociatedSpecInst === false ? 'F' : this.cloneAssociatedSpecInst),
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
@@ -124,7 +131,13 @@ class OperationCodeQueryController extends OperationCodeController {
                 this.domain.currentSelectedOperationRecord = {};
                 this.domain.showCurrentOperationSelected = false;
                 if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                    if (this.domain.operationCodeGridData.length == 1) {
+                        this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
+                        this.domain.currentRecordIndex = 0;
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails", {}, { "reload": true });
+                    } else {
+                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                    }
                 } else if (this.$stateParams.operationCode && this.domain.operationCodeGridData.length > 0) {
                     this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                     this.domain.currentRecordIndex = 0;

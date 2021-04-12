@@ -1,4 +1,4 @@
-// LINT_TAG F994E0C15A440BFC8E92F7510D836A76A39EFF2467EA164D07EE0C75D0453D64
+// LINT_TAG 873B486945DD0B012BB6C51E966A3F673B7304C588042E65EFF78C97FB3F58B0
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
@@ -65,7 +65,7 @@ class CriteriaStatusFormViewController extends CriteriaStatusController {
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if (this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rStatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;

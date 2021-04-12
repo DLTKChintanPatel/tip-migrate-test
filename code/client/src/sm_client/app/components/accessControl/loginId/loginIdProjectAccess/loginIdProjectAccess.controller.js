@@ -1,4 +1,4 @@
-// LINT_TAG B5B935CE3E1EF18F1AC53C712430E9C675E485DDD47947FCA6BD0A226B7421C3
+// LINT_TAG 98FFF0B9DF11BDE8777037ACF503A3DB6636EFDA5E88F7C73AD69F29C5D449A1
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -136,8 +136,10 @@ class loginIdProjectAccessController extends LoginIdController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedProjectAccessRecord = e.data;
-            this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentSelectedProjectAccessRecord = e.data;
+                this.changeSelectedRow();
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdProjectAccessGridContainer, self.loginIdProjectAccessGenericName);

@@ -212,15 +212,27 @@
                             </span>
                         </label>
                     </div>
+                    <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].DEFAULT_ACCEPTANCE_LOCATION}}</label>
+                            <span>
+                                <input type="text" maxlength="60" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
+                                ng-model="vm.itemMasterRecord.dfltLocationAccept" name="none" autocomplete="off">
+                                <span ng-hide="vm.isScreenReadOnly" ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 56px)"
+                                class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<tipcountrycodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcountrycodefindform>
+<tipcountrycodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.countryCodeFindForm" style="z-index: 1070;"></tipcountrycodefindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
 
-<tipdesignauthorityfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipdesignauthorityfindform>
+<tipdesignauthorityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.designAuthorityFindForm" style="z-index: 1070;"></tipdesignauthorityfindform>
 
 <!-- Warning Modal -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

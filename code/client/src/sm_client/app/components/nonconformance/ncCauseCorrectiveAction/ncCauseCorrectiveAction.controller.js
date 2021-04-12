@@ -1,4 +1,4 @@
-// LINT_TAG 70CC1F6411927C9625E76648372AD328622BDBA33706A6C72C3BB75F5A2B9391
+// LINT_TAG 3DC5F5388AD31D26DF7569BBE15B81AF495677A614654477FBFFA645CA81542D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -46,11 +46,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -356,7 +354,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "attachmentSaveEventName": "saveCauseAttachments",
                 "ngChangeEventName":       "updateCauseDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "CAUSE_DESCRIPTION"
+                "helpdoc_key":             "CAUSE_DESCRIPTION"
             },
             {
                 "id":                      "correctiveActionDescription",
@@ -371,7 +369,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "attachmentSaveEventName": "saveCorrectiveActionAttachments",
                 "ngChangeEventName":       "updateCorrectiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
+                "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
             },
 
         ];
@@ -1125,7 +1123,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                 }
 
-                if (!this.canEditThisRecord(this.ncRecord)) {
+                if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
                 }
 
@@ -1313,7 +1311,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

@@ -1,4 +1,4 @@
-// LINT_TAG 13540101F4827654B9908AA16463667287BD9E2150C8B6FC1070A65D7EBF62
+// LINT_TAG D8C5E9529A81FDE1DDD31FF28EEAFF1A730A918A9B4E9D4CEA95BD138CCC3D1E
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -150,9 +150,11 @@ class dmActionHistoryController extends dmProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.selectedListRow = e.data;
-            self.getActionHistoryComments( self.selectedListRow );
-            self.getActionHistoryAttachmentSetting(self.selectedListRow);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.selectedListRow = e.data;
+                self.getActionHistoryComments( self.selectedListRow );
+                self.getActionHistoryAttachmentSetting(self.selectedListRow);
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring( self, self.dmActionHistoryGridContainer, self.dmActionHistoryGenericName );

@@ -1,4 +1,4 @@
-// LINT_TAG 61D7890D334CA7621B20075C76DAC98474F117719F0A7D0820DA6378CFC62338
+// LINT_TAG 773007F382D75E2638310E6C04E47133D866B4608D3C3347046A612473F878B6
 'use strict';
 import $log from 'hlog';
 import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
@@ -123,11 +123,13 @@ class MDRiskAssessmentLevelListController extends MDRiskAssessmentLevelControlle
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.mdriskassessmentlevel.mdriskassessmentlevelformview");
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.mdriskassessmentlevel.mdriskassessmentlevelformview");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.mdRiskAssessmentLevelListGridContainer, self.mdRiskAssessmentLevelListGenericName);

@@ -1,4 +1,4 @@
-// LINT_TAG 79A3C913927B1084BD89B64DD38840E587365606F7EAEDFDA0867F6FA79719AA
+// LINT_TAG 172E0C3C169BB88BC667364220B65FF8ACC6164029AED74F2CB2637549EF0641
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
@@ -12,7 +12,7 @@ import {
 
 class dmEscalationListController extends dmEscalationController {
     constructor(dmEscalationListService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $location, $timeout, dmescalationservice, messageDialogBoxService) {
-        super("dmEscalationList", dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("dmEscalationList", dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -40,8 +40,8 @@ class dmEscalationListController extends dmEscalationController {
             this.gridListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridListData.slice(),
-            paginate: false
+            "store":    this.gridListData.slice(),
+            "paginate": false
         });
         this.gridConfig = this.getListGridConfig(this);
     }
@@ -57,14 +57,14 @@ class dmEscalationListController extends dmEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -83,7 +83,7 @@ class dmEscalationListController extends dmEscalationController {
                     e.component.selectRowsByIndexes(0);
                     self.dmEscalationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.dmEscalationRowData) {
-                        this.domain.currentSelectedRecord = self.dmEscalationRowData
+                        this.domain.currentSelectedRecord = self.dmEscalationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -110,17 +110,25 @@ class dmEscalationListController extends dmEscalationController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.genericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmescalation.dmescalationresult');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmescalation.dmescalationresult');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentGridDataResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentGridDataResults.indexOf(e.data);
-            this.changeSelectedRow();
         };
         return gridConfig;
     }

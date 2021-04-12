@@ -118,7 +118,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" >{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <textarea id="" class="form-control" rows="10" ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" ng-readonly="true" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:6')"></textarea>
+                            <div contenteditable="false" style="height: 200px; overflow: auto" id="auditTrialDataSegment" class="form-control" ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" ng-readonly="true" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:6')"></div>
                             <attachmentbar class="dropdown" settings="vm.specificInstructionAuditTrailAttachmentSettings" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:7')"></attachmentbar>
                         </div>
                     </div>

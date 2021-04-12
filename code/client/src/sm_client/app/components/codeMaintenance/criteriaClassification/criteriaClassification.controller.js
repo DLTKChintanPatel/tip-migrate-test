@@ -1,4 +1,4 @@
-// LINT_TAG 4C66D6C38F15EFB2C4A0DB75583C9E31B211966516CC0A8763A18D869262102F
+// LINT_TAG FD2339901A113E07EFD98121BAB9CB8A17212FC50C0293B46288CE72A693D7E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,7 +47,7 @@ class CriteriaClassificationController extends ComponentController {
 
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmCriteriaClassification953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.rstatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -55,31 +55,31 @@ class CriteriaClassificationController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+        this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+    }
+
+    allowNext() {
+        return ( this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.originalGridDataResults.length - 1 ) ) ? true : false;
+    }
+
+    allowPrev() {
+        return ( this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && !this.domain.recordEdited && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     setRecord(record) {
@@ -167,6 +167,10 @@ class CriteriaClassificationController extends ComponentController {
 
     dataModified() {
         this.domain.recordEdited = true;
+    }
+
+    disableReactivation() {
+        return !(this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit);
     }
 }
 

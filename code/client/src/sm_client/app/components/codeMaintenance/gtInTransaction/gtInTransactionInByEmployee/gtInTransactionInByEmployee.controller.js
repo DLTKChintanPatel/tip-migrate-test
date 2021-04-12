@@ -1,4 +1,4 @@
-// LINT_TAG 48178B9B5D948567B8F404C1112745952E8364136502B3638D08D7A3668DA239
+// LINT_TAG D14904B6F0C3BE69368C31D7ACCBD3293FFEE9ADE541DAC76B4F6CEE91459AD4
 'use strict';
 import $log from 'hlog';
 import gtInTransactionController from '../gtintransaction.controller';
@@ -72,11 +72,13 @@ class gtInTransactionInByEmployeeController extends gtInTransactionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

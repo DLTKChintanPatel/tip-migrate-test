@@ -1,4 +1,4 @@
-// LINT_TAG 2825DADA12C2F1DE4ECBC9360B62328BD81B88FBB1E91EC160B4AE89F2A5ABF3
+// LINT_TAG 1B249955F92100EA3E1D997DB6462487B6FDC94093BFD0BAB671F232BAC17B8E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -66,7 +66,7 @@ import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
 import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
-import './serialAssign/serialAssign';
+import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
@@ -87,6 +87,7 @@ import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riDefaultCriteria/riDefaultCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
+import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
@@ -176,7 +177,9 @@ import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/is
 // import './fracas/fracas';
 import './accessControl/acAdministration/acGeneral/motd/motd';
 import './ipInspect/ipReport/ipFai/ipFai';
+import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import './receivingInspection/riReports/riFaiReport/riFaiReport';
+import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -195,6 +198,7 @@ import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
+import './dataSegmentExport/dataSegmentExport';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -239,7 +243,7 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.ipinspect',
     'app.fai',
-    'serialAssign',
+    serialAssign.name,
     'app.documentviewer',
     'app.specificcriteria',
     'app.ipcommoncriteria',
@@ -332,6 +336,7 @@ export default angular.module('app.components', [
     'app.gtescalation',
     //'app.issuetoupdate',
     'app.rimasterrelation',
+    'app.ipmasterrelation',
     'app.rimaintenance',
     'app.chlettertype',
     'app.chreports',
@@ -373,8 +378,9 @@ export default angular.module('app.components', [
     amNotificationTemplate.name,
     "app.motd",
     "app.ipfai",
+    "app.firstpassyield",
     "app.rifai",
-   // "rifaireport",
+    // "rifaireport",
     "app.rifaireport",
     testInspection.name,
     'app.advproductquality',
@@ -384,6 +390,8 @@ export default angular.module('app.components', [
     aqpReports.name,
     apqProcessReportType.name,
     apqEscalation.name,
-    ipSkipLot.name
+    ipSkipLot.name,
+    "app.datasegmentexport",
+    lotCertificationLetter.name
 ])
     .controller('ComponentController', ComponentController);

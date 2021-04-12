@@ -1,7 +1,7 @@
-// LINT_TAG 1A7BC6ABA8B96748B771CB1D5A2D52ACEA29473B4129CCBD04128EF6B7D71BB1
+// LINT_TAG 2139ACC08245076D0B2A42646146113D003D62B5AEE122782B99CEEBF314D80A
 'use strict';
 import $log from 'hlog';
-import ChProcessReportTypeController from '../chProcessReportType.controller'
+import ChProcessReportTypeController from '../chProcessReportType.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class ChProcessReportTypeListController extends ChProcessReportTypeController {
     constructor(chProcessReportTypeListService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, chProcessReportTypeService, messageDialogBoxService) {
-        super("chProcessReportTypeList", chProcessReportTypeService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chProcessReportTypeList", chProcessReportTypeService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.chProcessReportTypeListService = chProcessReportTypeListService;
@@ -33,14 +33,14 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
         this.chProcessReportTypeListGridConfig = this.getChProcessReportTypeListGridConfig(this);
         if (!this.domain.chProcessReportTypeGridData || this.domain.chProcessReportTypeGridData.length < 1) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.chProcessReportTypeListService.getChProcessReportList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.chProcessReportList) {
+                    if (data.chProcessReportList) {
                         let dateModifiedData = data.chProcessReportList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
@@ -62,14 +62,14 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -87,7 +87,7 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.chProcessReportTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.chProcessReportTypeRowData) {
-                        this.domain.currentSelectedRecord = self.chProcessReportTypeRowData
+                        this.domain.currentSelectedRecord = self.chProcessReportTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -106,7 +106,7 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
                             self.domain.chProcessReportTypeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.chProcessReportTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -114,7 +114,7 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
                 this.setIsReadOnlyValue();
             }
@@ -124,14 +124,16 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
             getToolBarConfig(e, self, self.chProcessReportTypeListGridContainer, self.chProcessReportTypeListGridGenericName, self.chProcessReportTypeListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.chprocessreporttype.chprocessreporttypegeneral');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.chProcessReportTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                this.setIsReadOnlyValue();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.chprocessreporttype.chprocessreporttypegeneral');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.chProcessReportTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                    this.setIsReadOnlyValue();
+                }
             }
         };
 

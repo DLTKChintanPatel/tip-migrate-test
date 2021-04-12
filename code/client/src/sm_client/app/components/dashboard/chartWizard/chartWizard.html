@@ -1,5 +1,5 @@
 <div class="row">
-        <div class="col-md-6"> 
+        <div class="col-md-6">
             <div class="margin-btn-rows">{{ vm.vari[0].CHART_WIZARD }}</div>
             <div class="margin-btn-rows">
                 <button class="btn btn-primary btn-md pull-left" type="button" ng-click="vm.goBackToDashboard()">
@@ -32,7 +32,8 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ vm.vari[0].EDIT_CHART }}</h5>
+                <h5 class="modal-title" ng-if="vm.addingChart">{{ vm.vari[0].NEW_CHART }}</h5>
+                <h5 class="modal-title" ng-if="!vm.addingChart">{{ vm.vari[0].EDIT_CHART }}</h5>
             </div>
             <div class="modal-body">
                 <!-- {{ 'EDIT_DATASET' || vm.vari[0].EDIT_DATASET }} -->
@@ -108,8 +109,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateChart()">{{ vm.vari[0].DELETE}}</button>
                 <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateChart()">{{ vm.vari[0].DELETE}}</button>
+
             </div>
         </div>
     </div>

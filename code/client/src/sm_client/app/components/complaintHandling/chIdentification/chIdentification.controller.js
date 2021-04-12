@@ -1,4 +1,4 @@
-// LINT_TAG 53D969C2AC49C28E77B5BA856EAE10DE0612C447D3879D9DC9F62A54E35749F3
+// LINT_TAG C8CFBA19F19DE2F4E98CFC53B3A4D56BFE56A3A47E822A68B7C6F612C7FC7961
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -646,7 +646,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     getDefaultContacts() {
-       if(this.chRecord && this.chRecord.chSupplier) {
+        if (this.chRecord && this.chRecord.chSupplier) {
             let params = {
                 "supplier":     this.chRecord.chSupplier,
                 "siteCode":     this.isNullOrEmpty(this.chRecord.siteCode) ? 'N/A' : this.chRecord.siteCode,
@@ -1430,7 +1430,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "isSummaryElement":        true,
-            "helpdoc_key": "SUMMARY"
+            "helpdoc_key":             "SUMMARY"
         },
         {
             "id":                      "chAuthor",
@@ -1448,7 +1448,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "AUTHOR"
+            "helpdoc_key":             "AUTHOR"
         },
         {
             "id":                      "chDateCreat",
@@ -1464,7 +1464,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "DATE_CREATED"
+            "helpdoc_key":             "DATE_CREATED"
         },
         {
             "id":                      "chDateAware",
@@ -1481,7 +1481,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "DATE_AWARE"
+            "helpdoc_key":             "DATE_AWARE"
         },
         {
             "id":                      "processDateWcl",
@@ -1497,7 +1497,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "DATE_CLOSED"
+            "helpdoc_key":             "DATE_CLOSED"
         },
         {
             "id":                      "product",
@@ -1514,7 +1514,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PRODUCT_CB"
+            "helpdoc_key":             "PRODUCT_CB"
         },
         {
             "id":                      "systemic",
@@ -1531,7 +1531,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "SYSTEMIC"
+            "helpdoc_key":             "SYSTEMIC"
         }
         ];
 
@@ -1553,7 +1553,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isValidationIconVisible": false,
                 "numMinValue":             0,
                 "ngBlurEventName":         "positiveValue",
-                "helpdoc_key": "COMPLAINT_QTY"
+                "helpdoc_key":             "COMPLAINT_QTY"
             }
         ];
 
@@ -1574,7 +1574,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "80",
-                "helpdoc_key": "NAME"
+                "helpdoc_key":             "NAME"
             },
             {
                 "id":                      "reportedByOccup",
@@ -1592,7 +1592,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "30",
-                "helpdoc_key": "TITLE_OCCUPATION"
+                "helpdoc_key":             "TITLE_OCCUPATION"
             },
             {
                 "id":                      "reportedByAddr1",
@@ -1610,7 +1610,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "35",
-                "helpdoc_key": "ADDRESS"
+                "helpdoc_key":             "ADDRESS"
             },
             {
                 "id":                      "reportedByAddr2",
@@ -1628,7 +1628,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "35",
-                "helpdoc_key": "ADDRESS"
+                "helpdoc_key":             "ADDRESS"
             },
             {
                 "id":                      "reportedByAddr3",
@@ -1646,7 +1646,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "35",
-                "helpdoc_key": "ADDRESS"
+                "helpdoc_key":             "ADDRESS"
             },
             {
                 "id":                      "reportedByPhone",
@@ -1664,7 +1664,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "25",
-                "helpdoc_key": "PHONE"
+                "helpdoc_key":             "PHONE"
             },
             {
                 "id":                      "reportedByFax",
@@ -1682,7 +1682,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "25",
-                "helpdoc_key": "FAX"
+                "helpdoc_key":             "FAX"
             },
             {
                 "id":                      "reportedByEmail",
@@ -1700,7 +1700,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "100",
-                "helpdoc_key": "EMAIL_ADDRESS"
+                "helpdoc_key":             "EMAIL_ADDRESS"
             },
             {
                 "id":                      "reportedByCity",
@@ -1718,7 +1718,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "25",
-                "helpdoc_key": "CITY"
+                "helpdoc_key":             "CITY"
             },
             {
                 "id":                      "reportedByState",
@@ -1736,7 +1736,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "2",
-                "helpdoc_key": "STATE"
+                "helpdoc_key":             "STATE"
             },
             {
                 "id":                      "reportedByZip",
@@ -1754,7 +1754,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "ZIP"
+                "helpdoc_key":             "ZIP"
             },
             {
                 "id":                      "sourceCode",
@@ -1772,7 +1772,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "SOURCE_CODE"
+                "helpdoc_key":             "SOURCE_CODE"
             },
             {
                 "id":                      "fracasIdentifier",
@@ -1790,7 +1790,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "FRACAS_IDENTIFIER"
+                "helpdoc_key":             "FRACAS_IDENTIFIER"
             }
         ];
 
@@ -1811,7 +1811,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "CUSTOMER_NUM"
+                "helpdoc_key":             "CUSTOMER_NUM"
             },
             {
                 "id":                      "customerType",
@@ -1831,7 +1831,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "CUSTOMER_TYPE"
+                "helpdoc_key":             "CUSTOMER_TYPE"
             },
             {
                 "id":                      "customerName",
@@ -1849,7 +1849,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "80",
-                "helpdoc_key": "CUSTOMER_NAME"
+                "helpdoc_key":             "CUSTOMER_NAME"
             },
             {
                 "id":                      "customerPhone",
@@ -1867,7 +1867,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "25",
-                "helpdoc_key": "PHONE"
+                "helpdoc_key":             "PHONE"
             },
             {
                 "id":                      "customerAddr1",
@@ -1885,7 +1885,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "35",
-                "helpdoc_key": "ADDRESS"
+                "helpdoc_key":             "ADDRESS"
             },
             {
                 "id":                      "customerAddr2",
@@ -1903,7 +1903,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "35",
-                "helpdoc_key": "ADDRESS"
+                "helpdoc_key":             "ADDRESS"
             },
             {
                 "id":                      "customerAddr3",
@@ -1921,7 +1921,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "35",
-                "helpdoc_key": "ADDRESS"
+                "helpdoc_key":             "ADDRESS"
             },
             {
                 "id":                      "customerAddr4",
@@ -1939,7 +1939,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "35",
-                "helpdoc_key": "ADDRESS"
+                "helpdoc_key":             "ADDRESS"
             },
             {
                 "id":                      "customerCity",
@@ -1957,7 +1957,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "25",
-                "helpdoc_key": "CITY"
+                "helpdoc_key":             "CITY"
             },
             {
                 "id":                      "customerFax",
@@ -1975,7 +1975,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "25",
-                "helpdoc_key": "FAX"
+                "helpdoc_key":             "FAX"
             },
             {
                 "id":                      "customerCountry",
@@ -1993,7 +1993,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "30",
-                "helpdoc_key": "COUNTRY"
+                "helpdoc_key":             "COUNTRY"
             },
             {
                 "id":                      "customerEmail",
@@ -2011,7 +2011,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "100",
-                "helpdoc_key": "EMAIL_ADDRESS"
+                "helpdoc_key":             "EMAIL_ADDRESS"
             },
             {
                 "id":                      "institution",
@@ -2029,7 +2029,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               "40",
-                "helpdoc_key": "INSTITUTION"
+                "helpdoc_key":             "INSTITUTION"
             },
             {
                 "id":                      "customerContact",
@@ -2047,7 +2047,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "90",
-                "helpdoc_key": "CONTACT"
+                "helpdoc_key":             "CONTACT"
             },
             {
                 "id":                      "customerState",
@@ -2065,7 +2065,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "2",
-                "helpdoc_key": "STATE"
+                "helpdoc_key":             "STATE"
             },
             {
                 "id":                      "customerZip",
@@ -2083,7 +2083,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "ZIP"
+                "helpdoc_key":             "ZIP"
             },
             {
                 "id":                      "customerHostAddressId",
@@ -2101,7 +2101,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               "20",
-                "helpdoc_key": "HOST_ADDRESS_ID"
+                "helpdoc_key":             "HOST_ADDRESS_ID"
             }
         ];
     }
@@ -2544,7 +2544,9 @@ class ChIdentificationController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClickForTrace', e);
-            this.setDataToGlobalVar(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setDataToGlobalVar(e);
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);

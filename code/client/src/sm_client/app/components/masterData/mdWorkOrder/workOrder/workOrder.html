@@ -45,13 +45,19 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partRevision">{{vm.vari[0].PART_REVISION}}</label>
-                <input class="form-control  input-sm" maxlength="20" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partRevision" capitalize="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:4')" >
+                <input id="partRevision" class="form-control  input-sm"
+                    ng-class="{'required-field': vm.domain.newRecord && vm.isManufacturingPlanRequired()}" maxlength="20"
+                    ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partRevision"
+                    ng-blur="vm.getWorkOrderAssociatedPlan()" capitalize="true"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:4')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="snPattern">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.snPattern" capitalize="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:5')" >
+                <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
+                <input id="mrpRouteRev" class="form-control input-sm"
+                    ng-class="{'required-field': vm.domain.newRecord && vm.isManufacturingPlanRequired()}"
+                    ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true"
+                    ng-change="vm.dataChanged()" ng-blur="vm.getWorkOrderAssociatedPlan()" 
+                    ng-focus="vm.helpModalListener(vm.vari[0].MRP_REVISION, 'MRP_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:37')">
             </div>
         </div>
 
@@ -67,15 +73,11 @@
                 ng-focus="vm.helpModalListener(vm.vari[0].SUB_JOB_NUMBER, 'Subjob_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:7')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                <label for="customerId">{{vm.vari[0].CUSTOMER_NUM}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.customerId" capitalize="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NUM, 'Customer_Serial_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:8')" >
-                <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
-                <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span> -->
+                <label for="alternate">{{vm.vari[0].ALTERNATE}}</label>
+                <input id="alternate" class="form-control input-sm" ng-model="vm.workOrderData.alternate" capitalize="true"
+                    ng-disabled="vm.viewOnlyState"
+                    ng-change="vm.dataChanged()" ng-blur="vm.getWorkOrderAssociatedPlan()" 
+                    ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:45')">
             </div>
         </div>
 
@@ -109,13 +111,12 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="woPriority">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
                 <input type="text" validate-number min="0" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState"
-                ng-model="vm.workOrderData.woPriority" capitalize="true"
+                ng-model="vm.workOrderData.woPriority"
                 ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_PRIORITY, 'Work_Order_Priority', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:13')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="woOffset">{{vm.vari[0].WORKORDER_OFFSET}}</label>
-                <input type="text" validate-number min="0" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState"ng-model="vm.workOrderData.woOffset"
-                capitalize="true"  ng-focus="vm.helpModalListener(vm.vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:14')" >
+                <input type="text" validate-number min="0" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.woOffset" ng-focus="vm.helpModalListener(vm.vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:14')" >
             </div>
         </div>
 
@@ -128,7 +129,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="project">{{vm.vari[0].PROJECT}}</label>
-                <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.project"
+                <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChanged()" ng-blur="vm.getProjectData(true)" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.project"
                 ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:16')" >
                 <span ng-click="vm.openProjectFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -136,7 +137,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="taskName">{{vm.vari[0].TASK}}</label>
-                <input type="text" maxlength="60" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.taskName"
+                <input type="text" maxlength="60" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.taskName"
                 ng-focus="vm.helpModalListener(vm.vari[0].TASK, 'Task_Code', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:17')" >
             </div>
         </div>
@@ -149,7 +150,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="projectDesc">{{vm.vari[0].PROJECT_DESC}}</label>
-                <input type="text" maxlength="50" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.projectDesc"
+                <input type="text" maxlength="50" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.projectDesc"
                 ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_DESC, 'PROJECT_DESC', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:19')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -258,16 +259,32 @@
                 <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" capitalize="true" ng-disabled="true" ng-model="vm.workOrderData.lotCode"
                 ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'LOT_CODE', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:33')" >
             </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="snPattern">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.snPattern" capitalize="true"
+                ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:5')" >
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="customerId">{{vm.vari[0].CUSTOMER_NUM}}</label>
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.customerId" capitalize="true"
+                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NUM, 'Customer_Serial_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:8')" >
+                <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+                <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span> --> 
+            </div>
         </div>
 
 
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.domain.selectedListRow.manufacturingPlanRequired === 'T'" ng-click="vm.useRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.disableRoutingTemplateAndWoRoutingBtn()" ng-click="vm.useRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.domain.selectedListRow.manufacturingPlanRequired === 'T'" ng-click="vm.useWorkOrderRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.disableRoutingTemplateAndWoRoutingBtn()" ng-click="vm.useWorkOrderRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
@@ -300,12 +317,7 @@
                     ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:36')" >
                     <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
-                <div class="col-sm-12 col-md-2 col-lg-2">
-                    <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
-                    <input class="form-control input-sm" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true"
-                    ng-focus="vm.helpModalListener(vm.vari[0].MRP_REVISION, 'MRP_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:37')" >
-                </div>
-                <div class="col-sm-12 col-md-2 col-lg-2">
+                <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mrpRouteRev">{{vm.vari[0].ROUTING_HEADER_REVISION}}</label>
                     <input type="text" validate-number min="0" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.routeRev"
                     ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_HEADER_REVISION, 'Route_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:38')" >
@@ -357,16 +369,6 @@
                     <label for="planRevision">{{vm.vari[0].PLAN_REVISION}}</label>
                     <input class="form-control input-sm" ng-disabled="true" type="text" validate-number ng-model="vm.workOrderData.planRevision"
                     ng-focus="vm.helpModalListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:44')" >
-                </div>
-                <!--alternate-->
-                <div class="row">
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="alternate">{{vm.vari[0].ALTERNATE}}</label>
-                        <input id="alternate" class="form-control input-sm" ng-model="vm.workOrderData.alternate" capitalize="true" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:45')">
-                    </div>
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                    </div>
                 </div>
             </div>
 
@@ -505,5 +507,4 @@
 <tipcustomerfindform lang="vm.lang" pagescope="vm"></tipcustomerfindform>
 <tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-<tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

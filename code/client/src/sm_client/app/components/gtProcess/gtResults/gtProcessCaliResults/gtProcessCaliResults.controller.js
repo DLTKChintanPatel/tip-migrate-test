@@ -1,4 +1,4 @@
-// LINT_TAG 3A2DBF525969DE2A12281D77202870E1B372792F3B555A60AE67AFD5DDCCF4BA
+// LINT_TAG 408980EDD38495ACD6D0BC40CA292F70EB4A889187C4C4140C1677082FE46F99
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -26,6 +26,7 @@ class GtProcessCaliResultsController extends GtResultController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.gtProcessCaliResultsService = gtProcessCaliResultsService;
         this.$compile = $compile;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -503,7 +504,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "completeDate",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "DATE_COMPLETED"
+            "helpdoc_key":       "DATE_COMPLETED"
 
         },
         {
@@ -528,7 +529,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "calDueDate",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "DATE_DUE"
+            "helpdoc_key":       "DATE_DUE"
         },
         {
             "id":              "frequency",
@@ -561,7 +562,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "nextCalDate",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "DUE_DATE"
+            "helpdoc_key":       "DUE_DATE"
         },
         {
             "id":                "passOrFail",
@@ -611,7 +612,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "calibWithAdj",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key": "CALIBRATED_WITH_ADJUSTMENTS"
+            "helpdoc_key":       "CALIBRATED_WITH_ADJUSTMENTS"
 
         },
         {
@@ -700,8 +701,11 @@ class GtProcessCaliResultsController extends GtResultController {
         let params = {
             "mfgOnly": this.domain.gtType.toolMfgOnly == 'T'
         };
-        angular.element("#supplierQuery").modal("show");
-        openSupplierFindForm(this, params);
+        this.findFormLoaded.supplierFindForm = true;
+        this.timeout(() => {
+            angular.element("#supplierQuery").modal("show");
+            openSupplierFindForm(this, params);
+        }, 0);
     }
 
     supplierFindFormGridClickOK(selectedRow) {
@@ -717,11 +721,14 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     openLocationFind() {
-        angular.element( '#locationQuery' ).modal( 'show' );
-        let lookupParams = {
-            "moduleType": "GT"
-        };
-        openLocationFindForm(this, lookupParams, false);
+        this.findFormLoaded.locationFindForm = true;
+        this.timeout(() => {
+            angular.element( '#locationQuery' ).modal( 'show' );
+            let lookupParams = {
+                "moduleType": "GT"
+            };
+            openLocationFindForm(this, lookupParams, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK ( row ) {
@@ -733,14 +740,17 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     openStandardRemarks() {
-        let copyToAttachmentDTO = {
-            "moduleType":    this.inspectorsRemarksSettings.moduleType,
-            "rStatus":       "A",
-            "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
-            "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
-        };
-        angular.element( '#standardTextQuery' ).modal( 'show' );
-        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToGtResult", copyToAttachmentDTO );
+        this.findFormLoaded.standardTextFindForm = true;
+        this.timeout(() => {
+            let copyToAttachmentDTO = {
+                "moduleType":    this.inspectorsRemarksSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
+                "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
+            };
+            angular.element( '#standardTextQuery' ).modal( 'show' );
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToGtResult", copyToAttachmentDTO );
+        }, 0);
     }
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
@@ -1295,7 +1305,10 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isSerialized":                false,
                 "selectLinesNotSerialNumbers": true
             };
-            openLinkedNcCreationPrompt(this, params);
+            this.findFormLoaded.linkedNcCreationPrompt = true;
+            this.timeout(() => {
+                openLinkedNcCreationPrompt(this, params);
+            }, 0);
         });
     }
 
@@ -1312,25 +1325,31 @@ class GtProcessCaliResultsController extends GtResultController {
     openAssetNumberFindFormModal(index) {
         let datagrid = getGridInstance(this.stdToolNumGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        angular.element('#assetNumberQuery').modal('show');
-        let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
-        };
-        openAssetNumberFindForm(this, false, gtData, null);
+        this.findFormLoaded.assetNumberFindForm = true;
+        this.timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
+            let gtData = {
+                "gtype":       this.userData.gtData.gtype,
+                "stockRoom":   this.userData.gtData.stockRoom,
+                "calStandard": true,
+                "readOnly":    false
+            };
+            openAssetNumberFindForm(this, false, gtData, null);
+        }, 0);
     }
 
     openAssetNumberFindFormModalMutiple() {
-        angular.element('#assetNumberQuery').modal('show');
-        let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
-        };
-        openAssetNumberFindForm(this, true, gtData, null);
+        this.findFormLoaded.assetNumberFindForm = true;
+        this.timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
+            let gtData = {
+                "gtype":       this.userData.gtData.gtype,
+                "stockRoom":   this.userData.gtData.stockRoom,
+                "calStandard": true,
+                "readOnly":    false
+            };
+            openAssetNumberFindForm(this, true, gtData, null);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(dataList, multiSelect) {
@@ -1745,7 +1764,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "businessUnit":    this.userData.businessUnit,
                 "drilldownType":   type
             };
-            //this.findFormLoaded.infoDrillDown = true;
+            this.findFormLoaded.infoDrillDown = true;
             this.timeout(() => {
                 showInfoDrilldown(this, caption, params);
             }, 0);
@@ -1753,8 +1772,8 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     openAssignedToFindForm() {
-        this.findFormLoaded.reassign = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.findFormLoaded.reassigneeFindForm = true;
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPersonApprovalGroupModal(this, "GT_PROCESS");
         }, 0);
     }

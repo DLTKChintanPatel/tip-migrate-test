@@ -1,9 +1,9 @@
-// LINT_TAG 554E10AAD4BD4FA70AB9C8B9DEACD547827D9270A9C09C9CC236C66CDBCFAE26
+// LINT_TAG 24BCA1D6D208CF4D7D57C6F751145967320756403A40A4F625A68F99E2854E99
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class DispositionCodeListController extends DispositionCodeController {
     constructor(dispositionCodeListService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope, $location, $timeout, dispositioncodeservice) {
@@ -17,22 +17,34 @@ class DispositionCodeListController extends DispositionCodeController {
         this.dispositionCodeService = dispositioncodeservice;
         this.domain = dispositioncodedomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.NC_DISPOSITION_CODE_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.NC_DISPOSITION_CODE_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
 
         this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
+        this.loadData();
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.loadData();
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.loadData();
             self.updateGridRow();
         } );
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.routingListGridData = this.domain.originalGridData;
+        }
     }
 
     updateGridRow() {
@@ -48,34 +60,80 @@ class DispositionCodeListController extends DispositionCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.dispositionRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.dispositionRowData) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedRecord = self.dispositionRowData;
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentDispositionCodeGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentDispositionCodeGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentDispositionCodeGridResults[self.domain.currentRecordIndex]);
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentDispositionCodeGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                    self.updateGridRow();
+                }
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

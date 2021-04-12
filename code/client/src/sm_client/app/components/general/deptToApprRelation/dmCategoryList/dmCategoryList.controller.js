@@ -1,4 +1,4 @@
-// LINT_TAG D5CD7A2E616404FECA87F5EF9A748D4C42A45C82A0BCD90DDA246469B157FBD4
+// LINT_TAG 9317D034FA8E5F23680A834B5DCDE3E1F951465401E25A68929467E1E47036B7
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -16,63 +16,60 @@ class DMCategoryListController extends DMCategoryController {
         this.dmCategoryListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.dmCategoryListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
         this.dmCategoryListGridCanEdit = false;
-        this.dmCategoryGridData =[]
+        this.dmCategoryGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.loadData();
-        let self1 = this
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self1.vari = self.dataService.returnLanguage();
             self1.dmCategoryListGridConfig = self1.listGetGridConfig(self1);
         });
-        $scope.$on('RECORD_CHANGED', function( event ){
+        $scope.$on('RECORD_CHANGED', function( event ) {
             self1.changeSelectedRow();
-         });
-
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.dmCategoryGridData,
-            paginate: false
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.dmCategoryGridData,
+            "paginate": false
+        });
     }
 
-    loadData(){
-        if(this.domain.dmCategoryGridData){
-            this.dmCategoryGridData = this.domain.dmCategoryGridData
+    loadData() {
+        if (this.domain.dmCategoryGridData) {
+            this.dmCategoryGridData = this.domain.dmCategoryGridData;
+        } else {
+            this.dmCategoryGridData = [];
         }
-        else{
-            this.dmCategoryGridData = []
-        }
-        this.dmCategoryListGridConfig = this.listGetGridConfig(this)
-        
+        this.dmCategoryListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dmCategoryListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            "mode": 'virtual'
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.dmCategoryListGridContainer);
 
-            if(this.domain.dmCategoryGridData.length > 0) {
+            if (this.domain.dmCategoryGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
                         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
@@ -81,42 +78,43 @@ class DMCategoryListController extends DMCategoryController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.dmcategory.dmcategoryformview.ncloginidrelation");
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.dmcategory.dmcategoryformview.ncloginidrelation");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                }
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.dmCategoryListGridContainer, self.dmCategoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.dmCategoryListGridContainer, self.dmCategoryListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 

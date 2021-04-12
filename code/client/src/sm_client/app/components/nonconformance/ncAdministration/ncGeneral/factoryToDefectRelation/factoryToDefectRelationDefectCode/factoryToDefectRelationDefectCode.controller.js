@@ -1,4 +1,4 @@
-// LINT_TAG 82335ED5A1411D21091B6E16C1EB2ECA221EEE4A8E702D883F8B6C7D1C1DF2D8
+// LINT_TAG B2A8A8C0D2DE45D69704B7129D3CE07B8E488423C897790ECFAC7C225536EFFA
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -201,16 +201,18 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (self.relationDataEdited == false) {
-                self.selectedRelation = e.data;
-            }
-            let dataGrid = getGridInstance(self.gridListContainer);
-            dataGrid.selectRows(self.selectedRelation, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (self.relationDataEdited == false) {
+                    self.selectedRelation = e.data;
+                }
+                let dataGrid = getGridInstance(self.gridListContainer);
+                dataGrid.selectRows(self.selectedRelation, false);
 
-            if ((self.selectedRelation.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
+                if ((self.selectedRelation.businessUnit != self.userData.businessUnit)) {
+                    self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
+                }
             }
         };
 

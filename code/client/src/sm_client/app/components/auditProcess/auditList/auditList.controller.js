@@ -222,12 +222,14 @@ class AuditListController extends AuditProcessController {
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
 
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             this.setHeaderInfo(e.data, this.parentScope);
             if (gridDoubleClick(e)) {
                 this.navigateBasedOnStatus(e.data, this.fromState);
+            }
             }
         };
         /*this.gridConfig['onInitialized'] = (e) =>{

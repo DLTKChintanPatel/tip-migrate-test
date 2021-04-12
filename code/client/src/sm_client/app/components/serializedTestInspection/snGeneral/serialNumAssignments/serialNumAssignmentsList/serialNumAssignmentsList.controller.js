@@ -1,4 +1,4 @@
-// LINT_TAG 6206DAA9568023FCB088302438208EC8A134DD7441B2D7CE12619D7A73C439E1
+// LINT_TAG F3BA05206DA97118140BB23B2CBB3FB2703C4410443D0088244CB6F965D805C9
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -27,6 +27,8 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         this.repaintGrid = false;
         this.firstLoad = true;
         this.multipleSelection = false;
+        this.filter = null;
+        this.sortOptions = null;
 
         var self = this;
 
@@ -104,47 +106,49 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.serialNumAssignmentsGridData && this.domain.serialNumAssignmentsGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.serialNumAssignmentsListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.serialNumAssignmentsRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.serialNumAssignmentsRowData );
-                    this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.indexOf( self.serialNumAssignmentsRowData );
-                    // self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if (this.domain.serialNumAssignmentsGridData && this.domain.serialNumAssignmentsGridData.length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    if (self.mapSource) {
+                        self.mapSource.filter(self.filter ? self.filter : null);
+                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
+                        let self_ = self;
+                        if (newFilter || newSortOptions) {
+                            self.mapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self_.domain.setCurrentGridResults(items);
+                                    if (!self_.firstLoad) {
+                                        self_.domain.currentSerialNumAssignmentsRecordIndex = 0;
+                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentSerialNumAssignmentsRecordIndex]), this.parentScope, false);
+                                        self_.changeSelectedRow();
+                                        self_.domain.createNewDisable = true;
+                                    }
+                                });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentSerialNumAssignmentsRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
+                        }
+                    }
                 }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
-
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
-
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
+                    this.firstLoad = false;
+                    var lastSelectedRow = self.domain.getSelectedListRow();
+                    var keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && lastSelectedRow == null ) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.serialNumAssignmentsRowData = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.setSelectedListRow( self.serialNumAssignmentsRowData );
+                        this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.indexOf( self.serialNumAssignmentsRowData );
+                        // self.updateHeaderInfo(self.critRowData);
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
+                    }
                 }
 
                 // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
@@ -153,7 +157,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
 
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
             }
         };
@@ -162,13 +166,15 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

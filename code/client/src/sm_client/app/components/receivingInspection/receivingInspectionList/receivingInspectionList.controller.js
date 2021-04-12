@@ -1,4 +1,4 @@
-// LINT_TAG D3281558AFEB6EDF6F4BB51A1123A64A7AB226E3C78CC7F9EB716E2E3ECEF4DC
+// LINT_TAG F56063B9E9DB04A9939BFC3A4884852372DB04E15C39D263CDE0FF097C13933C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -41,6 +41,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
+            self.initializeRiIdentificationFields();
         });
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
@@ -322,6 +323,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
         dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRIIndex);
     }
 
     buildAdditionalGridColumns(self) {
@@ -398,10 +400,14 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.selection = {
             "mode": 'multiple'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -477,20 +483,22 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
-            self.doubleClicked = false;
-            if (gridDoubleClick(e)) {
-                self.doubleClicked = true;
-                self.domain.modifiedRiIdentRec = {};
-                self.$state.go('app.receivinginspection.receivinginspectionidentification');
-            } else {
-                self.domain.currentSelectedRI = e.data;
-                self.domain.currentRIIndex = self.domain.receivingInspectionListData.indexOf(e.data);
-                self.changeSelectedRow();
-                self.timeout(() => {
-                    if (!self.doubleClicked) {
-                        self.initializeRiIdentificationFields();
-                    }
-                }, 350);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.doubleClicked = false;
+                if (gridDoubleClick(e)) {
+                    self.doubleClicked = true;
+                    self.domain.modifiedRiIdentRec = {};
+                    self.$state.go('app.receivinginspection.receivinginspectionidentification');
+                } else {
+                    self.domain.currentSelectedRI = e.data;
+                    self.domain.currentRIIndex = self.domain.receivingInspectionListData.indexOf(e.data);
+                    self.changeSelectedRow();
+                    self.timeout(() => {
+                        if (!self.doubleClicked) {
+                            self.initializeRiIdentificationFields();
+                        }
+                    }, 350);
+                }
             }
         };
 
@@ -545,23 +553,25 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     initializeRiIdentificationFields() {
-        let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.receivingInspectionListService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.formatDate(data.riRecord);
-                this.domain.riIdentRec = data;
-                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+        if (this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
+            let params = {
+                "risn":         this.domain.currentSelectedRI.risn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.receivingInspectionListService.getRIIdent(params).then(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.formatDate(data.riRecord);
+                    this.domain.riIdentRec = data;
+                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    }
+                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 }
-                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-            }
-        });
+            });
+        }
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
     }
 
@@ -589,7 +599,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
+        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && this.domain.riPwAdmin && this.domain.riPwAdmin.allowReprocessAutomation == 'T' && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
     }
 
     canMassReassign() {

@@ -1,14 +1,15 @@
-// LINT_TAG 4780BE5A907CB3BA8B2BF440AFF457CFC575D2E6BD12A2261D8AD8F1DD659460
+// LINT_TAG B1465377937488C790378AE205E342E64D72F2207D9E2953EDC9601CE5F2A6A
 'use strict';
 import Enums from '../common/enums';
 
 class MessageDialogBoxController {
-    constructor($scope, $uibModalInstance, dataService, message, modalMode, modalHeader) {
+    constructor($scope, $uibModalInstance, dataService, message, modalMode, modalHeader, isHtmlMessage) {
         this.enum = new Enums();
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.message = message;
         this.modalHeader = modalHeader;
+        this.isHtmlMessage = isHtmlMessage;
         this.showNo = false;
         this.showYes = false;
         this.showCancel = false;

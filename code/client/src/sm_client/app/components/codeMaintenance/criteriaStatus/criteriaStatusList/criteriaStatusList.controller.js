@@ -1,7 +1,7 @@
-// LINT_TAG 1378ACE4F8DB18B9370DB36ED088673FAD799D5730C0F8F13B985C5ADE692140
+// LINT_TAG 6EF9A894E7650C93440FBEB34DB77B207EFFE9ECA8D8236D5062087F8EEC88E
 'use strict';
 import $log from 'hlog';
-import CriteriaStatusController from '../criteriaStatus.controller'
+import CriteriaStatusController from '../criteriaStatus.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class CriteriaStatusListController extends CriteriaStatusController {
     constructor(criteriaStatusListService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $location, $timeout, criteriaStatusService, messageDialogBoxService) {
-        super("criteriaStatusList", criteriaStatusService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("criteriaStatusList", criteriaStatusService, dataService, $state, criteriaStatusDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.criteriaStatusListService = criteriaStatusListService;
@@ -45,14 +45,14 @@ class CriteriaStatusListController extends CriteriaStatusController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class CriteriaStatusListController extends CriteriaStatusController {
                     e.component.selectRowsByIndexes(0);
                     self.criteriaStatusRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.criteriaStatusRowData) {
-                        this.domain.currentSelectedRecord = self.criteriaStatusRowData
+                        this.domain.currentSelectedRecord = self.criteriaStatusRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -105,14 +105,20 @@ class CriteriaStatusListController extends CriteriaStatusController {
             getToolBarConfig(e, self, self.criteriaStatusGridContainer, self.criteriaStatusGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.criteriastatus.criteriastatusformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.criteriastatus.criteriastatusformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

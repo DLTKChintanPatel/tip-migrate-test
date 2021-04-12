@@ -1,4 +1,4 @@
-// LINT_TAG A3A6A75DF073F4F4F33D61040EFFBD1D7FA6C101AE9DE387D2DDC7FF79B92EAF
+// LINT_TAG 10CAE1FA8230B63C5CE08D5DADBA27C2A78D0EDAFB89075D42BC76C19748D1C0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -128,10 +128,12 @@ class CaStdTextsFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.caStdTextsGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.caStdTextsGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

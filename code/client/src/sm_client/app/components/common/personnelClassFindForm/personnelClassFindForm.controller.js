@@ -1,7 +1,7 @@
-// LINT_TAG 6B378E3397B79A51BACF012709921F26C01E2ADB004BB0FAFA7D2021D2F0FA4B
+// LINT_TAG 6A27B960907C1953C26CD0216299EA48D0D1012DAD1D3F62FE3BE2BFE02DAFE4
 -'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
+import GridController, { gridEditCell } from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
@@ -71,7 +71,7 @@ class PersonnelClassFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.personnelClassGridClickOK();
                 }, 0);

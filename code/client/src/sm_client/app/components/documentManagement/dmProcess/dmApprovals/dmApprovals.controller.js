@@ -1,4 +1,4 @@
-// LINT_TAG D10C9EC0F770F83697F921120CC0B0A13AB6A6D1004F19B02B24887D96E9458A
+// LINT_TAG 293719B278552E33E181F675645B28A75A79E6A37D3A20D0791C3BA3D58C32F5
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -119,7 +119,8 @@ class DmApprovalsController extends dmProcessController {
     }
 
     applyMenuItemAccess() {
-        if (this.userData.menuAccessMap.DMtsApprovals659.accessType === "E" && this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
+        if (this.userData.menuAccessMap.DMtsApprovals659 && this.userData.menuAccessMap.DMtsApprovals659.accessType === "E"
+        && this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
             this.isStatusViewOnly = false;
         } else {
             this.isStatusViewOnly = true;
@@ -144,8 +145,10 @@ class DmApprovalsController extends dmProcessController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.selectedRowData = e.data;
-            this.selectedRowIndex = e.rowIndex;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+                this.selectedRowIndex = e.rowIndex;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -256,11 +259,10 @@ class DmApprovalsController extends dmProcessController {
     saveOrUpdateDmAppr(params) {
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
             if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
                 if (data.data.message === "SELECT_LOGINID_OR_APPROVAL_GRP") {
-                    this.warningMessage = data.data.message;
                     angular.element('#warningMessDmAppr').modal('show');
                 } else if (data.data.message === "DUPLICATE_LOGINID_APPROVAL_GRP") {
-                    this.warningMessage = data.data.message;
                     angular.element('#warningMessDmAppr').modal('show');
                 } else if (data.data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
                     params.byPassPntControl = true;
@@ -278,7 +280,6 @@ class DmApprovalsController extends dmProcessController {
                     this.domain.makeDmCopy();
                     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                 } else {
-                    this.warningMessage = data.data.message;
                     angular.element('#warningMessDmAppr').modal('show');
                 }
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 8B8B5AC88F4F1669F5B7BBEA57077EDD3FC109D6414C183D405A3D560826F3E9
+// LINT_TAG CC70738384B5106E11ED8F72D3937E8D4683FED167CB99B05ECD8C5FC70FCB6
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -50,6 +50,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data.gManufacturingPlan) {
+                angular.merge(this.domain.currentSelectedRecordOriginalData, data.gManufacturingPlan);
                 angular.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
                 this.$scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
             }
@@ -137,7 +138,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     isViewOnly() {
         return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
-                this.planAccessType != 'E' || !this.domain.latest;
+                this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
     }
 
     loadGAApprovalsGrid() {
@@ -149,7 +150,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         };
 
         if (param.planNumber && param.planRevision) {
-            this.gaApprovalsGridData = this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
+            this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
@@ -180,11 +181,33 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
                         if (dataGrid && dataGrid.getCombinedFilter()) {
                             gridClearFilter(this.gaApprovalsGridContainer);
+                            dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                         }
                         this.isAllApproved = this.doOtherApprovalsHasStatus();
-                        dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                     }
                 });
+        }
+    }
+
+    setSelectedRowDataList(data) {
+        this.selectedRowDataList = data ? data : [];
+        for (var i = 0; i < this.selectedRowDataList.length; i++) {
+            if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+                this.isAllNotPlanItemSelected = true;
+            } else {
+                let selectedFilter = this.selectedRowDataList.filter(function(rec) {
+                    return rec.planApprovalStatus == null;
+                });
+                let remainigFilter = this.gaApprovalsGridData ? this.gaApprovalsGridData.filter(function(rec) {
+                    return rec.planApprovalStatus == null;
+                }) : [];
+                if (selectedFilter.length != remainigFilter.length) {
+                    this.isAllNotPlanItemSelected = false;
+                    return;
+                } else {
+                    this.isAllNotPlanItemSelected = true;
+                }
+            }
         }
     }
 
@@ -205,8 +228,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.selectedRowDataList = e.selectedRowsData;
-
+            this.setSelectedRowDataList(e.selectedRowsData);
             // this.selectedRowDataList.forEach(row => {
             //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
             //         this.isAllNotPlanItemSelected = true;
@@ -215,25 +237,6 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             //         this.isAllNotPlanItemSelected = false;
             //     }
             // });
-
-            for (var i = 0; i < this.selectedRowDataList.length; i++) {
-                if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
-                    this.isAllNotPlanItemSelected = true;
-                } else {
-                    let selectedFilter = this.selectedRowDataList.filter(function(rec) {
-                        return rec.planApprovalStatus == null;
-                    });
-                    let remainigFilter = this.gaApprovalsGridData.filter(function(rec) {
-                        return rec.planApprovalStatus == null;
-                    });
-                    if (selectedFilter.length != remainigFilter.length) {
-                        this.isAllNotPlanItemSelected = false;
-                        return;
-                    } else {
-                        this.isAllNotPlanItemSelected = true;
-                    }
-                }
-            }
 
             // let deselectRows = [];
             // this.selectedRowDataList.forEach(row => {
@@ -250,6 +253,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             var dataGrid = getGridInstance(this.gaApprovalsGridContainer);
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
+                this.setSelectedRowDataList(keys);
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
                     this.gaRowData = e.component.getSelectedRowsData(0)[0];
@@ -533,17 +537,12 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             if (data.workOrderList && data.workOrderList.length) {
                                 let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
                                 message = message.replace("%1%", data.workOrderList.join(','));
-                                this.showWarningMessage(message).then(res => {
-                                    if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                                        this.refreshParentData();
-                                    }
-                                });
-                            } else {
-                                this.refreshParentData();
+                                this.showWarningMessage(message);
                             }
                         }
                     });
                 }
+                this.refreshParentData();
                 this.loadGAApprovalsGrid();
             }
         });

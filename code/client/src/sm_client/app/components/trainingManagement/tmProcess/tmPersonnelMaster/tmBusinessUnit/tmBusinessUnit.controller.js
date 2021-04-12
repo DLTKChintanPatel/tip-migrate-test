@@ -1,4 +1,4 @@
-// LINT_TAG 7BB342031D4B7AB266AC5A076E2801252911E8A78A38A56AFCB8F6AB6102D9FE
+// LINT_TAG 2623353191565812EE007B243A1911A85B47C402391005C3C6E32EEFD5643828
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -40,6 +40,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
             self.loadBusinessUnitData();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
@@ -231,7 +232,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            if ( e.dataField == "jobCode" ) {
+            if ( e.dataField == "jobCode"  && e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = function ( args ) {
                     e.row.data.jobCode = args.value;
                     self.jobRecordEdited = true;
@@ -348,11 +349,13 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     triggerDeleteRelation () {
         let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        this.setSelectedDataIndex(selectedRows[0] ? selectedRows[0] : null);
         if ( selectedRows && this.domain.currentSelectedRecord ) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
             angular.forEach( rowKeys, ( row, key ) => {
                 let rIndex = gridGetRowIndexByKey( self.tmBusinessUnitListGridContainer, row );
+                self.jobRecordEdited = true;
                 gridDeleteRow( self.tmBusinessUnitListGridContainer, rIndex );
             } );
         }
@@ -432,29 +435,58 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         dataGrid.refresh();
     }
 
-    deleteRelation (record) {
-        if (this.jobRecordEdited) {
-            let locList = [];
-            locList.push(record);
-            let params = {
-                "isDeleting":        true,
-                "tmpersonnelJobDTO": locList,
-                "businessUnit":      this.userData.businessUnit,
-                "pisn":              this.domain.currentSelectedRecord.pisn
-            };
-            this.saveOrUpdatePersonnelJobCode(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                } else {
-                    this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
-                    this.originalBinRelationData = angular.copy(this.tmBusinessUnitListData);
-                    this.saveData(this.domain.currentRecord);
-                    this.selectedRelationKey = null;
-                    this.newRelation = false;
-                }
-            });
+    selectRecordAfterDelete() {
+        if (this.selectedDataIndex == this.tmBusinessUnitListData.length) {
+            this.selectedDataIndex--;
         }
+        if (this.selectedDataIndex > -1) {
+            this.timeout(()=>{
+                let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
+                dataGrid.selectRowsByIndexes(this.selectedDataIndex);
+                dataGrid.refresh();
+            }, 100);
+            this.selectedRelationKey = this.tmBusinessUnitListData[ this.selectedDataIndex ];
+        } else {
+            this.selectedRelationKey = null;
+            this.timeout(()=>{
+                let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
+                dataGrid.refresh();
+            }, 100);
+        }
+    }
+
+    setSelectedDataIndex(record) {
+        if (!record) {
+            return;
+        }
+        this.selectedDataIndex = this.tmBusinessUnitListData.findIndex( data => data.tmJobCodePk == record.tmJobCodePk);
+    }
+
+    deleteRelation (record) {
+        let locList = [];
+        locList.push(record);
+        let params = {
+            "isDeleting":        true,
+            "tmpersonnelJobDTO": locList,
+            "businessUnit":      this.userData.businessUnit,
+            "pisn":              this.domain.currentSelectedRecord.pisn
+        };
+        this.saveOrUpdatePersonnelJobCode(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element("#warningMessTmClass").modal("show");
+            } else {
+                this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
+                this.originalBinRelationData = angular.copy(this.tmBusinessUnitListData);
+                this.domain.currentRecord.tmpersonnelJobDTO = angular.copy(this.originalBinRelationData);
+                this.selectRecordAfterDelete(this.selectedDataIndex);
+                this.saveData(this.domain.currentRecord);
+
+                //this.selectedRelationKey = null;
+                this.newRelation = false;
+                this.saveCancelJob();
+            }
+        });
     }
 
     valChanged () {

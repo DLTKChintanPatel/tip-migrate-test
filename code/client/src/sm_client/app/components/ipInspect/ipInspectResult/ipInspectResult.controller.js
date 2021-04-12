@@ -1,4 +1,4 @@
-// LINT_TAG D67948130281E1F96737111B15779D4C60D845B4CCD7A56DBC02346650F1F458
+// LINT_TAG F268FBB73234E05F24137F4D1C80229F6EFDDA0C3549CBB27CF535C7980585DA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -20,6 +20,7 @@ class IpInspectResultController extends IpInspectController {
         this.state = $state;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.timeout = $timeout;
 
         this.ipInspectResultService = ipInspectResultService;
         this.tcDetailService = tcDetailService;
@@ -40,6 +41,7 @@ class IpInspectResultController extends IpInspectController {
         this.isCreateNcDisable = false;
         this.originalInspectorRemarks = "";
         this.currentInspectorRemarks = "";
+        this.findFormLoaded = {};
         this.totalNcQtyInLinkedNC = 0;
         this.quantities = {
             "openQuantity":       0,
@@ -248,24 +250,25 @@ class IpInspectResultController extends IpInspectController {
                     e.component.selectRowsByIndexes( 0 );
                     //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
                     self.ipResultTransRow = e.component.getSelectedRowsData( 0 )[0];
-                    self.updateButtonStatus( self );
                     self.updateUidEnabled();
                 }
-            } else if ( lastSelectedRow ) {
+            } else if ( keys.length < 1 && lastSelectedRow ) {
                 e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
             }
             self.multipleSelected = e.component.getSelectedRowsData().length;
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                let rowData = e.data;
-                if (rowData && rowData.childNcsn) {
-                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
-                }
-            } else {
-                if ( e.key ) {
-                    self.ipResultTransRow = e.key;
-                    self.updateButtonStatus( self );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    let rowData = e.data;
+                    if (rowData && rowData.childNcsn) {
+                        self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
+                    }
+                } else {
+                    if ( e.key ) {
+                        self.ipResultTransRow = e.key;
+                        e.component.selectRows(e.key, false);
+                    }
                 }
             }
         };
@@ -286,7 +289,7 @@ class IpInspectResultController extends IpInspectController {
         gridConfig.columns = this.ipInspectResultService.getIpResultLinkedNcGridColumns( lang );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
                     this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.$state.current.name });
@@ -344,38 +347,37 @@ class IpInspectResultController extends IpInspectController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;
     }
 
-    updateButtonStatus ( self ) {
-        self.tOpen = false;
-        self.tScrap = false;
-        self.tNcr = false;
-        self.tAccept = false;
-        if ( self.ipResultTransRow && self.ipResultTransRow.mrpStatus ) {
-            switch ( self.ipResultTransRow.mrpStatus ) {
-                case "A":
-                case "N":
-                    if ( !self.ipResultTransRow.childNcsn ) {
-                        self.tOpen = true;
-                    }
-                    break;
-                case "S":
-                    self.tOpen = true;
-                    break;
-                case "O":
-                    self.tAccept = true;
-                    self.tNcr = true;
-                    self.tScrap = true;
-                    break;
-                default:
-                    break;
+    nonOpenAllowed () {
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (row.mrpStatus != 'O') {
+                    return false;
+                }
             }
+            return true;
+        }
+    }
+
+    openAllowed () {
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (!row.mrpStatus || (row.mrpStatus == 'O') || (row.mrpStatus == 'N' && row.childNcsn)) {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 
@@ -579,6 +581,7 @@ class IpInspectResultController extends IpInspectController {
                     },
                     {
                         "id":                "countryOrigin",
+                        "maxlength":         3,
                         "elementType":       "input",
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
@@ -756,6 +759,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":                "countryOrigin",
                         "elementType":       "input",
+                        "maxlength":         3,
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther,
@@ -860,6 +864,7 @@ class IpInspectResultController extends IpInspectController {
 
         // update existing record
         exist.quantity = newQty;
+        this.dataModified();
     }
 
     warnClick () {
@@ -896,7 +901,6 @@ class IpInspectResultController extends IpInspectController {
             }
         }
         this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
         this.completionsClick();
     }
 
@@ -927,16 +931,18 @@ class IpInspectResultController extends IpInspectController {
         this.setHasChanged();
     }
 
-    completionsClick (ignoreRequiredToolValidation) {
-        $log.info( "completionsClick openQuantity: ", this.quantities.openQuantity );
-        if ( this.quantities.openQuantity < 1 ) {
+    completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation) {
+        $log.info("completionsClick openQuantity: ", this.quantities.openQuantity);
+        if (this.quantities.openQuantity < 1) {
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {
-                if ( this.completionValidations() == true ) {
-                    //check Open nc's then save
-                    this.checkOpenNc();
-                } else {
-                    angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                if (ignorePassFailValidation || this.performPassFailValidation(false)) {
+                    if (this.completionValidations() == true) {
+                        //check Open nc's then save
+                        this.checkOpenNc();
+                    } else {
+                        angular.element('#ipWarningMessageResult').modal('show');
+                    }
                 }
             }
         } else {
@@ -951,6 +957,25 @@ class IpInspectResultController extends IpInspectController {
         this.setHasChanged();
     }
 
+    performPassFailValidation(warnContinue) {
+        let isValid = true;
+        //Check for Req Pass Fail Validation
+        if (("M" == this.inspectionData.ipTypeObj.reqPassFail)) {
+            let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
+            let failedCritCodes = this.requirePassFailValidation(specificCriteriaList);
+            if (failedCritCodes.length > 0) {
+                isValid = false;
+                let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.completionsClick(true, true);
+                        }
+                    });
+            }
+        }
+        return isValid;
+    }
     //Validate required tools usage
     validateRequiredTools(warnContinue) {
         let isValid = true;
@@ -1121,6 +1146,39 @@ class IpInspectResultController extends IpInspectController {
             }
         }
 
+        //validate Measurement
+        let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
+        if (failedMeasurementCritCodes.length > 0) {
+            this.warningMessage = this.vari[0].MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
+            ok = false;
+        }
+
+        //Check for Req Pass Fail Validation
+        if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
+            let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
+            if (failedCritCodes.length > 0) {
+                if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
+                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                    ok = false;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (!this.warningMessage) {
+                                ok = true;
+                            } else {
+                                ok = false; //Previous messages exist. Hence need to account for them
+                            }
+                        } else {
+                            this.warningMessage = message + "\n\n" + this.warningMessage;
+                            ok = false;
+                        }
+                    });
+                } else if ("P" == this.inspectionData.ipTypeObj.reqPassFail) {
+                    this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
+                    ok = false;
+                }
+            }
+        }
+
         return ok;
     }
 
@@ -1222,10 +1280,16 @@ class IpInspectResultController extends IpInspectController {
         if ( "F" == this.inspectionData.ipRec.iptype &&
                 "T" == this.domain.inspectDetails.ipTypeObj.firstReceipt &&
                 "A" == this.domain.inspectDetails.ipTypeObj.faiProcessType ) {
+            let hasFailedCriteria = false;
+            for (let result of this.inspectionData.specificCriteriaDTOList) {
+                if (result.failQty && result.failQty > 0) {
+                    hasFailedCriteria = true;
+                }
+            }
             // populate data
-            this.faiComplete = true;
+            this.faiComplete = hasFailedCriteria ? false : true;
             this.faiPartType = "D";
-            this.faiFaiType = "F";
+            this.faiFaiType = hasFailedCriteria ? "P" : "F";
             if ( this.inspectionData.ipRec.lotQty == 1 &&
                   this.inspectionData.serialList != null &&
                   this.inspectionData.serialList.length == 1
@@ -1323,87 +1387,91 @@ class IpInspectResultController extends IpInspectController {
                 if (data.message) {
                     reject(data.message);
                 } else {
-                    for (let result of data.results) {
-                        if (result.wecoResult) {
-                            let rulesViolated = [];
-                            if (result.wecoResult.xbar1OutsideZoneA === 'T' || result.wecoResult.range1OutsideZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
-                            }
-                            if (result.wecoResult.xbar2Of3SuccInZoneA === 'T' || result.wecoResult.range2Of3SuccInZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
-                            }
-                            if (result.wecoResult.xbar4Of5SuccInZoneB === 'T' || result.wecoResult.range4Of5SuccInZoneB === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
-                            }
-                            if (result.wecoResult.xbar8SuccInZoneC === 'T' || result.wecoResult.range8SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
-                            }
-                            if (result.wecoResult.xbar9SuccInZoneC === 'T' || result.wecoResult.range9SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
-                            }
-                            if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
-                                rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
-                            }
-                            if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
-                                rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
-                            }
-                            if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
-                            }
-                            if (result.wecoResult.xbar15ConsInZoneC === 'T' || result.wecoResult.range15ConsInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
-                            }
-                            let rulesViolatedMessage;
-                            if (rulesViolated.length > 0) {
-                                let rulesViolatedText = rulesViolated[0].join(', ');
-                                if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
-                                    let params_ = {
-                                        "loginid":      this.spcSetup.shopEmailRecipient,
-                                        "businessUnit": this.userData.businessUnit
-                                    };
-                                    this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
-                                        if (data_.message) {
-                                            reject(data_.message);
-                                            return;
-                                        } else {
-                                            if (data_.loginIdList && data_.loginIdList.length > 0) {
-                                                self.domain.loginIdGridData = data_.loginIdList;
-                                                let name = '';
-                                                if (data_.firstname) {
-                                                    if (data_.lastname) {
-                                                        name = `${data_.firstname} ${data_.lastname}`;
-                                                    } else {
-                                                        name = data_.firstname;
+                    if(data.results && data.results.length > 0) {
+                        for (let result of data.results) {
+                            if (result.wecoResult) {
+                                let rulesViolated = [];
+                                if (result.wecoResult.xbar1OutsideZoneA === 'T' || result.wecoResult.range1OutsideZoneA === 'T') {
+                                    rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
+                                }
+                                if (result.wecoResult.xbar2Of3SuccInZoneA === 'T' || result.wecoResult.range2Of3SuccInZoneA === 'T') {
+                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                }
+                                if (result.wecoResult.xbar4Of5SuccInZoneB === 'T' || result.wecoResult.range4Of5SuccInZoneB === 'T') {
+                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                }
+                                if (result.wecoResult.xbar8SuccInZoneC === 'T' || result.wecoResult.range8SuccInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                }
+                                if (result.wecoResult.xbar9SuccInZoneC === 'T' || result.wecoResult.range9SuccInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                }
+                                if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
+                                    rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                }
+                                if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
+                                    rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                }
+                                if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
+                                }
+                                if (result.wecoResult.xbar15ConsInZoneC === 'T' || result.wecoResult.range15ConsInZoneC === 'T') {
+                                    rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
+                                }
+                                let rulesViolatedMessage;
+                                if (rulesViolated.length > 0) {
+                                    let rulesViolatedText = rulesViolated[0].join(', ');
+                                    if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
+                                        let params_ = {
+                                            "loginid":      this.spcSetup.shopEmailRecipient,
+                                            "businessUnit": this.userData.businessUnit
+                                        };
+                                        this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                            if (data_.message) {
+                                                reject(data_.message);
+                                                return;
+                                            } else {
+                                                if (data_.loginIdList && data_.loginIdList.length > 0) {
+                                                    self.domain.loginIdGridData = data_.loginIdList;
+                                                    let name = '';
+                                                    if (data_.firstname) {
+                                                        if (data_.lastname) {
+                                                            name = `${data_.firstname} ${data_.lastname}`;
+                                                        } else {
+                                                            name = data_.firstname;
+                                                        }
+                                                    } else if (data_.lastname) {
+                                                        name = data_.lastname;
                                                     }
-                                                } else if (data_.lastname) {
-                                                    name = data_.lastname;
-                                                }
-                                                if (name) {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
-                                                        .replace('%1%', rulesViolatedText)
-                                                        .replace('%2%', this.spcSetup.shopEmailRecipient)
-                                                        .replace('%3%', name);
+                                                    if (name) {
+                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
+                                                            .replace('%1%', rulesViolatedText)
+                                                            .replace('%2%', this.spcSetup.shopEmailRecipient)
+                                                            .replace('%3%', name);
+                                                    } else {
+                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                    }
                                                 } else {
                                                     rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                                 }
-                                            } else {
-                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                             }
-                                        }
+                                        });
+                                    } else {
+                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                    }
+                                    this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                        resolve([]);
                                     });
                                 } else {
-                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
-                                }
-                                this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                     resolve([]);
-                                });
+                                }
                             } else {
-                                resolve([]);
+                                // reject('SPC_NO_CRITERIA');
+                                resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                             }
-                        } else {
-                            // reject('SPC_NO_CRITERIA');
-                            resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                         }
+                    } else {
+                        resolve([]);
                     }
                 }
             }).catch(err => reject(err));
@@ -1479,6 +1547,9 @@ class IpInspectResultController extends IpInspectController {
             "remarksUpdated":      this.inspectionData.ipRec.remarksUpdated == true ? true : false,
             "inspectorRemarks":    this.currentInspectorRemarks,
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
+            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailed(new Date(this.inspectionData.ipRec.dateInsp)) : null,
+            "country":             this.inspectionData.ipRec.country,
+            "additionalChanges":   this.inspectionData.ipRec.additionalChanges
         };
         if ( this.saveFai ) {
             params.faiComplete = this.faiComplete ? "T" : "F";
@@ -1640,61 +1711,78 @@ class IpInspectResultController extends IpInspectController {
         //TODO, calculate all rows to populate values properly
     }
 
-    acceptTraceable () {
+    actionOnTraceable(action, varName) {
         let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        selectedRows[0].mrpStatus = "A";
-        this.domain.inspectDetails.ipRec.qtyAccepted += qty;
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.quantity;
+                this.domain.inspectDetails.ipRec[varName] += qty;
+                this.calculateOpenQuantity();
+                //this.domain.inspectDetails.ipRec.openQuantity -= qty;
+            }
+            this.timeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.mrpStatus = action;
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
+            }, 0);
+            this.domain.setFlagChange(true);
+
+            this.dataModified();
+            this.setHasChanged();
+        }
     }
 
-    ncrTraceable () {
+    openTraceable() {
         let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        selectedRows[0].mrpStatus = "N";
-        this.domain.inspectDetails.ipRec.qtyMrb += qty;
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.quantity;
+                this.decrementQtyBasedOnAction(selectedRow.mrpStatus, qty);
+                this.calculateOpenQuantity();
+                //this.domain.inspectDetails.ipRec.openQuantity += qty;
+            }
+            this.timeout(() => {
+                for (let selectedRow of selectedRows) {
+                    selectedRow.mrpStatus = 'O';
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
+            }, 0);
+            this.dataModified();
+            this.setHasChanged();
+        }
     }
 
-    scrapTraceable () {
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        selectedRows[0].mrpStatus = "S";
-        this.domain.inspectDetails.ipRec.qtyScrap += qty;
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
-    }
-
-    openTraceable () {
-        $log.info( "openTraceable" );
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].quantity;
-        if (selectedRows[0].mrpStatus == "S") {
-            this.domain.inspectDetails.ipRec.qtyScrap -= qty;
+    decrementQtyBasedOnAction(action, qty) {
+        switch (action) {
+            case 'A':
+                this.domain.inspectDetails.ipRec.qtyAccepted -= qty;
+                break;
+            case 'N':
+                this.domain.inspectDetails.ipRec.qtyMrb -= qty;
+                break;
+            case 'S':
+                this.domain.inspectDetails.ipRec.qtyScrap -= qty;
+                break;
+            default:
+                break;
         }
-        if (selectedRows[0].mrpStatus == "N") {
-            this.domain.inspectDetails.ipRec.qtyMrb -= qty;
-        }
-        if (selectedRows[0].mrpStatus == "A") {
-            this.domain.inspectDetails.ipRec.qtyAccepted -= qty;
-        }
-        selectedRows[0].mrpStatus = "O";
-        this.calculateOpenQuantity();
-        this.updateButtonStatus( this );
-        this.dataModified();
-        this.setHasChanged();
     }
 
     getTotalNcQtyForLinkedNC () {
@@ -1776,7 +1864,10 @@ class IpInspectResultController extends IpInspectController {
             "businessUnit":        this.userData.businessUnit,
             "remarksUpdated":      this.inspectionData.ipRec.remarksUpdated == true ? true : false,
             "inspectorRemarks":    this.currentInspectorRemarks,
-            "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp
+            "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
+            "dateInsp":            this.inspectionData.ipRec.dateInsp ? this.dateToFrmtDateDetailed(new Date(this.inspectionData.ipRec.dateInsp)) : null,
+            "country":             this.inspectionData.ipRec.country,
+            "additionalChanges":   this.inspectionData.ipRec.additionalChanges
         };
         if (this.inspByFlag) {
             params.inspBy = this.inspectionData.ipRec.inspBy;
@@ -2323,7 +2414,7 @@ class IpInspectResultController extends IpInspectController {
             $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.ncTypeSelectOkClick();
             }
         };
@@ -2490,13 +2581,13 @@ class IpInspectResultController extends IpInspectController {
             if (row.serialNum) {
                 transactSN = lodash.find( this.serialList, { 'serialNum': row.serialNum } );
             } else if (row.lotCode) {
-                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode } );
+                transactSN = lodash.find( this.serialList, { 'lotCode': row.lotCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.dateCode) {
-                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode } );
+                transactSN = lodash.find( this.serialList, { 'dateCode': row.dateCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.heatCode) {
-                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode } );
+                transactSN = lodash.find( this.serialList, { 'heatCode': row.heatCode, 'ipTransactPk': row.ipTransactPk } );
             } else if (row.traceCode) {
-                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode } );
+                transactSN = lodash.find( this.serialList, { 'traceCode': row.traceCode, 'ipTransactPk': row.ipTransactPk } );
             }
             if (transactSN) {
                 traceableElements.push( {
@@ -2583,7 +2674,9 @@ class IpInspectResultController extends IpInspectController {
             "ncsn":                this.ncsn ? this.ncsn : 0,
             "modLinkSn":           this.inspectionData.ipRec.ipsn,
             "modLinkFrom":         "IP",
-            "isSerialized":        this.domain.inspectDetails.ipRec.isSerialized == "T",
+            // "isSerialized":        this.domain.inspectDetails.ipRec.isSerialized == "T",
+            "isSerialized":        this.isSerialControlled(mrbSerials),
+            "lotControlled":       this.isLotControlled(mrbSerials),
             "lotQty":              this.inspectionData.ipRec.lotQty,
             "ncType":              this.selectedNcType ? this.selectedNcType.typeCode : "",
             "ncTypeRev":           this.selectedNcType ? this.selectedNcType.typeRev : 0,
@@ -2636,6 +2729,32 @@ class IpInspectResultController extends IpInspectController {
             // this.entryStateParams.businessUnit = this.ipRecordData.businessUnit;
             // this.entryStateParams.ipsn = this.ipRecordData.ipsn;
         }
+    }
+
+    isSerialControlled(mrbSerials) {
+        let isSerialControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].serialNum) {
+                    isSerialControlled = true;
+                    break;
+                }
+            }
+        }
+        return isSerialControlled;
+    }
+
+    isLotControlled(mrbSerials) {
+        let isLotControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].lotCode || mrbSerials[index].dateCode || mrbSerials[index].heatCode) {
+                    isLotControlled = true;
+                    break;
+                }
+            }
+        }
+        return isLotControlled;
     }
 
     sortSelectedByCriteria () { //JPC 4/6/16 ID#31949
@@ -2717,7 +2836,14 @@ class IpInspectResultController extends IpInspectController {
     }
 
     openIpNcHist () {
-        this.scope.$emit("OPEN_IP_NC_HIST");
+        this.findFormLoaded.ipNcHistory = true;
+        this.timeout(() => {
+            this.scope.$emit("OPEN_IP_NC_HIST");
+        }, 0);
+    }
+
+    closeHistoryModal() {
+        this.findFormLoaded.ipNcHistory = false;
     }
 
     canCreateConfiguration ( selectedRows ) {
@@ -3259,12 +3385,15 @@ class IpInspectResultController extends IpInspectController {
     }
 
     actuallyViewSpcPastResults() {
-        let params = {
-            "partNumber":   this.inspectionData.ipRec.partNumber,
-            "machine":      'FROMIP',
-            "businessUnit": this.inspectionData.ipRec.businessUnit
-        };
-        openStandaloneSpcPastResultsDetails(params);
+        this.findFormLoaded.spcPastResultsDetails = true;
+        this.timeout(() => {
+            let params = {
+                "partNumber":   this.inspectionData.ipRec.partNumber,
+                "machine":      'FROMIP',
+                "businessUnit": this.inspectionData.ipRec.businessUnit
+            };
+            openStandaloneSpcPastResultsDetails(params);
+        }, 0);
     }
 
     openTraceableHistory() {
@@ -3421,7 +3550,10 @@ class IpInspectResultController extends IpInspectController {
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
         }
-        openUidForm(this, rows, true);
+        this.findFormLoaded.uidForm = true;
+        this.timeout(() => {
+            openUidForm(this, rows, true);
+        }, 0);
     }
 
     uidFormGridClickOK () {

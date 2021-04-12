@@ -25,7 +25,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
-        this.accountabilityArray = [ "", "C", "P" ];
+        this.accountabilityArray = [ "", "C", "P", "F", "A" ];
         $scope.$on( 'tip:logout', () => {
             $log.info("riCommonCriteriaQuery tip:logout");
             self.removeOrAddListeners(false);

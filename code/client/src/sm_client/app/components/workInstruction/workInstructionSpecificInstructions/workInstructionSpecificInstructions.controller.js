@@ -1,4 +1,4 @@
-// LINT_TAG 8428FE206AA442B35CB79DE40A5D432B75A8EB5316E35BF0806BD9762D40D59C
+// LINT_TAG CBEF0ACDBD4C1A732F1DDE667450EBD347B08E595F45E35BC113E81AA2F9205F
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -28,6 +28,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.initializeStateVariables();
+        this.BROADCAST_MESSAGES = {
+            "SPECIFIC_INSTRUCTION_LIST_CHANGED": "SPECIFIC_INSTRUCTION_LIST_CHANGED"
+        };
     }
 
     navToSpecificInstructions() {
@@ -104,10 +107,6 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     setSpecificInstruction(data) {
         this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-        // if(this.domain.workInstructions.specificInstructions.partNumber == null || this.domain.workInstructions.specificInstructions.partNumber == "N/A"){
-        //     this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-        //     angular.element('#generalWorkSpecInstructionWarningModal').modal('show');
-        // }
         this.getInstructionText();
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
     }
@@ -124,7 +123,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     getInstructionText() {
-        if (this.domain.workInstructions.specificInstructions.specInstMtsn) {
+        if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
@@ -135,8 +134,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 return this.dataService.getMemo(memoTextReqDto)
                     .then(data => {
-                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                        if (data && !this.isNullOrEmpty(data.data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
+                            data.data.memoHtml = this.removeDeleteButtonFromSpecInst(data.data.memoHtml);
                             this.domain.workInstructions.specificInstructionsText = data.data.memoHtml;
                             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
                         }
@@ -239,11 +239,15 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
         && (record.workOrder == header.workOrder))
-        && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && this.domain.canEditCurrentOperationStep)
+        && (this.domain.workInstructions.selectedOperationStep && ((this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' || this.domain.workInstructions.selectedOperationStep.operationStatus == 'A') && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
         this.domain.workInstructions.selectedRouting.planNumber === 0)
-        && (this.domain.workInstructions.selectedOperationStep.commonOperation == 'F' || this.domain.workInstructions.selectedOperationStep.cloneAssociatedSpecInst == 'T');
+        && this.isEditableBasedOnHoldStep();
+    }
+
+    isEditableBasedOnHoldStep () {
+        return this.domain.workInstructions.queryType == 'routing' || (this.domain.workInstructions && !super.isOperationStepOnHold(this.domain.workInstructions.selectedOperationStep));
     }
 
     concatenateAllSpecificInstructions() {
@@ -388,6 +392,19 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
         // remove unnecesary white spaces between the tags
         saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
+        saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
+
+        // Remove invalid dotted border space holder
+        while (saveHtml.includes('<span style="padding-top:12px" class="tipqaui-dotted-border')) {
+            //only a single span with the custom element id will be saved in db
+            // all other html elements need to be cleared before saving, they will be added on runtime while rendering the instructon
+            let startIdx = saveHtml.indexOf('<span style="padding-top:12px" class="tipqaui-dotted-border');
+            //closing tags of tipquai
+            let closingString = "</tipqaui></span></span></span></span>";
+            let endIdx = saveHtml.substring(startIdx).indexOf(closingString);
+            saveHtml = saveHtml.replace(saveHtml.substring(startIdx, startIdx + endIdx + closingString.length), "");
+        }
+
         return saveHtml;
     }
 
@@ -400,6 +417,15 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     deleteSpecificInstruction() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.requestServerToDeleteSpecificInstruction();
+            }
+        });
+    }
+
+    requestServerToDeleteSpecificInstruction() {
         let params = {
             "specInstructions": this.domain.workInstructions.specificInstructions,
         };
@@ -410,7 +436,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkSpecInstructionWarningModal').modal('show');
                 } else {
-                    this.domain.workInstructions.specificInstructionList.splice(this.domain.workInstructions.specificInstructionsIndex, 1);
+                    let index = this.domain.workInstructions.specificInstructionList
+                        .findIndex(inst => inst.snSpecInstructionsPk == this.domain.workInstructions.specificInstructions.snSpecInstructionsPk);
+                    this.domain.workInstructions.specificInstructionList.splice(index, 1);
                     if (this.domain.workInstructions.specificInstructionList.length > 0) {
                         if (this.domain.workInstructions.specificInstructionsIndex > this.domain.workInstructions.specificInstructionList.length - 1) {
                             this.domain.workInstructions.specificInstructionsIndex--;
@@ -422,6 +450,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         //clear out specific instructions domain
                         this.clearSpecificInstructionDomain();
                     }
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED);
                 }
             });
 

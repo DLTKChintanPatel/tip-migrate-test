@@ -1,4 +1,4 @@
-// LINT_TAG DBFAB51BEDD281AAA9E15B5B810215C2F4EFB6E152A8BF91615EC2CEBAC773B5
+// LINT_TAG 9535253EA669F9EE7B28A6ED1A11E9DA65CEB918B7201405DC1BC0CC1DD582BE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -129,11 +129,13 @@ class PoNumberFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.poNumberRowData = e.data;
-            if (!self.multi && gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickPoNumberOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.poNumberRowData = e.data;
+                if (!self.multi && gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickPoNumberOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;
@@ -227,7 +229,8 @@ export function openPoNumberFindForm ( pageScope, multi ) {
             modalScope.findForm.supplier = parentScope.userData.restrictSupplier;
         }
     }
-    modalScope.setGridMulti(multi);
+    // no set grid multi in this controller
+    //modalScope.setGridMulti(multi);
 }
 
 export default PoNumberFindFormController;

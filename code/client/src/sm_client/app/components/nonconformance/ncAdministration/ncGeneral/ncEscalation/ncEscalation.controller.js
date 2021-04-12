@@ -1,4 +1,4 @@
-// LINT_TAG 6F0EE9B0EB60FBF2AADC0611801657548D2BBE899F56D56FA055001EC7EE38C4
+// LINT_TAG 5DCEDA964BFCC2F56EC41A6D99E53A6724DB78C63480F52D16762E247AF5CF36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,36 +44,28 @@ class NcEscalationController extends ComponentController {
     prevRecord() {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex > 0) {
             this.domain.selectedEscalationIndex--;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            //this.getContractData(this.domain.selectedEscalation)
+            this.setRecord(this.domain.EscalationList[this.domain.selectedEscalationIndex]);
         }
     }
 
     nextRecord() {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex < this.domain.EscalationList.length - 1) {
             this.domain.selectedEscalationIndex++;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            //this.getContractData(this.domain.selectedEscalation)
+            this.setRecord(this.domain.EscalationList[this.domain.selectedEscalationIndex]);
         }
     }
 
     firstRecord() {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
             this.domain.selectedEscalationIndex = 0;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            // this.getContractData(this.domain.selectedEscalation)
+            this.setRecord(this.domain.EscalationList[this.domain.selectedEscalationIndex]);
         }
     }
 
     lastRecord() {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
             this.domain.selectedEscalationIndex = this.domain.EscalationList.length - 1;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            // this.getContractData(this.domain.selectedEscalation)
+            this.setRecord(this.domain.EscalationList[this.domain.selectedEscalationIndex]);
         }
     }
 
@@ -113,6 +105,11 @@ class NcEscalationController extends ComponentController {
             }
         }
         return result;
+    }
+
+    setRecord(record) {
+        this.domain.selectedEscalation = record;
+        this.Scope.$broadcast('NONCONFORM_CHANGED');
     }
 }
 export default NcEscalationController;

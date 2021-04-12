@@ -1,4 +1,4 @@
-// LINT_TAG 3FE15DAD5D35564A60764A3A419530A1B6B860ECF8EADC72392C017EF4D40AC4
+// LINT_TAG 9620D74D2298D810587466DF51431B704EDEFF43A8DD98B12A46141120A2CD36
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -151,7 +151,7 @@ class loginIdListController extends LoginIdController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (e.key) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (this.doubleClickDelay) {
                     this.doubleClickDelay = false;
                     if (this.userCanViewPage('ACtsFormView319')) {

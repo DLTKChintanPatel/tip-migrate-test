@@ -37,7 +37,7 @@
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin"
-                ng-disabled="!vm.canEditIpUiConfig" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                ng-disabled="!vm.canEditIpUiConfig || vm.historyRecord" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">
@@ -91,35 +91,35 @@
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipprogramfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.programFindForm" pagescope="vm"></tipprogramfindform>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tiploginidfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.loginIdFindForm" pagescope="vm"></tiploginidfindform>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
 
-<tipcommodityfindform lang="vm.vari[0]" pagescope="vm"></tipcommodityfindform>
+<tipcommodityfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.commodityFindForm" pagescope="vm"></tipcommodityfindform>
 
-<tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
+<tippartgroupfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partGroupFindForm" pagescope="vm"></tippartgroupfindform>
 
-<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
+<tipproductgroupfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.productGroupFindForm" pagescope="vm"></tipproductgroupfindform>
 
-<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.productSubGroupFindForm" pagescope="vm"></tipproductsubgroupfindform>
 
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipprojectfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.projectFindForm" pagescope="vm"></tipprojectfindform>
 
-<tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
+<tipworkcenterfind lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfind>
 
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipcontractfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.contractFindForm" pagescope="vm"></tipcontractfindform>
 
-<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+<tipworkcenterfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfindform>
 
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm"></tipcustomerfindform>
 
-<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
+<tipalternatepartfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.alternatePartFindForm" pagescope="vm"></tipalternatepartfindform>
 
-<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
+<tippartcriticalityfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partCriticalityFindForm" pagescope="vm"></tippartcriticalityfindform>
 
-<tipfracasidentifierfindform lang="vm.vari[0]" pagescope="vm"></tipfracasidentifierfindform>
+<tipfracasidentifierfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.fracasIdentifierFindForm" pagescope="vm"></tipfracasidentifierfindform>
 
 <!-- <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform> -->
 
@@ -204,4 +204,4 @@
 
 
 <!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'></tipdatasegmentfindform>

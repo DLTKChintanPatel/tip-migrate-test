@@ -1,4 +1,4 @@
-// LINT_TAG 13652A8C70D1B2BA0B0332BB9A2AA0607F39526C1D524B5B3BA56549E9C0429F
+// LINT_TAG 4CF572BB099AC1DC0857A80A04E2E6A93847EAA0D0492DDA74ADA1D8C683B774
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -50,22 +50,23 @@ class RouteCodeFindFormController {
 
         this.routeCodeListGridData = [];
         let params = {
-            "routeCode":        this.findForm.routeCode,
-            "routingNumber":    this.findForm.routingNumber,
-            "description":      this.findForm.description,
-            "mrpRevision":      this.findForm.mrpRevision,
-            "alternate":        this.findForm.alternate,
-            "hostOrganization": this.findForm.hostOrganization,
-            "orgRouteCode":     this.findForm.originalRouteCode,
-            "ncNumber":         this.findForm.ncNumber,
-            "routingType":      this.findForm.routingType,
-            "routingReleased":  this.findForm.routingReleased == true ? 'T' : (this.findForm.routingReleased == false ? 'F' : this.findForm.routingReleased),
-            "businessUnit":     this.userData.businessUnit,
-            "planNumber":       this.findForm.planNumber,
-            "planRevision":     this.findForm.planRevision,
-            "partNumber":       this.findForm.partNumber,
-            "partRevision":     this.findForm.partRevision,
-            "parentPlanNumber": this.parentPlanNumber
+            "routeCode":          this.findForm.routeCode,
+            "routingNumber":      this.findForm.routingNumber,
+            "description":        this.findForm.description,
+            "mrpRevision":        this.findForm.mrpRevision,
+            "alternate":          this.findForm.alternate,
+            "hostOrganization":   this.findForm.hostOrganization,
+            "orgRouteCode":       this.findForm.originalRouteCode,
+            "ncNumber":           this.findForm.ncNumber,
+            "routingType":        this.findForm.routingType,
+            "routingReleased":    this.findForm.routingReleased == true ? 'T' : (this.findForm.routingReleased == false ? 'F' : this.findForm.routingReleased),
+            "businessUnit":       this.userData.businessUnit,
+            "planNumber":         this.findForm.planNumber,
+            "planRevision":       this.findForm.planRevision,
+            "partNumber":         this.findForm.partNumber,
+            "partRevision":       this.findForm.partRevision,
+            "parentPlanNumber":   this.parentPlanNumber,
+            "planApprovalStatus": this.planApprovalStatus
         };
 
         if (this.currentBusinessUnitOnly) {
@@ -158,12 +159,14 @@ class RouteCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.routeCodeRowData = e.data;
-            this.loadRouteCodeStepOperations();
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.routeCodeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.routeCodeRowData = e.data;
+                this.loadRouteCodeStepOperations();
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.routeCodeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;
@@ -439,7 +442,7 @@ class RouteCodeFindFormController {
     }
 }
 
-export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusinessUnitOnly, parentPlanNumber) {
+export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusinessUnitOnly, parentPlanNumber, planApprovalStatus) {
     angular.element('#routeCodeQueryTab').trigger('click');
     currentScope.multipleSelect = multipleSelect;
     currentScope.currentBusinessUnitOnly = currentBusinessUnitOnly;
@@ -451,6 +454,7 @@ export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusiness
     }
 
     currentScope.parentPlanNumber = parentPlanNumber;
+    currentScope.planApprovalStatus = planApprovalStatus;
 
     parentScope = pageScope;
 }

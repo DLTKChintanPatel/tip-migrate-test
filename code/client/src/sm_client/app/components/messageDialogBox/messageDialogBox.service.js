@@ -1,4 +1,4 @@
-// LINT_TAG 62607B4134DCDC26289C461D06E5BAB8018D0C9313E80EBA975475F5145BFA23
+// LINT_TAG CE194B5B7C22F6F36403DA2CA24E824C479694E7919EF8B0D9959E1D3F166804
 'use strict';
 import controller from './messageDialogBox.controller';
 import template from './messageDialogBox.html!text';
@@ -11,7 +11,7 @@ class MessageDialogBoxService {
         this.vari = this.dataService.returnLanguage();
     }
 
-    show(key, modalMode, modalHeader) {
+    show(key, modalMode, modalHeader, { isHtmlMessage } = { "isHtmlMessage": false }) {
         var deferred = this.q.defer();
 
         let message = key.trim();
@@ -36,6 +36,9 @@ class MessageDialogBoxService {
                 },
                 "modalHeader": function() {
                     return modalHeader;
+                },
+                "isHtmlMessage": function() {
+                    return isHtmlMessage;
                 }
             }
         });

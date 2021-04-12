@@ -1,4 +1,4 @@
-// LINT_TAG A11FA89BD58C53FED6CC0B465C976D5F522CA322578B464AA270E544624A9EE4
+// LINT_TAG ABC5DB22F61FCDBD0F7A506EFC0483F0E1F771E5BB6C28A7D004F147A68F2666
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -23,7 +23,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.aaa = 'flag for init';
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustPartRel964.accessType;
-        this.screenViewOnly = (this.accessType != 'E');
+        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
 
         this.dataEdited = false;
         this.partNumberDataObj = {};
@@ -514,8 +514,10 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.dispCustPartInfo(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.dispCustPartInfo(e.data);
+                }
             }
         };
 

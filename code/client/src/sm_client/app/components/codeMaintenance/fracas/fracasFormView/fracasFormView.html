@@ -3,7 +3,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FRACAS_IDENTIFIER}}">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
-                    <input type="text" maxlength="15" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rStatus == 'I' || vm.domain.newRecord != true"
+                    <input type="text" maxlength="15" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.newRecord != true"
                     class="form-control uppercase" ng-model="vm.record.fracasIdentifier" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:0')" >
                 </div>
@@ -13,7 +13,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rRStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                    <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control" ng-model="vm.record.description" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"
                     ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:1')"/>
                 </div>

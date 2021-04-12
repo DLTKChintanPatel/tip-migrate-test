@@ -1,4 +1,4 @@
-// LINT_TAG 9D934F15D28BEBECA7776FD3698E1DAC7FACB33A7549378C15E1AF1425914BC0
+// LINT_TAG A3AF42C7DE32C5AC5397ADE417568E1A8267E25529996900FF199B2EDB9B2A75
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -173,6 +173,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
             if (!this.deviceApproved) {
                 this.approveDeviceHistoryButtonDisabled = true;
             }
+            this.domain.listRefreshForDetail = true;
         });
     }
 

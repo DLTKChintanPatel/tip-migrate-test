@@ -1,4 +1,4 @@
-// LINT_TAG C1C47264222DE0F521A0E4401941F60546E38C49716817161E03B8AE3D746FE6
+// LINT_TAG 40D5667193A2D1B01CCD0A870A32F5140CF11E7399B4590585BB1B47A32B2AFE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -90,13 +90,15 @@ class SkillClassificationFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!multipleSelect) {
-                this.skillClassificationRowData = e.data;
-            }
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.skillClassificationGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!multipleSelect) {
+                    this.skillClassificationRowData = e.data;
+                }
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.skillClassificationGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG D44E87EFA2FAF007E8145324A676C9169D02730FF8413999C38CF77AC5CEF7EF
+// LINT_TAG B31622544BFD61E3CEF59E06D70D6D56F8A0C66334C0D9B8E93370C86C8F7B84
 'use strict';
 
 import $log from 'hlog';
@@ -332,7 +332,7 @@ class ApqLoginIdRelationController extends ApprovalGroupController {
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.drilldownLoginId(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }

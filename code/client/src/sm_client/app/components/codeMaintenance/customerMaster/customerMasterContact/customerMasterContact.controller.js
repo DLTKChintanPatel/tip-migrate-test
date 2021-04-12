@@ -1,9 +1,9 @@
-// LINT_TAG FDCCA2B1F7D9EFDAC60F5EC3371F15E4E085EEE66C0DC84EAACA49EE51CED07F
+// LINT_TAG C05DE47CBCC58FED66848C7CC1C4122353AE9FB6F167FABBEF479949C99A8EA8
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class CustomerMasterContactController extends CustomerMasterController {
     constructor(customerMasterContactService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice, messageDialogBoxService) {
@@ -20,10 +20,11 @@ class CustomerMasterContactController extends CustomerMasterController {
         this.vari = this.dataService.returnLanguage();
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustContact964.accessType;
-        this.screenViewOnly = (this.accessType != 'E');
+        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
 
         this.contactDataEdited = false;
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
         this.setScreenData();
         let self = this;
@@ -198,8 +199,10 @@ class CustomerMasterContactController extends CustomerMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.siteDataList.length > 0) {
                 if (keys.length == 0 && self.siteData == null) {
@@ -222,11 +225,17 @@ class CustomerMasterContactController extends CustomerMasterController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.data) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.siteData = e.data;
                 self.getCustomerSiteContactData();
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridListConfig, self.vari[0]);
+        };
+
         return gridConfig;
     }
 

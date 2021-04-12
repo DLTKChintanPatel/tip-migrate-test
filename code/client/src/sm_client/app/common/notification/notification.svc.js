@@ -1,4 +1,4 @@
-// LINT_TAG C14A187BB18C55257ECDDBA7D973D3EEA258719515ABB3C0B16890C64E116CE0
+// LINT_TAG 835F029783FA8315B9A6EF2C24AD93EBE3C83B438E450C10043A79674FADF40E
 export var protocol = 'ws';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -46,7 +46,7 @@ export class NotificationService {
         });
     }
 
-    isOpen() { 
+    isOpen() {
         return this.ws.ws.readyState === this.ws.ws.OPEN;
     }
 
@@ -58,6 +58,7 @@ export class NotificationService {
         } else {
             this.ws.connect({}, () => {
                 console.log("Websocket: connection success 2");
+                this.connected = true;
                 this.topicSubscribe(topic, scope);
             });
         }
@@ -66,7 +67,7 @@ export class NotificationService {
     topicSubscribe(topic, scope) {
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
             console.log("Websocket: subscribed");
-            scope.onNotificationArrived(JSON.parse(data.body));
+            scope.onNotificationArrived(JSON.parse(data.body), topic);
         });
         let sub = this.getSubscription(topic, scope);
         if (sub) {

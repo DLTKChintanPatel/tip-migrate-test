@@ -72,7 +72,7 @@
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.locationGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
-                            <button type="button" class="btn btn-primary"  ng-click="vm.clickLocationOkFunction()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                            <button type="button" class="btn btn-primary"  ng-click="vm.clickLocationOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

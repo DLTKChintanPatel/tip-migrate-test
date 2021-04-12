@@ -1,4 +1,4 @@
-// LINT_TAG 421EF6F2AE38DB4FF024EBE23C7C127A47B262F4067A07F5BB48F39B7688CE35
+// LINT_TAG C519F7440BB8C7F2910A13646028DC4662002A486DDE618E73495A1F7BC5E92A
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -93,15 +93,15 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (e.data) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.domain.currentSelectedRecord = e.data;
                 self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
-            }
-            if (gridDoubleClick(e)) {
-                self.loadExportLicenseData(true);
-            } else {
-                self.loadExportLicenseData(false);
-                self.updateGridRow();
+                if (gridDoubleClick(e)) {
+                    self.loadExportLicenseData(true);
+                } else {
+                    self.loadExportLicenseData(false);
+                    self.updateGridRow();
+                }
             }
         };
         return gridConfig;

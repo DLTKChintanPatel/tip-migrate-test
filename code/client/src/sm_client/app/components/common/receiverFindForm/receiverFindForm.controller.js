@@ -1,4 +1,4 @@
-// LINT_TAG 32B232E26AD65DACF08B9C15E0C933836B0A6584C2F5603142DCD3CEE4402EC7
+// LINT_TAG FFC5966EE4B64E63F40665D4ED8DDB9C2D74A1B53DDF0F9A9B8CE4259EE5972A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -71,7 +71,8 @@ class ReceiverFindFormController {
             "businessUnit":        this.userData.businessUnit,
             "isNotTraceble":       false,
             "isSerialized":        false,
-            "isLotControlled":     false
+            "isLotControlled":     false,
+            "dateCompletedCheck":  this.findForm.dateCompletedCheck
         };
 
         if ( parentScope.addNewReceiversFlag ) {
@@ -128,11 +129,13 @@ class ReceiverFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.receiverRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.receiverGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.receiverRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.receiverGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;
@@ -311,6 +314,7 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
     parentScope = pageScope;
     modalScope.isPartNumReadOnly = false;
     modalScope.isSupplierReadOnly = false;
+    modalScope.isDateCompletedCheckDisabled = false;
     if (!pnValue) {
         if ( parentScope.addNewReceiversFlag == true ) {
             modalScope.findForm.partNumber = parentScope.ncRecord.ncPn;
@@ -335,6 +339,10 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
     } else if (pnValue) {
         modalScope.findForm.partNumber = pnValue;
         modalScope.isPartNumReadOnly = true;
+    }
+    if (parentScope.name == "rilotcertificationletter") {
+        modalScope.findForm.dateCompletedCheck = true;
+        modalScope.isDateCompletedCheckDisabled = true;
     }
     modalScope.$scope.$apply();
 }

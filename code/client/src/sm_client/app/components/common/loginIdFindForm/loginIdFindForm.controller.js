@@ -1,4 +1,4 @@
-// LINT_TAG 7E10F33D1CAB9B7636F8C1787CEDDBA599E81BF5D826E534FF2A3AAB117BF349
+// LINT_TAG 387AA8A552B1CECDAF8BE6A1EE6EF48D540E75A1B6229FD3D8F108FF29CB038C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -103,11 +103,13 @@ class LoginIdFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.loginIdRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickLoginIdOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loginIdRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickLoginIdOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

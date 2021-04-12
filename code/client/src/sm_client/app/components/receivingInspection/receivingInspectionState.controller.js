@@ -1,4 +1,4 @@
-// LINT_TAG AC4103F9741927867D00AA6A6ECDE0E39E08D3FD36D1834577F123B65A343F41
+// LINT_TAG 25E13901484120CFEC86EA394FA653CE2DB236A1CD915F44EDBAE780DE761058
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -44,6 +44,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
         this.riSubTierAssociationsToSave = [];
         this.riSelectSIModalHasClosed = false;
+        this.isModifyKeyDataOkClicked = false;
         this.activate();
     }
 
@@ -937,7 +938,20 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     modifyKeyDataCancel() {
+        this.isModifyKeyDataOkClicked = false;
         this.unlockRecord(this.domain.currentSelectedRI.risn);
+    }
+
+    createMapOfCorrespondingOldByNewSn() {
+        let correspondingOldSnBySn = [];
+        this.keyDataOriginalData.forEach(oldRow => {
+            this.keyDataCurrentData.forEach(newRow => {
+                if (oldRow.riTransactPk == newRow.riTransactPk && oldRow.beginningSn != newRow.beginningSn) {
+                    correspondingOldSnBySn.push({ "oldSerialNum": oldRow.beginningSn, "newSerialNum": newRow.beginningSn });
+                }
+            });
+        });
+        return correspondingOldSnBySn;
     }
 
     modifyKeyDataClickOk() {
@@ -1041,9 +1055,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             });
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedKeyData = e.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         gridConfig.onRowUpdated = (e) => {
             this.keyDataModified = true;
@@ -1120,17 +1136,22 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     saveKeyDataToDb() {
+        this.saveKeyDataToDbFunction = this.saveKeyDataToDb;
+        this.isModifyKeyDataOkClicked = true;
         let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit,
-            "transactList": this.keyDataCurrentData,
-            "serialOnly":   false
+            "risn":                         this.domain.currentSelectedRI.risn,
+            "businessUnit":                 this.userData.businessUnit,
+            "transactList":                 this.keyDataCurrentData,
+            "serialOnly":                   false,
+            "userAcceptedWarnings":         this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+            "riModifyKeyDataUpdateDTOList": this.createMapOfCorrespondingOldByNewSn()
         };
         this.receivingInspectionService.saveRITransactList(params).then(data => {
             if ( data.message ) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.handleTransactListValidation(data.message);
             } else {
                 this.keyDataOriginalData = data.transactList;
+                this.isModifyKeyDataOkClicked = false;
                 this.cancelKeyDataChanges();
                 this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
             }
@@ -1311,7 +1332,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            this.loadClauseIdNotes(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadClauseIdNotes(e.data);
+            }
         };
         gridConfig.height = 200;
         return gridConfig;

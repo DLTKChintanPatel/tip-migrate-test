@@ -204,6 +204,20 @@
     </div>
 </div
 >
+
+<!-- Formula modal -->
+<div class="modal" id="formulaModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-wrap;">
+                {{vm.domain.formulaMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Supplier Find Form -->
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 <!-- PartNumber Find Form -->

@@ -1,4 +1,4 @@
-// LINT_TAG 781BA0FCEFA250EFFEC12B60F084C30E939DACB131AFA795F6C1AA56CC8FA856
+// LINT_TAG 12C62611EF2072CD064FFA90F3EB3A95AD2911DCE63826B71C793929C0A97983
 'use strict';
 
 import $log from 'hlog';
@@ -92,6 +92,8 @@ class AssetFamilyListController extends AssetFamilyController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    this.changeSelectedRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -120,16 +122,18 @@ class AssetFamilyListController extends AssetFamilyController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.clearDomainFlags();
-                this.$state.go('app.codemaintenance.assetfamily.assetfamilyformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.headerAssetFamily = e.data.toolFamily;
-                this.domain.headerAssetFamilyDesc = e.data.toolFamilyDesc;
-                this.domain.currentRecordIndex = this.domain.currentAssetFamilyGridResults.indexOf(e.data);
-                this.changeMovementFlags();
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.clearDomainFlags();
+                    this.$state.go('app.codemaintenance.assetfamily.assetfamilyformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.headerAssetFamily = e.data.toolFamily;
+                    this.domain.headerAssetFamilyDesc = e.data.toolFamilyDesc;
+                    this.domain.currentRecordIndex = this.domain.currentAssetFamilyGridResults.indexOf(e.data);
+                    this.changeMovementFlags();
+                    this.changeSelectedRow();
+                }
             }
         };
 

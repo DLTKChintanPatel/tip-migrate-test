@@ -1,4 +1,4 @@
-// LINT_TAG 289C6C7688C2A3B8F2CBB68445BB73C7BBC4707CC206336AFC6772639FF56C03
+// LINT_TAG 12228C216752ACE02611DC62CA4E6E8DC22E6A5FC4B4C76B5F21FD85F80D9B9
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -130,6 +130,12 @@ class SfeListController extends ShopFloorExecutionController {
                     });
                 });
             }
+            if (self.domain.reloadExistingGridData) {
+                self.domain.reloadExistingGridData = false;
+                if (!self.objectIsEmpty(self.domain.current.lastQuery)) {
+                    self.executeQuery(self.domain.current.lastQuery);
+                }
+            }
         });
 
         $scope.$on('SFE_RECORD_CHANGED', function () {
@@ -144,6 +150,9 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
         });
+        if (this.$state.previousState && !this.$state.previousState.name.includes("app.shopfloorexecution") && !this.objectIsEmpty(this.domain.current.lastQuery)) {
+            this.domain.reloadExistingGridData = true;
+        }
 
         super.activate();
 
@@ -342,6 +351,10 @@ class SfeListController extends ShopFloorExecutionController {
                 if (lastSelectedRow) {
                     e.component.selectRowsByIndexes(lastSelectedRow);
                 } else {
+                    //when there is no item in the grid and no selected row
+                    //headers field should be cleared
+                    self.sfeRowData = null;
+                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, 0);
                     let columnCount = dataGrid.columnCount();
                     let hiddenColumns = [];
                     let i;
@@ -420,32 +433,34 @@ class SfeListController extends ShopFloorExecutionController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('sfeList.onRowClick', e);
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                console.log('double');
-                if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    let rowData = e.key;
-                    let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
-                    promise1.then(result => {
-                        // self.scope.$emit("SELECT_OPERATION_ROW", rowData);
-                        if (result != true) {
-                            self.navigateToInstructionTab(rowData);
-                        }
-                    });
-                }
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    console.log('single');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    console.log('double');
                     if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                         let rowData = e.key;
-                        // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
-                        self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                        let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                        promise1.then(result => {
+                            // self.scope.$emit("SELECT_OPERATION_ROW", rowData);
+                            if (result != true) {
+                                self.navigateToInstructionTab(rowData);
+                            }
+                        });
                     }
-                }, 350);
+                } else {
+                    this.clickTimer = setTimeout(function () {
+                        console.log('single');
+                        if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            let rowData = e.key;
+                            // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
+                            self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
+                        }
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
 
         gridConfig.onRowRemoving = (e) => {
@@ -1185,18 +1200,20 @@ class SfeListController extends ShopFloorExecutionController {
     populateWoToBatchData() {
         this.domain.workOrderHasBatch = {};
         this.domain.completeGroupListingData = [];
-        this.domain.current.woBatches.forEach(workOrderBatch => {
-            let showBatchPrompt = false;
-            if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
-                workOrderBatch.batchesUnderWo.forEach(record => {
-                    if (record.groupStatus === 'O' && record.operationStatus != 'C') {
-                        showBatchPrompt = true;
-                    }
-                });
-                this.domain.completeGroupListingData = this.domain.completeGroupListingData.concat(workOrderBatch.batchesUnderWo);
-            }
-            this.domain.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt;
-        });
+        if (this.domain.current.woBatches) {
+            this.domain.current.woBatches.forEach(workOrderBatch => {
+                let showBatchPrompt = false;
+                if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
+                    workOrderBatch.batchesUnderWo.forEach(record => {
+                        if (record.groupStatus === 'O' && record.operationStatus != 'C') {
+                            showBatchPrompt = true;
+                        }
+                    });
+                    this.domain.completeGroupListingData = this.domain.completeGroupListingData.concat(workOrderBatch.batchesUnderWo);
+                }
+                this.domain.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt;
+            });
+        }
     }
 
     canSelectOperationRow(toBeSelected) {

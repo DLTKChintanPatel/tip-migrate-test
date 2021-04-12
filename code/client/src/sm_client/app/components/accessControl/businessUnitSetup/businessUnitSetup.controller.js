@@ -1,4 +1,4 @@
-// LINT_TAG FDC4602C73769F01D6DC9245B535364DE5ED4E08BA402FF42F36767583A33059
+// LINT_TAG 1711E26DC748ED870780E627B8DC5D80CFFE8C39CA26ECE97047787C3953E2AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -202,7 +202,7 @@ class BusinessUnitSetupController extends ComponentController {
     // save data
     saveData() {
         if (!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3) {
-            this.messageDialogBoxService.show("PLEASE_ENTER_VALID_BUSINESS_UNIT", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 

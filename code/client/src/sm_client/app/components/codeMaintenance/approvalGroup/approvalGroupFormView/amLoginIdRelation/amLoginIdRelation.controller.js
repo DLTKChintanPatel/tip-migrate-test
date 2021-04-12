@@ -1,4 +1,4 @@
-// LINT_TAG 7F62BDADA1E9B923971C5A4F1A6472D935A9E9ACADD188C13198CCD3E6698F6F
+// LINT_TAG B19A52EE790FDFD1076DC6541CB7CBC1EBB117A48B8A6B3B7DCB8A5ED495CEFA
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -373,7 +373,7 @@ class AmLoginIdRelationController extends ApprovalGroupController {
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.drilldownLoginId(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }

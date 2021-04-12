@@ -1,4 +1,4 @@
-// LINT_TAG 6BDA5A1564D97E12D5938C6A9192B9D6D9B0ED47A44C32C92A47CCB4CA1B959D
+// LINT_TAG D5C811EB5419147CFF55269C7956AFE3402606F65D1D82769769BE3805615F5E
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -72,11 +72,13 @@ class DefectCodeListController extends DefectCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

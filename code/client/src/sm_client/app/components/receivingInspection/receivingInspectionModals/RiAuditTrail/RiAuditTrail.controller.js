@@ -1,4 +1,4 @@
-// LINT_TAG 64ECBDAD115902058DA9E4A7FC8D29EB537A61422FD585C07FACCC4BD2522EFA
+// LINT_TAG 2302DAB84487A70146B8600BA9EBF964C43C42E89B341D8EB5934591F824A255
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -76,7 +76,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            "enabled": false
+            "enabled": true
         };
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -121,7 +121,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            "enabled": false
+            "enabled": true
         };
         gridConfig.grouping = {
             "autoExpandAll": false

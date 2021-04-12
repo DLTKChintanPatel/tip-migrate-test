@@ -1,4 +1,4 @@
-// LINT_TAG B2E0879EBF72D14DA0652356B59A68D8E029172B8DB1FE6E3258DF86D6F375A6
+// LINT_TAG 42FBFB12E8F68BFCBF7C999350126D7D1DBAFA4FF62F90E9C961A26EB4E81C62
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -189,7 +189,11 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onRowClick = (e) => clickHandler(e.data);
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                clickHandler(e.data);
+            }
+        };
 
         return gridConfig;
     }

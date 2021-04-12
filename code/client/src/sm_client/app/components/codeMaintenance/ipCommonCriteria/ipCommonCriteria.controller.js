@@ -1,4 +1,4 @@
-// LINT_TAG 475D4D43F833B1657A29A4F28771504D0C1BD2050EC45A6938B6F07F9BD62FCC
+// LINT_TAG 8FEA68EBBE308F54112A8EA9AB425185AF8A60D9653563B11905E483A9088592
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -156,39 +156,40 @@ class IpCommonCriteriaController extends ComponentController {
     deleteRecord () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            angular.element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
+            this.processingSpecificOrCommonCriteriaDelete(this, 'IP', this.domain.ipSetup.reqCritApproval, this.domain.ipSetup.approvalGroup,
+                this.softWarningMessageClickYes, this.softWarningMessageClickNo);
         }
     }
 
-    deleteDataFromDb () {
-        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
+    deleteDataFromDb (self = this) {
+        if ( !self.domain.deleteDisable && !self.domain.recordCreationInProcess && self.domain.selectedListRow ) {
             let params = {
-                "critCode":     this.domain.selectedListRow.critCode,
-                "businessUnit": this.domain.selectedListRow.businessUnit
+                "critCode":     self.domain.selectedListRow.critCode,
+                "businessUnit": self.domain.selectedListRow.businessUnit
             };
-            this.ipCommonCriteriaService.deleteIpCommonCriteria( params ).then( data => {
+            self.ipCommonCriteriaService.deleteIpCommonCriteria( params ).then( data => {
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] || data.message;
-                    this.focusId = null;
+                    self.warningMessage = self.vari[0][data.message] || data.message;
+                    self.focusId = null;
                     angular.element( '#ipCommonCriteriaParentWarningModal' ).modal( 'show' );
                 } else {
-                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                    if ( self.domain.criteriaGridData && self.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = self.domain.criteriaGridData.indexOf( self.domain.selectedListRow );
                         if ( rowIndex > -1 ) {
-                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                            self.domain.criteriaGridData.splice( rowIndex, 1 );
                         }
                     }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                    if ( self.domain.currentGridResults && self.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = self.domain.currentGridResults.indexOf( self.domain.selectedListRow );
                         if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                            self.domain.currentGridResults.splice( rowIndex, 1 );
                         }
                     }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedCritRecord = null;
-                    this.updateHeaderInfo();
+                    self.domain.selectedListRow = null;
+                    self.domain.modifiedCritRecord = null;
+                    self.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.$state.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
+                    self.$state.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
                 }
             } );
         }
@@ -451,35 +452,35 @@ class IpCommonCriteriaController extends ComponentController {
         }
     }
     /*eslint-disable*/
-    softWarningMessageClickYes () {
-        switch ( this.warningYesNoMessage ) {
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
-                this.saveDataToDb();
+    softWarningMessageClickYes (self = this) {
+        switch ( self.warningYesNoMessage ) {
+            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                self.saveDataToDb();
                 break;
-            case this.vari[0].DELETE_RECORD_CONFIRM:
-                this.deleteDataFromDb();
+            case self.vari[0].DELETE_RECORD_CONFIRM:
+                self.deleteDataFromDb(self);
                 break;
             default:
-                let self = this;
-                let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
-                    return element[0] == self.domain.focusId;
+                let scope = self;
+                let index = self.domain.savedDataWarningMsgs.findIndex( function ( element ) {
+                    return element[0] == scope.domain.focusId;
                 } );
                 if ( index > -1 ) {
-                    this.domain.savedDataWarningMsgs.splice( index, 1 );
-                    this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                    self.domain.savedDataWarningMsgs.splice( index, 1 );
+                    self.domain.userAcceptedWarnings.push( self.domain.focusId );
                 }
-                this.showNextWarningMessage();
+                self.showNextWarningMessage();
                 break;
         }
     }
     /*eslint-enable*/
 
-    softWarningMessageClickNo () {
-        switch ( this.warningMessage ) {
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+    softWarningMessageClickNo (self = this) {
+        switch ( self.warningMessage ) {
+            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             default:
-                this.doFocus();
+                self.doFocus();
                 break;
         }
     }

@@ -1,5 +1,5 @@
 
-// LINT_TAG ADE58B1D3600BDF0A78235F12CD5829E8F7E085DF92B418F8C34586AF7B40741
+// LINT_TAG F54CFA77B692823174CB3D09A806865D67CCFB2D8A45DABCD027F083ADFE6947
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -37,8 +37,34 @@ class DataService {
         this.mruMapLoaded = false;
         this.startMs = null;
         this.lastUserActivityUpdated = 0;
-        this.userActivityCheckInterval = 20 * 60 * 1000;
+        this.lastUserActivity = 0;
+        this.dateCalibration = null;
+        this.activityCheckInterval = 20; //In minutes
         this.sessionTimeout = {};
+        this.pollForLoggedInUsersTimeout = null;
+    }
+
+    getUserActivityCheckInterval() {
+        return 60 * 1000;
+        // if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
+        //     //If global product parameter timeout is less than 25 then reduce the activityCheckInterval
+        //     this.activityCheckInterval = this.getUser().getUserData().setupObj.inactiveUserTime / 2;
+        // }
+        // return this.activityCheckInterval * 60 * 1000;
+    }
+
+    getDateCalibration () {
+        if (this.dateCalibration == null) {
+            let url = this.API_BASE_URL + "getCurrentDBDate";
+            let params = {};
+            let queryJson = angular.toJson(params);
+            return HTTP.get(this).put(url, queryJson).then(data => {
+                this.dateCalibration = new Date(data.data.currentDate).getTime() - new Date().getTime();
+                return this.dateCalibration;
+            });
+        } else {
+            return Promise.resolve(this.dateCalibration);
+        }
     }
 
     isUndefinedOrNull(obj) {
@@ -324,34 +350,105 @@ class DataService {
 
     updateLoggedInUsers(api, bypassTime) {
         // this.updateRequests(hideLoadPanel);
-        if ((new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) && !bypassTime) {
-            return;
-        }
-        if (this.getUser() == undefined) {
-            return;
-        }
-        if (this.getUser().getUserData() == undefined) {
-            return;
-        }
-        if (this.getUser().getUserData().loginId == undefined) {
-            return;
-        }
-        if ((this.getUser().getUserData().businessUnit == undefined)) {
-            return;
-        } else {
+        this.getDateCalibration().then(dateCalibration => {
+            this.lastUserActivity = dateCalibration + new Date().getTime();
+            if ((this.lastUserActivity - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {
+                return;
+            }
+            if (this.getUser() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData().loginId == undefined) {
+                return;
+            }
+            if ((this.getUser().getUserData().businessUnit == undefined)) {
+                return;
+            } else {
+                let loginId = this.getUser().getUserData().loginId;
+                let businessUnit = this.getUser().getUserData().businessUnit;
+                let params = {
+                    "loginId":      loginId,
+                    "businessUnit": businessUnit,
+                    "api":          api
+                };
+                let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
+                let queryParams = angular.toJson(params);
+                this.lastUserActivityUpdated = this.lastUserActivity;
+                //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+                return HTTP.get(this).put(queryUrl, queryParams).then(data => {
+                }, response => {
+                    $log.error('Server Request Error: ', response);
+                    $log.info('response: ', response.statusText);
+                    if (response.status == 401 || response.statusText == 'Unauthorized') {
+                        if (!this.vari || !this.vari[0]) {
+                            this.vari = [];
+                            this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        }
+                        $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
+                    }
+                });
+            }
+        });
+    }
+
+    getLastActivityTime (api) {
+        let url = this.API_BASE_URL + "getLoggedInUsersList";
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().loginId && this.getUser().getUserData().businessUnit) {
             let loginId = this.getUser().getUserData().loginId;
             let businessUnit = this.getUser().getUserData().businessUnit;
             let params = {
                 "loginId":      loginId,
                 "businessUnit": businessUnit,
-                "api":          api
+                "api":          api,
+                "showAllBu":    true
             };
-            let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
-            let queryParams = angular.toJson(params);
-            this.lastUserActivityUpdated = new Date().getTime();
-            //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
-            return HTTP.get(this).put(queryUrl, queryParams);
+            let queryJson = angular.toJson(params);
+            return HTTP.get(this).put(url, queryJson).then(data => {
+                let actualLastActive = this.lastUserActivity;
+                data.data.loggedInUsersList.forEach(item => {
+                    if (item.loginId == this.getUser().getUserData().loginId) {
+                        let lastActive = new Date(item.lastActive).getTime();
+                        if (lastActive > actualLastActive) {
+                            actualLastActive = lastActive;
+                        }
+                    }
+                });
+                return actualLastActive;
+            }, response => {
+                $log.error('Server Request Error: ', response);
+                $log.info('response: ', response.statusText);
+                if (response.status == 401 || response.statusText == 'Unauthorized') {
+                    if (!this.vari || !this.vari[0]) {
+                        this.vari = [];
+                        this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    }
+                    $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
+                }
+                return null;
+            });
+        } else {
+            return Promise.resolve(null);
         }
+    }
+
+    pollForLoggedInUsers (api) {
+        this.pollForLoggedInUsersTimeout = setTimeout(() => {
+            this.getLastActivityTime(api).then(time => {
+                if (time != null) {
+                    if (time > this.lastUserActivity) {
+                        this.lastUserActivity = time;
+                        this.updateSessionTimout();
+                    }
+                    this.pollForLoggedInUsers(api);
+                } else {
+                    clearTimeout(this.pollForLoggedInUsersTimeout);
+                    this.pollForLoggedInUsersTimeout = null;
+                }
+            });
+        }, this.getUserActivityCheckInterval());
     }
 
     doPut(api, queryData, hideLoadPanel, customHeader) {
@@ -369,6 +466,9 @@ class DataService {
             $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
             this.updateSessionTimout();
+            if (!this.pollForLoggedInUsersTimeout) {
+                this.pollForLoggedInUsers("ServiceCall");
+            }
             return data;
         }, response => {
             $log.error('Server Request Error: ', response);
@@ -385,13 +485,25 @@ class DataService {
         });
     }
 
-    updateSessionTimout() {
+    updateSessionTimout(inactiveUserTime = null) {
         clearTimeout(this.sessionTimeout);
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
-            let inactiveUserTime = this.getInactiveUserTime();
-            this.sessionTimeout = setTimeout(function() {
-                $('#timeoutWarning').modal('show');
-            }, 1000 * 60 * (inactiveUserTime - .5));
+            if (inactiveUserTime == null) {
+                inactiveUserTime = 1000 * 60 * (this.getInactiveUserTime() - .5);
+            }
+            this.sessionTimeout = setTimeout(() => {
+                this.getLastActivityTime("ServiceCall").then(time => {
+                    if (time == null || time <= (this.lastUserActivity + 1000)) {
+                        $('#timeoutWarning').modal('show');
+                    } else if (time != null) {
+                        this.lastUserActivity = time;
+                        this.getDateCalibration().then(dateCalibration => {
+                            let currentTime = new Date().getTime() + dateCalibration;
+                            this.updateSessionTimout((1000 * 60 * (this.getInactiveUserTime() - .5)) - (currentTime - time));
+                        });
+                    }
+                });
+            }, inactiveUserTime);
         }
     }
 
@@ -5163,6 +5275,10 @@ class DataService {
         return this.doPut('wo/getWoOpStepRel', params);
     }
 
+    getGWorkOrderOperationStepList(params) {
+        return this.doPut('wo/getGWorkOrderOperationStepList', params);
+    }
+
     getRoutingStepRelation(params) {
         return this.doPut('getRoutingStepRelation', params);
     }
@@ -5972,6 +6088,10 @@ class DataService {
         return this.doPut("ri/getRiSampleLevelListForRiMaster", params);
     }
 
+    getIpSampleLevelListForIpMaster(params) {
+        return this.doPut("ip/ipSampLevelQuery", params);
+    }
+
     getRiFirstReceiptHistoryList(params) {
         return this.doPut("ri/getRiFirstReceiptHistoryList", params);
     }
@@ -5984,6 +6104,10 @@ class DataService {
         return this.doPut("ri/saveUpdateDeleteRiMasterRecord", params);
     }
 
+    deleteOrReactiveIpMasterRecord(params) {
+        return this.doPut("ip/deleteOrReactiveIpMasterRecord", params);
+    }
+
     riMasterMassUpdate(params) {
         return this.doPut("ri/riMasterMassUpdate", params);
     }
@@ -5992,12 +6116,20 @@ class DataService {
         return this.doPut("ri/saveUpdateRiSampleLevelList", params);
     }
 
+    saveUpdateIpSampleLevelList(params) {
+        return this.doPut("ip/saveUpdateIpSampleLevelList", params);
+    }
+
     getPartFamilies(params) {
         return this.doPut("itemMaster/getPartFamilies", params);
     }
 
     getRiSampleLevelHistoryList(params) {
         return this.doPut("ri/getRiSampleLevelHistoryList", params);
+    }
+
+    getIpSampleLevelHistoryList(params) {
+        return this.doPut("ip/getIpSampleLevelHistoryList", params);
     }
 
     getTcmInventoryListForRiTransacts(params) {
@@ -7184,6 +7316,10 @@ class DataService {
 
     riDeleteCriteriaRow(params) {
         return this.doPut('ri/deleteCriteriaRow', params);
+    }
+
+    getManufacturer(params, hideLoadPanel = false) {
+        return this.doPut('cm/getManufacturer', params, hideLoadPanel);
     }
 
     getManufacturerListForCodeMaintenance(params) {
@@ -8403,6 +8539,10 @@ class DataService {
         return this.doPut("gd/updateManufacturingPlan", params);
     }
 
+    downloadMfgPlanReport(params) {
+        return this.doPut("gd/getManufacturingPlanReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getSummaryChangesForPlan(params) {
         return this.doPut("gd/getSummaryChangesForPlan", params);
     }
@@ -8858,6 +8998,10 @@ class DataService {
         return this.doPut("ip/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getFirstPassYieldReport(params) {
+        return this.doPut("ip/getFirstPassYieldReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getRiFaiReport(params) {
         return this.doPut("ri/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -9036,8 +9180,8 @@ class DataService {
         return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
-    copyRouteStepsToWorkOrder(params) {
-        return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    copyStepsToWorkOrder(params) {
+        return this.doPut('gd/copyStepsToWorkOrder', params);
     }
 
     getModelNumberInfo(params) {
@@ -9524,6 +9668,10 @@ class DataService {
         return this.doPut('ip/modifyBlankIpCrit', params);
     }
 
+    getIPMasterRelationQueryResult(params) {
+        return this.doPut('ip/ipMasterRelationQuery', params);
+    }
+
     getInventoryList(params) {
         return this.doPut('tcm/getInventoryList', params);
     }
@@ -9568,8 +9716,8 @@ class DataService {
         return this.doPut('nc/checkSerialsForNcHoldStatusWorkflow', params);
     }
 
-    linkDmAttachmentToRi(files, params) {
-        return this.uploadFileMultipart('dm/linkDmAttachmentToRi', files, params, "attachmentFile");
+    linkDmAttachmentToRi(params) {
+        return this.doPut('dm/linkDmAttachmentToRi', params);
     }
 
     getSupplierAddressForReport(params) {
@@ -9586,6 +9734,94 @@ class DataService {
 
     checkSerialsForNcHoldStatus(params) {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    lookupLotCode (params, hideLoadPanel = false) {
+        return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
+    }
+
+    downloadRiLabel(params) {
+        return this.doPut("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    validateMatAllocForSingleUseItemNumber(params) {
+        return this.doPut('tcm/validateMatAllocForSingleUseItemNumber', params);
+    }
+
+    validateLowerTcForSingleUseItemNumber(params) {
+        return this.doPut('tc/validateLowerTcForSingleUseItemNumber', params);
+    }
+
+    getTcCompletionApprovalRecords(params) {
+        return this.doPut('tc/getTcCompletionApprovalRecords', params);
+    }
+
+    massApproveTc(params) {
+        return this.doPut('tc/massApproveTc', params);
+    }
+
+    massCompleteTc(params) {
+        return this.doPut('tc/massCompleteTc', params);
+    }
+
+    getLowerLevelListByUlsnList(params) {
+        return this.doPut('tc/getLowerLevelListByUlsnList', params);
+    }
+
+    getDataSegmentExportListing(params) {
+        return this.doPut('sf/getDataSegmentExportListing', params);
+    }
+
+    getProcessCodeByOperationStep(params) {
+        return this.doPut('ip/getProcessCodeByOperationStep', params);
+    }
+
+    getTcmInventoryListByInventories(params) {
+        return this.doPut('tcm/getTcmInventoryListMassCompletion', params);
+    }
+
+    getRiRecord(params) {
+        return this.doPut('ri/getRiRecord', params);
+    }
+
+    getRiLotCertificationLetterReport(params) {
+        return this.doPut("ri/getRiLotCertificationLetterReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getWorkOrderAssociatedPlan(params) {
+        return this.doPut('wo/getWorkOrderAssociatedPlan', params);
+    }
+
+    unlockBatchRecord(params, cleanup, hideLoadPanel) {
+        if (cleanup) {
+            return this.doSyncPut('sf/unlockBatchRecord', params, hideLoadPanel);
+        } else {
+            return this.doPut('sf/unlockBatchRecord', params, hideLoadPanel);
+        }
+    }
+
+    lockBatchRecord(params) {
+        return this.doPut('sf/lockBatchRecord', params, true);
+    }
+
+    validatePermissionToDelete(params) {
+        return this.doPut('ac/validatePermissionToDelete', params);
+    }
+
+    overrideDataSegment(params) {
+        return this.doPut('sf/dataSegmentOverride', params);
+    }
+
+    getDataSegmentOverrideList(params) {
+        return this.doPut('sf/getDataSegmentOverride', params);
+    }
+
+    downloadTravellerReport(params) {
+        return this.doPut("workOrderTravelerReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateWorkOrderHoldStep(params) {
+        return this.doPut('wo/updateWorkOrderHoldStep', params);
     }
 
     static factory($q, $http, restService) {

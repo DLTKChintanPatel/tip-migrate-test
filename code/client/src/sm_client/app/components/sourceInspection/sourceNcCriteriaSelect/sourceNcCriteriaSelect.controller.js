@@ -1,4 +1,4 @@
-// LINT_TAG 37E14B7B4E6E0956C1734E33644623FD779BF8E3320D59699EEBFA9A10DFF3C2
+// LINT_TAG 881A93EE205DB58F65F89D2195B5D5FB8B5184723D6C1B53072957A454CB3EF7
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -507,7 +507,7 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            if ( gridDoubleClick(e) ) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.ncTypeSelectOkClick();
             }
         };

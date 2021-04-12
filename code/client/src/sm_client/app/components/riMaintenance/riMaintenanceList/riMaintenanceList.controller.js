@@ -1,4 +1,4 @@
-// LINT_TAG 62EF647952C6CC6B2C619EFFFD7E02CB0DCBCD0FC0F43B01EAC6C1A1934478F2
+// LINT_TAG EB566B975018CAE4CC414C50B7F748E5C59034A5494BC712E04191A9008F83FF
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -31,7 +31,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         let self = this;
 
         $scope.$on('RI_MAINTENANCE_RECORD_CHANGED', function (event, arg) {
-            self.changeSelectedRow(true);
+            self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.riMaintenanceListData.slice(),
@@ -111,23 +111,9 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         // nothing at the moment
     }
 
-    changeSelectedRow(scroll) {
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.riMaintenanceGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRI, false);
-        if (scroll) {
-            this.scrollToSelectedListRow(dataGrid, this.domain.riMaintenanceListData.indexOf(this.domain.currentSelectedRI));
-        }
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
     }
 
     getListGridConfig(self) {
@@ -138,12 +124,12 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         gridConfig.export = {
             "enabled": true
         };
-        // gridConfig.scrolling = {
-        //     "mode": 'infinite'
-        // };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
         gridConfig.paging = {
             "enabled":  false,
-            "pageSize": 8
+            "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -158,6 +144,8 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             $log.info('onContentReady');
             superOnContentReady(e, true);
             let dataGrid = getGridInstance(self.riMaintenanceGridContainer);
+
+            self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array;
 
             if (this.domain.riMaintenanceListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -179,8 +167,6 @@ class ReceivingInspectionListController extends RiMaintenanceController {
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
@@ -224,7 +210,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
-            if (e.key) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (this.doubleClickDelay) {
                     this.doubleClickDelay = false;
                     this.domain.currentSelectedRI = e.data;
@@ -250,6 +236,12 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                         }, 305);
                     }
                 }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                self.scrollToSelectedListRow(e.component, self.domain.currentRiMaintenanceGridResults.indexOf(e.selectedRowsData[0]));
             }
         };
 

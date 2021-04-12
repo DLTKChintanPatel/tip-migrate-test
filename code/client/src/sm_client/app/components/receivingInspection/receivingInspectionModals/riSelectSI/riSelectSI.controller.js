@@ -1,4 +1,4 @@
-// LINT_TAG 831A73298AB666482DFC9BAF5AC1B37709E8558D510EE1CB86722F0079CFD271
+// LINT_TAG B11B4344C7F47BE76FB24A958682BF46907B877BDBBD8BCDF97063359E66EEE
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
@@ -83,7 +83,7 @@ class riSelectSIController extends ReceivingInspectionController {
             self.selectedReceiverNum = e.selectedRowsData[0] ? e.selectedRowsData[0].receiverNum : null;
         };
         gridConfig.onRowClick = (e) => {
-            if (e.isSelected) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.isSelected) {
                 if (gridDoubleClick(e)) {
                     self.clickOK();
                 }

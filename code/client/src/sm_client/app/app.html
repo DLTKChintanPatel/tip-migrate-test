@@ -84,7 +84,8 @@
                 <a ng-click="vm.updateDocumentTitleDefault()" ng-if="(vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && !vm.userData.dmViewerOnly" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vm.vari[0].DASHBOARD}}" />
                 </a>
-                <a ui-sref="app.transfer" target="_blank">
+                <!-- <a ui-sref="app.transfer({'workFlow': vm.tabWorkFlow})" target="_blank"> -->
+                <a ng-click="vm.launchNewTab()"">
                     <span class="fa fa-external-link" title="{{vm.vari[0].OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
             </div>

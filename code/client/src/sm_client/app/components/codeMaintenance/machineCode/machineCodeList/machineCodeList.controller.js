@@ -1,4 +1,4 @@
-// LINT_TAG CFC404883E266B3C0D6796F15398BA2030BDE64D21A8C7B5EF793ABBB51DF423
+// LINT_TAG CA77E4426A322063D6A98935DDD4BE77EDCF8F72958565840F4C7B087A1D3C49
 'use strict';
 import $log from 'hlog';
 import MachineCodeController from '../machineCode.controller';
@@ -110,13 +110,15 @@ class MachineCodeListController extends MachineCodeController {
             getToolBarConfig(e, self, self.machineCodeGridContainer, self.machineCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.machinecode.machinecodeformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.machinecode.machinecodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

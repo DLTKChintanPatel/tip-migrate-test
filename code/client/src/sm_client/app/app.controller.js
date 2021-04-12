@@ -1,4 +1,4 @@
-// LINT_TAG AFB05D14305D77151ABEA04BDF7327CE2388B9AB656E1CBBDC1CA3B084875ACA
+// LINT_TAG 6D1AF58D9453DD78C1DBB039E0C80638A3785F539E73910984FAB7C374701A5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -38,7 +38,6 @@ class AppController extends ComponentController {
         context = this;
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
-
         this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);
             switch (selectedModule) {
@@ -242,6 +241,7 @@ class AppController extends ComponentController {
                 this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
+                this.tabWorkFlow = this.userData.moduleId;
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
@@ -1293,6 +1293,12 @@ class AppController extends ComponentController {
         return;
     }
 
+    launchNewTab() {
+        window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
+        var url = this.$state.href('app.transfer');
+        window.open(url, '_blank');
+    }
+
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
         this.$state.go("app.dashboard");
@@ -1336,6 +1342,7 @@ class AppController extends ComponentController {
                 this.dataService.getUser().setUserData(result.data);
                 this.openedModules = [];
                 this.userData = this.dataService.getUser().getUserData();
+                this.tabWorkFlow = this.userData.moduleId;
                 this.openItemsArray = [];
                 if (this.userData.samlUser === true) {
                     window.localStorage.setItem('ssoapproverlogin', true);
@@ -2147,8 +2154,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822'),
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
-                                        "url":        "serialassign",
-                                        "parentName": "serialassign",
+                                        "url":        "app.serialassign",
+                                        "parentName": "app.serialassign",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
                                     },
                                     {
@@ -2188,6 +2195,13 @@ class AppController extends ComponentController {
                                         "url":        "app.workordertraveller",
                                         "parentName": "app.workordertraveller",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858 ? this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeDataSegmentExport858'),
+                                        "name":       lang.DATA_SEGMENT_EXPORT,
+                                        "url":        "app.datasegmentexport.datasegmentexportlist",
+                                        "parentName": "app.datasegmentexport",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeDataSegmentExport858 ? this.userData.menuAccessMap.SFEfrmSfeDataSegmentExport858.accessType : "N"
                                     }
                                 ]
                             }
@@ -2345,8 +2359,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmGSerialAssignments5'),
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
-                                        "url":        "serialassign",
-                                        "parentName": "serialassign",
+                                        "url":        "app.serialassign",
+                                        "parentName": "app.serialassign",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
@@ -2585,7 +2599,14 @@ class AppController extends ComponentController {
                                     "url":        "app.riwarning.riwarningschedule",
                                     "parentName": "app.riwarning",
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiWarning36 ? this.userData.menuAccessMap.RIfrmRiWarning36.accessType : "N"
-                                }
+                                },
+                                {
+                                    "isVisible":  this.userCanViewPage('RIfrmRiLotCertificationLetterRpt36'),
+                                    "name":       lang.LOT_CERTIFICATION_LETTER,
+                                    "url":        "app.rilotcertificationletter",
+                                    "parentName": "app.rilotcertificationletter",
+                                    "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiLotCertificationLetterRpt36 ? this.userData.menuAccessMap.RIfrmRiLotCertificationLetterRpt36.accessType : "N"
+                                },
                             ]
                         }
                     ]
@@ -2845,6 +2866,13 @@ class AppController extends ComponentController {
                                     "url":        "app.ipfai",
                                     "parentName": "app.ipfai",
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092.accessType : "N"
+                                },
+                                {
+                                    "isVisible":  this.userCanViewPage("IPfrmIpFirstPassYieldRpt1092"),
+                                    "name":       lang.FIRST_PASS_YIELD,
+                                    "url":        "app.firstpassyield",
+                                    "parentName": "app.firstpassyield",
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstPassYieldRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstPassYieldRpt1092.accessType : "N"
                                 }
                             ]
                         } ]
@@ -2894,6 +2922,13 @@ class AppController extends ComponentController {
                                     //     "url": "app.ipmaintenance.ipmaintenancelist",
                                     //     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
                                     // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('IPfrmIPCurrAutoLevel121'),
+                                        "name":       lang.IP_MASTER_RELATION,
+                                        "url":        "app.ipmasterrelation.ipmasterrelationquery",
+                                        "parentName": "app.ipmasterrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121 ? this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpRecord121'),
                                         "name":       lang.INPROCESS_INSPECTION_MAINTENANCE,
@@ -3793,14 +3828,6 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  true,
-                                        "name":       lang.CATEGORY_CODE,
-                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
-                                        "parentName": "app.codemaintenance.mdcategorycode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
-                                        "module":     "CA"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('CAfrmCaHumanFactorCategory168'),
                                         "name":       lang.HUMAN_FACTORY_CATEGORY,
                                         "url":        "app.cahumanfactorycategory.cahumanfactorycategoryquery",
@@ -4168,11 +4195,11 @@ class AppController extends ComponentController {
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPageForGt('GTtsToolStatus232'),
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtStatusCodes262'),
                                 "name":       lang.ASSET_STATUS,
                                 "url":        "app.codemaintenance.assetstatus.assetstatusquery",
                                 "parentName": "app.codemaintenance.assetstatus",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTtsToolStatus232 ? this.userData.gtData.gtAccessMap.GTtsToolStatus232.accessType : "N"
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtStatusCodes262.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtFedSupplyClass262'),
@@ -5079,13 +5106,6 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrderType953'),
-                                        "name":       lang.WORK_ORDER_TYPE,
-                                        "url":        "app.codemaintenance.workordertype.workordertypequery",
-                                        "parentName": "app.codemaintenance.workordertype",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkOrderType953 ? this.userData.menuAccessMap.MDfrmWorkOrderType953.accessType : "N"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
                                         "name":       lang.TASK_CODE,
                                         "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
@@ -5867,16 +5887,17 @@ class AppController extends ComponentController {
 
     startSessionTimoutCountdown() {
         this.sessionTimoutCounter = 30;
-        this.$scope.$apply();
+        //        this.$scope.$apply();
         this.sessionTimoutCountdown();
     }
 
     sessionTimoutCountdown() {
         let self = this;
-        self.$scope.$apply();
+        // self.$scope.$apply();
         if (self.sessionTimoutCounter > 0) {
-            setTimeout(function() {
+            this.timeout(function() {
                 self.sessionTimoutCounter--;
+
                 self.sessionTimoutCountdown(self);
             }, 1000);
         } else if (self.sessionTimoutCounter == 0) {

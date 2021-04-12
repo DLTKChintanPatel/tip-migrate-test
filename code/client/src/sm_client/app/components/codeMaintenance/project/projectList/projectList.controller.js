@@ -1,7 +1,7 @@
-// LINT_TAG AB0529B5CDCBE00EE5C550054AE4D65CDDCBFD2357F4179310A5C9B2910B8D9
+// LINT_TAG 141ECDAC9A52280146ECF278633576F76691CA6DE20BBBB3D48BBF6732480B2F
 'use strict';
 import $log from 'hlog';
-import ProjectController from '../project.controller'
+import ProjectController from '../project.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class ProjectListController extends ProjectController {
     constructor(projectListService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService) {
-        super("projectList", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout)
+        super("projectList", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -47,8 +47,8 @@ class ProjectListController extends ProjectController {
             this.projectListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.projectListData.slice(),
-            paginate: false
+            "store":    this.projectListData.slice(),
+            "paginate": false
         });
         this.projectGridConfig = this.getListGridConfig(this);
     }
@@ -64,14 +64,14 @@ class ProjectListController extends ProjectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class ProjectListController extends ProjectController {
                     e.component.selectRowsByIndexes(0);
                     self.projectRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.projectRowData) {
-                        this.domain.currentSelectedRecord = self.projectRowData
+                        this.domain.currentSelectedRecord = self.projectRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -122,12 +122,14 @@ class ProjectListController extends ProjectController {
             getToolBarConfig(e, self, self.projectGridContainer, self.projectGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.project.projectformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.project.projectformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

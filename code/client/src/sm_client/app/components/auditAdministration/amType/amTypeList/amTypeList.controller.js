@@ -1,4 +1,4 @@
-// LINT_TAG 5B565BD112141D39895B80B16CE9915B083FC69C39865476A19765FA1B674883
+// LINT_TAG DE50D5C4488A8A5B4C153AA9C09194DEE397EE2B37214F173AFD58A3FCDA0C81
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -144,13 +144,15 @@ class AmTypeListController extends AmTypeController {
             getToolBarConfig(e, self, self.amTypeListGridContainer, self.amTypeListGenericName, self.amTypeListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.amtype.amtypeactivation');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.amtype.amtypeactivation');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

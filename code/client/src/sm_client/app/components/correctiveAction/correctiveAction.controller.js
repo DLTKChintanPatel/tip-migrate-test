@@ -1,4 +1,4 @@
-// LINT_TAG F5169CEF4E8B087189635A9F519D461D4A81A2C8D2CC5FC20AD374012279003B
+// LINT_TAG D09DD4C3FB58993FDA9DD36FD7FD05B9F53E60199D641DE2AB1D8F9A32E32CA4
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -44,6 +44,7 @@ class CorrectiveActionController extends ComponentController {
             "printRelatedAttachments": false,
             "useEmail":                false,
             "headerImage":             true,
+            "businessUnit":            this.userData.businessUnit
         };
         this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
@@ -837,7 +838,7 @@ class CorrectiveActionController extends ComponentController {
                 canSave = true;
             }
         }
-        if (this.domain.getCaRecord() && this.domain.getCaRecord().caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().caStatus && this.domain.getCaRecord().caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
             canSave = true;
         }
         return canSave;
@@ -919,6 +920,7 @@ class CorrectiveActionController extends ComponentController {
             "caStatus":     'NA',
             "whoModified":  'NA',
             "caWhoResp":    this.userData.loginId,
+            "caDeptResp":   this.userData.deptResp,
             "caSupplier":   this.userData.restrictSupplier,
             "siteCode":     this.userData.restrictSupplierSite,
             "businessUnit": this.userData.businessUnit,
@@ -997,8 +999,10 @@ class CorrectiveActionController extends ComponentController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
-                this.caTypeSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick( e ) ) {
+                    this.caTypeSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -1156,9 +1160,10 @@ class CorrectiveActionController extends ComponentController {
         let params = {};
         params.casn = this.casn;
         params.caNumber = "";
-        params.businessUnit = this.userData.businessUnit;
+        params.caBusinessUnit =  this.userData.businessUnit;
+        params.reportBusinessUnit = ((this.caProcessReport && this.caProcessReport.businessUnit) ?  this.caProcessReport.businessUnit : this.userData.businessUnit);
         params.casnList = [];
-        params.reportType = this.processReport.reportType;
+        params.reportType = this.processReport.reportType.caRptType;
         params.reportOption = this.processReport.reportOption;
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.useEmail = this.processReport.useEmail;
@@ -1319,7 +1324,7 @@ class CorrectiveActionController extends ComponentController {
             elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -2277,7 +2282,30 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    // Return memotext for mtsn from other modules 
+    isCustomElementValidReturn(element, chLetter) {
+        $log.info("isElementValid --> " + element);
+        let warningMess = "";
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && (this.isNullOrEmpty(customElementData[element.bindValue]) ||  (element.elementType == "checkbox" && customElementData[element.bindValue] == "F"))) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                warningMess = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                warningMess = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                warningMess = warningMess.replace("%1%", element.label) + " for letter:" + chLetter;
+            } else {
+                warningMess = warningMess.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
+        }
+        return warningMess;
+    }
+
+    // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
         let caParams = {
             "businessUnit": this.userData.businessUnit,
@@ -2306,7 +2334,7 @@ class CorrectiveActionController extends ComponentController {
             }
         } );
     }
-    
+
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         return this.$q((resolve, reject) => {
@@ -2441,7 +2469,9 @@ class CorrectiveActionController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -2561,6 +2591,7 @@ class CorrectiveActionController extends ComponentController {
         this.reportTypeList = [];
         this.processReport.reportType = '';
         if (this.processReport.reportOption == "listOfAllCa") {
+            this.setCaTypeToCaProcessReportType();
             this.reportTypeDisable = true;
         } else if (this.processReport.reportOption == "selectedCurCa") {
             this.reportTypeDisable = false;
@@ -2611,7 +2642,7 @@ class CorrectiveActionController extends ComponentController {
     filterReportSetup() {
         let selectedCaType = [];
         if (this.processReport.reportOption == "selectedCurCa") {
-            selectedCaType.push(this.domain.caData.caType);
+            selectedCaType.push(this.domain.caData.caTypes.type);
         } else if (this.processReport.reportOption == "selectedCa") {
             selectedCaType = this.domain.allSelectedListRows.map(item => item.caType);
         } else {
@@ -2622,21 +2653,25 @@ class CorrectiveActionController extends ComponentController {
             .filter(item => selectedCaType.includes(item.caType))
             .map(item => item.caRptType);
 
-        this.reportTypeList = this.domain.caProcessTypeList.map(item => item.caRptType);
+        this.reportTypeList = this.domain.caProcessTypeList.map(item => item);
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
-            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item.caRptType));
         }
 
         if (this.reportTypeList != null && this.reportTypeList.length > 0) {
-            this.processReport.reportType = this.reportTypeList[0];
+            this.processReport.reportTypeObj = this.reportTypeList[0];
+            this.processReport.reportType = this.reportTypeList[0].caRptType;
+            this.processReport.businessUnit = this.reportTypeList[0].businessUnit;
         }
         this.caProcessReportTypeChanged();
     }
 
     caProcessReportTypeChanged() {
         console.log('CA Process Setup Changed');
-        let processReportSetup = this.domain.caProcessTypeList.find(item => item.caRptType == this.processReport.reportType);
+        let processReportSetup = this.domain.caProcessTypeList.find(item => (item.caRptType == this.processReport.reportTypeObj.caRptType
+            && item.businessUnit == this.processReport.reportTypeObj.businessUnit));
         this.caProcessReport = processReportSetup ? processReportSetup : {};
+        this.processReport.reportType = this.caProcessReport;
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 

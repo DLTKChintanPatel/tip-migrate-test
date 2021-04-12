@@ -1,4 +1,4 @@
-// LINT_TAG 4DEEAC1E985FD7AD8280E565B00D29D71AE0E9BEB3DDC8BF16B1B8A85480B218
+// LINT_TAG 852FA998D1D43BA285D7A31E7B5F46F1BD5332EDC438328AC383A432B715A033
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -83,11 +83,13 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getFactoryData(self.domain.selectedFactory, true);
-            } else {
-                self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
-                self.domain.selectedFactory = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getFactoryData(self.domain.selectedFactory, true);
+                } else {
+                    self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
+                    self.domain.selectedFactory = e.data;
+                }
             }
         };
         return gridConfig;

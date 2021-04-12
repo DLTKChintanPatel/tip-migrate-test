@@ -1,4 +1,4 @@
-// LINT_TAG BCEFF891CB39A4E54263F65BB2D1692E4ADE997300B23CAA6A1E73172C542A56
+// LINT_TAG 97ACC9818F9B02F39CA5A69AB3CCC88BE5C5B4CD4574E4A854A4887408CFF0FA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -88,11 +88,13 @@ class CommodityFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.commodityRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickCommodityOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.commodityRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickCommodityOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

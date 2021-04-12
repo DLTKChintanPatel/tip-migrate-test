@@ -1,4 +1,4 @@
-// LINT_TAG E67D170598CE90FD50BA983395BAD331035923C559E785A6860CED43695F6F4E
+// LINT_TAG C23318D1C731E041641A91D8A6EE64EDC0C9FD6C5B1A7453BFEBBD5BB6845BB3
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -129,12 +129,14 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
             getToolBarConfig(e, self, self.gridListContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.dmvoiddocument.dmvoiddocumentformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.dmvoiddocument.dmvoiddocumentformview');
+                }
+                this.domain.selectedVoidDocument = e.data;
+                this.domain.selectedVoidDocumentIndex = this.domain.currentGridDataResults.indexOf(e.data);
+                this.updateGridRow();
             }
-            this.domain.selectedVoidDocument = e.data;
-            this.domain.selectedVoidDocumentIndex = this.domain.currentGridDataResults.indexOf(e.data);
-            this.updateGridRow();
         };
         return gridConfig;
     }

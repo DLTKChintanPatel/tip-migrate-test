@@ -3,7 +3,7 @@
         <div class="col-md-1 col-sm-1"></div>
         <div class="col-md-11 col-sm-11">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.containerOpened" ng-focus="vm.helpModalListener(vm.vari[0].CONTAINER_OPENED, 'Container_Opened)" ></div>&nbsp;<label
+                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.containerOpened" ng-focus="vm.helpModalListener(vm.vari[0].CONTAINER_OPENED, 'Container_Opened')" ></div>&nbsp;<label
                 ng-attr-title="{{vm.vari[0].CONTAINER_OPENED}}">{{vm.vari[0].CONTAINER_OPENED}}</label>
             </div>
         </div>
@@ -41,22 +41,105 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">{{vm.vari[0].MASS_UPDATE}}</h4>
+                <h4 class="modal-title">{{vm.vari[0].MASS_REQ_UPDATE}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-md-3"> 
-                        <label>{{vm.vari[0].INVENTORY_STATUS}}</label>
+                    <div class="col-md-3">
+                        <div class = "row">
+                            <div class = "col-md-6">
+                                <label>{{vm.vari[0].REQUALIFICATION}}</label>
+                                <input type="radio" ng-model="vm.massUpdateType" ng-disabled="!vm.requalificationEnabled" value="requalification"/>
+                            </div>
+                            <div class = "col-md-6">
+                                <label>{{vm.vari[0].UPDATE}}</label>
+                                <input type="radio" ng-model="vm.massUpdateType" ng-disabled="!vm.requalificationEnabled" value="update"/>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-4"> 
-                        <select class="form-control" ng-model="vm.newInvnStatus" ng-options="option for option in vm.domain.statusListForChangeStatus"/>
+                    <div class = "col-md-3">
+                        <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                        <input id="newShelfLife" type="date" ng-class="{'required-field': vm.massUpdateType != 'update'}"  max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeExpEdit || vm.statusUpdateOnly"
+                                    ng-model="vm.newShelfLifeExpirationDate"
+                                    style="width:80%">
+                    </div>
+                    <div class = "col-md-6">
+                        <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
+                        <input id="newRoomMinutes" ng-class="{'required-field': vm.massUpdateType != 'update' && !vm.remainingRoomMinutesUpdate}" type="text" validate-number class="form-control" ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.remainingRoomMinutesUpdate || vm.statusUpdateOnly" 
+                                ng-model="vm.newRemainingRoomMinutes" onkeypress="return event.charCode > 47 && event.charCode < 58;"
+                                style="width:80%">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-12"> 
+                    <div class="col-md-3">
+                        <div class = "row">
+                            <div class = "col-md-6">
+                                <label>{{vm.vari[0].INVENTORY_STATUS}}</label>
+                            </div>
+                            <div class = "col-md-6">
+                                <select class="form-control" ng-model="vm.newInvnStatus" ng-options="option for option in vm.domain.statusListForChangeStatus"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class = "col-md-3">
+                        <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
+                        <input id="newShelfLifeWip" type="date" max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeWipExpEdit || vm.statusUpdateOnly"
+                                ng-model="vm.newShelfLifeWipExpirationDate"
+                                style="width:80%">
+                    </div>
+                    <div class = "col-md-6">
+                        <fieldset class="scheduler-border">
+                            <div class ="row">
+                                <div class = "col-md-6">
+                                    <label class="formText">{{vm.vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
+                                    <input type="text" validate-number ng-model="vm.remainingRoomMinutesUpdate" onkeypress="return event.charCode > 47 && event.charCode < 58;"
+                                            ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.newRemainingRoomMinutes || vm.statusUpdateOnly" class="form-control" ng-class="{'required-field': vm.massUpdateType != 'update'&& !vm.newRemainingRoomMinutes}" style="width:80%">
+                                </div>
+                                <div class ="col-md-6">
+                                    <label>{{vm.vari[0].INCREASE}}</label>
+                                    <label class="switch">
+                                        <input id="increaseRemRoomMins" ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.newRemainingRoomMinutes || vm.statusUpdateOnly" type="checkbox" ng-click="vm.triggerRoomMinIncDec()" ng-checked="vm.increaseRemRoomMins" />
+                                        <span class="slider round"></span>
+                                    </label> <br>
+                                    <label>{{vm.vari[0].DECREASE}}</label>
+                                    <label class="switch">
+                                        <input id="decreaseRemRoomMins" type="checkbox" ng-disabled="!vm.allowEditRemainingRoomMinutes || vm.newRemainingRoomMinutes || vm.statusUpdateOnly" ng-click="vm.triggerRoomMinIncDec()" ng-checked="vm.decreaseRemRoomMins"/>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div> 
+                        </fieldset>    
+                    </div>
+                </div>
+                <div class = "row margin-btn-rows">
+                    <div class = "col-md-12">
+                        <div class="divider py-1 bg-dark"><hr></div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class = "col-md-4"> 
                         <label for="" >{{ vm.vari[0].COMMENTS }}</label>
                         <div id="massCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
                         <attachmentbar class="dropdown" settings="vm.attachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'b73dee053f8bbaf9c70e825be4d96cf4bb13e9cd337d468f1c58c402500716ae:0')"></attachmentbar>
+                    </div>
+                    <div class = "col-md-8">
+                        <div ng-if = "vm.showWarningMsgForRequalification">
+                            <div class="text-danger">{{vm.vari[0].WARNING_MSG_FOR_REQUALIFICATION}}</div>
+                        </div>
+                        <div>
+                            <tipgrid    
+                                gridcontainer="vm.inventoryMasterMassListGridContainer"
+                                gridconfig="vm.inventoryMasterMassListGridConfig"
+                                results="vm.selectedRowsDataForMassUpdate"
+                                stategenericname="vm.inventoryMasterMassListGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.inventoryMasterMassListGridContainer]"
+                                lang="vm.vari[0]"
+                                securitygroups="vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
+                        </div>
                     </div>
                 </div>
             </div>

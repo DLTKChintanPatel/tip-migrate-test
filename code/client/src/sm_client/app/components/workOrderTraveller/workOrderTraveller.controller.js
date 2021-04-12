@@ -1,4 +1,4 @@
-// LINT_TAG 1449F4C8BE3EED3157031BE5694280FAA4784C89FFEA722E67979D9803C2FAD
+// LINT_TAG CEC86CB54E94DBDD1DB44DD8BA18214CED040D0EFD485B3A213E4A2BFD3596DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ import { openWorkCenterFindForm } from '../common/workCenterFind/workCenterFind.
 import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class workOrderTravellerController extends ComponentController {
-    constructor(dataService, $state, $q, $scope, $location, $timeout, $stateParams) {
+    constructor(dataService, $state, $q, $scope, $location, $timeout, $stateParams, messageDialogBoxService) {
         super('workOrderTraveller', dataService, $state, $q, $scope);
 
         this.dataService = dataService;
@@ -21,6 +21,7 @@ class workOrderTravellerController extends ComponentController {
         this.record.printOneReportForEachSerial = false;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.messageDialogBoxService = messageDialogBoxService;
         this.activate();
         this.scope = $scope;
         $scope.$on('tip:logout', (event) => {
@@ -95,9 +96,7 @@ class workOrderTravellerController extends ComponentController {
 
     async processReport() {
         if (await this.validateData()) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild( form );
+            this.downloadReport();
             return;
         } else {
             setTimeout(() => {
@@ -109,7 +108,11 @@ class workOrderTravellerController extends ComponentController {
     async validateData() {
         if (this.record.serialNmber && !this.record.workOrder) {
             this.warningMessage = this.vari[0].ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED;
-            angular.element('#warningMessWoTraveller').modal('show');
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (this.isInputEmpty()) {
+            this.messageDialogBoxService
+                .show(this.getVariMessage("SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         let params = this.prepParamsForReport();
@@ -119,7 +122,7 @@ class workOrderTravellerController extends ComponentController {
             $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
             if (reportCheckResult.data.message) {
                 this.warningMessage = this.vari[0][reportCheckResult.data.message] || reportCheckResult.data.message;
-                angular.element('#warningMessWoTraveller').modal('show');
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else {
                 return true;
@@ -127,33 +130,20 @@ class workOrderTravellerController extends ComponentController {
         }
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "workOrderTravelerReport";
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+    downloadReport () {
+        var params = this.prepParamsForReport();
+        this.dataService.downloadTravellerReport(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#processReport').modal('hide');
+        });
     }
 
     prepParamsForReport () {
@@ -170,6 +160,11 @@ class workOrderTravellerController extends ComponentController {
         params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
         params.templateRouteCodeUsed = this.record.templateRouteCodeUsed ? this.record.templateRouteCodeUsed : "";
         return params;
+    }
+
+    isInputEmpty() {
+        return !(this.record.serialNmber || this.record.partNumber || this.record.partRevision
+             || this.record.workOrder || this.record.workCenter | this.record.project);
     }
 }
 

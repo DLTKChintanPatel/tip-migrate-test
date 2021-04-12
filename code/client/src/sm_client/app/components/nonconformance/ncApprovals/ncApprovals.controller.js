@@ -1,4 +1,4 @@
-// LINT_TAG 57E81FDA7BE9EE74C843510AE831D1CEE5F1680E67FCFD1D715CDFF0AD254A00
+// LINT_TAG CCA0035C3D9268ADCA430F84B3AC5EE8FDDD480F77AB8F635A8039C77CFEBF46
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -92,7 +92,7 @@ class NcApprovalsController extends NonconformanceController {
             this.getDefaultContacts();
         }
 
-        if (!this.canEditThisRecord(this.ncRecord)) {
+        if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
             this.setScreenViewOnly(false);
         }
 
@@ -229,7 +229,9 @@ class NcApprovalsController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.selectedRowData = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -498,7 +500,9 @@ class NcApprovalsController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick getLoginIdGridConfig', e );
-            this.setData( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

@@ -1,4 +1,4 @@
-// LINT_TAG 238F49B33996B1CCCB162904E25E135E2405BC22924021B7FD52C7DEAE0F3374
+// LINT_TAG DA005E54CAA72ABF4F5D1750B4A92D9748E11A82222D87A13333CABDBCE4963E
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -57,10 +57,12 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         } );
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
+            self.internalCustSerialNumRelViewOnly = self.isInternalCustSerialNumRelViewOnly();
             self.loadCommentData();
         });
 
         this.initAttachmentBars();
+        this.internalCustSerialNumRelViewOnly = this.isInternalCustSerialNumRelViewOnly();
         this.loadCommentData();
     }
 
@@ -291,10 +293,10 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isInternalCustSerialNumRelViewOnly()';
+        // editorConfig.readOnly = vm.isInternalCustSerialNumRelViewOnly();
         editorConfig.bindingOptions = {
             "value":    'vm.snComments',
-            "readOnly": 'vm.isInternalCustSerialNumRelViewOnly()',
+            "readOnly": 'vm.internalCustSerialNumRelViewOnly',
             "disabled": 'false'
         };
         return editorConfig;

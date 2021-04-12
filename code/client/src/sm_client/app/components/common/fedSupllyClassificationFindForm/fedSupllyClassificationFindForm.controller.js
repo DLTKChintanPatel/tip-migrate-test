@@ -1,4 +1,4 @@
-// LINT_TAG 31100B8C3D8E1E6694A068AEBFF095AB4644372DD423C4D345EDFF37BE175FB9
+// LINT_TAG 9EEB05C02F52FC3F1ABB40A0DFCB2BC1E517A2E45A4A7A0A0C0364517FE79CA7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -89,11 +89,13 @@ class FedSupllyClassificationFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.fedSupllyClassificationRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickfedSupllyClassificationOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.fedSupllyClassificationRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickfedSupllyClassificationOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

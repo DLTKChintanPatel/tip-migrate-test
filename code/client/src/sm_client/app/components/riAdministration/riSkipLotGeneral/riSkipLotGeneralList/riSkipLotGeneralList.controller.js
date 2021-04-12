@@ -1,7 +1,7 @@
-// LINT_TAG 37A0D95BA9BD3C290E1D464D3D86860C4EB9B8E8706E1D47E840B4AA1418048A
+// LINT_TAG F0F1BE5F570C2CC04403AF5BCCC0EDEF24279069BD701417DF630EEABBBC8528
 'use strict';
 import $log from 'hlog';
-import RiSkipLotGeneralController from '../riSkipLotGeneral.controller'
+import RiSkipLotGeneralController from '../riSkipLotGeneral.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
     constructor(riSkipLotGeneralListService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $location, $timeout, riSkipLotGeneralService, messageDialogBoxService) {
-        super("riSkipLotGeneralList", riSkipLotGeneralService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riSkipLotGeneralList", riSkipLotGeneralService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riSkipLotGeneralListService = riSkipLotGeneralListService;
@@ -45,14 +45,14 @@ class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
                     e.component.selectRowsByIndexes(0);
                     self.riSkipLotGeneralRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riSkipLotGeneralRowData) {
-                        this.domain.currentSelectedRecord = self.riSkipLotGeneralRowData
+                        this.domain.currentSelectedRecord = self.riSkipLotGeneralRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -105,13 +105,15 @@ class RiSkipLotGeneralListController extends RiSkipLotGeneralController {
             getToolBarConfig(e, self, self.riSkipLotGeneralGridContainer, self.riSkipLotGeneralListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riskiplotgeneral.riskiplotgeneralformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riskiplotgeneral.riskiplotgeneralformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

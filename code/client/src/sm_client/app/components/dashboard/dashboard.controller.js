@@ -1,4 +1,4 @@
-// LINT_TAG 22D2B8115FF7BC8077E508C211707CEFFD1C465F33FE133405AAF253656DAD83
+// LINT_TAG F945723F14D8A1FB65FA13B776E097E9BCD62BCE7307F9F3F0A6DCF226C5C668
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -346,6 +346,7 @@ class DashboardController extends ComponentController {
             })
             .then(data => {
                 this.allChartsAvailable = data;
+                this.allChartsAvailable.sort((chartObject1, chartObject2) => chartObject1.chartName.localeCompare(chartObject2.chartName));
             });
     }
 
@@ -358,8 +359,15 @@ class DashboardController extends ComponentController {
     }
 
     openAddChartModal(event, query) {
-        this.newChartId = null;
-        angular.element('#AddChartToDashboardModal').modal('show');
+        this.newChartId = null ;
+        if (this.allChartsAvailable && this.allChartsAvailable.length > 0) {
+            this.newChartId =  this.allChartsAvailable[0].chartId;
+        }
+        if (this.objectIsEmpty(this.allChartsAvailable)) {
+            this.messageDialogBoxService.show(this.getVariMessage("NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            angular.element('#AddChartToDashboardModal').modal('show');
+        }
     }
 
     isChartAlreadyAddedToDashboard(selectedChart) {

@@ -1,4 +1,4 @@
-// LINT_TAG C758D6F3B6BE8607886339539677322096D268D42CB06BB88DA3F2D7FA05C293
+// LINT_TAG B35D20F4D3B0840176167E08645AE9A7C8DD7649565DBB45B75B2B9744034549
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         // this.$compile = $compile;
         this.$scope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.restService = restService;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams;
@@ -28,6 +29,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.standardTextGridContainer = 'standardTextGridContainer';
         this.domain.step = this.domain.currentOperationInfo.woOperationStepRecord;
         this.shopToolsGridData = [];
+        this.findFormLoaded = {};
         this.multiDefectGridCanEdit = true;
         this.initShowHideFlags();
         this.initEnableDisableFlags();
@@ -943,6 +945,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     //Return if validation for custom elements fails
         //     return;
         // }
+        if (this.priorStepOrdersIncomplete()) {
+            return;
+        }
         if (this.isMissingCompSNPNForFailChain()) {
             this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
             angular.element('#warningMess').modal('show');
@@ -2368,7 +2373,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "moduleType":    "TI",
             "businessUnit":  this.userData.businessUnit
         };
-        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        this.findFormLoaded.ncWorkflowHoldStatusPrompt = true;
+        this.timeout(() => {
+            openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        }, 0);
         return deferred.promise;
     }
 }

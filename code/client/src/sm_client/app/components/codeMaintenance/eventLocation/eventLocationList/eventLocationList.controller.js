@@ -1,4 +1,4 @@
-// LINT_TAG 3846B5FB0908C722275F78BBC2A7399F58F7A56681F32D12563A59E7B27FC1C5
+// LINT_TAG 43F269B1A0AD3F8A41C3E877E17B77B2EA5E2EBC00C89F45082D056A756FE124
 'use strict';
 import $log from 'hlog';
 import EventLocationController from '../eventLocation.controller';
@@ -122,12 +122,14 @@ class EventLocationListController extends EventLocationController {
             getToolBarConfig(e, self, self.eventLocationGridContainer, self.eventLocationGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.eventlocation.eventlocationformview');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.eventlocation.eventlocationformview');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

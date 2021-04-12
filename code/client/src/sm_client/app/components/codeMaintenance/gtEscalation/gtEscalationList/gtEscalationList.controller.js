@@ -1,4 +1,4 @@
-// LINT_TAG 6D0B87099BEC24ED4D3A9953441F4FE264E0335D3403B7730A91CB1839D3C2D7
+// LINT_TAG 85B196B5FCB560E641A270B14F579136857B66C53833D5EFAE7C4EA05F0265F2
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -61,13 +61,13 @@ class gtEscalationListController extends gtEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row',
+            "mode":          'row',
             'allowUpdating': false,
             'allowDeleting': false,
             'allowAdding':   false,
         };
         gridConfig.bindingOptions = {
-            'dataSource':   'vm.results',
+            'dataSource': 'vm.results',
         };
         gridConfig.scrolling = {
             "mode": 'standard'
@@ -92,7 +92,7 @@ class gtEscalationListController extends gtEscalationController {
             }
         };
 
-        let superOnRowScroll = gridConfig.onRowScroll; 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             superOnRowScroll(e);
@@ -101,14 +101,16 @@ class gtEscalationListController extends gtEscalationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.gtescalation.gtescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.gtescalation.gtescalationresult');
+                } else {
+                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
+                    self.domain.selectedEscalation = e.data;
+                }
             }
         };
-        
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gtEscalationListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gtEscalationListGenericName, self.gridConfigList, self.vari[0], false);
@@ -161,9 +163,9 @@ class gtEscalationListController extends gtEscalationController {
                 "allowEditing": false,
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
         ];
         return columns;

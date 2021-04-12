@@ -1,4 +1,4 @@
-// LINT_TAG F4E65596CBD03987589F26994520BA505CF70BD4BE585ECCA7D8866096159226
+// LINT_TAG B40CAD3FBC5AAA9A12A989B5221EE65EFE4E2CF5B6A057927AE9DB5CA73D3FDD
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -128,12 +128,14 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                this.updateGridRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    this.updateGridRow();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

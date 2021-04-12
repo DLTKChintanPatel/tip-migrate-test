@@ -1,4 +1,4 @@
-// LINT_TAG CC51E8368D7DB8F43C5ACF93509B82F862F964E84A96BA1DA05061C30B5D69CA
+// LINT_TAG 90C7811421A34F7AF57059EC78EFD7CCFA3B0045790073E22318FD3359961AAF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -158,7 +158,6 @@ class RISerialNumberController extends ReceivingInspectionController {
             }
         }
 
-
         let params = {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
@@ -244,7 +243,9 @@ class RISerialNumberController extends ReceivingInspectionController {
             "dataSource": 'vm.results',
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedSNRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedSNRecord = e.data;
+            }
         };
         return gridConfig;
     }

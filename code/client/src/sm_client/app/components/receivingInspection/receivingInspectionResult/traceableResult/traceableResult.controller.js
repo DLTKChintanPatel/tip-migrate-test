@@ -1,4 +1,4 @@
-// LINT_TAG 3D86F3FE43AAC2D37EB961CB08FB6FF103938010947B930AE5B45CC40A6BD405
+// LINT_TAG 8BAF971B34C18B9CC51B4E108E87BAC79D5C60CD772D00D5912B1EE23239973B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -14,6 +14,7 @@ import {
 import { openRITraceabilityModal } from '../../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 import { openRiLabelModal } from '../../receivingInspectionModals/riLabel/riLabel.controller';
 
@@ -31,7 +32,7 @@ class TraceableResultController extends RIResultController {
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.Timeout = $timeout;
-        this.canCreateConfig = true;
+        this.canCreateConfig = false;
         this.$compile = $compile;
         this.uidEnabled = false;
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
@@ -153,6 +154,8 @@ class TraceableResultController extends RIResultController {
             } else {
                 this.domain.modifiedRiIdentRec.transactList = data.transactList;
                 this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec.transactList;
+                let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+                dataGrid.deselectAll();
             }
         });
     }
@@ -165,6 +168,18 @@ class TraceableResultController extends RIResultController {
     enableTraceFieldsToEdit() {
         return (this.domain.riPwAdmin.editClosedSerial == 'T' && ( this.domain.modifiedRiIdentRec &&
             this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus == 'C'));
+    }
+
+    updateGrid () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        let enableTraceFields = this.enableTraceFieldsToEdit();
+        dataGrid.beginUpdate();
+        let columns = [ 'beginningSn', 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'shelfLifeExpire' ];
+        for (let column of columns) {
+            dataGrid.columnOption(column, 'allowEditing', enableTraceFields);
+            dataGrid.columnOption(column, 'cssClass', enableTraceFields ? '' : 'readonly');
+        }
+        dataGrid.endUpdate();
     }
 
     getListGridConfig(self) {
@@ -237,22 +252,22 @@ class TraceableResultController extends RIResultController {
                 }
             }
         };
-        // gridConfig.onSelectionChanged = ( selectedRows ) => {
-        //     self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
-        // };
         gridConfig.stateStoring = initGridStateStoring(self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentRITraceableResultRecord = e.data;
-            this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
-            this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentRITraceableResultRecord = e.data;
+                this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
         // let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.updateUidEnabled();
+            self.canCreateConfig = self.canCreateConfiguration( e.selectedRowsData );
             // superOnRowScroll(e);
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -278,6 +293,21 @@ class TraceableResultController extends RIResultController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
+            if (!e.row || e.row.rowType != 'data') {
+                return;
+            }
+            if ( e.dataField == "beginningSn" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    for (let data of self.domain.RITraceableResultData) {
+                        if (data.beginningSn == args.value) {
+                            return;
+                        }
+                    }
+                    e.row.data.beginningSn = args.value;
+                    self.valueChanged();
+                };
+            }
             if ( e.dataField == "heatCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
@@ -309,6 +339,7 @@ class TraceableResultController extends RIResultController {
             if ( e.dataField == "shelfLifeExpire" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
+                    e.row.data.shelfLifeExpire = args.value;
                     self.valueChanged();
                 };
             }
@@ -510,6 +541,17 @@ class TraceableResultController extends RIResultController {
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
             "bindValue":         "dateInsp",
             "ngChangeEventName": "valueChanged",
+        }, {
+            "id":                "acceptanceLocation",
+            "elementType":       "searchableinput",
+            "displayLabelID":    "ACCEPTANCE_LOCATION",
+            "isVisible":         true,
+            "isReadOnly":        this.fieldReadOnly,
+            "isLookupIconVisible": true,
+            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":         "locationAccept",
+            "ngChangeEventName": "valueChanged",
+            "ngClickEventName":  "openLocationCodeFindForm",
         },
         ];
     }
@@ -875,9 +917,11 @@ class TraceableResultController extends RIResultController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;
@@ -886,11 +930,14 @@ class TraceableResultController extends RIResultController {
     canCreateConfiguration ( selectedRows ) {
         let canUpdate = false;
         let canCreate = false;
-        if ( selectedRows.length > 1 ) {
-            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-        } else if ( selectedRows.length == 1 ) {
-            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
+        if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snPwadmin && this.snSetup)) {
+            return false;
+        }
+        if ( selectedRows.length >= 1 ) {
+            canCreate = ( !this.inspectionViewOnly && this.hasAllSerialsWithoutConfiguration( selectedRows ) && this.domain.riPwAdmin.allowConfigCreate === 'T'  && this.snPwadmin.allowConfigCreate === 'T' ) ? true : false;
+        }
+        if ( selectedRows.length == 1 ) {
+            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
         }
         return canCreate || canUpdate;
     }
@@ -904,14 +951,6 @@ class TraceableResultController extends RIResultController {
             createConfig = false;
         }
         return createConfig;
-    }
-
-    isConfigurationRequired () {
-        if ( this.domain.riPwAdmin.allowConfigCreate === 'T' ) {
-            return true;
-        } else {
-            return false;
-        }
     }
 
     navigateToTc ( selectedRow ) {
@@ -1218,6 +1257,7 @@ class TraceableResultController extends RIResultController {
                         }
                     }
                 }
+                self.canCreateConfig = self.canCreateConfiguration( getGridInstance(self.RITraceableResultGridContainer).getSelectedRowsData() );
             }
         } );
     }
@@ -1440,9 +1480,30 @@ class TraceableResultController extends RIResultController {
 
     printLabel () {
         this.findFormLoaded.rilabelmodal = true;
+        let serialList = this.domain.RITraceableResultData.map( entry => {
+            return {
+                "serialNumber": entry.beginningSn,
+                "dispCode":     entry.action
+            };
+        } );
         this.timeout(() => {
-            openRiLabelModal();
+            openRiLabelModal(serialList);
         }, 0);
+    }
+
+    openLocationCodeFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "RI";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal('hide');
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
+            this.domain.modifiedRiIdentRec.riRecord.locationAccept = selectedRows[0].locateCode;
+            this.valueChanged();
+        }
     }
 }
 

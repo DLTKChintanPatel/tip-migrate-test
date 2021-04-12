@@ -194,6 +194,7 @@ class SupplierQueryController extends SupplierMasterController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             self.smRowData = e.data;
             if (self.smRowData) {
                 if (gridDoubleClick(e)) {
@@ -217,6 +218,7 @@ class SupplierQueryController extends SupplierMasterController {
                         self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                     }, 360);
                 }
+            }
             }
         };
         gridConfig.onRowRemoving = (e) => {

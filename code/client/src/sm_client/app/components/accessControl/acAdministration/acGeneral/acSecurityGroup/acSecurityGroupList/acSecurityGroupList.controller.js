@@ -1,4 +1,4 @@
-// LINT_TAG 44A9662C12CB3CABFCA892F491120BDC70551790FBAC10FE3B15FF1D1A2456FB
+// LINT_TAG 774DC3A980BFD682049775693606B8C9EF3F4CDFD6F3E1C8853BC30BED2FD25E
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -85,12 +85,14 @@ class acSecurityGroupListController extends acSecurityGroupController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview");
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridSecurityGroupListContainer, self.gridSecurityGroupGenericName);

@@ -1,4 +1,4 @@
-// LINT_TAG F0682D092481677655C5728836EB3F04E2FE60424CE08DD7181DE554070D34CA
+// LINT_TAG 7F900DB0A1DE7AA93910244E0319A4EE4C162E1A74B49FEB23059615AA5F2E6E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -94,7 +94,7 @@ class OperationFindFormController extends ComponentController {
             this.findForm.appliesToTc = lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : false;
             this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
             this.findForm.appliesToMfg = lookupParams.appliesTo.indexOf("APPLIES_TO_MFG") != -1 ? true : undefined;
-        } else if (!lookupParams.unsetAll) {
+        } else if (!lookupParams.unsetAll && lookupParams.disableAllAppliesToFields != 'T') {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = false;
             this.findForm.appliesToRouting = false;
@@ -204,12 +204,14 @@ class OperationFindFormController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.operationRowData = e.data;
-            this.isOKDisabled = false;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickOperationOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.operationRowData = e.data;
+                this.isOKDisabled = false;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickOperationOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

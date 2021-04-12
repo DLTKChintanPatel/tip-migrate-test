@@ -1,9 +1,9 @@
-// LINT_TAG AF82B17B1076619876873FFF31781AB81E51A405D958E3FDDC5E22D1C1D3F4FB
+// LINT_TAG E617C1E1139146F8BA64A67AB668011D469196B02583DD3FC2BC41A88C7992DE
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class programToNcrApprovalRelationListController extends programToNcrApprovalRelationController {
     constructor(programToNcrApprovalRelationListService, dataService, $state, programtoncrapprovalrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -38,12 +38,17 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
             }
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+
         this.activate();
     }
 
     activate() {
-        if (this.domain.programCodeList) {
-            this.programCodeListGridData = this.domain.programCodeList;
+        if (this.domain.originalGridData) {
+            this.programCodeListGridData = this.domain.originalGridData;
         }
     }
 
@@ -60,35 +65,76 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedProgram == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedProgramIndex = 0;
-                self.domain.selectedProgram = (self.domain.programCodeList && self.domain.programCodeList.length > 0) ? self.domain.programCodeList[0] : {};
-                self.getProgramData(self.domain.selectedProgram, false);
-            } else {
-                // if (self.domain.programCodeList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
-                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
-                self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
-                //}
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
+            if (self.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.selectedProgram;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedProgramData = e.component.getSelectedRowsData(0)[0];
+                    if (self.selectedProgramData) {
+                        self.domain.selectedProgramIndex = 0;
+                        self.setRecord(self.selectedProgramData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.programCodeList = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.programCodeList = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.selectedProgram);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.selectedProgramIndex = 0;
+                                    self.setRecord(self.domain.programCodeList[self.domain.selectedProgramIndex]);
+                                } else {
+                                    self.domain.selectedProgramIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(e.selectedRowsData[0])];
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navigateToResultRelTab();
-                // self.getProgramData(self.domain.selectedProgram, true);
-            } else {
-                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
-                self.domain.selectedProgram = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navigateToResultRelTab();
+                    // self.getProgramData(self.domain.selectedProgram, true);
+                } else {
+                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
+                    self.domain.selectedProgram = e.data;
+                    self.updateGridRow();
+                }
             }
         };
         return gridConfig;

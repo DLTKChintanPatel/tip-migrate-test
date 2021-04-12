@@ -1,9 +1,9 @@
-// LINT_TAG 2D73178FFA968D38A8BC02A590975B704EDAE3ACCE7C742967F481A54EAF45EC
+// LINT_TAG F6910D508E6BE867010E24114C69B1086269C0A1D3755A0359765850ACD6D24B
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
     constructor(ncTaskPlanTemplateListService, dataService, $state, nctaskplantemplatedomain, $stateParams, $q, $scope, $timeout) {
@@ -43,12 +43,17 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
             self.DeleteTaskCodeUpperData = true;
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+
         this.activate();
     }
 
     activate() {
-        if (this.domain.templateNameList) {
-            this.templateNameListGridData = this.domain.templateNameList;
+        if (this.domain.originalGridData) {
+            this.templateNameListGridData = this.domain.originalGridData;
         }
     }
 
@@ -70,22 +75,11 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
             "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteTaskPlanUpperData(params).then(data => {
-            for (let i = 0; i < this.domain.templateNameList.length; i++) {
-                if (this.domain.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
-                    this.domain.templateNameList.splice(i, 1);
-                    if (i === 0) {
-                        this.domain.selectedTemplateNameIndex = 0;
-                    } else {
-                        this.domain.selectedTemplateNameIndex = i - 1;
-                    }
-                    if (this.domain.templateNameList.length > 0) {
-                        this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-                    }
-                    this.domain.disabledNavigationBar = false;
-                    this.templateNameListGridData = this.domain.templateNameList;
-                    break;
-                }
+            this.removeFromGrid();
+            if (this.domain.templateNameList.length > 0) {
+                this.setRecord(this.domain.templateNameList[this.domain.selectedTemplateNameIndex]);
             }
+            this.domain.disabledNavigationBar = false;
         });
         this.DeleteTaskCodeUpperData = false;
     }
@@ -103,34 +97,75 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
         gridConfig.editing = {
             "mode": 'row'
         };
+
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedTemplateName == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedTemplateNameIndex = 0;
-                self.domain.selectedTemplateName = (self.domain.templateNameList && self.domain.templateNameList.length > 0) ? self.domain.templateNameList[0] : {};
-                //self.getTemplateNameData(self.domain.selectedTemplateName, false);
-            } else {
-                // if (self.domain.templateNameList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.templateNameList.indexOf(self.domain.selectedTemplateName));
-                self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(self.domain.selectedTemplateName);
-                self.domain.selectedTemplateName = self.domain.templateNameList[self.domain.templateNameList.indexOf(self.domain.selectedTemplateName)];
-                //}
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
+            if (self.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+
+                let lastSelectedRow = self.domain.selectedTemplateName;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && self.objectIsEmpty(lastSelectedRow)) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedTemplateNameData = e.component.getSelectedRowsData(0)[0];
+                    if (self.selectedTemplateNameData) {
+                        self.domain.selectedTemplateNameIndex = 0;
+                        self.setRecord(self.selectedTemplateNameData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.templateNameList = self.mapSource.store()._array;
+
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.templateNameList = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.selectedTemplateName);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.selectedTemplateNameIndex = 0;
+                                    self.setRecord(self.domain.templateNameList[self.domain.selectedTemplateNameIndex]);
+                                } else {
+                                    self.domain.selectedTemplateNameIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedTemplateName = self.domain.templateNameList[self.domain.templateNameList.indexOf(e.selectedRowsData[0])];
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.getTemplateNameData(self.domain.selectedTemplateName, true);
-            } else {
-                self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
-                self.domain.selectedTemplateName = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.getTemplateNameData(self.domain.selectedTemplateName, true);
+                } else {
+                    self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
+                    self.domain.selectedTemplateName = e.data;
+                    self.updateGridRow();
+                }
             }
         };
         return gridConfig;

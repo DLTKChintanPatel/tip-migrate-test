@@ -1,4 +1,4 @@
-// LINT_TAG E4721CB4D8B7A7C0DFC8987671390C1B6E8C5CFA2EE43B033831577101C60815
+// LINT_TAG ACC3ABE5283396AA772CA827A83FF30567E442D2CAA0FEEFFA7868382189B5E4
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -684,11 +684,14 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     handleSupplierFindForm() {
-        let params = {
-            "mfgOnly": this.domain.gtType.toolMfgOnly == 'T'
-        };
-        angular.element("#supplierQuery").modal("show");
-        openSupplierFindForm(this, params);
+        this.findFormLoaded.supplierFindForm = true;
+        this.timeout(() => {
+            let params = {
+                "mfgOnly": this.domain.gtType.toolMfgOnly == 'T'
+            };
+            angular.element("#supplierQuery").modal("show");
+            openSupplierFindForm(this, params);
+        }, 0);
     }
 
     supplierFindFormGridClickOK(selectedRow) {
@@ -704,11 +707,14 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     openLocationFind() {
-        angular.element('#locationQuery').modal('show');
-        let lookupParams = {
-            "moduleType": "GT"
-        };
-        openLocationFindForm(this, lookupParams, false);
+        this.findFormLoaded.locationFindForm = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            let lookupParams = {
+                "moduleType": "GT"
+            };
+            openLocationFindForm(this, lookupParams, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(row) {
@@ -720,14 +726,17 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     openStandardRemarks() {
-        let copyToAttachmentDTO = {
-            "moduleType":    this.inspectorsRemarksSettings.moduleType,
-            "rStatus":       "A",
-            "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
-            "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
-        };
-        angular.element('#standardTextQuery').modal('show');
-        openStandardTextFindForm(this, this.userData.businessUnit, "appliesToGtResult", copyToAttachmentDTO);
+        this.findFormLoaded.standardTextFindForm = true;
+        this.timeout(() => {
+            let copyToAttachmentDTO = {
+                "moduleType":    this.inspectorsRemarksSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
+                "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
+            };
+            angular.element('#standardTextQuery').modal('show');
+            openStandardTextFindForm(this, this.userData.businessUnit, "appliesToGtResult", copyToAttachmentDTO);
+        }, 0);
     }
 
     standardTextFindFormGridClickOK(memo, attachmentGrp, attachmentGrpUpdated) {
@@ -1154,7 +1163,10 @@ class GtProcessPmResultsController extends GtResultController {
                 "isSerialized":                false,
                 "selectLinesNotSerialNumbers": true
             };
-            openLinkedNcCreationPrompt(this, params);
+            this.findFormLoaded.linkedNcCreationPrompt = true;
+            this.timeout(() => {
+                openLinkedNcCreationPrompt(this, params);
+            }, 0);
         });
     }
 
@@ -1170,25 +1182,31 @@ class GtProcessPmResultsController extends GtResultController {
     openAssetNumberFindFormModal(index) {
         let datagrid = getGridInstance(this.stdToolNumGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        angular.element('#assetNumberQuery').modal('show');
-        let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
-        };
-        openAssetNumberFindForm(this, false, gtData, null);
+        this.findFormLoaded.assetNumberFindForm = true;
+        this.timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
+            let gtData = {
+                "gtype":       this.userData.gtData.gtype,
+                "stockRoom":   this.userData.gtData.stockRoom,
+                "calStandard": true,
+                "readOnly":    false
+            };
+            openAssetNumberFindForm(this, false, gtData, null);
+        }, 0);
     }
 
     openAssetNumberFindFormModalMutiple() {
-        angular.element('#assetNumberQuery').modal('show');
-        let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
-        };
-        openAssetNumberFindForm(this, true, gtData, null);
+        this.findFormLoaded.assetNumberFindForm = true;
+        this.timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
+            let gtData = {
+                "gtype":       this.userData.gtData.gtype,
+                "stockRoom":   this.userData.gtData.stockRoom,
+                "calStandard": true,
+                "readOnly":    false
+            };
+            openAssetNumberFindForm(this, true, gtData, null);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(dataList, multiSelect) {
@@ -1353,9 +1371,12 @@ class GtProcessPmResultsController extends GtResultController {
     openMaintenanceDetails() {
         let dataGrid = getGridInstance(this.maintSchedulingContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval") {
-            openMaintenanceDetails(this, selectedRows[0]);
-        }
+        this.findFormLoaded.maintenanceDetails = true;
+        this.timeout(() => {
+            if (selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval") {
+                openMaintenanceDetails(this, selectedRows[0]);
+            }
+        }, 0);
     }
 
     maintenanceDetailCallback(newInterval) {
@@ -1443,15 +1464,15 @@ class GtProcessPmResultsController extends GtResultController {
                 "drilldownType":   type
             };
             //this.findFormLoaded.infoDrillDown = true;
-            this.timeout(() => {
-                showInfoDrilldown(this, caption, params);
-            }, 0);
+            // this.timeout(() => {
+            showInfoDrilldown(this, caption, params);
+            // }, 0);
         }
     }
 
     openAssignedToFindForm() {
-        this.findFormLoaded.reassign = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.findFormLoaded.reassigneeFindForm = true;
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPersonApprovalGroupModal(this, "GT_PROCESS");
         }, 0);
     }

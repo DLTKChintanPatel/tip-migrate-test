@@ -1,4 +1,4 @@
-// LINT_TAG D88271E57A66059BC1561A725697A3CE29055BFA817BF115A2D075185B17386
+// LINT_TAG 57E29B531D1072371E4FB197CDF7C92844EA60A86557329C8E628EC191267C92
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -86,7 +86,9 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
             $log.info('onContentReady', e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();

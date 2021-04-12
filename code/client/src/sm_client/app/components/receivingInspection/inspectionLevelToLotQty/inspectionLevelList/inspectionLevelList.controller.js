@@ -1,4 +1,4 @@
-// LINT_TAG E868DDCCEA6166D6A9C1C75EC524005C5C70968C2C8CE7B6FDBDA318F89EAC66
+// LINT_TAG E00106E6DE763A7C07DBEECBC6AAF35038C0955538A6F4879116FEB3CD7BBD21
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -7,7 +7,8 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick
+    gridDoubleClick,
+    getAllSortOptions
 } from './../../../grid/grid.controller';
 
 class InspectionLevelListController extends InspectionLevelToLotQtyController {
@@ -35,7 +36,10 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         // if(!this.$state.previousState.name.includes("app.riinspectionlevel")) {
         //     this.loadAuditTypeListGridData();
         // }
-        this.loadInspectionLevelList().then(() => this.loadData());
+        this.loadInspectionLevelList().then(() => {
+            this.domain.createMapSource();
+            this.loadData();
+        });
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "inspectionLevelList tip:logout" );
@@ -50,10 +54,6 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
                 self.springlogout();
             }
         } );
-        this.domain.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.inspectionLevelGridData.slice(),
-            "paginate": false
-        });
 
         this.scope.$on('INSPECTION_LEVEL_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -62,9 +62,6 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         this.scope.$on('UPDATED_INSPECTION_LEVEL_LIST', (event, arg) => {
             getGridInstance(this.inspectionLevelListGridContainer).refresh();
         });
-
-        this.domain.createMapSource();
-        // this.loadData();
     }
 
     loadData() {
@@ -98,7 +95,7 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
             if (this.domain.inspectionLevelGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let sortOptions = getAllSortOptions(dataGrid);
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
@@ -118,7 +115,8 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
 
                 self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._array;
 
-                if (filter || sortOptions) {
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
                     self.domain.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
@@ -129,6 +127,8 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.inspectionLevelGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
                                 }
                             } else {
                                 self.domain.firstLoad = false;
@@ -142,13 +142,15 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
             getToolBarConfig(e, self, self.inspectionLevelListGridContainer, self.inspectionLevelListGenericName, self.inspectionLevelListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riinspectionleveltolotqty.inspectionlevellotqtyrel');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riinspectionleveltolotqty.inspectionlevellotqtyrel');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

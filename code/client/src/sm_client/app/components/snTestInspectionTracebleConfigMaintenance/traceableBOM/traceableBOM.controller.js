@@ -1,4 +1,4 @@
-// LINT_TAG 9A5D2D04A24FE23C1717D355E58683367154BFF87707DB53FFBB40AD207ABE25
+// LINT_TAG 6ACC05A6C7E027D2B396F4AA653D155CA34FE47EFDEEE670532EBD52CBCE5ECD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,8 @@ class TraceableBOMController extends ComponentController {
         this.stateParams = $stateParams;
         this.location = $location;
         this.Scope = $scope;
+        this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.traceableBOMService = traceableBOMService;
         this.traceableBOMUpperHistoryGridContainer = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER;
         this.traceableBOMUpperHistoryGenericName = this.enums.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME;
@@ -165,7 +167,10 @@ class TraceableBOMController extends ComponentController {
     }
 
     openPartNumberFind() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( row ) {
@@ -204,8 +209,11 @@ class TraceableBOMController extends ComponentController {
     }
 
     openWorkOrderFind() {
-        angular.element( '#WorkOrderFind' ).modal( 'show' );
-        openWorkOrderFindForm( this, null, null );
+        this.findFormLoaded.workOrderFindForm = true;
+        this.timeout(() => {
+            angular.element( '#WorkOrderFind' ).modal( 'show' );
+            openWorkOrderFindForm( this, null, null );
+        }, 0);
     }
 
     selectWorkOrderFind ( rowData ) {
@@ -472,10 +480,13 @@ class TraceableBOMController extends ComponentController {
                         this.domain.traceableBOMUpperGridResults.push(this.domain.currentSelectedRecord);
                     }
                     if (data.lowerLevels) {
-                        this.domain.traceableBOMLowerGridData = data.lowerLevels;
+                        this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+                        this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
+                        this.domain.currentSelectedLowerRecord = null;
                     }
                     this.domain.clearFlags();
                     this.domain.lowerRelDataEdited = false;
+                    this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
         } else {
@@ -659,7 +670,9 @@ class TraceableBOMController extends ComponentController {
                     this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
                     this.domain.memoText = '';
                     this.domain.modKeyMemo = '';
+                    this.domain.lowerRelDataEdited = false;
                     this.loadUlMemoText('#ulCommentsMemo');
+                    this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
         }

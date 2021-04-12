@@ -1,4 +1,4 @@
-// LINT_TAG 4D110126E8D71F8C2E0895C17D94ACA14FC1B5EDB126C04B36CA59E9E78C8C83
+// LINT_TAG A4AD8B45FCD8D4FF16C15E630DE27B992FD097A5C2E55E141628E7DB6CC3017F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -40,17 +40,15 @@ class AuditTypeListController extends AuditProcessController {
             }
         });
 
-        
         this.loadAuditTypeList();
     }
 
     navigateToIdentificationTab(rowData, fromState) {
-        var params = { auditDTO: rowData, fromState: fromState };
+        var params = { "auditDTO": rowData, "fromState": fromState };
         $log.info('navigateToAuditIdentification', params);
         this.navigateToIdentification(params);
-        this.domain.isFromUIConfiguration = true
+        this.domain.isFromUIConfiguration = true;
     }
-
 
     activate(self) {
         super.activate();
@@ -60,21 +58,23 @@ class AuditTypeListController extends AuditProcessController {
         this.gridConfig.columnResizingMode = 'widget';
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
-            super.setHeaderInfo(e.data, this.parentScope);
-            this.navigateToIdentificationTab(e.data, this.fromState);
-        }
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                super.setHeaderInfo(e.data, this.parentScope);
+                this.navigateToIdentificationTab(e.data, this.fromState);
+            }
+        };
         let superOnContentReady = this.gridConfig.onContentReady;
-        this.gridConfig.onContentReady = (e) => {   
+        this.gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.gridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
             }
-        }
-        this.gridConfig.selectedRowKeys = [1];
+        };
+        this.gridConfig.selectedRowKeys = [ 1 ];
     }
 
     loadAuditTypeList() {
@@ -82,7 +82,7 @@ class AuditTypeListController extends AuditProcessController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 }
                 this.auditTypeListGridData = data.amTypes;
                 $log.info('RESULTS: ', this.auditTypeListGridData);

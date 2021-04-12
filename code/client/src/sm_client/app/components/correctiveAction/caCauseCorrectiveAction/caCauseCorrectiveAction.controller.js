@@ -1,4 +1,4 @@
-// LINT_TAG 2FF779FD472966FEB45D35BFC90007682EEE7A067F0E1DE93EB941AE83A9CBEC
+// LINT_TAG DAD19886A89289601C04BB86E643FF231A4D1B49FEFE551031073266106A64B2
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -50,9 +50,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
+            // this.caTypeOrig = angular.copy(this.caType);
 
             $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                // this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                // this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
             });
 
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
@@ -341,7 +347,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
         this.causeAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -476,7 +482,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":             "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -492,7 +498,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":             "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -509,7 +515,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -524,7 +530,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "actionDueDate",
@@ -540,7 +546,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ACTION_DUE"
+                "helpdoc_key":             "ACTION_DUE"
             },
             {
                 "id":                      "causeCode",
@@ -563,7 +569,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "drawRedBorder":           false,
-                "helpdoc_key": "CAUSE_CODE"
+                "helpdoc_key":             "CAUSE_CODE"
             },
             {
                 "id":                      "correctCode",
@@ -586,7 +592,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "drawRedBorder":           false,
-                "helpdoc_key": "CORRECTIVE_ACTION_CODE"
+                "helpdoc_key":             "CORRECTIVE_ACTION_CODE"
             },
             {
                 "id":                      "costOfQuality",
@@ -602,14 +608,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COST_OF_QUALITY"
+                "helpdoc_key":             "COST_OF_QUALITY"
             },
             {
                 "id":                      "preventiveAction",
                 "elementType":             "checkbox",
                 "displayLabelID":          "PREVENTIVE_ACTION",
                 "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "preventiveAction",
                 "ngChangeEventName":       "dataModified",
@@ -618,14 +624,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PREVENTATIVE_ACTION"
+                "helpdoc_key":             "PREVENTATIVE_ACTION"
             },
             {
                 "id":                      "correctiveAction",
                 "elementType":             "checkbox",
                 "displayLabelID":          "CORRECTIVE_ACTION",
                 "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "correctiveAction",
                 "ngChangeEventName":       "dataModified",
@@ -634,7 +640,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CORRECTIVE_ACTION"
+                "helpdoc_key":             "CORRECTIVE_ACTION"
             },
             {
                 "id":                      "detailTaskPlanReq",
@@ -650,7 +656,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
+                "helpdoc_key":             "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
             },
 
         ];
@@ -670,7 +676,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SUB_TIER_SUPPLIER"
+                "helpdoc_key":             "SUB_TIER_SUPPLIER"
             }
 
         ];
@@ -726,13 +732,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveCauseAttachments",
                 "ngChangeEventName":       "updateCauseDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ROOT_CAUSE_TEXT_BUTTON"
+                "helpdoc_key":             "ROOT_CAUSE_TEXT_BUTTON"
             },
 
         ];
@@ -751,13 +757,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveCorrectiveActionAttachments",
                 "ngChangeEventName":       "updateCorrectiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
+                "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
             },
 
         ];
@@ -776,13 +782,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "savePreventiveActionAttachments",
                 "ngChangeEventName":       "updatePreventiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PREVENTATIVE_ACTION_DESCRIPTION"
+                "helpdoc_key":             "PREVENTATIVE_ACTION_DESCRIPTION"
             },
 
         ];
@@ -813,7 +819,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "rcaPerformedBy",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRCAPerformedBy",
+                "drilldownClickEventName": "drilldownRcaPerformedBy",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -930,24 +936,30 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownRcaPerformedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownPcaPerformedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     loadCaData () {
@@ -1068,6 +1080,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
+        if (this.isFromCaUIConfig) {
+            this.lookUpUIElementById["rcaDefined"].isReadOnly = true;
+            this.lookUpUIElementById["humanFactorContribution"].isReadOnly = true;
+            this.lookUpUIElementById["pcaDefined"].isReadOnly = true;
+            this.lookUpUIElementById["correctiveAction"].isReadOnly = true;
+            this.lookUpUIElementById["preventiveAction"].isReadOnly = true;
+        }
         setTimeout(() =>{
             $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
             $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
@@ -2151,7 +2170,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.$state.go(this.goingToStateWithoutSaving, {});
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
-            this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            if (this.caRecord) {
+                this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            }
         }
     }
 
@@ -2162,13 +2183,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Warn user if leaving without saving
-                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                    if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
+                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         angular.element('#warnOnUnSavedData').modal('show');
                         break;
+                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
+                        this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
+                        this.caTypeDomain.clearFlags();
                     }
                 }
                 super.cleanup();
@@ -2216,10 +2241,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     openZoomMemoForm ( element ) {
-        $log.info( 'this.openZoomMemoForm' );
-        this.zoomElement = element;
-        angular.element( "#zoomMemo" ).modal( "show" );
-        openZoomMemoForm( this );
+        if (this.caRecord) {
+            $log.info( 'this.openZoomMemoForm' );
+            this.zoomElement = element;
+            angular.element( "#zoomMemo" ).modal( "show" );
+            openZoomMemoForm( this );
+        }
     }
 
     displayErrorMessage ( message ) {
@@ -2260,7 +2287,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     shouldDisableRootCauseTextButton() {
         //root cause text button should not be editable when caStatus is passed WCA state
-        return !(this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA');
+        return !this.caRecord || !(this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA');
     }
 
     getEditorConfigContent() {

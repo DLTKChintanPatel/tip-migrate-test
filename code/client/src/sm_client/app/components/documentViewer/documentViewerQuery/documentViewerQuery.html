@@ -42,23 +42,23 @@
                 <div class="has-feedback">
                     <label for="author">{{vm.vari[0].AUTHOR}}</label>
                     <input class="form-control   input-sm" ng-model="vm.dataObject.author"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>    
+                </div>
                 <div class="has-feedback">
                     <label for="owner">{{vm.vari[0].OWNER}}</label>
                     <input class="form-control   input-sm" ng-model="vm.dataObject.owner"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>    
+                </div>
                 <label for="dateCreatedFrom">{{vm.vari[0].DATE_CREATED_FROM}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedFrom" >
+                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedFrom" >
                 <label for="dateCreatedTo">{{vm.vari[0].DATE_CREATED_TO_FULL}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedTo" >
+                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedTo" >
                 <label for="dateReleasedFrom">{{vm.vari[0].DATE_RELEASED_FROM}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedFrom" >
+                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedFrom" >
                 <label for="dateReleasedTo">{{vm.vari[0].DATE_RELEASED_TO}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedTo" >
+                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedTo" >
                 <label for="docReviewDateFrom">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE_FROM}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateFrom" >
+                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateFrom" >
                 <label for="docReviewDateTo">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE_TO}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateTo" >
+                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateTo" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="has-feedback">
@@ -118,7 +118,7 @@
                 <input class="form-control   input-sm" ng-model="vm.dataObject.siteCode" capitalize="true">
                 <div style="margin: 0.8em 0em 0.5em 0em">
                     <label style="font-size:1.3em;">{{vm.vari[0].SHOW_PARENTS}}</label>
-                    <hr class="sqm-hr"> 
+                    <hr class="sqm-hr">
                 </div>
                 <!-- <div style="margin-top: 10px;">
                     <div id="showWhereUsed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.dataObject.showWhereUsed"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_WHERE_USED}}</label>
@@ -129,7 +129,7 @@
                 <div style="margin-top: 10px;">
                     <div id="isOwnedByparent" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.dataObject.isOwnedByparent"></div><label style="margin-left:5px;">{{vm.vari[0].OWNED_BY_PARENT}}</label>
                 </div>
-                
+
             </div>
         </div>
     </div>

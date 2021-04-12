@@ -1,4 +1,4 @@
-// LINT_TAG 5350025F1D225F8A0BED2DC9FC3B890BC3279505DB7259B46B90D057B3D6AFFC
+// LINT_TAG 8D75502DF9CE6220BD9651BC527910D0AECCA6DC7E5421C17F0AE031E33B3F7B
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -160,7 +160,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 },
                             });
@@ -212,9 +212,38 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
+                } else if (col.dataField === 'critCodeOrder') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.critCodeOrder,
+                                "maxLength":      9,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
+                            });
+                    };
                 }
             });
         };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if (!e.row) {
+                return;
+            }
+
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.maxLength = 10;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
+                };
+            }
+        };
+
         gridConfig.onEditingStart = (row) => {
             if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
                 row.cancel = true;
@@ -327,7 +356,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
     saveOperationToCommonCrit(row) {
         let params = {
             "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
-            "criteriaCode":        row.criteriaCode,
+            "criteriaCode":        row.criteriaCode.toUpperCase(),
             "critCodeOrder":       row.critCodeOrder ? row.critCodeOrder : null,
             "warehouse":           row.warehouse ? row.warehouse : null,
             "businessUnit":        row.businessUnit,

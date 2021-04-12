@@ -1,4 +1,4 @@
-// LINT_TAG 4E7C9A7EB5BDBE56F742493E749F4F50A2247762AE49FB0AE288A17038DA3948
+// LINT_TAG F46804D09E66BDEC9BA4E794C1EB56F14CBD3110CAD8FFE6509B2BDC322E56DF
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -42,8 +42,7 @@ class ApqTypeListController extends ApqTypeController {
                 } else {
                     if (data.apqTypeList) {
                         let dateModifiedData = data.apqTypeList.map(row => {
-                            this.convertDataForUi(row);
-                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                            this.prepareDataForUi(row);
                             return row;
                         });
                         this.domain.apqTypeGridOriginalData = angular.copy(dateModifiedData);
@@ -116,12 +115,14 @@ class ApqTypeListController extends ApqTypeController {
             getToolBarConfig(e, self, self.apqTypeListGridContainer, self.apqTypeListGenericName, self.apqTypeListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                self.$state.go('app.apqtype.apqtypeactivation');
-            } else {
-                self.setRecord(e.data);
-                self.domain.currentRecordIndex = self.domain.apqTypeGridResults.indexOf(e.data);
-                self.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.$state.go('app.apqtype.apqtypeactivation');
+                } else {
+                    self.setRecord(e.data);
+                    self.domain.currentRecordIndex = self.domain.apqTypeGridResults.indexOf(e.data);
+                    self.changeSelectedRow();
+                }
             }
         };
         return gridConfig;

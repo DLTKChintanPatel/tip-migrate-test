@@ -1,4 +1,4 @@
-// LINT_TAG 522B54839531F31803D2E3934949F3EB6150151F7C1A1C69B489B46ECF3620DE
+// LINT_TAG C2C212C3A6D587ACDA6B57690DABF3A7566900DD6149387BF15B522D4D4BEFF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,7 +16,7 @@ import dmtemplatefindform from '../common/dmDocumentFindForm/dmDocumentFindForm'
 
 let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', dmtemplatefindform.name ] );
 
-attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService ) {
+attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $scope, $http, $filter, $uibModal, $timeout, restService, $log, $q, dataService ) {
     var API_BASE_URL = restService.getUrl();
     let rootScope = $rootScope;
     var thisScope = $scope;
@@ -144,6 +144,36 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         return $uibModal.open( {
             "animation":   true,
             "templateUrl": 'modalInputMessage.html',
+            "controller":  modalController,
+            "size":        'sm',
+            "backdrop":    'static'
+        });
+    };
+
+    let showNumericModal = function ( modalSettings ) {
+        let modalController = function ( thisScope_, $uibModalInstance ) {
+            thisScope_.modalHeader = modalSettings.modalHeader;
+            thisScope_.modalMessage = modalSettings.modalMessage;
+            thisScope_.canShowCancel = modalSettings.canShowCancel;
+            thisScope_.modalOkText = modalSettings.modalOkText;
+            thisScope_.modalCancelText = modalSettings.modalCancelText;
+            thisScope_.modalValidate = modalSettings.modalValidate;
+            thisScope_.modalInput = modalSettings.modalInitial;
+
+            thisScope_.ok = function () {
+                $uibModalInstance.close(thisScope_.modalInput);
+            };
+
+            thisScope_.cancel = function () {
+                $uibModalInstance.dismiss( 'cancel' );
+            };
+        };
+
+        modalController.$inject = [ '$scope', '$uibModalInstance' ];
+
+        return $uibModal.open( {
+            "animation":   true,
+            "templateUrl": 'modalNumericMessage.html',
             "controller":  modalController,
             "size":        'sm',
             "backdrop":    'static'
@@ -856,12 +886,20 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             let downloadFile = function () {
                 var url = API_BASE_URL + "downloadAttachment";
 
+                if (aFile.page != null) {
+                    url = url + `#page=${aFile.page}`;
+                }
+
                 thisScope.settings.viewingDoc = true;
 
                 var form = document.createElement("form");
                 form.method = "POST";
                 form.action = url;
                 form.encoding = "application/x-www-form-urlencoded";
+
+                if (aFile.page != null) {
+                    form.target = "_blank";
+                }
 
                 var hiddenField = document.createElement("input");
                 hiddenField.setAttribute("type", "hidden");
@@ -907,6 +945,14 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 hiddenField.setAttribute("name", "dmsnBusinessUnit");
                 hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
                 form.appendChild(hiddenField);
+
+                if (aFile.page != null) {
+                    hiddenField = document.createElement("input");
+                    hiddenField.setAttribute("type", "hidden");
+                    hiddenField.setAttribute("name", "page");
+                    hiddenField.setAttribute("value", aFile.page);
+                    form.appendChild(hiddenField);
+                }
 
                 document.body.appendChild(form);
                 form.submit();
@@ -966,6 +1012,18 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 }, () => {
                     return;
                 });
+            } else if (aFile.dmsn && aFile.latestDmStatus != 'REL') {
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
+                modalSettings.modalMessage = thisScope.vari[0].DM_DOCUMENT_NOT_RELEASED_WARN.replace('%1%', `${aFile.dmsn}`);
+                modalSettings.canShowCancel = true;
+                modalSettings.modalOkText = thisScope.vari[0].YES;
+                modalSettings.modalCancelText = thisScope.vari[0].NO;
+                showModal(modalSettings).result.then(function () {
+                    doDownloadFile();
+                }, () => {
+                    return;
+                });
             } else {
                 doDownloadFile();
             }
@@ -1007,6 +1065,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                         let attachmentExtra = angular.copy(attachment);
                                         attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
                                         attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
+                                        attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
                                         attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
                                         attachmentExtra.filenameShort = attachment.filename;
                                         return [ attachmentExtra ];
@@ -1038,43 +1097,83 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
+    thisScope.actuallySelectDmDocument = function (row, page) {
+        let params = {
+            "businessUnit":     thisScope.settings.businessUnit,
+            "dmsnBusinessUnit": row.businessUnit,
+            "loginId":          dataService.getUser().getUserData().loginId,
+            "moduleType":       thisScope.settings.moduleType,
+            "dmsn":             row.dmsn,
+            "docRev":           (thisScope.settings.excludeDocRev ? null : row.docRev),
+            "filename":         row.filename,
+            "attachmentGrp":    thisScope.settings.attachmentGrp,
+            "reuseAttachGrp":   thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false,
+            "dmTemplate":       thisScope.linkingDmTemplate,
+            "page":             page
+        };
+        if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
+            let modalSettings = getDefaultModalSettings();
+            modalSettings.modalHeader = `${thisScope.vari[0].WARNING}:`;
+            modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED;
+            modalSettings.canShowCancel = true;
+            modalSettings.modalOkText = thisScope.vari[0].YES;
+            modalSettings.modalCancelText = thisScope.vari[0].NO;
+
+            let modalInstance = showModal( modalSettings );
+
+            modalInstance.result.then( function () {
+                params.proprietary = "T";
+                thisScope.applyDm(params);
+            }, function () {
+                params.proprietary = "F";
+                thisScope.applyDm(params);
+            });
+        } else {
+            params.proprietary = "F";
+            thisScope.applyDm(params);
+        }
+    };
+
     thisScope.selectDmDocumentFind = function ( row ) {
         $log.info('selectDmDocumentFind', row);
         if ( row ) {
-            let params = {
-                "businessUnit":     thisScope.settings.businessUnit,
-                "dmsnBusinessUnit": row.businessUnit,
-                "loginId":          dataService.getUser().getUserData().loginId,
-                "moduleType":       thisScope.settings.moduleType,
-                "dmsn":             row.dmsn,
-                "docRev":           (thisScope.settings.excludeDocRev ? null : row.docRev),
-                "filename":         row.filename,
-                "attachmentGrp":    thisScope.settings.attachmentGrp,
-                "reuseAttachGrp":   thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false,
-                "dmTemplate":       thisScope.linkingDmTemplate
-            };
-            if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
-                let modalSettings = getDefaultModalSettings();
-                modalSettings.modalHeader = `${thisScope.vari[0].WARNING}:`;
-                modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED;
-                modalSettings.canShowCancel = true;
-                modalSettings.modalOkText = thisScope.vari[0].YES;
-                modalSettings.modalCancelText = thisScope.vari[0].NO;
-
-                let modalInstance = showModal( modalSettings );
-
-                modalInstance.result.then( function () {
-                    params.proprietary = "T";
-                    thisScope.applyDm(params);
-                }, function () {
-                    params.proprietary = "F";
-                    thisScope.applyDm(params);
+            let filenameSplit = row.filename.split(".");
+            let fileExtension = filenameSplit[filenameSplit.length - 1].toLowerCase();
+            let promise;
+            if (fileExtension == 'pdf' && thisScope.settings.requirePagesForPdfFiles) {
+                thisScope.getPage().then(page => {
+                    if (page) {
+                        thisScope.actuallySelectDmDocument(row, page);
+                    }
                 });
             } else {
-                params.proprietary = "F";
-                thisScope.applyDm(params);
+                thisScope.actuallySelectDmDocument(row, null);
             }
         }
+    };
+
+    thisScope.getPage = function () {
+        thisScope.closeMaintenanceMenu();
+        let modalSettings = getDefaultModalSettings();
+        modalSettings.modalHeader = thisScope.vari[0].OPEN_AT_PAGE;
+        modalSettings.modalMessage = thisScope.vari[0].OPEN_AT_PAGE_NO;
+        modalSettings.canShowCancel = true;
+        modalSettings.modalOkText = thisScope.vari[0].OK;
+        modalSettings.modalCancelText = thisScope.vari[0].CANCEL;
+        modalSettings.modalValidate = function (value) {
+            if (value >= 1) {
+                return Math.floor(value) == value;
+            } else {
+                return false;
+            }
+        };
+        modalSettings.modalInitial = 1;
+        let modalInstance = showNumericModal(modalSettings);
+        return modalInstance.result.then(function (value) {
+            return value;
+        }, function () {
+            return null;
+        });
     };
 
     thisScope.applyDm = function( params ) {
@@ -1096,6 +1195,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 }
                 attachmentUploadDTO.businessUnit = params.businessUnit;
                 attachmentUploadDTO.docViewed = "F";
+                attachmentUploadDTO.page = params.page;
                 attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
                 if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
                     thisScope.attachments = $filter( 'filter' )( thisScope.attachments,

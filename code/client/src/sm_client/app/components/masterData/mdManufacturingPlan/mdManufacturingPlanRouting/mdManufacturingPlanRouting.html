@@ -154,21 +154,34 @@
 <!-- Route step select modal -->
 <div class="modal" id="selectRouteStepsGrid" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
+        <div class="modal-content" style="min-width: 750px;">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].SELECT_ROUTING_STEPS}}</h5>
+            </div>
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-left">
+                            <h5 class="text-center">{{vm.vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
+                        </div>
+                        <div class="pull-right">
+                            <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.saveTempCopySteps()">{{vm.vari[0].SAVE}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.cancelTempCopySteps()">{{vm.vari[0].CANCEL}}</button>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="modal-body">
                 <tipgrid
                     gridcontainer="vm.selectRouteStepsGridContainer"
                     gridconfig="vm.selectRouteStepsGridConfig"
                     results="vm.selectRouteStepsGridData"
-                    gridcanedit="false">
+                    gridcanedit="true">
                 </tipgrid>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.continueCopyRoute()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled = "vm.enableEditOption">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.continueCopyRoute()" ng-disabled = "vm.enableEditOption">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

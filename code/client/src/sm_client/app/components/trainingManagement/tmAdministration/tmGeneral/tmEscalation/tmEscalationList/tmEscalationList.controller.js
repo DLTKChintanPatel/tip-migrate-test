@@ -1,7 +1,7 @@
-// LINT_TAG A921B858F649899A9E448FA374DF6B284DD99D8EED5423DE7B3DA427D44E1AB8
+// LINT_TAG 7E274C5650BF7355A35BB3F5F893B2F229DEB6F3024EB38F06BD7DAB254438ED
 'use strict';
 import $log from 'hlog';
-import TmEscalationController from '../tmEscalation.controller'
+import TmEscalationController from '../tmEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class TmEscalationListController extends TmEscalationController {
     constructor(tmEscalationListService, dataService, $state, tmEscalationDomain, $stateParams, $q, $scope, $location, $timeout, tmEscalationService, messageDialogBoxService) {
-        super("tmEscalationList", tmEscalationService, dataService, $state, tmEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("tmEscalationList", tmEscalationService, dataService, $state, tmEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.tmEscalationListService = tmEscalationListService;
@@ -44,14 +44,14 @@ class TmEscalationListController extends TmEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class TmEscalationListController extends TmEscalationController {
                     e.component.selectRowsByIndexes(0);
                     self.tmEscalationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tmEscalationRowData) {
-                        this.domain.currentSelectedRecord = self.tmEscalationRowData
+                        this.domain.currentSelectedRecord = self.tmEscalationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -104,13 +104,15 @@ class TmEscalationListController extends TmEscalationController {
             getToolBarConfig(e, self, self.tmEscalationGridContainer, self.tmEscalationGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.tmescalation.tmescalationformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.tmescalation.tmescalationformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

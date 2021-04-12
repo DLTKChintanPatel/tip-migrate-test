@@ -1,4 +1,4 @@
-// LINT_TAG F434594E0DC8CD915332D157483BAE0CC55616FD1C0B4FF343B0875861104654
+// LINT_TAG 6DE811B19720133ED6682A2937091E9028B3C083E8B11902F362D4C379BF0720
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -33,6 +33,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
 
         $scope.$on('ROUTING_CHANGED', function (event, arg) {
             self.gRouteCode = self.domain.routingData.gRouteCode;
+            self.domain.routeCodeDataLoaded = true;
         });
 
         $scope.$on( 'ROUTING_SAVE', function ( ) {
@@ -123,8 +124,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     }
                 } else {
                     if (data.data.routeCode) {
-                        this.domain.currentSelectedRecord.routeCode = data.data.routeCode.routeCode;
-                        this.domain.currentSelectedRecord.routeNumber = data.data.routeCode.routeNumber;
+                        this.populateRouteFieldsOfCurrentSelectedPlan(data.data.routeCode);
                     }
                     this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.domain.routingData.operationSteps = data.data.operationSteps;
@@ -162,7 +162,13 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
 
                     this.domain.routingData = data.data;
+                    //There are few cases where the application wants to access gRouteCode property from
+                    // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
+                    this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.gRouteCode = data.data.routeCode;
+                    if (this.gRouteCode) {
+                        this.populateRouteFieldsOfCurrentSelectedPlan(this.gRouteCode);
+                    }
                     this.domain.newRouteRecord = false;
                     this.domain.routeRecordEdited = false;
                 }

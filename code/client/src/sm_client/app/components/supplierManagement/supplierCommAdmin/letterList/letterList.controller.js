@@ -1,9 +1,9 @@
-// LINT_TAG 8927B7F4831D251EC125978186F5D5A08DC889F0DEC91C5F2E49E26C339402DB
+// LINT_TAG 48FDF4577FE058871297E38788E53EC0B1D1A22E5DE310CC9FB9F38C85FF9262
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance } from '../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../grid/grid.controller';
 
 class LetterListController extends SupplierCommAdminController {
     constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -16,6 +16,7 @@ class LetterListController extends SupplierCommAdminController {
         $log.info('letterListService', letterListService);
 
         this.gridContainer = 'gridContainer';
+        this.smLetterTypeGenericName = this.enums.SM_LETTER_TYPE_GENERIC_NAME;
         let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
@@ -48,8 +49,9 @@ class LetterListController extends SupplierCommAdminController {
             superOnContentReady(e);
             var dataGrid = getGridInstance(this.gridContainer);
             if (this.letterListService.letterSetupData) {
-                if (this.letterListService.letterSetupData.length > 0) {
-                    e.component.selectRowsByIndexes(0);
+                let firstDataRowIndex = e.component.getVisibleRows().findIndex(item => item.rowType == "data");
+                if (this.letterListService.letterSetupData.length > 0 && firstDataRowIndex > -1) {
+                    e.component.selectRowsByIndexes(firstDataRowIndex);
                     this.letterListService.commAdminData = e.component.getSelectedRowsData(0)[0];
                     this.getLetterSetupDetails(this.letterListService.commAdminData);
                     this.letterListService.isLetterReadOnly = !(this.letterListService.commAdminData.businessUnit == this.userData.businessUnit);
@@ -65,12 +67,18 @@ class LetterListController extends SupplierCommAdminController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            var dataGrid = getGridInstance(this.gridContainer);
-            this.letterListService.commAdminData = e.data;
-            this.getLetterSetupDetails(this.letterListService.commAdminData);
-            this.letterListService.isLetterReadOnly = !(this.letterListService.commAdminData.businessUnit == this.userData.businessUnit);
-            this.letterListService.origIsLetterReadOnly = this.letterListService.isLetterReadOnly;
-            this.navigateToHeader();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                var dataGrid = getGridInstance(this.gridContainer);
+                this.letterListService.commAdminData = e.data;
+                this.getLetterSetupDetails(this.letterListService.commAdminData);
+                this.letterListService.isLetterReadOnly = !(this.letterListService.commAdminData.businessUnit == this.userData.businessUnit);
+                this.letterListService.origIsLetterReadOnly = this.letterListService.isLetterReadOnly;
+                this.navigateToHeader();
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.smLetterTypeGenericName );
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.gridContainer, this.smLetterTypeGenericName, this.gridConfigList, this.vari[0]);
         };
         return gridConfig;
     }

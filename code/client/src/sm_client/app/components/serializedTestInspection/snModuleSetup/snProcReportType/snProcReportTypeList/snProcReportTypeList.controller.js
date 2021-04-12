@@ -1,4 +1,4 @@
-// LINT_TAG C25A6A02F6DD426F5C4C72AD75B28A9E4B12314633D8A8C727E94F8BEE3BBBE5
+// LINT_TAG AAFB5C7DF9657E0F2597D539EE02E0BE60FAD81177D98F986DE7F7A6A1C932F3
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class SnProcReportTypeListController extends SnProcReportTypeController {
     constructor(snProcReportTypeListService, dataService, $state, snprocreporttypedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('snProcReportTypeList', dataService, snprocreporttypedomain,snProcReportTypeListService, $state, $stateParams, $q, $scope, $timeout);
+        super('snProcReportTypeList', dataService, snprocreporttypedomain, snProcReportTypeListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location =  $location;
@@ -17,20 +17,22 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         this.snProcReportTypeListService = snProcReportTypeListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         this.snProcReportTypeListGridContainer = this.enums.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.snProcReportTypeListGenericName = this.enums.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME;
-        this.snProcReportTypeList = []
+        this.snProcReportTypeList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
         this.multipleSelection = false;
+        this.filter = null;
+        this.sortOptions = null;
 
         var self = this;
 
@@ -57,50 +59,46 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-         this.domain.setCurrentGridResults(this.domain.snProcReportTypeGridData);
+        this.domain.setCurrentGridResults(this.domain.snProcReportTypeGridData);
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        if(this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 && this.$state.previousState.name.includes("snprocreporttype")){
-            this.snProcReportTypeList = this.domain.snProcReportTypeGridData? this.domain.snProcReportTypeGridData: [];
+    loadListData() {
+        if (this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 && this.$state.previousState.name.includes("snprocreporttype")) {
+            this.snProcReportTypeList = this.domain.snProcReportTypeGridData ? this.domain.snProcReportTypeGridData : [];
             this.resetGridSettings();
-        }
-        else{
+        } else {
             this.snProcReportTypeListService.getSnProcReportTypeList().then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#snParamsHistListWarningModal").modal("show");
-                }
-                else{
+                } else {
                     this.domain.snProcReportTypeGridData = data.reportTypeList || [];
                     this.snProcReportTypeList = this.domain.snProcReportTypeGridData;
                     this.resetGridSettings();
                 }
-            })
+            });
             this.domain.saveDataDisable = true;
         }
     }
 
-    resetGridSettings(){
+    resetGridSettings() {
         this.pivotGridConfig = updatePivotGridConfig( this.snProcReportTypeList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.snProcReportTypeList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
     }
@@ -110,7 +108,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         gridConfig.columns = this.snProcReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -131,49 +129,51 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
-            if ( this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.snProcReportTypeListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.snProcReportTypeRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.snProcReportTypeRowData );
-                    this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf( self.snProcReportTypeRowData );
-                    // self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if (this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    if (self.mapSource) {
+                        self.mapSource.filter(self.filter ? self.filter : null);
+                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
+                        let self_ = self;
+                        if (newFilter || newSortOptions) {
+                            self.mapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self_.domain.setCurrentGridResults(items);
+                                    if (!self_.firstLoad) {
+                                        self_.domain.currentSnProcReportTypeRecordIndex = 0;
+                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentSnProcReportTypeRecordIndex]), this.parentScope, false);
+                                        self_.changeSelectedRow();
+                                        self_.domain.createNewDisable = true;
+                                    }
+                                });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentSnProcReportTypeRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
+                        }
+                    }
                 }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
-
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
-
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
+                    this.firstLoad = false;
+                    var lastSelectedRow = self.domain.getSelectedListRow();
+                    var keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && lastSelectedRow == null ) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.snProcReportTypeRowData = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.setSelectedListRow( self.snProcReportTypeRowData );
+                        this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf( self.snProcReportTypeRowData );
+                        // self.updateHeaderInfo(self.critRowData);
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
+                    }
                 }
 
                 // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
@@ -182,7 +182,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
 
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
             }
         };
@@ -191,16 +191,16 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToDetailPage();
                 } else {
                     this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex];
                     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow()
+                    this.changeSelectedRow();
                 }
-            
-
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -234,11 +234,10 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.snprocreporttype.snprocreporttypegeneral' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.snprocreporttype.snprocreporttypegeneral' );
     }
-  
 }
 
 export default SnProcReportTypeListController;

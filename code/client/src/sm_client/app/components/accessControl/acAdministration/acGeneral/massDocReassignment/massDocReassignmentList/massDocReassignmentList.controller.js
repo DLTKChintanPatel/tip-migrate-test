@@ -1,4 +1,4 @@
-// LINT_TAG D2782DA5E3BDB3721D8631431D201A691BF863A62DADBB7BB2B7B4A3FB62C0D6
+// LINT_TAG A0FDE1688CAE8DD7B5584ED8C9E13E11DB68257FAB932845987B4085FB2B5C07
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
@@ -65,7 +65,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
     }
 
     loadListData() {
-        this.massDocReassignmentList = this.domain.massDocReassignmentGridData ? this.domain.massDocReassignmentGridData: [];
+        this.massDocReassignmentList = this.domain.massDocReassignmentGridData ? this.domain.massDocReassignmentGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.massDocReassignmentList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
@@ -166,13 +166,15 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

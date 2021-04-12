@@ -1,4 +1,4 @@
-// LINT_TAG 5064FD09485D0123339219718F740A8B80B7D2EE5152A99187BE482B2F6E2BBC
+// LINT_TAG C91336E41B3FBBBF173CEF406B5232CF465BB369C542146B0697779955BB9AFD
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -14,11 +14,13 @@ class GTMasterGridViewController extends GTMasterController {
         super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtMasterGridViewService = gtMasterGridViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtmasterdomain;
+        this.findFormLoaded = {};
         this.getGtType();
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
@@ -230,29 +232,31 @@ class GTMasterGridViewController extends GTMasterController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-                self.navToListTab();
-            } else {
-                // let params={
-                //     toolNum:e.data.toolNum,
-                //     businessUnit: this.userData.businessUnit
-                // };
-                // this.getgtMasterRevisiomHistory(params)
-                // .then(data=>{
-                //     if(data.message){
-                //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                //         angular.element('#warningMessGTMasterQuery').modal('show');
-                //     }
-                //     else{
-                //         this.domain.RevisionHistoryData = data.gtMasterHistList;
-                //         this.domain.currentRecordIndex = null;
-                //         this.domain.currentSelectedRecord = null;
-                //         //this.navToListTab();
-                //     }
-                // })
-                self.domain.currentSelectedRecord = e.data;
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+                    self.navToListTab();
+                } else {
+                    // let params={
+                    //     toolNum:e.data.toolNum,
+                    //     businessUnit: this.userData.businessUnit
+                    // };
+                    // this.getgtMasterRevisiomHistory(params)
+                    // .then(data=>{
+                    //     if(data.message){
+                    //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    //         angular.element('#warningMessGTMasterQuery').modal('show');
+                    //     }
+                    //     else{
+                    //         this.domain.RevisionHistoryData = data.gtMasterHistList;
+                    //         this.domain.currentRecordIndex = null;
+                    //         this.domain.currentSelectedRecord = null;
+                    //         //this.navToListTab();
+                    //     }
+                    // })
+                    self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -904,8 +908,11 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openContractFind () {
-        openContractFindForm( this);
-        angular.element( '#contractQuery' ).modal( 'show' );
+        this.findFormLoaded.contractFindForm = true;
+        this.timeout(() => {
+            openContractFindForm( this);
+            angular.element( '#contractQuery' ).modal( 'show' );
+        }, 0);
     }
 
     contractFindFormGridClickOK ( rowData ) {
@@ -914,8 +921,11 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openCustomerFindForm () {
-        angular.element( '#customerQuery' ).modal( 'show' );
-        openCustomerFindForm( this );
+        this.findFormLoaded.customerFindForm = true;
+        this.timeout(() => {
+            angular.element( '#customerQuery' ).modal( 'show' );
+            openCustomerFindForm( this );
+        }, 0);
     }
 
     customerFindFormGridClickOK ( selectedRow ) {
@@ -924,7 +934,10 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openPartNumberFindForm() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -933,8 +946,11 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openAssetFamilyFindForm () {
-        angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        openAssetFamilyFindForm(this);
+        this.findFormLoaded.assetFamilyFindForm = true;
+        this.timeout(() => {
+            angular.element( '#assetFamilyQuery' ).modal( 'show' );
+            openAssetFamilyFindForm(this);
+        }, 0);
     }
 
     assetFamilyFindFormGridClickOK(selectedRow) {

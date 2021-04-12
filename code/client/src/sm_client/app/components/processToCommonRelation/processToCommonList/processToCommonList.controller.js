@@ -1,4 +1,4 @@
-// LINT_TAG B38B33DFBD71D95A6332826B6FCEA8C96FC1FF82F78E60002C7D8E17862068D5
+// LINT_TAG 4F0DA5A64C015E52C728B9BB5FACEC9DCFAB4441368659C71C86C1726BFCFE71
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -122,11 +122,13 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                this.$state.go( "app.processtocommonrelation.processtocommoncriteria" );
-            } else {
-                this.domain.currentSelectedProcessRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentProcessToCommonGridResults.indexOf( e.data );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go( "app.processtocommonrelation.processtocommoncriteria" );
+                } else {
+                    this.domain.currentSelectedProcessRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentProcessToCommonGridResults.indexOf( e.data );
+                }
             }
         };
         return gridConfig;
@@ -142,7 +144,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         if (rowIndex >= 0) {
             let scrollable = dataGrid.getScrollable();
             let selectedRowElements = dataGrid.getCellElement(rowIndex, 0);
-            if(selectedRowElements) {
+            if (selectedRowElements) {
                 setTimeout(() => {
                     scrollable.scrollToElement(selectedRowElements.parent());
                 }, 0);

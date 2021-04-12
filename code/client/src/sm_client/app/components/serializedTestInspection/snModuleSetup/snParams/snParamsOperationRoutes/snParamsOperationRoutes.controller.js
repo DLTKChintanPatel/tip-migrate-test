@@ -1,4 +1,4 @@
-// LINT_TAG F5AD599041A9617A62C3D5D0C78CEAA9C2C60D2068B30FB4F252EB978713CD1E
+// LINT_TAG 98E5EF088EC92EB3F4AE119D9E0F3E505A3F07B5151AA74EE88BA083130A3D25
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -51,7 +51,7 @@ class SnParamsOperationRoutesController extends SnParamsController {
     openOperationFindFormModal(opCodeFfFrom) {
         this.opCodeFfFrom = opCodeFfFrom;
         let params = {
-            "appliesTo": []
+            "appliesTo": [ 'APPLIES_TO_ROUTING' ]
         };
         openOperationFindForm(this, params, false);
     }
@@ -68,9 +68,13 @@ class SnParamsOperationRoutesController extends SnParamsController {
                 case "U":
                     this.domain.selectedListRow.dfltUnAsgnOpcde = selectedRows[0].operationCode;
                     break;
+                case "S":
+                    this.domain.selectedListRow.dfltScrapOpCode = selectedRows[0].operationCode;
+                    break;
                 default:
                     break;
             }
+            this.dataChanged();
         }
     }
 

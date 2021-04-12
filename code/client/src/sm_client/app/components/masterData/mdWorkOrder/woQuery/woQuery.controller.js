@@ -1,4 +1,4 @@
-// LINT_TAG 21FE9680BC28A2EA2E76DF510F3BD9084EB790869317B7DAB5553C26A2DE5151
+// LINT_TAG 20435D18A9F60C4C8965B9458563B02A21574E5F6F73AF96DAB52AA9E6E342DF
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -172,7 +172,8 @@ class WOQueryController extends MasterDataController {
                 self.workOrderQueryResult.forEach( function(elem) {
                     self.convertDates(elem);
                 } );
-                self.domain.setCurrentGridResults(self.workOrderQueryResult);
+                self.domain.setOriginalGridData(self.workOrderQueryResult);
+                self.domain.setCurrentGridResults(angular.copy(self.workOrderQueryResult));
                 self.domain.setIsWoUpdating(false);
                 self.domain.setIsWoCreating(false);
                 self.domain.active = self.dataObject.mdActive;
@@ -260,7 +261,7 @@ class WOQueryController extends MasterDataController {
 
     openRouteCode() {
         angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this);
+        openRouteCodeFindForm(this, null, null, null, "APPROVED");
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
@@ -401,6 +402,11 @@ class WOQueryController extends MasterDataController {
         this.dataObject.planningGroup = "";
         this.dataObject.lotCode = "";
         this.dataObject.groupNumber = "";
+        this.dataObject.priority = "";
+        this.dataObject.projectPriorityRating = "";
+        this.dataObject.prioritySequence = "";
+        this.dataObject.hostWorkOrderPriority = "";
+        this.dataObject.mdActive = true;
     }
 
     selectAllOpenStatus() {

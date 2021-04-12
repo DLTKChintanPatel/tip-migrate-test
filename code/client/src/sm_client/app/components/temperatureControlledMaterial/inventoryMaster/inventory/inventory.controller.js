@@ -1,4 +1,4 @@
-// LINT_TAG F32B6BAB02F5CC2979044CF56ADDC3C7DA14549EC5AB835A0F991F546DC891AB
+// LINT_TAG FFC93FE3802CA88BFCE9953906FCAD6156138CA3D2D8A4823ECED3BD75F23DDC
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -760,6 +760,7 @@ class inventoryController extends InventoryMasterController {
         const self = this;
         if (selectedRows && selectedRows[0].toolNum) {
             self.record.toolNum = selectedRows[0].toolNum;
+            self.dataChanged();
         }
         angular.element('#assetNumberQuery').modal('hide');
     }
@@ -1029,20 +1030,26 @@ class inventoryController extends InventoryMasterController {
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumber = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.record.partNumber = selectedRow[0].partNumber;
-        if (this.record.partNumber) {
-            this.getAdditionalPartData();
+        if (selectedRow && selectedRow.length > 0) {
+            this.record.partNumber = selectedRow[0].partNumber;
+            if (this.record.partNumber) {
+                this.getAdditionalPartData();
+            }
+            this.dataChanged();
         }
     }
 
     openWorkOrderFindForm () {
         this.findFormLoaded.workOrder = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#WorkOrderFind').modal('show');
             openWorkOrderFindForm(this);
         }, 0);
@@ -1050,18 +1057,20 @@ class inventoryController extends InventoryMasterController {
 
     selectWorkOrderFind ( selectedRow ) {
         angular.element("#WorkOrderFind").modal("hide");
-        this.record.workOrder = selectedRow.workOrder;
-        this.record.priorityRating = selectedRow.priorityRating;
-        this.record.partNumber = selectedRow.partNumber;
-        this.record.customerId = selectedRow.customerId;
-        this.record.project = selectedRow.project;
-        if (selectedRow.lotCode) {
-            this.record.lotCode = selectedRow.lotCode;
+        if (selectedRow) {
+            this.record.workOrder = selectedRow.workOrder;
+            this.record.priorityRating = selectedRow.priorityRating;
+            this.record.partNumber = selectedRow.partNumber;
+            this.record.customerId = selectedRow.customerId;
+            this.record.project = selectedRow.project;
+            if (selectedRow.lotCode) {
+                this.record.lotCode = selectedRow.lotCode;
+            }
+            if (this.record.partNumber) {
+                this.getAdditionalPartData();
+            }
+            this.dataChanged();
         }
-        if (this.record.partNumber) {
-            this.getAdditionalPartData();
-        }
-        this.dataChanged();
     }
 
     enableDisableWoRecFld() {
@@ -1106,7 +1115,7 @@ class inventoryController extends InventoryMasterController {
                 break;
         }
         this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(value, caption, type);
         }, 0);
     }
@@ -1159,7 +1168,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     clickNoOnSoftWarningForCreate() {
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             $('#containerInput').focus();
         }, 300);
     }
@@ -1257,6 +1266,8 @@ class inventoryController extends InventoryMasterController {
                 d.setDate((d.getDate() + this.record.shelfLife));
                 this.record.shelfLifeExpirationDate = new Date(d);
             }
+        } else {
+            this.record.lifeLimitExpDate = null;
         }
         if (this.record.lifeLimitDays) {
             if (this.record.manufactureDate) {

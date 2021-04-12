@@ -1,8 +1,8 @@
-// LINT_TAG 23C2557874D5453FC04A78B5B149329CD004511EC8C4A61796EA6AC65EFD487
+// LINT_TAG 592483DE90F0D9A819D0DEE54996F704630339F39E923736703CD3CD4EFA5E4C
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingListController extends mdRoutingController {
@@ -88,16 +88,21 @@ class mdRoutingListController extends mdRoutingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
+                self.domain.selectedRouting = e.data;
 
-            self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
-            self.domain.selectedRouting = e.data;
-
-            if (gridDoubleClick(e)) {
-                self.doubleClicked = true;
-                self.getRouteCodeData(self.domain.selectedRouting, true);
-            } else {
-                self.getRouteCodeDataIfNotDoubleClicked();
+                if (gridDoubleClick(e)) {
+                    self.doubleClicked = true;
+                    self.getRouteCodeData(self.domain.selectedRouting, true);
+                } else {
+                    self.getRouteCodeDataIfNotDoubleClicked();
+                }
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.routingListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.routingListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

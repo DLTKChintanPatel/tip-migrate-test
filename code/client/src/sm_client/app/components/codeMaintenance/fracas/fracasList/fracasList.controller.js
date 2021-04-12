@@ -1,4 +1,4 @@
-// LINT_TAG 416229162468A465E2225CF879FEF684C0C986AEBBC459D7C9A027842B2D69FE
+// LINT_TAG 34034D2B7B6ED4C7229D5D961BD63783EA326BE448BB834057DF0E8B59F5CF18
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -72,11 +72,13 @@ class FracasListController extends FracasController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                }
             }
         };
         return gridConfig;

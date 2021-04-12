@@ -1,4 +1,4 @@
-// LINT_TAG 4A2A77D1E9CDBD91CA8261CA558CD5CE3CF0942089C9ADBE2BC6D4A2C0A3A991
+// LINT_TAG 7F9EC69F5770701D23A7E824CA686FE4A32E303F95B09C0EAA04E636850595A7
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -114,8 +114,10 @@ class serialNumAssignmentsTransactionsController extends SerialNumAssignmentsCon
             $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            this.selectedGridRow = e.data;
-            dataGrid.selectRows( e.data, false );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedGridRow = e.data;
+                dataGrid.selectRows( e.data, false );
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

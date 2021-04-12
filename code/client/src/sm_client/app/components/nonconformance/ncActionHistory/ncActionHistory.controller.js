@@ -1,4 +1,4 @@
-// LINT_TAG 9EE01B914E915B2FF006E7121954FDFC8C422FDFD1F6C9C661E7A3D04CE3FA90
+// LINT_TAG C887C2A25017A5CCE0D348FD5664B40F4DCD2ADF884A8535ED0815D765E3648F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -61,6 +61,8 @@ class NcActionHistoryController extends NonconformanceController {
             } );
         }
 
+        this.getActionHistoryAttachmentSetting(null);
+
         $scope.$on('tip:logout', () => {
             $log.info("ncActionHistory tip:logout");
             self.removeOrAddListeners(false);
@@ -68,11 +70,9 @@ class NcActionHistoryController extends NonconformanceController {
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -133,12 +133,14 @@ class NcActionHistoryController extends NonconformanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let params = {
-                "mtsn":         e.data.agingMtsn,
-                "businessUnit": e.data.businessUnit
-            };
-            this.getActionHistoryComments( params );
-            this.getActionHistoryAttachmentSetting(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let params = {
+                    "mtsn":         e.data.agingMtsn,
+                    "businessUnit": e.data.businessUnit
+                };
+                this.getActionHistoryComments( params );
+                this.getActionHistoryAttachmentSetting(e.data);
+            }
         };
         gridConfig.onKeyDown = ( e ) => {
             let self = this;

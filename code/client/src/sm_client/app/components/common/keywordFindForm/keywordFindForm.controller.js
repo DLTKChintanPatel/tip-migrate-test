@@ -1,4 +1,4 @@
-// LINT_TAG 9034A3BABA9CD71151E36062C8751A8EC45932EEE5EDE21A521A236F0175A9C4
+// LINT_TAG 9315B80FFBD30F52C7E457BA3F4B46EE2782B84966733FCFB865E37C40B879C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -86,11 +86,13 @@ class keywordFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.keywordRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickKeywordOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.keywordRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickKeywordOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

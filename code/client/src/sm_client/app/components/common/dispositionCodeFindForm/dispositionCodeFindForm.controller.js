@@ -1,4 +1,4 @@
-// LINT_TAG FB8B9893554CBFB0DB7897A20EA2DDC26D9BD7DC72D5F1848D0682B2E5976219
+// LINT_TAG C07C49D94B24F07528DBD711E986190BC1085E727DD5612D4F3E52C4AF417DBD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -135,11 +135,13 @@ class DispositionCodeFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.dispositionCodeRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.dispositionCodeGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.dispositionCodeRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.dispositionCodeGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

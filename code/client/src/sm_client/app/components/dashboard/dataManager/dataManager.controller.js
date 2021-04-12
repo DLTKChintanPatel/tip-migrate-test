@@ -83,6 +83,7 @@ class DataManagerController extends ComponentController {
         this.isRstatus = false;
         this.addDataSet = {};
         this.isFreeFormDataset = false;
+        this.isQueryViewLengthZero = false;
         this.isFreeFormDataSetAllowed = this.userData.consolidatedSecurityGroup.allowFreeformToUser === "T"
         && this.userData.setupObj.allowFreeFormDataset === "T";
         this.loadDataManagerGrid();
@@ -266,7 +267,6 @@ class DataManagerController extends ComponentController {
                             self.fieldsForQueryType = res.data.fields;
                             self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
                             self.addDataSet.selectedColumns = [];
-
                             self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
 
                             angular.element('#AddDataSetModal').modal('show');
@@ -800,7 +800,6 @@ class DataManagerController extends ComponentController {
         this.queryView = [];
         this.bindCounter = 0;
         this.counter = 1;
-
         this.setupQueryBuilder();
     }
 
@@ -863,6 +862,10 @@ class DataManagerController extends ComponentController {
         };
         this.queryView.push(criteriaField);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
+        if(this.queryView.length > 0)
+        {
+            this.isQueryViewLengthZero = false;
+        }
         $log.info('addCondition:counter: ', this.counter);
     }
 
@@ -926,6 +929,7 @@ class DataManagerController extends ComponentController {
     }
 
     prepareUIFields() {
+        this.isQueryViewLengthZero = false;
         let column = {
             // id: this.counter++,
                 "elementType":       "QBdropdownOper",
@@ -970,11 +974,13 @@ class DataManagerController extends ComponentController {
         this.bindCounter = 0;
 
         var self = this;
-
+        if(this.currentQuery.conditions.length === 0)
+        {
+            this.isQueryViewLengthZero = true;
+        }
         if (this.currentQuery && this.currentQuery.conditions) {
             this.currentQuery.conditions.forEach(function (item, index) {
                 self.bindCounter++;
-
                 $log.info("columnValue: " + item.columnValue);
                 let columnField = angular.copy(column);
                 columnField.id = self.counter++;
@@ -1237,6 +1243,12 @@ class DataManagerController extends ComponentController {
             }
             this.queryView.splice(index - 2, 3);
         }
+
+        if(this.queryView.length === 0)
+        {
+            this.isQueryViewLengthZero = true;
+        }
+
     }
 
     clearFilters() {

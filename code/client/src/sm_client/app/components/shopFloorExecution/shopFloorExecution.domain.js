@@ -1,4 +1,4 @@
-// LINT_TAG D0AC119D0FFE030D3CD924CF98DD1B8CFE1A33E2E023353D46DA4E0B53CC3473
+// LINT_TAG 66BF30F8A78396D82242DDE69DA93F4069F63465F45B22BC521BB08C9939045A
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -87,6 +87,7 @@ class ShopFloorExecutionDomain {
         this.revisionChangeWarningInitializationInProgress = false;
         this.tcLowerLevelDataChanged = true;
         this.woNotificationSet = {};
+        this.reloadExistingGridData = false;
     }
 
     clear () {
@@ -131,9 +132,19 @@ class ShopFloorExecutionDomain {
         $log.info( 'testInspectCreate', TIC.get( this ) );
     }
 
-    clearDomain () {
+    clearDomainForClearScreen() {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
+        this.userHasSkill = false;
+        this.current.gridData = [];
+        this.current.gridResults = [];
+        this.originalOperationGridData = [];
+        this.opGridResults = [];
+        this.current.recordIndex = 0;
+        this.opResIndex = 0;
+        this.selectedWorkOrderData = {};
+        this.currentOperationInfo = {};
+        this.disableWOButtons = true;
     }
 
     clearOperationDependentData () {

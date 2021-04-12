@@ -1,4 +1,4 @@
-// LINT_TAG E5D1CF0D1ECFC0E9BE9DFCC34E303F9294A91F1C528A4509500830F36226FF1
+// LINT_TAG DB96E460292E15F2013D8B2996308BFBAB62F54B5DCE659FB6A05423DC474BB1
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -100,12 +100,14 @@ class ChActionHistoryController extends ComplaintHandlingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let params = {
-                "mtsn":         e.data.agingMtsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.getActionHistoryComments( params );
-            this.getActionHistoryAttachmentSetting(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let params = {
+                    "mtsn":         e.data.agingMtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.getActionHistoryComments( params );
+                this.getActionHistoryAttachmentSetting(e.data);
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring( self, self.chActionHistoryGridContainer, self.chActionHistoryGenericName );

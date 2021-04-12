@@ -1,4 +1,4 @@
-// LINT_TAG 3C99C758F32B26A581868EF2B64B8B5AB68CC4AC29075D2874E81B6A2396202D
+// LINT_TAG DFFEF21552399F205077F9C528275E074E801E2B8AC06F92AA8FFC7CBFB3D90
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -28,13 +28,22 @@ class ApqListController extends AdvProductQualityController {
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
         $log.info("autoload: ", this.autoload);
+
+        this.addCol = {};
+        this.addCol.showTaskPlanningDetail = {
+            "display": true,
+            "label":   'SHOW_TASK_PLANNING_DETAIL',
+            "val":     this.domain.showTaskPlanningDetail
+        };
+
         this.queryArg = {
             "queryType":    'APQ',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.loadApqList,
             "autoLoad":     this.autoload,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         var self = this;
@@ -74,6 +83,7 @@ class ApqListController extends AdvProductQualityController {
             } );
             setTimeout(() => {
                 self.buildAdditionalGridColumns(self);
+                self.addOrRemoveTaskPlanColumns(self);
             }, 0);
             this.domain.currentGridResults = this.apqListGridData;
         } else {
@@ -167,25 +177,27 @@ class ApqListController extends AdvProductQualityController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            // Double Click
-            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
-                $log.info("rowIndex: ", e.rowIndex);
-                clearTimeout(self.clickTimer);
-                self.clickTimer = null;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // Double Click
+                if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
+                    $log.info("rowIndex: ", e.rowIndex);
+                    clearTimeout(self.clickTimer);
+                    self.clickTimer = null;
+                    self.lastRowCLickedId = e.rowIndex;
+                    self.getDataAndGo(e.data);
+                } else {
+                    self.lastRowCLickedId = e.rowIndex;
+                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                    self.clickTimer = setTimeout(function () {
+                        //single click
+                        $log.info("single");
+                        if (e.data) {
+                            self.setCurrentRecord(e.data);
+                        }
+                    }, 400);
+                }
                 self.lastRowCLickedId = e.rowIndex;
-                self.getDataAndGo(e.data);
-            } else {
-                self.lastRowCLickedId = e.rowIndex;
-                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-                self.clickTimer = setTimeout(function () {
-                    //single click
-                    $log.info("single");
-                    if (e.data) {
-                        self.setCurrentRecord(e.data);
-                    }
-                }, 400);
             }
-            self.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.apqListGridContainer, this.apqListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -224,6 +236,7 @@ class ApqListController extends AdvProductQualityController {
     loadApqList (params) {
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
+        params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
         this.dataService.queryApqList( params )
             .then( data => {
                 $log.info( 'loadApqList Received: ', data );
@@ -247,6 +260,10 @@ class ApqListController extends AdvProductQualityController {
                     if (this.apqListGridData && this.apqListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedApqListRow);
                     }
+                }
+                if (params.showTaskPlanningDetail != this.domain.showTaskPlanningDetail) {
+                    this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
+                    this.addOrRemoveTaskPlanColumns(this);
                 }
             } );
     }
@@ -289,7 +306,7 @@ class ApqListController extends AdvProductQualityController {
             addon = self.apqListGridData[0].additionalFields;
         }
 
-        let columns = self.apqListService.getListGridColumns(this.vari[0]);
+        let columns = self.apqListService.getListGridColumns(this.vari[0], self);
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();
@@ -329,6 +346,22 @@ class ApqListController extends AdvProductQualityController {
             }
         }
         dataGrid.endUpdate();
+    }
+
+    addOrRemoveTaskPlanColumns(self) {
+        let dataGrid = getGridInstance(self.apqListGridContainer);
+        let columns = self.apqListService.getListGridColumns(self.vari[0]);
+        if (this.domain.showTaskPlanningDetail) {
+            columns = columns.concat(self.apqListService.getTaskPlanColumns(self.vari[0], self));
+        }
+
+        let state = dataGrid.state();
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        dataGrid.refresh();
     }
 }
 

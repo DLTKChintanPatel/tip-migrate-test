@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 7642A3ED797E1C45D49D6339873D94B356AB21DCADB3927528F172AEACE46A70
+// LINT_TAG 836AC94E86B7FCEE3988EE8464D0F8EED1B9B75E142A5776A55401CB9A176243
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -157,7 +157,8 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                     self.domain.currentSelectedRecordOriginalData = e.component.getSelectedRowsData()[0];
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
                     self.domain.isScreenReadOnly = self.domain.isScreenReadOnly
-                    || self.domain.currentSelectedRecord.rStatus == 'I';
+                    || self.domain.currentSelectedRecord.rStatus == 'I' || self.planAccessType != 'E';
+                    this.getManufacturingPlanRouteCodeData();
                 } else {
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
                     self.setRecord();
@@ -167,13 +168,15 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                //this.clearDomainFlags();
-                this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
-            } else {
-                self.domain.currentSelectedRecordOriginalData = e.data;
-                self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
-                self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    //this.clearDomainFlags();
+                    this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                } else {
+                    self.domain.currentSelectedRecordOriginalData = e.data;
+                    self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
+                    self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
+                }
             }
         };
 

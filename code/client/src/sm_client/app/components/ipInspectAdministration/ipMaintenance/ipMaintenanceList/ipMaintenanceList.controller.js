@@ -1,4 +1,4 @@
-// LINT_TAG 1AB785147FEE6A7A0AF73E193B634F6F4DCC619D066A8420BA7C6B4DC125B243
+// LINT_TAG 3F3EDD0C26E267289D306F267F20103FC448B6629DBDCBFFC00AFFC5409266E0
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -147,13 +147,15 @@ class IpMaintenanceListController extends IpMaintenanceController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key && e.key.ipRecordPk != self.domain.ipSelectRow.ipRecordPk) {
-                self.domain.ipSelectRow = e.key;
-                self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.indexOf(e.key);
-                self.changeSelectedRow();
-            }
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( e.key && e.key.ipRecordPk != self.domain.ipSelectRow.ipRecordPk) {
+                    self.domain.ipSelectRow = e.key;
+                    self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.indexOf(e.key);
+                    self.changeSelectedRow();
+                }
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );

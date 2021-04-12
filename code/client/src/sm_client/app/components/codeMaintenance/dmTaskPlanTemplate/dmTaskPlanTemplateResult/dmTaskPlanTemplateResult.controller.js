@@ -1,4 +1,4 @@
-// LINT_TAG F19A7305BA0D163A57397B1A4B55821B53BD498440F97AAFF2B2F2E783867F00
+// LINT_TAG CDB9DDCA0CB5500585618FADA37882F2CA4DDCAE32C7E0031BCFB640176EF4C4
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -148,7 +148,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     loadAttachmentSettings() {
         this.taskCodeAttachSettings = {
-            "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.recordEdited || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
+            "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -276,11 +276,13 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            let data = e.data;
-            if (!this.domain.relationRecordEdited) {
-                this.domain.currentSelectedRelation = data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let data = e.data;
+                if (!this.domain.relationRecordEdited) {
+                    this.domain.currentSelectedRelation = data;
+                }
+                this.changeSelectedRow();
             }
-            this.changeSelectedRow();
         };
 
         gridConfig.onEditingStart = (row) => {
@@ -382,7 +384,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -416,7 +418,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));

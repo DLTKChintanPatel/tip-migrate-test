@@ -68,13 +68,13 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="text" validate-number min="0" ng-disab led="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].WORKING_QUANTITY, 'Quantity', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')"/>
+                <input id="workingQty" type="text" validate-number min="0" ng-disabled="vm.domain.currentUpperSelectedRecord.serialized || vm.domain.isScreenReadOnly" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].WORKING_QUANTITY, 'Quantity', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')"/>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <button class="btn btn-primary" ng-disabled="!vm.domain.currentUpperSelectedRecord.serialized" ng-attr-title="{{vm.vari[0].SELECT_SERIAL_NUMBERS}}" ng-click="vm.assignSerials()"><label >{{vm.vari[0].SELECT_SERIAL_NUMBERS}}</label></button>
+            <button class="btn btn-primary" ng-disabled="!vm.domain.currentUpperSelectedRecord.serialized || vm.domain.isScreenReadOnly" ng-attr-title="{{vm.vari[0].SELECT_SERIAL_NUMBERS}}" ng-click="vm.assignSerials()"><label >{{vm.vari[0].SELECT_SERIAL_NUMBERS}}</label></button>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -182,7 +182,7 @@
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
+            <input type="number" value = 0 min = 0 validate-number ng-model="vm.domain.totalQtyToAllocate" ng-change = "vm.assignQtyToAllocateValue()" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -372,19 +372,19 @@
                         <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')">
+                        <input id="loginIdInput" type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:4')">
+                        <input id="passwordInput" type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:4')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class=" col-sm-offset-9 col-sm-2">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
+                        <button id="authenticateSupervisor" type="button" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -471,6 +471,40 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.closeOverConsumptionAuthorizationModal()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Duplicate inventory for single use part number warning modal for Material Allocation -->
+<div class="modal" id="duplicateInventoryWarningModalForMatAlloc" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div style="margin-left: 20px;">
+                        <span>{{ vm.duplicateInventoryModalWarningMessage }}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.duplicateInventoryForMatAllocGridContainer" 
+                            gridconfig="vm.duplicateInventoryModalGridConfig"
+                            results="vm.duplicateInventoryModalGridData"
+                            stategenericname="vm.duplicateInventoryForMatAllocGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.duplicateInventoryForMatAllocGridContainer]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.duplicateInventoryModalClickOk()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -41,11 +41,11 @@
 </div>
 
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operationFindForm" style="z-index: 1070;"></tipoperationfindform>
 
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.processCodeFindForm" style="z-index: 1070;"></tipprocesscodefindform>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tiploginidfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginIdFindForm" style="z-index: 1070;"></tiploginidfindform>
     
 <!-- Warning Modal -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

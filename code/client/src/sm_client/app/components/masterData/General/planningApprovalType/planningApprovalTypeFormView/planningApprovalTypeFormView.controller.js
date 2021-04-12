@@ -1,4 +1,4 @@
-// LINT_TAG E4CF976A13725E08523ABC2D2383ABB45F06618768DD2477C873EE15F9B9B564
+// LINT_TAG 37D9BD6DDF28516E7C1CD37C0A030C77A90E17A3F9AB4316955A40197C164B1E
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -6,8 +6,10 @@ import GridController from '../../../../grid/grid.controller';
 //import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import {
     getGridInstance,
+    gridGetSelectedRowKeys,
     getToolBarConfig,
     initGridStateStoring,
+    getQueryConfig,
     gridDoubleClick
 } from '../../../../grid/grid.controller';
 
@@ -242,6 +244,21 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.planningApprovalTypeFormViewService.getGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editable = false;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.enableAppearanceFocusedRow = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": this.gridCanEdit,
+        };
         //Add custom Columns
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -274,7 +291,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                                 }
                             });
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
                         template += `</i>`;
                         container.append(self.$compile(template)(self.scope));
@@ -375,27 +392,27 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         gridConfig.onRowClick = (e) => {
             if (e.rowType !== "data") {
                 return;
-            }
+            } else if (e.data) {
+                //Do not select/edit another row if there is already a row editing
+                if (self.formMode == self.enums.FROM_MODE_EDIT ||
+                    self.formMode == self.enums.FROM_MODE_NEW) {
+                    return;
+                }
 
-            //Do not select/edit another row if there is already a row editing
-            if (self.formMode == self.enums.FROM_MODE_EDIT ||
-                self.formMode == self.enums.FROM_MODE_NEW) {
-                return;
-            }
+                //Focus current row
+                this.currentRecordIndex = e.rowIndex;
+                self.selectRow(e.data);
 
-            //Focus current row
-            this.currentRecordIndex = e.rowIndex;
-            self.selectRow(e.data);
+                //On double click enable, editing, check if its eligible to edit
+                if (self.isReadOnly()) {
+                    return;
+                }
 
-            //On double click enable, editing, check if its eligible to edit
-            if (self.isReadOnly()) {
-                return;
-            }
-
-            if (gridDoubleClick(e)) {
-                self.customEditField.approvalGroup = e.data.approvalGroup;
-                self.oldDataForCancel = angular.copy(e.data);
-                e.component.editRow(e.rowIndex);
+                if (gridDoubleClick(e)) {
+                    self.customEditField.approvalGroup = e.data.approvalGroup;
+                    self.oldDataForCancel = angular.copy(e.data);
+                    e.component.editRow(e.rowIndex);
+                }
             }
         };
         //**End */
@@ -404,14 +421,25 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-
             //On Editing mode, disable the filter/sort/grouping
             $log.info('onContentReady', e);
             let grid = getGridInstance(self.gridParameters.containerName);
+            let lastSelectedRow = self.currentSelectedRecord;
+            let keys = grid.getSelectedRowKeys();
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
+            }
             let visibleItems = grid.getDataSource().items();
             self.visibleItems = visibleItems;
         };
         return gridConfig;
+    }
+
+    changeSelectedRow () {
+        let dataGrid = getGridInstance( this.gridParameters.containerName );
+        dataGrid.selectRows( this.currentSelectedRecord, false );
     }
 
     gridConfigCommonProperties(gridConfig, self) {

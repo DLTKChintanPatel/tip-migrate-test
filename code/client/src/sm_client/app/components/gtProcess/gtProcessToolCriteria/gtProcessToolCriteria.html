@@ -372,7 +372,7 @@
 </div>
 
 <tipmemotextfindform lang="vm.vari[0]" pagescope="vm"></tipmemotextfindform>
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tipskillvalidation lang='vm.vari[0]' pagescope='vm'></tipskillvalidation>
-<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm'></tipskillleveloverridemodal>
+<tipcommoncriteriafindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.commonCriteriaFindForm" pagescope='vm'></tipcommoncriteriafindform>
+<tipassetnumberfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope='vm'></tipassetnumberfindform>
+<tipskillvalidation lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillValidation" pagescope='vm'></tipskillvalidation>
+<tipskillleveloverridemodal lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillLevelOverrideModal" pagescope='vm'></tipskillleveloverridemodal>

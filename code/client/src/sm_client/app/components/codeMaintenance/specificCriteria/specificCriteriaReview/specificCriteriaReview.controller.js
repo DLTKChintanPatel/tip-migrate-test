@@ -1,4 +1,4 @@
-// LINT_TAG 1F2BAD7FB29DB21AF28D23506F70AF7E90931A50FD1BFFB65183D6C87AAE56AA
+// LINT_TAG C140593B5FB1F674BD4656B316BD43C9D4E056F35EE7DB875DCF94F9E1BC102D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -99,7 +99,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
 
     manageScreenAccess() {
         this.isScreenReadOnly = false;
-        this.specificcriteriadomain.createNewDisable = true;
+        this.specificcriteriadomain.createNewDisable = false;
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
         if (this.specificcriteriadomain.accessType != "E" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;

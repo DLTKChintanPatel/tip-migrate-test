@@ -1,4 +1,4 @@
-// LINT_TAG 40291AC287FB885B4803D0839B594CA07EA633FC991E46D565CF7F4D689F385
+// LINT_TAG E908A3375862C5CB630BEFC95A6BBB37D5607561D15B4F7E63EF9CB6D0AFF407
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -52,6 +52,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.spcPastResultsGridContainer);
 
@@ -86,6 +87,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
+                    e.component.option(0);
                     self.spcPastResultsRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.spcPastResultsRowData) {
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData;
@@ -109,6 +111,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
                         });
                 }
             }
+            e.component.endUpdate();
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.spcPastResultsGridContainer, self.spcPastResultsGridGenericName);
@@ -116,13 +119,15 @@ class SpcPastResultsListController extends SpcPastResultsController {
             getToolBarConfig(e, self, self.spcPastResultsGridContainer, self.spcPastResultsGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
-                this.domain.sessionAvailable = true;
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                    this.domain.sessionAvailable = true;
+                    this.changeSelectedRow();
+                }
             }
         };
 
@@ -136,7 +141,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
             'businessUnit': this.domain.currentSelectedRecord.businessUnit
         };
         dataGrid.selectRows(key, false);
-        dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
     }
 }
 

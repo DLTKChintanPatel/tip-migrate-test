@@ -1,4 +1,4 @@
-// LINT_TAG FFD6781921BFD1A5130530454549CCC2ACE05262C55254E46159280946317AFF
+// LINT_TAG 36039D1D32B9DDBDDCD04CEC663E9E1756B113DF453E8F4CD2BC5309977F95D6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -316,7 +316,9 @@ class DmTaskPlanController extends dmProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            e.component.selectRows( e.key, true );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows( e.key, true );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1254,8 +1256,10 @@ class DmTaskPlanController extends dmProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let dmTaskCodeRowData = e.data;
-            this.dmTaskPlanCodeAttachSettings.attachmentGrp = dmTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let dmTaskCodeRowData = e.data;
+                this.dmTaskPlanCodeAttachSettings.attachmentGrp = dmTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -1355,8 +1359,10 @@ class DmTaskPlanController extends dmProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let dmTaskCodeRowData = e.data;
-            this.dmTaskTemplateCodeAttachSettings.attachmentGrp = dmTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let dmTaskCodeRowData = e.data;
+                this.dmTaskTemplateCodeAttachSettings.attachmentGrp = dmTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged Template', e );

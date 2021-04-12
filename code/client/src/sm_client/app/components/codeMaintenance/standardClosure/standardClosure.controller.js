@@ -1,4 +1,4 @@
-// LINT_TAG BF589112DA901541E2D24B19D008B35EB2B0C7A6BE50DEC94EA74EFA781DCEE3
+// LINT_TAG 409E53FE1E4FD812E3DBCD146CFE303E2812C65B3A5B830A3765B8F5C999C15A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -64,16 +64,29 @@ class StandardClosureController extends CodeMaintenanceController {
                     }
                 } else {
                     this.domain.currentSelectedRecord = data.data.closureRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.closureRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.closureRecord;
-                    }
+                    this.addOrUpdateToGridList();
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
+    }
+
+    addOrUpdateToGridList() {
+        if ( this.domain.newRecord ) {
+            this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+            this.domain.currentStandardClosureGridResults.push(this.domain.currentSelectedRecord);
+            this.domain.currentRecordIndex = ( this.domain.currentStandardClosureGridResults.length - 1 );
+        } else {
+            let index = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'gstandardClosurePk');
+            if (index >= 0) {
+                this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+            }
+
+            this.domain.currentRecordIndex = this.findIndexFromList(this.domain.currentStandardClosureGridResults, this.domain.currentSelectedRecord, 'gstandardClosurePk');
+            if (this.domain.currentRecordIndex >= 0) {
+                this.domain.currentStandardClosureGridResults[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            }
+        }
     }
 
     cancelData() {
@@ -117,14 +130,9 @@ class StandardClosureController extends CodeMaintenanceController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
+                    this.removeFromGrid();
+                    if (this.domain.currentStandardClosureGridResults.length > 0) {
+                        this.setRecord(this.domain.currentStandardClosureGridResults[this.domain.currentRecordIndex]);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
@@ -134,6 +142,20 @@ class StandardClosureController extends CodeMaintenanceController {
                     }
                 }
             } );
+    }
+
+    removeFromGrid() {
+        this.domain.currentStandardClosureGridResults.splice(this.domain.currentRecordIndex, 1);
+        let deleteIndex = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'gstandardClosurePk');
+        if (deleteIndex >= 0) {
+            this.domain.originalGridData.splice(deleteIndex, 1);
+            if (this.domain.currentStandardClosureGridResults.length == 0) {
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+            } else if (this.domain.currentRecordIndex == this.domain.currentStandardClosureGridResults.length) {
+                this.domain.currentRecordIndex--;
+            }
+        }
     }
 
     reactivateSegment() {
@@ -151,14 +173,9 @@ class StandardClosureController extends CodeMaintenanceController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
+                    this.removeFromGrid();
+                    if (this.domain.currentStandardClosureGridResults.length > 0) {
+                        this.setRecord(this.domain.currentStandardClosureGridResults[this.domain.currentRecordIndex]);
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
@@ -171,30 +188,30 @@ class StandardClosureController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentStandardClosureGridResults && this.domain.currentStandardClosureGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentStandardClosureGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentStandardClosureGridResults && this.domain.currentStandardClosureGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentStandardClosureGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentStandardClosureGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentStandardClosureGridResults && this.domain.currentStandardClosureGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentStandardClosureGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentStandardClosureGridResults && this.domain.currentStandardClosureGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentStandardClosureGridResults.length - 1;
+            this.setRecord(this.domain.currentStandardClosureGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -204,11 +221,11 @@ class StandardClosureController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentStandardClosureGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentStandardClosureGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentStandardClosureGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

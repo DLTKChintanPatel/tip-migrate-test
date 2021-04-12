@@ -1,4 +1,4 @@
-// LINT_TAG 7309C4B79F895310407F5DDA8A3296A0E8131166522E2110B5A10213FE84ABB1
+// LINT_TAG A4DE3CD4687661CF7A99188B1439D7662A8AA6745EFDC308669651C3856FE613
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -38,8 +38,8 @@ class WarehouseListController extends WarehouseController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
@@ -64,14 +64,14 @@ class WarehouseListController extends WarehouseController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class WarehouseListController extends WarehouseController {
                     e.component.selectRowsByIndexes(0);
                     self.warehouseRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.warehouseRowData) {
-                        this.domain.currentSelectedRecord = self.warehouseRowData
+                        this.domain.currentSelectedRecord = self.warehouseRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -122,13 +122,20 @@ class WarehouseListController extends WarehouseController {
             getToolBarConfig(e, self, self.warehouseGridContainer, self.warehouseGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.codemaintenance.warehouse.warehouseformview');
-            } else {
-                this.domain.currentSelectedRecord = e.data
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.warehouse.warehouseformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
             }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

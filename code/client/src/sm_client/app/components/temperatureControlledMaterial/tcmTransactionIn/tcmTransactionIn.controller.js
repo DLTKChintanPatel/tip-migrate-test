@@ -1,4 +1,4 @@
-// LINT_TAG 188A86AA9A63B22AF011A26EF1FE71E46AF240A1C0DB2EFDB56F4302FCB20CF0
+// LINT_TAG 66178A1DC80E0557DA8897FD98519B018B1BEC5E5B85CCAC3C7BF173C52F4842
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -61,6 +61,17 @@ class TcmTransactionInController extends ComponentController {
         this.getTcmSetup();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
+
+        $(document).ready(() => {
+            $("#supervisorOverride").keyup((event) => {
+                let currentlyFocusedId = document.activeElement.id;
+                if (event.keyCode == 13) {
+                    self.carriageReturnPressed(self, currentlyFocusedId);
+                } else if (event.keyCode == 9) {
+                    self.tabPressed(self, currentlyFocusedId);
+                }
+            });
+        });
     }
 
     getTcmSetup() {
@@ -171,7 +182,9 @@ class TcmTransactionInController extends ComponentController {
         gridConfig.height = 450;
 
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedRecord = e.data;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedRecord = e.data;
+            }
         };
 
         //Focus row in the grid, when visiting the tab
@@ -689,7 +702,13 @@ class TcmTransactionInController extends ComponentController {
 
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this);
+
+        let gtData = {
+            "gtype":     this.tcmSetup.gtype,
+            "stockRoom": this.tcmSetup.stockRoom,
+            "readOnly":  false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(rows) {
@@ -735,6 +754,10 @@ class TcmTransactionInController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         angular.element("#supervisorOverride").modal("show");
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
     }
 
     validateSupervisor() {
@@ -765,6 +788,7 @@ class TcmTransactionInController extends ComponentController {
         } else {
             this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
         }
     }
 

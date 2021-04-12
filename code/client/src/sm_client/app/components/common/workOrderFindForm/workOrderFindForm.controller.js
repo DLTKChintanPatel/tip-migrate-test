@@ -1,4 +1,4 @@
-// LINT_TAG E31969D2D855C704597F79778A97B194CD3C8C27AA9C456D3A4A0BB8311467C9
+// LINT_TAG D3DABC7B82E72C83B2610BDE054487335D8AC2760CFD2FB889164A277316BD2B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -142,7 +142,8 @@ class WorkOrderFindFormController extends ComponentController {
             "planningGroup":             this.findForm.planningGroup,
             "warehouse":                 this.findForm.warehouse,
             "hostOrganization":          this.findForm.hostOrganization,
-            "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : []
+            "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : [],
+            "fromScreen":                this.fromScreen
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
@@ -151,6 +152,8 @@ class WorkOrderFindFormController extends ComponentController {
                     this.workOrderListGridData = data.data.list;
                     if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                         this.isOKDisabled = true;
+                    } else {
+                        this.isOKDisabled = false;
                     }
                     let dataGrid = getGridInstance( this.workOrderListGridContainer );
                     dataGrid.repaint();
@@ -159,6 +162,8 @@ class WorkOrderFindFormController extends ComponentController {
                 this.workOrderListGridData = data.data.list;
                 if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
                 }
                 let dataGrid = getGridInstance( this.workOrderListGridContainer );
                 dataGrid.repaint();
@@ -190,40 +195,41 @@ class WorkOrderFindFormController extends ComponentController {
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
                 this.workOrderRowData = e.component.getSelectedRowsData( 0 )[0];
-                this.isOKDisabled = false;
+                if (this.workOrderRowData) {
+                    this.isOKDisabled = false;
+                } else {
+                    this.isOKDisabled = true;
+                }
             }
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            this.workOrderRowData = e.data;
-            this.isOKDisabled = false;
         };
         gridConfig.onRowClick = (e) => {
-            this.isOKDisabled = false;
-            self.workOrderRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    self.clickWorkOrderOkFunction();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.isOKDisabled = false;
+                self.workOrderRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        self.clickWorkOrderOkFunction();
+                    }, 0);
+                }
+                // // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // // the only difference is whether or not we navigate to the new page
+                // if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                //     clearTimeout(this.clickTimer);
+                //     this.clickTimer = null;
+                //     this.lastRowCLickedId = e.rowIndex;
+                //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                //         self.workOrderRowData = e.data;
+                //         self.clickWorkOrderOkFunction();
+                //     }
+                // } else {
+                //     this.clickTimer = setTimeout(function () {
+                //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                //             self.workOrderRowData = e.data;
+                //         }
+                //     }, 350);
+                // }
+                // this.lastRowCLickedId = e.rowIndex;
             }
-            // // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // // the only difference is whether or not we navigate to the new page
-            // if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-            //     clearTimeout(this.clickTimer);
-            //     this.clickTimer = null;
-            //     this.lastRowCLickedId = e.rowIndex;
-            //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            //         self.workOrderRowData = e.data;
-            //         self.clickWorkOrderOkFunction();
-            //     }
-            // } else {
-            //     this.clickTimer = setTimeout(function () {
-            //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            //             self.workOrderRowData = e.data;
-            //         }
-            //     }, 350);
-            // }
-            // this.lastRowCLickedId = e.rowIndex;
         };
         return gridConfig;
     }
@@ -531,7 +537,7 @@ class WorkOrderFindFormController extends ComponentController {
     }
 }
 
-export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedPartNumber, multipleSelection, findFormState, excludeWorkOrderOpSteps) {
+export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedPartNumber, multipleSelection, findFormState, excludeWorkOrderOpSteps, fromScreen) {
     $log.info( "openWorkOrderFindForm" );
     parentScope = pageScope;
     woff.lang = parentScope.vari[0];
@@ -545,6 +551,7 @@ export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedP
     multiSelect = multipleSelection;
     woff.setup( forcedPartNumber, traceMethod );
     woff.context = context;
+    woff.fromScreen = fromScreen;
     angular.element( '#WorkOrderFind' ).modal('show');
     angular.element( '#fwoQueryTab' ).trigger( 'click' );
 }

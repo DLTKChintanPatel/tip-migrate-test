@@ -80,13 +80,13 @@
                     {{vm.vari[0].LIST}}
                 </a>
             </li>
-            <li id="dmEvaluation" role="presentation" ui-sref-active="active">
+            <li id="dmEvaluation" role="presentation" ui-sref-active="active" ng-if="vm.userData.menuAccessMap.DMtsEvaluation659">
                 <a id="tab_2" ng-attr-title="{{vm.vari[0].EVALUATION}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmevaluation.dmparentdocument"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].EVALUATION}}
                 </a>
             </li>
-            <li id="dmApprovals" role="presentation" ui-sref-active="active">
+            <li id="dmApprovals" role="presentation" ui-sref-active="active" ng-if="vm.userData.menuAccessMap.DMtsApprovals659">
                 <a id="tab_3" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmapprovals"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].APPROVALS}}

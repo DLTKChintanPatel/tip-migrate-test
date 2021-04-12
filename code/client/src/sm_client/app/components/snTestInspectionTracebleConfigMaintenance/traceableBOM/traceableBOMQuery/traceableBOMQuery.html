@@ -346,6 +346,6 @@
 </div>
 
 <!-- Find Form -->
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
+<tipworkorderfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workOrderFindForm" pagescope="vm"></tipworkorderfindform>
+<tippartcriticalityfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partCriticalityFindForm" pagescope="vm"></tippartcriticalityfindform>

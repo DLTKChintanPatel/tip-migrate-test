@@ -1,4 +1,4 @@
-// LINT_TAG 6339DA750F27F101E4A79BF12D6C9CDD1C1CAEAB0348C48D8E7B87BFE7D3BB05
+// LINT_TAG 1A7E806FA8EB26A2E6495283700B8BFD06BB4F4AD2DEB1FF400A0DF2FB61203F
 'use strict';
 
 import $log from 'hlog';
@@ -41,6 +41,19 @@ class IpMainListController extends IpMainController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "ipMainList tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 
     activate() {
@@ -141,12 +154,14 @@ class IpMainListController extends IpMainController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.navToFormViewTab();
-            } else {
-                this.domain.ipSelectRow = e.key;
-                this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.indexOf(e.key);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navToFormViewTab();
+                } else {
+                    this.domain.ipSelectRow = e.key;
+                    this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.indexOf(e.key);
+                    this.changeSelectedRow();
+                }
             }
         };
 

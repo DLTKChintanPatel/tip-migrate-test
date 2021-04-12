@@ -1,4 +1,4 @@
-// LINT_TAG 4010564CD17DD33950294A0343B4557E63CD7D0F5CAC974AE051CD78E618FD46
+// LINT_TAG 9DA2F1772AEC02BD71B5E640A4BC90B4996593F869414DA480F057EA4C67DE59
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -102,6 +102,9 @@ class NcTypeSetupController extends ComponentController {
             };
             return;
         }
+
+        // TWJ-3786
+        ncTypeReq.productSubGroupValidate = ncTypeReq.productSubgroupValidate || ncTypeReq.productSubGroupValidate;
 
         let params = {
             "ncType":        ncTypeReq,

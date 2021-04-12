@@ -182,7 +182,7 @@
 
 </div>
 
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ></tippartnumberfindform>
-<tipassetfamilyfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipassetfamilyfindform>
+<tipcontractfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.contractFindForm" pagescope="vm"></tipcontractfindform>
+<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm" ></tippartnumberfindform>
+<tipassetfamilyfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetFamilyFindForm" pagescope="vm" style="z-index: 1070;"></tipassetfamilyfindform>

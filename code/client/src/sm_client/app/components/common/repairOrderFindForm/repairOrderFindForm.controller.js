@@ -1,4 +1,4 @@
-// LINT_TAG 875C8525CBD11277EA1001B006806D06C905DB1D6F1CE5D1A5B92D7C8109E281
+// LINT_TAG 97BFA7702B0B8998CB5C500A07CADEFA866FFDA34E6A99244B96CC103DE0D7EE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -95,11 +95,13 @@ class RepairOrderFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.repairOrderRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.repairOrderGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.repairOrderRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.repairOrderGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

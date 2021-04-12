@@ -1,4 +1,4 @@
-// LINT_TAG AA35F6342E065466E776DBC04F46709E1BA6DBDDF2E112125380880671339DD1
+// LINT_TAG D1875ECC863840C8EB425FE102BF377E039F75C0EB52A17B8B40AD5B4683A569
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -469,39 +469,40 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     deleteRecord () {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
-            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                if (this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0) {
-                    let params = {
-                        "critSn":       this.domain.selectedListRow.critSn,
-                        "businessUnit": this.domain.selectedListRow.businessUnit
-                    };
-                    this.dataService.deleteIpCriteria(params).then(data => {
-                        if (data.data.message) {
-                            this.warningMessage = data.data.message;
-                            angular.element("#specCriteriaParentWarningModal").modal("show");
-                        } else {
-                            if (this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0) {
-                                let rowIndex = this.domain.criteriaGridData.indexOf(this.domain.selectedListRow);
-                                if (rowIndex > -1) {
-                                    this.domain.criteriaGridData.splice(rowIndex, 1);
-                                }
-                            }
-                            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
-                                let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
-                                if (rowIndex > -1) {
-                                    this.domain.currentGridResults.splice(rowIndex, 1);
-                                }
-                            }
-                            this.domain.selectedListRow = null;
-                            this.domain.modifiedCritRecord = null;
-                            this.updateHeaderInfo();
-                            this.$state.go("app.specificcriteria.specificcriterialist");
+        this.processingSpecificOrCommonCriteriaDelete(this, 'IP', this.domain.ipSetup.reqCritApproval,
+            this.domain.ipSetup.approvalGroup, this.deleteIPRecord);
+    }
+
+    deleteIPRecord(self = this) {
+        if (self.domain.selectedListRow && self.domain.selectedListRow.critSn > 0) {
+            let params = {
+                "critSn":       self.domain.selectedListRow.critSn,
+                "businessUnit": self.domain.selectedListRow.businessUnit
+            };
+            self.dataService.deleteIpCriteria(params).then(data => {
+                if (data.data.message) {
+                    self.warningMessage = data.data.message;
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
+                } else {
+                    if (self.domain.criteriaGridData && self.domain.criteriaGridData.length > 0) {
+                        let rowIndex = self.domain.criteriaGridData.indexOf(self.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            self.domain.criteriaGridData.splice(rowIndex, 1);
                         }
-                    });
+                    }
+                    if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0) {
+                        let rowIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            self.domain.currentGridResults.splice(rowIndex, 1);
+                        }
+                    }
+                    self.domain.selectedListRow = null;
+                    self.domain.modifiedCritRecord = null;
+                    self.updateHeaderInfo();
+                    self.$state.go("app.specificcriteria.specificcriterialist");
                 }
-            }
-        });
+            });
+        }
     }
 
     saveDataToDb () {
@@ -853,7 +854,7 @@ class SpecificCriteriaController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 300;
+        gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -877,7 +878,7 @@ class SpecificCriteriaController extends ComponentController {
     getNewSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0], this.showError );
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         gridConfig.stateStoring = initGridStateStoring( this, this.newSpecCritGridContainer, this.newSpecCritGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false );
@@ -891,7 +892,7 @@ class SpecificCriteriaController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.stateStoring = initGridStateStoring( this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName );
-        gridConfig.height = 200;
+        gridConfig.height = 350;
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false );
             //Add pivot grid button

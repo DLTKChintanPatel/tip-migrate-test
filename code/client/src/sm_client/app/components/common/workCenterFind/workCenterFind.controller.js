@@ -1,4 +1,4 @@
-// LINT_TAG A2A372882BE9008BE899F3C69986EDC7257F1833B32FCD413296720D1B44D816
+// LINT_TAG 2F774DC5D31E59F3477A636049E62A6ACFFAF4E10008F163C5C9133CE9F8098
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -82,11 +82,13 @@ class WorkCenterFindController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.workCenterRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.workCenterGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.workCenterRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.workCenterGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

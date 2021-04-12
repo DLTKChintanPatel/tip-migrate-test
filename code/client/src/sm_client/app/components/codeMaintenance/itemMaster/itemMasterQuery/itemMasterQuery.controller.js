@@ -1,4 +1,4 @@
-// LINT_TAG 96A540FC2DD516A87637D4545E5B60284B2E4D0195F4A3D7B678D0719AFABA0F
+// LINT_TAG A3C8F3B50231C1EF444BE3B8D9837312E1D070FD24B82BEC539E5E32ECB099C3
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -26,6 +26,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.isFromUIConfig = false;
+        this.findFormLoaded = {};
         var self = this;
 
         if (this.$state.current.name.includes('uiconfig')) {
@@ -3377,7 +3378,10 @@ class ItemMasterQueryController extends ItemMasterController {
     // }
 
     openPartFind () {
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
@@ -3402,8 +3406,11 @@ class ItemMasterQueryController extends ItemMasterController {
     // }
 
     openProdGroupFindForm() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm( this );
+        this.findFormLoaded.productGroupFindForm = true;
+        this.timeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm( this );
+        }, 0);
     }
 
     productGroupFindFormGridClickOK ( selectedRow ) {
@@ -3418,8 +3425,11 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     openProductSubGroupFindForm() {
-        angular.element("#productSubGroupQuery").modal('show');
-        openProductSubGroupFindForm( this );
+        this.findFormLoaded.productSubGroupFindForm = true;
+        this.timeout(() => {
+            angular.element("#productSubGroupQuery").modal('show');
+            openProductSubGroupFindForm( this );
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK( selectedRow ) {
@@ -3430,8 +3440,11 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     openRouteFindForm() {
-        angular.element( '#routeCodeQuery' ).modal( 'show' );
-        openRouteCodeFindForm( this );
+        this.findFormLoaded.routeCodeFindForm = true;
+        this.timeout(() => {
+            angular.element( '#routeCodeQuery' ).modal( 'show' );
+            openRouteCodeFindForm( this );
+        }, 0);
     }
 
     routeCodeFindFormGridClickOK( selectedRow ) {
@@ -3442,8 +3455,11 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     openPartGroupForm() {
-        angular.element( '#partGroupQuery' ).modal( 'show' );
-        openPartGroupFindForm( this );
+        this.findFormLoaded.partGroupFindForm = true;
+        this.timeout(() => {
+            angular.element( '#partGroupQuery' ).modal( 'show' );
+            openPartGroupFindForm( this );
+        }, 0);
     }
 
     partGroupFindFormGridClickOK( selectedRow ) {
@@ -3454,8 +3470,11 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     openFactoryForm() {
-        angular.element( '#factoryQuery' ).modal( 'show' );
-        openFactoryFindForm( this );
+        this.findFormLoaded.factoryFindForm = true;
+        this.timeout(() => {
+            angular.element( '#factoryQuery' ).modal( 'show' );
+            openFactoryFindForm( this );
+        }, 0);
     }
 
     factoryFindFormGridClickOK( selectedRow ) {
@@ -3470,8 +3489,11 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     openCommodityCodeFindForm() {
-        angular.element( '#commodityQuery' ).modal( 'show' );
-        openCommodityFindForm( this );
+        this.findFormLoaded.commodityFindForm = true;
+        this.timeout(() => {
+            angular.element( '#commodityQuery' ).modal( 'show' );
+            openCommodityFindForm( this );
+        }, 0);
     }
 
     commodityFindFormGridClickOK(selectedRow) {
@@ -3482,7 +3504,10 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     openPartCriticalityForm() {
-        openPartCriticalityFindForm(this);
+        this.findFormLoaded.partCriticalityFindForm = true;
+        this.timeout(() => {
+            openPartCriticalityFindForm(this);
+        }, 0);
     }
 
     partCriticalityFindFormGridClickOK(selectedRow) {

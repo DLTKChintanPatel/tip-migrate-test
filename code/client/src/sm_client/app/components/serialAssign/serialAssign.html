@@ -44,7 +44,7 @@
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="serialassign">{{vm.vari[0].SERIAL_NUMBER_ASSIGNMENT}}</a>
+            <a ui-sref="app.serialassign">{{vm.vari[0].SERIAL_NUMBER_ASSIGNMENT}}</a>
         </li>
     </ul>
 </div>
@@ -272,7 +272,7 @@
     </div>
 </div>
 
-<div class="modal" id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;">
+<div class="modal modal-auto-scroll" id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" >
@@ -489,12 +489,12 @@
     </div>
 </div>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipworkorderfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workOrderFindForm" pagescope="vm"></tipworkorderfindform>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
 
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm"></tipcustomerfindform>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.operationFindForm" pagescope="vm"></tipoperationfindform>
 
-<tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
+<tipitemmastercontrolform lang="vm.vari[0]" ng-if="vm.findFormLoaded.itemMasterControlForm" pagescope="vm"></tipitemmastercontrolform>

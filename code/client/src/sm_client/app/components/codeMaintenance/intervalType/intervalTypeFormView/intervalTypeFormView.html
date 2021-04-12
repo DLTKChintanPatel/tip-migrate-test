@@ -8,7 +8,7 @@
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I'">
+    <fieldset ng-disabled="!vm.domain.newRecord && vm.isScreenDisable()">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">

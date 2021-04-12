@@ -1,4 +1,4 @@
-// LINT_TAG 72BD812012C01399063021B9FEA38CB7793C22059AF40B9BB1704C92C69AADE2
+// LINT_TAG 93D06B21ED11D8DC9FA08C374A62614BF7A46C00A70D174501D4BDA6DF2E08F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -146,6 +146,7 @@ class RIResultController extends ReceivingInspectionController {
                         this.$state.go('app.receivinginspection.nontraceableresult');
                     }
                 }
+                this.updateGrid();
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
@@ -842,7 +843,7 @@ class RIResultController extends ReceivingInspectionController {
             "userAcceptedWarnings": angular.copy(this.resultAcceptedWarnings),
             "approvalToggle":       approvalToggle ? true : false
         };
-        this.resultAcceptedWarnings = [];
+        // this.resultAcceptedWarnings = [];
         if ((this.isInspectionComplete || fai) && !approvalToggle) {
             params.completeInspection = true;
         }
@@ -883,6 +884,7 @@ class RIResultController extends ReceivingInspectionController {
                 if (data.message) {
                     this.handleValidationErrors(data.message, fai);
                 } else {
+                    this.resultAcceptedWarnings = [];
                     angular.element('#faiCompletionModal').modal('hide');
                     this.domain.setFlagChange(false);
                     if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
@@ -953,7 +955,7 @@ class RIResultController extends ReceivingInspectionController {
             this.domain.focusId = "";
             let validData = true;
             this.domain.savedDataConfirmMsgs = [];
-            this.resultAcceptedWarnings = [];
+            // this.resultAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
@@ -1006,11 +1008,29 @@ class RIResultController extends ReceivingInspectionController {
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-            this.confirmMessage = createWarningMessage;
-            angular.element('#riresultconfirmmodal').modal('show');
+                        
+            this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    var self = this;
+                    let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
+                        return element[0] == self.domain.focusId;
+                    });
+            
+                    if (index > -1) {
+                        this.domain.savedDataConfirmMsgs.splice(index, 1);
+                        this.resultAcceptedWarnings.push(this.domain.focusId);
+                    }
+                    this.showNextWarningMessage();
+                } else {
+                    this.resultAcceptedWarnings = [];
+                    this.doFocus();
+                }
+            });
+            return false;
         } else {
             this.domain.focusId = "";
             this.saveRiResult(this.faiSave);
+            return true;
         }
     }
 
@@ -1028,10 +1048,12 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     confirmModalClickNo() {
+        this.resultAcceptedWarnings = [];
         this.doFocus();
     }
 
     warningClickOk() {
+        this.resultAcceptedWarnings = [];
         this.doFocus();
     }
 
@@ -1238,7 +1260,9 @@ class RIResultController extends ReceivingInspectionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -1437,7 +1461,8 @@ class RIResultController extends ReceivingInspectionController {
             "ncQtyInsp":            "qtyInsp",
             "releaseNum":           "releaseNum",
             "ncPartCriticality":    "partCriticalityCode",
-            "ncPriority":           "inspPriority"
+            "ncPriority":           "inspPriority",
+            "ncBuyer":              "partBuyer"
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params = {

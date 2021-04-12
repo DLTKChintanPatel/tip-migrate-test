@@ -1,4 +1,4 @@
-// LINT_TAG FE03DD0AABA13672AB7AD8382BF30264B74D8648979EF8B13F3EF047BFEE6CE8
+// LINT_TAG 41485156859C7F06515F3210B70BEAC61BC6BFB47F711C8B1056F0B418CCD0D1
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -58,10 +58,6 @@ class tcDetailService {
 
     updateTcLowerLevel ( params ) {
         return this.dataService.updateTcLowerLevel( params ).then( result => result.data );
-    }
-
-    tcUlCompletionValidation ( params ) {
-        return this.dataService.tcUlCompletionValidation( params ).then( result => result.data );
     }
 
     completeTraceableConfigureation ( params ) {
@@ -1854,6 +1850,9 @@ class tcDetailService {
                     e.editorOptions.fieldEditEnabled = false;
                 }
             }
+            if ( e.dataField == 'llDesignRevision' ) {
+                e.editorOptions.maxLength = 20;
+            }
         }
     }
 
@@ -2541,6 +2540,7 @@ class tcDetailService {
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
                             row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                            row.shelfLifeWipExpiration = typeof row.shelfLifeWipExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }

@@ -9,7 +9,7 @@
                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RICriteriaGridContainer]"
                 lang="vm.vari[0]" 
                 securitygroups="vm.securityGroups" 
-                gridcanedit="!vm.fieldReadOnly"
+                gridcanedit="vm.canEditCriteriaGridAndResults"
                 savestate= "vm.saveGridConfigOkClick"
                 deletestate= "vm.onGridConfigDeleteClick"
                 pagescope="vm">
@@ -262,7 +262,7 @@
                             {{vm.vari[0].EDIT_INSERTED }}
                         </button>
                         <button type="button" class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X'"
-                            ng-attr-title="{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}" style="width: 190px">
+                            ng-attr-title="{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}">
                             {{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}
                         </button>
                     </div>

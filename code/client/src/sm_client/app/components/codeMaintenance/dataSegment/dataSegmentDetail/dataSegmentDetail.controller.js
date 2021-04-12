@@ -1,4 +1,4 @@
-// LINT_TAG 2F0EB041594DD7A8992831F115B9F71C08654C49D0F5F88F0E94BCB58A11FB7D
+// LINT_TAG D865A1E8D3A918836497C8F42301208BA7BB559DC74954448E6263D800332153
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -34,6 +34,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.methods = [ '%', 'F' ];
         this.receiverIntefaceFieldList = [ 'CUSTOM1', 'CUSTOM2', 'CUSTOM3' ];
+        this.toleranceValidationList = this.getToleranceValidationList();
         this.filteredReceiverIntefaceFieldList = angular.copy(this.receiverIntefaceFieldList);
         this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE };
         this.methodDesc = '';
@@ -86,6 +87,23 @@ class DataSegmentDetailController extends DataSegmentController {
         //Record Asset
         this.recordAssetGroupsGridContainer = this.enums.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+    }
+
+    getToleranceValidationList() {
+        return [
+            {
+                'id':   'N',
+                'name': this.vari[0].N_NO_VALIDATION_WARNING
+            },
+            {
+                'id':   'M',
+                'name': this.vari[0].M_MESSAGE_WARNING
+            },
+            {
+                'id':   'P',
+                'name': this.vari[0].P_PREVENT_COMPLETION_WITHOUT_OVERRIDE
+            }
+        ];
     }
 
     getListInvItemNumberGridConfig(self) {
@@ -320,7 +338,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     });
                     for (let i = 0; i < groupsToShow.length; i++) {
                         let elem = angular.copy(this.previewElement);
-                        elem.required = groupsToShow[i].isRequired == 'T' || this.segmentRecord.required == 'T';
+                        elem.required = groupsToShow[i].isRequired == 'T';
                         elem.drawRedBorder = elem.required;
                         let label;
                         if (this.segmentRecord.assetInputType == 'assetNumber') {
@@ -334,7 +352,6 @@ class DataSegmentDetailController extends DataSegmentController {
                     }
                 } else if (this.segmentRecord.assetInputType == "undefined") {
                     let elem = angular.copy(this.previewElement);
-                    elem.required = this.segmentRecord.required == 'T';
                     elem.label = '""';
                     subElements.push(this.previewElement);
                 }
@@ -411,6 +428,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.machineCapable = "F";
         this.segmentRecord.machineDataRetrievalMethod = "S";
         this.segmentRecord.dataCaptureLevel = "O";
+        this.segmentRecord.toleranceValidation = "N";
         this.screenIsViewOnly = false;
         this.newRecord = true;
         this.isFirstTimeLapseRow = true;
@@ -597,7 +615,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
             newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
             newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
-
+            newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
             //Prepare data to send to server-- start
             let params = angular.copy(newElement);
             //create clob---Start
@@ -752,6 +770,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
         newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
         newElement.machineDataTestName = this.segmentRecord.machineDataTestName;
+        newElement.toleranceValidation = this.segmentRecord.toleranceValidation || "N";
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         //create clob---Start
@@ -845,7 +864,6 @@ class DataSegmentDetailController extends DataSegmentController {
                 return;
             }
             customAttributes.assetInputType = this.segmentRecord.assetInputType;
-            customAttributes.required = this.segmentRecord.required;
             customAttributes.recordAssetGroupsGrid = this.domain.recordAssetGroupsGridData;
         }
 
@@ -930,6 +948,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
+        newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         // insert grid rows as attribute-- start
@@ -1939,8 +1958,8 @@ class DataSegmentDetailController extends DataSegmentController {
                     e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         let updatedRow = this.domain.recordAssetGroupsGridData[idx];
-                        let previousRecordsOfThisGroup = this.domain.recordAssetGroupsGridData.filter(row => row.groupNo == args.value && row.groupName != updatedRow.groupName);
-                        if (previousRecordsOfThisGroup && previousRecordsOfThisGroup.length == 1 && previousRecordsOfThisGroup[0].isRequired == "T") {
+                        let previousRecordsOfThisGroup = this.domain.recordAssetGroupsGridData.filter(row => row.groupNo == args.value && row.rowId != updatedRow.rowId);
+                        if (previousRecordsOfThisGroup.length > 0 && (previousRecordsOfThisGroup[0].isRequired == "T" || updatedRow.isRequired == "T")) {
                             updatedRow.groupNo = args.previousValue;
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].groupNo = args.value;
@@ -1954,7 +1973,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         let updatedRow = self.domain.recordAssetGroupsGridData[idx];
                         let otherRowsWithSameGroup = self.domain.recordAssetGroupsGridData.filter(row => row.groupNo == updatedRow.groupNo);
                         if (otherRowsWithSameGroup && otherRowsWithSameGroup.length > 1 && args.value) {
-                            updatedRow.isRequired = args.previousValue ? "T" : "F";
+                            e.setValue(args.previousValue);
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].isRequired = args.value ? "T" : "F";
                             self.updateCorrespondingRecordAssetGroupsGridRows("isRequired", idx);
@@ -2028,7 +2047,9 @@ class DataSegmentDetailController extends DataSegmentController {
         };
 
         gridConfig.onRowClick = (e) => {
-            e.component.selectRowsByIndexes(e.rowIndex);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRowsByIndexes(e.rowIndex);
+            }
         };
 
         gridConfig['height'] = 250;
@@ -2100,6 +2121,11 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.domain.recordAssetGroupsGridData[idx].assetValue = assetValue.toUpperCase();
             }
         });
+    }
+
+    shouldValidateDataSegmentValue() {
+        let needToValidateElements = [ 'customDataCalculation', 'number', 'spcDataEntry', 'timeControlled', 'timeLapseEvent' ];
+        return needToValidateElements.includes(this.selectedElementType.id);
     }
 }
 

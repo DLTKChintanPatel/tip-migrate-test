@@ -1,4 +1,4 @@
-// LINT_TAG 9EA2D33A078E9811F5DBA6A02FC93490043AF2FFFDEC882A9377F20DAFD4EA4F
+// LINT_TAG 180B155080A02F35296C10374A1943AAC4EA7557C7BD6826D0C8B809AFB9BDB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -70,6 +70,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "paginate": false
         });
         this.fieldReadOnly = true;
+        this.canEditCriteriaGridAndResults = false;
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.getAttachmentSettings();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
@@ -260,13 +261,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     setEditingStatus() {
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
-        this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'C' || this.getInspStatus() == 'W';
+        this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
+        this.fieldReadOnly = this.fieldReadOnly || lodash.get(this, "domain.riPwAdmin.insertCriteria", "F") == 'F' || this.getInspStatus() == 'W';
     }
 
     loadCriteriaFromDomain() {
         this.loading = true;
         if (this.domain.previewCriteria) {
             this.fieldReadOnly = true;
+            this.canEditCriteriaGridAndResults = false;
         } else {
             this.setEditingStatus();
         }
@@ -443,7 +446,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.resultAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
+            "isViewOnly":          !this.validatedCriteria || !this.canEditCriteriaGridAndResults,
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -454,7 +457,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
+            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -512,7 +515,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getListGridConfig(self) {
         self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'));
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, this.canEditCriteriaGridAndResults, self);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -632,7 +635,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                 this.validatedCriteria = false;
-                if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
+                if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'W') {
                     let params = {
                         "value":     this.domain.currentSelectedRICriteria.critCode,
                         "valueSn":   this.domain.currentSelectedRICriteria.riResultPk,
@@ -676,7 +679,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.editorOptions.onFocusIn = function (e1) {
                         if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                             e1.component.open();
-                            if (self.getInspStatus() != 'C' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
+                            if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
                                 let params = {
                                     "value":     e.row.data.critCode,
                                     "valueSn":   e.row.data.riResultPk,
@@ -812,7 +815,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         }
                     } else {
                         // e.component.cancelEditData();
-                        if (self.getInspStatus() != 'C' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
+                        if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
                             let params = {
                                 "value":     e.row.data.critCode,
                                 "valueSn":   e.row.data.riResultPk,
@@ -863,7 +866,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         e.component.saveEditData();
                     }
                     if (!this.hasTriedValidation(e.data.critCode, e.data.riResultPk)) {
-                        if (self.getInspStatus() != 'C') {
+                        if (self.getInspStatus() != 'W') {
                             let params = {
                                 "value":     e.data.critCode,
                                 "valueSn":   e.data.riResultPk,
@@ -973,7 +976,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
                 this.validatedCriteria = false;
-                if (this.getInspStatus() != 'C' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
+                if (this.getInspStatus() != 'W' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                     let params = {
                         "value":     selectedRowsData[0].critCode,
                         "valueSn":   selectedRowsData[0].riResultPk,
@@ -1008,7 +1011,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 this.domain.currentRICriteriaIndex = currentRow;
                                 // dxdatagrid.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                 this.validatedCriteria = false;
-                                if (this.getInspStatus() != 'C' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
+                                if (this.getInspStatus() != 'W' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                                     // Begin newly added code
                                     let params = {
                                         "value":     selectedRowsData[0].critCode,
@@ -1899,7 +1902,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         gridConfig.height = 200;
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.getFaiTextArea(e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.getFaiTextArea(e);
+            }
         };
         return gridConfig;
     }
@@ -3261,7 +3266,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             if (dataGrid && this.domain.currentSelectedRICriteria && (this.domain.currentSelectedRICriteria.toleranceType != 'C' || this.domain.currentSelectedRICriteria.measurementType != 'V')) {
                 let row = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
                 if (row && row.length > 0 && this.domain.currentSelectedRI) {
-                    return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');
+                    return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspStatus == 'S');
                 } else {
                     return true;
                 }
@@ -3510,16 +3515,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     getResultRemarksEditingState() {
-        let canEdit = true;
-        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
-            canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
-        }
-        return (this.getInspStatus() != 'C') && !this.fieldReadOnly && canEdit;
+        return (this.getInspStatus() != 'W') && this.canEditCriteriaGridAndResults;
     }
 
     getInsTextEditingState() {
         let canEdit = true;
-        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
+        if (this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.inspStatus != 'W') {
             canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
         }
         return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly && canEdit;
@@ -3537,6 +3538,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     setScreenViewOnly() {
         this.fieldReadOnly = true;
+        this.canEditCriteriaGridAndResults = false;
         $('#instructionsContainer').attr('contenteditable', false);
         $('#resultRemarksContainer').attr('contenteditable', false);
         this.resultAttachSettings.isViewOnly = true;
@@ -3554,6 +3556,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     machineModalClickCancel() {
         this.isInPollingMode = false;
+    }
+
+    calculateCellValueForDefectCode(defectCode, businessUnit) {
+        if (!this.isNullOrUndefined(this.inspectionData.defectCodes)) {
+            let defectCodeData = this.inspectionData.defectCodes.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
+            return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+        }
     }
 }
 

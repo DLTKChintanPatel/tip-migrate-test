@@ -1,4 +1,4 @@
-// LINT_TAG 2C74A1A5D6694C7B7E402CEEAC5825C75C8BFFE84893ABA0FC85E789ABA9B6C7
+// LINT_TAG C9151C6FC61C5AE881B73E6C5C4F0B0BE4BCB75C6EC3E393714414E6576E3679
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -126,7 +126,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (!this.relationDataEdited) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.relationDataEdited) {
                 this.currentSelectedRecord = e.data;
             }
             this.changeSelectedRow();

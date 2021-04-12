@@ -1,4 +1,4 @@
-// LINT_TAG C9C6388EEB3CEB672217FE50017AC4AF38DFBDC6E421B4DA76667DB3B13FDCAF
+// LINT_TAG 88D71F2FBAEBB456D223E792421A4B7EDB8430DCAC230D1C8C1F9F380D36A1D4
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -71,6 +71,10 @@ class GridViewController extends PurchasingDetailController {
             "mode":          "virtual",
             "showScrollbar": "always"
         };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         gridConfig.focusedRowEnabled = true;
         gridConfig.selection.mode = this.selectMode;
         gridConfig.keyExpr = [ "poNumber", "poLine", "releaseNumber", "businessUnit", "routeCode", "inspRequired", "poLineStatus", "hostOrganization", "revision" ];
@@ -79,7 +83,7 @@ class GridViewController extends PurchasingDetailController {
             $log.info('onContentReady');
             let dataGrid = e.component;
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if (sortOptions.length > 0) {
+            if (sortOptions && sortOptions.length > 0) {
                 let opt = sortOptions[0];
                 if (opt) {
                     if ((typeof opt.selector) == 'function') {
@@ -138,7 +142,7 @@ class GridViewController extends PurchasingDetailController {
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (self.selectMode == 'single') {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && self.selectMode == 'single') {
                 // this.gridViewService.currentRecordIndex = this.gridViewService.poLineList.indexOf(e.selectedRowsData[0]);
                 if (gridDoubleClick(e)) {
                     $log.info("onRowClick gridDoubleClick: ", e);
@@ -291,6 +295,8 @@ class GridViewController extends PurchasingDetailController {
 
         // let element = dataGrid.getRowElement(this.gridViewService.opLineIndex);
         // dataGrid.getScrollable().scrollToElement(element);
+
+        this.scrollToSelectedListRow(dataGrid, this.gridViewService.opLineIndex);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 89A23860C7390517EF5DCCABD7A0555CC93DA1DFF15A1B194DD63EC247612260
+// LINT_TAG 258BCEF07E1795D211B45F99C315FB9083B91E9A3B7229285B4331F3E23BB471
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -46,7 +46,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
             $log.info( "specificInstructions OPERATION_CHANGED" );
-            self.getSpecificInstructions();
+            let doNotResetBatch = arg ? arg.doNotResetBatch : false;
+            self.getSpecificInstructions(doNotResetBatch);
         } );
 
         $scope.$on( 'SFE_RECORD_CHANGED', function ( event, arg ) {
@@ -76,6 +77,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             self.setFocusFromBarcode();
         } );
 
+        $scope.$on( 'BATCH_LOCKED', function ( event, arg ) {
+            self.setCustomeElementsReadonly(self.customDataCaptureInstView);
+        } );
+
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "sfe opNotes tip:logout" );
             this.removeOrAddListeners( false );
@@ -95,7 +100,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     activate () {
-        this.getSpecificInstructions();
+        this.refreshPromise.then(() => {
+            this.getSpecificInstructions();
+        });
         if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.orderQty) {
             this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         }
@@ -103,19 +110,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         super.activate();
     }
 
-    getSpecificInstructions () {
+    getSpecificInstructions (doNotResetBatch) {
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
         this.domain.customElementsUpdated = false;
         this.domain.fromSfeInstruction = true;
         this.domain.isTimeLapseElementInStep = false;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
-        this.domain.currentSelectedBatchIndex = 0;
+        this.domain.currentSelectedBatchIndex = (doNotResetBatch && this.domain.currentSelectedBatchIndex) ? this.domain.currentSelectedBatchIndex : 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
-            this.domain.currentOperationInfo.isOperationReadOnly = this.domain.currentOperationInfo.isOperationReadOnly || (this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F');
-            this.recordIsViewOnly = this.recordIsViewOnly || this.domain.currentOperationInfo.isOperationReadOnly;
-        }
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
             && this.domain.current.gridData[this.domain.current.recordIndex] &&
@@ -123,19 +126,21 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             let request = {
-                "operationCode":        this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "opcodeRevision":       this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                "partNumber":           this.domain.selectedWorkOrderData.partNumber,
-                "partRevision":         this.domain.selectedWorkOrderData.partRevision,
-                "workOrder":            this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "stepOrder":            this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "subStepOrder":         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode":            this.domain.selectedWorkOrderData.templateRouterCodeUsed,
-                "routeNumber":          this.domain.selectedWorkOrderData.templateRouteNumberUsed,
-                "businessUnit":         this.userData.businessUnit,
-                'planNumber':           this.domain.current.gridData[this.domain.current.recordIndex].planNumber ? this.domain.current.gridData[this.domain.current.recordIndex].planNumber : null,
-                'planRevision':         this.domain.current.gridData[this.domain.current.recordIndex].planRevision ? this.domain.current.gridData[this.domain.current.recordIndex].planRevision : null,
-                'isFromSFEInstruction': true
+                "operationCode":          this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "opcodeRevision":         this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                "partNumber":             this.domain.selectedWorkOrderData.partNumber,
+                "partRevision":           this.domain.selectedWorkOrderData.partRevision,
+                "workOrder":              this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "stepOrder":              this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "subStepOrder":           this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode":              this.domain.selectedWorkOrderData.templateRouterCodeUsed,
+                "routeNumber":            this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "businessUnit":           this.userData.businessUnit,
+                'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
+                'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
+                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(),
+                "changeEventNumber":      this.isCurrentSelectedWorkOrderInProcessOfChangeEvent() ? this.domain.selectedWorkOrderData.changeEventNum - 1 : this.domain.selectedWorkOrderData.changeEventNum,
+                'isFromSFEInstruction':   true
             };
 
             this.instructionService.getSFEInstructionData( request )
@@ -143,21 +148,23 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
-                    } else {
-                        this.instructionData = data;
-                        if (this.instructionData.instructionData.length > 1) {
-                            this.currentIndex = -1;
-                        } else {
-                            this.currentIndex = 0;
-                        }
-                        this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
-                        this.domain.setSfeInstructionData( data );
-                        this.setSpecificInstructions();
-                        this.getSavedElementsInstData();
-                        this.loadSnTransHist();
                     }
+                    this.instructionData = data;
+                    if (this.instructionData.instructionData.length > 1) {
+                        this.currentIndex = -1;
+                    } else {
+                        this.currentIndex = 0;
+                    }
+                    this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
+                    this.domain.setSfeInstructionData( data );
+                    this.setSpecificInstructions();
+                    this.getSavedElementsInstData();
+                    this.loadSnTransHist();
                 } );
             this.setInstructionHeader();
+        } else {
+            this.instructionData = { "instructionData": [] };
+            this.setSpecificInstructions();
         }
     }
 
@@ -214,6 +221,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
             const div = document.createElement('div');
             div.className = 'col-md-12';
+            this.memoText = this.removeDeleteButtonFromSpecInst(this.memoText);
             div.innerHTML = this.memoText;
             if (document.getElementById('opInstDiv')) {
                 document.getElementById('opInstDiv').innerHTML = "";
@@ -229,7 +237,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             if (this.customRecordDetail) {
                 this.setHasCustomElementData(this.customRecordDetail.moduleFk, this.customRecordDetail.moduleRev, this.customRecordDetail.moduleName);
             } else {
-                this.setHasCustomElementData(0, 0, "SN"); // No custom Element
+                this.setHasCustomElementData(0, 0, "SNS"); // No custom Element
             }
 
             this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView.length > 0;
@@ -298,9 +306,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 //this.customElementData[element.bindValue4] = element.maxLimitTc;
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
-                    element.attachmentSettings = this.getAttachmentSettings();
+                    element.attachmentSettings = this.getAttachmentSettings(true);
+                    element.attachmentSaveEvent = () => {
+                        this.customeElementDataInstUpdated();
+                        if (!this.customElementInstData[element.id]) {
+                            this.customElementInstData[element.id] = "";
+                        }
+                    };
                 }
-                if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
+                if (element.elementType === 'spcDataEntry') {
                     this.customElementInstData[element.bindValue] = true;
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';
@@ -518,7 +532,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     setElementReadOnly(element) {
-        element.isReadOnly = this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C';
+        element.isReadOnly = this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
         if (element.elementType === "recordAsset") {
             if (element.subElements && element.subElements.length > 0) {
                 element.subElements.forEach(subElement => {
@@ -551,8 +565,18 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = tempTimeLapseBatchData.gridRows || [];
+        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = [];
 
+        //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
+        //opTimeLapseData record which needs to be filtered out
+        if (tempTimeLapseBatchData.gridRows) {
+            let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+                && record.subStepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
+                && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+            if (!this.objectIsEmpty(timeLapseGridRow)) {
+                this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+            }
+        }
         //After rendering time lapse element, need to populate fields with already saved data value
         if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch
             && this.domain.currentSelectedBatch.batchNumber && this.customElementInstData) {
@@ -575,6 +599,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
         } else {
             this.domain.isBatchRecordEdited = true;
+            this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
             this.domain.currentSelectedBatch.quantity = this.domain.currentSelectedTimeLapseBatchRecords.length;
             this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] = [];
             let serialNumberList = this.domain.currentSelectedTimeLapseBatchRecords.map(row => row.serialNumber);
@@ -710,10 +735,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementInstData[element.id]" />
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" ng-model="vm.customElementInstData[element.id]" />
                         </div>
                         <div class="col-sm-1">
-                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
                                 {{vm.vari[0].STAMP}}
                             </button>
                             <button class="btn btn-default btn-sm" ng-if="vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
@@ -827,8 +852,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     customeElementDataInstUpdated() {
-        this.domain.customElementsUpdated = true;
-        this.isCustomElementEdited = true;
+        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                this.domain.customElementsUpdated = true;
+                this.isCustomElementEdited = true;
+            }
+        });
     }
 
     // toggleImage () {
@@ -971,7 +1000,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     disableSaveInstDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.domain.customElementsUpdated
-            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C';
+            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
     }
 
     saveInstCustomElementsData() {
@@ -1044,6 +1073,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
+                        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                         this.domain.customElementsUpdated = false;
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
@@ -1259,10 +1289,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             batchNumber = batchRecord.batchNumber;
         }
         //this.customElementInstData = {};
+        let customDataCaptureInstViewIndexsThatHaveData = new Set();
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
                     if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId && this.customDataCaptureInstView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
+                        customDataCaptureInstViewIndexsThatHaveData.add(j);
                         switch (this.customDataCaptureInstView[j].elementType) {
                             case 'input':
                             case 'checkbox':
@@ -1297,6 +1329,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                         this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
                                         this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
                                     });
+                                } else {
+                                    this.customDataCaptureInstView[j].showSpcDataEntryGrid = false;
+                                    this.customDataCaptureInstView[j].spcDataEntryList = [];
                                 }
                                 break;
                             }
@@ -1349,15 +1384,28 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
             }
         }
+
+        this.customDataCaptureInstView.forEach((dataCapture, j) => {
+            if (!customDataCaptureInstViewIndexsThatHaveData.has(j)) {
+                this.clearCustomDataCaptureElementValues(dataCapture);
+            }
+        });
+
         this.assignUILayoutDataSources(this.customDataCaptureInstView);
 
-        if (this.customDataCaptureInstView.length > 0) {
-            for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
-                if (this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
-                    this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings();
-                }
-            }
-        }
+        // if (this.customDataCaptureInstView.length > 0) {
+        //     for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
+        //         if (this.customElementInstData[this.customDataCaptureInstView[i].id] == undefined && this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
+        //             this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings(true);
+        //             this.customDataCaptureInstView[i].attachmentSaveEvent = () => {
+        //                 this.customeElementDataInstUpdated();
+        //                 if (!this.customElementInstData[this.customDataCaptureInstView[i].id]) {
+        //                     this.customElementInstData[this.customDataCaptureInstView[i].id] = "";
+        //                 }
+        //             };
+        //         }
+        //     }
+        // }
 
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
@@ -1376,6 +1424,39 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
+    }
+
+    clearCustomDataCaptureElementValues(customDataCaptureInst) {
+        let elementId = customDataCaptureInst.elementId;
+        switch (customDataCaptureInst.elementType) {
+            case 'textarea':
+            case 'attachmentbarWithTextarea': {
+                customDataCaptureInst.memoTextOriginal = "";
+                customDataCaptureInst.attachmentSettings.attachmentGrp = 0;
+                break;
+            }
+            case 'spcDataEntry': {
+                customDataCaptureInst.memoTextOriginal = "";
+                customDataCaptureInst.showSpcDataEntryGrid = false;
+                customDataCaptureInst.spcDataEntryList = [];
+                break;
+            }
+            case 'timeControlled': {
+                // confused. What to clear? no data came for batch but element id
+                break;
+            }
+            case 'timeLapseEvent': {
+                this.populateTimeLapseSegmentFieldsWithSavedValue({ "elementId": elementId }, customDataCaptureInst, this.customElementInstData);
+                break;
+            }
+            case 'customDataCalculation': {
+                this.customDataCalculationElements[this.elementIdtoCustomElement[elementId]].gridGenerated = true;
+                break;
+            }
+            default: {
+                break;
+            }
+        }
     }
 
     allowPrevInstDataCapture () {
@@ -1425,9 +1506,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     cancelInstCustomElementsData() {
-        this.domain.customElementsUpdated = false;
-        this.setSpecificInstructions();
-        this.getSavedElementsInstData();
+        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+            this.domain.customElementsUpdated = false;
+            this.setSpecificInstructions();
+            this.getSavedElementsInstData();
+        });
     }
 
     stampClickEvent(element) {
@@ -1476,7 +1559,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.dataSource[element.bindValue] = "";
             }
         }
-        this.domain.customElementsUpdated = true;
+        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                this.domain.customElementsUpdated = true;
+            }
+        });
     }
 
     stopStampEvent(element) {
@@ -1603,10 +1690,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         };
 
         gridConfig['onRowUpdated'] = (e) => {
-            let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
-            self.editCustomDataRow[id] = true;
-            self.editedCustomDataCalcId = id;
-            self.evaluateFormula(id);
+            self.lockBatchRecord(self.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
+                    let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                    self.editCustomDataRow[id] = true;
+                    self.editedCustomDataCalcId = id;
+                    self.evaluateFormula(id);
+                }
+            });
         };
 
         // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -1935,6 +2026,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     cancelCustomDataChanges(customCalcElement) {
         this.customDataCalcGridData[customCalcElement.id] = angular.copy(this.currentCustomGrid[customCalcElement.id]);
         this.editCustomDataRow[customCalcElement.id] = false;
+        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
     }
 
     saveCustomDataChanges(customCalcElement) {
@@ -2000,6 +2092,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
                 this.isCustomElementEdited = false;
                 this.domain.isBatchRecordEdited = false;
+                this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                 this.editCustomDataRow = {};
             }
         });
@@ -2273,7 +2366,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         gridConfig.width = "100%";
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -2351,6 +2446,18 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.setCurrentBatchSerialNumbers();
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly
         || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly;
+        this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then( data => {
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if ( data.isLocked && this.domain.batchLockedByOther) {
+                    this.recordIsViewOnly = this.recordIsViewOnly || this.domain.batchLockedByOther;
+                    this.domain.messageDialogBoxService.show(this.domain.recordLockStatusMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.notificationService) {
+                    this.notificationService.subscribe(this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
+                }
+            }
+        });
         this.customElementInstData = {};
         this.buildCustomDataElements();
         this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch);

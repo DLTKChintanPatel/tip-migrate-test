@@ -1,4 +1,4 @@
-// LINT_TAG 20AC1E5AB600EDA05675D81B7A2B89558AF02B9E09C8DB821BBDF2B487D3C38C
+// LINT_TAG B12C66C70ECA70B8A2C2305AE1FB14784663481E2CC37E6DC48FAAB6F58BC6B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -63,8 +63,8 @@ class RecordToolUsageController extends ComponentController {
     }
 
     setRecordToolTabAccess() {
-        if (this.userData.menuAccessMap.GTfrmGtRecordToolUsage233 &&
-            this.userData.menuAccessMap.GTfrmGtRecordToolUsage233.accessType == 'E') {
+        if (this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 &&
+            this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType == 'E') {
             this.recordToolIsScreenReadOnly = false;
         } else {
             this.recordToolIsScreenReadOnly = true;
@@ -124,7 +124,9 @@ class RecordToolUsageController extends ComponentController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(self.selectedRecordTool, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(self.selectedRecordTool, false);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {

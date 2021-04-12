@@ -1,4 +1,4 @@
-// LINT_TAG DA74996110FFEA6C2A95A21A038802C81ABEC8872AD22999E81407C84D03F673
+// LINT_TAG 75D3E86FFD74B3CC5C05016A420A21D3D4B11FC65AEE3190E102A52E07D7997F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -90,11 +90,13 @@ class WarehouseFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.warehouseRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.warehouseGridClickOK();
-                }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.warehouseRowData = e.data;
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.warehouseGridClickOK();
+                    }, 0);
+                }
             }
         };
         return gridConfig;

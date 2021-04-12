@@ -1,4 +1,4 @@
-// LINT_TAG C5820EE3D5295FF2F379CFF3741C8C8BCD71BCA114927AF1F77FD29533843BF2
+// LINT_TAG 5546FCDCB98669CCACD6AA52D312A4FD4958AA791DF18A16043584FA1FE5B3E1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -96,12 +96,14 @@ class BinLocationFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.binLocRowData = e.data;
-            if (!blffc.multi) {
-                if (gridDoubleClick(e)) {
-                    this.timeout(() => {
-                        this.clickBinLocOkFunction();
-                    }, 0);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.binLocRowData = e.data;
+                if (!blffc.multi) {
+                    if (gridDoubleClick(e)) {
+                        this.timeout(() => {
+                            this.clickBinLocOkFunction();
+                        }, 0);
+                    }
                 }
             }
         };

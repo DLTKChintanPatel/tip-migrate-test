@@ -1,4 +1,4 @@
-// LINT_TAG B8BA84FB83BFB7F83EAE52417E85DC0FD29B74FC667AE7834E4B33F829198F6D
+// LINT_TAG 3957A583EAE86DF91C143E1CC885381FC9FA789FE8B99CEB729C610534A25748
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -325,9 +325,11 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         gridConfig.height = 250;
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
-            this.taskPlanTemplateUpper = rows[0].ncTaskPlanTemplateUpper;
-            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+                this.taskPlanTemplateUpper = rows[0].ncTaskPlanTemplateUpper;
+                this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+            }
         };
         return gridConfig;
     }
@@ -353,8 +355,9 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let ncTaskCodeRowData = e.data;
-            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                lcThis.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged Template', e );

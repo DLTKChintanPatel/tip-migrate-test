@@ -193,7 +193,7 @@
                 <label >{{vm.vari[0].DATE_OF_INVENTORY}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="vm.disableFldBasedOnCondition() || !vm.domain.newRecord" type="date"
+                <input class="form-control" ng-disabled="vm.disableFldBasedOnCondition() || !vm.domain.newRecord" type="date" max="9999-12-31"
                        ng-model="vm.record.dateOfInventory" style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:14')">
             </div>
         </div>
@@ -305,7 +305,7 @@
                     <label>{{vm.vari[0].REQUALIFICATION_LIMIT}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" ng-disabled="true" ng-disabled="!vm.domain.newRecord" type="text" validate-number
+                    <input class="form-control" ng-disabled="true" type="text" validate-number
                         ng-model="vm.record.requalificationLimit" style="width:80%"
                         ng-focus="vm.helpModalListener(vm.vari[0].REQUALIFICATION_LIMIT, 'REQUALIFICATION_LIMIT', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:24')">
                 </div>
@@ -340,7 +340,7 @@
                 <label>{{vm.vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate() || vm.disableEditRecord()" type="date" ng-model="vm.record.shelfLifeExpirationDate"
+                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate() || vm.disableEditRecord()" type="date" ng-model="vm.record.shelfLifeExpirationDate" max="9999-12-31"
                 id="shelfLifeExpirationDate" ng-change="vm.dataChanged()" style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
             </div>
         </div>
@@ -374,7 +374,8 @@
                 <!-- <span class="required" ng-show="vm.domain.newRecord && vm.record.requireManufactureDate == 'T'">*</span> -->
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="vm.disableEditRecord()" type="date" ng-model="vm.record.manufactureDate" ng-class="{'required-field': vm.domain.newRecord && vm.record.requireManufactureDate == 'T'}"
+                <input class="form-control" ng-disabled="vm.disableEditRecord()" type="date" max="9999-12-31" ng-model="vm.record.manufactureDate"
+                ng-class="{'required-field': vm.domain.newRecord && vm.record.requireManufactureDate == 'T'}"
                 id="manufactureDate" ng-change="vm.dataChanged()" style="width:80%" ng-blur="vm.updateExpirationDate()"
                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_MANUFACTURE, 'DATE_OF_MANUFACTURE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
             </div>
@@ -384,7 +385,7 @@
                 <label>{{vm.vari[0].LIFE_LIMIT_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.lifeLimitExpDate"
+                <input class="form-control" ng-disabled="true" type="date" max="9999-12-31" ng-model="vm.record.lifeLimitExpDate"
                 id="lifeLimitExpDate" ng-change="vm.dataChanged()" style="width:80%"
                 ng-focus="vm.helpModalListener(vm.vari[0].LIFE_LIMIT_EXPIRATION_DATE, 'LIFE_LIMIT_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:31')">
             </div>
@@ -435,7 +436,7 @@
                 <label>{{vm.vari[0].DATE_RECEIVER_COMPLETED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.dateReceiverCompleted"
+                <input class="form-control" ng-disabled="true" type="date" max="9999-12-31" ng-model="vm.record.dateReceiverCompleted"
                         style="width:80%"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_RECEIVER_COMPLETED, 'DATE_RECEIVER_COMPLETED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:36')">
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 7AECAD0901F6EEA2C846730B7C48DBEE2DB08C3E7F4B4C4C82EB64A98344FD04
+// LINT_TAG AE18EFBE7BF6B81156F079D5852C50698DBE3AC97DD9DDE1FE701690865409F0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -27,7 +27,8 @@ class WOOpStepRelController extends MasterDataController {
         this.isScreenReadOnly = true;
         this.findFormLoaded = {};
 
-        if (this.domain.sfeSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS') {
+        if (this.domain.sfeSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS'
+                && this.domain.selectedListRow.manufacturingPlanRequired != 'T') {
             this.isScreenReadOnly = false;
         }
 
@@ -69,7 +70,7 @@ class WOOpStepRelController extends MasterDataController {
         // }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -134,8 +135,8 @@ class WOOpStepRelController extends MasterDataController {
                 ];
                 datagrid.beginUpdate();
                 for (let column of columns) {
-                    datagrid.column(column, 'allowEditing', domain.selectedListRow.planNumber == 0);
-                    datagrid.column(column, 'cssClass', domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
+                    datagrid.columnOption(column, 'allowEditing', this.domain.selectedListRow.planNumber == 0);
+                    datagrid.columnOption(column, 'cssClass', this.domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
                 }
                 datagrid.endUpdate();
             }
@@ -513,7 +514,7 @@ class WOOpStepRelController extends MasterDataController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    col.editCellTemplate = (cellElement, options) => {
+                    /*col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
@@ -539,7 +540,7 @@ class WOOpStepRelController extends MasterDataController {
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
-                    };
+                    };*/
                 }
                 if (col.dataField === 'deptCode') {
                     col.cellTemplate = (container, options) => {

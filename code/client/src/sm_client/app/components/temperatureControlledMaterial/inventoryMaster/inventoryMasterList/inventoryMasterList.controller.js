@@ -1,4 +1,4 @@
-// LINT_TAG 2D7ACF61DC8B38A8B440780D54E38574C69FB179DA2B44C9F3C28F88F6674494
+// LINT_TAG D80B94513F8EDF2888B391914796F12C24B662DC048330EC496980DDC3437636
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -28,6 +28,8 @@ class InventoryMasterListController extends InventoryMasterController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
+        this.inventoryMasterMassListGridContainer = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
+        this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
         this.massAttachmentGrp = 0;
         this.firstLoad = true;
         this.doDeselection = false;
@@ -153,7 +155,6 @@ class InventoryMasterListController extends InventoryMasterController {
     }
 
     changeSelectedRow() {
-        this.domain.currentSelectedIM.shelfLifeExpirationDate = new Date(this.domain.currentSelectedIM.shelfLifeExpirationDate);
         let dataGrid = getGridInstance(this.inventoryMasterListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedIM, false);
 
@@ -209,7 +210,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     self.mapSource.load()
                         .done(function (items) {
                             self.domain.currentInventoryMasterListGridResults = items;
-                            self.domain.currentIMIndex = self.domain.currentInventoryMasterListGridResults.indexOOf(this.domain.currentSelectedIM);
+                            self.domain.currentIMIndex = self.domain.currentInventoryMasterListGridResults.indexOf(self.domain.currentSelectedIM);
                         });
                 }
                 var selectAll = e.element.find(".dx-header-row").find(".dx-select-checkbox");
@@ -266,16 +267,28 @@ class InventoryMasterListController extends InventoryMasterController {
             e.toolbarOptions.items.unshift(settings);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                self.$state.go('app.inventorymaster.inventory');
-            } else {
-                self.domain.currentSelectedIM = e.data;
-                self.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
-                self.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.$state.go('app.inventorymaster.inventory');
+                } else {
+                    self.domain.currentSelectedIM = e.data;
+                    self.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
+                    self.changeSelectedRow();
+                }
             }
         };
 
         return gridConfig;
+    }
+
+    allowRequalification() {
+        this.requalificationEnabled = this.domain.pwAdmin.limitChangeInventoryStatusOnly != "T" &&
+                    this.domain.pwAdmin.allowInventoryRequalification == "T";
+    }
+
+    triggerRoomMinIncDec() {
+        this.increaseRemRoomMins = !this.increaseRemRoomMins;
+        this.decreaseRemRoomMins = !this.decreaseRemRoomMins;
     }
 
     resetMassUpdateData() {
@@ -284,6 +297,110 @@ class InventoryMasterListController extends InventoryMasterController {
         this.newInvnStatus = "";
         this.massCommentsText = "";
         this.attachmentSettings.attachmentGrp = 0;
+        this.allowRequalification();
+        this.statusUpdateOnly = this.domain.pwAdmin.limitChangeInventoryStatusOnly == "T";
+        this.massUpdateType = this.requalificationEnabled ? "requalification" : "update";
+        this.allowShelfLifeExpEdit = this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
+        this.newShelfLifeExpirationDate = null;
+        this.newShelfLifeWipExpirationDate = null;
+        this.allowShelfLifeWipExpEdit = this.allowShelfLifeExpEdit;
+        this.newRemainingRoomMinutes = null;
+        this.remainingRoomMinutesUpdate = null;
+        this.allowEditRemainingRoomMinutes = this.domain.pwAdmin.allowEntryRemRoomMins == 'T';
+        this.showWarningMsgForRequalification = false;
+        this.increaseRemRoomMins = false;
+        this.decreaseRemRoomMins = true;
+    }
+
+    getInventoryMasterMassUpdateListGridConfig(self) {
+        //Load default config from Grid Component
+        let inventoryMasterMassUpdateListGridConfig = new GridController().getGridDefaultConfig();
+        inventoryMasterMassUpdateListGridConfig.wordWrapEnabled = true;
+        inventoryMasterMassUpdateListGridConfig['height'] = 400;
+        inventoryMasterMassUpdateListGridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        inventoryMasterMassUpdateListGridConfig.columnAutoWidth = true;
+        inventoryMasterMassUpdateListGridConfig['bindingOptions'] = {
+            "dataSource": 'vm.results',
+        };
+        inventoryMasterMassUpdateListGridConfig['columns'] =  [
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   self.vari[0].INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   self.vari[0].SHELF_LIFE_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "dataType":  'date',
+                "caption":   self.vari[0].SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingRoomMinutes',
+                "caption":   self.vari[0].REMAINING_ROOM_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryStatus',
+                "caption":   self.vari[0].INVENTORY_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reqLimitByPerformed',
+                "caption":   self.vari[0].REQUALIFICATION_LIMIT_VS_PERFORMED
+            }
+        ];
+        inventoryMasterMassUpdateListGridConfig.onRowPrepared = ( e ) => {
+            if ( e.rowType == 'data' && e.data.disableRow) {
+                e.rowElement.css('background', '#ababab');
+            }
+        };
+
+        inventoryMasterMassUpdateListGridConfig['stateStoring'] = initGridStateStoring(this, this.inventoryMasterMassListGridContainer, this.inventoryMasterMassListGenericName);
+        inventoryMasterMassUpdateListGridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.inventoryMasterMassListGridContainer, self.inventoryMasterMassListGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return inventoryMasterMassUpdateListGridConfig;
+    }
+
+    calculateLimitByPerformedRequalification(element) {
+        let limitByPerform = '';
+        if (!this.isNullOrEmptyZeroAsNotNull(element.requalificationLimit)) {
+            limitByPerform = limitByPerform + element.requalificationLimit;
+        }
+        limitByPerform = limitByPerform + '/';
+        if (!this.isNullOrEmptyZeroAsNotNull(element.requalificationPerformed)) {
+            limitByPerform = limitByPerform + element.requalificationPerformed;
+        }
+        if (limitByPerform == '/' ) {
+            limitByPerform = '';
+        }
+        return limitByPerform;
+    }
+
+    disableRowForMassUpdate(element) {
+        if (this.isNullOrEmpty(element.requalificationLimit) || this.isNullOrEmpty(element.requalificationPerformed)) {
+            return false;
+        }
+        return element.requalificationLimit <= element.requalificationPerformed;
+    }
+
+    processSelectedListForRequalification() {
+        let self = this;
+        this.selectedRowsDataForMassUpdate.forEach ((element) => {
+            element.reqLimitByPerformed = self.calculateLimitByPerformedRequalification(element);
+            element.disableRow = self.disableRowForMassUpdate(element);
+            self.showWarningMsgForRequalification = self.showWarningMsgForRequalification | element.disableRow;
+        });
+        this.enabledSelectedRowsForMassReqalification = this.selectedRowsDataForMassUpdate.filter(row => !row.disableRow );
     }
 
     massUpdateOpen() {
@@ -293,6 +410,8 @@ class InventoryMasterListController extends InventoryMasterController {
         let invalidRecsSelected = this.selectedRowsDataForMassUpdate.filter(row => row.inventoryStatus && self_.domain.statusListForChangeStatus.indexOf(row.inventoryStatus) == -1 );
         if (invalidRecsSelected.length == 0) {
             if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
+                this.processSelectedListForRequalification();
+                this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
                 angular.element("#inventoryMassUpdateModal").modal("show");
             } else {
                 this.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -304,27 +423,62 @@ class InventoryMasterListController extends InventoryMasterController {
         this.massAttachmentGrp = massAttachmentGrp;
     }
 
-    massUpdateClickOk() {
-        if (this.newInvnStatus) {
-            let params = {
-                "newInvnStatus":    this.newInvnStatus,
-                "massComments":     this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
-                "inverntoryPkList": this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk),
-                "businessUnit":     this.userData.businessUnit,
-                "attachmentGroup":  this.massAttachmentGrp
-            };
-            this.dataService.massUpdateInventoryList(params).then(data =>{
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.updateGridData(data.data.updatedInfo);
-                    angular.element("#inventoryMassUpdateModal").modal("hide");
-                    this.messageDialogBoxService.show(this.getVariMessage("MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            });
-        } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_AN_INVENTORY_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+    prepareWarningMessageForMassUpdateOrReq() {
+        let warningMessage = this.massUpdateType == "update" ? "MASS_UPDATE_SAVE_WARNING" : "MASS_REQUALIFICATION_SAVE_WARNING";
+        warningMessage = this.getVariMessage(warningMessage);
+        warningMessage = warningMessage.replace("%1%", this.massUpdateType == "update" ? this.selectedRowsDataForMassUpdate.length
+            : this.enabledSelectedRowsForMassReqalification.length);
+        return warningMessage;
+    }
+
+    validateMassUpdateRequalificationInputData() {
+        if (this.massUpdateType == "update") {
+            return "";
         }
+        if (!this.newShelfLifeExpirationDate) {
+            return  this.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
+        } else if (this.newRemainingRoomMinutes == null && this.remainingRoomMinutesUpdate == null) {
+            return this.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES_OR_UPDATE;
+        }
+        return "";
+    }
+
+    massUpdateClickOk() {
+        let warningMessage = this.validateMassUpdateRequalificationInputData();
+        if (warningMessage != "") {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        warningMessage = this.prepareWarningMessageForMassUpdateOrReq();
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "newInvnStatus":    this.newInvnStatus,
+                    "massComments":     this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+                    "inverntoryPkList": this.massUpdateType == "update" ? this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk)
+                        : this.enabledSelectedRowsForMassReqalification.map(row=> row.tcmInventoryPk),
+                    "businessUnit":                  this.userData.businessUnit,
+                    "attachmentGroup":               this.massAttachmentGrp,
+                    "newShelfLifeExpirationDate":    this.dateToFrmtDate(this.newShelfLifeExpirationDate),
+                    "newShelfLifeWipExpirationDate": this.dateToFrmtDate(this.newShelfLifeWipExpirationDate),
+                    "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
+                    "remainingRoomMinutesUpdate":    this.remainingRoomMinutesUpdate ?
+                        (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate : (-1 * this.remainingRoomMinutesUpdate))
+                        : this.remainingRoomMinutesUpdate,
+                    "massUpdateType": this.massUpdateType,
+                    "commentUpdated": true
+                };
+                this.dataService.massUpdateInventoryList(params).then(data =>{
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.updateGridData(data.data.updatedInfo);
+                        angular.element("#inventoryMassUpdateModal").modal("hide");
+                        this.messageDialogBoxService.show(this.getVariMessage(this.massUpdateType == "update" ? "MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY" : "MASS_REQUALIFICATION_HAS_BEEN_PERFORMED_SUCCESSFULLY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            }
+        });
     }
 
     updateGridData(updatedInfo) {
@@ -339,6 +493,10 @@ class InventoryMasterListController extends InventoryMasterController {
                     self.domain.currentInventoryMasterListGridResults[index].dateRevised = element.dateRevised;
                     self.domain.currentInventoryMasterListGridResults[index].revisedBy = element.revisedBy;
                     self.domain.currentInventoryMasterListGridResults[index].revision = element.revision;
+                    self.domain.currentInventoryMasterListGridResults[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+                    self.domain.currentInventoryMasterListGridResults[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
+                    self.domain.currentInventoryMasterListGridResults[index].remainingRoomMinutes = element.remainingRoomMinutes;
+                    self.domain.currentInventoryMasterListGridResults[index].requalificationPerformed = element.requalificationPerformed;
                 }
 
                 index = self.domain.inventoryMasterListGridData.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
@@ -352,6 +510,10 @@ class InventoryMasterListController extends InventoryMasterController {
                     if (self.domain.currentSelectedIM.tcmInventoryPk ==  self.domain.inventoryMasterListGridData[index].tcmInventoryPk) {
                         self.domain.currentSelectedIM = self.domain.inventoryMasterListGridData[index];
                     }
+                    self.domain.inventoryMasterListGridData[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+                    self.domain.inventoryMasterListGridData[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
+                    self.domain.inventoryMasterListGridData[index].remainingRoomMinutes = element.remainingRoomMinutes;
+                    self.domain.inventoryMasterListGridData[index].requalificationPerformed = element.requalificationPerformed;
                 }
             });
         }

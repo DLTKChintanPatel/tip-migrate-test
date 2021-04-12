@@ -1,4 +1,4 @@
-// LINT_TAG EC593157956BEA56F2E6E29D24D563B1C1D3B71B96A0450F6721CF3B4CCBAEB
+// LINT_TAG C1456BE6BF9733BF1C79E27A9533C4AAEFA65B36F657F083F862720B48FAAC0D
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -172,12 +172,14 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

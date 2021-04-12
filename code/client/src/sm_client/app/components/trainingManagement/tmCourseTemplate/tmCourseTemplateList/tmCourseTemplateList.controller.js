@@ -1,4 +1,4 @@
-// LINT_TAG 3B7C4DCD81B8F42F1A85FB05376DCE83270D0FAA0183D9D77B4EEB5997A8E7C8
+// LINT_TAG 5B53C8FB4C2B818B7563498883ECBA8D4B750036751C5D4FB8667426FAC7895C
 
 'use strict';
 
@@ -177,13 +177,15 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             getToolBarConfig(e, self, self.tmCourseTemplateGridContainer, self.tmCourseTemplateGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse');
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);
-                this.domain.originalRecord = angular.copy(e.data);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);
+                    this.domain.originalRecord = angular.copy(e.data);
+                    this.changeSelectedRow();
+                }
             }
         };
 

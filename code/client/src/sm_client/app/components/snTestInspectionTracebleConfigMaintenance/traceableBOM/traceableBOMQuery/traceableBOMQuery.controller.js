@@ -1,4 +1,4 @@
-// LINT_TAG 27765F3E20B83F228D4B031578D38E561CD3BA2CF3683926CBCB7FFE4830886A
+// LINT_TAG E395603EB20AC5C3D92A9EE3674E2E9EE9A607BDDA00DDF2AB3FCA78F965E772
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -10,6 +10,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
     constructor ( traceableBOMQueryService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
         super( 'traceableBOMQuery', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         let self = this;
+        this.timeout = $timeout;
         this.domain = traceablebomdomain;
         this.stateName = $state.current.name;
         this.dataService = dataService;
@@ -20,6 +21,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.traceableBOMQueryService = traceableBOMQueryService;
         this.userData = this.dataService.getUser().getUserData();
         this.softwareTypes = {};
+        this.findFormLoaded = {};
         this.itemTypes = {};
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
@@ -121,21 +123,30 @@ class TraceableBOMQueryController extends TraceableBOMController {
     }
 
     openUlPartNumberFind() {
-        this.domain.queryPartNumberSelector = 'ulPartNumber';
-        this.domain.queryPartCriticalitySelector = 'ulPartCriticalityCode';
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            this.domain.queryPartNumberSelector = 'ulPartNumber';
+            this.domain.queryPartCriticalitySelector = 'ulPartCriticalityCode';
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     openLlPartNumberFind() {
-        this.domain.queryPartNumberSelector = 'llPartNumber';
-        this.domain.queryPartCriticalitySelector = 'llPartCriticalityCode';
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            this.domain.queryPartNumberSelector = 'llPartNumber';
+            this.domain.queryPartCriticalitySelector = 'llPartCriticalityCode';
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     openPhantomPartNumberFind() {
-        this.domain.queryPartNumberSelector = 'llPhantomNextAssembly';
-        this.domain.queryPartCriticalitySelector = '';
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            this.domain.queryPartNumberSelector = 'llPhantomNextAssembly';
+            this.domain.queryPartCriticalitySelector = '';
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK([ row ]) {
@@ -147,8 +158,11 @@ class TraceableBOMQueryController extends TraceableBOMController {
     }
 
     openUlWorkOrderFind() {
-        angular.element( '#WorkOrderFind' ).modal( 'show' );
-        openWorkOrderFindForm( this, null, null );
+        this.findFormLoaded.workOrderFindForm = true;
+        this.timeout(() => {
+            angular.element( '#WorkOrderFind' ).modal( 'show' );
+            openWorkOrderFindForm( this, null, null );
+        }, 0);
     }
 
     selectWorkOrderFind(row) {
@@ -157,15 +171,21 @@ class TraceableBOMQueryController extends TraceableBOMController {
     }
 
     openUlPartCriticalityFind() {
-        this.domain.queryPartCriticalitySelector = 'ulPartCriticalityCode';
-        angular.element('partCriticalityQuery').modal( 'show' );
-        openPartCriticalityFindForm(this);
+        this.findFormLoaded.partCriticalityFindForm = true;
+        this.timeout(() => {
+            this.domain.queryPartCriticalitySelector = 'ulPartCriticalityCode';
+            angular.element('partCriticalityQuery').modal( 'show' );
+            openPartCriticalityFindForm(this);
+        }, 0);
     }
 
     openLlPartCriticalityFind() {
-        this.domain.queryPartCriticalitySelector = 'llPartCriticalityCode';
-        angular.element('partCriticalityQuery').modal( 'show' );
-        openPartCriticalityFindForm(this);
+        this.findFormLoaded.partCriticalityFindForm = true;
+        this.timeout(() => {
+            this.domain.queryPartCriticalitySelector = 'llPartCriticalityCode';
+            angular.element('partCriticalityQuery').modal( 'show' );
+            openPartCriticalityFindForm(this);
+        }, 0);
     }
 
     partCriticalityFindFormGridClickOK (row) {

@@ -1,4 +1,4 @@
-// LINT_TAG 543E3C633F0A9ABF5AEC48D775B81563BFCABD4E8F243F85247E5ED8569D08F2
+// LINT_TAG 8CE574485A016CD789527340867B384233C2610F57B5DAC35F3003C1AECE92CC
 
 'use strict';
 import $log from 'hlog';
@@ -47,9 +47,15 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
+            // this.caTypeOrig = angular.copy(this.caType);
 
             $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                // this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                // this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
             });
 
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
@@ -104,6 +110,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CADiscrepancyParentId", displayAdminPane);
+        this.userAcceptedAllWarnings = false;
     }
 
     activate () {
@@ -207,7 +214,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
         this.discrepancyAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -318,7 +325,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":             "LETTER"
             },
             {
                 "id":                      "letterHighest",
@@ -334,7 +341,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":             "HIGHEST_LETTER"
             },
             {
                 "id":                      "revisedBy",
@@ -351,7 +358,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "revisedDate",
@@ -366,7 +373,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "caCategory",
@@ -386,7 +393,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "drawRedBorder":           false,
-                "helpdoc_key": "CATEGORY_CODE"
+                "helpdoc_key":             "CATEGORY_CODE"
             },
             {
                 "id":                      "processCode",
@@ -406,7 +413,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROCESS_CODE"
+                "helpdoc_key":             "PROCESS_CODE"
             },
             {
                 "id":                      "defectLocation",
@@ -425,7 +432,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "DEFECT_LOCATION"
+                "helpdoc_key":             "DEFECT_LOCATION"
             },
             {
                 "id":                      "d2ProblemDefined",
@@ -454,13 +461,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveDiscrepancyAttachments",
                 "ngChangeEventName":       "updateDiscrepancyText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
             }
         ];
 
@@ -477,7 +484,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveEraAttachments",
                 "ngChangeEventName":       "updateEraText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -544,13 +551,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveContainmentAttachments",
                 "ngChangeEventName":       "updateContainmentText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
             {
                 "id":                      "dateContainmentDue",
@@ -565,7 +572,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CONTAINMENT_DUE"
+                "helpdoc_key":             "DATE_CONTAINMENT_DUE"
             },
             {
                 "id":                      "containPerformedBy",
@@ -582,7 +589,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PERFORMED_BY"
+                "helpdoc_key":             "PERFORMED_BY"
             },
             {
                 "id":                      "dateContainComplete",
@@ -597,7 +604,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":             "DATE_COMPLETED"
             },
             {
                 "id":                      "containImplemented",
@@ -614,7 +621,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CONTAINMENT_IMPLEMENTED"
+                "helpdoc_key":             "CONTAINMENT_IMPLEMENTED"
             },
         ];
 
@@ -631,13 +638,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveRiskAssessmentAttachments",
                 "ngChangeEventName":       "updateRiskAssessmentText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
             {
                 "id":                      "riskCompletedBy",
@@ -654,7 +661,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMPLETED_BY"
+                "helpdoc_key":             "COMPLETED_BY"
             },
             {
                 "id":                      "riskAssessmentLevel",
@@ -673,7 +680,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RISK_ASSESSMENT_LEVEL"
+                "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
             },
             {
                 "id":                      "dateRiskCompleted",
@@ -688,7 +695,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMPLETED"
+                "helpdoc_key":             "COMPLETED"
             },
             {
                 "id":                      "riskCompleted",
@@ -705,37 +712,45 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":             "DATE_COMPLETED"
             },
         ];
     }
 
     drilldownRevisedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownERAPerformedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.eraPerformedBy, this.vari[0].ERA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.eraPerformedBy, this.vari[0].ERA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownContainPerformedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.containPerformedBy, this.vari[0].CONTAINMENT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.containPerformedBy, this.vari[0].CONTAINMENT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     drilldownRiskCompletedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.riskCompletedBy, this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        if (this.caRecord && this.caLineItem) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown( this.caLineItem.riskCompletedBy, this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            }, 0);
+        }
     }
 
     loadCADiscrepancyData () {
@@ -851,12 +866,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             });
         }
         if (this.isFromCaUIConfig) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaType416)) {
-                if (!super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaType416)) {
-                    this.lookUpUIElementById["eraImplemented"].isReadOnly = true;
-                    this.lookUpUIElementById["containImplemented"].isReadOnly = true;
-                }
-            }
+            // if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaType416)) {
+            //     if (!super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaType416)) {
+            this.lookUpUIElementById["eraImplemented"].isReadOnly = true;
+            this.lookUpUIElementById["containImplemented"].isReadOnly = true;
+            //     }
+            // }
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
@@ -952,6 +967,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                             ...angular.copy(this.caRecord),
                             "nextEscDate": this.dateToFrmtDate(this.caRecord.nextEscDate)
                         },
+                        "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+                        "currentLetter":           this.getLetterFromNumber(this.scope.currentNumber)
                     };
 
                     params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
@@ -971,8 +988,12 @@ class caDiscrepancyController extends CorrectiveActionController {
                                     } else {
                                         this.warningMessage = this.vari[0][message];
                                     }
-                                    angular.element( '#warningMessCaDis' ).modal( 'show' );
-                                    resolve(true);
+                                    if (this.IsJsonString(message)) {
+                                        this.handleLookUpWarningMessages(message);
+                                    } else {
+                                        angular.element( '#warningMessCaDis' ).modal( 'show' );
+                                    }
+                                    resolve(false);
                                 } else {
                                     if (data.caLineCls) {
                                         this.domain.caData.caClosure = data.caLineCls;
@@ -1137,11 +1158,17 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if (this.shouldLoadDefaultDiscrepancyText()) {
                     this.handleCaDiscrepancyLineLoad();
                     this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
-                        this.saveData();
+                        this.userAcceptedAllWarnings = true;
+                        this.saveData().then(() => {
+                            this.userAcceptedAllWarnings = false;
+                        });
                     });
                 } else {
                     this.handleCaDiscrepancyLineLoad();
-                    this.saveData();
+                    this.userAcceptedAllWarnings = true;
+                    this.saveData().then(() => {
+                        this.userAcceptedAllWarnings = false;
+                    });
                 }
             }
         } );
@@ -1316,6 +1343,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.timeout(() => {
             this.loadMemoTextForLetter( this.caLineItem );
         }, 100);
+        this.userAcceptedAllWarnings = false;
     }
 
     updateViewsSave () {
@@ -1721,6 +1749,16 @@ class caDiscrepancyController extends CorrectiveActionController {
         return deferred.promise;
     }
 
+    addWarningMessageToList(message) {
+        if (message) {
+            if (this.warningMessage) {
+                this.warningMessage = this.warningMessage + '\n\n' + message;
+            } else {
+                this.warningMessage = message;
+            }
+        }
+    }
+
     validateCaLines () {
         let self = this;
         self.warningMessage = '';
@@ -1729,47 +1767,52 @@ class caDiscrepancyController extends CorrectiveActionController {
         for ( let i = 0; i < self.caDiscrepancyData.calineD.length; i++ ) {
             if ( self.lookUpUIElementById.containmentText.isRequired && (self.isZeroNullOrEmpty( this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].containmentText) ) && self.isZeroNullOrEmpty(this.stripTagsAndWhitespaceFromHTML(self.caLineItem.containmentText)))) {
             // if(self.lookUpUIElementById["containmentText"].isRequired && self.isZeroNullOrEmpty(self.caLineItem.containmentText)){
-                self.warningMessage = self.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( self.lookUpUIElementById.riskAssessmentLevel.isRequired && self.isZeroNullOrEmpty( self.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
-                self.warningMessage = self.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter ;
-            } else if ( self.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
-            } else if ( self.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
-            } else if ( self.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_ERA_IMPLEMENTED;
-            } else if ( self.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T' ) {
-                self.warningMessage = self.vari[0].WARN_D2_PROBLEM_DEFINED;
-            } else if ( !self.caDiscrepancyData.calineD[i].caCategory && self.lookUpUIElementById.caCategory.isRequired ) {
-                self.warningMessage = self.vari[0].CATEGORY_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !self.caDiscrepancyData.calineD[i].processCode && self.lookUpUIElementById.processCode.isRequired ) {
-                self.warningMessage = self.vari[0].PROCESS_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !self.caDiscrepancyData.calineD[i].defectLocation && self.lookUpUIElementById.defectLocation.isRequired ) {
-                self.warningMessage = self.vari[0].DEFECT_LOC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "P" ) {
-                self.warningMessage = self.vari[0].CA_DESC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter;
-            } else if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "M" && (!self.acceptedDescFailLetterList || !(self.acceptedDescFailLetterList.indexOf(self.caDiscrepancyData.calineD[i].caLetter) > -1))) {
-                self.warningYesNoMessage = self.vari[0].CA_DESC_EMPTY_YES_NO;
-                self.warningYesNoMessage = self.warningYesNoMessage.replace("%1%", self.caDiscrepancyData.calineD[i].caLetter);
-                self.descValidFailedLetter = self.caDiscrepancyData.calineD[i].caLetter;
+                self.addWarningMessageToList(self.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.lookUpUIElementById.riskAssessmentLevel.isRequired && self.isZeroNullOrEmpty( self.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
+                self.addWarningMessageToList(self.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_RISK_ASSESSMENT_COMPLETE_LETTER + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_ERA_IMPLEMENTED_LETTER  + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( self.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T' ) {
+                self.addWarningMessageToList(self.vari[0].WARN_D2_PROBLEM_DEFINED_LETTER  + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !self.caDiscrepancyData.calineD[i].caCategory && self.lookUpUIElementById.caCategory.isRequired ) {
+                self.addWarningMessageToList(self.vari[0].CATEGORY_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !self.caDiscrepancyData.calineD[i].processCode && self.lookUpUIElementById.processCode.isRequired ) {
+                self.addWarningMessageToList(self.vari[0].PROCESS_CODE_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !self.caDiscrepancyData.calineD[i].defectLocation && self.lookUpUIElementById.defectLocation.isRequired ) {
+                self.addWarningMessageToList(self.vari[0].DEFECT_LOC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
+            }
+            if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "P" ) {
+                self.addWarningMessageToList(self.vari[0].CA_DESC_REQUIRED + ": " + self.caDiscrepancyData.calineD[i].caLetter);
             }
             self.validData = true;
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             self.generalView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.responseActionView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.containmentActionView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.riskAssessmentView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             self.popupView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].caLetter);
+                self.addWarningMessageToList(self.isCustomElementValidReturn(element, self.caDiscrepancyData.calineD[i].caLetter));
             });
             if (!self.validData) {
                 //TODO - Navigate to letter where error is occurred
@@ -1778,9 +1821,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 // self.checkViewUpdate();
             }
             /* Custom Element validation ends */
-            if ( self.warningMessage || self.warningYesNoMessage) {
-                break;
-            }
             // self.caDescTextContinue = false;
         }
         if ( self.warningMessage && self.warningMessage.length > 0) {
@@ -1789,7 +1829,20 @@ class caDiscrepancyController extends CorrectiveActionController {
                 self.warningMessage = self.warningMessage + "";
             });
             return false;
-        } else if (self.warningYesNoMessage && self.warningYesNoMessage.length > 0) {
+        }
+
+        for ( let i = 0; i < self.caDiscrepancyData.calineD.length; i++ ) {
+            if ( !this.stripTagsAndWhitespaceFromHTML(self.caDiscrepancyData.calineD[i].descriptionText) && caType.mustEnterDiscrepancyDesc == "M" && (!self.acceptedDescFailLetterList || !(self.acceptedDescFailLetterList.indexOf(self.caDiscrepancyData.calineD[i].caLetter) > -1))) {
+                self.warningYesNoMessage = self.vari[0].CA_DESC_EMPTY_YES_NO;
+                self.warningYesNoMessage = self.warningYesNoMessage.replace("%1%", self.caDiscrepancyData.calineD[i].caLetter);
+                self.descValidFailedLetter = self.caDiscrepancyData.calineD[i].caLetter;
+            }
+            if (self.warningYesNoMessage) {
+                break;
+            }
+        }
+
+        if (self.warningYesNoMessage && self.warningYesNoMessage.length > 0) {
             angular.element( '#warningMessCaDisYesNo' ).modal( 'show' );
             self.cascope.$apply(function () {
                 self.warningYesNoMessage = self.warningYesNoMessage + "";
@@ -2234,7 +2287,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.$state.go(this.goingToStateWithoutSaving, {});
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
-            this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            if (this.caRecord) {
+                this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+            }
         }
     }
 
@@ -2245,13 +2300,17 @@ class caDiscrepancyController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                    if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
+                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         angular.element('#warnOnUnSavedData').modal('show');
                         break;
+                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
+                        this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
+                        this.caTypeDomain.clearFlags();
                     }
                 }
                 super.cleanup();
@@ -2301,9 +2360,11 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     openZoomMemoForm ( element ) {
-        this.zoomElement = element;
-        angular.element( "#zoomMemo" ).modal( "show" );
-        openZoomMemoForm( this );
+        if (this.caRecord) {
+            this.zoomElement = element;
+            angular.element( "#zoomMemo" ).modal( "show" );
+            openZoomMemoForm( this );
+        }
     }
 
     displayErrorMessage ( message ) {
@@ -2315,7 +2376,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( confirm ) {
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             this.caTypeListGridConfig.onRowClick = ( e ) => {
-                if ( gridDoubleClick( e ) ) {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick( e )) {
                     this.changeDocumentType();
                 }
             };
@@ -2468,6 +2529,44 @@ class caDiscrepancyController extends CorrectiveActionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    handleLookUpWarningMessages(message) {
+        let errors = JSON.parse(message);
+        let validWarningMessage = "";
+        this.lookUpFieldsForWarning = [];
+        for (const key in errors) {
+            if (errors[key] == 'L') {
+                this.lookUpFieldsForWarning.push(key);
+            } else {
+                let msg = this.getVariMessage("ENTER_VALID_VARIABLE");
+                validWarningMessage += msg.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
+            }
+        }
+        if (validWarningMessage.length > 0) {
+            this.messageDialogBoxService.show(this.validWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.showLookUpWarningMessage();
+        }
+    }
+
+    showLookUpWarningMessage() {
+        if (this.lookUpFieldsForWarning.length == 0) {
+            this.saveData();
+        } else {
+            let key = this.lookUpFieldsForWarning[0];
+            let warningMessage = this.vari[0].YES_NO_VARIABLE;
+            warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID));
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.lookUpFieldsForWarning.splice(0, 1);
+                    this.showLookUpWarningMessage();
+                } else {
+                    this.userAcceptedAllWarnings = false;
+                }
+            });
+        }
     }
 }
 

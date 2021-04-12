@@ -1,4 +1,4 @@
-// LINT_TAG E45F850E7F0A9B71AA28493FC91FCAAC055D08CF291328FB43310E459F03ED5A
+// LINT_TAG 126A7DEB23FCF26E1E003D9F096CE1BA519F631D2D5B5542DC45297ADBA0A4A2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,7 +70,7 @@ class SubscriptionIdentifierFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.subscriptionIdentifierGridClickOK();
                 }, 0);

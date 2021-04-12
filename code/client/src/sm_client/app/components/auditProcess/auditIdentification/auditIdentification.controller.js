@@ -1,4 +1,4 @@
-// LINT_TAG 6C82CF0F401C86F6989B21EC4F83053F5544F5DCFF229C4B481C3FD23EDD90A9
+// LINT_TAG 8769975CF830F69448027B04BCB7989F42B529946BE64377609552E7117A3015
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -566,7 +566,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "APPROVED_BY"
+                "helpdoc_key":             "APPROVED_BY"
             },
             {
                 "id":                      26,
@@ -582,7 +582,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ASSIGNED_TO"
+                "helpdoc_key":             "ASSIGNED_TO"
             },
             {
                 "id":                      27,
@@ -599,7 +599,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               1,
-                "helpdoc_key": "AUDIT_APPROVED"
+                "helpdoc_key":             "AUDIT_APPROVED"
             },
             {
                 "id":                      28,
@@ -618,7 +618,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "PERFORMED_BY"
+                "helpdoc_key":             "PERFORMED_BY"
             },
             {
                 "id":                      29,
@@ -634,7 +634,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "NAME"
+                "helpdoc_key":             "NAME"
             },
             {
                 "id":                      30,
@@ -650,7 +650,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "NAME"
+                "helpdoc_key":             "NAME"
             },
             {
                 "id":                      31,
@@ -669,7 +669,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "COMPLETED_BY"
+                "helpdoc_key":             "COMPLETED_BY"
             },
             {
                 "id":                      32,
@@ -685,7 +685,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CUSTOMER_NAME"
+                "helpdoc_key":             "CUSTOMER_NAME"
             },
             {
                 "id":                      33,
@@ -701,7 +701,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_APPROVED"
+                "helpdoc_key":             "DATE_APPROVED"
             },
             {
                 "id":                      34,
@@ -718,7 +718,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               1,
-                "helpdoc_key": "PASS_OR_FAIL_CODE"
+                "helpdoc_key":             "PASS_OR_FAIL_CODE"
             },
             {
                 "id":                      35,
@@ -735,7 +735,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             },
             {
                 "id":                      36,
@@ -751,7 +751,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISION"
+                "helpdoc_key":             "REVISION"
             },
         ];
         this.criticalView = [
@@ -767,12 +767,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequired":              false,
                 "zoomMemoEventName":       "openZoomMemoForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isSummaryElement":        true,
-                "helpdoc_key": "SUMMARY"
+                "helpdoc_key":             "SUMMARY"
             },
             {
                 "id":                      2,
@@ -793,7 +793,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "STANDARD_AUDIT_OBJECTIVE"
+                "helpdoc_key":             "STANDARD_AUDIT_OBJECTIVE"
             },
             {
                 "id":                      3,
@@ -809,7 +809,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "NAME"
+                "helpdoc_key":             "NAME"
             },
             {
                 "id":                      4,
@@ -823,14 +823,14 @@ class AuditIdentificationController extends AuditProcessController {
                 "ngChangeEventName":       "onSupplierChange",
                 "ngClickEventName":        "openAmSupplierFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen",
                 "maxlength":               30,
-                "helpdoc_key": "SUPPLIER"
+                "helpdoc_key":             "SUPPLIER"
             },
             {
                 "id":                      5,
@@ -843,12 +843,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "ngChangeEventName":       "dataUpdated",
                 "dropdownselection":       "siteCodeList",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": true,
                 "maxlength":               15,
-                "helpdoc_key": "SITE_CODE"
+                "helpdoc_key":             "SITE_CODE"
             },
             {
                 "id":                      6,
@@ -860,11 +860,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "scheduledDate",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_AUDIT_DUE"
+                "helpdoc_key":             "DATE_AUDIT_DUE",
+                "max":                     "9999-12-31"
             },
             {
                 "id":                      7,
@@ -882,7 +883,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "TO_BE_AUDITED"
+                "helpdoc_key":             "TO_BE_AUDITED"
             },
             {
                 "id":                      8,
@@ -898,7 +899,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":             "DATE_COMPLETED"
             },
             {
                 "id":                      9,
@@ -916,7 +917,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "ASSIGNED_TO"
+                "helpdoc_key":             "ASSIGNED_TO"
             }
         ];
         this.standardView = [
@@ -932,12 +933,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "bindValue":               "location",
                 "ngClickEventName":        "openLocationFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               60,
-                "helpdoc_key": "LOCATION_CODE"
+                "helpdoc_key":             "LOCATION_CODE"
             },
             {
                 "id":                      11,
@@ -951,12 +952,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "bindValue":               "factoryCode",
                 "ngClickEventName":        "openAmFactoryFindForm",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               10,
-                "helpdoc_key": "FACTORY_CODE"
+                "helpdoc_key":             "FACTORY_CODE"
             },
             {
                 "id":                      12,
@@ -969,12 +970,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "ngChangeEventName":       "dataUpdated",
                 "ngClickEventName":        "programFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               20,
-                "helpdoc_key": "PROGRAM_CODE"
+                "helpdoc_key":             "PROGRAM_CODE"
             },
             {
                 "id":                      13,
@@ -990,7 +991,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_STARTED"
+                "helpdoc_key":             "DATE_STARTED"
             },
             {
                 "id":                      14,
@@ -1009,7 +1010,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "STARTED_BY"
+                "helpdoc_key":             "STARTED_BY"
             },
             {
                 "id":                      15,
@@ -1022,12 +1023,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "ngChangeEventName":       "dataUpdated",
                 "ngClickEventName":        "projectFindForm",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               50,
-                "helpdoc_key": "PROJECT_NUMBER"
+                "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
                 "id":                      16,
@@ -1040,12 +1041,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "fracasIdentifier",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               15,
-                "helpdoc_key": "FRACAS_IDENTIFIER"
+                "helpdoc_key":             "FRACAS_IDENTIFIER"
             },
             {
                 "id":                      17,
@@ -1062,7 +1063,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               9,
-                "helpdoc_key": "REVISION"
+                "helpdoc_key":             "REVISION"
             },
             {
                 "id":                      18,
@@ -1080,7 +1081,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               8,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      19,
@@ -1096,7 +1097,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      20,
@@ -1109,12 +1110,12 @@ class AuditIdentificationController extends AuditProcessController {
                 "bindValue":               "customerNumber",
                 "ngClickEventName":        "openCustomerFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "maxlength":               30,
-                "helpdoc_key": "CUSTOMER"
+                "helpdoc_key":             "CUSTOMER"
             },
             {
                 "id":                      21,
@@ -1131,7 +1132,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               1,
-                "helpdoc_key": "AUDIT_STATUS"
+                "helpdoc_key":             "AUDIT_STATUS"
             },
             {
                 "id":                      22,
@@ -1148,7 +1149,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               10,
-                "helpdoc_key": "AUDIT_TYPE"
+                "helpdoc_key":             "AUDIT_TYPE"
             },
             {
                 "id":                      23,
@@ -1165,7 +1166,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "maxlength":               3,
-                "helpdoc_key": "BUSINESS_UNIT"
+                "helpdoc_key":             "BUSINESS_UNIT"
             },
             {
                 "id":                      24,
@@ -1181,7 +1182,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SEQUENCE_NUMBER"
+                "helpdoc_key":             "SEQUENCE_NUMBER"
             },
         ];
     }
@@ -2258,7 +2259,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     getDefaultContacts() {
-        if(this.amRecord && this.amRecord.supplier) {
+        if (this.amRecord && this.amRecord.supplier) {
             let params = {
                 "supplier":     this.amRecord.supplier,
                 "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? 'N/A' : this.amRecord.siteCode,
@@ -2347,7 +2348,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     isNullOrEmpty(field) {
         if (!field) {
-            if (field == 0) {
+            if (field === 0) {
                 return false;
             }
             return true;
@@ -2708,8 +2709,10 @@ class AuditIdentificationController extends AuditProcessController {
 
     enableDisableTypeFields () {
         let amType = this.domain.getAmType();
+        this.setElementState( "1", "F", "N", amType.forceSummary); //SUPPLIER
         this.setElementState( "4", "F", amType.supplierValidate, "F" ); //SUPPLIER
         this.setElementState( "5", amType.lockSiteCode, amType.siteCodeValidate, "F" ); //SITE_CODE
+        this.setElementState( "6", "F", "N", "T"); //DATE_AUDIT_DUE
         this.setElementState( "8", amType.lockDateCompleted, "O", "F" ); //DATE_COMPLETED
         this.setElementState( "10", "F", amType.locationValidate, "F" ); //LOCATION_CODE
         this.setElementState( "11", amType.lockFactoryFld, amType.factoryValidate, "F" ); //FACTORY_CODE
@@ -2732,7 +2735,9 @@ class AuditIdentificationController extends AuditProcessController {
     updateAmType(scope) {
         let self = scope;
         self.updateCustomElementValidations(self);
+        self.amTypeDomain.currentSelectedRecord.forceSummary = self.lookUpUIElementById["1"].forceRequired ? "T" : "F";
         self.amTypeDomain.currentSelectedRecord.supplierValidate = self.lookUpUIElementById["4"].validationType;
+        self.lookUpUIElementById["6"].forceRequired = true;
         self.amTypeDomain.currentSelectedRecord.lockSiteCode = self.lookUpUIElementById["5"].isLocked ? "T" : "F";
         self.amTypeDomain.currentSelectedRecord.siteCodeValidate = self.lookUpUIElementById["5"].validationType;
         self.amTypeDomain.currentSelectedRecord.lockDateCompleted = self.lookUpUIElementById["8"].isLocked ? "T" : "F";

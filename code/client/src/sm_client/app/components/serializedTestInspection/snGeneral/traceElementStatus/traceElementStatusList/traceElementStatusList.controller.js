@@ -1,4 +1,4 @@
-// LINT_TAG B85D9FE80115923988690723BFB12828B50EDB546D78B3563C912180D8F92AD5
+// LINT_TAG 7A7BCA21FD3A12CFCC542F345A717CFBD8D01E9F0691CBFC49427D21BECBDBE
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -27,6 +27,8 @@ class TraceElementStatusListController extends TraceElementStatusController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.multipleSelection = false;
+        this.filter = null;
+        this.sortOptions = null;
 
         var self = this;
 
@@ -104,47 +106,49 @@ class TraceElementStatusListController extends TraceElementStatusController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.traceElementStatusGridData && this.domain.traceElementStatusGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.traceElementStatusListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.traceElementStatusRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.traceElementStatusRowData );
-                    this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( self.traceElementStatusRowData );
-                    // self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if (this.domain.traceElementStatusGridData && this.domain.traceElementStatusGridData.length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    if (self.mapSource) {
+                        self.mapSource.filter(self.filter ? self.filter : null);
+                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
+                        let self_ = self;
+                        if (newFilter || newSortOptions) {
+                            self.mapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self_.domain.setCurrentGridResults(items);
+                                    if (!self_.firstLoad) {
+                                        self_.domain.currentTraceElementStatusRecordIndex = 0;
+                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentTraceElementStatusRecordIndex]), this.parentScope, false);
+                                        self_.changeSelectedRow();
+                                        self_.domain.createNewDisable = true;
+                                    }
+                                });
+                        } else if (self_.domain.selectedListRow) {
+                            self_.domain.currentTraceElementStatusRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
+                            self_.changeSelectedRow();
+                        }
+                    }
                 }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
-
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
-
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
+                    this.firstLoad = false;
+                    var lastSelectedRow = self.domain.getSelectedListRow();
+                    var keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && lastSelectedRow == null ) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.traceElementStatusRowData = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.setSelectedListRow( self.traceElementStatusRowData );
+                        this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( self.traceElementStatusRowData );
+                        // self.updateHeaderInfo(self.critRowData);
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
+                    }
                 }
 
                 // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
@@ -153,7 +157,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
 
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
             }
         };
@@ -162,13 +166,15 @@ class TraceElementStatusListController extends TraceElementStatusController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.navigateToDetailPage();
-            } else {
-                this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToDetailPage();
+                } else {
+                    this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex];
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.changeSelectedRow();
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

@@ -1,7 +1,7 @@
-// LINT_TAG F08B010761342DB9A28ECF1877B9949B7D2DB7B8D21CC8EE3E6ADF6EE0B0B97E
+// LINT_TAG 630F9B38A54E9C2389761459435DB7998002953FFA685A186887B0082788BB84
 'use strict';
 import $log from 'hlog';
-import TmJobToSkillController from '../tmJobToSkill.controller'
+import TmJobToSkillController from '../tmJobToSkill.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class TmJobToSkillListController extends TmJobToSkillController {
     constructor(tmJobToSkillListService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $location, $timeout, tmJobToSkillService, messageDialogBoxService) {
-        super("tmJobToSkillList", tmJobToSkillService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("tmJobToSkillList", tmJobToSkillService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -43,8 +43,8 @@ class TmJobToSkillListController extends TmJobToSkillController {
             this.tmJobToSkillListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.tmJobToSkillListData,
-            paginate: false
+            "store":    this.tmJobToSkillListData,
+            "paginate": false
         });
         this.tmJobToSkillGridConfig = this.getListGridConfig(this);
     }
@@ -60,14 +60,14 @@ class TmJobToSkillListController extends TmJobToSkillController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -86,7 +86,7 @@ class TmJobToSkillListController extends TmJobToSkillController {
                     e.component.selectRowsByIndexes(0);
                     self.tmJobToSkillRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tmJobToSkillRowData) {
-                        this.domain.currentSelectedRecord = self.tmJobToSkillRowData
+                        this.domain.currentSelectedRecord = self.tmJobToSkillRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -117,12 +117,14 @@ class TmJobToSkillListController extends TmJobToSkillController {
             getToolBarConfig(e, self, self.tmJobToSkillGridContainer, self.tmJobToSkillGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.trainingmanagement.tmjobtoskill.tmjobtoskillrelation');
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.trainingmanagement.tmjobtoskill.tmjobtoskillrelation');
+                }
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentTmJobToSkillGridResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentTmJobToSkillGridResults.indexOf(e.data);
-            this.changeSelectedRow();
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 277C5F5BD1A05D1FB608103911AF3EDEAA350DA3D805EB78D4408C0752ED45DE
+// LINT_TAG 2F5A85DD5904125844A2AFEF5569189510803C9BC2647A891E2ABF73084D5BB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -93,9 +93,15 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
+            // this.caTypeOrig = angular.copy(this.caType);
 
             $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                // this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                // this.caTypeOrig = angular.copy(this.caTypeDomain.currentSelectedRecord);
             });
 
             $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
@@ -366,7 +372,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isSummaryElement":        true,
-                "helpdoc_key": "SUMMARY"
+                "helpdoc_key":             "SUMMARY"
             },
             {
                 "id":                      "caPo",
@@ -387,7 +393,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":             "PO_NUMBER"
             },
             {
                 "id":                      "caLn",
@@ -406,7 +412,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "helpdoc_key":             "PO_LINE_NUMBER"
             },
             {
                 "id":                      "releaseNum",
@@ -425,7 +431,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RELEASE_NUMBER"
+                "helpdoc_key":             "RELEASE_NUMBER"
             },
             {
                 "id":                      "mfgPartNumber",
@@ -445,7 +451,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MFG_PART_NUMBER"
+                "helpdoc_key":             "MFG_PART_NUMBER"
             },
             {
                 "id":                      "caDateCreat",
@@ -463,7 +469,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_CREATED"
+                "helpdoc_key":             "DATE_CREATED"
             },
             {
                 "id":                      "caSupPn",
@@ -483,7 +489,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SUPPLIER_PART_NUMBER"
+                "helpdoc_key":             "SUPPLIER_PART_NUMBER"
             },
             {
                 "id":                      "caSupplier",
@@ -505,7 +511,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen",
-                "helpdoc_key": "SUPPLIER"
+                "helpdoc_key":             "SUPPLIER"
             },
             {
                 "id":                      "siteCode",
@@ -523,7 +529,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SITE_CODE"
+                "helpdoc_key":             "SITE_CODE"
             },
             {
                 "id":                      "caLocation",
@@ -543,11 +549,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "LOCATION_CODE"
+                "helpdoc_key":             "LOCATION_CODE"
             },
             {
                 "id":                      "workSupervisor",
-                "elementType":             "searchableinput",
+                "elementType":             "lowercasesearchableinput",
                 "displayLabelID":          "WORK_SUPERVISOR",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -563,7 +569,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "WORK_SUPERVISOR"
+                "helpdoc_key":             "WORK_SUPERVISOR"
             },
             {
                 "id":                      "workCenter",
@@ -582,7 +588,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "WORK_CENTER"
+                "helpdoc_key":             "WORK_CENTER"
             },
             {
                 "id":                "workCenterDesc",
@@ -594,7 +600,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dataSourceName":    "caRecord",
                 "bindValue":         "workCenterDesc",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "WORK_CENTER"
+                "helpdoc_key":       "WORK_CENTER"
             },
             {
                 "id":                      "workOrder",
@@ -615,7 +621,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "WORK_ORDER"
+                "helpdoc_key":             "WORK_ORDER"
             },
         ];
         this.quantityView = [
@@ -635,7 +641,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LOT_QUANTITY"
+                "helpdoc_key":             "LOT_QUANTITY"
             },
             {
                 "id":                      "caQtyInsp",
@@ -653,7 +659,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "INSPECTION_QUANTITY"
+                "helpdoc_key":             "INSPECTION_QUANTITY"
             },
             {
                 "id":                      "caQtyNc",
@@ -671,7 +677,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "QUANTITY_NONCONFORMING"
+                "helpdoc_key":             "QUANTITY_NONCONFORMING"
             }
         ];
         this.partView = [ {
@@ -695,7 +701,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isValidationIconVisible": true,
             "isDrilldown":             true,
             "drilldownClickEventName": "partNumberDrillDownOpen",
-            "helpdoc_key": "PART_NUMBER"
+            "helpdoc_key":             "PART_NUMBER"
         },
         {
             "id":                      "partDescription",
@@ -712,7 +718,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PART_DESCRIPTION"
+            "helpdoc_key":             "PART_DESCRIPTION"
         },
         {
             "id":                      "caPnRev",
@@ -730,7 +736,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PART_REVISION"
+            "helpdoc_key":             "PART_REVISION"
         },
         {
             "id":                      "caCommodity",
@@ -748,7 +754,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "COMMODITY_CODE"
+            "helpdoc_key":             "COMMODITY_CODE"
         },
         {
             "id":                      "caModelNumber",
@@ -766,7 +772,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "MODEL_NUMBER"
+            "helpdoc_key":             "MODEL_NUMBER"
         },
         {
             "id":                      "caPartCriticality",
@@ -784,7 +790,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PART_CRITICALITY"
+            "helpdoc_key":             "PART_CRITICALITY"
         },
         {
             "id":                      "mslLevel",
@@ -801,7 +807,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
+            "helpdoc_key":             "MOISTURE_SENSITIVITY_LVL"
         },
         {
             "id":                      "productGroup",
@@ -820,7 +826,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PRODUCT_GROUP"
+            "helpdoc_key":             "PRODUCT_GROUP"
         },
         {
             "id":                      "productSubgroup",
@@ -839,7 +845,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PRODUCT_SUB_GROUP"
+            "helpdoc_key":             "PRODUCT_SUB_GROUP"
         },
         {
             "id":                      "caEndItemSn",
@@ -857,7 +863,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "ENDING_SERIAL_NUMBER"
+            "helpdoc_key":             "ENDING_SERIAL_NUMBER"
         },
         {
             "id":                      "partStdCost",
@@ -874,7 +880,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key": "PART_STANDARD_COST"
+            "helpdoc_key":             "PART_STANDARD_COST"
         },
         {
             "id":                      "workOrderCost",
@@ -910,7 +916,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_RESPONSE"
+                "helpdoc_key":             "DATE_RESPONSE"
             },
             {
                 "id":                      "caContract",
@@ -929,7 +935,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "CONTRACT"
+                "helpdoc_key":             "CONTRACT"
             },
             {
                 "id":                      "caDrawNum",
@@ -948,7 +954,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DRAWING_NUMBER"
+                "helpdoc_key":             "DRAWING_NUMBER"
             },
             {
                 "id":                      "planner",
@@ -969,7 +975,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PLANNER"
+                "helpdoc_key":             "PLANNER"
             },
             {
                 "id":                      "caBuyer",
@@ -990,7 +996,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "BUYER"
+                "helpdoc_key":             "BUYER"
             },
             {
                 "id":                      "dateResponseReceived",
@@ -1008,7 +1014,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_RESPONSE_RECEIVED"
+                "helpdoc_key":             "DATE_RESPONSE_RECEIVED"
             },
             {
                 "id":                      "caInspector",
@@ -1029,7 +1035,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "AUTHOR"
+                "helpdoc_key":             "AUTHOR"
             },
             {
                 "id":                      "caDrawRev",
@@ -1048,7 +1054,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DRAWING_REVISION"
+                "helpdoc_key":             "DRAWING_REVISION"
             },
             {
                 "id":                      "caExtension",
@@ -1066,7 +1072,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_EXTENSION"
+                "helpdoc_key":             "DATE_EXTENSION"
             },
             {
                 "id":                      "dateIdentified",
@@ -1084,7 +1090,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_IDENTIFIED"
+                "helpdoc_key":             "DATE_IDENTIFIED"
             },
             {
                 "id":                      "modLinkFrom",
@@ -1101,7 +1107,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LINKED_MODULE"
+                "helpdoc_key":             "LINKED_MODULE"
             },
             {
                 "id":                      "modLinkSn",
@@ -1118,7 +1124,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SEQUENCE_NUMBER"
+                "helpdoc_key":             "SEQUENCE_NUMBER"
             },
             {
                 "id":                      "whoModified",
@@ -1137,7 +1143,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "dateModified",
@@ -1154,7 +1160,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "caFactoryCode",
@@ -1175,7 +1181,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "FACTORY_CODE"
+                "helpdoc_key":             "FACTORY_CODE"
             },
             {
                 "id":                      "caProgramcode",
@@ -1195,7 +1201,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROGRAM_CODE"
+                "helpdoc_key":             "PROGRAM_CODE"
             },
             {
                 "id":                      "caProject",
@@ -1215,7 +1221,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROJECT_NUMBER"
+                "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
                 "id":                      "customerCanumber",
@@ -1234,7 +1240,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CUSTOMER_CA_NUMBER"
+                "helpdoc_key":             "CUSTOMER_CA_NUMBER"
             },
             {
                 "id":                      "customerNumber",
@@ -1253,7 +1259,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "CUSTOMER"
+                "helpdoc_key":             "CUSTOMER"
             },
             {
                 "id":                      "customerDueDate",
@@ -1271,7 +1277,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CUSTOMER_DUE_DATE"
+                "helpdoc_key":             "CUSTOMER_DUE_DATE"
             },
             {
                 "id":                      "dateSubmitToCust",
@@ -1289,7 +1295,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_SUBMITTED_TO_THE_CUSTOMER"
+                "helpdoc_key":             "DATE_SUBMITTED_TO_THE_CUSTOMER"
             },
             {
                 "id":                      "fracasIdentifier",
@@ -1307,7 +1313,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "FRACAS_IDENTIFIER"
+                "helpdoc_key":             "FRACAS_IDENTIFIER"
             },
             {
                 "id":                      "lotNumber",
@@ -1326,7 +1332,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LOT_CODE"
+                "helpdoc_key":             "LOT_CODE"
             },
 
             {
@@ -1346,7 +1352,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SALES_ORDER_NUMBER"
+                "helpdoc_key":             "SALES_ORDER_NUMBER"
             },
             {
                 "id":                      "salesOrderLineNumber",
@@ -1365,7 +1371,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SALES_ORDER_LINE_ITEM"
+                "helpdoc_key":             "SALES_ORDER_LINE_ITEM"
             },
             {
                 "id":                      "caPriority",
@@ -1383,7 +1389,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PRIORITY_RATING"
+                "helpdoc_key":             "PRIORITY_RATING"
             },
             {
                 "id":                      "owner",
@@ -1403,23 +1409,27 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "drilldownClickEventName": "ownerDrillDownOpen",
-                "helpdoc_key": "OWNER"
+                "helpdoc_key":             "OWNER"
             }
         ];
     }
 
     drilldownCaInspector() {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
+        }
     }
 
     drilldownWhoModified() {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
+        if (this.caRecord) {
+            this.findFormLoaded.infoDrillDown = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
+        }
     }
 
     loadCAIdentificationData() {
@@ -2132,8 +2142,10 @@ class CaIdentificationController extends CorrectiveActionController {
 
     doFocus() {
         if (this.focusId) { //set focus for validation.
-            $('#' + this.focusId).focus();
-            this.focusId = "";
+            setTimeout(() => {
+                $('#' + this.focusId).focus();
+                this.focusId = "";
+            }, 300);
         }
     }
 
@@ -2604,7 +2616,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.$state.go(this.goingToStateWithoutSaving, {});
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
-            this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+            if (this.caRecord) {
+                this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+            }
         }
     }
 
@@ -2615,7 +2629,8 @@ class CaIdentificationController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if (!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) {
+                    if ((!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
+                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
                             if (this.validateRequiredFields()) {
@@ -2630,6 +2645,9 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         angular.element('#warnOnUnSavedData').modal('show');
                         break;
+                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
+                        this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
+                        this.caTypeDomain.clearFlags();
                     }
                 }
                 super.cleanup();
@@ -2740,7 +2758,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.findFormLoaded.poNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#poNumberQuery').modal('show');
-            openPoNumberFindForm(this, true);
+            openPoNumberFindForm(this, false);
         }, 0);
     }
 
@@ -2889,7 +2907,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     locationFindFormGridClickOK(RowData) {
         angular.element('#locationQuery').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && RowData) {
             this.caRecord.caLocation = RowData[0].locateCode;
             this.dataModified();
             this.focusId = "caLocation";
@@ -2946,7 +2964,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && selectedRow) {
             this.caRecord.workOrder = selectedRow.workOrder;
             this.caRecord.caPn = selectedRow.partNumber;
             this.caRecord.caProject = selectedRow.project;
@@ -3021,7 +3039,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     workCenterFindFormGridClickOK(selectedRow) {
         angular.element('#workCenterQuery').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && selectedRow) {
             this.caRecord.workCenter = selectedRow.workCenter;
             this.caRecord.workCenterDesc = selectedRow.wcDesc;
             this.dataModified();
@@ -3050,7 +3068,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     alternatePartGridClickOK(selectedRow) {
         angular.element('#alternatePartQuery').modal('hide');
-        if (this.caRecord) {
+        if (this.caRecord && selectedRow) {
             if (this.focusId == 'caSupPn') {
                 this.caRecord.caSupPn = selectedRow.supplierPartNumber;
                 this.dataModified();
@@ -3088,10 +3106,14 @@ class CaIdentificationController extends CorrectiveActionController {
         }
     }
     drilldownBuyer() {
-        this.viewInfoDrilldown(this.caRecord.caBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        if (this.caRecord) {
+            this.viewInfoDrilldown(this.caRecord.caBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        }
     }
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.caRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        if (this.caRecord) {
+            this.viewInfoDrilldown(this.caRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        }
     }
 
     displayErrorMessage(message) {
@@ -3292,7 +3314,9 @@ class CaIdentificationController extends CorrectiveActionController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, false);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
         };
         gridConfig.onCellClick = (e) =>{
             $log.info('onCellClick ', e);
@@ -3910,7 +3934,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if ( confirm ) {
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             this.caTypeListGridConfig.onRowClick = ( e ) => {
-                if ( gridDoubleClick( e ) ) {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick( e )) {
                     this.changeDocumentType();
                 }
             };
@@ -4257,15 +4281,21 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+        if (this.caRecord) {
+            this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+        }
     }
 
     partNumberDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        if (this.caRecord) {
+            this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        }
     }
 
     ownerDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        if (this.caRecord) {
+            this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
     }
 
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
@@ -4553,7 +4583,7 @@ class CaIdentificationController extends CorrectiveActionController {
         };
         gridConfig.onEditingStart = (e) => {
             let index = this.associatedPartNumbersListResult.indexOf(e.data);
-            if (this.caRecord.caStatus != "NEW" || !this.domain.userHasEditAccess) {
+            if (!this.caRecord || (this.caRecord.caStatus !== 'NEW' && !((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS') && this.caType && this.caType.editAssocPartsWoReverse == 'T')) || !this.domain.userHasEditAccess) {
                 e.cancel = true;
             } else if (this.addingAssociatedPN && this.associatedPNRowIndex != index) {
                 e.cancel = true;
@@ -4573,7 +4603,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPartNumberFindForm(${options.rowIndex})"></i>`)(self.identScope));
                         }
                     };
@@ -4594,7 +4624,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                 }
                             }
                         });
-                        if (self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindForm(${options.rowIndex})">`;

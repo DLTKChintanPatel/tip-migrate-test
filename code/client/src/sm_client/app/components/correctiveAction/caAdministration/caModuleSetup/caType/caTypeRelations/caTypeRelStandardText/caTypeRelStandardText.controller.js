@@ -1,4 +1,4 @@
-// LINT_TAG 1D0F0D3F9511F7AA8368E3B182FC8BCB89EDAF5FC6EB3F4A6033B5CAADB1C4DE
+// LINT_TAG BE4B02D7B54F5608746C99011E6A9E9654F885EDAAEF7206147909149E35838D
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -28,7 +28,8 @@ class CaTypeRelStandardTextController extends CaTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = "caTypeRelStandardText";
+        this.gridContainer = this.enums.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsStandardTextRelations182 && this.userData.menuAccessMap.CAtsStandardTextRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -78,8 +79,10 @@ class CaTypeRelStandardTextController extends CaTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
@@ -195,6 +198,11 @@ class CaTypeRelStandardTextController extends CaTypeController {
             //         self.domain.relationDataEdited = true;
             //     };
             // }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridContainerGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.gridContainerGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG B1A88AA515797B6E2EC5D353A3D93DE24F1B58A2D9FD2E846AF9F3BFF4D19EB5
+// LINT_TAG C570AA12846B72CD6E1159A0F8632CCBDCB18C644A6FFF9E36E8397B1EABC7B4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,10 +15,12 @@ class SerialAssignController extends ComponentController {
         super( 'serialAssign', dataService, $state, $q, $scope );
 
         this.location = $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.serialAssignService = serialAssignService;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.findFormLoaded = {};
         if ($stateParams && $stateParams.accessType) {
             this.accessType = $stateParams.accessType;
         }
@@ -285,7 +287,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.openTcTraceability(e.data);
             }
         };
@@ -485,9 +487,11 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.BOMPartRevRowSelectedData = e.data;
-            if ( this.multipleTCBom ) {
-                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.BOMPartRevRowSelectedData = e.data;
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
             }
         };
         return gridConfig;
@@ -869,7 +873,10 @@ class SerialAssignController extends ComponentController {
             this.softValidateReassignRowFunc();
         } else if ( this.attemptedToAssign ) {
             this.attemptedToAssign = false;
-            checkItemMasterControl(this, this.workOrderData.partNumber, null, false);
+            this.findFormLoaded.itemMasterControlForm = true;
+            this.timeout(() => {
+                checkItemMasterControl(this, this.workOrderData.partNumber, null, false);
+            }, 0);
         } else if ( this.validatingPhantomPart ) {
             this.assignPhantomPart();
         } else if ( this.serialAddCancel ) {
@@ -967,15 +974,21 @@ class SerialAssignController extends ComponentController {
     }
 
     openWorkOrderFind () {
-        angular.element( '#WorkOrderFind' ).modal( 'show' );
-        this.woFrom = 'main';
-        openWorkOrderFindForm( this );
+        this.findFormLoaded.workOrderFindForm = true;
+        this.timeout(() => {
+            angular.element( '#WorkOrderFind' ).modal( 'show' );
+            this.woFrom = 'main';
+            openWorkOrderFindForm( this );
+        }, 0);
     }
 
     openTccWorkOrderFind () {
-        angular.element( '#WorkOrderFind' ).modal( 'show' );
-        this.woFrom = 'tcc';
-        openWorkOrderFindForm( this );
+        this.findFormLoaded.workOrderFindForm = true;
+        this.timeout(() => {
+            angular.element( '#WorkOrderFind' ).modal( 'show' );
+            this.woFrom = 'tcc';
+            openWorkOrderFindForm( this );
+        }, 0);
     }
 
     selectWorkOrderFind ( selectedRow ) {
@@ -1096,8 +1109,11 @@ class SerialAssignController extends ComponentController {
     }
 
     openPartFind () {
-        this.partFrom = 'main';
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumberFindForm = true;
+        this.timeout(() => {
+            this.partFrom = 'main';
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     openTccPartFind () {
@@ -1171,21 +1187,24 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.partNumber.isImportant = false;
         this.partIsOnHold = false;
         this.rejectedItemMasterControl = false;
-        checkItemMasterControl( this, this.itemMaster.partNumber, this.partHoldChecks, false ).then( result =>{
-            if ( result && result.length > 0 ) {
-                for ( let i = 0; i < result.length; i++ ) {
-                    if ( result[i] == this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ) {
-                        this.partIsOnHold = true;
+        this.findFormLoaded.itemMasterControlForm = true;
+        this.timeout(() => {
+            checkItemMasterControl( this, this.itemMaster.partNumber, this.partHoldChecks, false ).then( result =>{
+                if ( result && result.length > 0 ) {
+                    for ( let i = 0; i < result.length; i++ ) {
+                        if ( result[i] == this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ) {
+                            this.partIsOnHold = true;
+                        }
                     }
                 }
-            }
-            this.lookUpUIElementById.partNumber.isImportant = this.partIsOnHold;
-            this.enableDisableFields();
-            if (this.partIsOnHold) {
-                this.focusId = 'workOrder';
-                this.doFocus();
-            }
-        });
+                this.lookUpUIElementById.partNumber.isImportant = this.partIsOnHold;
+                this.enableDisableFields();
+                if (this.partIsOnHold) {
+                    this.focusId = 'workOrder';
+                    this.doFocus();
+                }
+            });
+        }, 0);
     }
 
     assignPhantomPart () {
@@ -1239,8 +1258,11 @@ class SerialAssignController extends ComponentController {
     }
 
     openCustomerFind () {
-        angular.element( '#customerQuery' ).modal( 'show' );
-        openCustomerFindForm( this );
+        this.findFormLoaded.customerFindForm = true;
+        this.timeout(() => {
+            angular.element( '#customerQuery' ).modal( 'show' );
+            openCustomerFindForm( this );
+        }, 0);
     }
 
     customerFindFormGridClickOK ( selectedRows ) {
@@ -1274,10 +1296,13 @@ class SerialAssignController extends ComponentController {
     }
 
     openOperationFind () {
-        let opFindParams = {};
-        opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
-        angular.element( '#OperationFind' ).modal( 'show' );
-        openOperationFindForm ( this, opFindParams );
+        this.findFormLoaded.operationFindForm = true;
+        this.timeout(() => {
+            let opFindParams = {};
+            opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
+            angular.element( '#OperationFind' ).modal( 'show' );
+            openOperationFindForm ( this, opFindParams );
+        }, 0);
     }
 
     selectOperationFind ( selectedRow ) {

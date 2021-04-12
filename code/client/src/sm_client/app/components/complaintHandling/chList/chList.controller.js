@@ -1,4 +1,4 @@
-// LINT_TAG 5C89A8E35EE67EB014091B40FB91BA779746B8AD4517365A954025A75EA0943C
+// LINT_TAG 9B1F6F89CEAD373D5D10342C0CA8ADB46FB39FAF61F4EDFC21BE38191371E777
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -397,21 +397,23 @@ class ChListController extends ComplaintHandlingController {
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
         };
         gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
-                self.listGridSelect(e.data, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
+                    self.listGridSelect(e.data, true);
+                } else {
+                    this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e.data, false);
-                }, 350);
+                        self.listGridSelect(e.data, false);
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
             }
-            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -476,11 +478,11 @@ class ChListController extends ComplaintHandlingController {
         //params = {}; //TODO - Remove
         if (params) {
             $log.info(`queryChList start: ${new Date().getTime() - this.domain.startMs}`);
-            this.chListGridData = this.dataService.queryChList(params)
+            this.dataService.queryChList(params)
                 .then(data => {
                     $log.info(`queryChList received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadChListGrid Received: ', data);
-                    getGridInstance(this.chListGridContainer).beginUpdate();
+                    getGridInstance(self.chListGridContainer).beginUpdate();
                     if (data.data.message && data.data.messageType != "INFO") {
                         this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -488,6 +490,7 @@ class ChListController extends ComplaintHandlingController {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         self.chListGridData = data.data.chList ? data.data.chList : [];
+                        self.domain.currentGridResults = self.chListGridData ? [ ...self.chListGridData ] : [];
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.chListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
@@ -503,13 +506,13 @@ class ChListController extends ComplaintHandlingController {
                         self.domain.setSelectedListRow(null);
                         self.repaintGrid = true;
                         if (data.data.chList && data.data.chList.length == 1 && params.previewQuery != true) {
-                            this.listGridSelect(data.data.chList[0], true);
+                            self.listGridSelect(data.data.chList[0], true);
                         }
                     }
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                     // var dataGrid = getGridInstance(self.chListGridContainer);
                     // dataGrid.refresh();
-                    getGridInstance(this.chListGridContainer).endUpdate();
+                    getGridInstance(self.chListGridContainer).endUpdate();
                 });
         }
     }

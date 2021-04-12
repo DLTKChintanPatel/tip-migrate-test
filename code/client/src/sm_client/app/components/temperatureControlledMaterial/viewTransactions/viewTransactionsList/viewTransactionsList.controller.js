@@ -1,4 +1,4 @@
-// LINT_TAG 57CDAF2ABA52DFAF80949DA96676CC4DF6FC513DC2D17C58F6D79602A0C51B
+// LINT_TAG 5BB2D43CADB9E7C8F5C73D19B8E30EE2F4E3837EA73BE1DB72A5454B82DC9B97
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -242,8 +242,19 @@ class ViewTransactionsListController extends ViewTransactionsController {
         };
 
         gridConfig.onRowClick = ( e ) => {
-            self.domain.currentSelectedRecord = e.data;
-            self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.domain.currentSelectedRecord = e.data;
+                self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(e.data);
+            }
+        };
+
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -489,6 +500,28 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "dataField": 'shelfLifeWipExpirationDate',
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'statusType',
+                "caption":   lang.TRANSACTION_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'roomTemperatureExpirationDate',
+                "dataType":  'datetime',
+                "caption":   lang.ROOM_TEMP_EXPIRATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.TRANSACTED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType":  'date',
+                "caption":   lang.DATE_OF_TRANSACTION
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 8BC7FF1EE72F4B7451287A38F6B57FA927DCC5C20188E5D8C3C1E90D4F8EAF00
+// LINT_TAG 6F41FAFA000849DF3F02C86FF53B33A374CB69FAD8374B4F95CF8535F9F128AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -75,16 +75,14 @@ class TransferController extends ComponentController {
 
         $scope.$on('tip:logout', (event) => {
             $log.info("transfer tip:logout");
-            this.removeOrAddListeners(false);            
+            this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
-            {
+            if (doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 this.samlUserLogout();
-            }
-            else if (doLogout) {
+            } else if (doLogout) {
                 this.logout(true);
             } else {
                 this.springlogout();
@@ -249,6 +247,9 @@ class TransferController extends ComponentController {
                             this.$state.go(state, paramsToIP, { "inherit": false });
                             return;
                         }
+                    } else if (state.includes("app.ipinspect.ipinspectlist")) {
+                        this.$state.go(state, {}, { "inherit": false });
+                        return;
                     }
                 }
             }
@@ -316,76 +317,83 @@ class TransferController extends ComponentController {
             this.$state.go('app.documentviewer.documentviewerquery');
             return;
         }
+        // new tab will not allow params so session storage will be used
+        let workFlowTab = angular.copy(this.userData.moduleId);
+        if (window.localStorage.getItem("tabWorkFlow") && window.localStorage.getItem("tabWorkFlow") != "") {
+            workFlowTab = angular.copy(window.localStorage.getItem("tabWorkFlow"));
+            window.localStorage.removeItem('tabWorkFlow');
+        }
         if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || this.userData.moduleId != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
+            document.title = "TIPQA";
             this.$state.go('app.dashboard');
             return;
         }
-        if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
+        if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
             document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
             this.$state.go('app.shopfloorexecution.sfelist');
             return;
         }
-        if ( this.userData.licenseInfo.am && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.AMfrmAMAudit384) ) {
+        if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.AMfrmAMAudit384) ) {
             this.$state.go('app.auditprocess.auditlist');
             return;
         }
-        if ( this.userData.licenseInfo.ca && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.CAfrmCaProcess1) ) {
+        if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.CAfrmCaProcess1) ) {
             this.$state.go('app.correctiveaction.calist');
             return;
         }
-        if ( this.userData.licenseInfo.ch && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
+        if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
             this.$state.go('app.complainthandling.chlist');
             return;
         }
-        if ( this.userData.licenseInfo.dm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
+        if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
             this.$state.go('app.documentmanagement.dmprocess.dmlist');
             return;
         }
-        if ( this.userData.licenseInfo.ip && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
+        if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
             this.$state.go('app.ipinspect.ipinspectlist');
             return;
         }
-        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65) ) {
+        if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65) ) {
             this.$state.go('app.nonconformance.nclist');
             return;
         }
-        if ( this.userData.licenseInfo.ri && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
+        if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
             this.$state.go('app.receivinginspection.receivinginspectionlist');
             return;
         }
-        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
             this.$state.go('app.suppliermaster.supplierquery');
             return;
         }
-        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
             this.$state.go('app.suppliermanagement.letterdistribution');
             return;
         }
-        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.SRfrmCalcRating3)) {
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.SRfrmCalcRating3)) {
             this.$state.go('app.processmonthlyresults.receivingdelivery');
             return;
         }
-        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
             this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
             return;
         }
-        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
             this.$state.go('app.suppliermanagement.supplierrecovery');
             return;
         }
-        if ( this.userData.licenseInfo.sm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3) {
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
             return;
         }
-        if ( this.userData.licenseInfo.tm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
+        if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
             this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
             return;
         }
-        if ( this.userData.licenseInfo.tcm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
+        if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
             this.$state.go('app.inventorymaster.inventorymasterlist');
             return;
         }
-        if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+        if (workFlowTab == this.enums.MODULE_NAME.SFE) {
             this.getSFELoadURL();
             if (!this.isNullOrEmpty(this.SFELoadURL)) {
                 this.$state.go(this.SFELoadURL);
@@ -471,59 +479,57 @@ class TransferController extends ComponentController {
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                    
-                        //Process to Next state of NC Approval      
-                        this.ncProcess(true);                        
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        //Process to Next state of NC Approval
+                        this.ncProcess(true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
-                      
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     }
                     this.$timeout(() => {
                         this.clearLocalStorage();
-                    }, 300);                   
-                    
+                    }, 300);
                 }
             });
     }
 
     ncProcess(canAutoProcess) {
         if (canAutoProcess) {
-           let approvedList = [];
-           let param = {
-            "ncsn":         localStorage.getItem('moduleSn'),
-            "businessUnit": localStorage.getItem('businessUnit')
+            let approvedList = [];
+            let param = {
+                "ncsn":         localStorage.getItem('moduleSn'),
+                "businessUnit": localStorage.getItem('businessUnit')
             };
-        this.dataService.getNCApprovals( param )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                data = data.data;
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.ncApprovalsDataCount = data.approvalsResponseDTO;
-                     this.getCurruntRevision( this.ncApprovalsDataCount );
-                    //  this.changeSelection(this.ncApprovalsDataCount);
+            this.dataService.getNCApprovals( param )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    data = data.data;
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.ncApprovalsDataCount = data.approvalsResponseDTO;
+                        this.getCurruntRevision( this.ncApprovalsDataCount );
+                        //  this.changeSelection(this.ncApprovalsDataCount);
 
-                    for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
-                        if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
-                            approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
+                        for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
+                            if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
+                                approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
+                            }
+                        }
+                        let count = 0;
+                        for ( let j = 0; j < approvedList.length; j++ ) {
+                            if ( approvedList[j] == null ) {
+                                count = count + 1;
+                            }
+                        }
+                        if ( count == 0 ) {
+                            this.processToNextNcStatus();
                         }
                     }
-                    let count = 0;
-                    for ( let j = 0; j < approvedList.length; j++ ) {
-                        if ( approvedList[j] == null ) {
-                            count = count + 1;
-                        }
-                    }
-                    if ( count == 0 ) {
-                        this.processToNextNcStatus();
-                    }
-                }
-            } );
+                } );
         }
-    }   
+    }
 
     processToNextNcStatus () {
         let params = {
@@ -595,12 +601,11 @@ class TransferController extends ComponentController {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
                         angular.element('#warningMessNcAppr').modal('show');
-                    }               
-                   }
+                    }
+                }
             } );
-        }   
-    
- 
+    }
+
     dmUpdateAppr() {
         let params = {
             "dmApprPk":       localStorage.getItem('dmApprPk'),
@@ -627,22 +632,21 @@ class TransferController extends ComponentController {
                 }
             } else {
                 if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;      
-                    this.dmProcess(true);           
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                    this.dmProcess(true);
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 } else {
                     this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 }
                 this.$timeout(() => {
-                    this.clearDmLocalStorage
-                }, 300);    
-           
+                    this.clearDmLocalStorage;
+                }, 300);
             }
         });
-    } 
+    }
 
-    dmProcess(canAutoProcess) {     
+    dmProcess(canAutoProcess) {
         if (canAutoProcess) {
             let params = {
                 'dmsn':         localStorage.getItem('moduleSn'),
@@ -655,10 +659,10 @@ class TransferController extends ComponentController {
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        $log.info('documentprocess return values', data);       
+                        $log.info('documentprocess return values', data);
                         this.$timeout(() => {
                             window.close();
-                        }, 300);            
+                        }, 300);
                     }
                 });
         }
@@ -694,8 +698,8 @@ class TransferController extends ComponentController {
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
-                         //Process to Next state of CA Approval      
-                         this.caProcess(null,true);  
+                        //Process to Next state of CA Approval
+                        this.caProcess(null, true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -742,7 +746,7 @@ class TransferController extends ComponentController {
                             this.processToWFL(reassignTo);
                         }
                     }
-                } ); 
+                } );
         }
     }
 
@@ -771,11 +775,10 @@ class TransferController extends ComponentController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 }
-            }           
-           
+            }
         } );
     }
-   
+
     chUpdateAppr() {
         let params = {
             "chsn":           localStorage.getItem('moduleSn'),
@@ -800,8 +803,8 @@ class TransferController extends ComponentController {
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED; 
-                        this.chProcess(true);                                               
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        this.chProcess(true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -810,7 +813,7 @@ class TransferController extends ComponentController {
 
                     this.$timeout(() => {
                         this.clearChLocalStorage();
-                    }, 300);  
+                    }, 300);
                 }
             } );
     }
@@ -868,7 +871,6 @@ class TransferController extends ComponentController {
                                 } else {
                                     this.chRecord.chWhoResp = result.approvalGroup;
                                     this.processToNextChStatus();
-                                   
                                 }
                             } );
                     }
@@ -879,28 +881,28 @@ class TransferController extends ComponentController {
         } );
     }
 
-    processToNextChStatus () {
-        let self = this;
-        let params = {
-            "chsn":         localStorage.getItem('moduleSn'),
-            "businessUnit": localStorage.getItem('businessUnit'),
-            "loginId":      localStorage.getItem('loginId'),
-            "chWhoResp":    this.chRecord.chWhoResp
-        };
-        this.dataService.processToNextChStatus( params )
-            .then( data =>{
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_CH_STATUS;
-                    angular.element( '#warningMessChAppr' ).modal( 'show' );
-                } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
-                        angular.element('#warningMessChAppr').modal('show');
-                    }
-                }
-            } );
-    }
-   
+    // processToNextChStatus () {
+    //     let self = this;
+    //     let params = {
+    //         "chsn":         localStorage.getItem('moduleSn'),
+    //         "businessUnit": localStorage.getItem('businessUnit'),
+    //         "loginId":      localStorage.getItem('loginId'),
+    //         "chWhoResp":    this.chRecord.chWhoResp
+    //     };
+    //     this.dataService.processToNextChStatus( params )
+    //         .then( data =>{
+    //             if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+    //                 this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_CH_STATUS;
+    //                 angular.element( '#warningMessChAppr' ).modal( 'show' );
+    //             } else {
+    //                 if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+    //                     this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+    //                     angular.element('#warningMessChAppr').modal('show');
+    //                 }
+    //             }
+    //         } );
+    // }
+
     getCurruntRevision ( data ) {
         let revisions = [];
         console.log('size data: ', data);
@@ -973,8 +975,8 @@ class TransferController extends ComponentController {
                 }
             });
         }
-    } 
-    
+    }
+
     clearChLocalStorage() {
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('chType');
@@ -989,7 +991,7 @@ class TransferController extends ComponentController {
         window.localStorage.removeItem('isInsert');
         window.localStorage.removeItem('moduleName');
     }
-    
+
     clearNcLocalStorage() {
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
@@ -1023,15 +1025,15 @@ class TransferController extends ComponentController {
         window.localStorage.removeItem('dmApprPk');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('docRev');
-        window.localStorage.removeItem('approvedBy'); 
-        window.localStorage.removeItem('businessUnit'); 
-        window.localStorage.removeItem('presp'); 
-        window.localStorage.removeItem('asmntOrder'); 
-        window.localStorage.removeItem('approvalStatus'); 
-        window.localStorage.removeItem('isNew'); 
-        window.localStorage.removeItem('moduleName'); 
-        window.localStorage.removeItem('groupId'); 
-    } 
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('groupId');
+    }
 
     getSFELoadURL() {
         this.SFELoadURL = "";

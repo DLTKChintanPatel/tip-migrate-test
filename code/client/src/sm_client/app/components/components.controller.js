@@ -1,4 +1,4 @@
-// LINT_TAG 9EBAA5A46E93F3B6CAE5E65DAF5CDEF56F83AE127C4822FC8CFA1A62FBEA0E86
+// LINT_TAG FE71825EDF8638C5FA14E1F0BC28D51205A0AD5A2266AC94D1A7E3021B1DB8B9
 /**
  * Base controller class
  */
@@ -936,18 +936,18 @@ class ComponentController {
     onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
         let self = pageScope;
         angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
-        if (!confirm &&  self.gridConfigList[gridContainer].length > 0) {
+        if (!confirm &&  self.gridConfigList[gridContainer].length > 0 && self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
             this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
             angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
-        if (!self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
             $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
-        if (self.selectedGridLayoutConfig[gridContainer].configPk) {
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
             self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
                 if (!result.data.message) {
                     self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {
@@ -956,6 +956,10 @@ class ComponentController {
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
                     self.selectedGridLayoutConfig[gridContainer] = {};
+                    let dataGrid = getGridInstance(gridContainer);
+                    if (dataGrid) {
+                        dataGrid.clearFilter();
+                    }
                 }
             });
         }
@@ -1432,6 +1436,10 @@ class ComponentController {
         return (!obj || Object.keys(obj).length <= 0);
     }
 
+    isNullOrEmptyZeroAsNotNull(field) {
+        return field == undefined || field == null || field === "";
+    }
+
     /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/
     isSameLoginIdOrValidApprGrpMember(loginId, approvalGrpOrLoginId, moduleName) {
         //See if current loginId is same as approvalGrpLoginId
@@ -1766,9 +1774,12 @@ class ComponentController {
         /** Trim the key first and then
          * if it exists in property file return value  else return key
          **/
-        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.vari[0][translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
         }
         return translatedi18nPropertyValue;
     }
@@ -1856,7 +1867,7 @@ class ComponentController {
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
         message = message.replace('%3%', this.dateToFrmtDateDetailedCorrectHours(this.frmtDateToDate(recordLockInfoObj.dateLocked)));
@@ -1970,6 +1981,7 @@ class ComponentController {
             "stepOrderDesc":     currRec.stepOrderDesc,
             "operationCode":     currRec.operationCode,
             "operationCodeDesc": currRec.operationCodeDesc,
+            "stepOrderSub":      currRec.stepOrderSub,
             "serialList":        []
         };
         return rec;
@@ -2012,6 +2024,11 @@ class ComponentController {
                 "alignment": 'center',
                 "dataField": "stepOrder",
                 "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": "stepOrderSub",
+                "caption":   this.vari[0].SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
@@ -2306,6 +2323,190 @@ class ComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    // If value is of floating type then rounds it to certain number of decimal places
+    getToFixedOrIntegerValue(value, place) {
+        if (!this.isNullOrEmpty(value) && value.toString().includes('.')) {
+            return value.toFixed(place);
+        } else {
+            return value;
+        }
+    }
+
+    carriageReturnPressed(scope = this, id) {
+        switch (id) {
+            case "loginIdInput":
+                $("#passwordInput").trigger("focus");
+                break;
+            case "passwordInput":
+            case "authenticateSupervisor":
+                scope.validateSupervisor();
+                break;
+            default:
+                $("#loginIdInput").trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(scope = this, id) {
+        switch (id) {
+            case "passwordInput":
+                break;
+            case "authenticateSupervisor":
+                scope.validateSupervisor();
+                break;
+            default:
+                break;
+        }
+    }
+
+    // Finds index of currentObj from a given sourceList based on the matchingKey and combinationKey (if needed)
+    // Ideally combinationKey should be businessUnit to form a unique key combination with the matching key
+    findIndexFromList(sourceList, currentObj, matchingKey, combinationKey) {
+        return sourceList.findIndex(item => {
+            if (combinationKey) {
+                return item[matchingKey] == currentObj[matchingKey] && item[combinationKey] == currentObj[combinationKey];
+            }
+            return item[matchingKey] == currentObj[matchingKey];
+        });
+    }
+
+    //This method will be used to prevent X button from saving to spec inst or from displaying to shop floor
+    // Used by spec inst scrrens and sfe instruction
+    removeDeleteButtonFromSpecInst(memoText) {
+        if (!this.isNullOrEmpty(memoText)) {
+            while (memoText.includes("glyphicon-remove")) {
+                let idx = memoText.indexOf("glyphicon-remove");
+                let firstPart = memoText.substring(0, idx);
+                let secondPart = memoText.substring(idx + 1);
+                //Remove the whole placeholder row span
+                let startingIndex = firstPart.lastIndexOf('<span class="row">');
+                let endingIdx = firstPart.length + secondPart.indexOf('<span class="row">') + 1;
+                memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
+            }
+        }
+        return memoText;
+    }
+
+    // Get the letter of a letter/line
+    letterOfLetterLine (letterLine) {
+        let letter = '';
+        for (let i = 0; i < letterLine.length; i++) {
+            if (letterLine[i] >= 'A' && letterLine[i] <= 'Z') {
+                letter = letter + letterLine[i];
+            }
+        }
+        return letter;
+    }
+
+    // Get the line of a letter/line
+    lineOfLetterLine (letterLine) {
+        return letterLine.substring(this.letterOfLetterLine(letterLine).length, letterLine.length);
+    }
+
+    // Sort objects by letter, such that A-Z come before AA-ZZ
+    sortByLetter (objects, func) {
+        let compareLetterLines = (a, b) => {
+            let letterA = this.letterOfLetterLine(func(a));
+            let letterB = this.letterOfLetterLine(func(b));
+            if (letterA < letterB) {
+                return -1;
+            } else if (letterA > letterB) {
+                return 1;
+            } else {
+                let lineA = this.lineOfLetterLine(func(a));
+                let lineB = this.lineOfLetterLine(func(b));
+                if (lineA && lineB) {
+                    if (parseInt(lineA, 10) < parseInt(lineB, 10)) {
+                        return -1;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 0;
+                }
+            }
+        };
+        let shortLetters = [];
+        let longLetters = [];
+        objects.forEach(item => {
+            if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
+                longLetters.push(item);
+            } else {
+                shortLetters.push(item);
+            }
+        });
+        shortLetters.sort(compareLetterLines);
+        longLetters.sort(compareLetterLines);
+        return shortLetters.concat(longLetters);
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn, {
+        updateMethod,
+        messageDialogBoxService
+    }) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message && messageDialogBoxService) {
+                    messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    //sends the whole data object to the parent, the parent will fetch necessary info from data
+                    updateMethod(data.data);
+                }
+            }
+        });
+    }
+
+    //Creates a general topic name for record lock subscription
+    createRecordLockSubscriptionTopic(moduleName, uniqueIdentifier, busienssUnit) {
+        return moduleName + uniqueIdentifier + busienssUnit;
+    }
+
+    processingSpecificOrCommonCriteriaDelete(parentScope, moduleName, reqCritApproval,
+        validApprovalGroup, softWarningMessageClickYes, softWarningMessageClickNo) {
+        let self = this;
+        let validateDeleteParams = {
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "moduleName":         moduleName,
+            "validApprovalGroup": validApprovalGroup
+        };
+        this.dataService.validatePermissionToDelete(validateDeleteParams).then(data => {
+            if (reqCritApproval != 'T' || data.data.isValid === true) {
+                let warningMessage = self.vari[0].DELETE_RECORD_CONFIRM;
+                self.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            softWarningMessageClickYes(parentScope);
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            softWarningMessageClickNo(parentScope);
+                        }
+                    });
+            } else {
+                let warningMessage = self.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                self.messageDialogBoxService
+                    .show(self.getVariMessage(warningMessage).replace("%1%", validApprovalGroup), self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 14B2E209062F914FF4AD44F735E9F286949791D95595E47194B51FB96A35B91F
+// LINT_TAG 69615F23E503D26FF5082D861DAF12D73AE2141543CEE6D3D16C0CBB36B8F935
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -50,46 +50,43 @@ class CommodityCodeListController extends CommodityCodeController {
             "mode": 'row'
         };
         gridConfig.scrolling = {
-            'mode': 'virtual'
+            'mode': 'standard'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            let grid = getGridInstance(self.gridListContainer);
-            // grid.getDataSource().paginate(false);
-            self.domain.visibleItems = grid.getDataSource().items();
+
+            self.domain.commodityCodeListGridResult = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                if ( keys.length == 0 && self.objectIsEmpty(self.domain.currentSelectedRecord)) {
                     e.component.selectRowsByIndexes( 0 );
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
                 } else {
-                    // e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    e.component.selectRowsByIndexes(self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord));
-                    // self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentRecordIndex = self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord);
-                    // self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
-                    self.domain.currentSelectedRecord = self.domain.visibleItems[self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRowsByIndexes(self.domain.commodityCodeListGridResult.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.commodityCodeListGridResult.indexOf(self.domain.currentSelectedRecord);
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentRecordIndex = self.domain.visibleItems.indexOf(e.selectedRowsData[0]);
-            // self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
-            self.domain.currentSelectedRecord = self.domain.visibleItems[self.domain.visibleItems.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.commodityCodeListGridResult.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.commodityCodeListGridResult[self.domain.currentRecordIndex];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.currentSelectedRecord = e.data;
-                // this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                this.domain.currentRecordIndex = this.domain.visibleItems.indexOf(e.data);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.commodityCodeListGridResult.indexOf(e.data);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

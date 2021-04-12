@@ -1,4 +1,4 @@
-// LINT_TAG CED1A170102303E20E3FBD734B07E5DE5BA010C184E49E38C9A0CA2E784FE805
+// LINT_TAG C46723B09627222F74A21685F09BF79890572CD8C76AA620D84E1B2D770642F4
 'use strict';
 import $log from 'hlog';
 import MachineCodeController from '../machineCode.controller';
@@ -39,7 +39,7 @@ class MachineCodeFormViewController extends MachineCodeController {
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if (this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rstatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;

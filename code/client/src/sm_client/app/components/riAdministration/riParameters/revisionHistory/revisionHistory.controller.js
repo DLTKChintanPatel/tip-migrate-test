@@ -1,4 +1,4 @@
-// LINT_TAG B3BAB5CE12123902E94CD188D9E8D867D067E38BA84B1704883AF81E4BADFD2E
+// LINT_TAG D81DF441B1B2E865EF409FD816B4043F53D4C70167DE212AD15C3AB465917A65
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -111,16 +111,18 @@ class RevisionHistoryController extends RiParametersController {
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.riparameters.activation');
-            } else {
-                if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
-                    this.domain.currentSelectedRevision = e.data;
-                    this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
-                    this.domain.loadRiSetupByRevision = true;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.riparameters.activation');
+                } else {
+                    if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
+                        this.domain.currentSelectedRevision = e.data;
+                        this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
+                        this.domain.loadRiSetupByRevision = true;
+                    }
+                    this.domain.currentRevisionHistoryIndex = this.domain.revisionHistoryData.indexOf(e.data);
+                    this.changeSelectedRow();
                 }
-                this.domain.currentRevisionHistoryIndex = this.domain.revisionHistoryData.indexOf(e.data);
-                this.changeSelectedRow();
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;

@@ -8,7 +8,7 @@
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || !vm.selectedCriteria || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.ipRecordToolsClick()" data-toggle="modal" data-target="#ipRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="!vm.canEditIP() || vm.ipType.activateFaiButton == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.ipSetup.enableIpCriteriaImport === 'F' || vm.inspectionData.ipPwadmin.allowIpResultsImport === 'F'" ng-disabled="!vm.ipInspectInspectiongridCanEdit || vm.domain.inspectDetails.ipRec.inspStatus === 'W'" ng-click="vm.importIpCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.ipSetup.enableIpCriteriaImport === 'F' || vm.inspectionData.ipPwadmin.allowIpResultsImport === 'F'" ng-disabled="!vm.ipInspectInspectiongridCanEdit || vm.restrictCriteriaOpForNotWaitingInsp || vm.domain.inspectDetails.ipRec.inspStatus === 'W'" ng-click="vm.importIpCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableCustomButton()" ng-click="vm.customDataCalc()"> {{ vm.vari[0].CUSTOM }}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('inspCriteria')" ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
@@ -58,6 +58,21 @@
                     <button type="button" class="btn btn-default" ng-hide="vm.instructionsExpanded" ng-click="vm.expandInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                     <button type="button" class="btn btn-primary" ng-hide="!vm.instructionsExpanded" ng-click="vm.contractInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
+                <!-- Result/Traceability No. -->
+                <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" id="traceabilityContainer">
+                            <input type="text" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
+                                ng-change="vm.dataModified()" ng-model="vm.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
+                                ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"></input>
+                        </div>
+                    </div>
+                </div>
                 <!-- Instructions -->
                 <div class="row">
                     <div class="col-sm-12">
@@ -92,22 +107,6 @@
                     <div class="col-sm-12">
                         <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"
                         ng-focus="vm.helpModalListener(vm.vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:3')" ></attachmentbar>
-                    </div>
-                </div>
-                <!-- Result/Traceability No. -->
-                <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded">
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12" id="traceabilityContainer">
-                            <input type="text" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
-                            ng-change="vm.dataModified()" ng-model="vm.faiResultTrace"
-                            class="form-control" id="resultTraceability" 
-                            ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')" ></input>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -448,12 +447,12 @@
 
 
 <!-- Common Criteria Find Form -->
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
+<tipcommoncriteriafindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.commonCriteriaFindForm" pagescope='vm'></tipcommoncriteriafindform>
 
 <!-- MemoText Find Form -->
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipskillvalidation lang='vm.vari[0]' pagescope='vm'></tipskillvalidation>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
-<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm'></tipskillleveloverridemodal>
+<tipskillvalidation lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillValidation" pagescope='vm'></tipskillvalidation>
+<tipassetnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope="vm"></tipassetnumberfindform>
+<tipskillleveloverridemodal lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillLevelOverrideModal" pagescope='vm'></tipskillleveloverridemodal>

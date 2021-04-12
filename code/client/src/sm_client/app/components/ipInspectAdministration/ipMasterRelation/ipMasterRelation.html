@@ -1,0 +1,120 @@
+
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].IP_MASTER_RELATION}}</h4>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-7 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label>{{ vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6 has-feedback">
+                    <input type="text" list="partNumberMRUList" ng-model="vm.domain.selectedIpMasterRec.partNumber" class="form-control" capitalize="true"
+                     ng-disabled="!vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.ipMasterPk > 0 || vm.domain.partNumberDisabled || vm.isIpMasterViewOnly()" name="none" autocomplete="off"
+                     ng-blur="vm.findPartInformation()">
+                     <datalist id="partNumberMRUList" ng-disabled="!vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.ipMasterPk > 0 || vm.domain.partNumberDisabled">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.domain.selectedIpMasterRec.partNumber && vm.partNumberDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    <span ng-click="!vm.isIpMasterViewOnly() &&  !vm.domain.selectedIpMasterRec.ipMasterPk > 0 && vm.openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label>{{ vm.vari[0].OPERATION_CODE}}</label>
+                </div>
+                <div class="col-md-8 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedIpMasterRec.operationCode" class="form-control" capitalize="true"
+                     ng-disabled="!vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.ipMasterPk > 0 || vm.domain.operationCodeDisabled" name="none" autocomplete="off">
+                     <span ng-click="!vm.isIpMasterViewOnly() &&  !vm.domain.selectedIpMasterRec.ipMasterPk > 0 && vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class=" col-md-5  col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                    <button class="btn" title="Beginning" ng-disabled = "!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-disabled = "!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-disabled = "!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-disabled = "!vm.allowNext()"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || vm.domain.selectedIpMasterRec.rStatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType !='E' ||vm.domain.selectedIpMasterRec.rStatus == 'I' || !vm.domain.selectedIpMasterRec || vm.domain.selectedIpMasterRec.ipMasterPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-click="vm.saveDataToDb()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedIpMasterRec.rStatus == 'I'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedIpMasterRec.rStatus == 'I'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                    <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedIpMasterRec.rStatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                      
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="riMasterQuery" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.ipmasterrelation.ipmasterrelationquery" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].QUERY}}
+            </a>
+        </li>
+        <li id="riMasterList" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.ipmasterrelation.ipmasterrelationlist" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].LIST}}
+            </a>
+        </li>
+        <li id="ipTypeValidation" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].SAMPLING}}" class="inner_tab wrap-lablel" ui-sref="app.ipmasterrelation.ipmasterrelationsampling" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].SAMPLING}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
+
+
+
+<!-- Warning Modal -->
+<div class="modal2" id="ipMasterRelationParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" >{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Modal -->
+<div class="modal2" id="ipMasterRelationYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Forms -->
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' style="z-index: 1070;"></tipinfodrilldownform>
+<!-- Operation Code -->
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+
+
+
+
+
+

@@ -1,4 +1,4 @@
-// LINT_TAG 24C91C95ADB5B7A127258D3902A5B394C7F613D6F224D406D627782F7CC09957
+// LINT_TAG D676C87E7022A7CF0611EBF50835E66659DF52B9B1050B6AEF7472DCB2E0B6F1
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -406,7 +406,9 @@ class AuditResultController extends AuditProcessController {
         };
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            e.component.selectRows(e.key, true);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, true);
+            }
             /*e.component.editRow(e.rowIndex);
             if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
                 this.lookUpUIElementById[2].isReadOnly = false;
@@ -529,13 +531,15 @@ class AuditResultController extends AuditProcessController {
         this.gridConfigForAuditToCaList.stateStoring = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
         this.gridConfigForAuditToCaList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
         this.gridConfigForAuditToCaList.onRowClick = (e) => {
-            let rowData = e.data;
-            if (gridDoubleClick(e)) {
-                let params = {
-                    "casn":                   rowData.casn,
-                    "amIdentificationParams": this.params
-                };
-                this.$state.go('app.correctiveaction.caidentification', params);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                let rowData = e.data;
+                if (gridDoubleClick(e)) {
+                    let params = {
+                        "casn":                   rowData.casn,
+                        "amIdentificationParams": this.params
+                    };
+                    this.$state.go('app.correctiveaction.caidentification', params);
+                }
             }
         };
 
@@ -738,7 +742,7 @@ class AuditResultController extends AuditProcessController {
                 "caNumber":            rowData.caNumber,
                 "resultMtsn":          rowData.resultMtsn,
                 "resultMemoText":      this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
-                "resultAttachmentGrp": this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
+                "resultAttachmentGrp": this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : rowData.resultAttachmentGrp,
                 "businessUnit":        rowData.businessUnit
             };
             this.rowDataToSave = params; //Need to access params from html as vm.rowDataToSave
@@ -2145,8 +2149,10 @@ class AuditResultController extends AuditProcessController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if ( gridDoubleClick(e) ) {
-                this.generatingCaSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick(e) ) {
+                    this.generatingCaSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = (e) => {
@@ -2218,8 +2224,10 @@ class AuditResultController extends AuditProcessController {
             $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            if ( gridDoubleClick(e) ) {
-                this.caTypeSelectOKClick();
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick(e) ) {
+                    this.caTypeSelectOKClick();
+                }
             }
         };
         gridConfig.onKeyDown = (e) => {
@@ -2568,7 +2576,7 @@ class AuditResultController extends AuditProcessController {
 
     getDefaultContacts() {
         let selected = this.domain.getSelectedListRow();
-        if(selected && selected.supplier) {
+        if (selected && selected.supplier) {
             let params = {
                 "supplier":     selected.supplier,
                 "siteCode":     this.isNullOrEmpty(selected.siteCode) ? 'N/A' : selected.siteCode,

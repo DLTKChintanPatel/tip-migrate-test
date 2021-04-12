@@ -1,4 +1,4 @@
-// LINT_TAG 6EC2B48A238FFFCCC61D2DD5833C861929EDBD04A3D48F605605E231FECD5C3
+// LINT_TAG 2FE920B1DAF90BBB7BF8EC5F42132027C4733E2FE7B67D9477A64DC52EBEBCBE
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -94,6 +94,9 @@ class DocumentViewerListController extends DocumentViewerController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
+                if (this.domain.dmViewerListGridData && this.domain.dmViewerListGridData.length > 0) {
+                    this.parentDmNumber = this.domain.dmViewerListGridData[0].dmsn;
+                }
             }
             e.component.endUpdate();
         };
@@ -102,19 +105,21 @@ class DocumentViewerListController extends DocumentViewerController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.DMListRowSelectedData = e.data;
-            var dmsn = e.data.dmsn;
-            this.rowClickCount = this.rowClickCount + 1;
-            this.parentDmNumber = dmsn;
-            if (dmsn === undefined) {
-                e.cancel = true;
-                return;
-            }
-            if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
-                this.validationBeforeDownload(e);
-                this.rowClickCount = 0;
-            } else {
-                this.temp_dmsn = dmsn;
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.DMListRowSelectedData = e.data;
+                var dmsn = e.data.dmsn;
+                this.rowClickCount = this.rowClickCount + 1;
+                this.parentDmNumber = dmsn;
+                if (dmsn === undefined) {
+                    e.cancel = true;
+                    return;
+                }
+                if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
+                    this.validationBeforeDownload(e);
+                    this.rowClickCount = 0;
+                } else {
+                    this.temp_dmsn = dmsn;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );
