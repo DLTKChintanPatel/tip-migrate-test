@@ -1304,16 +1304,11 @@ public class TCMInventoryMasterService {
             }
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
-            TcmInventoryHist inventoryHist = new TcmInventoryHist();
-            BeanUtils.copyProperties(inventory, inventoryHist);
-            inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
-
             TcmInventoryRequalification requalification = request.getRequalificationRecord();
             if(request.isCommentUpdated()) {
                 requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
             }
 
-            saveObjectList.add(inventoryHist);
             saveObjectList.add(requalification);
 
             tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
@@ -1744,12 +1739,6 @@ public class TCMInventoryMasterService {
                 inventory.setDateRevised(dateUtils.getCurrentDBDate());
                 inventory.setRevision(inventory.getRevision() + 1);
                 tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
-                
-                TcmInventoryHist inventoryHist = new TcmInventoryHist();
-                BeanUtils.copyProperties(inventory, inventoryHist);
-                inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
-                inventoryHist.setTcmInventoryHistPk(0);
-                tcmInventoryDAO.saveObject(inventoryHist);
 
                 createResponseObjectOfMassUpdateReq(respObj, inventory);
                 updatedInfo.add(respObj);

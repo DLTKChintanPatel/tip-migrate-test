@@ -1,4 +1,4 @@
-// LINT_TAG A6FFCD786D311E7380586698D55F86780A90DA28A9A094AF640910FA630CB060
+// LINT_TAG 4818824D1104CDB19492E82429B9E694A1B41E3AB1E81D4E70E0E4ED34DA5D51
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -186,6 +186,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
         sql.append(" and (CHANGE_EVENT_NUM <= :CHANGE_EVENT_NUM) ");
         sql.append(" group by GROUP_ID) ");
+        sql.append("and (R_STATUS = 'A') ");
         sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
 
