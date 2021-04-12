@@ -10315,3 +10315,6 @@ PREVENT_ACCEPTABLE_TOLERANCE_MESSAGE = The recorded actual value is outside of t
 DATA_SEGMENT_OVERRIDE_MODAL = Data Segment Override Modal
 OPEN_AT_PAGE = Open at Page
 OPEN_AT_PAGE_NO = Open at Page #
+PLAN_HEADER = Plan Header
+SUMMARY_PLAN_APPROVALS = Summary Plan Approvals
+PLAN_APPROVALS_DETAIL = Plan Approvals Detail

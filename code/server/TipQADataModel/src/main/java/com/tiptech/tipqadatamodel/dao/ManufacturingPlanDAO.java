@@ -1,4 +1,4 @@
-// LINT_TAG 7B75382017E13CC3F4FF09FC76A9C4E614EEECB64D5B4AC79B8E3D4E10906788
+// LINT_TAG 9EBAACA0A77C1FFDDF7AD93B0820031030B71811CC756EACFC7FF56421954B04
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -807,38 +807,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions, session);
         
-        Map<String, Long> planItemMap = new HashMap<>();
-        planItemMap.put("PLAN HEADER", 1L);
-        planItemMap.put("OPERATION CODE", 2L);
-        planItemMap.put("ROUTING", 3L);
-        planItemMap.put("INSTRUCTIONS", 4L);
-        responseList.sort((GPlanAppr a, GPlanAppr b) -> {
-            int returnVal;
-            if (Objects.equals(planItemMap.get(a.getPlanItem()), planItemMap.get(b.getPlanItem()))) {
-                if (a.getItemValue().compareTo(b.getItemValue()) == 0) {
-                    if (Objects.equals(a.getAsmntOrder(), b.getAsmntOrder())) {
-                        returnVal = (int) (a.getgPlanApprPk() - b.getgPlanApprPk());
-                    } else if(a.getAsmntOrder() == null){
-                        returnVal = -b.getAsmntOrder().intValue();
-                    } else if(b.getAsmntOrder() == null){
-                        returnVal = a.getAsmntOrder().intValue();
-                    } else {
-                        returnVal = (int) (a.getAsmntOrder() - b.getAsmntOrder());
-                    }
-                } else {
-                    returnVal = a.getItemValue().compareTo(b.getItemValue());
-                }
-            } else {
-                returnVal = 0;
-                if(planItemMap.get(a.getPlanItem()) != null && planItemMap.get(b.getPlanItem()) != null) {
-                    returnVal = (int) (planItemMap.get(a.getPlanItem()) - planItemMap.get(b.getPlanItem()));
-                }
-            }
-            return returnVal;
-        });
+        sortPlanApprovalList(responseList);
         return responseList;
     }
-    
+
     public Boolean saveUpdatePlanApprovals(List<Object> objectList, List<GPlanAppr> itemList, List<String> businessUnitList, Date now, String whoModified, String workOrder){
         Transaction tx = null;
         Boolean isSuccess = false;
@@ -1971,5 +1943,37 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(GPlanAppr.class, conditions, session);
+    }
+
+    public void sortPlanApprovalList(List<GPlanAppr> planApprListToSort) {
+        Map<String, Long> planItemMap = new HashMap<>();
+        planItemMap.put("PLAN HEADER", 1L);
+        planItemMap.put("OPERATION CODE", 2L);
+        planItemMap.put("ROUTING", 3L);
+        planItemMap.put("INSTRUCTIONS", 4L);
+        planApprListToSort.sort((GPlanAppr a, GPlanAppr b) -> {
+            int returnVal;
+            if (Objects.equals(planItemMap.get(a.getPlanItem()), planItemMap.get(b.getPlanItem()))) {
+                if (a.getItemValue().compareTo(b.getItemValue()) == 0) {
+                    if (Objects.equals(a.getAsmntOrder(), b.getAsmntOrder())) {
+                        returnVal = (int) (a.getgPlanApprPk() - b.getgPlanApprPk());
+                    } else if(a.getAsmntOrder() == null){
+                        returnVal = -b.getAsmntOrder().intValue();
+                    } else if(b.getAsmntOrder() == null){
+                        returnVal = a.getAsmntOrder().intValue();
+                    } else {
+                        returnVal = (int) (a.getAsmntOrder() - b.getAsmntOrder());
+                    }
+                } else {
+                    returnVal = a.getItemValue().compareTo(b.getItemValue());
+                }
+            } else {
+                returnVal = 0;
+                if(planItemMap.get(a.getPlanItem()) != null && planItemMap.get(b.getPlanItem()) != null) {
+                    returnVal = (int) (planItemMap.get(a.getPlanItem()) - planItemMap.get(b.getPlanItem()));
+                }
+            }
+            return returnVal;
+        });
     }
 }

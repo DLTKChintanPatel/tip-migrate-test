@@ -1,4 +1,4 @@
-// LINT_TAG 5544BCE2C0A98E5EA41BA4B3F2EC822A517363A0C838150ADA4648FADB0C6E38
+// LINT_TAG 4A5652C6521F7CDFE1A659A6A17368EEEA2F269EBA730A5CA21A1743D2695C90
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -25,6 +25,10 @@ public class GPlanAppr extends DomainBase{
     private long planNumber;
     private long planRevision;
     private Long specInstSn;
+
+    //non DB fields
+    private Long stepOrder;
+    private Long stepOrderSub;
 
     public long getgPlanApprPk() {
         return gPlanApprPk;
@@ -128,5 +132,21 @@ public class GPlanAppr extends DomainBase{
 
     public void setSpecInstSn(Long specInstSn) {
         this.specInstSn = specInstSn;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 }

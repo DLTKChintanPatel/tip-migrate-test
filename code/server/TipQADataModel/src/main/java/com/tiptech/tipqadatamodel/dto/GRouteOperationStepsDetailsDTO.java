@@ -1,4 +1,4 @@
-// LINT_TAG DCC456D7D5F52ECA90B39830A5B06EC3E3A40D12E30E0D24CBC452A5E50E950F
+// LINT_TAG 6E0FEFE00CDF9F6346C8D416BEB8D94998C27F9441BF6C231C8E043F5E0F4966
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -29,10 +29,12 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
     private String priorityOverrideType;
     private String mrpRouteRev;
     private String alternate;
+    private Long alternateGrp;
 
     // Non DB Field. Will be used for report preparation.
     private String isWas;
     private boolean deleted;
+    private String preventIfPriorIncomplete;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -69,6 +71,8 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
         this.priorityOverrideType = (String) element[i++];
         this.mrpRouteRev = (String) element[i++];
         this.alternate = (String) element[i++];
+        this.preventIfPriorIncomplete = (String) element[i++];
+        this.alternateGrp = element[i] == null ? null : ((Number) element[i]).longValue();
     }
 
     public Long getStepOrder() {
@@ -277,6 +281,22 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
 
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public String getPreventIfPriorIncomplete() {
+        return preventIfPriorIncomplete;
+    }
+
+    public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
+        this.preventIfPriorIncomplete = preventIfPriorIncomplete;
+    }
+
+    public Long getAlternateGrp() {
+        return alternateGrp;
+    }
+
+    public void setAlternateGrp(Long alternateGrp) {
+        this.alternateGrp = alternateGrp;
     }
 
     public int compareTo(GRouteOperationStepsDetailsDTO comparingObject) {
