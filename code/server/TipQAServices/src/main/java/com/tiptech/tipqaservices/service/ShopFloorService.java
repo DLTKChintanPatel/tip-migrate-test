@@ -1,4 +1,4 @@
-// LINT_TAG E1DAF5D8FCA18D81322EC41A1B01634F23ECB7F2A5CEBA7876AE941999B6635B
+// LINT_TAG 5139FBA0865946482FCEB81B700F87582C11B73B01232685413D95B41FAB431A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1285,11 +1285,7 @@ public class ShopFloorService {
         }
 
         if (!instructions.isEmpty()) {
-            List<SnSpecInstructions> filteredSnSpecInstructions = filterSpecInstByPlan(req.getPlanNumber(), req.getPlanRevision(), operationCode, instructions, buList);
-            if (!isNull(gWorkOrders) && filteredSnSpecInstructions.isEmpty()) {
-                filteredSnSpecInstructions = filterSpecInstByPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), operationCode, instructions, buList);
-            }
-            instructions = filteredSnSpecInstructions;
+            instructions = filterSpecInstructions(instructions, req, operationCode, gWorkOrders, buList);
         }
 
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
@@ -6188,6 +6184,29 @@ public class ShopFloorService {
         }
         respose.setDataSegmentSupOverrideList(overrideList);
         return respose;
+    }
+
+    private List<SnSpecInstructions> filterSpecInstructions(List<SnSpecInstructions> instructions, SFEInstructionDataRequestDTO request,
+                                                            GOperation operationCode, GWorkOrders workOrder, List<String> buList) {
+        List<SnSpecInstructions> resultList = new ArrayList<>();
+
+        if (!isNull(workOrder) && workOrder.getPlanNumber() > 0L && workOrder.getPlanRevision() > 0L) {
+            filterSpecInstBySpecInstSn(workOrder.getPlanNumber(), workOrder.getPlanRevision(), resultList, instructions, buList);
+        }
+
+        if (resultList.isEmpty() && request.getChangeEventNumber() > 0L && !isNullorEmpty(request.getWorkOrder())) {
+            resultList = instructions.stream().filter(record -> request.getWorkOrder().equals(record.getWorkOrder())).collect(Collectors.toList());
+        }
+        if (resultList.isEmpty()) {
+            if (!isNull(operationCode) && "T".equals(operationCode.getCommonOperation())) {
+                filterSpecInstBySpecInstSn(0L, 0L, resultList, instructions, buList);
+            } else {
+                filterSpecInstBySpecInstSn(request.getPlanNumber(), request.getPlanRevision(), resultList, instructions, buList);
+            }
+        }
+
+
+        return resultList;
     }
 }
 

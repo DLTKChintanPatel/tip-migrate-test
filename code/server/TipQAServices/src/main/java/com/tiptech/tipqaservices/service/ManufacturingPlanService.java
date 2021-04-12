@@ -4643,12 +4643,6 @@ public class ManufacturingPlanService {
         businessUnitList.add(specInstructions.getBusinessUnit());
         GOperation response = operationCodeService.getPlanSpecificOperation(specInstructions.getOperationCode(),
                 specInstructions.getPlanNumber(), specInstructions.getPlanRevision(), businessUnitList);
-        if (operationRecord != null) {
-            operationPkForOperationTimeLapse = operationRecord.getGOperationPk();
-        }
-        return operationPkForOperationTimeLapse;
-    }
-}
         return response;
     }
 
