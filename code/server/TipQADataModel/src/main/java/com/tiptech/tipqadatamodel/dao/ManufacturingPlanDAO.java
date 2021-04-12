@@ -1,4 +1,4 @@
-// LINT_TAG A9BBEE88F8B1D930D6572E2F45DC30A2CE43DC3EDAF91A1F25F7030BE9381A52
+// LINT_TAG 2EEF7314D8B746F01DA984AE5B0E369E9B6500624A818AE71457A6DE7DCD71B0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1866,8 +1866,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND A.OPERATION_CODE = :operationCode");
-        sql.append("        AND A.PART_NUMBER = :partNumber");
-        sql.append("        AND A.PART_REVISION = :partRevision");
+
+        if (!isNullorEmpty(partNumber)) {
+            sql.append("        AND A.PART_NUMBER = :partNumber");
+        }
+
+        if (!isNullorEmpty(partRevision)) {
+            sql.append("        AND A.PART_REVISION = :partRevision");
+        }
 
         if (!isNullorEmpty(mrpRouteRev)) {
             sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev");
@@ -1893,8 +1899,15 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("operationCode", operationCode);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
-        query.setParameter("partNumber", partNumber);
-        query.setParameter("partRevision", partRevision);
+
+        if (!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+        if (!isNullorEmpty(partRevision)) {
+            query.setParameter("partRevision", partRevision);
+        }
+
         query.setParameterList("businessUnitList", businessUnitList);
 
         if (!isNullorEmpty(mrpRouteRev)) {
