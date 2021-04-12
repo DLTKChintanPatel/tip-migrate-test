@@ -465,7 +465,9 @@ class LoginIdController extends ComponentController {
                         self.insertNewLoginIdIntoList(self);
                     }
                     if (self.domain.isCreatingNew) {
-                        self.modifyPasswordOpen();
+                        if(!self.userData.samlUser || self.userData.samlUser != true) {
+                            self.modifyPasswordOpen();
+                        }
                         self.domain.isCreatingNew = false;
                         this.Scope.$broadcast("REFRESH_SECURITY_GROUP_DATA");
                     }
@@ -822,14 +824,16 @@ class LoginIdController extends ComponentController {
                 });
             }
         } else {
-            if (this.isNullOrEmpty(this.modifyPassword.newpassword) || this.isNullOrEmpty(this.modifyPassword.confirmpassword) || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword) {
-                self.error = this.vari[0].PASSWORDS_DO_NOT_MATCH;
-                angular.element('#modifyPassword').modal('hide');
-                angular.element('#pwChangeFailed').modal('show');
-            } else if (this.isNullOrEmpty(this.modifyPassword.password)) {
-                self.error = this.vari[0].PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION;
-                angular.element('#modifyPassword').modal('hide');
-                angular.element('#pwChangeFailed').modal('show');
+            if (window.localStorage.getItem('ssoapproverlogin')  !==  "true") {
+                if (this.isNullOrEmpty(this.modifyPassword.newpassword) || this.isNullOrEmpty(this.modifyPassword.confirmpassword) || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword) {
+                    self.error = this.vari[0].PASSWORDS_DO_NOT_MATCH;
+                    angular.element('#modifyPassword').modal('hide');
+                    angular.element('#pwChangeFailed').modal('show');
+                } else if (this.isNullOrEmpty(this.modifyPassword.password)) {
+                    self.error = this.vari[0].PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION;
+                    angular.element('#modifyPassword').modal('hide');
+                    angular.element('#pwChangeFailed').modal('show');
+                }
             }
         }
     }
