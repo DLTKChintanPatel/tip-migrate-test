@@ -3,15 +3,15 @@
 import template from './tmPersonnelMaster.html!text';
 import controller from './tmPersonnelMasterState.controller';
 
-let tmPersonnelMasterComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let tmPersonnelMasterComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default tmPersonnelMasterComponent;

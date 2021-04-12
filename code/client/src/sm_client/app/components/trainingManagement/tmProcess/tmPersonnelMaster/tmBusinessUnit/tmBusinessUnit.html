@@ -42,7 +42,9 @@
                     <div class="col-md-4 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER }}" >{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                         <!-- option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) -->
-                        <select ng-model="vm.domain.currentRecord.deptNum" ng-class="{'required-field': vm.domain.tmSetup.deptValidate == 'V'}" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.deptValidate == 'D'" class="form-control" ng-options="option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) for option in vm.domain.departmentList" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:4')"></select>
+                        <select ng-model="vm.domain.currentRecord.deptNum" ng-class="{'required-field': vm.domain.tmSetup.deptValidate == 'V'}" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.deptValidate == 'D'" class="form-control" ng-options="option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) for option in vm.domain.departmentList" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:4')">
+                            <option value=""><option>
+                        </select>
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <!-- TODO -->
@@ -63,7 +65,9 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}" >{{vm.vari[0].WORK_SHIFT}}</label>
                         </div>
                         <div>
-                            <select ng-model="vm.domain.currentRecord.workShift" ng-class="{'required-field': vm.domain.tmSetup.workShiftValidate == 'V'}" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.workShiftValidate == 'D'" ng-options="x for x in vm.workShifts" ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:6')"></select>
+                            <select ng-model="vm.domain.currentRecord.workShift" ng-class="{'required-field': vm.domain.tmSetup.workShiftValidate == 'V'}" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.workShiftValidate == 'D'" ng-options="x for x in vm.workShifts" ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:6')">
+                                <option value=""><option>
+                            </select>
                         </div>
                     </div>
                 </div>

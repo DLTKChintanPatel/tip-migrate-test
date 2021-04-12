@@ -81,10 +81,10 @@ class TmPersonnelMasterController extends ComponentController {
             this.convertDateBack(recordToSave);
 
             let params = {
-                "isNew":          this.domain.newRecord,
-                "tmPersonnelDTO": recordToSave,
-                "businessUnit":   this.userData.businessUnit,
-                "isDeleteLoginIdRecords":  this.isDeleteLoginIdRecords
+                "isNew":                  this.domain.newRecord,
+                "tmPersonnelDTO":         recordToSave,
+                "businessUnit":           this.userData.businessUnit,
+                "isDeleteLoginIdRecords": this.isDeleteLoginIdRecords
             };
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
             this.saveOrUpdatePersonnelMaster( params )
