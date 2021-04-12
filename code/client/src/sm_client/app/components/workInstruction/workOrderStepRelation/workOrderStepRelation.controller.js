@@ -1,4 +1,4 @@
-// LINT_TAG 5EA6F6DCC4172301EAA7E780A4E731D1D821003E7331EF2F5B027E2008C82BFF
+// LINT_TAG 5AA7DFFFEB239C2B7DA35E0728DA524D1A6C14D1261B79E39F1A03A4613CA141
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -437,7 +437,7 @@ class WOOpStepRelController extends WorkInstructionController {
                     this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
                     angular.element('#generalRoutingOpWarningModal').modal('show');
                 }
-                if(this.isStepOnHold(data, true)) {
+                if (this.isStepOnHold(data, true)) {
                     response = false;
                     this.warningMessage = this.getVariMessage("YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
                     this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
@@ -788,7 +788,7 @@ class WOOpStepRelController extends WorkInstructionController {
         ];
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && (e.data.operationStatus == 'C' || this.isStepOnHold(e.data, false))) {
+            if (e.data && e.data.operationStatus == 'C') {
                 if (e.column && editableColumns.includes(e.column.dataField)) {
                     e.component.columnOption(e.column.dataField, "allowEditing", false);
                 }
@@ -1429,11 +1429,11 @@ class WOOpStepRelController extends WorkInstructionController {
                 if ( res ) {
                     hasDup = true;
                 }
-                if(this.isStepOnHold(step, true)) {
+                if (this.isStepOnHold(step, true)) {
                     holdStepValidationPassed = false;
                 }
             }
-            if(!holdStepValidationPassed) {
+            if (!holdStepValidationPassed) {
                 this.warningMessage = this.getVariMessage("ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
                 this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
                 this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
