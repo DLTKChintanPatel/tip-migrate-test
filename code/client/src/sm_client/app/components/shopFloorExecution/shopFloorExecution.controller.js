@@ -1,4 +1,4 @@
-// LINT_TAG 2011B8CDB8FEDA45712FC029C3A7E43DFCD8ACE0D21B5018E3CF10CF73F30137
+// LINT_TAG 47E0258487CECD617005A0D52E5FB0DBA23C5BB9CD106D5BB77BD22E4B510758
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -520,6 +520,9 @@ class ShopFloorExecutionController extends ComponentController {
                             let selectedRows = [];
                             selectedRows.push(this.domain.currentOperationInfo.woOperationStepRecord);
                             this.disableOpStepHeaderButtons(this.domain.originalOperationGridData, selectedRows);
+                            if (!this.domain.readonlyOpSteps) {
+                                this.enableCompletion(this, true);
+                            }
                         }
                     }
                     if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] || workOrderHoldStepInfoNeedToDisplay) {
