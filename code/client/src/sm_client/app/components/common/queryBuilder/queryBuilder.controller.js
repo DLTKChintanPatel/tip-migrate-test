@@ -1,4 +1,4 @@
-// LINT_TAG FEA12B0F12890D86AB1CC62D76C981C00B0C5FAB414C12D53A8DB6163F7DE2FC
+// LINT_TAG 750C7EF3E3FC69FA9CBD55C4D48F1F80406777E2AB9D3F32310F6B5F5F38FA10
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1331,7 +1331,7 @@ class QueryBuilderController extends ComponentController {
                 result.push(self.dateToFrmtDate(element.dataSource[element.bindValue]));
                 break;
             case "choicemulti":
-                result = element.dataSource[element.bindValue] == "" ? [] : element.dataSource[element.bindValue];
+                result = element.dataSource[element.bindValue];
                 break;
             default:
                 result.push(element.dataSource[element.bindValue]);
@@ -1738,10 +1738,6 @@ class QueryBuilderController extends ComponentController {
                     break;
                 default:
                 // covers "text" (and find/mru variations), "listtext" (and find/mru variations), "choice", and "choicemulti"
-                    if ( !criteriaValue[0] ) {
-                        isValid = false;
-                    // break validate;
-                    }
                     if ( criteriaValue[0] == null ) {
                         isValid = false;
                     //break validate;
