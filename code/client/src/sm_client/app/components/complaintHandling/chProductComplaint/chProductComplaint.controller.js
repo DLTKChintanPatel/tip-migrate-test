@@ -1,4 +1,4 @@
-// LINT_TAG 23649BDB0957C73AF853A44BFA58911F9B2256D3BFD5DAA1DD539394AA93EB2F
+// LINT_TAG 78C98186EB9D1255E1713B5A570F0DCB91CB5F1E2EE3C4FABD8C2F010CED3C8E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2815,8 +2815,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     allocatedDeallocate () {
         angular.element( "#allocateDeallocate" ).modal( 'show' );
-        this.traceGridConfig = this.getTraceGridConfig();
-        this.assignGridConfig = this.getAssignGridConfig();
+        if (!this.traceGridConfig) {
+            this.traceGridConfig = this.getTraceGridConfig();
+        }
+        if (!this.assignGridConfig) {
+            this.assignGridConfig = this.getAssignGridConfig();
+        }
     }
 
     closeAllocateDeallocate () {
@@ -2872,14 +2876,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "mode": 'multiple'
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClickForTrace', e );
             this.setDataToGlobalVar( e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.setDataToGlobalVar( e );
-            }
+            // if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            this.setDataToGlobalVar( e );
+            // }
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
@@ -2903,14 +2905,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "mode": 'multiple'
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClickForAssign', e );
             this.setDataToGlobalVar( e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.setDataToGlobalVar( e );
-            }
+            // if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            this.setDataToGlobalVar( e );
+            // }
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
