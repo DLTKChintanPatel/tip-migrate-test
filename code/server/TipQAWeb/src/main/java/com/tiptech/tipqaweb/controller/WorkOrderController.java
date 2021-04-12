@@ -1,4 +1,4 @@
-// LINT_TAG 9B1F96FCFD62C6F760C543AD86C3C1918281B8E7236BC87709C9008B2549F576
+// LINT_TAG 6273B72734E3C87E67CCF2ADC3933865F60D0E05E6123D86472ED9522A18EFD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -412,22 +413,24 @@ public class WorkOrderController {
         return response;
     }
     
-    @RequestMapping(value = "/workOrderTravelerReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@ModelAttribute WorkOrderQueryRequestDTO req) {
+    @RequestMapping(value = "/workOrderTravelerReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@RequestBody WorkOrderQueryRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-                ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
-
+            ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
+            byte[] contents = attachment.getAttachment();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+            logger.error("Traveller Report -> " + e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
