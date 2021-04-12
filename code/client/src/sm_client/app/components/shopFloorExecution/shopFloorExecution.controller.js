@@ -1,4 +1,4 @@
-// LINT_TAG 2868428E421E954E3E0555C44DA96987353A8465551DBF7ECF4F00C2D1AE1178
+// LINT_TAG F9A0D7468D90F8C151CFD1CB46299C8C7B5C7246D1C9F13DB8978A3279C6D85A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5768,6 +5768,12 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     if (this.customDataCaptureView[i].elementType === 'attachmentbarWithTextarea') {
                         this.customDataCaptureView[i].attachmentSettings = this.getAttachmentSettings();
+                        this.customDataCaptureView[i].attachmentSaveEvent = () => {
+                            this.customeElementDataUpdated();
+                            if (!this.customElementData[this.customDataCaptureView[i].id]) {
+                                this.customElementData[this.customDataCaptureView[i].id] = "";
+                            }
+                        };
                     }
                     if (this.customDataCaptureView[i].elementType === 'spcDataEntry') {
                         this.customElementData[this.customDataCaptureView[i].bindValue] = true;
@@ -15400,6 +15406,12 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings();
+                    element.attachmentSaveEvent = () => {
+                        this.customeElementDataInstUpdated();
+                        if (!this.customElementData[element.id]) {
+                            this.customElementData[element.id] = "";
+                        }
+                    };
                 }
                 if (element.elementType === 'spcDataEntry') {
                     this.customElementData[element.bindValue] = true;
