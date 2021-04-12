@@ -242,38 +242,47 @@ Begin
 
 	ALTER TABLE RI_PO_LINE_ITEM ADD DEFAULT 'A' FOR R_STATUS;
 
-
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'RI_PO_LINE_ITEM'
     AND column_name = 'RELEASE_NUM' AND column_default is NULL)
+	    ALTER TABLE RI_PO_LINE_ITEM ADD DEFAULT '0' FOR RELEASE_NUM;
 
-	ALTER TABLE RI_PO_LINE_ITEM ADD DEFAULT '0' FOR RELEASE_NUM;
+     if exists (select * from sysindexes where name = 'RI_PO_LINE_ITEM002')
+        DROP INDEX RI_PO_LINE_ITEM.RI_PO_LINE_ITEM002;
 
-    IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'RI_PO_LINE_ITEM'
-    AND column_name = 'PO_LINE_STATUS')
+    if exists (select * from sysindexes where name = 'RI_PO_LINE_ITEM004')
+        DROP INDEX RI_PO_LINE_ITEM.RI_PO_LINE_ITEM004;
 
-    ALTER TABLE RI_PO_LINE_ITEM ALTER COLUMN PO_LINE_STATUS nvarchar(1) NOT NULL
+    IF COL_LENGTH('RI_PO_LINE_ITEM','PO_LINE_STATUS') IS NOT NULL
+        ALTER TABLE RI_PO_LINE_ITEM ALTER COLUMN PO_LINE_STATUS nvarchar(1) NOT NULL;
+
+     if Not exists (select * from sysindexes where name = 'RI_PO_LINE_ITEM002')
+    CREATE NONCLUSTERED INDEX RI_PO_LINE_ITEM002 ON RI_PO_LINE_ITEM (PO_LINE_STATUS,INSP_REQUIRED,BUSINESS_UNIT);
+
+    if Not exists (select * from sysindexes where name = 'RI_PO_LINE_ITEM004')
+    CREATE NONCLUSTERED INDEX RI_PO_LINE_ITEM004 ON RI_PO_LINE_ITEM (PART_NUMBER,PO_LINE_STATUS,BUSINESS_UNIT);
+
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'RI_PO_LINE_ITEM'
     AND column_name = 'PO_LINE_STATUS' AND column_default is NULL)
-
-	ALTER TABLE RI_PO_LINE_ITEM ADD DEFAULT 'O'  FOR PO_LINE_STATUS;
+	    ALTER TABLE RI_PO_LINE_ITEM ADD DEFAULT 'O'  FOR PO_LINE_STATUS;
 
     -- Table Name : SR_RECEIVER changes ---
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'SR_RECEIVER'
     AND column_name = 'R_STATUS' AND column_default is NULL)
+        ALTER TABLE SR_RECEIVER ADD DEFAULT 'A' FOR R_STATUS;
 
-    ALTER TABLE SR_RECEIVER ADD DEFAULT 'A' FOR R_STATUS;
+     if exists (select * from sysindexes where name = 'SR_RECEIVER002')
+        DROP INDEX SR_RECEIVER.SR_RECEIVER002;
 
-    IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'SR_RECEIVER'
-    AND column_name = 'RECEIVER_NUM')
+    IF COL_LENGTH('SR_RECEIVER','RECEIVER_NUM') IS NOT NULL
+        ALTER TABLE SR_RECEIVER ALTER COLUMN RECEIVER_NUM nvarchar(50) NOT NULL;
 
-    ALTER TABLE SR_RECEIVER ALTER COLUMN RECEIVER_NUM nvarchar(50) NOT NULL
+    if Not exists (select * from sysindexes where name = 'SR_RECEIVER002')
+        CREATE NONCLUSTERED INDEX SR_RECEIVER002 ON SR_RECEIVER (RECEIVER_NUM);
 
-    IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'SR_RECEIVER'
-    AND column_name = 'SHIPMENT_NUM')
-
-    ALTER TABLE SR_RECEIVER ALTER COLUMN SHIPMENT_NUM numeric(10) NOT NULL
+    IF COL_LENGTH('SR_RECEIVER','SHIPMENT_NUM') IS NOT NULL
+        ALTER TABLE SR_RECEIVER ALTER COLUMN SHIPMENT_NUM numeric(10) NOT NULL;
 
     -- Table Name : G_PROJECT changes ---
 
@@ -286,15 +295,13 @@ Begin
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_REPAIR_ORDERS'
     AND column_name = 'R_STATUS' AND column_default is NULL)
-
-    ALTER TABLE G_REPAIR_ORDERS ADD DEFAULT 'A' FOR R_STATUS;
+        ALTER TABLE G_REPAIR_ORDERS ADD DEFAULT 'A' FOR R_STATUS;
 
     -- Table Name : G_ROUTE_CODE changes ---
-
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ROUTE_CODE'
     AND column_name = 'R_STATUS' AND column_default is NULL)
 
-    ALTER TABLE G_ROUTE_CODE ADD DEFAULT 'A' FOR R_STATUS;
+        ALTER TABLE G_ROUTE_CODE ADD DEFAULT 'A' FOR R_STATUS;
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'G_ROUTE_CODE'
     AND column_name = 'SUPERSEDE_PREV' AND column_default is NULL)
@@ -318,11 +325,8 @@ Begin
 
     -- Table Name : STG_SN_TRANSACTIONS changes ---
 
-    IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_SN_TRANSACTIONS'
-    AND column_name = 'SUBINVENTORY')
-
-    ALTER TABLE STG_SN_TRANSACTIONS ALTER COLUMN SUBINVENTORY nvarchar(20) NOT NULL
-
+    IF COL_LENGTH('STG_SN_TRANSACTIONS','SUBINVENTORY') IS NOT NULL
+        ALTER TABLE STG_SN_TRANSACTIONS ALTER COLUMN SUBINVENTORY nvarchar(20) NOT NULL;
 
     -- Table Name : G_VENDOR changes ---
 
