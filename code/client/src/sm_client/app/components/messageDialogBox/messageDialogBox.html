@@ -3,7 +3,8 @@
         <h4 class="modal-title">{{vm.modalHeader}}</h4>
     </div>
     <div class="modal-body" style="white-space:pre-line;">
-        {{vm.message}}
+        <div id="messageDialogBoxContent"  ng-model="vm.message" class=" messageDialogBoxContentEditable" style="height:83px; " contenteditable="false" ng-if="vm.isHtmlMessage"></div>
+        {{vm.isHtmlMessage ? "" : vm.message}}
     </div>
     <div class="modal-footer">
         <button type="button" ng-if="vm.showNo" class="btn btn-primary" ng-mousedown="vm.cancel('NO')" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
