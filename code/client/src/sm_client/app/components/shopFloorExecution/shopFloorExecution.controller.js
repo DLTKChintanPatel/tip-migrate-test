@@ -1,4 +1,4 @@
-// LINT_TAG AD13E1D4282CA8A83828D2978D1327E0AD846084E9981D6E28C8A1A258921C33
+// LINT_TAG 2011B8CDB8FEDA45712FC029C3A7E43DFCD8ACE0D21B5018E3CF10CF73F30137
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -400,7 +400,7 @@ class ShopFloorExecutionController extends ComponentController {
         $('#recordTraceabilityModal').find('.modal-dialog').draggable({ 'disabled': true });
     }
 
-    setWorkOrderPropertiesBasedOnChangeEvent(data) {
+    setApprovalStatusAndHoldStepInfo(data) {
         if (data.forApprStatus) {
             this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
             this.domain.selectedWorkOrderData.holdStepOrder = null;
@@ -419,7 +419,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.refreshOpGridOnHoldStepChanged = (data.forApprStatus && this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW')
             || (data.fromChangeEvent && (this.domain.selectedWorkOrderData.holdStepOrder != data.holdStepOrder || this.domain.selectedWorkOrderData.holdStepOrderSub != data.holdStepOrderSub));
 
-            this.setWorkOrderPropertiesBasedOnChangeEvent(data);
+            this.setApprovalStatusAndHoldStepInfo(data);
 
             if (data.changeEventNum) {
                 this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
@@ -431,7 +431,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.current.gridResults) {
             this.domain.current.gridResults.forEach(workOrderObj => {
                 if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
-                    this.setWorkOrderPropertiesBasedOnChangeEvent(data);
+                    this.setApprovalStatusAndHoldStepInfo(data);
                     if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
                         workOrderObj.routeRev = data.routingRev;
                     }
@@ -458,17 +458,6 @@ class ShopFloorExecutionController extends ComponentController {
             }).join("\n\n");
         }
         return message;
-    }
-
-    refreshOpGrids() {
-        let opDataGrid = getGridInstance(this.domain.opGridController);
-        if (opDataGrid) {
-            opDataGrid.refresh();
-        }
-        let opQuickDataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-        if (opQuickDataGrid) {
-            opQuickDataGrid.refresh();
-        }
     }
 
     handleLockedBatch() {
@@ -513,7 +502,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.fromChangeEvent || data.forApprStatus) {
                     let message = data.forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED
                         : (previousPlanApprovalStatus == 'APPROVED' && !this.isNullOrEmpty(data.holdStepOrder) && !this.isNullOrEmpty(data.holdStepOrderSub))
-                            ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
+                            ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
                             : previousPlanApprovalStatus == 'NEW' ?  "" : this.vari[0].WORK_INST_IS_BEING_CHANGED;
 
                     let workOrderHoldStepInfoNeedToDisplay = message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"));
@@ -526,7 +515,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (this.domain.refreshOpGridOnHoldStepChanged) {
                         //need to refresh op grids to update the hold yellow shadding
                         //also disable logic needs to be updated
-                        this.refreshOpGrids();
+                        this.refreshSfeOperationQuickGrid();
                         if (!this.objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord)) {
                             let selectedRows = [];
                             selectedRows.push(this.domain.currentOperationInfo.woOperationStepRecord);
@@ -1010,7 +999,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         let selectedRow = selectedRowList[0];
 
-        this.domain.readonlyOpSteps = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW' && (this.domain.selectedWorkOrderData.holdStepOrder < selectedRow.stepOrder
+        this.domain.readonlyOpSteps = this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && (this.domain.selectedWorkOrderData.holdStepOrder < selectedRow.stepOrder
             || (this.domain.selectedWorkOrderData.holdStepOrder == selectedRow.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub <= selectedRow.stepOrderSub));
 
         if (this.isNull(selectedRow.alternateGrp) || selectedRow.operationStatus == 'C' || selectedRow.operationStatus == 'S' || this.domain.readonlyOpSteps) {
@@ -1109,9 +1098,9 @@ class ShopFloorExecutionController extends ComponentController {
                         e.rowElement.addClass('tip-light-red-background');
                     }
                 }
-                if (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus == 'NEW'
+                if (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
                 && self.domain.selectedWorkOrderData.holdStepOrder == e.data.stepOrder && self.domain.selectedWorkOrderData.holdStepOrderSub == e.data.stepOrderSub) {
-                    e.rowElement.css('background', 'yellow');
+                    e.rowElement.addClass('tip-yellow-background');
                 }
             }
         };
@@ -3424,9 +3413,9 @@ class ShopFloorExecutionController extends ComponentController {
                         e.rowElement.addClass('tip-light-red-background');
                     }
                 }
-                if (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus == 'NEW'
+                if (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
                 && self.domain.selectedWorkOrderData.holdStepOrder == e.data.stepOrder && self.domain.selectedWorkOrderData.holdStepOrderSub == e.data.stepOrderSub) {
-                    e.rowElement.css('background', 'yellow');
+                    e.rowElement.addClass('tip-yellow-background');
                 }
             }
         };
