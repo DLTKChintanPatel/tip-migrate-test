@@ -1,4 +1,4 @@
-// LINT_TAG 5EA6F6DCC4172301EAA7E780A4E731D1D821003E7331EF2F5B027E2008C82BFF
+// LINT_TAG 9F77699BBF4123F80CC817032E633FAE419408A39B096FEB7FE102D8441A4795
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -604,6 +604,7 @@ class WOOpStepRelController extends WorkInstructionController {
                         this.opStepListGridData = data.data.woOperationStepsList;
                         this.initOpStepListGridData = angular.copy(data.data.woOperationStepsList);
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
+                        this.setUpdatedWoValuesInWorkOrderList(this.domain.workInstructions.selectedWo);
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
@@ -625,6 +626,17 @@ class WOOpStepRelController extends WorkInstructionController {
                     }
                 });
         }
+    }
+
+    setUpdatedWoValuesInWorkOrderList(updatedWo) {
+        if (!(this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0)) {
+            return;
+        }
+        let selectedWo = this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex];
+        selectedWo.routeRev = updatedWo.routeRev;
+        selectedWo.whoModifiedRouting = updatedWo.whoModifiedRouting;
+        selectedWo.dateModifiedRouting = updatedWo.dateModifiedRouting;
+        selectedWo.workOrderRevision = updatedWo.workOrderRevision;
     }
 
     setWorkOrderApprovalStatus(status) {
@@ -1048,8 +1060,11 @@ class WOOpStepRelController extends WorkInstructionController {
                         this.initOpStepListGridData = angular.copy(data.data.woOpStepList);
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
                         if (this.opStepListGridData && this.opStepListGridData.length > 0) {
-                            this.domain.workInstructions.selectedOperationStepIndex = 0;
-                            this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[0];
+                            this.selectedStepIndex = 0;
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                            this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                            this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                            this.newRec = this.selectedStepIndex;
                         }
                     }
                 });
