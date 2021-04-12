@@ -1,4 +1,4 @@
-// LINT_TAG B8DF2A45E7B00A0FB9A28501389E7E42C20CCBF81F2AD080109F6A012E29245E
+// LINT_TAG CDC14F82CA2FC63E7004803C98F75EDBDF29F589C1AAE9E7A20E1CCFB5A45FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -952,10 +952,21 @@ public class WorkOrderService {
         }
     }
 
+    private boolean checkIfWoItemDataUpdated(GWorkOrders workOrderNew, GWorkOrders workOrder) {
+        boolean result = false;
+        if (!isNullorEmpty(workOrderNew.getPartNumber()) && !workOrderNew.getPartNumber().equals(workOrder.getPartNumber())) {
+            result = true;
+        }
+        if (!isNullorEmpty(workOrderNew.getPartRevision()) && !workOrderNew.getPartRevision().equals(workOrder.getPartRevision())) {
+            result = true;
+        }
+        return result;
+    }
+
     private TcBOMResponseDTO handleBomCreationForWoUpdate(GWorkOrders workOrderNew, GWorkOrders workOrder, List<String> businessUnits) throws SQLException, Exception {
         TcBOMResponseDTO defaultBomCreateResponse = new TcBOMResponseDTO();
         // check if Work Order part Number or Part Revision has been updated
-        if (workOrderNew.getPartNumber().equals(workOrder.getPartNumber()) && workOrderNew.getPartRevision().equals(workOrder.getPartRevision())) {
+        if (!checkIfWoItemDataUpdated(workOrderNew, workOrder)) {
             return defaultBomCreateResponse;
         }
 
