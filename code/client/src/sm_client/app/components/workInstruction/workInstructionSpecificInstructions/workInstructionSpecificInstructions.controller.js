@@ -242,7 +242,12 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && (this.domain.workInstructions.selectedOperationStep && ((this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' || this.domain.workInstructions.selectedOperationStep.operationStatus == 'A') && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
-        this.domain.workInstructions.selectedRouting.planNumber === 0);
+        this.domain.workInstructions.selectedRouting.planNumber === 0)
+        && this.isEditableBasedOnHoldStep();
+    }
+
+    isEditableBasedOnHoldStep () {
+        return this.domain.workInstructions.queryType == 'routing' || (this.domain.workInstructions && !super.isOperationStepOnHold(this.domain.workInstructions.selectedOperationStep));
     }
 
     concatenateAllSpecificInstructions() {

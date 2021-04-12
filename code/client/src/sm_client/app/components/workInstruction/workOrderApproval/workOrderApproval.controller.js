@@ -36,7 +36,7 @@ class WorkOrderApprovalController extends WorkInstructionController {
         });
     }
 
-    refreshWorkOrder(updatedWorkOrder) {
+    refreshWorkOrder(updatedWorkOrder, updatedWorkOrderList) {
         if (updatedWorkOrder) {
             Object.assign( this.domain.workInstructions.selectedWo, updatedWorkOrder );
             this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
@@ -59,6 +59,9 @@ class WorkOrderApprovalController extends WorkInstructionController {
                     }
                 }
             } );
+        }
+        if(updatedWorkOrderList) {
+            this.handleUpdatedWorkOrders(updatedWorkOrderList);
         }
     }
 }

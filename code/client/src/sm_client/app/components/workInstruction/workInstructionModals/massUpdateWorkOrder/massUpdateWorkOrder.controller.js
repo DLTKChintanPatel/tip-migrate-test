@@ -117,12 +117,16 @@ class MassUpdateWorkOrderController {
         this.mtsnToHtmlMap = {};
         this.specificInstructionText = "";
         this.instructionToUpdate = "";
-        if (this.specificInstruction) {
+        if (!this.objectIsEmpty(this.specificInstruction)) {
             this.workOrder = this.specificInstruction.workOrder;
             this.getSpecificInstructions(this.specificInstruction, true);
         }
         this.loadWorkOrder();
         this.setAttachment(0, this.userData.businessUnit);
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
     }
 
     getWorkOrderGridConfig() {
@@ -607,6 +611,11 @@ class MassUpdateWorkOrderController {
                         row.selected = false;
                     });
                     this.applyOnce = true;
+                    if (this.handleUpdatedWorkOrdersInMassUpdate) {
+                        this.handleUpdatedWorkOrdersInMassUpdate({
+                            updatedWorkOrderList: data.updatedWorkOrderList
+                        });
+                    }
                     if (this.changeEventMassUpdateData) {
                         angular.element('#massUpdateWorkOrderWorkInstruction').modal('hide');
                     }

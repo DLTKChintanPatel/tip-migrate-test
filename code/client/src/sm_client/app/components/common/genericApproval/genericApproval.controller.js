@@ -318,7 +318,7 @@ class GaApprovalsController extends ComponentController {
     reload (data) {
         this.loadGAApprovalsGrid();
         if (this.parentVm.refreshWorkOrder) {
-            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
         }
         if (this.parentVm.refreshParentData) {
             this.parentVm.refreshParentData();
@@ -513,7 +513,7 @@ class GaApprovalsController extends ComponentController {
                         });
                         if (approved) {
                             if (this.parentVm.refreshWorkOrder) {
-                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
                             }
                             if (this.parentVm.refreshParentData) {
                                 this.parentVm.refreshParentData();
