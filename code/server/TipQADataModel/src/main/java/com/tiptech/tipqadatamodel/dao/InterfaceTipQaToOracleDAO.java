@@ -1393,9 +1393,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             if (queryResultOra.size() > 0) {
                 Object[] result = queryResultOra.get(0);
-                response.add((BigDecimal) result[0]);
-                response.add((BigDecimal) result[1]);
-                response.add((BigDecimal) result[2]);
+                Number resultElement = (Number)result[0];
+                response.add((resultElement == null) ? null :  new BigDecimal(resultElement.longValue()));
+                resultElement = (Number)result[1];
+                response.add((resultElement == null) ? null :  new BigDecimal(resultElement.longValue()));
+                resultElement = (Number)result[2];
+                response.add((resultElement == null) ? null :  new BigDecimal(resultElement.longValue()));
             } else {
                 response.add(null);
                 response.add(null);
