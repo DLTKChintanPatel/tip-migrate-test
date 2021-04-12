@@ -1,4 +1,4 @@
-// LINT_TAG 6ED7C5F4EB5099B34AE116724E11A7592BD2F16EF966EDD5EB168CA712348F27
+// LINT_TAG FA9780323264CF506EEA335FFCEBF24AF5F31FBF4B12C203A2E7224FCB9FB98C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,8 @@ public class WorkOrderUpdateNotificationDTO {
     private boolean fromChangeEvent;
     private Long workOrderRevision;
     private boolean stepOrderChangeNotification;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
     private List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps;
 
     public boolean isStepOrderChangeNotification() {
@@ -152,5 +154,21 @@ public class WorkOrderUpdateNotificationDTO {
 
     public void setUpdatedSteps(List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps) {
         this.updatedSteps = updatedSteps;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 }

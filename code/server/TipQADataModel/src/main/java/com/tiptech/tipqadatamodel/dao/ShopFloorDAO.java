@@ -1,4 +1,4 @@
-// LINT_TAG 669A03D1D230382586011AFE3D1635F8FFDC91261FCED99DC8C758219299BB24
+// LINT_TAG 1FB883BF53B92C7CE123A727C536DFFB01D2520AA7E0C57749ADA630370AC034
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,7 +206,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_PROJECT.PRIORITY_RATING, \n ");
         sb.append(" SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
         sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
-        sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM \n ");
+        sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER, \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB \n ");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -362,6 +364,12 @@ public class ShopFloorDAO extends BaseDAO {
             }
             if(item[69] != null) {
                 dto.setChangeEventNum(((BigDecimal) item[69]).longValue());
+            }
+            if(item[70] != null) {
+                dto.setHoldStepOrder(((BigDecimal)item[70]).longValue());
+            }
+            if(item[71] != null) {
+                dto.setHoldStepOrderSub(((BigDecimal)item[71]).longValue());
             }
             response.add( dto );
         }

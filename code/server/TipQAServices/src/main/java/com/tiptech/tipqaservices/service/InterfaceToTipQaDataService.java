@@ -9639,28 +9639,31 @@ stgSpecificCriteria.getSiteCode() : null,
             }
             ObjectMapper objectMapper = new ObjectMapper();
             JsonNode response = objectMapper.readTree(element.getAttributes());
-            String fieldName = response.get("receiverInterfaceField").asText();
-            String fieldValue = null;
-            switch (fieldName) {
-                case "CUSTOM1":
-                    fieldValue = stgReceiver.getCustom1();
-                    break;
-                case "CUSTOM2":
-                    fieldValue = stgReceiver.getCustom2();
-                    break;
-                case "CUSTOM3":
-                    fieldValue = stgReceiver.getCustom3();
-                    break;
-                default:
-                    break;
-            }
-            Long OVERWRITE_SETTINGS_DO_NOT_ALLOW_VALUE = 2L;
-            if((isNewRecord || customFieldsOverWriteSettings.get(fieldName) < OVERWRITE_SETTINGS_DO_NOT_ALLOW_VALUE) && !isNullorEmpty(fieldValue)) {
-                NcCustomElementDataDTO elementData = new NcCustomElementDataDTO();
-                elementData.setElementId(element.getElementId());
-                elementData.setGUiElementsFk(element.getGUiElementsPk());
-                elementData.setTextValue(fieldValue);
-                customElementsDataToSave.add(elementData);
+            JsonNode receiverInterfaceField = response.get("receiverInterfaceField");
+            if(receiverInterfaceField != null) {
+                String fieldName = receiverInterfaceField.asText();
+                String fieldValue = null;
+                switch (fieldName) {
+                    case "CUSTOM1":
+                        fieldValue = stgReceiver.getCustom1();
+                        break;
+                    case "CUSTOM2":
+                        fieldValue = stgReceiver.getCustom2();
+                        break;
+                    case "CUSTOM3":
+                        fieldValue = stgReceiver.getCustom3();
+                        break;
+                    default:
+                        break;
+                }
+                Long OVERWRITE_SETTINGS_DO_NOT_ALLOW_VALUE = 2L;
+                if ((isNewRecord || customFieldsOverWriteSettings.get(fieldName) < OVERWRITE_SETTINGS_DO_NOT_ALLOW_VALUE) && !isNullorEmpty(fieldValue)) {
+                    NcCustomElementDataDTO elementData = new NcCustomElementDataDTO();
+                    elementData.setElementId(element.getElementId());
+                    elementData.setGUiElementsFk(element.getGUiElementsPk());
+                    elementData.setTextValue(fieldValue);
+                    customElementsDataToSave.add(elementData);
+                }
             }
 
         }

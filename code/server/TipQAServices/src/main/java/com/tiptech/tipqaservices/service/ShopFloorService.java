@@ -1,4 +1,4 @@
-// LINT_TAG 92427ECDBC8808A56385868EB0471C45E64D8652F850F8D18AA05A368B050371
+// LINT_TAG 5139FBA0865946482FCEB81B700F87582C11B73B01232685413D95B41FAB431A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -186,6 +186,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
@@ -1284,11 +1285,7 @@ public class ShopFloorService {
         }
 
         if (!instructions.isEmpty()) {
-            List<SnSpecInstructions> filteredSnSpecInstructions = filterSpecInstByPlan(req.getPlanNumber(), req.getPlanRevision(), operationCode, instructions, buList);
-            if (!isNull(gWorkOrders) && filteredSnSpecInstructions.isEmpty()) {
-                filteredSnSpecInstructions = filterSpecInstByPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), operationCode, instructions, buList);
-            }
-            instructions = filteredSnSpecInstructions;
+            instructions = filterSpecInstructions(instructions, req, operationCode, gWorkOrders, buList);
         }
 
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
@@ -4192,8 +4189,8 @@ public class ShopFloorService {
         return response;
     }
 
-    public BaseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
-        BaseDTO response = new BaseDTO();
+    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
+        WorkOrderResponseDTO response = new WorkOrderResponseDTO();
 
         List<GWorkOrders> workOrderList = request.getWorkOrderList();
         SnSpecInstructions specificInstruction = request.getSpecificInstruction();
@@ -4202,7 +4199,8 @@ public class ShopFloorService {
 
         String parentWO = request.getChangeEventParentWorkOrder();
         if (!isNullorEmpty(parentWO)) {
-            setOrUnsetChangeEventParentWorkOrder(parentWO, workOrderList);
+            setOrUnsetChangeEventParentWorkOrder(parentWO, workOrderList, request.getBusinessUnit());
+            response.setUpdatedWorkOrderList(request.getWorkOrderList());
             return response;
         }
 
@@ -6027,18 +6025,23 @@ public class ShopFloorService {
      * A list of child work orders is being sent from client to either put them in change event under @parentWorkOrder
      * or remove @parentWorkOrder as parent and cancel change event.
      */
-    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList) {
+    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList, String businessUnit) {
         Date now = dateUtils.getCurrentDBDate();
         List<GWorkOrdersAudit> workOrdersAuditList = new ArrayList<>();
+        GWorkOrders parentWorkOrderObj = workOrderDAO.getGWorkOrder(parentWorkOrder, businessUnit);
         for (GWorkOrders workOrder : childWorkOrderList) {
             if (workOrder.getChangeEventParentWorkOrder() == null) {
                 workOrder.setChangeEventParentWorkOrder(parentWorkOrder);
                 workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1);
                 workOrder.setPlanApprovalStatus("NEW");
+                workOrder.setHoldStepOrder(parentWorkOrderObj.getHoldStepOrder());
+                workOrder.setHoldStepOrderSub(parentWorkOrderObj.getHoldStepOrderSub());
             } else {
                 workOrder.setChangeEventParentWorkOrder(null);
                 workOrder.setChangeEventNum(workOrder.getChangeEventNum() - 1);
                 workOrder.setPlanApprovalStatus("APPROVED");
+                workOrder.setHoldStepOrder(null);
+                workOrder.setHoldStepOrderSub(null);
             }
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
@@ -6181,6 +6184,29 @@ public class ShopFloorService {
         }
         respose.setDataSegmentSupOverrideList(overrideList);
         return respose;
+    }
+
+    private List<SnSpecInstructions> filterSpecInstructions(List<SnSpecInstructions> instructions, SFEInstructionDataRequestDTO request,
+                                                            GOperation operationCode, GWorkOrders workOrder, List<String> buList) {
+        List<SnSpecInstructions> resultList = new ArrayList<>();
+
+        if (!isNull(workOrder) && workOrder.getPlanNumber() > 0L && workOrder.getPlanRevision() > 0L) {
+            filterSpecInstBySpecInstSn(workOrder.getPlanNumber(), workOrder.getPlanRevision(), resultList, instructions, buList);
+        }
+
+        if (resultList.isEmpty() && request.getChangeEventNumber() > 0L && !isNullorEmpty(request.getWorkOrder())) {
+            resultList = instructions.stream().filter(record -> request.getWorkOrder().equals(record.getWorkOrder())).collect(Collectors.toList());
+        }
+        if (resultList.isEmpty()) {
+            if (!isNull(operationCode) && "T".equals(operationCode.getCommonOperation())) {
+                filterSpecInstBySpecInstSn(0L, 0L, resultList, instructions, buList);
+            } else {
+                filterSpecInstBySpecInstSn(request.getPlanNumber(), request.getPlanRevision(), resultList, instructions, buList);
+            }
+        }
+
+
+        return resultList;
     }
 }
 

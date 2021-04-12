@@ -1,4 +1,4 @@
-// LINT_TAG CA1F5BA8BD3DB1749EFB191CBBC6EE31E48F21F9805264EC5CCBB720DE73D955
+// LINT_TAG 3F9EF0526BEA63BED4D73AC53AE4A39E74A5F7897998C1525956CA0FDDD96D05
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -789,6 +789,22 @@ public final class EnumTypes {
         private final String value;
 
         private APQ_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum PLAN_APPROVAL_STATUS {
+        NEW("NEW"),
+        WAITING("WAITING"),
+        APPROVED("APPROVED");
+
+        private final String value;
+
+        PLAN_APPROVAL_STATUS(String value) {
             this.value = value;
         }
 

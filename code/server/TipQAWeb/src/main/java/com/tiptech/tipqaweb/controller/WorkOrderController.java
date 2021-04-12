@@ -1,4 +1,4 @@
-// LINT_TAG 9B1F96FCFD62C6F760C543AD86C3C1918281B8E7236BC87709C9008B2549F576
+// LINT_TAG 3A7990B090EBAC7A94B56EDFC99693532EFEB5048A6479AFE3815377C6CCB356
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateWorkOrderHoldStepRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
@@ -71,6 +72,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -412,20 +414,22 @@ public class WorkOrderController {
         return response;
     }
     
-    @RequestMapping(value = "/workOrderTravelerReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@ModelAttribute WorkOrderQueryRequestDTO req) {
+    @RequestMapping(value = "/workOrderTravelerReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@RequestBody WorkOrderQueryRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-                ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
-
+            ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
+            byte[] contents = attachment.getAttachment();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -661,6 +665,8 @@ public class WorkOrderController {
                 payload.setRoutingRev(req.getQryResult().getRouteRev() == null? 0: req.getQryResult().getRouteRev());
                 payload.setWorkOrderRevision(req.getQryResult().getWorkOrderRevision());
                 payload.setChangeEventNum(response.getWorkOrder().getChangeEventNum());
+                payload.setHoldStepOrder(response.getWorkOrder().getHoldStepOrder());
+                payload.setHoldStepOrderSub(response.getWorkOrder().getHoldStepOrderSub());
                 pushNotificationService.publish(req.getBusinessUnit(), payload);
             }
         } catch (Exception e) {
@@ -794,4 +800,35 @@ public class WorkOrderController {
         }
         return response;
     }
+
+    @RequestMapping(value = "wo/updateWorkOrderHoldStep", method = RequestMethod.PUT)
+    public WorkOrderResponseDTO updateWorkOrderHoldStep(@RequestBody UpdateWorkOrderHoldStepRequestDTO req) {
+        WorkOrderResponseDTO response = new WorkOrderResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.updateWorkOrderHoldStep(req);
+                for(GWorkOrders workOrders : response.getUpdatedWorkOrderList()) {
+                    WorkOrderUpdateNotificationDTO payload =
+                            new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrder(workOrders.getWorkOrder());
+                    payload.setForApprStatus(false);
+                    payload.setFromChangeEvent(true);
+                    payload.setAuthorInfo(userInfo);
+                    payload.setBusinessUnit(workOrders.getBusinessUnit());
+                    payload.setRoutingRev(workOrders.getRouteRev() == null? 0: workOrders.getRouteRev());
+                    payload.setWorkOrderRevision(workOrders.getWorkOrderRevision());
+                    payload.setChangeEventNum(workOrders.getChangeEventNum());
+                    payload.setHoldStepOrder(workOrders.getHoldStepOrder());
+                    payload.setHoldStepOrderSub(workOrders.getHoldStepOrderSub());
+                    pushNotificationService.publish(workOrders.getBusinessUnit(), payload);
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
 }
