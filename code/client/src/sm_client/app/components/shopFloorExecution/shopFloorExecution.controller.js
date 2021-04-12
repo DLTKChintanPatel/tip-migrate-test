@@ -1,4 +1,4 @@
-// LINT_TAG BDE60DC50B78441A38B3D0C4A06FBE600EF61B59A376A4DDB8C2B5CE0727D8B1
+// LINT_TAG AD13E1D4282CA8A83828D2978D1327E0AD846084E9981D6E28C8A1A258921C33
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -416,7 +416,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.selectedWorkOrderData.workOrder == data.workOrder && !this.isNotificationOlderThanWorkOrder(data, this.domain.selectedWorkOrderData)) {
             this.setCurrentWorkOrderReadOnly(data);
             //if status changed from new to approved, grid shouold be refreshed to remove shadding
-            this.domain.refreshOpGridOnHoldStepChanged = data.forApprStatus && this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW';
+            this.domain.refreshOpGridOnHoldStepChanged = (data.forApprStatus && this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW')
+            || (data.fromChangeEvent && (this.domain.selectedWorkOrderData.holdStepOrder != data.holdStepOrder || this.domain.selectedWorkOrderData.holdStepOrderSub != data.holdStepOrderSub));
 
             this.setWorkOrderPropertiesBasedOnChangeEvent(data);
 
@@ -426,8 +427,6 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.routingRev && this.domain.selectedWorkOrderData.routeRev < data.routingRev) {
                 this.domain.selectedWorkOrderData.routeRev = data.routingRev;
             }
-
-            this.domain.refreshOpGridOnHoldStepChanged = this.domain.refreshOpGridOnHoldStepChanged || this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW' && (this.domain.selectedWorkOrderData.holdStepOrder != data.holdStepOrder || this.domain.selectedWorkOrderData.holdStepOrderSub != data.holdStepOrderSub);
         }
         if (this.domain.current.gridResults) {
             this.domain.current.gridResults.forEach(workOrderObj => {
@@ -516,6 +515,9 @@ class ShopFloorExecutionController extends ComponentController {
                         : (previousPlanApprovalStatus == 'APPROVED' && !this.isNullOrEmpty(data.holdStepOrder) && !this.isNullOrEmpty(data.holdStepOrderSub))
                             ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
                             : previousPlanApprovalStatus == 'NEW' ?  "" : this.vari[0].WORK_INST_IS_BEING_CHANGED;
+
+                    let workOrderHoldStepInfoNeedToDisplay = message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"));
+
                     message = message.replace('%wo%', data.workOrder);
                     message = message.replace('%so%', data.holdStepOrder);
                     message = message.replace('%sso%', data.holdStepOrderSub);
@@ -531,13 +533,14 @@ class ShopFloorExecutionController extends ComponentController {
                             this.disableOpStepHeaderButtons(this.domain.originalOperationGridData, selectedRows);
                         }
                     }
-                    if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] || message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"))) {
+                    if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] || workOrderHoldStepInfoNeedToDisplay) {
                         this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] = true;
                         if (data.forApprStatus) {
                             message += this.getMessageForChangedOperationSteps(data.updatedSteps);
                         }
                         if (!this.isNullOrEmpty(message)) {
-                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
+                                "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay }).then(() => {
                                 this.refreshCurrentData(true);
                             });
                         }
