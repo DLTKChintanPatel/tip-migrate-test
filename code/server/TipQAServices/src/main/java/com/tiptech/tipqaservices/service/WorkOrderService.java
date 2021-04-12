@@ -1,4 +1,4 @@
-// LINT_TAG 28ADCA2DC58ACBE9F2F23CBCBF3FB68B57A4CDC895939590DBB64119424E5BBD
+// LINT_TAG B8DF2A45E7B00A0FB9A28501389E7E42C20CCBF81F2AD080109F6A012E29245E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,6 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -1275,14 +1274,10 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        logger.error("Traveler report debug -> Before fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
-        logger.error("Traveler report debug -> After fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         long start = System.currentTimeMillis();
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        logger.error("Traveler report debug -> Before exporting the joined traveler report, Time: " + dateUtils.getCurrentDBDate());
         reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
-        logger.error("Traveler report debug -> After exporting the joined traveler report, Time: " + dateUtils.getCurrentDBDate());
         return response;
     }
 
