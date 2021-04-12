@@ -1,4 +1,4 @@
-// LINT_TAG 9DE540DC692CD2A8F82E9B7951D767E50406AA95640EE84F9FF0F44362647179
+// LINT_TAG EB566B975018CAE4CC414C50B7F748E5C59034A5494BC712E04191A9008F83FF
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -129,7 +129,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         };
         gridConfig.paging = {
             "enabled":  false,
-            "pageSize": 8
+            "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -144,6 +144,8 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             $log.info('onContentReady');
             superOnContentReady(e, true);
             let dataGrid = getGridInstance(self.riMaintenanceGridContainer);
+
+            self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array;
 
             if (this.domain.riMaintenanceListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -165,8 +167,6 @@ class ReceivingInspectionListController extends RiMaintenanceController {
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
@@ -241,7 +241,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
 
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
-                self.scrollToSelectedListRow(e.component, self.domain.riMaintenanceListData.indexOf(self.domain.currentSelectedRI));
+                self.scrollToSelectedListRow(e.component, self.domain.currentRiMaintenanceGridResults.indexOf(e.selectedRowsData[0]));
             }
         };
 

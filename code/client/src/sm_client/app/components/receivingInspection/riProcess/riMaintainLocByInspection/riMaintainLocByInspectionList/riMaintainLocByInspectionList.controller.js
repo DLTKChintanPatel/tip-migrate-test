@@ -1,4 +1,4 @@
-// LINT_TAG C8EB40935F865ADA470399C7A57384BD4E1E41AC3F49D8FFC51F936A112A4986
+// LINT_TAG 677B68A879ED19A2EF7D296DAFC58A2803EF782AB5E991B8ED599835ECBD5618
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -63,6 +63,8 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.riMaintainLocByInspectionListGridContainer);
 
+            self.domain.originalGridData = self.mapSource.store()._array;
+
             if (this.domain.riMaintainLocByInspectionGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -85,8 +87,6 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
                 if (filter || sortOptions) {
@@ -121,7 +121,7 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
 
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
-                self.scrollToSelectedListRow(e.component, self.domain.currentRecordIndex);
+                self.scrollToSelectedListRow(e.component, self.domain.originalGridData.indexOf(e.selectedRowsData[0]));
             }
         };
 

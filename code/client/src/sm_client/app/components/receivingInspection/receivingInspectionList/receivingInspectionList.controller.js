@@ -1,4 +1,4 @@
-// LINT_TAG 2CB367C0330B30AD00F74547B933305AF6C0A6EFB0FA4FC03920A1BB14942BC1
+// LINT_TAG F56063B9E9DB04A9939BFC3A4884852372DB04E15C39D263CDE0FF097C13933C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -407,7 +407,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         };
         gridConfig.paging = {
             "enabled":  false,
-            "pageSize": 8
+            "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
