@@ -1,4 +1,4 @@
-// LINT_TAG BB0CD2A553A4DFA215E6EBF3B1334B0B60911BE83F4B859EEC7A5715A836CF4C
+// LINT_TAG B6104FEE9471AD7A92D1DB3B8AAC98B21755B7936712E1C3602676BB4E1CF03F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
@@ -122,7 +123,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -972,22 +972,13 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "/massUpdateWorkInstructionForWorkOrder", method = RequestMethod.PUT)
-    public BaseDTO massUpdateWorkInstructionForWorkOrder(@RequestBody MassUpdateWorkInstructionWorkOrderRequestDTO req) {
-        BaseDTO response = null;
+    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(@RequestBody MassUpdateWorkInstructionWorkOrderRequestDTO req) {
+        WorkOrderResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                List<GWorkOrders> requestWorkOrderList = new ArrayList<>();
-                for (GWorkOrders r : req.getWorkOrderList()) {
-                    GWorkOrders workOrder = new GWorkOrders();
-                    BeanUtils.copyProperties(r, workOrder);
-                    requestWorkOrderList.add(workOrder);
-                }
                 response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
                 boolean updatingChangeEventParentWorkOrder = req.getChangeEventParentWorkOrder() != null && !req.getChangeEventParentWorkOrder().isEmpty();
-                if (!updatingChangeEventParentWorkOrder) {
-                    // To not changing previous behaviour
-                    requestWorkOrderList = req.getWorkOrderList();
-                }
+                List<GWorkOrders> requestWorkOrderList = req.getWorkOrderList();
                 String step = req.getSpecificInstruction() != null ? req.getSpecificInstruction().getStepOrder().toString(): "";
                 for (GWorkOrders r : requestWorkOrderList) {
                     final String businessUnit = r.getBusinessUnit();
@@ -997,19 +988,21 @@ public class ShopFloorController {
                     if (!updatingChangeEventParentWorkOrder) {
                         payload.setForWOInst(true);
                         payload.setOperationStep(step);
-                    } else if (r.getChangeEventParentWorkOrder() == null) {
-                        // then the work order r was added to parent work order and its approval status is now new
+                    } else if ("NEW".equals(r.getPlanApprovalStatus())) {
                         payload.setForApprStatus(false);
                         payload.setFromChangeEvent(true);
-                        payload.setRoutingRev(r.getRouteRev() + 1);
-                        payload.setWorkOrderRevision(r.getWorkOrderRevision() + 1);
-                        payload.setChangeEventNum(r.getChangeEventNum() + 1);
-                    } else {
-                        // then the work order r was added to parent work order and its approval status is now Approved
+                        payload.setRoutingRev(r.getRouteRev());
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision());
+                        payload.setChangeEventNum(r.getChangeEventNum());
+                        payload.setHoldStepOrder(r.getHoldStepOrder());
+                        payload.setHoldStepOrderSub(r.getHoldStepOrderSub());
+                    } else if ("APPROVED".equals(r.getPlanApprovalStatus())) {
                         payload.setForApprStatus(true);
                         payload.setFromChangeEvent(false);
-                        payload.setRoutingRev(r.getRouteRev() + 1);
-                        payload.setWorkOrderRevision(r.getWorkOrderRevision() + 1);
+                        payload.setRoutingRev(r.getRouteRev());
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision());
+                        payload.setHoldStepOrder(r.getHoldStepOrder());
+                        payload.setHoldStepOrderSub(r.getHoldStepOrderSub());
                     }
                     payload.setAuthorInfo(userInfo);
                     pushNotificationService.publish(businessUnit, payload);
@@ -1017,7 +1010,7 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new WorkOrderResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

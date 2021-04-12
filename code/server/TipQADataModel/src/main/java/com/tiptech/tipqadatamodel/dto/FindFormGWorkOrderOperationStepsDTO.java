@@ -1,18 +1,19 @@
-// LINT_TAG 159D69FA635A53B3AC95D0BEA6EFF4CA49B3313217BEAF80C061EDA2304106CF
+// LINT_TAG 3CBDDA29DF0CF216686FC62DABA15DBBF48D41CF399C4C9B744FC1A24CE053B9
 
 package com.tiptech.tipqadatamodel.dto;
 
 public class FindFormGWorkOrderOperationStepsDTO {
     private long stepOrder;
-    private long stepOrderSub; 
+    private long stepOrderSub;
     private String operationCode;
     private String operationDesc;
     private String businessUnit;
     private String workOrder;
-    
+
     //additional fields
     private long routeRev;
-    
+    private String operationStatus;
+
     public FindFormGWorkOrderOperationStepsDTO() {
     }
     
@@ -25,7 +26,8 @@ public class FindFormGWorkOrderOperationStepsDTO {
         this.businessUnit = (String) element[i++];
         this.routeRev = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.workOrder = (String) element[i++];
-    }   
+        this.operationStatus = (String) element[i++];
+    }
 
     public String getWorkOrder() {
         return workOrder;
@@ -82,5 +84,12 @@ public class FindFormGWorkOrderOperationStepsDTO {
     public void setRouteRev(long routeRev) {
         this.routeRev = routeRev;
     }
-    
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
 }

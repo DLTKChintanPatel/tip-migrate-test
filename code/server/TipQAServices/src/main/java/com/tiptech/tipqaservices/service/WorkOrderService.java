@@ -1,4 +1,4 @@
-// LINT_TAG 28ADCA2DC58ACBE9F2F23CBCBF3FB68B57A4CDC895939590DBB64119424E5BBD
+// LINT_TAG EFF4E2516D18EC118F8568A54843F11D8F249F25B9FA4FF5D1303B47F5210AF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,6 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -142,6 +141,7 @@ import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateWorkOrderHoldStepRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
@@ -158,6 +158,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -1867,7 +1868,12 @@ public class WorkOrderService {
         WorkInstChangeEventResponseDTO response = new WorkInstChangeEventResponseDTO();
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
         if(!isNull(workOrder)){
-//            List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationSteps(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
+            List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getGWorkOrderOperationSteps(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
+            int latestWaitingRecordIndex = indexOfLatestWaitingStep(opSteps);
+            if(latestWaitingRecordIndex != opSteps.size()) {
+                workOrder.setHoldStepOrder(opSteps.get(latestWaitingRecordIndex).getStepOrder());
+                workOrder.setHoldStepOrderSub(opSteps.get(latestWaitingRecordIndex).getStepOrderSub());
+            }
             workOrder.setPlanApprovalStatus("NEW");
             workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1L);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1L);
@@ -1907,6 +1913,8 @@ public class WorkOrderService {
             req.getQryResult().setDateModifiedRouting(workOrder.getDateModifiedRouting());
             req.getQryResult().setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
             req.getQryResult().setWorkOrderRevision(workOrder.getWorkOrderRevision());
+            req.getQryResult().setHoldStepOrder(workOrder.getHoldStepOrder());
+            req.getQryResult().setHoldStepOrderSub(workOrder.getHoldStepOrderSub());
             response.setWorkOrder(req.getQryResult());
         }
         return response;
@@ -2298,5 +2306,67 @@ public class WorkOrderService {
             response.setMfgPlan(woPlanList.get(0));
         }
         return response;
+    }
+
+    public WorkOrderResponseDTO updateWorkOrderHoldStep(UpdateWorkOrderHoldStepRequestDTO request) {
+        WorkOrderResponseDTO response = new WorkOrderResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnits);
+            if (workOrder != null) {
+                List<GWorkOrders> workOrderList = workOrderDAO.getChildWorkOrders(session,
+                        workOrder.getWorkOrder(),
+                        workOrder.getBusinessUnit());
+                workOrderList.add(workOrder);
+                Date currentDate = dateUtils.getCurrentDBDate();
+                List<GWorkOrders> updatedWorkOrderList = new ArrayList<>();
+                for (GWorkOrders wo : workOrderList) {
+                    GWorkOrders updatedWorkOrder = getWorkOrdersWithHoldStepUpdated(wo, request.getHoldStepOrder(), request.getHoldStepOrderSub(), currentDate);
+                    workOrderDAO.saveGWorkOrders(session, updatedWorkOrder);
+                    if (wo.getWorkOrder().equals(workOrder.getWorkOrder())) {
+                        response.setWorkOrder(updatedWorkOrder);
+                    }
+                    updatedWorkOrderList.add(updatedWorkOrder);
+                }
+                response.setUpdatedWorkOrderList(updatedWorkOrderList);
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw ex;
+        } finally {
+            session.close();
+        }
+
+        return response;
+    }
+
+    private GWorkOrders getWorkOrdersWithHoldStepUpdated(GWorkOrders workOrder, Long stepOrder, Long stepOrderSub, Date currentDate) {
+        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+        workOrder.setHoldStepOrder(stepOrder);
+        workOrder.setHoldStepOrderSub(stepOrderSub);
+        workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrder.setDateModifiedRouting(currentDate);
+        return workOrder;
+    }
+
+    public int indexOfLatestWaitingStep(List<GWorkOrderOperationSteps> sortedWorkOrderOperationSteps) {
+        int lastWaitingStepIndex = sortedWorkOrderOperationSteps.size();
+        for (int i= sortedWorkOrderOperationSteps.size() -1; i>=0; i--) {
+            GWorkOrderOperationSteps step = sortedWorkOrderOperationSteps.get(i);
+            if("S".equals(step.getOperationStatus()) || "C".equals(step.getOperationStatus())) {
+                break;
+            }
+            if("W".equals(step.getOperationStatus())) {
+                lastWaitingStepIndex = i;
+            }
+        }
+        return lastWaitingStepIndex;
     }
 }
