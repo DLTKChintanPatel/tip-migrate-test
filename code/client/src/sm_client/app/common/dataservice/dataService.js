@@ -1,5 +1,5 @@
 
-// LINT_TAG 873A9C5AA70242DDEF40E55E27DDC29926154A89A01C826C5AEBBD770892DF0D
+// LINT_TAG B54019DD9A2A98909B8FFBC4F89DE538AE58EE6047D6978A2CE58DC4C5D269AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9814,6 +9814,10 @@ class DataService {
 
     getDataSegmentOverrideList(params) {
         return this.doPut('sf/getDataSegmentOverride', params);
+    }
+
+    downloadTravellerReport(params) {
+        return this.doPut("workOrderTravelerReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
