@@ -528,7 +528,7 @@ Begin
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'IP_CRITERIA'
     AND column_name = 'REQUIRE_REVISION' AND column_default is NULL)
 
-    ALTER TABLE IP_CRITERIA ADD DEFAULT 'F' FOR REQUIRE_REVISION;.
+    ALTER TABLE IP_CRITERIA ADD DEFAULT 'F' FOR REQUIRE_REVISION;
 
     IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'IP_CRITERIA'
     AND column_name = 'PRVNT_IF_PRIOR_CRIT_INCMP' AND column_default is NULL)
