@@ -1,4 +1,4 @@
-// LINT_TAG 1DDABBB96625A461FB70A4716453719E4852B53E3E9D48C2D8C49B6B859F799B
+// LINT_TAG 313E59C53A9433CFC2166406A901C0EDC3EC21B1FCC270238B8D88F29BBF7150
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -44,12 +44,12 @@ class StepOrderFindFormController {
         return false;
     }
 
-    findStepOrder(workOrder, operationCode, apliesToFilter, {fromWorkOrderHoldStep}) {
+    findStepOrder(workOrder, operationCode, apliesToFilter, { fromWorkOrderHoldStep }) {
         this.stepOrderListGridData = [];
         let params = {
-            "workOrder":     workOrder,
-            "operationCode": operationCode,
-            "businessUnit":  this.userData.businessUnit,
+            "workOrder":             workOrder,
+            "operationCode":         operationCode,
+            "businessUnit":          this.userData.businessUnit,
             "fromWorkOrderHoldStep": fromWorkOrderHoldStep,
             ...apliesToFilter
         };
@@ -162,8 +162,8 @@ class StepOrderFindFormController {
 }
 
 export function openStepOrderFindForm(pageScope, workOrder, operationCode, apliesToFilter, additionalParams = {
-    multipleSelection: false,
-    fromWorkOrderHoldStep: false,
+    "multipleSelection":     false,
+    "fromWorkOrderHoldStep": false,
 }) {
     parentScope = pageScope;
     if (workOrder) {

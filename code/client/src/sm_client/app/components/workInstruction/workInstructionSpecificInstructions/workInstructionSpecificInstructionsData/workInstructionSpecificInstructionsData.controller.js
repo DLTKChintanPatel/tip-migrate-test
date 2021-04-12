@@ -1,4 +1,4 @@
-// LINT_TAG 1395E4D4FB3AE9EF735EE7342978108E63B0893FE7E214CEE6DDDF30FCB610A9
+// LINT_TAG 4829D4EBDED3150A2D17645C3A8650BFABFD4CB54C6EBFBB6F20468CF5E679E6
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -414,7 +414,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     getDataSegmentHtml(isAuditTrail, fillElementId) {
         let html = "";
-        if(isAuditTrail) {
+        if (isAuditTrail) {
             html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
             if (isNaN(fillElementId)) {
                 html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
@@ -1207,7 +1207,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         angular.element('#generalWorkInstructionDataWarningModal').modal('show');
                     } else if (data.elements && data.elements.length > 0) {
                         data.elements.forEach(element => {
-                            if(!isNaN(element.elementId)) {
+                            if (!isNaN(element.elementId)) {
                                 element.elementId = -1 * element.elementId;
                             } else {
                                 element.elementId = "-" + element.elementId;

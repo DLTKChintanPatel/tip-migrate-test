@@ -1,5 +1,5 @@
 
-// LINT_TAG 1B297836CC4A8F284A1726DD473E4A95CE786F87B838E186DA9C89638531072
+// LINT_TAG 1FBF564A2A3169AA9889484B8E4D02404CFD75E1736CB066C670EEE947499BF6
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 
@@ -60,7 +60,7 @@ class WorkOrderApprovalController extends WorkInstructionController {
                 }
             } );
         }
-        if(updatedWorkOrderList) {
+        if (updatedWorkOrderList) {
             this.handleUpdatedWorkOrders(updatedWorkOrderList);
         }
     }

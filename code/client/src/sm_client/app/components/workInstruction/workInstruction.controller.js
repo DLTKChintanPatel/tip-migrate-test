@@ -1,4 +1,4 @@
-// LINT_TAG F015261B285D40A6CECAEEC1E2E304A9E62DECCB2F09EB99B43452084E4E0BAC
+// LINT_TAG E4E4657A88C897C617823C5C23724CD8FCDC6433C4C6B12017B0509A60A2D45A
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -9,8 +9,8 @@ import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/mas
 import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import GridController, { gridDoubleClick } from '../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../grid/grid.controller';
-import {openStepOrderFindForm} from "../common/stepOrderFindForm/stepOrderFindForm.controller";
-import lodash from 'lodash'
+import { openStepOrderFindForm } from "../common/stepOrderFindForm/stepOrderFindForm.controller";
+import lodash from 'lodash';
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( 'workInstruction', dataService, $state, $q, $scope, workinstructiondomain );
@@ -974,28 +974,28 @@ class WorkInstructionController extends ComponentController {
 
     updateHoldStep(stepOrder, stepOrderSub) {
         let params = {
-            workOrder: this.getCurrentWorkOrderCode() ,
-            businessUnit: this.userData.businessUnit,
-            holdStepOrder: stepOrder,
-            holdStepOrderSub: stepOrderSub
+            "workOrder":        this.getCurrentWorkOrderCode(),
+            "businessUnit":     this.userData.businessUnit,
+            "holdStepOrder":    stepOrder,
+            "holdStepOrderSub": stepOrderSub
         };
 
         this.dataService.updateWorkOrderHoldStep(params)
             .then(result => result.data)
             .then(data => {
-                if(data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.handleUpdatedWorkOrders(data.updatedWorkOrderList);
                     this.updateCurrentWorkOrderData(data.workOrder);
                 }
-            })
+            });
     }
 
     updateWorkOrderData(targetWorkOrderObj, sourceWorkOrderObj) {
-        if(targetWorkOrderObj && sourceWorkOrderObj) {
-            let keysToUpdate = ["holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum"];
-            let nullAllowed = new Set(["holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder"]);
+        if (targetWorkOrderObj && sourceWorkOrderObj) {
+            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
+            let nullAllowed = new Set([ "holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder" ]);
             keysToUpdate
                 .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key))
                 .forEach(key => targetWorkOrderObj[key] = sourceWorkOrderObj[key]);
@@ -1003,19 +1003,19 @@ class WorkInstructionController extends ComponentController {
     }
 
     handleUpdatedWorkOrders(updatedWorkOrderList) { // this function has also been passed to mass update directive
-        if(updatedWorkOrderList) {
+        if (updatedWorkOrderList) {
             updatedWorkOrderList.forEach(wo => {
                 let woInList = this.domain.workInstructions.workOrderList.find(r => r.workOrder == wo.workOrder);
                 this.updateWorkOrderData(woInList, wo);
-            })
+            });
         }
     }
 
     updateCurrentWorkOrderData(workOrderObj) {
-        let selectedWo = lodash.get(this, "domain.workInstructions.selectedWo", null)
-        if(selectedWo) {
+        let selectedWo = lodash.get(this, "domain.workInstructions.selectedWo", null);
+        if (selectedWo) {
             this.updateWorkOrderData(selectedWo, workOrderObj);
-            // TODO: set extra fields, broadcast, 
+            // TODO: set extra fields, broadcast,
             this.getWoStepRelation(selectedWo);
             this.getWorkOrderSpecificInstructionList(selectedWo);
             this.setHeader();
@@ -1032,7 +1032,7 @@ class WorkInstructionController extends ComponentController {
     }
 
     openStepOrderFindForm() {
-        openStepOrderFindForm(this, this.getCurrentWorkOrderCode(), null, {}, {multipleSelection: false, fromWorkOrderHoldStep: true})
+        openStepOrderFindForm(this, this.getCurrentWorkOrderCode(), null, {}, { "multipleSelection": false, "fromWorkOrderHoldStep": true });
     }
 
     stepOrderFindFormGridClickOK(selectedRows) {
