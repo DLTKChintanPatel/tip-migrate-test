@@ -1,4 +1,4 @@
-// LINT_TAG 9EBAACA0A77C1FFDDF7AD93B0820031030B71811CC756EACFC7FF56421954B04
+// LINT_TAG A9BBEE88F8B1D930D6572E2F45DC30A2CE43DC3EDAF91A1F25F7030BE9381A52
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1048,6 +1048,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setDateModifiedRouting(now);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+            workOrder.setHoldStepOrder(null);
+            workOrder.setHoldStepOrderSub(null);
             item.setRevision(String.valueOf(workOrder.getRouteRev()));
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);

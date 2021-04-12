@@ -1,4 +1,4 @@
-// LINT_TAG 92427ECDBC8808A56385868EB0471C45E64D8652F850F8D18AA05A368B050371
+// LINT_TAG E1DAF5D8FCA18D81322EC41A1B01634F23ECB7F2A5CEBA7876AE941999B6635B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -186,6 +186,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
@@ -4192,8 +4193,8 @@ public class ShopFloorService {
         return response;
     }
 
-    public BaseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
-        BaseDTO response = new BaseDTO();
+    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(MassUpdateWorkInstructionWorkOrderRequestDTO request) throws SQLException {
+        WorkOrderResponseDTO response = new WorkOrderResponseDTO();
 
         List<GWorkOrders> workOrderList = request.getWorkOrderList();
         SnSpecInstructions specificInstruction = request.getSpecificInstruction();
@@ -4202,7 +4203,8 @@ public class ShopFloorService {
 
         String parentWO = request.getChangeEventParentWorkOrder();
         if (!isNullorEmpty(parentWO)) {
-            setOrUnsetChangeEventParentWorkOrder(parentWO, workOrderList);
+            setOrUnsetChangeEventParentWorkOrder(parentWO, workOrderList, request.getBusinessUnit());
+            response.setUpdatedWorkOrderList(request.getWorkOrderList());
             return response;
         }
 
@@ -6027,18 +6029,23 @@ public class ShopFloorService {
      * A list of child work orders is being sent from client to either put them in change event under @parentWorkOrder
      * or remove @parentWorkOrder as parent and cancel change event.
      */
-    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList) {
+    private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList, String businessUnit) {
         Date now = dateUtils.getCurrentDBDate();
         List<GWorkOrdersAudit> workOrdersAuditList = new ArrayList<>();
+        GWorkOrders parentWorkOrderObj = workOrderDAO.getGWorkOrder(parentWorkOrder, businessUnit);
         for (GWorkOrders workOrder : childWorkOrderList) {
             if (workOrder.getChangeEventParentWorkOrder() == null) {
                 workOrder.setChangeEventParentWorkOrder(parentWorkOrder);
                 workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1);
                 workOrder.setPlanApprovalStatus("NEW");
+                workOrder.setHoldStepOrder(parentWorkOrderObj.getHoldStepOrder());
+                workOrder.setHoldStepOrderSub(parentWorkOrderObj.getHoldStepOrderSub());
             } else {
                 workOrder.setChangeEventParentWorkOrder(null);
                 workOrder.setChangeEventNum(workOrder.getChangeEventNum() - 1);
                 workOrder.setPlanApprovalStatus("APPROVED");
+                workOrder.setHoldStepOrder(null);
+                workOrder.setHoldStepOrderSub(null);
             }
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);

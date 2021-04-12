@@ -1,4 +1,4 @@
-// LINT_TAG 5066E86AF13BD173141819CA1AC8DE2CA6A7317C5C1B2787C782CA8B20123F5F
+// LINT_TAG 42831B2818B5793AA60A76B0956593599A0AB020067AD7256E7E190788F67CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2632,6 +2632,8 @@ public class ManufacturingPlanService {
                             gWorkOrders.setRouteRev(newRouteRev);
                             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
                             gWorkOrders.setPlanApprovalStatus("APPROVED");
+                            gWorkOrders.setHoldStepOrder(null);
+                            gWorkOrders.setHoldStepOrderSub(null);
                             session.update(gWorkOrders);
                             approvedWorkOrders.add(gWorkOrders);
 
@@ -2649,6 +2651,8 @@ public class ManufacturingPlanService {
                                 childWO.setChangeEventParentWorkOrder(null);
                                 childWO.setChangeEventNum(childWO.getChangeEventNum() - 1);
                                 childWO.setPlanApprovalStatus("APPROVED");
+                                childWO.setHoldStepOrder(null);
+                                childWO.setHoldStepOrderSub(null);
                                 childWO.setRouteRev(childWO.getRouteRev() + 1);
                                 childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
                                 childWO.setWhoModifiedRouting(userInfo.getLoginId());
@@ -4466,6 +4470,8 @@ public class ManufacturingPlanService {
             childWO.setRouteRev(childWO.getRouteRev() + 1);
             childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
             childWO.setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
+            childWO.setHoldStepOrder(null);
+            childWO.setHoldStepOrderSub(null);
             session.saveOrUpdate(childWO);
 
             // Update child Work Order Operation Steps
