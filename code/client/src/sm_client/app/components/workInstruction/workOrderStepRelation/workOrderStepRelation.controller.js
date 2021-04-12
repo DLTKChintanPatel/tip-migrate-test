@@ -1,4 +1,4 @@
-// LINT_TAG 5AA7DFFFEB239C2B7DA35E0728DA524D1A6C14D1261B79E39F1A03A4613CA141
+// LINT_TAG 529A451F948EA62274D34D2833A45607B6C2FC0892F17FE89BF526EE2B67346
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -437,7 +437,7 @@ class WOOpStepRelController extends WorkInstructionController {
                     this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
                     angular.element('#generalRoutingOpWarningModal').modal('show');
                 }
-                if (this.isStepOnHold(data, true)) {
+                if (!applyingStepList && this.isStepOnHold(data, true)) {
                     response = false;
                     this.warningMessage = this.getVariMessage("YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
                     this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
