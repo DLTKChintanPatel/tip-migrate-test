@@ -36,7 +36,6 @@ BEGIN
             execute immediate
             'ALTER TABLE G_ALT_ITEM MODIFY PREFERRED_PART VARCHAR2(1 CHAR) DEFAULT ''T''';
 
-
             -- Table Name : SN_BOM_LOWER changes ---
 
             execute immediate
@@ -167,7 +166,19 @@ BEGIN
             'ALTER TABLE RI_PO_LINE_ITEM MODIFY RELEASE_NUM NUMBER(10,0) DEFAULT ''0''';
 
              execute immediate
+            'DROP INDEX RI_PO_LINE_ITEM002';
+
+             execute immediate
+            'DROP INDEX RI_PO_LINE_ITEM004';
+
+             execute immediate
             'ALTER TABLE RI_PO_LINE_ITEM MODIFY PO_LINE_STATUS VARCHAR2(1 CHAR) NOT NULL';
+
+             execute immediate
+             'CREATE INDEX RI_PO_LINE_ITEM002 ON RI_PO_LINE_ITEM (PO_LINE_STATUS,INSP_REQUIRED,BUSINESS_UNIT)';
+
+             execute immediate
+             'CREATE INDEX RI_PO_LINE_ITEM004 ON RI_PO_LINE_ITEM (PART_NUMBER,PO_LINE_STATUS,BUSINESS_UNIT)';
 
              execute immediate
             'ALTER TABLE RI_PO_LINE_ITEM MODIFY PO_LINE_STATUS VARCHAR2(1 CHAR) DEFAULT ''O''';
@@ -177,7 +188,13 @@ BEGIN
             'ALTER TABLE SR_RECEIVER MODIFY R_STATUS VARCHAR2(1 CHAR) DEFAULT ''A''';
 
             execute immediate
+             'DROP INDEX SR_RECEIVER002';
+
+            execute immediate
             'ALTER TABLE SR_RECEIVER MODIFY RECEIVER_NUM VARCHAR2(50 char) NOT NULL';
+
+            execute immediate
+            'CREATE INDEX SR_RECEIVER002 ON SR_RECEIVER (RECEIVER_NUM)';
 
             execute immediate
             'ALTER TABLE SR_RECEIVER MODIFY SHIPMENT_NUM NUMBER(10,0) NOT NULL';
@@ -300,8 +317,6 @@ BEGIN
             execute immediate
             'ALTER TABLE STG_SPECIFIC_CRITERIA MODIFY PROCESS_CODE VARCHAR2(20 char) NOT NULL';
 
-
-
             -- Table Name : IP_CRITERIA changes ---
 
              execute immediate
@@ -400,9 +415,13 @@ BEGIN
 
             -- Table Name : G_WORK_ORDERS_PICK_LIST changes ---
 
-
              execute immediate
             'ALTER TABLE RI_RECORD MODIFY R_STATUS VARCHAR2(1 CHAR) DEFAULT ''A''';
+            -- ----------------------------------------------------------------------
+	        -- This EXECUTE MUST be here to prevent this batch from running again
+	        -- ----------------------------------------------------------------------
+	        update_end_step(filename);
+            commit;
 
         end;
     End If;
