@@ -437,6 +437,13 @@ class WOOpStepRelController extends WorkInstructionController {
                     this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
                     angular.element('#generalRoutingOpWarningModal').modal('show');
                 }
+                if(this.isStepOnHold(data, true)) {
+                    response = false;
+                    this.warningMessage = this.getVariMessage("YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
+                    this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
+                    this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
+                    angular.element('#generalRoutingOpWarningModal').modal('show');
+                }
             } else {
                 response = false;
                 this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
@@ -661,7 +668,13 @@ class WOOpStepRelController extends WorkInstructionController {
             || !operationStep
             || (operationStep.fromHost == "T" && !this.allowEditRouteFromHost)
             || (operationStep.operationStatus != 'W' && operationStep.operationStatus != 'A')
-            || (this.opRecordedEdited && operationStep != this.selectedStep);
+            || (this.opRecordedEdited && operationStep != this.selectedStep)
+            || this.isStepOnHold(operationStep, false);
+    }
+
+    isStepOnHold(operationStep, ignoreOpRecordEdited) {
+        return (ignoreOpRecordEdited || !this.opRecordedEdited) // if record is in edit mode then don't prevent, validation will handle this
+            && super.isOperationStepOnHold(operationStep);
     }
 
     woGetListGridConfigs() {
@@ -753,7 +766,8 @@ class WOOpStepRelController extends WorkInstructionController {
             $log.info('onEditingStart', e);
             if ((self.opRecordedEdited == true && e.key != self.selectedStep)
             || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
-            || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')) {
+            || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
+            || this.isStepOnHold(e.key, false)) {
                 e.cancel = true;
             }
         };
@@ -774,7 +788,7 @@ class WOOpStepRelController extends WorkInstructionController {
         ];
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && (e.data.operationStatus == 'C')) {
+            if (e.data && (e.data.operationStatus == 'C' || this.isStepOnHold(e.data, false))) {
                 if (e.column && editableColumns.includes(e.column.dataField)) {
                     e.component.columnOption(e.column.dataField, "allowEditing", false);
                 }
@@ -1405,6 +1419,7 @@ class WOOpStepRelController extends WorkInstructionController {
         let stepsToCopy = dataGrid.getSelectedRowsData();
         if (stepsToCopy.length) {
             let hasDup = false;
+            let holdStepValidationPassed = true;
             let res = null;
             for (let i = 0; i < stepsToCopy.length; i++) {
                 let step = stepsToCopy[i];
@@ -1413,10 +1428,17 @@ class WOOpStepRelController extends WorkInstructionController {
                 });
                 if ( res ) {
                     hasDup = true;
-                    break;
+                }
+                if(this.isStepOnHold(step, true)) {
+                    holdStepValidationPassed = false;
                 }
             }
-            if ( hasDup ) {
+            if(!holdStepValidationPassed) {
+                this.warningMessage = this.getVariMessage("ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
+                this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
+                this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => angular.element("#selectCopyStepsGridForWo").modal('show'));
+            } else if ( hasDup ) {
                 this.messageDialogBoxService.show("STEP_EXIST_WORK_ORDER_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.doCopy(stepsToCopy);

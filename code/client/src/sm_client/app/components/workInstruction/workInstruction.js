@@ -24,6 +24,7 @@ import massUpdateRoute from './workInstructionModals/massUpdateRoute/massUpdateR
 import traceableConfiguration from "../traceableConfiguration/traceableConfiguration";
 import workOrderApproval from '../workInstruction/workOrderApproval/workOrderApproval';
 import workOrderStepRelation from './workOrderStepRelation/workOrderStepRelation';
+import stepOrderFindForm from "../common/stepOrderFindForm/stepOrderFindForm";
 
 let workInstruction = angular.module('app.workinstruction', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'workorderfindform', 'routecodefindform', 'partnumberfindform',
@@ -32,7 +33,8 @@ let workInstruction = angular.module('app.workinstruction', [
     massUpdateWorkOrder.name,
     massUpdateRoute.name,
     workOrderStepRelation.name,
-    workOrderApproval.name
+    workOrderApproval.name,
+    stepOrderFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -35,6 +35,10 @@ class WorkInstructionListController extends WorkInstructionController {
             self.routeListGridData = [];
         });
 
+        $scope.$on("UPDATE_WORK_ORDER_SELECTION", () => {
+            this.changeSelectedRow(this.woListGridContainer);
+        })
+
         $scope.$on( 'tip:logout', () => {
             $log.info( " tip:logout" );
             self.removeOrAddListeners( false );

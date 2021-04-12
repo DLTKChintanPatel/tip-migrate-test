@@ -16,7 +16,8 @@ let MassUpdateWorkOrderComponent = function () {
         scope: {
             lang: '=',
             fieldname: '=',
-            pagescope: '='
+            pagescope: '=',
+            handleUpdatedWorkOrdersInMassUpdate: "&"
         },
         bindToController: true
     };
