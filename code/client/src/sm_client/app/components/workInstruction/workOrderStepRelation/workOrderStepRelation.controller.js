@@ -1,4 +1,4 @@
-// LINT_TAG 9F77699BBF4123F80CC817032E633FAE419408A39B096FEB7FE102D8441A4795
+// LINT_TAG BE6C49DFF066F4E2A6FD31410FD382C2E96EBBFB1B8FFCFAA4D91330252687AF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -24,6 +24,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
         this.deletedStepRelationList = [];
+        this.domain.workInstructions.specificInstructionList = [];
         this.findFormLoaded = {};
         this.$compile = $compile;
 
