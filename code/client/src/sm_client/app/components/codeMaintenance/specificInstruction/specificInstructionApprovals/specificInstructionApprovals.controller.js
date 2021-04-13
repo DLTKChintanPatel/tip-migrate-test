@@ -1,4 +1,4 @@
-// LINT_TAG 5D39288E5C616DDF93ABE9841305B0A74C90051D11772249B76BA603F5C2CC4C
+// LINT_TAG 5E4150CC8322F8FC02F49D06DA739517BD1028A93CAA0FA3F2FA0B1D33FD0F42
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -47,22 +47,10 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
         }
     }
 
-    refreshParentData() {
-        let params = {
-            "specInstSn":   this.domain.currentSelectedSpecificInstructionRecord.specInstSn,
-            "planNumber":   this.domain.currentSelectedSpecificInstructionRecord.planNumber,
-            "planRevision": this.domain.currentSelectedSpecificInstructionRecord.planRevision,
-            "businessUnit": this.domain.currentSelectedSpecificInstructionRecord.businessUnit,
-        };
-        this.dataService.getSpecificInstructionBySn(params).then(result => result.data).then(data => {
-            if (data.message) {
-                console.log(data.message);
-            } else {
-                let inst = data.snSpecInstructions;
-                angular.merge(this.domain.currentSelectedSpecificInstructionRecord, inst);
-                this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
-            }
-        });
+    refreshSpecInstData(newSnSpecInst) {
+        angular.merge(this.domain.currentSelectedSpecificInstructionRecord, newSnSpecInst);
+        this.domain.originalSpecificInstructionData = newSnSpecInst;
+        this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
     }
 }
 
