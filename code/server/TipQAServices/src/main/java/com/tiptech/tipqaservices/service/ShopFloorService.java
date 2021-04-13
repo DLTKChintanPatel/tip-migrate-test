@@ -1,4 +1,4 @@
-// LINT_TAG 5139FBA0865946482FCEB81B700F87582C11B73B01232685413D95B41FAB431A
+// LINT_TAG 8D662597C25D1F2A48635A6AC326EC4CBEA04DAFC2E5A7D786026185C343F745
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6194,7 +6194,9 @@ public class ShopFloorService {
             filterSpecInstBySpecInstSn(workOrder.getPlanNumber(), workOrder.getPlanRevision(), resultList, instructions, buList);
         }
 
-        if (resultList.isEmpty() && request.getChangeEventNumber() > 0L && !isNullorEmpty(request.getWorkOrder())) {
+        if (resultList.isEmpty()
+                && !isNull(request.getChangeEventNumber()) && request.getChangeEventNumber() > 0L
+                && !isNullorEmpty(request.getWorkOrder())) {
             resultList = instructions.stream().filter(record -> request.getWorkOrder().equals(record.getWorkOrder())).collect(Collectors.toList());
         }
         if (resultList.isEmpty()) {
