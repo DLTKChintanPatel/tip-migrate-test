@@ -1,4 +1,4 @@
-// LINT_TAG AE80CFF3814D97FCDD1EF503469039EAF67459075A5B0DC0FE2E6A1D260FB229
+// LINT_TAG D72B28EC00C3739788FC8325DAC0C95E45BDDEAB4568A57938D11E4346746864
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -475,7 +475,7 @@ class CaClosureController extends CorrectiveActionController {
         if (this.caRecord && this.caLineItem) {
             this.findFormLoaded.infoDrillDown = true;
             this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+                this.viewInfoDrilldown( this.caLineItem.teamRecognizedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
             }, 0);
         }
     }
@@ -673,7 +673,7 @@ class CaClosureController extends CorrectiveActionController {
             self.scope.currentNumber++;
             // self.caLineItem = nextLine;
             self.caLineItem = self.getCALineItem( self.getLetterFromNumber( self.scope.currentNumber ) );
-            
+
             self.updateViews();
         } );
     }

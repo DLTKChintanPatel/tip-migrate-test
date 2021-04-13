@@ -323,7 +323,7 @@ class TransferController extends ComponentController {
             workFlowTab = angular.copy(window.localStorage.getItem("tabWorkFlow"));
             window.localStorage.removeItem('tabWorkFlow');
         }
-        if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || this.userData.moduleId != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
+        if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
             document.title = "TIPQA";
             this.$state.go('app.dashboard');
             return;

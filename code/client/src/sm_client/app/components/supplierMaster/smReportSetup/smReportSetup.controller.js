@@ -1,4 +1,4 @@
-// LINT_TAG 2947BE5DB0B66F64426761E9B078644858053795A934DB23BFEA91E44BE66B60
+// LINT_TAG 2B7B2D2CDD3125F21368C7FCC5B302FD148070D350EEA83447509E96F1AB6067
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -77,9 +77,15 @@ class SmReportSetupController extends SupplierMasterController {
             //         this.loadUILayout();
             //     });
         } else if (!this.isFromSupplierCategoryUIConfig) {
-            this.emptySiteInfo();
-            this.setDefaultValues();
-            this.updateOrCreate();
+            if (this.activateBySiteCode && !this.domain.currentSiteCode) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                this.performClickOk = this.navToAddressTab;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.emptySiteInfo();
+                this.setDefaultValues();
+                this.updateOrCreate();
+            }
         }
 
         $scope.$on('SUPPLIER_CHANGED', (event) => {
@@ -953,7 +959,7 @@ class SmReportSetupController extends SupplierMasterController {
 
     emptySiteInfo() {
         // reportsetupTab
-        this.smRecord.supplier = '';
+        this.smRecord.supplier = this.domain.getCurrentSupplierNumber();
         this.smRecord.siteCode = '';
         this.smRecord.businessUnit = '';
         this.smRecord.vqualLast = '';
@@ -1056,6 +1062,14 @@ class SmReportSetupController extends SupplierMasterController {
             this.smRecord.ratingAlertUser = rows[0].loginId;
             angular.element("#loginIdQuery").modal("hide");
             this.dataModified();
+        }
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        } else {
+            angular.element("#warningMess").modal('hide');
         }
     }
 

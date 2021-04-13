@@ -1,4 +1,4 @@
-// LINT_TAG 750C7EF3E3FC69FA9CBD55C4D48F1F80406777E2AB9D3F32310F6B5F5F38FA10
+// LINT_TAG 580C424ABCE9D927F6B2C205018742CFD1FC51C61048672E1A3B767CFA36B6D9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -427,6 +427,24 @@ class QueryBuilderController extends ComponentController {
                     return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
                 });
 
+                this.setup.fields.sort((a, b) => {
+                    let groupMessageA = this.getVariMessage(a.groupingKey);
+                    let displayMessageA = this.getVariMessage(a.displayKey);
+                    let groupMessageB = this.getVariMessage(b.groupingKey);
+                    let displayMessageB = this.getVariMessage(b.displayKey);
+                    if (groupMessageA < groupMessageB) {
+                        return -1;
+                    } else if (groupMessageA > groupMessageB) {
+                        return 1;
+                    } else if (displayMessageA < displayMessageB) {
+                        return -1;
+                    } else if (displayMessageA > displayMessageB) {
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                });
+
                 for ( let item of this.setup.fields ) {
                     if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
                         this.supplierField = item.id;
@@ -445,6 +463,18 @@ class QueryBuilderController extends ComponentController {
 
                 this.setup.quickFields = this.setup.quickFields.filter(item => {
                     return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.display != 'NC_MEMO');
+                });
+
+                this.setup.quickFields.sort((a, b) => {
+                    let displayMessageA = this.getVariMessage(a.displayKey);
+                    let displayMessageB = this.getVariMessage(b.displayKey);
+                    if (displayMessageA < displayMessageB) {
+                        return -1;
+                    } else if (displayMessageA > displayMessageB) {
+                        return 1;
+                    } else {
+                        return 0;
+                    }
                 });
 
                 this.firstQuick = null;
@@ -1912,6 +1942,7 @@ class QueryBuilderController extends ComponentController {
     caCodeFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
+
         qbc.findFormLoad.caCode = true;
         qbc.$timeout( () => {
             angular.element( '#caCodeQuery' ).modal( 'show' );
