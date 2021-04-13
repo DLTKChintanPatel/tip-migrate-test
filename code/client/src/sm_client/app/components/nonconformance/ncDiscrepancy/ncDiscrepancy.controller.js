@@ -446,7 +446,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     dataModified () {
-        if ( this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
+        if ( this.ncRecord && this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
             this.domain.isNcUpdating = true;
             //Lock the record
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
