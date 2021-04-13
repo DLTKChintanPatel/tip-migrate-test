@@ -1,4 +1,4 @@
-// LINT_TAG CBEF0ACDBD4C1A732F1DDE667450EBD347B08E595F45E35BC113E81AA2F9205F
+// LINT_TAG D8F894B0A967B36E8734F6530C2070C80934527E86B47F66D4F773DBD96311B3
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -395,10 +395,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
 
         // Remove invalid dotted border space holder
-        while (saveHtml.includes('<span style="padding-top:12px" class="tipqaui-dotted-border')) {
+        while (saveHtml.includes('<span style="padding-top:12px"')) {
             //only a single span with the custom element id will be saved in db
             // all other html elements need to be cleared before saving, they will be added on runtime while rendering the instructon
-            let startIdx = saveHtml.indexOf('<span style="padding-top:12px" class="tipqaui-dotted-border');
+            let startIdx = saveHtml.indexOf('<span style="padding-top:12px"');
             //closing tags of tipquai
             let closingString = "</tipqaui></span></span></span></span>";
             let endIdx = saveHtml.substring(startIdx).indexOf(closingString);
