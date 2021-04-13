@@ -1,4 +1,4 @@
-// LINT_TAG FEA43059F4EA103EAB2FC95A02A9B48630DC0CAB9013A613D196CB198245E505
+// LINT_TAG 6518A9316D1CB910C66148DF8323DFB5AC8797AFAFB32B2F5754CD3E0FDAEC77
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -540,7 +540,7 @@ class SupplierMasterController extends ComponentController {
         if (!this.isNullOrEmpty(smRecord) && !this.isNullOrEmpty(smRecord.supplier) && elementIdList.length > 0) {
             let params = {
                 "elementIdList": elementIdList,
-                "vnumber":       smRecord.supplier + '|' + smRecord.siteCode,
+                "vnumber":       smRecord.supplier + '|' + (smRecord.siteCode ? smRecord.siteCode : ""),
                 // "siteCode":      smRecord.siteCode,
                 "screenName":    this.name,
                 "businessUnit":  smRecord.businessUnit
@@ -569,10 +569,8 @@ class SupplierMasterController extends ComponentController {
                             case 'input':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
-                                break;
                             case 'checkbox':
-                                data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -671,10 +669,12 @@ class SupplierMasterController extends ComponentController {
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch ( this.lookUpUIElementById[key].elementType ) {
                         case 'input':
-                        case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
                             data.textValue = this.customElementData[key];
+                            break;
+                        case 'checkbox':
+                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':

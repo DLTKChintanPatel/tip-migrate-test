@@ -1418,7 +1418,7 @@ class SmGeneralController extends SupplierMasterController {
 
         if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && this.domain.currentSupplier) {
             this.smRecord.mrp_Status = this.domain.currentSupplier.mrp_Status;
-            this.smRecord.supplierStatus = this.domain.currentSupplier.supplierStatus;
+            this.smRecord.supplierStatus = this.domain.currentSupplier.supplierStatus || "U";
         } else {
             this.smRecord.mrp_Status = data.data.vstatus;
             this.smRecord.supplierStatus = data.data.supplierStatus;
