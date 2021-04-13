@@ -1,4 +1,4 @@
-// LINT_TAG 1FB883BF53B92C7CE123A727C536DFFB01D2520AA7E0C57749ADA630370AC034
+// LINT_TAG 92E92112D8EA0C777036C9957CBA57BEDBD88474E9F01737193D5E163EAC9479
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2442,7 +2442,6 @@ public class ShopFloorDAO extends BaseDAO {
             
         List<String> pnList = new ArrayList<>();
             pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
-            pnList.add("N/A");
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
