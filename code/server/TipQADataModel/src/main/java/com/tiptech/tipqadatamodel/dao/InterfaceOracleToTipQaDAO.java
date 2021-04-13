@@ -4498,7 +4498,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " LOCATION_DESCRIPTION, " +
                 " LOCATION_ID from  TIPQA_LOCATION_CODE_V ");
         sql.append(" where (LOCATION_ID IN :LOCATION_IDS) ");
-        sql.append(" INVENTORY_ORGANIZATION_ID IN :INVENTORY_ORGS")
+        sql.append(" INVENTORY_ORGANIZATION_ID IN :INVENTORY_ORGS");
         sql.append(" ORDER BY (LAST_UPDATE_DATE DESC) ");
 
         Session session = sessionFactoryORA.openSession();
