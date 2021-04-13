@@ -78,15 +78,7 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -4495,6 +4487,35 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  query.list();
     }
 
+    private List<Object[]> getHostLocationCodeByID(SessionFactory sessionFactoryORA,
+                                                   long lineShipToLocationId,
+                                                   long headerShipToLocationID,
+                                                   List<String> orgIds) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select LAST_UPDATE_DATE, " +
+                " INVENTORY_ORGANIZATION_ID, " +
+                " LOCATION_CODE, " +
+                " LOCATION_DESCRIPTION, " +
+                " LOCATION_ID from  TIPQA_LOCATION_CODE_V ");
+        sql.append(" where (LOCATION_ID IN :LOCATION_IDS) ");
+        sql.append(" INVENTORY_ORGANIZATION_ID IN :INVENTORY_ORGS");
+        sql.append(" ORDER BY (LAST_UPDATE_DATE DESC) ");
+
+        Session session = sessionFactoryORA.openSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("INVENTORY_ORGS", orgIds);
+        Set<Long> locationIds = new HashSet<>(2);
+        if(lineShipToLocationId > 0) {
+            locationIds.add(lineShipToLocationId);
+        }
+        if(headerShipToLocationID > 0) {
+            locationIds.add(headerShipToLocationID);
+        }
+        query.setParameterList("LOCATION_IDS", locationIds);
+
+        return  query.list();
+    }
+
     private Boolean processSubAgentShipmentLocation(AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
                                                     OracleToQAOptions agentOptions, long logId) throws Exception {
         Boolean response = false;
@@ -4736,6 +4757,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             stgLocationCodes = stgLocationCodesDAO.getLocationById(headerShipToLocationId.longValue(), agentInfo.getBusinessUnit());
                             if(!isNull(stgLocationCodes)) {
                                 location = stgLocationCodes.getLocationCode();
+                            } else {
+                                List<Object[]> locationCodesByIdList = getHostLocationCodeByID(
+                                        sessionFactoryORA, lineShipToLocationId.longValue(), headerShipToLocationId.longValue(), orgIds);
+                                if(locationCodesByIdList != null && locationCodesByIdList.size() > 0) {
+                                    Object[] LocationCodeRecord = locationCodesByIdList.get(0);
+                                    location = LocationCodeRecord[2] != null ? (String)LocationCodeRecord[2] : null;
+                                }
                             }
                         } else{
                             location = stgLocationCodes.getLocationCode();
