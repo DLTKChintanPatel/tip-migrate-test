@@ -285,7 +285,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     dataModified () {
-        if ( this.ncRecord.ncsn && !this.dataLoading ) {
+        if ( this.ncRecord && this.ncRecord.ncsn && !this.dataLoading ) {
             this.domain.isNcUpdating = true;
             //Lock the record
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
@@ -824,7 +824,9 @@ class ncClosureController extends NonconformanceController {
     }
 
     clickLast () {
-        this.setActiveRecord( this.ncData.nclinesCls.length - 1 );
+        if(this.ncData && this.ncData.nclinesCls) {
+            this.setActiveRecord( this.ncData.nclinesCls.length - 1 );
+        }
     }
 
     clickCancel () {

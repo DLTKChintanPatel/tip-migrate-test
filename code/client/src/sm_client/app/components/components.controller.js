@@ -2430,13 +2430,15 @@ class ComponentController {
         };
         let shortLetters = [];
         let longLetters = [];
-        objects.forEach(item => {
-            if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
-                longLetters.push(item);
-            } else {
-                shortLetters.push(item);
-            }
-        });
+        if(objects) {
+            objects.forEach(item => {
+                if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
+                    longLetters.push(item);
+                } else {
+                    shortLetters.push(item);
+                }
+            });
+        }
         shortLetters.sort(compareLetterLines);
         longLetters.sort(compareLetterLines);
         return shortLetters.concat(longLetters);
