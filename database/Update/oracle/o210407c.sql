@@ -13,6 +13,8 @@ DECLARE
     res NUMBER;
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
+    already_not_null EXCEPTION;
+    PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
     filename := 'o210407c';
     res := update_begin_step(filename, '10.0.0.16');
@@ -84,11 +86,19 @@ BEGIN
 
             -- Table Name : STG_BOM_UPPER changes ---
 
-            execute immediate
-            'ALTER TABLE STG_BOM_UPPER MODIFY UL_PART_REV VARCHAR2(20 char) NOT NULL';
+            begin
+                execute immediate 'ALTER TABLE STG_BOM_UPPER MODIFY UL_PART_REV VARCHAR2(20 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
-            execute immediate
-            'ALTER TABLE STG_BOM_UPPER MODIFY WORK_ORDER VARCHAR2(50 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_BOM_UPPER MODIFY WORK_ORDER VARCHAR2(50 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
             -- Table Name : G_CLAUSE_CODE changes ---
 
@@ -171,8 +181,12 @@ BEGIN
              execute immediate
             'DROP INDEX RI_PO_LINE_ITEM004';
 
-             execute immediate
-            'ALTER TABLE RI_PO_LINE_ITEM MODIFY PO_LINE_STATUS VARCHAR2(1 CHAR) NOT NULL';
+             begin
+             execute immediate 'ALTER TABLE RI_PO_LINE_ITEM MODIFY PO_LINE_STATUS VARCHAR2(1 CHAR) NOT NULL';
+             exception
+               when already_not_null then
+                NULL;
+	         end;
 
              execute immediate
              'CREATE INDEX RI_PO_LINE_ITEM002 ON RI_PO_LINE_ITEM (PO_LINE_STATUS,INSP_REQUIRED,BUSINESS_UNIT)';
@@ -190,14 +204,25 @@ BEGIN
             execute immediate
              'DROP INDEX SR_RECEIVER002';
 
-            execute immediate
-            'ALTER TABLE SR_RECEIVER MODIFY RECEIVER_NUM VARCHAR2(50 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE SR_RECEIVER MODIFY RECEIVER_NUM VARCHAR2(50 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
             execute immediate
             'CREATE INDEX SR_RECEIVER002 ON SR_RECEIVER (RECEIVER_NUM)';
 
             execute immediate
-            'ALTER TABLE SR_RECEIVER MODIFY SHIPMENT_NUM NUMBER(10,0) NOT NULL';
+            'UPDATE SR_RECEIVER SET SHIPMENT_NUM = 1 WHERE SHIPMENT_NUM IS NULL';
+
+            begin
+            execute immediate 'ALTER TABLE SR_RECEIVER MODIFY SHIPMENT_NUM NUMBER(10,0) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
             -- Table Name : G_PROJECT changes ---
             execute immediate
@@ -226,19 +251,18 @@ BEGIN
 
 
             -- Table Name : STG_SN_TRANSACTIONS changes ---
-
-             execute immediate
-            'ALTER TABLE STG_SN_TRANSACTIONS MODIFY SUBINVENTORY VARCHAR2(20 char) NOT NULL';
-
-
+            begin
+            execute immediate 'ALTER TABLE STG_SN_TRANSACTIONS MODIFY SUBINVENTORY VARCHAR2(20 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
             -- Table Name : G_VENDOR changes ---
-
             execute immediate
             'ALTER TABLE G_VENDOR MODIFY R_STATUS VARCHAR2(1 CHAR) DEFAULT ''A''';
 
             execute immediate
             'ALTER TABLE G_VENDOR MODIFY SUBTIER_TYPE VARCHAR2(1 CHAR) DEFAULT ''P''';
-
 
             -- Table Name : G_VENDOR_SITES changes ---
 
@@ -253,7 +277,7 @@ BEGIN
              execute immediate
             'ALTER TABLE G_WORK_ORDERS MODIFY R_STATUS VARCHAR2(1 CHAR) DEFAULT ''A''';
 
-             execute immediate
+            execute immediate
             'ALTER TABLE G_WORK_ORDERS MODIFY SUBTIER_TYPE VARCHAR2(1 CHAR) DEFAULT ''P''';
 
              execute immediate
@@ -264,22 +288,41 @@ BEGIN
 
             -- Table Name : STG_WORK_ORDER_CUSTOMER changes ---
 
-            execute immediate
-            'ALTER TABLE STG_WORK_ORDER_CUSTOMER MODIFY WORK_ORDER VARCHAR2(240 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_WORK_ORDER_CUSTOMER MODIFY WORK_ORDER VARCHAR2(240 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
             -- Table Name : STG_WORK_ORDER_OPERATION_STEPS changes ---
 
             execute immediate
             'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER NUMBER(10,0) NOT NULL';
 
-            execute immediate
-            'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_CODE VARCHAR2(15 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_CODE VARCHAR2(15 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
-             execute immediate
-            'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_STATUS VARCHAR2(10 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_STATUS VARCHAR2(10 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
             execute immediate
-            'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER_SUB NUMBER(10,0) NOT NULL';
+            'UPDATE STG_WORK_ORDER_OPERATION_STEPS SET STEP_ORDER_SUB = 0 WHERE STEP_ORDER_SUB IS NULL';
+
+            begin
+            execute immediate 'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER_SUB NUMBER(10,0) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
             -- Table Name : G_WORK_ORDER_OPERATION_STEPS changes ----
 
@@ -386,7 +429,7 @@ BEGIN
             'ALTER TABLE RI_CRITERIA MODIFY PERIODIC_INSP VARCHAR2(1 CHAR) DEFAULT ''F''';
 
             execute immediate
-            'ALTER TABLE RI_CRITERIA MODIFY PERCENT_QTY NUMBER(10,0) DEFAULT ''100'';
+            'ALTER TABLE RI_CRITERIA MODIFY PERCENT_QTY NUMBER(10,0) DEFAULT ''100''';
 
              execute immediate
             'ALTER TABLE RI_CRITERIA MODIFY APPLIES_TO_CERTIFY VARCHAR2(1 CHAR) DEFAULT ''F''';
@@ -427,4 +470,5 @@ BEGIN
     End If;
 END;
 /
+
 Exit;
