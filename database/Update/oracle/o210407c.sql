@@ -296,9 +296,12 @@ BEGIN
 	        end;
 
             -- Table Name : STG_WORK_ORDER_OPERATION_STEPS changes ---
-
-            execute immediate
-            'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER NUMBER(10,0) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER NUMBER(10,0) NOT NULL';
+             exception
+                when already_not_null then
+                NULL;
+	        end;
 
             begin
             execute immediate 'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_CODE VARCHAR2(15 char) NOT NULL';
@@ -351,14 +354,26 @@ BEGIN
 
             -- Table Name : STG_SPECIFIC_CRITERIA changes ---
 
-            execute immediate
-            'ALTER TABLE STG_SPECIFIC_CRITERIA MODIFY OPERATION_CODE VARCHAR2(15 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_SPECIFIC_CRITERIA MODIFY OPERATION_CODE VARCHAR2(15 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
-            execute immediate
-            'ALTER TABLE STG_SPECIFIC_CRITERIA MODIFY PRELOAD_QTY_TYPE VARCHAR2(1 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_SPECIFIC_CRITERIA MODIFY PRELOAD_QTY_TYPE VARCHAR2(1 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
-            execute immediate
-            'ALTER TABLE STG_SPECIFIC_CRITERIA MODIFY PROCESS_CODE VARCHAR2(20 char) NOT NULL';
+            begin
+            execute immediate 'ALTER TABLE STG_SPECIFIC_CRITERIA MODIFY PROCESS_CODE VARCHAR2(20 char) NOT NULL';
+            exception
+                when already_not_null then
+                NULL;
+	        end;
 
             -- Table Name : IP_CRITERIA changes ---
 
@@ -407,8 +422,12 @@ BEGIN
              execute immediate
             'ALTER TABLE IP_CRITERIA MODIFY PRVNT_IF_PRIOR_CRIT_INCMP VARCHAR2(1 CHAR) DEFAULT ''F''';
 
-             execute immediate
-            'ALTER TABLE IP_CRITERIA MODIFY CRIT_CODE VARCHAR2(20 char) NOT NULL';
+             begin
+             execute immediate 'ALTER TABLE IP_CRITERIA MODIFY CRIT_CODE VARCHAR2(20 char) NOT NULL';
+             exception
+                when already_not_null then
+                NULL;
+             end;
 
 
             -- Table Name : RI_CRITERIA changes ---
