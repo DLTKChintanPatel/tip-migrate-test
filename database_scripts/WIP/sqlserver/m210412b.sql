@@ -27,6 +27,8 @@ Begin
 	-- ----------------------------------------------------------------------	
 
 
+    -- Delete SQL only for MSSQL script, since it was mistakenly added only in MSSQL database but not in Oracle --
+
     DELETE FROM Q_FIELD WHERE ID = 1041;
 
     DELETE FROM Q_TYPE_FIELDS WHERE ID = 1041;
