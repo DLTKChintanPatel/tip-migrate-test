@@ -1,4 +1,4 @@
-// LINT_TAG F9A0D7468D90F8C151CFD1CB46299C8C7B5C7246D1C9F13DB8978A3279C6D85A
+// LINT_TAG F19721FECDF92471B98B95E0F93CBD37F7EEB9D7F84C261BD615268EF8A131E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13077,6 +13077,8 @@ class ShopFloorExecutionController extends ComponentController {
                     subElement.isReadOnly = element.isReadOnly;
                 });
             }
+        } else if (element.elementType == 'attachmentbarWithTextarea') {
+            element.attachmentSettings.isViewOnly = element.isReadOnlyOrig || batchViewOnly;
         }
     }
 
@@ -13637,9 +13639,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setFocusToBarcodeInput(id) {
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#' + id).focus();
-        }, 50);
+        }, 100);
     }
 
     assetUsageModalClickOk() {

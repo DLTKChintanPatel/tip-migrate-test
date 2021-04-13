@@ -1,4 +1,4 @@
-// LINT_TAG 258BCEF07E1795D211B45F99C315FB9083B91E9A3B7229285B4331F3E23BB471
+// LINT_TAG 834F5EB60D1B4FAC39856CE0ECA330537D6F3C91BBDCFA9D20CC618BB60A3C27
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -271,6 +271,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 } else {
                     element.isReadOnly = false;
                 }
+                element.isViewOnlyUser = this.domain.sfeViewOnly || this.recordIsViewOnly;
                 element.isVisible = true;
                 element.canDelete = false;
                 element.startStampClickEventName = 'stampClickEvent';
