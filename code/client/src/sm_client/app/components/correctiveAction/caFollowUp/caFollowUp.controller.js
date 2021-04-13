@@ -1,4 +1,4 @@
-// LINT_TAG 52693BF658AE1FD23A410C67676C4820A28D0552F4C4D109288977B702A4BDE
+// LINT_TAG 2B1215EADDA3BC6F0678D767B48F5E0073DEBD451F48EC645B6C7A1393FEBD3A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -23,6 +23,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.canEditThisStatus = false;
         this.savedDataWarningMsgs = [];
         this.userAcceptedClientWarnings = false;
+        this.caFlwUpPrevStatus = [ "NEW", "WCA", "WA" ];
 
         this.domain.sName = $state.current.name;
 
@@ -709,7 +710,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.setElementState( "caEffectQty", "F", "O", "F", this.caType.editQtyEffOnFlwTab );
             this.setElementState( "caEffectUnit", "F", "O", "F", this.caType.editUnitEffOnFlwTab );
             this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
-            this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
+            this.setElementState( "followupText", this.shouldDisableStandardTextButton() ? "T" : "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
             setTimeout(() =>{
                 $('#followupText').attr('contenteditable', !this.lookUpUIElementById["followupText"].isReadOnly);
             });
@@ -984,7 +985,7 @@ class CaFollowUpController extends CorrectiveActionController {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+                    (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WFL" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;
@@ -1624,8 +1625,13 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     shouldDisableStandardTextButton() {
-        return !this.caRecord || !(this.caRecord.caStatus == 'NEW'
-            || this.caRecord.caStatus == 'WCA' || this.caType.editFlwCommOnFlwTab == "T");
+        return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus)
+            || !(this.caRecord.caStatus == "WFL" || (this.caType.editFlwCommOnFlwTab == "T" && this.canEditWithoutReverse));
+    }
+
+    isCaStatusInWflPrevStatus(caStatus) {
+        let searchedStatus = this.caFlwUpPrevStatus.find(status => status == caStatus);
+        return searchedStatus ? true : false;
     }
 }
 

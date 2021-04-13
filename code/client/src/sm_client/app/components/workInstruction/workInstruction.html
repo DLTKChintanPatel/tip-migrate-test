@@ -95,7 +95,7 @@
                     </button>
                     <button class="btn btn-primary" ng-disabled="vm.changeReportEnabled()" ng-click="vm.changeReport()"
                         ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
-                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.changeEvent()">
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')">
                         {{vm.vari[0].CHANGE_REPORT}}
                     </button>
                     <!-- <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
@@ -116,6 +116,24 @@
                         <div>
                             <input type="text" validate-number class="form-control input" id="changeEventNum"  ng-disabled="true" ng-model="vm.domain.workInstructions.header.changeEventNum" />
                         </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOLD_STEP}}">{{vm.vari[0].HOLD_STEP}}</legend>
+                            <div class="row">
+                                <div class="col-sm-6 has-feedback">
+                                    <label >{{vm.vari[0].STEP_ORDER}}</label>
+                                    <input type="text" validate-number class="form-control input" id="holdStepOrder" ng-disabled="true" ng-model="vm.domain.workInstructions.header.holdStepOrder"/>
+                                    <span class="form-control-feedback" ng-if="vm.isHoldStepEditable()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" ng-click="vm.openStepOrderFindForm()">
+                                        <i class="fa fa-ellipsis-v" />
+                                    </span>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                                    <input type="text" validate-number class="form-control input" id="holdStepOrderSub" ng-disabled="true" ng-model="vm.domain.workInstructions.header.holdStepOrderSub"/>
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
                 <div class="row" style="margin-left: 5px;">
@@ -332,6 +350,7 @@
 <tipworkorderfindform lang="vm.vari[0]" pageScope="vm"></tipworkorderfindform>
 <tiproutecodefindform lang="vm.vari[0]" pageScope="vm"></tiproutecodefindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<sfeworkinstructionmassupdateworkorder lang="vm.vari[0]" pagescope="vm"></sfeworkinstructionmassupdateworkorder>
+<sfeworkinstructionmassupdateworkorder lang="vm.vari[0]" pagescope="vm" handle-updated-work-orders-in-mass-update="vm.handleUpdatedWorkOrders(updatedWorkOrderList)"></sfeworkinstructionmassupdateworkorder>
 <sfeworkinstructionmassupdateroutecode lang="vm.vari[0]" pagescope="vm"></sfeworkinstructionmassupdateroutecode>
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipsteporderfindform lang="vm.vari[0]" pagescope="vm"></tipsteporderfindform>

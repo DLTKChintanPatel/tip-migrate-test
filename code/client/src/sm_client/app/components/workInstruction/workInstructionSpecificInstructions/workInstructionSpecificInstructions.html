@@ -26,7 +26,8 @@
                  || (vm.domain.workInstructions.selectedWo && (vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && vm.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED')) 
                  || (vm.domain.workInstructions.specificInstructionsHeader && (vm.domain.workInstructions.specificInstructionsHeader.workOrder && vm.domain.workInstructions.specificInstructionsHeader.workOrder != 'N/A' && vm.domain.workInstructions.queryType != 'routing'))
                  || (vm.domain.workInstructions.queryType == 'routing' && vm.domain.workInstructions.selectedRouting && vm.domain.workInstructions.selectedRouting.planNumber !== 0)
-                 || vm.hasChangeEventParent()" 
+                 || vm.hasChangeEventParent()
+                 || !vm.isEditableBasedOnHoldStep()" 
                  ng-click="vm.createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>

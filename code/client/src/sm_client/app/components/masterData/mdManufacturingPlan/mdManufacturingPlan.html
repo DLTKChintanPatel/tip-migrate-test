@@ -200,8 +200,20 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
+                                <input type="checkbox" ng-model="vm.printPlanHeader"/>
+                                <label>{{vm.vari[0].PLAN_HEADER}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <input type="checkbox" ng-model="vm.printSumPlanApprovals"/>
+                                <label>{{vm.vari[0].SUMMARY_PLAN_APPROVALS}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-model="vm.printPlanApprovals"/>
-                                <label>{{vm.vari[0].PLAN_APPROVALS}}</label>
+                                <label>{{vm.vari[0].PLAN_APPROVALS_DETAIL}}</label>
                             </div>
                         </div>
                         <div class="row">

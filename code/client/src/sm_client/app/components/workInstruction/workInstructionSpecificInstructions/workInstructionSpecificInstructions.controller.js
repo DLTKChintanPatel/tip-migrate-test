@@ -1,4 +1,4 @@
-// LINT_TAG C337AA250474A4EE2C738CEBD063B1599F477B424E9E91432AC9A74D2F2DC410
+// LINT_TAG D8F894B0A967B36E8734F6530C2070C80934527E86B47F66D4F773DBD96311B3
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -242,7 +242,12 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && (this.domain.workInstructions.selectedOperationStep && ((this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' || this.domain.workInstructions.selectedOperationStep.operationStatus == 'A') && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
-        this.domain.workInstructions.selectedRouting.planNumber === 0);
+        this.domain.workInstructions.selectedRouting.planNumber === 0)
+        && this.isEditableBasedOnHoldStep();
+    }
+
+    isEditableBasedOnHoldStep () {
+        return this.domain.workInstructions.queryType == 'routing' || (this.domain.workInstructions && !super.isOperationStepOnHold(this.domain.workInstructions.selectedOperationStep));
     }
 
     concatenateAllSpecificInstructions() {
@@ -390,10 +395,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
 
         // Remove invalid dotted border space holder
-        while (saveHtml.includes('<span style="padding-top:12px" class="tipqaui-dotted-border')) {
+        while (saveHtml.includes('<span style="padding-top:12px"')) {
             //only a single span with the custom element id will be saved in db
             // all other html elements need to be cleared before saving, they will be added on runtime while rendering the instructon
-            let startIdx = saveHtml.indexOf('<span style="padding-top:12px" class="tipqaui-dotted-border');
+            let startIdx = saveHtml.indexOf('<span style="padding-top:12px"');
             //closing tags of tipquai
             let closingString = "</tipqaui></span></span></span></span>";
             let endIdx = saveHtml.substring(startIdx).indexOf(closingString);

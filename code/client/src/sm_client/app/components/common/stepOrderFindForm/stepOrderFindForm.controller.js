@@ -1,4 +1,4 @@
-// LINT_TAG 1DDABBB96625A461FB70A4716453719E4852B53E3E9D48C2D8C49B6B859F799B
+// LINT_TAG 313E59C53A9433CFC2166406A901C0EDC3EC21B1FCC270238B8D88F29BBF7150
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -44,12 +44,13 @@ class StepOrderFindFormController {
         return false;
     }
 
-    findStepOrder(workOrder, operationCode, apliesToFilter) {
+    findStepOrder(workOrder, operationCode, apliesToFilter, { fromWorkOrderHoldStep }) {
         this.stepOrderListGridData = [];
         let params = {
-            "workOrder":     workOrder,
-            "operationCode": operationCode,
-            "businessUnit":  this.userData.businessUnit,
+            "workOrder":             workOrder,
+            "operationCode":         operationCode,
+            "businessUnit":          this.userData.businessUnit,
+            "fromWorkOrderHoldStep": fromWorkOrderHoldStep,
             ...apliesToFilter
         };
 
@@ -61,6 +62,7 @@ class StepOrderFindFormController {
                 if (data.data.operationCodeList.length > 0) {
                     angular.element('#stepOrderQuery').modal('show');
                     this.stepOrderListGridData = data.data.operationCodeList;
+                    this.stepOrderRowData = this.stepOrderListGridData.find(row => row.stepOrder == data.data.workOrderHoldStepOrder && row.stepOrderSub == data.data.workOrderHoldStepOrderSub);
                 } else {
                     this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP;
                     angular.element('#stepOrderWarning').modal('show');
@@ -89,9 +91,11 @@ class StepOrderFindFormController {
             }
             var dataGrid = getGridInstance(this.stepOrderListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            if (keys.length == 0 && !this.stepOrderRowData) {
                 e.component.selectRowsByIndexes(0);
                 this.stepOrderRowData = e.component.getSelectedRowsData(0)[0];
+            } else {
+                dataGrid.selectRows(this.stepOrderRowData, false);
             }
         };
         gridConfig['onRowClick'] = (e) => {
@@ -157,10 +161,14 @@ class StepOrderFindFormController {
     }
 }
 
-export function openStepOrderFindForm(pageScope, workOrder, operationCode, apliesToFilter) {
+export function openStepOrderFindForm(pageScope, workOrder, operationCode, apliesToFilter, additionalParams = {
+    "multipleSelection":     false,
+    "fromWorkOrderHoldStep": false,
+}) {
     parentScope = pageScope;
     if (workOrder) {
-        self.findStepOrder(workOrder, operationCode, apliesToFilter);
+        self.multipleSelect = additionalParams.multipleSelection;
+        self.findStepOrder(workOrder, operationCode, apliesToFilter, additionalParams);
     } else {
         self.warningMessage = self.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
         angular.element('#stepOrderWarning').modal('show');

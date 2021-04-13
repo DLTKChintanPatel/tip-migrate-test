@@ -1,4 +1,4 @@
-// LINT_TAG 9B1F6F89CEAD373D5D10342C0CA8ADB46FB39FAF61F4EDFC21BE38191371E777
+// LINT_TAG EB288C1024B8895AE5C115035874120E8C71F03A1DFC1A134430060FB59FBBC5
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -332,7 +332,9 @@ class ChListController extends ComplaintHandlingController {
 
                 var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && lastSelectedRow == null) {
+
+                let index = keys.length > 0 ? this.domain.getChList().findIndex(row => row.chnumber == keys[0].chnumber) : -1;
+                if (index == -1 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     self.chRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.chRowData);

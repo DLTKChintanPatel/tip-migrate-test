@@ -1,4 +1,4 @@
-// LINT_TAG 36DA652EB33FA561B42E34C4975772E17442E6B427C2A9CA482F414D53851AB0
+// LINT_TAG 1FF108B7C226F0923F8ED81A09D8B81640A38D23ABD3D3AEA9BAE30C1DAA83EC
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -551,6 +551,8 @@ class MdManufacturingPlanController extends masterDataController {
             'printRoutingDetail':     this.printRoutingDetail,
             'printSumRoutingList':    this.printSumRoutingList,
             'printPlanApprovals':     this.printPlanApprovals,
+            "printPlanHeader":        this.printPlanHeader,
+            "printSumPlanApprovals":  this.printSumPlanApprovals,
             'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null
 
         };
@@ -585,6 +587,8 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.mfgPlanReportOpStepGridCanEdit = true;
         this.defaultSelectAll = true;
         this.domain.selectedRouteOpSteps = this.domain.mfgPlanReportOpStepGridData;
+        this.printPlanHeader = true;
+        this.printSumPlanApprovals = true;
     }
 
     refreshDataGridAndSelectAll() {

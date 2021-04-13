@@ -1,4 +1,4 @@
-// LINT_TAG 1DA2A40876A16AE40045862E5996FD470026D3A8A1BAF7B5FF7352122C6037BB
+// LINT_TAG F16D9D59480229D419DD29EB96BA6FC5FFD6C83BD972365951E788F7202B1140
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -318,7 +318,7 @@ class GaApprovalsController extends ComponentController {
     reload (data) {
         this.loadGAApprovalsGrid();
         if (this.parentVm.refreshWorkOrder) {
-            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
         }
         if (this.parentVm.refreshParentData) {
             this.parentVm.refreshParentData();
@@ -513,7 +513,7 @@ class GaApprovalsController extends ComponentController {
                         });
                         if (approved) {
                             if (this.parentVm.refreshWorkOrder) {
-                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
                             }
                             if (this.parentVm.refreshParentData) {
                                 this.parentVm.refreshParentData();

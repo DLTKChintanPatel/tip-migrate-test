@@ -325,7 +325,7 @@
             </div>
             <div class="modal-body">
                 <select ng-model="vm.newChartId" class="form-control chart-type-select"
-                    ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable | orderBy: 'chartName' "></select>
+                    ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable"></select>
                 <!-- <form class="form-horizontal offset-top">
             <div class="form-group">
                 <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>

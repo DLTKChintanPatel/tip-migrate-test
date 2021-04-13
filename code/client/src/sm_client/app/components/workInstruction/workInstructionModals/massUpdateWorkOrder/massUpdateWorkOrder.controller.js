@@ -1,4 +1,4 @@
-// LINT_TAG ACC461735AB93CB71D657ABDAAA6C2F88B1279BB8ED7EBAC39B87535BAFA347F
+// LINT_TAG 81166CEBF6262F429831CF3CBEC6CDAFE06EF20B6EB97FF7CDF808593F0E19E3
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -117,12 +117,16 @@ class MassUpdateWorkOrderController {
         this.mtsnToHtmlMap = {};
         this.specificInstructionText = "";
         this.instructionToUpdate = "";
-        if (this.specificInstruction) {
+        if (!this.objectIsEmpty(this.specificInstruction)) {
             this.workOrder = this.specificInstruction.workOrder;
             this.getSpecificInstructions(this.specificInstruction, true);
         }
         this.loadWorkOrder();
         this.setAttachment(0, this.userData.businessUnit);
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
     }
 
     getWorkOrderGridConfig() {
@@ -607,6 +611,11 @@ class MassUpdateWorkOrderController {
                         row.selected = false;
                     });
                     this.applyOnce = true;
+                    if (this.handleUpdatedWorkOrdersInMassUpdate) {
+                        this.handleUpdatedWorkOrdersInMassUpdate({
+                            "updatedWorkOrderList": data.updatedWorkOrderList
+                        });
+                    }
                     if (this.changeEventMassUpdateData) {
                         angular.element('#massUpdateWorkOrderWorkInstruction').modal('hide');
                     }

@@ -330,7 +330,10 @@ class AppController extends ComponentController {
                 
                 angular.element('#successUpdate').modal('hide');
                 angular.element('#changePassword').modal('hide');
-                angular.element('#changePassword').modal('show');
+                
+                if(this.dataService.getUser() && this.dataService.getUser().getUserData() && (!this.dataService.getUser().getUserData().samlUser || this.dataService.getUser().getUserData().samlUser != true)) {
+                    angular.element('#changePassword').modal('show');
+                }
          }
 
 

@@ -1,5 +1,5 @@
 
-// LINT_TAG B54019DD9A2A98909B8FFBC4F89DE538AE58EE6047D6978A2CE58DC4C5D269AF
+// LINT_TAG F54CFA77B692823174CB3D09A806865D67CCFB2D8A45DABCD027F083ADFE6947
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9818,6 +9818,10 @@ class DataService {
 
     downloadTravellerReport(params) {
         return this.doPut("workOrderTravelerReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateWorkOrderHoldStep(params) {
+        return this.doPut('wo/updateWorkOrderHoldStep', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 25FFCB13CA5FBD2CF2452831F99E4ACBAB9A0D94763185DAF18540696E74C1DD
+// LINT_TAG C21B44F4F67DF7EEB4A5573220C4DCB3C57887053A4E27E1FBD68421ADC69520
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
@@ -64,6 +64,8 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.riPriorityByPartNumberGridContainer);
 
+            self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
+
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -83,8 +85,6 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()
@@ -123,7 +123,7 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
 
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
-                self.scrollToSelectedListRow(e.component, self.domain.currentRecordIndex);
+                self.scrollToSelectedListRow(e.component, self.domain.originalGridDataResults.indexOf(e.selectedRowsData[0]));
             }
         };
 

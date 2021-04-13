@@ -82,7 +82,7 @@
                         <label>
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
                                 ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION, 'Only_Send_Receiving_Disposition_Transactions_For_Completed_Inspection', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:6')" />
+                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION, 'Only_Send_Receiving', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:6')" />
                             {{vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION}}
                         </label>
                     </div>
@@ -115,7 +115,7 @@
                             {{vm.vari[0].MRP_DISPOSITION_CODE_FOR_DISPOSITION}}
                             <select class="form-control" ng-options="option.value as option.label for option in vm.mrpDispositionCode"
                                     ng-model="vm.domain.currentBuRecord.mrpDispositionCode" ng-change="vm.dataModified()"
-                                    ng-disabled="vm.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].MRP_DISP_CODE, 'MRP_Disposition_Code_For_DIT_Dispositions', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:9')" >
+                                    ng-disabled="vm.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].MRP_DISPOSITION_CODE_FOR_DISPOSITION, 'MRP_Disp_Code', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:9')" >
                             </select>
                         </label>
                     </div>

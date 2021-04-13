@@ -1,4 +1,4 @@
-// LINT_TAG 53045484589592E7BE9A39AF7164A9CB6A97BADB5167AAB4B7809B4B3C1C4A49
+// LINT_TAG CE32C601EB9BD457C7FD5ACB4FBE1A02A697DFD1BA33995A6B35E27883AE1E8B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -24,6 +24,7 @@ import massUpdateRoute from './workInstructionModals/massUpdateRoute/massUpdateR
 import traceableConfiguration from "../traceableConfiguration/traceableConfiguration";
 import workOrderApproval from '../workInstruction/workOrderApproval/workOrderApproval';
 import workOrderStepRelation from './workOrderStepRelation/workOrderStepRelation';
+import stepOrderFindForm from "../common/stepOrderFindForm/stepOrderFindForm";
 
 let workInstruction = angular.module('app.workinstruction', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'workorderfindform', 'routecodefindform', 'partnumberfindform',
@@ -32,7 +33,8 @@ let workInstruction = angular.module('app.workinstruction', [
     massUpdateWorkOrder.name,
     massUpdateRoute.name,
     workOrderStepRelation.name,
-    workOrderApproval.name
+    workOrderApproval.name,
+    stepOrderFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

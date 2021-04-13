@@ -1,4 +1,4 @@
-// LINT_TAG C02DFFF144E844E3A660152722ECDB29008CFD0DF52D3AA8FC6B7C9A7CC757E6
+// LINT_TAG 3E181D47F412E69B1FFF4CEA3542D770DB0473FB30194B5A2ADD6EAB5DB9AE5
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -33,6 +33,10 @@ class WorkInstructionListController extends WorkInstructionController {
         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
             self.woListGridData = [];
             self.routeListGridData = [];
+        });
+
+        $scope.$on("UPDATE_WORK_ORDER_SELECTION", () => {
+            this.changeSelectedRow(this.woListGridContainer);
         });
 
         $scope.$on( 'tip:logout', () => {
