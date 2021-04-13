@@ -196,6 +196,7 @@ import apqProcessReportType from './advProductQuality/apqAdministration/moduleSe
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfedashboard/sfedashboard';
+import './riskManagement/riskManagement';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -265,6 +266,7 @@ export default angular.module('app.components', [
     'app.accessControl',
     'acworkday',
     'app.receivinginspection',
+    'app.riskmanagement',
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
@@ -386,6 +388,7 @@ export default angular.module('app.components', [
     aqpReports.name,
     apqProcessReportType.name,
     apqEscalation.name,
-    ipSkipLot.name
+    ipSkipLot.name,
+
 ])
     .controller('ComponentController', ComponentController);

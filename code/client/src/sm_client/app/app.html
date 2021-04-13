@@ -357,6 +357,14 @@
                             <span class="title">{{vm.vari[0].RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
+                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri &&  vm.isRIEnabled">
+                        <a ng-click="vm.megaMenu('RSK', 'images/icons/access_control.png','rskMenuLink')" id="rskMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/access_control.png" title="{{vm.vari[0].RISK_MANAGEMENT}}">
+                            </span>
+                            <span class="title">{{vm.vari[0].RISK_MANAGEMENT}}</span>
+                        </a>
+                    </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('SN') && vm.userData.licenseInfo.sn && vm.isSNEnabled">
                         <a ng-click="vm.megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
                             <span class="left-menu-icon">

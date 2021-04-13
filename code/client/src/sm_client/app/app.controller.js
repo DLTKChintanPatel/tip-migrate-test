@@ -36,7 +36,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         context = this;
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK","SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
 
         this.getFavoriteTreeView = function (selectedModule) {
@@ -1734,6 +1734,9 @@ class AppController extends ComponentController {
                 case 'RI':
                     availableMenuItems = this.getRIMenu();
                     break;
+                case 'RSK':
+                    availableMenuItems = this.getRSKMenu();
+                    break;
                 case 'SN':
                     availableMenuItems = this.getSNMenu();
                     break;
@@ -1767,7 +1770,7 @@ class AppController extends ComponentController {
 
     getDefaultFavoriteMenu() {
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu = this.favorite.fmeMenu = this.favorite.gtMenu =
-            this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu = this.favorite.snMenu =
+            this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.rskMenu = this.favorite.smMenu = this.favorite.snMenu =
             this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
@@ -1780,6 +1783,7 @@ class AppController extends ComponentController {
             this.favorite.ipMenu = this.getIPMenu();
             this.favorite.ncMenu = this.getNCMenu();
             this.favorite.riMenu = this.getRIMenu();
+            this.favorite.rskMenu = this.getRSKMenu();
             this.favorite.smMenu = this.getSMMenu();
             this.favorite.snMenu = this.getSNMenu();
             this.favorite.spcMenu = this.getSPCMenu();
@@ -1894,6 +1898,11 @@ class AppController extends ComponentController {
 
     getAMMenu() {
         let menu = this.getAuditManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
+    }
+
+    getRSKMenu() {
+        let menu = this.getRiskManagement(this.vari[0]).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu);
     }
 
@@ -2106,6 +2115,11 @@ class AppController extends ComponentController {
             case 'RI': {
                 $("#" + elemId).addClass("bold-main-menu");
                 this.megaMenuItem = this.getReceivingInspection(this.vari[0]);
+                break;
+            }
+            case 'RSK': {
+                $("#" + elemId).addClass("bold-main-menu");
+                this.megaMenuItem = this.getRiskManagement(this.vari[0]);
                 break;
             }
             case 'SN': {
@@ -4007,6 +4021,104 @@ class AppController extends ComponentController {
                                         "url":        "app.fmetype.fmetypelist",
                                         "parentName": "app.fmetype",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeType')
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+        return megaMenu;
+    }
+
+    getRiskManagement(lang) {
+        let megaMenu = {
+            "megaMenu": {
+                "heading":  lang.RISK_MANAGEMENT,
+                "menuItem": [
+                    {
+                        "menuName": lang.PROCESS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('RIfrmRIInspect2'),
+                                        "name":       lang.RISK_MANAGEMENT,
+                                        "url":        "app.riskmanagement.rsklist",
+                                        "parentName": "app.riskmanagement",
+                                        "accessType": this.getMenuAccessMatch('RIfrmRIInspect2')
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWOTravelerRpt858'),
+                                        "name":       lang.RISK_TRACKING,
+                                        "url":        "app.workordertraveller",
+                                        "parentName": "app.workordertraveller",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858 ? this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.ADMINISTRATION,
+                        "ul":       [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmGOperation828'),
+                                        "name":       lang.POTENTIAL_AREAS_OF_IMPACT,
+                                        "url":        "app.operationcode.operationcodequery",
+                                        "parentName": "app.operationcode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGOperation828 ? this.userData.menuAccessMap.SFEfrmGOperation828.accessType : "N"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                                        "parentName": "app.ipcommoditytocommonrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommCrit827'),
+                                        "name":       lang.VOID_RSK,
+                                        "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
+                                        "parentName": "app.ipcommoncriteria",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommCrit827 ? this.userData.menuAccessMap.SFEfrmIpCommCrit827.accessType : "N"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "name":       lang.RSK_PROCESS_REPORT_TYPE,
+                                        "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                                        "parentName": "app.ipcommoditytocommonrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommCrit827'),
+                                        "name":       lang.RSK_TYPE,
+                                        "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
+                                        "parentName": "app.ipcommoncriteria",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommCrit827 ? this.userData.menuAccessMap.SFEfrmIpCommCrit827.accessType : "N"
                                     }
                                 ]
                             }
