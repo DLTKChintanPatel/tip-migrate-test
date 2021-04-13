@@ -9,6 +9,8 @@
  New Fields: ENABLE_LOWER_TRACE_CONF_EMAIL
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

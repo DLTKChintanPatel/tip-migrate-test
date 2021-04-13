@@ -1,12 +1,17 @@
-// LINT_TAG 331DCA5991CE3F67F05816F63CD94B0A935E8C587143E6903CC3C069306B28C7
+// LINT_TAG 49A6EEAAA0761421EDFAE05CA2B88119A8F857E64C03D3B7C9E5062B9120BD08
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DispositionManagerResponseDTO;
 import com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDispositionManagerDTO;
@@ -14,6 +19,8 @@ import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
@@ -26,9 +33,18 @@ public class NonconformanceDispositionManagerService {
   
     @Autowired
     private NonconformanceDispositionManagerDAO nonconformanceDispositionManagerDAO;
+
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
     
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     public List<NonconformanceDispositionManagerDTO> getDispositionManagerData(NonconformanceGetRequestDTO aRequest) throws Exception {
         if (isNull(aRequest)){
@@ -94,13 +110,35 @@ public class NonconformanceDispositionManagerService {
         return response;
     }
     
-    public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(DispositionManagerRequestDTO aRequest) throws Exception {
+    public DispositionManagerResponseDTO saveDispositionManagerData(DispositionManagerRequestDTO aRequest) throws Exception {
         if (isNull(aRequest)){
             throw new IllegalArgumentException(DebugUtility.objToString(aRequest, DispositionManagerRequestDTO.class));
         }
-        
-        List<NonconformanceDispositionManagerDTO> response = new ArrayList();
+
+        DispositionManagerResponseDTO response = new DispositionManagerResponseDTO();
+        List<NonconformanceDispositionManagerDTO> dispositionManagerList = new ArrayList();
         String businessUnit = aRequest.getBusinessUnit();
+
+        NcDispManager fetchedDispositionManager = null;
+        if (!isNullorEmpty(aRequest.getNcLetter()) && !isNullorEmpty(aRequest.getNcLine())) {
+            fetchedDispositionManager = nonconformanceDispositionManagerDAO.getDispositionManagerRecord(aRequest);
+        }
+
+        if (!isNullorEmpty(aRequest.getDisposition()) &&
+                (fetchedDispositionManager == null || isNullorEmpty(fetchedDispositionManager.getDisposition()) ||
+                (!isNullorEmpty(fetchedDispositionManager.getDisposition())) &&
+                        !aRequest.getDisposition().equals(fetchedDispositionManager.getDisposition()))) {
+            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+            GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(aRequest.getDisposition(), businessUnitList);
+            if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain())) {
+                List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(aRequest.getLoginId(), businessUnit);
+                NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+                if (!"F".equals(ncPwadmin.getAllowDocumentCreation())) {
+                    response.setMessage("FORCE_TO_CREATE_CHILD_NC");
+                }
+            }
+        }
+
         Long actionNeededMtsn = aRequest.getActionNeededMtsn() == null ? 0L: aRequest.getActionNeededMtsn(); 
         Long actionTakenMtsn = aRequest.getActionTakenMtsn() == null ? 0L : aRequest.getActionTakenMtsn();
         if ("T".equals(aRequest.getIsActionNeededTextRevised())) {
@@ -116,8 +154,10 @@ public class NonconformanceDispositionManagerService {
         for (NcDispManager dispManager: dispositionManager) {
             NonconformanceDispositionManagerDTO dto = new NonconformanceDispositionManagerDTO();
             BeanUtils.copyProperties(dispManager, dto, PropertyHelper.getNullPropertyNames(dispManager));
-            response.add(dto);  
+            dispositionManagerList.add(dto);
         }
+
+        response.setDispositionManagerList(dispositionManagerList);
         
         return response;
     }

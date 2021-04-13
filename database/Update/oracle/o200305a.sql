@@ -8,6 +8,8 @@
        desc: Create STG_SPECIFIC_CRITERIA table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

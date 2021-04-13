@@ -1,4 +1,4 @@
-// LINT_TAG 1DD80B91FBE46D9FC53D368466E3A548D6BA8A4EF41D913110322DC08A079AAB
+// LINT_TAG 2EEF7314D8B746F01DA984AE5B0E369E9B6500624A818AE71457A6DE7DCD71B0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -592,8 +592,45 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         return querySingle(session, GOperation.class, conditions);
     }
+
+
+    public List<SnSpecInstructions> getSpecificInstructionWithFirstRevisionForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND EXT.SPEC_INST_REV = 1");
+        sql.append("        AND A.WORK_ORDER = 'N/A'");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+
+        List<SnSpecInstructions> specificInstructions = query.list();
+        GManufacturingPlan manufacturingPlan = getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        if(specificInstructions != null && manufacturingPlan != null) {
+            specificInstructions = specificInstructions
+                    .stream()
+                    .map(item -> {
+                        item.setPlanNumber(manufacturingPlan.getPlanNumber());
+                        item.setPlanRevision(manufacturingPlan.getPlanRevision());
+                        item.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+                        item.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
+                        return item;
+                    })
+                    .collect(Collectors.toList());
+        }
+        return specificInstructions;
+    }
     
-    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+    public List<SnSpecInstructions> getSpecificInstructiosForPlan(long planNumber, long planRevision, List<String> businessUnitList, boolean filterWoAssociatedInstruction, String substituteWo) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -608,8 +645,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
-        sql.append("        AND A.R_STATUS = 'A'");
-        
+        if(filterWoAssociatedInstruction) {
+            sql.append("        AND A.WORK_ORDER = '" + substituteWo +"'");    //Manufacturing plan report should not have work order specific instruction
+        }
+        sql.append("        AND A.R_STATUS = 'A' ");
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("businessUnitList", businessUnitList);
@@ -617,9 +657,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("planRevision", planRevision);
         
         List<SnSpecInstructions> specificInstructions = query.list();
-        
+        return getSpecificInstructiosForPlan(specificInstructions, planNumber, planRevision, businessUnitList);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructiosForPlan (List<SnSpecInstructions> specificInstructions, long planNumber, long planRevision, List<String> businessUnitList) {
         GManufacturingPlan manufacturingPlan = getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
-        
         if(manufacturingPlan != null && specificInstructions != null) {
             specificInstructions = specificInstructions.stream()
                     .map(item -> {
@@ -632,15 +674,42 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     .collect(Collectors.toList());
             for(SnSpecInstructions row: specificInstructions) {
                 SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
-                    row.getSpecInstSn(),
-                    row.getBusinessUnit(),
-                    null
+                        row.getSpecInstSn(),
+                        row.getBusinessUnit(),
+                        null
                 );
                 BeanUtils.copyProperties(instruction, row);
             }
         }
-        
+
         return specificInstructions;
+    }
+
+    public SnSpecInstructions getSnSpecificInstructionAtFirstRevision(SnSpecInstructions snSpecInstructions, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.SPEC_INST_REV = 1");
+        sql.append("        AND A.SPEC_INST_SN = :specInstSn");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("specInstSn", snSpecInstructions.getSpecInstSn());
+
+        SnSpecInstructions specInstructions = (SnSpecInstructions) query.uniqueResult();
+        GManufacturingPlan manufacturingPlan = getManufacturingPlan(snSpecInstructions.getPlanNumber(), snSpecInstructions.getPlanRevision(), businessUnitList, null);
+        if(specInstructions != null && manufacturingPlan != null) {
+            specInstructions.setPlanNumber(manufacturingPlan.getPlanNumber());
+            specInstructions.setPlanRevision(manufacturingPlan.getPlanRevision());
+            specInstructions.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+            specInstructions.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
+        }
+        return specInstructions;
     }
     
     public List<GManufacturingChangeRecord> getSummaryChangeEventRecord(Long planNumber, Long planRevision, List<String> businessUnitList, String changeEvent) {
@@ -738,38 +807,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions, session);
         
-        Map<String, Long> planItemMap = new HashMap<>();
-        planItemMap.put("PLAN HEADER", 1L);
-        planItemMap.put("OPERATION CODE", 2L);
-        planItemMap.put("ROUTING", 3L);
-        planItemMap.put("INSTRUCTIONS", 4L);
-        responseList.sort((GPlanAppr a, GPlanAppr b) -> {
-            int returnVal;
-            if (Objects.equals(planItemMap.get(a.getPlanItem()), planItemMap.get(b.getPlanItem()))) {
-                if (a.getItemValue().compareTo(b.getItemValue()) == 0) {
-                    if (Objects.equals(a.getAsmntOrder(), b.getAsmntOrder())) {
-                        returnVal = (int) (a.getgPlanApprPk() - b.getgPlanApprPk());
-                    } else if(a.getAsmntOrder() == null){
-                        returnVal = -b.getAsmntOrder().intValue();
-                    } else if(b.getAsmntOrder() == null){
-                        returnVal = a.getAsmntOrder().intValue();
-                    } else {
-                        returnVal = (int) (a.getAsmntOrder() - b.getAsmntOrder());
-                    }
-                } else {
-                    returnVal = a.getItemValue().compareTo(b.getItemValue());
-                }
-            } else {
-                returnVal = 0;
-                if(planItemMap.get(a.getPlanItem()) != null && planItemMap.get(b.getPlanItem()) != null) {
-                    returnVal = (int) (planItemMap.get(a.getPlanItem()) - planItemMap.get(b.getPlanItem()));
-                }
-            }
-            return returnVal;
-        });
+        sortPlanApprovalList(responseList);
         return responseList;
     }
-    
+
     public Boolean saveUpdatePlanApprovals(List<Object> objectList, List<GPlanAppr> itemList, List<String> businessUnitList, Date now, String whoModified, String workOrder){
         Transaction tx = null;
         Boolean isSuccess = false;
@@ -903,44 +944,46 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     item.getPlanRevision(),
                     item.getBusinessUnit()
             );
-            GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,session);
-            if(oldExt != null) {
-                BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+            if(operation != null) {
+                GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,session);
+                if(oldExt != null) {
+                    BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+                }
+                if(!"APPROVED".equals(operation.getPlanApprovalStatus())) {
+                    operation.setPlanApprovalStatus("APPROVED");
+                    GOperationExt ext = new GOperationExt();
+                    GOperationHist hist = new GOperationHist();
+
+                    operation.setRevision(operation.getRevision() + 1);
+                    item.setRevision(String.valueOf(operation.getRevision()));
+                    operation.setWhoModified(whoModified);
+                    operation.setDateModified(now);
+
+                    BeanUtils.copyProperties(operation, ext);
+                    BeanUtils.copyProperties(operation, hist);
+
+                    session.saveOrUpdate(operation);
+                    operation = operationDAO.getGOperationByPlanNumber(
+                            session,
+                            item.getItemValue(),
+                            item.getPlanNumber(),
+                            item.getPlanRevision(),
+                            item.getBusinessUnit()
+                    );
+                    ext.setGOperationPk(operation.getGOperationPk());
+                    session.save(ext);
+                    session.save(hist);
+                    updateRouteOperationStep(operation, session);
+                }
             }
-            if(!"APPROVED".equals(operation.getPlanApprovalStatus())) {
-                operation.setPlanApprovalStatus("APPROVED");
-                GOperationExt ext = new GOperationExt();
-                GOperationHist hist = new GOperationHist();
 
-                operation.setRevision(operation.getRevision() + 1);
-                item.setRevision(String.valueOf(operation.getRevision()));
-                operation.setWhoModified(whoModified);
-                operation.setDateModified(now);
-
-                BeanUtils.copyProperties(operation, ext);
-                BeanUtils.copyProperties(operation, hist);
-
-                session.saveOrUpdate(operation);
-                operation = operationDAO.getGOperationByPlanNumber(
-                        session,
-                        item.getItemValue(),
-                        item.getPlanNumber(),
-                        item.getPlanRevision(),
-                        item.getBusinessUnit()
-                );
-                ext.setGOperationPk(operation.getGOperationPk());
-                session.save(ext);
-                session.save(hist);
-                updateRouteOperationStep(operation, session);
-            }
-            
         } else if ("INSTRUCTIONS".equals(item.getPlanItem())) {
             SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
                     item.getSpecInstSn(),
                     item.getBusinessUnit(),
                     session
             );
-            if(!"APPROVED".equals(instruction.getPlanApprovalStatus())) {
+            if(instruction != null && !"APPROVED".equals(instruction.getPlanApprovalStatus())) {
                 SnSpecInstructions newInstruction = new SnSpecInstructions();
                 BeanUtils.copyProperties(instruction, newInstruction);
                 instruction.setRStatus("I");
@@ -968,7 +1011,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());
             GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, session);
-            if(!"APPROVED".equals(routeCode.getPlanApprovalStatus())) {
+            if(routeCode != null && !"APPROVED".equals(routeCode.getPlanApprovalStatus())) {
                 routeCode.setPlanApprovalStatus("APPROVED");
                 routeCode.setWhoModified(whoModified);
                 routeCode.setDateModified(now);
@@ -1005,6 +1048,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setDateModifiedRouting(now);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
+            workOrder.setHoldStepOrder(null);
+            workOrder.setHoldStepOrderSub(null);
             item.setRevision(String.valueOf(workOrder.getRouteRev()));
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);
@@ -1473,7 +1518,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
     }
 
-    public BaseDTO revertGInstruction(Long specInstSn, String businessUnit, Session session) throws Exception{
+    public BaseDTO revertGInstruction(Long specInstSn, long changeEventNum, String businessUnit, Session session) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -1481,15 +1526,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        SnSpecInstructions snSpecInstructionRecord = querySingle(session, SnSpecInstructions.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.EQ, "changeEventNum", changeEventNum));
+        List<SnSpecInstructions> snSpecInstructionRecordList = queryList(SnSpecInstructions.class, conditions, session);
 
-        if(!isNull(snSpecInstructionRecord)) {
-            session.delete(snSpecInstructionRecord);
-
-//            snSpecInstructionRecord.setRStatus("I");
-//            session.update(snSpecInstructionRecord);
-
+        if(!isNull(snSpecInstructionRecordList)) {
+            for (SnSpecInstructions snSpecInstructionRecord : snSpecInstructionRecordList) {
+                SnSpecInstructionsExt ext = snSpecInstDAO.getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(),
+                        snSpecInstructionRecord.getSpecInstRev(),
+                        snSpecInstructionRecord.getBusinessUnit(),
+                        session);
+                session.delete(snSpecInstructionRecord);
+                session.delete(ext);
+            }
+            // After delete all the revision related to current change event, all the previous revision are left
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
             Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
@@ -1512,17 +1561,18 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 copyProperties(oldSnSpecInstructionRecord, newSnSpecInstructionRecord);
                 newSnSpecInstructionRecord.setSnSpecInstructionsPk(0L);
                 newSnSpecInstructionRecord.setRStatus("A");
-                newSnSpecInstructionRecord.setChangeEventNum(oldSnSpecInstructionRecord.getChangeEventNum() - 1);
-                newSnSpecInstructionRecord.setSpecInstRev(snSpecInstructionRecord.getSpecInstRev() + 1);
+                newSnSpecInstructionRecord.setChangeEventNum(changeEventNum - 1);
+                newSnSpecInstructionRecord.setSpecInstRev(oldSnSpecInstructionRecord.getSpecInstRev() + 1);
                 session.save(newSnSpecInstructionRecord);
-                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(), oldSnSpecInstructionRecord.getSpecInstRev(), snSpecInstructionRecord.getBusinessUnit());
+                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(oldSnSpecInstructionRecord.getSpecInstSn(),
+                        oldSnSpecInstructionRecord.getSpecInstRev(),
+                        businessUnit);
                 SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
                 copyProperties(oldExt, newExt);
                 copyProperties(newSnSpecInstructionRecord, newExt);
                 session.save(newExt);
             }
         }
-
         return response;
     }
 
@@ -1670,6 +1720,18 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, null, null);
     }
     public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList, String operationCode, String partNumber) {
+        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, false, null, null, false);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList, String operationCode, String partNumber, boolean withNoRouteCode, Long stepOrder, Long stepOrderSub, boolean includeInstructionsWithNoSteps){
+        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps, false);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision,
+                                                                                  List<String> businessUnitList, String operationCode,
+                                                                                  String partNumber, boolean withNoRouteCode,
+                                                                                  Long stepOrder, Long stepOrderSub,
+                                                                                  boolean includeInstructionsWithNoSteps, boolean ignoreWorkOrder) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -1685,12 +1747,35 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND A.R_STATUS = 'A'");
-        sql.append("        AND A.WORK_ORDER = 'N/A'");
+
+        if(!ignoreWorkOrder){
+            sql.append("        AND A.WORK_ORDER = 'N/A'");
+        }
+
         if(partNumber != null) {
             sql.append("        AND A.PART_NUMBER = :partNumber ");
         }
         if(operationCode != null) {
             sql.append("        AND A.OPERATION_CODE = :operationCode ");
+        }
+        if (withNoRouteCode) {
+            sql.append(" AND ( ")
+                    .append(" A.ROUTE_CODE IS NULL ")
+                    .append(" OR A.ROUTE_CODE = '' ")
+                    .append(") ");
+        }
+
+        List<String> conditionForStep = new ArrayList<>();
+        if(stepOrder != null && stepOrderSub != null) {
+            conditionForStep.add(" (A.STEP_ORDER = :stepOrder AND A.STEP_ORDER_SUB = :stepOrderSub) ");
+        }
+        if(includeInstructionsWithNoSteps) {
+            conditionForStep.add(" (A.STEP_ORDER IS NULL AND A.STEP_ORDER_SUB IS NULL) ");
+        }
+        if(!conditionForStep.isEmpty()) {
+            sql.append(" AND (")
+                    .append(String.join("OR", conditionForStep))
+                    .append(" ) ");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -1703,6 +1788,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         if(operationCode != null) {
             query.setParameter("operationCode", operationCode);
+        }
+        if(stepOrder != null && stepOrderSub != null) {
+            query.setParameter("stepOrder", stepOrder);
+            query.setParameter("stepOrderSub", stepOrderSub);
         }
 
         List<SnSpecInstructions> specificInstructions = query.list();
@@ -1750,5 +1839,156 @@ public class ManufacturingPlanDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.NE, "planNumber" ,ignoringPlanNumber));
         }
         return queryList(GManufacturingPlan.class, conditions);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsForMfgPlan(String operationCode,
+                                                                      Long stepOrder,
+                                                                      Long stepOrderSub,
+                                                                      long planNumber,
+                                                                      long planRevision,
+                                                                      String partNumber,
+                                                                      String partRevision,
+                                                                      String mrpRouteRev,
+                                                                      String alternate,
+                                                                      List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND A.OPERATION_CODE = :operationCode");
+
+        if (!isNullorEmpty(partNumber)) {
+            sql.append("        AND A.PART_NUMBER = :partNumber");
+        }
+
+        if (!isNullorEmpty(partRevision)) {
+            sql.append("        AND A.PART_REVISION = :partRevision");
+        }
+
+        if (!isNullorEmpty(mrpRouteRev)) {
+            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev");
+        }
+
+        if (!isNullorEmpty(alternate)) {
+            sql.append("        AND A.ALTERNATE = :alternate");
+        }
+
+        if (stepOrder != null) {
+            sql.append("        AND A.STEP_ORDER = :stepOrder");
+        }
+
+        if (stepOrderSub != null) {
+            sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+        }
+
+        sql.append("        AND A.R_STATUS = 'A'");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+
+        if (!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+        if (!isNullorEmpty(partRevision)) {
+            query.setParameter("partRevision", partRevision);
+        }
+
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        if (!isNullorEmpty(mrpRouteRev)) {
+            query.setParameter("mrpRouteRev", mrpRouteRev);
+        }
+
+        if (!isNullorEmpty(alternate)) {
+            query.setParameter("alternate", alternate);
+        }
+
+        if (stepOrder != null) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+
+        if (stepOrderSub != null) {
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+
+        List<SnSpecInstructions> specificInstructions = query.list();
+
+        return specificInstructions;
+    }
+
+    public void updateChildWorkOrdersApprovalStatus(Session session, String workOrder, String approvalStatus, String planApprovalType, String businessUnit, String loginId) {
+
+        List<GWorkOrders> workOrderList = workOrderDAO.getChildWorkOrders(session, workOrder, businessUnit);
+        Date now = dateUtils.getCurrentDBDate();
+        for (GWorkOrders childWO : workOrderList) {
+            childWO.setDateModifiedRouting(now);
+            childWO.setWhoModifiedRouting(loginId);
+            childWO.setPlanApprovalStatus(approvalStatus);
+            childWO.setPlanningApprovalType(planApprovalType);
+            childWO.setRouteRev(childWO.getRouteRev() + 1);
+            childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
+            GWorkOrdersAudit workOrderAudit = new GWorkOrdersAudit();
+            copyProperties(childWO, workOrderAudit);
+            session.saveOrUpdate(childWO);
+            session.saveOrUpdate(workOrderAudit);
+        }
+    }
+
+    public List<GPlanAppr> getGPlanApprList(Session session, String planItem, String itemValue, long planNumber, long planRevision, String revision, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planItem", planItem));
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", itemValue));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GPlanAppr.class, conditions, session);
+    }
+
+    public void sortPlanApprovalList(List<GPlanAppr> planApprListToSort) {
+        Map<String, Long> planItemMap = new HashMap<>();
+        planItemMap.put("PLAN HEADER", 1L);
+        planItemMap.put("OPERATION CODE", 2L);
+        planItemMap.put("ROUTING", 3L);
+        planItemMap.put("INSTRUCTIONS", 4L);
+        planApprListToSort.sort((GPlanAppr a, GPlanAppr b) -> {
+            int returnVal;
+            if (Objects.equals(planItemMap.get(a.getPlanItem()), planItemMap.get(b.getPlanItem()))) {
+                if (a.getItemValue().compareTo(b.getItemValue()) == 0) {
+                    if (Objects.equals(a.getAsmntOrder(), b.getAsmntOrder())) {
+                        returnVal = (int) (a.getgPlanApprPk() - b.getgPlanApprPk());
+                    } else if(a.getAsmntOrder() == null){
+                        returnVal = -b.getAsmntOrder().intValue();
+                    } else if(b.getAsmntOrder() == null){
+                        returnVal = a.getAsmntOrder().intValue();
+                    } else {
+                        returnVal = (int) (a.getAsmntOrder() - b.getAsmntOrder());
+                    }
+                } else {
+                    returnVal = a.getItemValue().compareTo(b.getItemValue());
+                }
+            } else {
+                returnVal = 0;
+                if(planItemMap.get(a.getPlanItem()) != null && planItemMap.get(b.getPlanItem()) != null) {
+                    returnVal = (int) (planItemMap.get(a.getPlanItem()) - planItemMap.get(b.getPlanItem()));
+                }
+            }
+            return returnVal;
+        });
     }
 }

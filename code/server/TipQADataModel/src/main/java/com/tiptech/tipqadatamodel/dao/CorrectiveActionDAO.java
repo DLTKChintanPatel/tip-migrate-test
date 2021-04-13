@@ -1,4 +1,4 @@
-// LINT_TAG B5A50BE3BD609BF29E1588D0068E19420EDA52490923614DF5434B9220DF8EF8
+// LINT_TAG 1A2843BDB4A0F5503E558F40889D0AAC212C9C70A06B55C87D52FA5533510E30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
+import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
@@ -3939,12 +3940,12 @@ public class CorrectiveActionDAO extends BaseDAO {
         SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
         for(Object[] correctResult : queryResult) {
             Correct newCorrect = new Correct();
-            newCorrect.setCanumber((String) correctResult[1]);
-            newCorrect.setCaType((String) correctResult[24]);
-            newCorrect.setCaSummary((String)correctResult[7]);
-            newCorrect.setCaWhoResp((String) correctResult[5]);
-            newCorrect.setCaDateReq(correctResult[20] == null ? null : new Date(dateFormatter.format( (Date) correctResult[20] )));
-            newCorrect.setCaExtension(correctResult[45] == null ? null : new Date(dateFormatter.format( (Date) correctResult[45] )));
+            newCorrect.setCanumber((String) correctResult[0]);
+            newCorrect.setCaType((String) correctResult[1]);
+            newCorrect.setCaSummary((String)correctResult[2]);
+            newCorrect.setCaWhoResp((String) correctResult[3]);
+            newCorrect.setCaDateReq(correctResult[4] == null ? null : new Date(dateFormatter.format( (Date) correctResult[4] )));
+            newCorrect.setCaExtension(correctResult[5] == null ? null : new Date(dateFormatter.format( (Date) correctResult[5] )));
             reponseMap.computeIfAbsent(newCorrect.getCaType(), k -> new ArrayList<>()).add(newCorrect);
         }
         List<CaResponsePendingResponseDTO> responseDtoList = new ArrayList<>();
@@ -3965,7 +3966,14 @@ public class CorrectiveActionDAO extends BaseDAO {
     public String getCaResponsePendingSql(CAResponsePendingRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
         Correct correct = req.getCorrect();
-        sql.append("Select * from CORRECT WHERE 1=1 ");
+        sql.append("Select ");
+        sql.append("CANUMBER, ");
+        sql.append("CA_TYPE, ");
+        sql.append("CA_SUMMARY, ");
+        sql.append("CA_WHO_RESP, ");
+        sql.append("CA_DATE_REQ, ");
+        sql.append("CA_EXTENSION ");
+        sql.append("from CORRECT WHERE 1=1 ");
         if (!req.isReportOptionResponse()) {
             sql.append(" AND (CA_DATE_REQ < :today) ");
         }
@@ -4256,5 +4264,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         List<GItemMaster> gItemMasterList = query.list();
         return gItemMasterList;
+    }
+
+    public CaCategory getCaCategoryCode(String caCategory, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caCategory", caCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CaCategory.class, conditions);
     }
 }

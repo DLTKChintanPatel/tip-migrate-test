@@ -1,4 +1,4 @@
-// LINT_TAG C5C057246CE9297B2F6269C2186259E8827C49DF65F959AA4062DF187D210A80
+// LINT_TAG B3C0D140D846F403266BE61A23E32D6AD0491DD5388B353CDD9D1CA4FD4A923C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -265,6 +265,10 @@ public class GVendorDAO extends BaseDAO{
                         "   LEFT JOIN G_VENDOR_SITES \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
+                        " LEFT JOIN G_VENDOR_SURVEY gvs \n" +
+                        " ON  (gvs.SUPPLIER = G_VENDOR.V_NUMBER)  \n" +
+                        " AND (G_VENDOR_SITES.SITE_CODE = gvs.SITE_CODE)  \n" +
+                        " AND (gvs.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT)  \n" +
                         " LEFT JOIN sr_stat_change SSC \n" +
                         "	ON  (G_VENDOR.V_NUMBER = SSC.V_NUMBER) \n" +
                         "           AND (G_VENDOR.BUSINESS_UNIT = SSC.BUSINESS_UNIT) \n" +
@@ -299,8 +303,8 @@ public class GVendorDAO extends BaseDAO{
                             }
                         }
 
-                        if (!StringHelper.isNullorEmpty(req.getSrCategoty())) {
-                            if (req.getSrCategoty().contains("%")) {
+                        if (!StringHelper.isNullorEmpty(req.getSrCategory())) {
+                            if (req.getSrCategory().contains("%")) {
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) like :srCategory) \n");
                             } else {
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) = :srCategory) \n");
@@ -368,12 +372,12 @@ public class GVendorDAO extends BaseDAO{
                         }
                         
                         if(!Objects.isNull(req.getDateLastSurvayedFrom())){
-                            query.append(" AND ( (G_VENDOR_SURVEY.SURVEY_NEXT >= :dateLastSurvayedFrom) \n");
+                            query.append(" AND ( (gvs.SURVEY_LAST >= :dateLastSurvayedFrom) \n");
                             if(!Objects.isNull(req.getDateLastSurvayedTo())){
-                                query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT <= :dateLastSurvayedTo)) \n");
+                                query.append(" AND (gvs.SURVEY_LAST <= :dateLastSurvayedTo)) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT <= :dateLastSurvayedFrom)) \n");
+                                query.append(" AND (gvs.SURVEY_LAST <= :dateLastSurvayedFrom)) \n");
                             }
                         }
                         
@@ -433,8 +437,8 @@ public class GVendorDAO extends BaseDAO{
             }
             
             
-            if(!StringHelper.isNullorEmpty(req.getSrCategoty())){
-                sql.setParameter("srCategory", req.getSrCategoty());
+            if(!StringHelper.isNullorEmpty(req.getSrCategory())){
+                sql.setParameter("srCategory", req.getSrCategory());
             }
             
             if(!StringHelper.isNullorEmpty(req.getMfgOnly())){
@@ -542,8 +546,8 @@ public class GVendorDAO extends BaseDAO{
                             }
                         }
 
-                        if (!StringHelper.isNullorEmpty(req.getSrCategoty())) {
-                            if (req.getSrCategoty().contains("%")) {
+                        if (!StringHelper.isNullorEmpty(req.getSrCategory())) {
+                            if (req.getSrCategory().contains("%")) {
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) like :srCategory) \n");
                             } else {
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) = :srCategory) \n");
@@ -676,8 +680,8 @@ public class GVendorDAO extends BaseDAO{
             }
             
             
-            if(!StringHelper.isNullorEmpty(req.getSrCategoty())){
-                sql.setParameter("srCategory", req.getSrCategoty());
+            if(!StringHelper.isNullorEmpty(req.getSrCategory())){
+                sql.setParameter("srCategory", req.getSrCategory());
             }
             
             if(!StringHelper.isNullorEmpty(req.getMfgOnly())){

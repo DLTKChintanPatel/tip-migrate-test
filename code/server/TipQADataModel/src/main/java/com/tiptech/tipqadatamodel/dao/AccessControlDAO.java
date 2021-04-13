@@ -1,4 +1,4 @@
-// LINT_TAG 87BB07809E2A349FAA8C68E13C6D321B38CD0441F1D14D658ACC6096683702E5
+// LINT_TAG 5ED78F0B90692A103697F281262BB4C1AE982468655914C29363106C96F4E820
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -212,6 +212,7 @@ public class AccessControlDAO extends BaseDAO {
         if (!isNullorEmpty(request.getrStatus())) {
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
         }
+        sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
 
         //sql.append(" ORDER BY AC_IDS.LOGINID");
 
@@ -783,7 +784,7 @@ public class AccessControlDAO extends BaseDAO {
 
     public List<GCountryCode> getCountryCodeByLoginId(String loginid) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT GCC.* FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
+        sql.append("SELECT GCC.COUNTRY_CODE, GCC.COUNTRY_NAME, GCC.G_COUNTRY_CODE_PK FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
                 .append(" WHERE (GCC.COUNTRY_CODE = REL.COUNTRY_CODE) and (REL.LOGINID =  :loginid )");
 
         Session session = sessionFactory.getCurrentSession();
@@ -796,7 +797,7 @@ public class AccessControlDAO extends BaseDAO {
             GCountryCode gCountryCode = new GCountryCode();
             gCountryCode.setCountryCode((String)element[0]);
             gCountryCode.setCountryName((String)element[1]);
-            gCountryCode.setGCountryCodePk(((Number)element[5]).longValue());
+            gCountryCode.setGCountryCodePk(((Number)element[2]).longValue());
             response.add(gCountryCode);
         }
 
@@ -1796,8 +1797,12 @@ public class AccessControlDAO extends BaseDAO {
     
     public List<AcIdsBum> getAcidsBum(List<String> liginIds) {
         List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.IN, "loginid", liginIds));
-        return queryList(AcIdsBum.class, conditions);
+        if(liginIds.isEmpty()) {
+            return new ArrayList<>();
+        } else {
+            conditions.add(new QueryCondition(ConditionType.IN, "loginid", liginIds));
+            return queryList(AcIdsBum.class, conditions);
+        }
     }
     
     public List<AcIds> getAcIdsByPartPlanner(String partPlanner) {

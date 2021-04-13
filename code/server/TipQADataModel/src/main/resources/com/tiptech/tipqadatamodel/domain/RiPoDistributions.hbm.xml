@@ -114,6 +114,11 @@
                 <comment> To Support Oracle interface Returns functionality  </comment>
             </column>
         </property>
+        <property name="qtyCorrected" type="big_decimal">
+            <column name="QTY_CORRECTED" precision="14" scale="4" default="0">
+                <comment> To Support Oracle interface Correct functionality  </comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 967E69165D836B9ED1722611C3A529B3874A85A58154BC17A3E186898F85B303
+// LINT_TAG F975EEC48C857395BD44C5F13C1D6DE61577BBCE0B13BAE8677E92CC878ED6A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class ApqVoidDTO extends BaseRequestDTO {
@@ -29,6 +30,25 @@ public class ApqVoidDTO extends BaseRequestDTO {
     @JsonSerialize(using = JsonDateDetailedSerializer.class)
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date dateModified;
+
+    public ApqVoidDTO() {
+
+    }
+
+    public ApqVoidDTO(Object[] item) {
+        int i = 0;
+        this.apqsn = ((BigDecimal) item[i++]).longValue();
+        this.apqnumber = (String) item[i++];
+        this.apqType = (String) item[i++];
+        this.apqStatus = (String) item[i++];
+        this.apqPn = (String) item[i++];
+        this.apqPo = (String) item[i++];
+        this.apqSummary = (String) item[i++];
+        this.apqWhoResp = (String) item[i++];
+        this.whoModified = (String) item[i++];
+        this.businessUnit = (String) item[i++];
+        this.dateModified = (Date) item[i];
+    }
 
     public long getApqsn() {
         return apqsn;

@@ -8,6 +8,8 @@
    desc: Change length from 10 to 16 for PRODUCT_GROUP column for multiple tables 
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

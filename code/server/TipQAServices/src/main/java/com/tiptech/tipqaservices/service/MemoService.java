@@ -1,4 +1,4 @@
-// LINT_TAG 8551F213C17921B678D612B1E2D9B9308889F1326433AE45B1B79DBFC5ED9EC0
+// LINT_TAG 2E2A41463C512BA2E9BBE667A09CAE4D7576A1426700352AC4558B1921A84BEA
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -408,4 +408,14 @@ public class MemoService {
         long newMtsn = memosDAO.copyMemo(srcModule, srcMtsn, srcBusinessUnit, dstModule, dstBusinessUnit);
         return newMtsn;
     }
+
+    public MemoRequestDTO createMemoRequestDTO(String moduleType, long mtsn, String businessUnit) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setModuleType(moduleType);
+        memoReq.setMtsn(mtsn);
+        memoReq.setBusinessUnit(businessUnit);
+        memoReq.setrStatus("A");
+        return memoReq;
+    }
+
 }

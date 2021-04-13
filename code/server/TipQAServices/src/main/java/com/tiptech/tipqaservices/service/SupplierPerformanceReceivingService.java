@@ -247,7 +247,7 @@ public class SupplierPerformanceReceivingService {
                 BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(delivery,
                         srBaseScales, dateDeadline, dto.getDateRec(), srSetup.getBusinessUnit(),
                         srSetup.getSrCategory(), srSetup.getWinOrScaleDel(), srSetup.getEarlyShipDays(),
-                        srSetup.getLateShipDays());
+                        srSetup.getLateShipDays(), srSetup.getUseWorkDays());
 
                 delivery.setRatingFactor(scaleFactor);
 
@@ -279,6 +279,13 @@ public class SupplierPerformanceReceivingService {
             prevReceiverNum = dto.getReceiverNum();
             //copy result back to the DTO to send back to UI
             BeanUtils.copyProperties(delivery, dto);
+            if((dto.getDaysLate() == null || dto.getDaysLate().compareTo(BigDecimal.ZERO) == 0) && (dto.getDaysEarly() == null || dto.getDaysEarly().compareTo(BigDecimal.ZERO) == 0)) {
+                dto.setStatus("Ontime");
+            } else if(dto.getDaysLate() != null && dto.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
+                dto.setStatus(dto.getDaysLate()+ " Days Late");
+            } else if(dto.getDaysEarly() != null && dto.getDaysEarly().compareTo(BigDecimal.ZERO) > 0) {
+                dto.setStatus(dto.getDaysEarly()+ " Days Early");
+            }
     }
 
     calculateRIDeliveryResult(srSetup, riDeliveryRating, srDeliveries, resultList);

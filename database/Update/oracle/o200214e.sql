@@ -8,6 +8,8 @@
        desc: more stg table changes
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

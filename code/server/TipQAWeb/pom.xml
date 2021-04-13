@@ -36,7 +36,7 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.0.0-TIPWEB.15_DevA</buildNumber>
+        <buildNumber>10.0.0-TIPWEB.15.04Dev</buildNumber>
         <TipqaDBCompatibleVersion>7.10.14</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>6.0.7.Final</hibernate-validator-version>
@@ -151,6 +151,12 @@
             <artifactId>spring-security-core</artifactId>
             <version>5.4.1</version>
         </dependency>
+        <dependency>
+            <groupId>org.opensaml</groupId>
+            <artifactId>opensaml</artifactId>
+            <version>2.6.4</version>
+        </dependency>
+
         <dependency>
             <groupId>com.itextpdf</groupId>
             <artifactId>itextpdf</artifactId>

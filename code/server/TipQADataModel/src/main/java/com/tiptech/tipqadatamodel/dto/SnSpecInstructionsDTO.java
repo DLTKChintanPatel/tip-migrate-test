@@ -1,4 +1,4 @@
-// LINT_TAG 791655A510FD3E86B376851FAD6ED064BE579A1E41E3AA6FD41B82C7BA6BB6
+// LINT_TAG D7E690EB7F4AB2AC390B79BD622C175C272CD2FCFA6F9CCD10F7600F5B8985D2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.awt.Image;
 import java.util.Date;
+import java.util.List;
 
 public class SnSpecInstructionsDTO {
 
@@ -25,6 +26,8 @@ public class SnSpecInstructionsDTO {
     private String RStatus;
     private String segmentList;
     private Long changeEventNum;
+    private List<MemoTextForReportDTO> instructionCommentsDTO;
+    private List<SpecificInstructionEditorDTO> specInstructionEditorDTO;
 
     public SnSpecInstructionsDTO() {
     }
@@ -123,5 +126,21 @@ public class SnSpecInstructionsDTO {
 
     public void setChangeEventNum(Long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public List<MemoTextForReportDTO> getInstructionCommentsDTO() {
+        return instructionCommentsDTO;
+    }
+
+    public void setInstructionCommentsDTO(List<MemoTextForReportDTO> instructionCommentsDTO) {
+        this.instructionCommentsDTO = instructionCommentsDTO;
+    }
+
+    public List<SpecificInstructionEditorDTO> getSpecInstructionEditorDTO() {
+        return specInstructionEditorDTO;
+    }
+
+    public void setSpecInstructionEditorDTO(List<SpecificInstructionEditorDTO> specInstructionEditorDTO) {
+        this.specInstructionEditorDTO = specInstructionEditorDTO;
     }
 }

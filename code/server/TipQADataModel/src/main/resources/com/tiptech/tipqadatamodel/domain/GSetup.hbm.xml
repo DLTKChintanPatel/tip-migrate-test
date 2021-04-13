@@ -69,7 +69,7 @@
             </column>
         </property>
         <property name="dbUpdateRev" type="string">
-            <column length="8" name="DB_UPDATE_REV">
+            <column length="15" name="DB_UPDATE_REV">
                 <comment>Database Update Revision: The latest version of the software including the patch designation.</comment>
             </column>
         </property>

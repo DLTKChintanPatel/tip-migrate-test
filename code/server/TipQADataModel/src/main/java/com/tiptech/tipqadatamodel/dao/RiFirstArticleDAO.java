@@ -334,4 +334,20 @@ public class RiFirstArticleDAO extends BaseDAO {
         return response;
     }
 
+    public RiFirstArticle getRiFirstArticleForAs9102(String partNumber, String partRevision, String serialNum, boolean useSerialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiFirstArticle.class);
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.eq( "partRevision", partRevision ) );
+        if ( useSerialNumber) {
+            cr.add( Restrictions.eq( "serialNum", serialNum ) );
+        }
+        cr.addOrder(Order.desc("riFirstArticlePk"));
+        List<RiFirstArticle> results = cr.list();
+        if(results.isEmpty()) {
+            return null;
+        } else {
+            return results.get(0);
+        }
+    }
 }

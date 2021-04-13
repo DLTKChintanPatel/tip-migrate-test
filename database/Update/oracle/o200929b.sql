@@ -8,6 +8,8 @@
        desc: Update Part Group search fields in QueryBuilder/QuickFind for Ip and Ri
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,10 +1,19 @@
-// LINT_TAG 1506B12A4CCA5BE79D2729BEA484D006BD688475387DE0D07AEFFFCBE43877AA
+// LINT_TAG BF0E5F6011B28DC707830BFD55F9426B0F4F86A82F986BC9E5BDD35C3885FF54
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
+
+import java.util.List;
 
 public class SnSpecInstructionsReportDTO extends SnSpecInstructions {
     private String specInstText;
+    private List<MemoTextForReportDTO> instructionCommentsDTO;
+    private String isWas;
+    private boolean deleted;
+    private List<SpecificInstructionEditorDTO> specInstructionEditorDTO;
+    private String operationDesc;
 
     public String getSpecInstText() {
         return specInstText;
@@ -12,5 +21,45 @@ public class SnSpecInstructionsReportDTO extends SnSpecInstructions {
 
     public void setSpecInstText(String specInstText) {
         this.specInstText = specInstText;
+    }
+
+    public List<MemoTextForReportDTO> getInstructionCommentsDTO() {
+        return instructionCommentsDTO;
+    }
+
+    public void setInstructionCommentsDTO(List<MemoTextForReportDTO> instructionCommentsDTO) {
+        this.instructionCommentsDTO = instructionCommentsDTO;
+    }
+
+    public String getIsWas() {
+        return isWas;
+    }
+
+    public void setIsWas(String isWas) {
+        this.isWas = isWas;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
+    public List<SpecificInstructionEditorDTO> getSpecInstructionEditorDTO() {
+        return specInstructionEditorDTO;
+    }
+
+    public void setSpecInstructionEditorDTO(List<SpecificInstructionEditorDTO> specInstructionEditorDTO) {
+        this.specInstructionEditorDTO = specInstructionEditorDTO;
+    }
+
+    public String getOperationDesc() {
+        return operationDesc;
+    }
+
+    public void setOperationDesc(String operationDesc) {
+        this.operationDesc = operationDesc;
     }
 }

@@ -8,6 +8,8 @@
        desc: Populating G_OPERATION_EXT with missing records.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

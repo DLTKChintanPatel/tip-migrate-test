@@ -1,4 +1,4 @@
-// LINT_TAG 1618DC061ABDB0653E3844ED5F28BC76CB3EB8CCD9B9923BD6D3ED1221A84A1D
+// LINT_TAG FD1487762AA65715832CA6BB99EE1D9DBF781365FCDECCDD5A52995A9E162C29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,9 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date newShelfLifeWipExpirationDate;
+    private Long remainingRoomMinutesUpdate;
+    private String newInvnStatus;
+    private Long attachmentGroup;
     
     public Date getNewShelfLifeWipExpirationDate() {
         return newShelfLifeWipExpirationDate;
@@ -62,5 +65,29 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO {
 
     public void setUpdateUncured(Boolean updateUncured) {
         this.updateUncured = updateUncured;
+    }
+
+    public Long getRemainingRoomMinutesUpdate() {
+        return remainingRoomMinutesUpdate;
+    }
+
+    public void setRemainingRoomMinutesUpdate(Long remainingRoomMinutesUpdate) {
+        this.remainingRoomMinutesUpdate = remainingRoomMinutesUpdate;
+    }
+
+    public String getNewInvnStatus() {
+        return newInvnStatus;
+    }
+
+    public void setNewInvnStatus(String newInvnStatus) {
+        this.newInvnStatus = newInvnStatus;
+    }
+
+    public Long getAttachmentGroup() {
+        return attachmentGroup;
+    }
+
+    public void setAttachmentGroup(Long attachmentGroup) {
+        this.attachmentGroup = attachmentGroup;
     }
 }

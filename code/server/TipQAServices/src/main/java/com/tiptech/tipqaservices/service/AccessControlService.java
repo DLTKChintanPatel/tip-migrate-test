@@ -701,18 +701,20 @@ public class AccessControlService {
         TmPersonnelMasterSaveUpdateDTO tmPersonnelMasterSaveUpdateDTO = new TmPersonnelMasterSaveUpdateDTO();
         TmPersonnelDTO tmPersonnelDTO = new TmPersonnelDTO();
         AcIdsDTO acIdsDTO = request.getAcIds();
-        CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
 
         tmPersonnelDTO.setPersonnelId(request.getLoginid());
         tmPersonnelDTO.setLoginid(request.getLoginid());
         tmPersonnelDTO.setFirstname(acIdsDTO.getFirstname());
         tmPersonnelDTO.setLastname(acIdsDTO.getLastname());
         tmPersonnelDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());
-        tmPersonnelDTO.setDeptNum(currentBusinessUnitDTO.getDeptNum());
-        tmPersonnelDTO.setWorkShift(currentBusinessUnitDTO.getWorkShift());
-
         tmPersonnelDTO.setValidDl("F");
         tmPersonnelDTO.setDevPlanCreated("F");
+
+        CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
+        if(currentBusinessUnitDTO != null) {
+            tmPersonnelDTO.setDeptNum(currentBusinessUnitDTO.getDeptNum());
+            tmPersonnelDTO.setWorkShift(currentBusinessUnitDTO.getWorkShift());
+        }
 
         tmPersonnelMasterSaveUpdateDTO.setTmPersonnelDTO(tmPersonnelDTO);
         tmPersonnelMasterSaveUpdateDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());

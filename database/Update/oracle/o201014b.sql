@@ -8,6 +8,8 @@
        desc: SRR Eng Rev - Need Active Directory SSO Integration
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

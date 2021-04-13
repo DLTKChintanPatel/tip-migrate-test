@@ -1,4 +1,4 @@
-// LINT_TAG 5F4B5C738E7A45775AC61589DD9EDCC3BF65DBF22DBC76966BE25815C3C2CE1F
+// LINT_TAG 693B4A7A227085C2DD75783113AFF9C97F3CAE89B374DCB289AF2D74B82B1BEB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -255,6 +255,12 @@ public class SerialNumberRangeService {
         }
 
         return response;
+    }
+
+    @Transactional
+    public SerialNumberRangeResponseDTO getSerialNumberRangeAuto ( SerialNumberRangeRequestDTO requestDTO ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSerialNumberRange(session, requestDTO, true);
     }
     
     @Transactional

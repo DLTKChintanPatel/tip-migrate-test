@@ -8,6 +8,8 @@
        desc: Added DATE_MODIFIED and WHO_MODIFIED to G_UI_ASSET_SPEC_DATA table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

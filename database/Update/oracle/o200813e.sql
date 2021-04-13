@@ -8,6 +8,8 @@
        desc: update values of column IS_DEFAULT in table GT_TOOL_CRITICALITY
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

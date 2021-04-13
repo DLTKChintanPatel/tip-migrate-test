@@ -1,4 +1,4 @@
-// LINT_TAG F316F3D60E5FE1B2235B85441DD006D52E44C4A1F8A98C37A93A980225DDCAC4
+// LINT_TAG 3389C8AE7D5FF3D200780197F2BF593987FDC9F6642BBABD996EBC9CC9F79135
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -244,6 +244,12 @@ public final class PropertyHelper {
         }
 
         return new ArrayList<String>(propertyNames);
+    }
+
+    public static BigDecimal convertFloatToBigDecimal(Object source){
+        Number objToNumberValue = ((Number)source);
+        BigDecimal numberToBigDecimalValue = ((objToNumberValue == null) ? null : new BigDecimal( objToNumberValue.toString() ));
+        return numberToBigDecimalValue;
     }
     
 }

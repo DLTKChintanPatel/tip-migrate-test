@@ -1,4 +1,4 @@
-// LINT_TAG 7F88CC68FF5D6DD87B592DD2BC7A90A3615686E9D226642541FB70E780C3D73
+// LINT_TAG FA9780323264CF506EEA335FFCEBF24AF5F31FBF4B12C203A2E7224FCB9FB98C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,10 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqaservices.service.UserInfo;
+
+import java.util.List;
 
 public class WorkOrderUpdateNotificationDTO {
 
@@ -20,6 +23,21 @@ public class WorkOrderUpdateNotificationDTO {
     private long routingRev;
     private String businessUnit;
     private boolean forApprStatus;
+    private Long changeEventNum;
+    private boolean fromChangeEvent;
+    private Long workOrderRevision;
+    private boolean stepOrderChangeNotification;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
+    private List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps;
+
+    public boolean isStepOrderChangeNotification() {
+        return stepOrderChangeNotification;
+    }
+
+    public void setStepOrderChangeNotification(boolean stepOrderChangeNotification) {
+        this.stepOrderChangeNotification = stepOrderChangeNotification;
+    }
 
     public boolean isForApprStatus() {
         return forApprStatus;
@@ -93,15 +111,64 @@ public class WorkOrderUpdateNotificationDTO {
         return forWOInst;
     }
 
+    public boolean isFromChangeEvent() {
+        return fromChangeEvent;
+    }
+
+    public void setFromChangeEvent(boolean fromChangeEvent) {
+        this.fromChangeEvent = fromChangeEvent;
+    }
+
+    public Long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(Long changeEventNum) {
+        this.changeEventNum = changeEventNum;
+    }
+
+    public Long getWorkOrderRevision() {
+        return workOrderRevision;
+    }
+
+    public void setWorkOrderRevision(Long workOrderRevision) {
+        this.workOrderRevision = workOrderRevision;
+    }
+
     public void setWorkOrderInfo(GWorkOrders workOrder) {
         setWorkOrder(workOrder.getWorkOrder());
         setRoutingRev(workOrder.getRouteRev());
         setBusinessUnit(workOrder.getBusinessUnit());
+        setChangeEventNum(workOrder.getChangeEventNum());
     }
 
     public void setAuthorInfo(UserInfo userInfo) {
         setLoginId(userInfo.getLoginId());
         setFirstName(userInfo.getFirstName());
         setLastName(userInfo.getLastName());
+    }
+
+    public List<WorkOrderOperationStepModifiedResponseDTO> getUpdatedSteps() {
+        return updatedSteps;
+    }
+
+    public void setUpdatedSteps(List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps) {
+        this.updatedSteps = updatedSteps;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="752" pageHeight="555" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -15,7 +16,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="31" splitType="Immediate">
+		<band height="32" splitType="Immediate">
 			<staticText>
 				<reportElement x="38" y="1" width="139" height="20" uuid="94a5f8e6-9eb7-4444-9ac5-60d1e7e8ce6f"/>
 				<textElement>
@@ -24,21 +25,21 @@
 				<text><![CDATA[In-Process Inspection Serial Numbers]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="180" y="1" width="100" height="20" uuid="96998f35-94d2-4dec-a218-5b955825780a"/>
+				<reportElement x="180" y="1" width="120" height="20" uuid="96998f35-94d2-4dec-a218-5b955825780a"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{serialNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="490" y="1" width="65" height="13" uuid="2ce80a65-d35e-473c-96b1-5e020e65d218"/>
+				<reportElement x="660" y="2" width="65" height="13" uuid="2ce80a65-d35e-473c-96b1-5e020e65d218"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
-				<reportElement x="490" y="14" width="65" height="17" uuid="3cb035b4-0dc9-4344-bbff-41db4d1fea79"/>
+				<reportElement x="660" y="15" width="65" height="17" uuid="3cb035b4-0dc9-4344-bbff-41db4d1fea79"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>

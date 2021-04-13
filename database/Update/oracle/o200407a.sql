@@ -8,6 +8,8 @@
        desc: Rename RI manufacturer cage code to cage code
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

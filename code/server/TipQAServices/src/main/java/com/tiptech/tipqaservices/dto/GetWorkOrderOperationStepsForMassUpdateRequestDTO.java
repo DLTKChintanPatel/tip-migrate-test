@@ -1,4 +1,4 @@
-// LINT_TAG 25D148DEACB85213A27B6511D0A4C75BB0EF0051C065F3A610D9A35B47FF363A
+// LINT_TAG ACCB8CF72DD6E06D33BBE042ED82BF3FED3ABE063A6F341F57AA539CDA161F45
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -10,6 +10,9 @@ public class GetWorkOrderOperationStepsForMassUpdateRequestDTO extends BaseReque
     private String stepOrderSub;
     private long routeRev;
     private boolean fromRoutingScreen;
+    private Long planNumber;
+    private Long planRevision;
+    private boolean forChangeEventMassUpdate;
 
     public boolean isFromRoutingScreen() {
         return fromRoutingScreen;
@@ -60,5 +63,29 @@ public class GetWorkOrderOperationStepsForMassUpdateRequestDTO extends BaseReque
     }
 
     public GetWorkOrderOperationStepsForMassUpdateRequestDTO() {
+    }
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public boolean isForChangeEventMassUpdate() {
+        return forChangeEventMassUpdate;
+    }
+
+    public void setForChangeEventMassUpdate(boolean forChangeEventMassUpdate) {
+        this.forChangeEventMassUpdate = forChangeEventMassUpdate;
     }
 }

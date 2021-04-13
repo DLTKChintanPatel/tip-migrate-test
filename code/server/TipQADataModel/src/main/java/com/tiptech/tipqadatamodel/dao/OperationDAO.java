@@ -1,4 +1,4 @@
-// LINT_TAG D28E71FE276D741F4568EFD14A461F477813A5E18FB4AF00478C40983C6823A0
+// LINT_TAG 55E2E80493873C468E86732DD5CAC26D44D0E4EBA6E9D4B78D3C8F08992D1591
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -40,9 +40,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -120,6 +122,7 @@ public class OperationDAO extends BaseDAO {
                 operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
                 operationObj.setGOperationPk(operationObjCurrent.getGOperationPk());
                 operationObj.setCommonOperation(ext == null ? "F": ext.getCommonOperation());
+                operationObj.setCloneAssociatedSpecInst(ext == null ? "F" : ext.getCloneAssociatedSpecInst());
             }
         }
         
@@ -154,7 +157,13 @@ public class OperationDAO extends BaseDAO {
                         gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
                 String[] propertiesToIgnore = {"GOperationPk"};
                 BeanUtils.copyProperties(gOp, operationObj, propertiesToIgnore);
-                operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+                if (ext != null) {
+                    operationObj.setReqSfeWitness(ext.getReqSfeWitness());
+                    operationObj.setApprovalGroup(ext.getApprovalGroup());
+                } else {
+                    operationObj.setReqSfeWitness("N");
+                }
+
                 operationObj.setGOperationPk(operationObjCurrent.getGOperationPk());
             }
         }
@@ -237,6 +246,15 @@ public class OperationDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         return querySingle(session, GOperation.class, conditions);
+    }
+
+    public List<GOperation> getActiveOperationListByPlanNumber(Long planNumber, Long planRevision, List<String> businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(GOperation.class, conditions);
     }
     
     public List<GOperation> getOperationListByPlanNumber(Long planNumber, Long planRevision, List<String> businessUnit) {
@@ -462,26 +480,43 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("appliesToMfg", request.getAppliesToMfg()));
         }
 
+        if(!StringHelper.isNullorEmpty(request.getApprovalGroup())){
+            if(request.getApprovalGroup().contains("%") || request.getApprovalGroup().contains("_")){
+                cr.add(Restrictions.like("approvalGroup", request.getApprovalGroup()));
+            }
+            else{
+                cr.add(Restrictions.eq("approvalGroup", request.getApprovalGroup()));
+            }
+        }
+
         List<GOperationExt> operationExts = cr.list();
         List<GOperation> filteredOperations = new ArrayList<>();
+        Map<String, GOperationExt> operationExtsMap = new HashMap<>();
+
+        for(GOperationExt operationExt : operationExts) {
+            if(!isNull(operationExt.getGOperationPk())){
+                operationExtsMap.put(generateOperationMapKey(operationExt.getGOperationPk(), operationExt.getRevision()), operationExt);
+            }
+        }
 
         for(GOperation operation : operations) {
-            if(StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfg())) {
+            if(areOperationExtensionParametersMissing(request)) {
                 filteredOperations.add(operation);
-            }
-            for(GOperationExt operationExt : operationExts) {
-                if(!isNull(operationExt.getGOperationPk()) &&
-                        operation.getGOperationPk() == operationExt.getGOperationPk() &&
-                        operation.getRevision() == operationExt.getRevision()) {
+            } else {
+                String operationMapKey = generateOperationMapKey(operation.getGOperationPk(), operation.getRevision());
+                if(operationExtsMap.containsKey(operationMapKey)){
+                    GOperationExt operationExt = operationExtsMap.get(operationMapKey);
                     copyProperties(operationExt, operation);
-                    if(!StringHelper.isNullorEmpty(request.getAppliesToTc()) || !StringHelper.isNullorEmpty(request.getAppliesToMfg())) {
-                        filteredOperations.add(operation);
-                    }
+                    filteredOperations.add(operation);
                 }
             }
         }
 
         return filteredOperations;
+    }
+
+    private Boolean areOperationExtensionParametersMissing(OperationCodeQueryRequestDTO request) {
+        return StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfg()) && StringHelper.isNullorEmpty(request.getApprovalGroup());
     }
     
 //    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, long revision){
@@ -594,7 +629,11 @@ public class OperationDAO extends BaseDAO {
                 + " A.APPROVAL_MTSN, \n"
                 + " A.ATTACH_GRP_APPR, \n"
                 + " A.ALLOW_PROCESS_PRERELEASE_TCM, \n"
-                + " A.ALLOW_GROUP_OP_COMPLETION \n"
+                + " A.ALLOW_GROUP_OP_COMPLETION, \n"
+                + " A.APPROVAL_GROUP, \n"
+                +"  A.CLONE_ASSOCIATED_SPEC_INST, \n"
+                + " A.APPLIES_TO_TC, \n"
+                +"  A.APPLIES_TO_MFG \n"
                 + " FROM G_OPERATION_EXT A\n"
                 + " INNER JOIN(\n"
                     + "SELECT OPERATION_CODE\n"
@@ -632,6 +671,10 @@ public class OperationDAO extends BaseDAO {
             ext.setAttachGrpAppr(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setAllowProcessPreReleaseTcm((String )element[i++]);
             ext.setAllowGroupOpCompletion((String) element[i++]);
+            ext.setApprovalGroup((String) element[i++]);
+            ext.setCloneAssociatedSpecInst((String) element[i++]);
+            ext.setAppliesToTc((String) element[i++]);
+            ext.setAppliesToMfg((String) element[i++]);
             extensionList.add(ext);
         }
         return extensionList;
@@ -648,24 +691,30 @@ public class OperationDAO extends BaseDAO {
         List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, null);
         List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null,
                 null, null, "A", businessUnitList);
+        Map<String, GOperationExt> operationExtsMap = new HashMap<>();
+
+        for(GOperationExt operationExt : extensions) {
+            if(operationExt.getRevision() != 0){
+                operationExtsMap.put(generateOperationMapKey(operationExt.getOperationCode(), operationExt.getBusinessUnit(),operationExt.getPlanNumber(), operationExt.getPlanRevision(), operationExt.getRevision()), operationExt);
+            }
+        }
+
         for(GOperation gOp : operations){
-            for(GOperationExt ext : extensions){
-                if(ext != null
-                        && ext.getOperationCode().equals(gOp.getOperationCode())
-                        && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
-                        && (gOp.getPlanNumber() == ext.getPlanNumber())
-                        && (gOp.getPlanRevision() == ext.getPlanRevision())
-                        && ext.getRevision() != 0 && ext.getRevision() == gOp.getRevision()){
-                   //set extension parameters
-                   gOp.setReqSfeWitness(ext.getReqSfeWitness());
-                   gOp.setPlanApprovalStatus(ext.getPlanApprovalStatus());
-                   gOp.setCommonOperation(ext.getCommonOperation());
-                   gOp.setApprovalMtsn(ext.getApprovalMtsn());
-                   gOp.setAttachGrpAppr(ext.getAttachGrpAppr());
-                   gOp.setAllowProcessPreReleaseTcm(ext.getAllowProcessPreReleaseTcm());
-                   gOp.setAllowGroupOpCompletion(ext.getAllowGroupOpCompletion());
-                   break;
-                }
+            String operationMapKey = generateOperationMapKey(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
+            if(operationExtsMap.containsKey(operationMapKey)){
+                GOperationExt operationExt = operationExtsMap.get(operationMapKey);
+                //set extension parameters
+                gOp.setReqSfeWitness(operationExt.getReqSfeWitness());
+                gOp.setPlanApprovalStatus(operationExt.getPlanApprovalStatus());
+                gOp.setCommonOperation(operationExt.getCommonOperation());
+                gOp.setApprovalMtsn(operationExt.getApprovalMtsn());
+                gOp.setAttachGrpAppr(operationExt.getAttachGrpAppr());
+                gOp.setAllowProcessPreReleaseTcm(operationExt.getAllowProcessPreReleaseTcm());
+                gOp.setAllowGroupOpCompletion(operationExt.getAllowGroupOpCompletion());
+                gOp.setApprovalGroup(operationExt.getApprovalGroup());
+                gOp.setCloneAssociatedSpecInst(operationExt.getCloneAssociatedSpecInst());
+                gOp.setAppliesToTc(operationExt.getAppliesToTc());
+                gOp.setAppliesToMfg(operationExt.getAppliesToMfg());
             }
 
             for(GManufacturingPlan plan : manufacturingPlans) {
@@ -697,6 +746,16 @@ public class OperationDAO extends BaseDAO {
                     }
                 })
                 .collect(Collectors.toList());
+        }
+
+        if (request.getCloneAssociatedSpecInst() != null) {
+            operations = operations.stream().filter(item -> {
+                if (item.getCloneAssociatedSpecInst() == null) {
+                    return false;
+                } else {
+                    return item.getCloneAssociatedSpecInst().equals(request.getCloneAssociatedSpecInst());
+                }
+            }).collect(Collectors.toList());
         }
         
         if(request.getAllowProcessPreReleaseTcm()!= null){
@@ -942,16 +1001,7 @@ public class OperationDAO extends BaseDAO {
         response.setDefectRelationList(gOpRelList);
         return response;
     }
-    
-    public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        List<GOperationHist> resultList = cr.list();
-        return resultList;
-    }
-    
+
     public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         return saveOrUpdateOperationCode(session, operationRecord, isNew);
@@ -1008,6 +1058,10 @@ public class OperationDAO extends BaseDAO {
 
             if (StringHelper.isNullorEmpty(extensionProperties.getAppliesToMfg())) {
                 extensionProperties.setAppliesToMfg("T");
+            }
+
+            if (StringHelper.isNullorEmpty(extensionProperties.getCloneAssociatedSpecInst())) {
+                extensionProperties.setCloneAssociatedSpecInst("T");
             }
 
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
@@ -1429,11 +1483,14 @@ public class OperationDAO extends BaseDAO {
                 gOp.setCommonOperation("F");
                 GOperationExt ext = new GOperationExt();
                 BeanUtils.copyProperties(gOp, ext);
-                if(isNull(ext.getAppliesToTc())) {
+                if(StringHelper.isNullorEmpty(ext.getAppliesToTc())) {
                     ext.setAppliesToTc("T");
                 }
-                if(isNull(ext.getAppliesToMfg())) {
+                if(StringHelper.isNullorEmpty(ext.getAppliesToMfg())) {
                     ext.setAppliesToMfg("T");
+                }
+                if (StringHelper.isNullorEmpty(ext.getCloneAssociatedSpecInst())) {
+                    ext.setCloneAssociatedSpecInst("T");
                 }
                 session.saveOrUpdate(gOp);
                 
@@ -1586,5 +1643,31 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("GOperationPk", gOperationPk));
         GOperation gOp = (GOperation) cr.uniqueResult();
         return gOp;
+    }
+
+    public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber, Long planRevision, long opcodeRevision) {
+        GOperation operation = getOperationByRev(operationCode, businessUnitList, planNumber, planRevision, opcodeRevision);
+        if (isNull(operation) || operation.getGOperationPk() == 0) {
+            operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision);
+        }
+        return operation;
+    }
+
+    private String generateOperationMapKey(long GOperationPk, long revision) {
+        return GOperationPk + "_" + revision;
+    }
+
+    private String generateOperationMapKey(String operationCode, String businessUnit, long planNumber, long planRevision, long revision) {
+        return operationCode + "_" + businessUnit + "_" + planNumber + "_" + planRevision + "_" + revision;
+    }
+
+    public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, long planNumber, long planRevision, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GOperationHist> response = queryList(GOperationHist.class, conditions);
+        return response;
     }
 }

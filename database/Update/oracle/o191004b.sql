@@ -8,6 +8,8 @@
        desc: Missing Q_JOIN entry
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

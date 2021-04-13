@@ -341,7 +341,7 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
         this.isCompletedByModified = isCompletedByModified;
     }
 
-    public IpCriteria(long ipCriteriaPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, Long critRev, String critDesc, String measurementReq, Date critDate, String whoModified, String planCode, String processCode, String periodType, String firstarticle, String lotByLot, String rework, Long displayOrder, Long percentQty, Long instMtsn, String engineering, long attachmentGrp, String businessUnit, String accountability, String critStatus, long attachmentGrpTemplate, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String prvntIfPriorCritIncmp) {
+    public IpCriteria(long ipCriteriaPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, Long critRev, String critDesc, String measurementReq, Date critDate, String whoModified, String planCode, String processCode, String periodType, String firstarticle, String lotByLot, String rework, Long displayOrder, Long percentQty, Long instMtsn, String engineering, long attachmentGrp, String businessUnit, String accountability, String critStatus, long attachmentGrpTemplate, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String prvntIfPriorCritIncmp, String validateAlphanumVal, String configurationReportable) {
         this.ipCriteriaPk = ipCriteriaPk;
         this.critSn = critSn;
         this.operationCode = operationCode;
@@ -379,6 +379,8 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
         this.reviewCommentsMtsn = reviewCommentsMtsn;
         this.isReviewTextRevised = isReviewTextRevised;
         this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+        this.validateAlphanumVal = validateAlphanumVal;
+        this.configurationReportable =configurationReportable;
     }
     
     

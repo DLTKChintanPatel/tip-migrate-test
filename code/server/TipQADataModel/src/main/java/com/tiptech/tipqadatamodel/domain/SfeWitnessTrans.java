@@ -1,4 +1,4 @@
-// LINT_TAG 9549D0E847C0F21B6A343385E25A69602B5C257C454FD42D48F7D05130CA0D10
+// LINT_TAG 1E96271C0B4D9F9430AD20820A3F24EC389C4BD6EAD092AD6870C7BC51790177
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,8 @@ public class SfeWitnessTrans extends DomainBase{
     private Long witnessCommentMtsn;
     private String RStatus;
     private Long attachmentGrp;
+    private String firstName;
+    private String lastName;
 
     public SfeWitnessTrans() {
         super();
@@ -148,4 +150,19 @@ public class SfeWitnessTrans extends DomainBase{
         this.attachmentGrp = attachmentGrp;
     }
 
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 }

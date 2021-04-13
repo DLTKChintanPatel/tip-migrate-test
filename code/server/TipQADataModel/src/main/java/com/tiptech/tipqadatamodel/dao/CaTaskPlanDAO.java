@@ -1,4 +1,4 @@
-// LINT_TAG 11BA04981867E82CF77DC8B3438EC289B592628FE9B20499489CDC18CBD6FC54
+// LINT_TAG A2FEFBADA349C9CC5EE8E2F0F6D03C8F22E2701964950877189805FAD484229A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,21 +12,23 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
-import static java.util.Objects.isNull;
+import java.util.List;
 import java.util.Set;
-import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
-import org.springframework.beans.BeanUtils;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -73,16 +75,26 @@ public class CaTaskPlanDAO extends BaseDAO{
   }
     
     public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(long ULSN, String businessUnit){      
-        String sql = 
-                "SELECT CA_TASK_PLAN_TEMPLATE_LOWER.* \n" +
-                "FROM CA_TASK_PLAN_TEMPLATE_LOWER \n" +
-                "WHERE \n" +
-                "   CA_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN =:ULSN \n" +
-                "   AND (CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = :businessUnit) \n" +
-                "ORDER BY CA_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE, CA_TASK_PLAN_TEMPLATE_LOWER.CORRECT_CODE";
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT CA_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_LLSN, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.CORRECT_CODE, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.CORRECT_LONG_DESC, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.TASK_PLAN_MTSN, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.ATTACH_GRP_TASK_PLAN, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.WHO_MODIFIED, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.DATE_MODIFIED, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE, \n");
+        sb.append("       CA_TASK_PLAN_TEMPLATE_LOWER.ASSIGN_TO \n");
+        sb.append("FROM CA_TASK_PLAN_TEMPLATE_LOWER \n");
+        sb.append("WHERE \n");
+        sb.append("   CA_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN =:ULSN \n");
+        sb.append("   AND (CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = :businessUnit) \n");
+        sb.append("ORDER BY CA_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE, CA_TASK_PLAN_TEMPLATE_LOWER.CORRECT_CODE");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql);
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("ULSN", ULSN);
         query.setParameter("businessUnit", businessUnit);
         List<CaTaskPlanTemplateLowerDTO> response = new ArrayList<>();
@@ -109,14 +121,18 @@ public class CaTaskPlanDAO extends BaseDAO{
     
     public List<CaTaskPlanTemplateUpperDTO> getTaskPlanTemplateUpper(String templateName, List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
-        sql.append(
-                "SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
-                "FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
-                "WHERE \n" +
-                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) \n");
-                if(templateName!=null){
-                  sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME =:templateName ");  
-                }
+        sql.append("SELECT CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_ULSN, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.WHO_MODIFIED, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.DATE_MODIFIED \n");
+        sql.append("FROM CA_TASK_PLAN_TEMPLATE_UPPER \n");
+        sql.append("WHERE \n");
+        sql.append("   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) \n");
+        if(templateName!=null){
+            sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME =:templateName ");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -143,11 +159,15 @@ public class CaTaskPlanDAO extends BaseDAO{
     
     public List<CaTaskPlanTemplateUpperDTO> getTaskPlanTemplateUpper(String templateName, String templateDesc, List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
-        sql.append(
-                "SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
-                "FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
-                "WHERE \n" +
-                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) \n");
+        sql.append("SELECT CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_ULSN, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.WHO_MODIFIED, \n");
+        sql.append("       CA_TASK_PLAN_TEMPLATE_UPPER.DATE_MODIFIED \n");
+        sql.append("FROM CA_TASK_PLAN_TEMPLATE_UPPER \n");
+        sql.append("WHERE \n");
+        sql.append("   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) \n");
 
         if (!isNullorEmpty(templateName)) {
             if(templateName.contains("%") || templateName.contains("_")) {
@@ -193,15 +213,17 @@ public class CaTaskPlanDAO extends BaseDAO{
     
     public List<CaTypeTaskPlanTemplateDTO> getTypeTaskPlanTemplate(String caType, List<String> businessUnits){
         List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<>(); 
-        String sql = 
-                " SELECT CA_TYPE_TASK_PLAN_TEMPLATE.* \n" +
-                " FROM CA_TYPE_TASK_PLAN_TEMPLATE \n" +
-                " Where \n" +
-                "   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType) AND \n" +
-                "   (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits)) ";
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE, \n");
+        sql.append("        CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME, \n");
+        sql.append("        CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT \n");
+        sql.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE \n");
+        sql.append(" Where \n");
+        sql.append("   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType) AND \n");
+        sql.append("   (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits))");
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("caType", caType);
         query.setParameter("businessUnits", businessUnits); 
         List<Object[]> queryResponse1 = query.list();
@@ -216,13 +238,18 @@ public class CaTaskPlanDAO extends BaseDAO{
             }
         }
         else{
-            String sql2 = 
-                    " SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
-                    " FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
-                    " Where \n" +
-                    "   (CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits)) ";
+            StringBuilder sql2 = new StringBuilder(512);
+            sql2.append("SELECT CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_ULSN, \n");
+            sql2.append("       CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME, \n");
+            sql2.append("       CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, \n");
+            sql2.append("       CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT, \n");
+            sql2.append("       CA_TASK_PLAN_TEMPLATE_UPPER.WHO_MODIFIED, \n");
+            sql2.append("       CA_TASK_PLAN_TEMPLATE_UPPER.DATE_MODIFIED \n");
+            sql2.append("FROM CA_TASK_PLAN_TEMPLATE_UPPER \n");
+            sql2.append("WHERE \n");
+            sql2.append("   (CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits)) ");
 
-            NativeQuery query2 = session.createNativeQuery(sql2);
+            NativeQuery query2 = session.createNativeQuery(sql2.toString());
             query2.setParameter("businessUnits", businessUnits); 
             List<Object[]> queryResponse2 = query2.list();
             for(Object item[] : queryResponse2){

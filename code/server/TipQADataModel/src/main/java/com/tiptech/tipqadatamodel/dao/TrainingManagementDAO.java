@@ -1,4 +1,4 @@
-// LINT_TAG 567692DD986BBF7C36D95739458DBAAB1BAB98F23CF48237E394BD0FD2589D50
+// LINT_TAG B034AEB6E154B7F50665B82F3AF03554F10ECC0F7252DA11E2C902BE07AF13F5
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
@@ -1329,6 +1330,15 @@ public class TrainingManagementDAO extends BaseDAO {
         }
         return response;
     }
+
+    public List<TmPersonnelBumJob> getTmPersonnelBumJobList (long pisn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBumJob.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<TmPersonnelBumJob> response = cr.list();
+        return response;
+    }
     
     public Long getNextPisn(){
         StringBuilder sb = new StringBuilder(1024);
@@ -1358,8 +1368,16 @@ public class TrainingManagementDAO extends BaseDAO {
         TmPersonnelBum tmPersonalBum = (TmPersonnelBum) cr.uniqueResult();   
         return tmPersonalBum;        
     }
-    
-    
+
+    public List<TmPersonnelBumAudit> getTmPersonalBumAudit (long pisn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBumAudit.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<TmPersonnelBumAudit> tmPersonalBumList = cr.list();
+        return tmPersonalBumList;
+    }
+
     public void saveUpdateObject(Object object) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

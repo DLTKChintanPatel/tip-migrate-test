@@ -1,4 +1,4 @@
-// LINT_TAG DB9FC647243D14170CCC4BECEB6E4B5EA419E0331E7267F13BF4471B43A480D6
+// LINT_TAG EF4247A7537012CABF6E7396FC0F8A5187E5EF5911D2D65861F6F2EA4A374102
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -14,6 +14,8 @@ import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -64,7 +66,11 @@ public class TestInspectListService {
         boolean userHasSkillLevel = doesUserHaveSkillLevel(req);
 
         List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
-        
+
+        if(testInspectList != null && testInspectList.size() > 0) {
+            testInspectList = testInspectList.stream().filter(rec -> !rec.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+        }
+
         TestInspectListResponseDTO response = new TestInspectListResponseDTO(partIsOnHold, userHasSkillLevel, partNumber, partDesc, testInspectList);
         return response;
     }

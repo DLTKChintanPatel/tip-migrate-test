@@ -1,30 +1,35 @@
-// LINT_TAG 9FB06B1C104BA8D1F5F436171865D79F6512D5B23423FDA2A415292C7871F688
+// LINT_TAG 76FC5A7ECB7070DD9D094651869A6AB78C4E007B460762DEA64F17DA7C84BF6F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import static java.util.Objects.isNull;
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
  *
@@ -99,11 +104,20 @@ public class AttachmentController {
                 byte[] contents = attachment.getAttachment();
 
                 HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 //lgh: need a good way to detect type baed on file extension or stream
                 String filename = attachment.getFilename();
+                Optional<String> extension = Optional.ofNullable(filename)
+                        .filter(f -> f.contains("."))
+                        .map(f -> f.substring(filename.lastIndexOf(".") + 1));
+                String extension1 = extension.get();
+                if(!isNull(req.getPage()) && !isNull(extension1) && extension1.toLowerCase().equals("pdf")) {
+                    headers.setContentType(MediaType.APPLICATION_PDF);
+                    headers.setContentDisposition(ContentDisposition.inline().filename(filename).build());
+                } else {
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    headers.setContentDispositionFormData("attachment", filename);
+                }
 
-                headers.setContentDispositionFormData("attachment", filename);
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);

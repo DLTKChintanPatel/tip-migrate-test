@@ -1,4 +1,4 @@
-// LINT_TAG 5B6382DE56E44AA51C85CDA31C8A3ED019B75AD18A855394889970250DDE3BB9
+// LINT_TAG 1C8521B650383EB643C32029767AE3834CCA11801CAAB7092FA50F1854F19CCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -338,7 +338,9 @@ public class RiRecordDAO extends BaseDAO{
       cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
       cr.add( Restrictions.in( "businessUnit", businessUnits) );
       cr.add( Restrictions.eq( "supplier", supplier) );
-      cr.add( Restrictions.eq( "siteCode", siteCode) );
+      if (siteCode != null) {
+          cr.add( Restrictions.eq( "siteCode", siteCode) );
+      }
       List<RiRecord> riList = (List<RiRecord>) cr.list();
       if ( riList == null ) {
           riList = new ArrayList<>();
@@ -403,7 +405,7 @@ public class RiRecordDAO extends BaseDAO{
             session.save(riRecordAudit);
     }
     
-    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits){
+    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, boolean isSiteCodeManagedBU, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
         if(!isNullorEmpty(req.getReceiverNumber())){
@@ -437,7 +439,7 @@ public class RiRecordDAO extends BaseDAO{
                 cr.add(Restrictions.eq("supplier", req.getSupplier()));
             }
         }
-        if(!isNullorEmpty(req.getSiteCode())){
+        if(isSiteCodeManagedBU && !isNullorEmpty(req.getSiteCode())){
             if(req.getSiteCode().contains("%") || req.getSiteCode().contains("_")){
                 cr.add(Restrictions.like("siteCode", req.getSiteCode()));
             }else{
@@ -512,6 +514,13 @@ public class RiRecordDAO extends BaseDAO{
             }
             else if(!req.isIsSerialized() && req.isIsLotControlled()){
                 cr.add(Restrictions.eq("isLotControlled", "T"));
+            }
+        }
+        if(req.getDateCompletedCheck() != null) {
+            if(req.getDateCompletedCheck()) {
+                cr.add(Restrictions.isNotNull("dateCompleted"));
+            } else {
+                cr.add(Restrictions.isNull("dateCompleted"));
             }
         }
         

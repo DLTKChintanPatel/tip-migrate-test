@@ -1,4 +1,4 @@
-// LINT_TAG 26FFEB0E4D5720DD3BEC00429D67290F2744001D756240CA37B6FDEEF494560F
+// LINT_TAG ABB16329E2E20AC537611CAA9F1075EB41BC25D5CF20678DA170EB7627784ED0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,7 +101,7 @@ public class SFETraceableItemDTO {
     }
 
     public void setPrioritySequence ( Long prioritySequence ) {
-        this.prioritySequence = prioritySequence;
+        this.prioritySequence = (prioritySequence == null) ? 0L : prioritySequence;
     }
 
     public Date getSchCompleteDate () {

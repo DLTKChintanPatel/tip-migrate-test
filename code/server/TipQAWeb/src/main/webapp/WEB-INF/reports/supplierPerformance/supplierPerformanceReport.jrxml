@@ -20,7 +20,9 @@
 	<parameter name="complimentaryclose" class="java.lang.String"/>
 	<parameter name="author" class="java.lang.String"/>
 	<parameter name="authorTitle" class="java.lang.String"/>
-	<parameter name="qualityPerformaceChartLabel" class="java.lang.String"/>
+	<parameter name="deliveryPerformaceChartLabel" class="java.lang.String"/>
+	<parameter name="receiverDueDateLabel" class="java.lang.String"/>
+	<parameter name="poDueDateLabel" class="java.lang.String"/>
 	<parameter name="blendedRatingDataSubreport1" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="monthlyRatingHistoryDataSubreport4" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="yearMonthRangeDataSubreport5" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -36,6 +38,7 @@
 	<parameter name="showCaSummary" class="java.lang.String"/>
 	<parameter name="showNcSummary" class="java.lang.String"/>
 	<parameter name="showPoDelivery" class="java.lang.String"/>
+	<parameter name="showDeliveryDtl" class="java.lang.String"/>
 	<parameter name="showMonthDetail" class="java.lang.String"/>
 	<parameter name="piecesTotal" class="java.math.BigDecimal"/>
 	<parameter name="piecesEarly" class="java.math.BigDecimal"/>
@@ -118,6 +121,9 @@
 				<subreportParameter name="deliveryPerformanceDataSubreport2">
 					<subreportParameterExpression><![CDATA[$P{deliveryPerformanceDataSubreport2}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="deliveryPerformaceChartLabel">
+					<subreportParameterExpression><![CDATA[$P{deliveryPerformaceChartLabel}]]></subreportParameterExpression>
+				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{deliveryPerformanceDataSubreport2}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["deliveryPerformanceChartSubreport2.jasper"]]></subreportExpression>
 			</subreport>
@@ -127,9 +133,6 @@
 				</reportElement>
 				<subreportParameter name="qualityPerformanceDataSubreport3">
 					<subreportParameterExpression><![CDATA[$P{qualityPerformanceDataSubreport3}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="qualityPerformaceChartLabel">
-					<subreportParameterExpression><![CDATA[$P{qualityPerformaceChartLabel}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{qualityPerformanceDataSubreport3}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["qualityPerformanceChartSubreport3.jasper"]]></subreportExpression>
@@ -166,10 +169,13 @@
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
 				<reportElement positionType="Float" x="0" y="257" width="555" height="20" uuid="69fd7669-5f8c-4240-975e-ff79c398f0c3">
-					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showPoDelivery}) && $P{poDetailsDataSubreport6} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showDeliveryDtl}) && $P{poDetailsDataSubreport6} != null)]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="poDetailsDataSubreport6">
 					<subreportParameterExpression><![CDATA[$P{poDetailsDataSubreport6}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="receiverDueDateLabel">
+					<subreportParameterExpression><![CDATA[$P{receiverDueDateLabel}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{poDetailsDataSubreport6}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["poDetailsSubreport6.jasper"]]></subreportExpression>

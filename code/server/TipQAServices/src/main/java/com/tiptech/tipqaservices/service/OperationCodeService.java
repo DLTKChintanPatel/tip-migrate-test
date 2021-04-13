@@ -1,14 +1,18 @@
-// LINT_TAG AAAFCB5901F73E5C64149ADBEE5F36FB615A795808301B424ACC7BC80B4A60A9
+// LINT_TAG 59B1DFB68FB390FCFDA8FBD0EE22687DD25DD34E56F3D543AECF89E0F25707DE
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -58,6 +62,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -97,6 +102,12 @@ public class OperationCodeService {
     
     @Autowired
     private CustomElementDAO customElementDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -138,7 +149,7 @@ public class OperationCodeService {
     
     public OperationCodeAuditTrailResponseDTO getOperationCodeAuditTrail(OperationCodeAuditTrailRequestDTO request){
         OperationCodeAuditTrailResponseDTO response = new OperationCodeAuditTrailResponseDTO();
-        List<GOperationHist> historyList =  operationDAO.getOperationCodeAuditTrail(request.getOperationCode(), request.getBusinessUnit());
+        List<GOperationHist> historyList = operationDAO.getOperationCodeAuditTrail(request.getOperationCode(), request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
         response.setgOperationHistList(historyList);
         return response;
     }
@@ -148,6 +159,14 @@ public class OperationCodeService {
         Date dateModified = dateUtils.getCurrentDBDate();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+            String approvalGroup = request.getOperationRecord().getApprovalGroup();
+            if(!StringHelper.isNullorEmpty(approvalGroup)){
+                GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnits, approvalGroup);
+                if(isNull(gApprGroups)) {
+                    response.setMessage("INVALID_APPROVAL_GROUP");
+                    return response;
+                }
+            }
             if(request.isIsOperationCodeDetailUpdated()){
                 ManufacturingPlanDTO existingManufacturingPlanDto = new ManufacturingPlanDTO();
                 if(request.getOperationRecord().getPlanNumber() != 0){
@@ -319,17 +338,27 @@ public class OperationCodeService {
         }
         return changeEvent;
     }
-    
-    //checks if operation code exists.
-    //be sure the businessUnitList is grabbed using getAllowQueryLbuCodeMaint where needed before using
+
+    /// This method for user Input. As For a input value % Or _ is not expected to be Like operation. It is expected to exist in db as same as input.
+    /// As like query returns most similar value at top. So, comparing with 0 only
     public boolean doesOperationCodeExist(String operationCode, List<String> businessUnitList){
-        OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
-        requestForOpeartionCodeExistInDb.setOperationCode(operationCode);
+        OperationCodeQueryRequestDTO requestForOperationCodeExistInDb =  new OperationCodeQueryRequestDTO();
+        requestForOperationCodeExistInDb.setOperationCode(operationCode);
         boolean operationCodeExist = false;
-        operationCodeExist = (!isNull(operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList()) && !operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList().isEmpty());
+        List<GOperation> operationCodeList = operationDAO.
+                getOperationCodeQueryResult(requestForOperationCodeExistInDb, businessUnitList).getOperationCodeList();
+        operationCodeExist = (!isNull(operationCodeList) && !operationCodeList.isEmpty());
+        if(operationCodeExist){
+            operationCodeExist &= checkIfTheExactOperationCodeExit(operationCode, operationCodeList);
+        }
         return operationCodeExist;
     }
-    
+
+    private boolean checkIfTheExactOperationCodeExit(String operationCode, List<GOperation> operationList){
+        return !operationList.stream().map(x -> operationCode.equals(x.getOperationCode()))
+                .collect(Collectors.toList()).isEmpty();
+    }
+
     private void saveOpCodeToSkillLevelRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
         OperationSkillRelationListResponseDTO opCodeToSkillFromDb = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(),
                 request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), businessUnits);
@@ -460,7 +489,13 @@ public class OperationCodeService {
             }
         }
     }
-    
+
+    /**
+     * Clone operation code when steps are copied from one route to another
+     * @param req contains the info such as operation, mfg plan, routes to clone the operation for one route to another
+     * @return Returns the cloned operation when original operation is not common, returns null otherwise
+     * @throws Exception
+     */
     public GOperation cloneOperationCode(CloneOperationCodeRequestDTO req) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         
@@ -478,7 +513,7 @@ public class OperationCodeService {
             newOperationRecord = existingOpCodeRecord;
         } else {
             GOperation oldOperationRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
-            if (oldOperationRecord != null) {
+            if (oldOperationRecord != null && !"T".equals(oldOperationRecord.getCommonOperation())) {
                 newOperationRecord = new GOperation();
                 BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
                 newOperationRecord.setGOperationPk(0);
@@ -699,15 +734,23 @@ public class OperationCodeService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<IpOperationToCrit> existingCriteria = criteriaDAO.getIpOperationtoCritList(request.getOperationCode(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
         if((request.isIsNew() && existingCriteria.size() > 0 )
-                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
-                || existingCriteria.size() > 1 ){
+                || (existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                    && existingCriteria.get(0).getIpOperationToCritPk() != request.getIpOperationToCritPk()) || existingCriteria.size() > 1 ){
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
-                response.setMessage("No Active Criteria Exists");
+                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+                return response;
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())) {
+            boolean warehouseExists = warehouseDAO.warehouseExists(request.getWarehouse(), businessUnitList);
+            if(!warehouseExists){
+                response.setMessage("PLEASE_ENTER_VALID_WAREHOUSE");
                 return response;
             }
         }
@@ -800,6 +843,34 @@ public class OperationCodeService {
             }
         }
         return associatedRecords;
+    }
+
+    public List<SnSpecInstructions> getInstructionsAssociatedToTheRouteStepInactivated(List<GRouteOperationSteps> routeSteps, List<String> buList, GManufacturingPlan plan) {
+        List<SnSpecInstructions> instructionsInactivated = new ArrayList<>();
+        for(GRouteOperationSteps routeStep: routeSteps) {
+            List<SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(routeStep.getOperationCode(), routeStep.getStepOrder(),
+                    routeStep.getStepOrderSub(), routeStep.getPlanNumber(),
+                    routeStep.getPlanRevision(), plan.getPartNumber(), plan.getPartRevision(), null, null, buList);
+            for (SnSpecInstructions instruction : instructions) {
+                SnSpecInstructions instructionInactivated = new SnSpecInstructions();
+                BeanUtils.copyProperties(instruction, instructionInactivated);
+                instructionInactivated.setRStatus("I"); // inactivating the record
+                instructionsInactivated.add(instructionInactivated);
+            }
+        }
+        return instructionsInactivated;
+    }
+
+    public GOperation getPlanSpecificOperation(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        GOperation operationRecord = null;
+        if(operationCode != null && businessUnitList != null) {
+            operationRecord = operationDAO.getOperation(operationCode, planNumber, planRevision, businessUnitList);
+            //If no plan specific instance is found, try to find operation instance with no plan details
+            if(operationRecord == null) {
+                operationRecord = operationDAO.getOperation(operationCode, 0L, 0L, businessUnitList);
+            }
+        }
+        return operationRecord;
     }
 
 }

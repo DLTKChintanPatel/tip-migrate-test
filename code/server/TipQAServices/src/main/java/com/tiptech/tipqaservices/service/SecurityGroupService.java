@@ -1,4 +1,4 @@
-// LINT_TAG 1DE52538FDE5C24F7423A3E147CEE80BA1BED9A1AA6BF351CCFFE217FD701A4E
+// LINT_TAG DF1F5872A0916A6E2F4D27DF5E159008C11227D0B778AA128866DA466810C77F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
@@ -271,6 +272,12 @@ public class SecurityGroupService {
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
         //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
+
+        //setExtension Table properties
+        NcPwadminExt ncPwadminExt = new NcPwadminExt();
+        BeanUtils.copyProperties(ncPwadmin, ncPwadminExt);
+        ncPwadminExt.setNcPwadmin(ncPwadmin);
+        ncPwadmin.setNcPwadminExt(ncPwadminExt);
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
@@ -318,9 +325,14 @@ public class SecurityGroupService {
     public SecGrpToApprRelListResponseDTO getSecToApprRelList(SecGrpRelListRequestDTO request) {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         List<SecGrpToApprDTO> res = new ArrayList();
-
+        List<GSecToApprGrp> secGrpToApprList = new ArrayList();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GSecToApprGrp> secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToApprGrp.class);
+
+        if (!isNull(request.getSecurityGroupList()) && request.getSecurityGroupList().size() > 0) {
+            secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroupList(), request.getBusinessUnit(), GSecToApprGrp.class);
+        } else {
+            secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToApprGrp.class);
+        }
 
         for (int i = 0; i < secGrpToApprList.size(); i++) {
             SecGrpToApprDTO obj = new SecGrpToApprDTO();

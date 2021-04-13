@@ -40,7 +40,7 @@ import java.util.Objects;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.10.3";
+    public static final String TARGET_TIPQA_VERSION = "10.0.0.15";
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -59,9 +59,7 @@ public class LicenseService {
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
-
-        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);;
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense();
 
         String resp;
 
@@ -76,7 +74,7 @@ public class LicenseService {
         
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, dateUtils.getCurrentDBDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -161,8 +159,7 @@ public class LicenseService {
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
         boolean isLogout = licenseRequestDTO.getIsLogout();
-        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);     
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense1(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense();
 
         String resp;
 
@@ -174,7 +171,7 @@ public class LicenseService {
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, isVersionAbove77, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, dateUtils.getCurrentDBDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -274,13 +271,9 @@ public class LicenseService {
                         isAccessAllowed = false;
                     }
                     break;
-                case "SR" :
-                    if(licenseInfo.hasSRLicense()){
-                        isAccessAllowed = true;
-                    }
-                    break;
+                case "SM" :
                 case "SQM" :
-                    if(licenseInfo.hasSqmLicense()){
+                    if(licenseInfo.hasSMLicense()){
                         isAccessAllowed = true;
                     }
                     break;
@@ -367,7 +360,7 @@ public class LicenseService {
                     }
                     break;
                 case "SQMSeats" :
-                    if(licenseInfo.hasSQMSeatsLicense()){
+                    if(licenseInfo.hasSupplierSeatsLicense()){
                         isAccessAllowed = true;
                     }
                     break;
@@ -481,11 +474,10 @@ public class LicenseService {
         licenseResponseDTO.setSn(licenseInfo.hasSNLicense());
         licenseResponseDTO.setSpc(licenseInfo.hasSPCLicense());
         licenseResponseDTO.setSpr(licenseInfo.hasSPRLicense());
-        licenseResponseDTO.setSr(licenseInfo.hasSRLicense());
+        licenseResponseDTO.setSm(licenseInfo.hasSMLicense());
         licenseResponseDTO.setTi(licenseInfo.hasTILicense());
         licenseResponseDTO.setTm(licenseInfo.hasTMLicense());
         licenseResponseDTO.setApq(licenseInfo.hasAPQLicense());
-        licenseResponseDTO.setSqm(licenseInfo.hasSqmLicense());
         licenseResponseDTO.setMes(licenseInfo.hasMESLicense());
         licenseResponseDTO.setFme(licenseInfo.hasFMELicense());
         licenseResponseDTO.setRsk(licenseInfo.hasRSKLicense());
@@ -507,7 +499,6 @@ public class LicenseService {
         licenseResponseDTO.setViewonlyseats(licenseInfo.getQaLicense().viewonlyseats);
         licenseResponseDTO.setSupplierseats(licenseInfo.getQaLicense().supplierseats);
         licenseResponseDTO.setCustomerseats(licenseInfo.getQaLicense().customerseats);
-        licenseResponseDTO.setSqmSeats(licenseInfo.getQaLicense().sQMSeats);
         licenseResponseDTO.setExpiration(licenseInfo.getQaLicense().expiration);
         licenseResponseDTO.setInstanceID(licenseInfo.qaLicense.instanceID);
 

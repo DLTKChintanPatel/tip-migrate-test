@@ -1,7 +1,8 @@
-// LINT_TAG A5DE538791D00AD9A6A6BECF1FDBBFB1328C6345B11CD63739B24DEB459F8617
+// LINT_TAG D630C0450BB7072A20F4752031614BBAA5B181956F5CEFDF442184040DCA0D70
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
+import com.tiptech.tipqaservices.dto.DispositionManagerResponseDTO;
 import com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDispositionManagerDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -211,7 +212,7 @@ public class NonconformanceDispositionManagerControllerTest {
             List<NonconformanceDispositionManagerDTO> expResult = null;
 
             //Act
-            List<NonconformanceDispositionManagerDTO> result = instance.saveDispositionManagerData(aRequest);
+            DispositionManagerResponseDTO result = instance.saveDispositionManagerData(aRequest);
 
             //Assert
             assertEquals(expResult, result);
@@ -234,8 +235,8 @@ public class NonconformanceDispositionManagerControllerTest {
             NonconformanceDispositionManagerController instance = new NonconformanceDispositionManagerController();
 
             //Act
-            List<NonconformanceDispositionManagerDTO> result = instance.saveDispositionManagerData(aRequest);
-            resultValue = result.get(0).getMessage();
+            DispositionManagerResponseDTO result = instance.saveDispositionManagerData(aRequest);
+            resultValue = result.getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));
@@ -261,7 +262,7 @@ public class NonconformanceDispositionManagerControllerTest {
             List<NonconformanceDispositionManagerDTO> expResult = null;
 
             //Act
-            List<NonconformanceDispositionManagerDTO> result = instance.cleanup(aRequest, request);
+            DispositionManagerResponseDTO result = instance.cleanup(aRequest, request);
 
             //Assert
             assertEquals(expResult, result);
@@ -285,8 +286,8 @@ public class NonconformanceDispositionManagerControllerTest {
             request.setRemoteHost("test");
             NonconformanceDispositionManagerController instance = new NonconformanceDispositionManagerController();
             //Act
-            List<NonconformanceDispositionManagerDTO> result = instance.cleanup(aRequest, request);
-            resultValue = result.get(0).getMessage();
+            DispositionManagerResponseDTO result = instance.cleanup(aRequest, request);
+            resultValue = result.getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));

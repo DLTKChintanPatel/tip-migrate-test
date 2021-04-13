@@ -9,6 +9,8 @@
  New Fields: Add G_NOTIFICATION_TEMPLATE table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,7 +1,13 @@
-// LINT_TAG E09A964F893E1532B7F76A6E748736B15D2F9037382D771BC823F5BD5F80A9E0
+// LINT_TAG 93F9CB28B0BE0F4292C9A1BCDC9C13BF007D7661BB2B7ADE0D1FAB5DA2304382
 
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -44,6 +50,34 @@ public class MfgOperationCodeForReportDTO {
     private Date approvalDateModified;
     private List<MfgOperationSkillDefectForReportDTO> skillLevelRelationData;
     private List<MfgOperationSkillDefectForReportDTO> defectCodeRelationData;
+    private String allowModsByUsr;
+    private BigDecimal operationOffset;
+    private String RStatus;
+    private long defectPopupSn;
+    private String snPopupType;
+    private long attachmentGrpTemplate;
+    private String hostMrpType;
+    private String hostOrganization;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date hostLastImportDate;
+    private Long customPopupRevision;
+
+    //extension table parameters
+
+    private long planRevision;
+    private String commonOperation;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
+    private String allowGroupOpCompletion;
+    private String appliesToMfg;
+    private String appliesToTc;
+    private String cloneAssociatedSpecInst;
+    private String approvalGroup;
+
+    /// Non Db field for isWas Report identification
+    private String isWas;
+    private boolean deleted;
 
     public String getOperationCode() {
         return operationCode;
@@ -348,7 +382,175 @@ public class MfgOperationCodeForReportDTO {
     public void setDefectCodeRelationData(List<MfgOperationSkillDefectForReportDTO> defectCodeRelationData) {
         this.defectCodeRelationData = defectCodeRelationData;
     }
-    
+
+    public String getAllowModsByUsr() {
+        return allowModsByUsr;
+    }
+
+    public void setAllowModsByUsr(String allowModsByUsr) {
+        this.allowModsByUsr = allowModsByUsr;
+    }
+
+    public BigDecimal getOperationOffset() {
+        return operationOffset;
+    }
+
+    public void setOperationOffset(BigDecimal operationOffset) {
+        this.operationOffset = operationOffset;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public long getDefectPopupSn() {
+        return defectPopupSn;
+    }
+
+    public void setDefectPopupSn(long defectPopupSn) {
+        this.defectPopupSn = defectPopupSn;
+    }
+
+    public String getSnPopupType() {
+        return snPopupType;
+    }
+
+    public void setSnPopupType(String snPopupType) {
+        this.snPopupType = snPopupType;
+    }
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public Long getCustomPopupRevision() {
+        return customPopupRevision;
+    }
+
+    public void setCustomPopupRevision(Long customPopupRevision) {
+        this.customPopupRevision = customPopupRevision;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
+    }
+
+    public String getAllowGroupOpCompletion() {
+        return allowGroupOpCompletion;
+    }
+
+    public void setAllowGroupOpCompletion(String allowGroupOpCompletion) {
+        this.allowGroupOpCompletion = allowGroupOpCompletion;
+    }
+
+    public String getAppliesToMfg() {
+        return appliesToMfg;
+    }
+
+    public void setAppliesToMfg(String appliesToMfg) {
+        this.appliesToMfg = appliesToMfg;
+    }
+
+    public String getAppliesToTc() {
+        return appliesToTc;
+    }
+
+    public void setAppliesToTc(String appliesToTc) {
+        this.appliesToTc = appliesToTc;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public String getIsWas() {
+        return isWas;
+    }
+
+    public void setIsWas(String isWas) {
+        this.isWas = isWas;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
     /**
      * This function converts the Operation Method key to its appropriate values.
      * Used to get the values directly in Operation Method field.

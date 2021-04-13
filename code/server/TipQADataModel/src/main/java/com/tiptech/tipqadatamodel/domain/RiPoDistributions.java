@@ -1,4 +1,4 @@
-// LINT_TAG BCE2A336F9391F6F614D0E15FE8A68B1529D00E90233910BABE07F42BE256D14
+// LINT_TAG BF246BAA0B081875F18A2047FFB0C4774636987518A4353B847FFAA4C6B74527
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -41,6 +41,7 @@ public class RiPoDistributions extends DomainBase {
     private String locationScrapBin;
     private String locationDitBin;
     private BigDecimal qtyReturned;
+    private BigDecimal qtyCorrected;
 
     public long getRiPoDistributionsPk() {
         return riPoDistributionsPk;
@@ -79,6 +80,9 @@ public class RiPoDistributions extends DomainBase {
     }
 
     public void setProject(String project) {
+        if(String.valueOf(0).equals(project)) {
+            project = null;
+        }
         this.project = project;
     }
 
@@ -320,5 +324,13 @@ public class RiPoDistributions extends DomainBase {
 
     public void setQtyReturned(BigDecimal qtyReturned) {
         this.qtyReturned = qtyReturned;
+    }
+
+    public BigDecimal getQtyCorrected() {
+        return qtyCorrected;
+    }
+
+    public void setQtyCorrected(BigDecimal qtyCorrected) {
+        this.qtyCorrected = qtyCorrected;
     }
 }

@@ -22,6 +22,7 @@ public class SaveWorkOrderDataRequestDTO {
     private boolean specificRoutingInit;
     private GWorkOrders workOrderRecord;
     private List<WoOpStepResultTextDTO> woOperationStepsList;
+    private List<WoOpStepResultTextDTO> initWoOperationStepsList;
     private String priority;
 
     public String getBusinessUnit() {
@@ -78,6 +79,14 @@ public class SaveWorkOrderDataRequestDTO {
 
     public void setWoOperationStepsList(List<WoOpStepResultTextDTO> woOperationStepsList) {
         this.woOperationStepsList = woOperationStepsList;
+    }
+
+    public List<WoOpStepResultTextDTO> getInitWoOperationStepsList() {
+        return initWoOperationStepsList;
+    }
+
+    public void setInitWoOperationStepsList(List<WoOpStepResultTextDTO> initWoOperationStepsList) {
+        this.initWoOperationStepsList = initWoOperationStepsList;
     }
 
     public String getPriority() {

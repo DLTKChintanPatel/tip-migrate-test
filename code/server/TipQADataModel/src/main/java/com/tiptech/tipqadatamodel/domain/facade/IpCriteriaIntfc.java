@@ -50,5 +50,9 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public String getMachineDataTestName();
 
     public void setMachineDataTestName(String machineDataTestName);
+
+    public String getProcessCode();
+
+    public void setProcessCode(String processCode);
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E3D2761997C7C7EAAF910DD7E6743018FCE24CBE59AFC489C81B5F9270D7CBB6
+// LINT_TAG 236CE3B24D5865166B82D152BCA1D6FECE1B8DAB629753B2E33FB4C257B973C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -397,6 +397,7 @@ import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
@@ -3651,14 +3652,16 @@ public class CommonCodeMaintService {
             GtProgramToLoginResponseDTO gtProgramToLoginResponseDTO = new GtProgramToLoginResponseDTO();
 
             AcIds acIdRec = businessUnitDAO.getAcIds(pl.getLoginid());
-            gtProgramToLoginResponseDTO.setFirstname(acIdRec.getFirstname());
-            gtProgramToLoginResponseDTO.setLastname(acIdRec.getLastname());
-            gtProgramToLoginResponseDTO.setProgramCode(pl.getProgramCode());
-            gtProgramToLoginResponseDTO.setLoginid(pl.getLoginid());
-            gtProgramToLoginResponseDTO.setBusinessUnit(pl.getBusinessUnit());
-            gtProgramToLoginResponseDTO.setOrigBusinessUnit(pl.getOrigBusinessUnit());
-            gtProgramToLoginResponseDTO.setGtProgramToLoginPk(pl.getGtProgramToLoginPk());
-            programToLoginList.add(gtProgramToLoginResponseDTO);
+            if(acIdRec != null) {
+                gtProgramToLoginResponseDTO.setFirstname(acIdRec.getFirstname());
+                gtProgramToLoginResponseDTO.setLastname(acIdRec.getLastname());
+                gtProgramToLoginResponseDTO.setProgramCode(pl.getProgramCode());
+                gtProgramToLoginResponseDTO.setLoginid(pl.getLoginid());
+                gtProgramToLoginResponseDTO.setBusinessUnit(pl.getBusinessUnit());
+                gtProgramToLoginResponseDTO.setOrigBusinessUnit(pl.getOrigBusinessUnit());
+                gtProgramToLoginResponseDTO.setGtProgramToLoginPk(pl.getGtProgramToLoginPk());
+                programToLoginList.add(gtProgramToLoginResponseDTO);
+            }
         }
         response.setGtProgramToLoginList(programToLoginList);
         return response;
@@ -4766,27 +4769,29 @@ public class CommonCodeMaintService {
             // Need to get Tst Station List using a raw SQL query
             // because we are calling this getGtMaster method for each tst station record
             GtMaster subToolGtMaster = gtMasterDAO.getGtMaster(gtTstStn.getBusinessUnit(), gtTstStn.getSubToolNum());
-            response.setGtTstStationPk(gtTstStn.getGtTstStationPk());
-            response.setToolNum(gtTstStn.getToolNum());
-            response.setSubToolNum(gtTstStn.getSubToolNum());
-            response.setBusinessUnit(gtTstStn.getBusinessUnit());
-            response.setLocation(subToolGtMaster.getLocation());
-            response.setToolNumDesc(subToolGtMaster.getToolNumDesc());
-            response.setGtStatusCode(subToolGtMaster.getGtStatusCode());
-            response.setManufacturerSn(subToolGtMaster.getManufacturerSn());
-            response.setPartNumber(subToolGtMaster.getPartNumber());
-            response.setCalDueDate(subToolGtMaster.getCalDueDate());
-            response.setGtype(subToolGtMaster.getGtype());
-            response.setStockRoom(subToolGtMaster.getStockRoom());
-            response.setLocationCode(subToolGtMaster.getLocationCode());
-            response.setCustodian(subToolGtMaster.getCustodian());
-            response.setOwningOrganization(subToolGtMaster.getOwningOrganization());
-            response.setOwningDepartment(subToolGtMaster.getOwningDepartment());
-            response.setLocationCmnts(subToolGtMaster.getLocationCmnts());
-            response.setModelNum(subToolGtMaster.getModelNum());
-            response.setRangeNum(subToolGtMaster.getRangeNum());
-            response.setWhoModified(gtTstStn.getWhoModified());
-            gTstStationlist.add(response);
+            if(subToolGtMaster != null) {
+                response.setGtTstStationPk(gtTstStn.getGtTstStationPk());
+                response.setToolNum(gtTstStn.getToolNum());
+                response.setSubToolNum(gtTstStn.getSubToolNum());
+                response.setBusinessUnit(gtTstStn.getBusinessUnit());
+                response.setLocation(subToolGtMaster.getLocation());
+                response.setToolNumDesc(subToolGtMaster.getToolNumDesc());
+                response.setGtStatusCode(subToolGtMaster.getGtStatusCode());
+                response.setManufacturerSn(subToolGtMaster.getManufacturerSn());
+                response.setPartNumber(subToolGtMaster.getPartNumber());
+                response.setCalDueDate(subToolGtMaster.getCalDueDate());
+                response.setGtype(subToolGtMaster.getGtype());
+                response.setStockRoom(subToolGtMaster.getStockRoom());
+                response.setLocationCode(subToolGtMaster.getLocationCode());
+                response.setCustodian(subToolGtMaster.getCustodian());
+                response.setOwningOrganization(subToolGtMaster.getOwningOrganization());
+                response.setOwningDepartment(subToolGtMaster.getOwningDepartment());
+                response.setLocationCmnts(subToolGtMaster.getLocationCmnts());
+                response.setModelNum(subToolGtMaster.getModelNum());
+                response.setRangeNum(subToolGtMaster.getRangeNum());
+                response.setWhoModified(gtTstStn.getWhoModified());
+                gTstStationlist.add(response);
+            }
         }
         responseList.setGtTstStationList(gTstStationlist);
         return responseList;
@@ -5161,6 +5166,14 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public ManufacturerUpdateResponseDTO getManufacturer(ManufacturerRequestDTO request) throws Exception {
+        ManufacturerUpdateResponseDTO response = new ManufacturerUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturer manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer(), businessUnits);
+        response.setManufacturer(manufacturer);
+        return response;
+    }
+
     public ManufacturerListResponseDTO getManufacturerList(FindFormManufacturerRequestDTO request) throws Exception {
         ManufacturerListResponseDTO response = new ManufacturerListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -5423,6 +5436,7 @@ public class CommonCodeMaintService {
         } else if(request.isIsNew() && letter != null && request.isUseHistory()) {
             //use history record ... which is the only option for using the same lot code
             letter.setrStatus("A");
+            BeanUtils.copyProperties(request.getSampleLetter(), letter, "gSampleLettersPk");
             gSampleLettersDAO.saveOrUpdate(letter);
             GSampleLettersExt extLetter = new GSampleLettersExt();
             BeanUtils.copyProperties(letter, extLetter);

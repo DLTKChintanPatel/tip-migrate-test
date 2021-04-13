@@ -1,4 +1,4 @@
-// LINT_TAG BCE89509F603D9B9A630CB3BB8CABDF4B42513DD65D16E6669CE53CB845EB660
+// LINT_TAG 615AF8B8B0268AE478E02C89AE691A09FB67F8EC63D50C9DD2CE1857599C2E66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,23 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
     private Long routeNumber;
     private Long planNumber;
     private Long planRevision;
+    private Long opcodeRevision;
     private boolean manageByRoute = false;
+
+    public WorkInstructionListRequestDTO() {}
+
+    public WorkInstructionListRequestDTO(String operationCode, String partNumber, String partRevision, String workOrder, String businessUnit, Long stepOrder, Long stepOrderSub, Long planNumber, Long planRevision, boolean manageByRoute) {
+        this.operationCode = operationCode;
+        this.partNumber = partNumber;
+        this.partRevision = partRevision;
+        this.workOrder = workOrder;
+        this.businessUnit = businessUnit;
+        this.stepOrder = stepOrder;
+        this.stepOrderSub = stepOrderSub;
+        this.planNumber = planNumber;
+        this.planRevision = planRevision;
+        this.manageByRoute = manageByRoute;
+    }
 
     public String getOperationCode() {
         return operationCode;
@@ -121,5 +137,13 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
 
     public void setManageByRoute(boolean manageByRoute) {
         this.manageByRoute = manageByRoute;
+    }
+
+    public Long getOpcodeRevision() {
+        return opcodeRevision;
+    }
+
+    public void setOpcodeRevision(Long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
     }
 }

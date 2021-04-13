@@ -1,4 +1,4 @@
-// LINT_TAG 8510B7DBFA200CB3BDCAA6627CC8368A0C68840F2028B1808BE9CF7C170CD865
+// LINT_TAG C5E475A2AEC3AB0FF998E2F6ACABD79752C24C2D4D48552990E18E9027C84BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,13 +12,18 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.MdPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqPwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
@@ -38,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveShopFloorExecutionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
@@ -47,17 +53,24 @@ import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
+import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
+import com.tiptech.tipqaservices.dto.GtAllPwadminReqDTO;
+import com.tiptech.tipqaservices.dto.GtAllPwadminRespDTO;
+import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
+import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
 
 import java.util.List;
-import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
-import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
-
 import java.util.ArrayList;
-
 import static java.util.Objects.isNull;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -115,6 +128,12 @@ public class AccessService {
 
     public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(SaveNonConformanceModuleDTO request) {
         ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
+        NcPwadminExt ncPwadminExt = request.getNcPwadmin().getNcPwadminExt();
+        if(ncPwadminExt == null) {
+            ncPwadminExt = new NcPwadminExt();
+        }
+        ncPwadminExt.setNcPwadmin(request.getNcPwadmin());
+        request.getNcPwadmin().setNcPwadminExt(ncPwadminExt);
         securityDAO.saveOrUpdate(request.getNcPwadmin());
         response.setNcPwAdmin(securityDAO.getNonConformanceModuleData(request.getNcPwadmin().getSecurityGroup(), request.getNcPwadmin().getBusinessUnit()));
         return response;
@@ -479,5 +498,16 @@ public class AccessService {
         securityDAO.saveOrUpdate(request.getApqPwadmin());
         response.setApqPwadmin(securityDAO.getAdvProductQualityModuleData(request.getApqPwadmin().getSecurityGroup(), request.getApqPwadmin().getBusinessUnit()));
         return response;
+    }
+
+    public List<String> getSecurityGroupList(String loginId, String businessUnit) {
+        List<AcSecurityGroupDTO> securityGroupDTOs = securityDAO.getSecurityGroups(loginId, businessUnit);
+        List<String> securityGroups = new ArrayList<>();
+
+        for(AcSecurityGroupDTO secGroupDTO: securityGroupDTOs) {
+            securityGroups.add(secGroupDTO.getSecurityGroup());
+        }
+
+        return securityGroups;
     }
 }

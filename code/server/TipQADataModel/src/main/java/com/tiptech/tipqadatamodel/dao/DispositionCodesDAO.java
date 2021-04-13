@@ -1,4 +1,4 @@
-// LINT_TAG 681D27E08CABFC1A545CB995A982933D16F0E0AA072D3C7AA3C747AEC142B703
+// LINT_TAG D6A73D41CA4C21B956FA20D3C6DBFA31944EDDBA9932C976EAA23C736B56F0D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,18 +161,21 @@ public class DispositionCodesDAO {
         return defectCodeForNc;
     }
 
-    public GDispCodes getDisposition(String disCode, String businessUnit) {
+    public GDispCodes getActiveDisposition(String disCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.in("disCode", disCode));
         cr.add(Restrictions.eq("RStatus", "A"));
         GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
         return gDispositionCode;
     }
-    
+
     public GDispCodes getDisposition(String disCode, List<String> businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+        return getDisposition(disCode, businessUnit, sessionFactory.getCurrentSession());
+    }
+    
+    public GDispCodes getDisposition(String disCode, List<String> businessUnit,Session session) {
         Criteria cr = session.createCriteria(GDispCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.add(Restrictions.eq("disCode", disCode));

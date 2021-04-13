@@ -8,6 +8,8 @@
        desc: Remove erroneous data from and add Unique Index to RI_PGRP_TO_CRIT_EXT
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);
@@ -46,7 +48,7 @@ BEGIN
 										AND RI_PGRP_TO_CRIT_EXT.DATE_REVISED = MAXQUERY.MAXDATEREVISED
 									)';
 			SELECT count(*) into v_pk_exists FROM all_constraints 
-			  WHERE upper(table_name) = 'RI_COMM_TO_CRIT_EXT' 
+			  WHERE upper(table_name) = 'RI_PGRP_TO_CRIT_EXT' 
 			  AND CONSTRAINT_TYPE = 'P';
 			if (v_pk_exists = 0) then
 				Execute Immediate 'ALTER TABLE RI_PGRP_TO_CRIT_EXT ADD CONSTRAINT RI_PGRP_TO_CRIT_EXT_PK PRIMARY KEY (RI_PGRP_TO_CRIT_PK)';

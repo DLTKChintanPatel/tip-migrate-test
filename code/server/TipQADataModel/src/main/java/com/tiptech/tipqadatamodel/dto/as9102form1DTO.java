@@ -5,6 +5,7 @@ public class as9102form1DTO {
     private String partNumber;
     private String partDesc;
     private String serialNum;
+    private String partRevision;
     private String sn;
 
     public as9102form1DTO() {
@@ -32,6 +33,14 @@ public class as9102form1DTO {
 
     public void setSerialNum(String serialNum) {
         this.serialNum = serialNum;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
     }
 
     public String getSn() {

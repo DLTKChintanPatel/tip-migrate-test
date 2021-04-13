@@ -8,6 +8,8 @@
        desc: Add comments mtsn and attachment group fields to SR Qualitative Analysis records.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,4 +1,4 @@
-// LINT_TAG 9AC51CDE1F191EEC9C95161548F476E5B18179B3DED939F93C16C5851471C49
+// LINT_TAG 831B9FD1CB2FE038CBD3D3488BC28BCECEAC140D4210C1275E896F7DF29D02C2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -582,7 +582,7 @@ public class LoginController {
             if (request != null && request.validate()){
                 response = userService.ifUserHasSkills(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ValidateUserSkillsResponseDTO();
             response.setMessage(e.getMessage());

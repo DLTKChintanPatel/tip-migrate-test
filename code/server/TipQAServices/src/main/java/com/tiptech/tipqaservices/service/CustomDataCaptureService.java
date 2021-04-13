@@ -1,4 +1,4 @@
-// LINT_TAG 253810071CEE983A1434F9D1EE642BAA59FEA85E92104E408E2F413394CC4EDA
+// LINT_TAG 46B91506B6D591559F5A76FCFBCB5D5D3AE5627748F4D33374A7C644DDD9DBEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -669,7 +669,7 @@ public class CustomDataCaptureService {
             //updateRelation the relation table
             if(success) {
                 //This array is use to determine whether we need to save revision in GUiRecordsToElemets table or not.
-                String[] modulesToSaveRevision = {"SN", "IPS", "IPC", "RIS", "RIC"};
+                String[] modulesToSaveRevision = {"SN", "SNS", "IPS", "IPC", "RIS", "RIC"};
                 response.setCustomRecordDetail(customRecordToSave);
             
                 GUiRecordsToElements operationToCustomRecordRelation = null;
@@ -1030,7 +1030,9 @@ public class CustomDataCaptureService {
             if(!recordAssetElementIds.isEmpty()) {
                 List<Long> recordAssetCustomPks = snCustomData.stream().filter(record -> recordAssetElementIds.contains(record.getElementId())).collect(Collectors.toList())
                         .stream().map(record -> record.getSnCustomDataPk()).collect(Collectors.toList());
-                snAssetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkList(recordAssetCustomPks);
+                if(!recordAssetCustomPks.isEmpty()) {
+                    snAssetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkList(recordAssetCustomPks);
+                }
             }
         }
         return snAssetCustomData;
@@ -1421,6 +1423,7 @@ public class CustomDataCaptureService {
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
         uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
         uiElement.setMachineDataTestName(request.getMachineDataTestName());
+        uiElement.setToleranceValidation(request.getToleranceValidation());
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
@@ -1594,7 +1597,6 @@ public class CustomDataCaptureService {
     
     public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
         boolean success = true;
-        
         //Check for locked revisions of element
         List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
         if(moduleSn != 0 && !StringHelper.isNullorEmpty(businessUnit)) {
@@ -1848,7 +1850,24 @@ public class CustomDataCaptureService {
                                 java.util.logging.Logger.getLogger(CustomDataCaptureService.class.getName()).log(Level.SEVERE, null, ex);
                                 throw ex;
                             }
-                        } 
+                        }
+
+                        //Create corresponding sn_asset_custom_data record for new sn_custom_data
+                        List<SnAssetCustomData> oldAssetCustomDataList = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(snCustomDataOld.getSnCustomDataPk());
+                        if(oldAssetCustomDataList != null && oldAssetCustomDataList.size() > 0) {
+                            List<SnAssetCustomData> newSnAssetCustomList = new ArrayList<>();
+                            for(SnAssetCustomData assetCustomData : oldAssetCustomDataList) {
+                                SnAssetCustomData newAssetCustomData = new SnAssetCustomData();
+                                PropertyHelper.copyProperties(assetCustomData, newAssetCustomData);
+                                newAssetCustomData.setSnCustomDataPk(snCustomDataTrans.getSnCustomDataPk());
+                                newAssetCustomData.setSnAssetCustomDataPk(0);
+                                newAssetCustomData.setWhoModified(userInfo.getLoginId());
+                                newAssetCustomData.setDateModified(now);
+                                newSnAssetCustomList.add(newAssetCustomData);
+                            }
+                            shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
+                        }
+
                     }
                 }
             }
@@ -2498,8 +2517,10 @@ public class CustomDataCaptureService {
             String[] propertiesToIgnore = {"customDataCalc"};
             PropertyHelper.copyProperties(customData, responseDto, propertiesToIgnore);
             Clob clobObject = customData.getCustomDataCalc();
-            String clobString = clobObject.getSubString(1, (int) clobObject.length());
-            responseDto.setCustomDataCalc(clobString);
+            if(clobObject != null) {
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                responseDto.setCustomDataCalc(clobString);
+            }
             response.setCustomData(responseDto);
         } else {
             response.setCustomData(null);

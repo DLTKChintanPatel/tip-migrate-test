@@ -1,4 +1,4 @@
-// LINT_TAG 24E2B2CF20E680108A88D3A5496A6A670CCBCC8F73B502620AD2B1357717F95D
+// LINT_TAG 9FB040F129CC269BCAFAFD0DD4B4C09766F7EFF2157AB21D8D1875401D99FDB7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class GetSpecificInstructiosForPlanRequestDTO extends BaseRequestDTO{
     private long planNumber;
     private long planRevision;
+    private boolean excludePlanZeroInstructions;
 
     public void setPlanNumber(long planNumber) {
         this.planNumber = planNumber;
@@ -22,5 +23,13 @@ public class GetSpecificInstructiosForPlanRequestDTO extends BaseRequestDTO{
 
     public long getPlanRevision() {
         return planRevision;
+    }
+
+    public boolean isExcludePlanZeroInstructions() {
+        return excludePlanZeroInstructions;
+    }
+
+    public void setExcludePlanZeroInstructions(boolean excludePlanZeroInstructions) {
+        this.excludePlanZeroInstructions = excludePlanZeroInstructions;
     }
 }

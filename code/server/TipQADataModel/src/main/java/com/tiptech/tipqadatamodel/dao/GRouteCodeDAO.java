@@ -1,4 +1,4 @@
-// LINT_TAG 7326A51B7431FBA902F28FFA42E5DEDDEFA411A30FAA191209BBA2E31529733B
+// LINT_TAG 7703996694C13C9C2682E6B643355767B341F553EC65B194484818DBA2DD2CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,35 @@ public class GRouteCodeDAO extends BaseDAO{
         
     public List<GRouteCode> getRouteCodeList (FindFormRouteCodeRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(4092);
-        sql.append(" SELECT DISTINCT rc.*");
+        sql.append(" SELECT DISTINCT rc.ROUTE_CODE, ");
+        sql.append("rc.ROUTE_DESC, ");
+        sql.append("rc.ROUTE_REV, ");
+        sql.append("rc.R_STATUS, ");
+        sql.append("rc.WHO_MODIFIED, ");
+        sql.append("rc.DATE_MODIFIED, ");
+        sql.append("rc.BUSINESS_UNIT, ");
+        sql.append("rc.NCSN, ");
+        sql.append("rc.NCNUMBER, ");
+        sql.append("rc.NC_LETTER, ");
+        sql.append("rc.LINE_NUMBER, ");
+        sql.append("rc.ORIG_ROUTE_CODE, ");
+        sql.append("rc.WORK_ORDER, ");
+        sql.append("rc.MRP_ROUTE_REV, ");
+        sql.append("rc.SUPERSEDE_PREV, ");
+        sql.append("rc.HOST_MRP_TYPE, ");
+        sql.append("rc.HOST_ORGANIZATION, ");
+        sql.append("rc.HOST_LAST_IMPORT_DATE, ");
+        sql.append("rc.ROUTE_TYPE, ");
+        sql.append("rc.ROUTE_RELEASED, ");
+        sql.append("rc.ROUTE_NUMBER, ");
+        sql.append("rc.ROUTING_SEQUENCE_ID, ");
+        sql.append("rc.ALTERNATE, ");
+        sql.append("rc.G_ROUTE_CODE_PK, ");
+        sql.append("rc.PLAN_NUMBER, ");
+        sql.append("rc.PLAN_REVISION, ");
+        sql.append("rc.PLAN_APPROVAL_STATUS, ");
+        sql.append("rc.APPROVAL_MTSN, ");
+        sql.append("rc.ATTACH_GRP_APPR ");
         sql.append(" FROM G_ROUTE_CODE rc ");
         getRouteMaxRevisionJoinSql(sql, "rc");
         sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");
@@ -355,7 +383,32 @@ public class GRouteCodeDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT ");
         sql.append(" '' EMPTY1, '' EMPTY2, ");
-        sql.append(" rc.*");
+        sql.append("rc.ROUTE_CODE, ");
+        sql.append("rc.ROUTE_DESC, ");
+        sql.append("rc.ROUTE_REV, ");
+        sql.append("rc.R_STATUS, ");
+        sql.append("rc.WHO_MODIFIED, ");
+        sql.append("rc.DATE_MODIFIED, ");
+        sql.append("rc.BUSINESS_UNIT, ");
+        sql.append("rc.NCSN, ");
+        sql.append("rc.NCNUMBER, ");
+        sql.append("rc.NC_LETTER, ");
+        sql.append("rc.LINE_NUMBER, ");
+        sql.append("rc.ORIG_ROUTE_CODE, ");
+        sql.append("rc.WORK_ORDER, ");
+        sql.append("rc.MRP_ROUTE_REV, ");
+        sql.append("rc.SUPERSEDE_PREV, ");
+        sql.append("rc.HOST_MRP_TYPE, ");
+        sql.append("rc.HOST_ORGANIZATION, ");
+        sql.append("rc.HOST_LAST_IMPORT_DATE, ");
+        sql.append("rc.ROUTE_TYPE, ");
+        sql.append("rc.ROUTE_RELEASED, ");
+        sql.append("rc.ROUTE_NUMBER, ");
+        sql.append("rc.ROUTING_SEQUENCE_ID, ");
+        sql.append("rc.ALTERNATE, ");
+        sql.append("rc.G_ROUTE_CODE_PK, ");
+        sql.append("rc.PLAN_NUMBER, ");
+        sql.append("rc.PLAN_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
 //        if(!StringHelper.isNullorEmpty(req.getOperationCode()) 
@@ -474,6 +527,9 @@ public class GRouteCodeDAO extends BaseDAO{
         //needs to be null because querying for 0 is a valid query
         if(req.getPlanNumber() != null ){
             sql.append(" AND rc.PLAN_NUMBER = :planNumber "); 
+        }
+        if(req.getPlanRevision() != null ){
+            sql.append(" AND rc.PLAN_REVISION = :planRevision ");
         }
         
         if(!StringHelper.isNullorEmpty(req.getOperationCode())){
@@ -620,6 +676,11 @@ public class GRouteCodeDAO extends BaseDAO{
         if(req.getPlanNumber() != null){
             query.setParameter("planNumber", req.getPlanNumber()); 
         }
+
+        if(req.getPlanRevision() != null){
+            query.setParameter("planRevision", req.getPlanRevision());
+        }
+
         if(req.getDateRevisedFrom() != null){
            query.setParameter("dateRevisedFrom", req.getDateRevisedFrom()); 
         }
@@ -667,7 +728,7 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("routeNumber", routeNumber)); 
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
+        if (mrpRouteRev != null) {
             cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
@@ -899,7 +960,9 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" G_ROUTE_OPERATION_STEPS.WORK_CENTER, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.MRP_ROUTE_REV, ");
-        sql.append(" G_ROUTE_OPERATION_STEPS.ALTERNATE ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ALTERNATE, ");
+        sql.append(" G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ALTERNATE_GRP ");
         sql.append(" FROM G_ROUTE_OPERATION_STEPS  ");
         sql.append(" LEFT JOIN G_OPERATION_HIST ON (G_OPERATION_HIST.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE AND G_ROUTE_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION AND G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION_HIST.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_ROUTE_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
@@ -976,13 +1039,25 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         return queryList(GRouteCode.class, conditions);
     }
+
+    public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision,
+                                                            List<String> businessUnitList, String rStatus) {
+        return getLatestRouteCodeByManufacturingPlan(planNumber, planRevision, businessUnitList, rStatus, null);
+    }
     
-    public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
+    public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision,
+                                                            List<String> businessUnitList, String rStatus, String routeCode) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT * FROM G_ROUTE_CODE");
         sql.append("        WHERE PLAN_NUMBER = :planNumber");
         sql.append("        AND PLAN_REVISION = :planRevision");
         sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            sql.append("        AND R_STATUS = :rStatus");
+        }
+        if(!StringHelper.isNullorEmpty(routeCode)) {
+            sql.append("  AND ROUTE_CODE = :routeCode");
+        }
         sql.append("        ORDER BY ROUTE_REV DESC");
         
         Session session = sessionFactory.getCurrentSession();
@@ -991,6 +1066,12 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnitList", businessUnitList);
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
+        }
+        if(!StringHelper.isNullorEmpty(routeCode)){
+            query.setParameter("routeCode", routeCode);
+        }
         query.setFirstResult(0);
         query.setMaxResults(1);
         return (GRouteCode) query.uniqueResult();
@@ -1197,7 +1278,36 @@ public class GRouteCodeDAO extends BaseDAO{
     
     public List<RouteCodeDTO> getRouteCodeFindFormList (FindFormRouteCodeRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(4092);
-        sql.append(" SELECT DISTINCT rc.*, ");
+        sql.append(" SELECT DISTINCT ");
+        sql.append("rc.ROUTE_CODE, ");
+        sql.append("rc.ROUTE_DESC, ");
+        sql.append("rc.ROUTE_REV, ");
+        sql.append("rc.R_STATUS, ");
+        sql.append("rc.WHO_MODIFIED, ");
+        sql.append("rc.DATE_MODIFIED, ");
+        sql.append("rc.BUSINESS_UNIT, ");
+        sql.append("rc.NCSN, ");
+        sql.append("rc.NCNUMBER, ");
+        sql.append("rc.NC_LETTER, ");
+        sql.append("rc.LINE_NUMBER, ");
+        sql.append("rc.ORIG_ROUTE_CODE, ");
+        sql.append("rc.WORK_ORDER, ");
+        sql.append("rc.MRP_ROUTE_REV, ");
+        sql.append("rc.SUPERSEDE_PREV, ");
+        sql.append("rc.HOST_MRP_TYPE, ");
+        sql.append("rc.HOST_ORGANIZATION, ");
+        sql.append("rc.HOST_LAST_IMPORT_DATE, ");
+        sql.append("rc.ROUTE_TYPE, ");
+        sql.append("rc.ROUTE_RELEASED, ");
+        sql.append("rc.ROUTE_NUMBER, ");
+        sql.append("rc.ROUTING_SEQUENCE_ID, ");
+        sql.append("rc.ALTERNATE, ");
+        sql.append("rc.G_ROUTE_CODE_PK, ");
+        sql.append("rc.PLAN_NUMBER, ");
+        sql.append("rc.PLAN_REVISION, ");
+        sql.append("rc.PLAN_APPROVAL_STATUS, ");
+        sql.append("rc.APPROVAL_MTSN, ");
+        sql.append("rc.ATTACH_GRP_APPR, ");
         sql.append(" gmp.PART_NUMBER, ");
         sql.append(" gmp.PART_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
@@ -1324,6 +1434,11 @@ public class GRouteCodeDAO extends BaseDAO{
                 sql.append(" AND gmp.PART_REVISION = :partRevision ");
             }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getPlanApprovalStatus())) {
+            sql.append(" AND gmp.PLAN_APPROVAL_STATUS = :planApprovalStatus ");
+        }
+
         sql.append(" ORDER BY rc.ROUTE_CODE ASC ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1389,6 +1504,10 @@ public class GRouteCodeDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartRevision())){
             query.setParameter("partRevision", req.getPartRevision());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getPlanApprovalStatus())) {
+            query.setParameter("planApprovalStatus", req.getPlanApprovalStatus());
         }
         
         /*if (req.getParentPlanNumber() != -1) {

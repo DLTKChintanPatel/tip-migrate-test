@@ -1,4 +1,4 @@
-// LINT_TAG 77855490EA06F36554FA452BD4EA5A17C67374441F4833DA9738C70287D317A6
+// LINT_TAG F1944C658F7C6E7C4B3186D73B4B2EB7FF57E0D1036F8BCAECAE6D46F5A2B78F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,27 +178,44 @@ public class CaTypeService {
         CaTypeUpdateSaveResponseDTO response = new CaTypeUpdateSaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeRecord().getBusinessUnit());
         CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
+        if(!isNull(caTypeRecord) && request.isIsNew()) {
+            response.setMessage("DUPLICATE_CA_TYPE");
+            return response;
+        }
         CaType newCaTypeRecord = new CaType();
         if(request.isIsNew()) {
-            if(!isNull(caTypeRecord)) {
-                response.setMessage("DUPLICATE_CA_TYPE");
-                return response;
+            CaTypeHist caTypeHist = caTypeDAO.getCaTypeHist(request.getCaTypeRecord().getType(), null, businessUnits);
+            if (request.getUseHistory() == null) {
+                if (!isNull(caTypeHist) && isNull(caTypeRecord)) {
+                    response.setMessage("DUPLICATE_CA_TYPE_USE_HISTORY");
+                    return response;
+                }
+                BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord);
+            } else {
+                if(!isNull(caTypeHist) && isNull(caTypeRecord)){
+                    String[] excluded = {"caTypePk"};
+                    caTypeRecord = new CaType();
+                    caTypeRecord.setCaTypeExt(new CaTypeExt());
+                    BeanUtils.copyProperties(caTypeHist, caTypeRecord, excluded);
+                    BeanUtils.copyProperties(caTypeHist.getCaTypeExt(), caTypeRecord.getCaTypeExt(), excluded);
+                }
+                if (!request.getUseHistory()) {
+                    BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord);
+                    newCaTypeRecord.setTypeRev(caTypeRecord.getTypeRev());
+                } else {
+                    BeanUtils.copyProperties(caTypeRecord, newCaTypeRecord);
+                }
             }
         } else if (!isNull(caTypeRecord)) {
-            BeanUtils.copyProperties(caTypeRecord, newCaTypeRecord);
+            BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
         }
-        String[] excluded = {"caTypePk", "businessUnit", "typeRev", "revDate", "whoModified", "caTypeCommentsText", "caTypeCommentsUpdated"};
-        BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord, excluded);
-        if(request.isIsNew()) {
-            newCaTypeRecord.setBusinessUnit(request.getCaTypeRecord().getBusinessUnit());
-        }
         newCaTypeRecord.setTypeRev(newCaTypeRecord.getTypeRev() + 1);
         newCaTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
         newCaTypeRecord.setWhoModified(userInfo.getLoginId());
-        if(request.getCaTypeRecord().isCaTypeCommentsUpdated()) {
+        if(request.getCaTypeRecord().isCaTypeCommentsUpdated() && (request.getUseHistory() == null || !request.getUseHistory())) {
             newCaTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), request.getCaTypeRecord().getCaTypeCommentsText(), 0L));
         }
         newCaTypeRecord.getCaTypeExt().setCaType(newCaTypeRecord);
@@ -216,7 +233,7 @@ public class CaTypeService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getType());
         if (!isNull(caTypeRecord)) {
-            caTypeDAO.deleteCaTypeRecord(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
+            caTypeDAO.deleteCaType(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
         }

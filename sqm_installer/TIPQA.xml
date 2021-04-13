@@ -206,7 +206,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/DB-Updater.bat</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-					<windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
+                    <windowsIcon>${installdir}/TIPQA.ico</windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
                 <shortcut>
@@ -314,9 +314,12 @@
                     <destination>${installdir}</destination>
                     <name>programfileswindows</name>
                     <platforms>windows-x64</platforms>
+                    <actionList>
+                        <changePermissions files="${installdir}/*" permissions="0777"/>
+                    </actionList>
                     <distributionFileList>
                         <distributionFile>
-                            <origin>sm_installation_root/apache-tomcat-9.0.39-windows-x64.zip</origin>
+                            <origin>sm_installation_root/apache-tomcat-9.0.44-windows-x64.zip</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/TipQAWeb.war</origin>
@@ -345,7 +348,7 @@
                         <distributionFile>
                             <origin>sm_installation_root/DB-Updater.bat</origin>
                         </distributionFile>
-						<distributionFile>
+                        <distributionFile>
                             <origin>sm_installation_root/icon/TIPQA.ico</origin>
                         </distributionFile>
                         <distributionFile>
@@ -451,18 +454,18 @@
     <initializationActionList>
         <setInstallerVariable>
             <name>default_tomcat_directory</name>
-            <value>apache-tomcat-9.0.39</value>
+            <value>apache-tomcat-9.0.44</value>
         </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Oracle Java Runtime Environment (JRE) 8 update 251(or higher) or OpenJDK 8 update 192(or higher) is required to be installed.</explanation>
+            <explanation>Oracle Java Runtime Environment (JRE) / OpenJDK 14 or 15 is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Oracle Java Runtime Environment (JRE) 1.8 update 251(or higher) or OpenJDK 1.8 update 192(or higher). Please install the supported version.
+The application supports Oracle Java Runtime Environment (JRE) / OpenJDK 14 or 15. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -472,15 +475,15 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <validVersionList>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>15.0</maxVersion>
-                    <minVersion>1.8.0_192</minVersion>
+                    <maxVersion>15</maxVersion>
+                    <minVersion>14</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>openjdk</vendor>
                 </validVersion>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>15.0</maxVersion>
-                    <minVersion>1.8.0_251</minVersion>
+                    <maxVersion>15</maxVersion>
+                    <minVersion>14</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>sun</vendor>
                 </validVersion>
@@ -656,7 +659,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}</destinationDirectory>
             <explanation>Unzipping Tomcat</explanation>
-            <zipFile>${installdir}\apache-tomcat-9.0.39-windows-x64.zip</zipFile>
+            <zipFile>${installdir}\apache-tomcat-9.0.44-windows-x64.zip</zipFile>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -1024,16 +1027,7 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
+
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1082,16 +1076,6 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1140,16 +1124,6 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1222,16 +1196,6 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1279,16 +1243,6 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1336,16 +1290,6 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1390,16 +1334,6 @@ THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 saml.metadata.url = https://tiptech.oktapreview.com/app/exk8d0s6n2AApW4jC0h7/sso/saml/metadata
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1461,16 +1395,6 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1529,16 +1453,6 @@ SAML_AUTHENTICATION = FALSE
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
 saml.metadata.url = ${metadataUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1600,16 +1514,6 @@ saml.metadata.url = ${metadataUrl}
 saml.metadata.filepath = ${metadataFilePath}
 saml.metadata.preference = ${metadataOption}
 application.base.url = ${baseUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1654,16 +1558,6 @@ THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 saml.metadata.url = ${metadataUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -1708,16 +1602,6 @@ THIRD_PARTY_AUTHENTICATION = FALSE
 SAML_AUTHENTICATION = FALSE
 #THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 saml.metadata.url = ${metadataUrl}
-#SMTP configuration for email notification
-SMTP_HOST = ${smtpHost}
-SMTP_PORT = ${smtpPort}
-SMTP_USERNAME = ${smtpUsername}
-SMTP_PASSWORD = ${smtpPassword}
-#SMPP configuration for text notification
-SMPP_HOST = ${smppHost}
-SMPP_PORT = ${smppPort}
-SMPP_USERNAME = ${smppUsername}
-SMPP_PASSWORD = ${smppPassword}
 JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
 SAP_WEB_SERVICE_PORT = 9999
 GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
@@ -2073,7 +1957,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </addTextToFile>
         <deleteFile>
-            <path>${installdir}\apache-tomcat-9.0.39-windows-x64.zip</path>
+            <path>${installdir}\apache-tomcat-9.0.44-windows-x64.zip</path>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
@@ -2325,6 +2209,18 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </isFalse>
                     </ruleList>
                 </substitution>
+                <substitution>
+                    <pattern>&lt;!-- TIPTech tomcat hardening change - Secure Cookie config --&gt;</pattern>
+                    <value>&lt;cookie-config&gt;
+			&lt;http-only&gt;true&lt;/http-only&gt;
+			&lt;secure&gt;true&lt;/secure&gt;
+		&lt;/cookie-config&gt;</value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
+                </substitution>
             </substitutionList>
         </substitute>
         <substitute>
@@ -2386,7 +2282,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
         </runProgram>
         <runProgram>
-            <explanation>Change user for the service to run</explanation>
+            <explanation>Change user for the service to run(1)</explanation>
             <program>sc</program>
             <programArguments> config TIPWEBAppServer obj=LocalSystem</programArguments>
             <runAs>administrator</runAs>
@@ -2398,6 +2294,29 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </compareValues>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+                <isFalse>
+                    <value>${doNotUseLocalSystem}</value>
+                </isFalse>
+            </ruleList>
+        </runProgram>
+        <runProgram>
+            <explanation>Change user for the service to run(2)</explanation>
+            <program>sc</program>
+            <programArguments> config TIPWEBAppServer obj=${serviceUsername} password=${servicePassword}</programArguments>
+            <runAs>administrator</runAs>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+                <isFalse>
+                    <negate>1</negate>
+                    <value>${doNotUseLocalSystem}</value>
                 </isFalse>
             </ruleList>
         </runProgram>
@@ -2634,6 +2553,8 @@ The installer found Java at = ${javaw_executable}</text>
         <setWindowsACL>
             <action>allow</action>
             <files>${installdir}/*</files>
+            <recurseContainers>1</recurseContainers>
+            <recurseObjects>1</recurseObjects>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
@@ -3721,34 +3642,17 @@ No will abort this installation process.</text>
                 </isFalse>
             </ruleList>
         </stringParameter>
-        <parameterGroup>
-            <name>smtpConfig</name>
-            <title>SMTP Configuration</title>
-            <explanation>Please enter the following details if you want to use email notification.</explanation>
-            <value></value>
-            <default></default>
+        <booleanParameterGroup>
+            <name>doNotUseLocalSystem</name>
+            <title>Configure Windows Service</title>
+            <description>Do not log on as 'Local System' account</description>
+            <explanation></explanation>
+            <value>0</value>
+            <default>false</default>
             <parameterList>
                 <stringParameter>
-                    <name>smtpHost</name>
-                    <description>SMTP Host</description>
-                    <explanation></explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
-                    <width>40</width>
-                </stringParameter>
-                <stringParameter>
-                    <name>smtpPort</name>
-                    <description>SMTP Port</description>
-                    <explanation></explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
-                    <width>40</width>
-                </stringParameter>
-                <stringParameter>
-                    <name>smtpUsername</name>
-                    <description>SMTP Username</description>
+                    <name>serviceUsername</name>
+                    <description>Service Account Username</description>
                     <explanation></explanation>
                     <value></value>
                     <default></default>
@@ -3756,125 +3660,17 @@ No will abort this installation process.</text>
                     <width>40</width>
                 </stringParameter>
                 <passwordParameter>
-                    <name>smtpPassword</name>
-                    <description>SMTP Password</description>
+                    <name>servicePassword</name>
+                    <description>Service Account Password</description>
                     <explanation></explanation>
                     <value></value>
                     <default></default>
                     <allowEmptyValue>1</allowEmptyValue>
-                    <askForConfirmation>0</askForConfirmation>
-                    <descriptionRetype></descriptionRetype>
+                    <descriptionRetype>Retype Service Account Password</descriptionRetype>
                     <width>20</width>
                 </passwordParameter>
             </parameterList>
-            <ruleList>
-                <ruleGroup>
-                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tip</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>saml</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>thirdparty</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>none</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-            </ruleList>
-        </parameterGroup>
-        <parameterGroup>
-            <name>smppConfig</name>
-            <title>SMPP Configuration</title>
-            <explanation>Please enter the following details if you want to use text message notification.</explanation>
-            <value></value>
-            <default></default>
-            <parameterList>
-                <stringParameter>
-                    <name>smppHost</name>
-                    <description>SMPP Host</description>
-                    <explanation></explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
-                    <width>40</width>
-                </stringParameter>
-                <stringParameter>
-                    <name>smppPort</name>
-                    <description>SMPP Port</description>
-                    <explanation></explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
-                    <width>40</width>
-                </stringParameter>
-                <stringParameter>
-                    <name>smppUsername</name>
-                    <description>SMPP Username</description>
-                    <explanation></explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
-                    <width>40</width>
-                </stringParameter>
-                <passwordParameter>
-                    <name>smppPassword</name>
-                    <description>SMPP Password</description>
-                    <explanation></explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
-                    <askForConfirmation>0</askForConfirmation>
-                    <descriptionRetype></descriptionRetype>
-                    <width>20</width>
-                </passwordParameter>
-            </parameterList>
-            <ruleList>
-                <ruleGroup>
-                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>tip</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>saml</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>thirdparty</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>none</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-            </ruleList>
-        </parameterGroup>
+        </booleanParameterGroup>
     </parameterList>
 </project>
 

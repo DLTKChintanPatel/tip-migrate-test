@@ -22,6 +22,7 @@
 	<detail>
 		<band height="15" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout"/>
+			<printWhenExpression><![CDATA[$F{fieldValue} != null && $F{fieldValue}.trim() !=""]]></printWhenExpression>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="110" height="15" isPrintInFirstWholeBand="true" uuid="245fa4df-edfd-4114-b482-6f7d931ff802"/>
 				<textElement textAlignment="Left">

@@ -76,13 +76,14 @@ public class StgPoDistributionsDAO {
         cr.add(Restrictions.eq("receiverNum", receiverNum));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
-        return (List<StgPoDistributions>) cr.list();
+        List<StgPoDistributions> result = cr.list();
+        return result;
     }
 
     private void validatePoDistribution(StgPoDistributions poDistributions, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
         poDistributions.setBusinessUnit(poDistributions.validate("BUSINESS_UNIT", poDistributions.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
         poDistributions.setReceiverNum(poDistributions.validate("RECEIVER_NUM", poDistributions.getReceiverNum(), 50, true, logId, agentInfo, agentLog));
-        poDistributions.setProject(poDistributions.validate("PROJECT", poDistributions.getProject(), 50, true, logId, agentInfo, agentLog));
+        poDistributions.setProject(poDistributions.validate("PROJECT", poDistributions.getProject(), 50, false, logId, agentInfo, agentLog));
         poDistributions.setPoNumber(poDistributions.validate("PO_NUMBER", poDistributions.getPoNumber(), 20, false, logId, agentInfo, agentLog));
         poDistributions.setHostOrganization(poDistributions.validate("HOST_ORGANIZATION", poDistributions.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
         poDistributions.setrStatus(poDistributions.validate("R_STATUS", poDistributions.getrStatus(), 1, true, logId, agentInfo, agentLog));

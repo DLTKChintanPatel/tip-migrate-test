@@ -65,7 +65,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Assinged To"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="411" y="37" width="62" height="23" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c"/>

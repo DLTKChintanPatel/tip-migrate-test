@@ -8,6 +8,8 @@
        desc: New Table G_SEC_TO_APQ_TYPE
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

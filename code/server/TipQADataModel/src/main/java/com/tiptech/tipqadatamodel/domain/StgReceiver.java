@@ -52,6 +52,7 @@ public class StgReceiver extends StgMasterBase {
     private String custom1;
     private String custom2;
     private String custom3;
+    private String inspectionStatusCode;
 
     public String getWorkOrder() {
         return workOrder;
@@ -421,9 +422,65 @@ public class StgReceiver extends StgMasterBase {
         this.custom3 = custom3;
     }
 
+    public String getInspectionStatusCode() {
+        return inspectionStatusCode;
+    }
+
+    public void setInspectionStatusCode(String inspectionStatusCode) {
+        this.inspectionStatusCode = inspectionStatusCode;
+    }
+
     @Override
     public String toString() {
-        return "StgReceiver{" + "receiverId=" + receiverId + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", manufacturer=" + manufacturer + ", project=" + project + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", commRefNum=" + commRefNum + ", hostOrderNumber=" + hostOrderNumber + ", inspRequired=" + inspRequired + ", lotQty=" + lotQty + ", dateRec=" + dateRec + ", dueDate=" + dueDate + ", purchPrice=" + purchPrice + ", factoryCode=" + factoryCode + ", location=" + location + ", warehouse=" + warehouse + ", dateCompleted=" + dateCompleted + ", partBuyer=" + partBuyer + ", hostPoKey=" + hostPoKey + ", siteCode=" + siteCode + ", unitOfMeasure=" + unitOfMeasure + ", inspPriority=" + inspPriority + ", mfgPartNumber=" + mfgPartNumber + ", supplierPartNumber=" + supplierPartNumber + ", receiptLine=" + receiptLine + ", customerNumber=" + customerNumber + ", attachmentGrp=" + attachmentGrp + ", attachmentOnlyUpdate=" + attachmentOnlyUpdate + ", releaseNum=" + releaseNum + ", receiptNum=" + receiptNum + ", inspOrigin=" + inspOrigin + ", transactionType=" + transactionType + ", parentTransactionId=" + parentTransactionId + ", lotNumber=" + lotNumber + ", shipmentNum=" + shipmentNum + ", workOrder=" + workOrder + ", stepOrder=" + stepOrder + ", stepOrderDesc=" + stepOrderDesc + '}';
+        return "StgReceiver{" +
+                "receiverId=" + receiverId +
+                ", receiverNum='" + receiverNum + '\'' +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", supplier='" + supplier + '\'' +
+                ", manufacturer='" + manufacturer + '\'' +
+                ", project='" + project + '\'' +
+                ", poNumber='" + poNumber + '\'' +
+                ", lineNumber=" + lineNumber +
+                ", commRefNum='" + commRefNum + '\'' +
+                ", hostOrderNumber='" + hostOrderNumber + '\'' +
+                ", inspRequired='" + inspRequired + '\'' +
+                ", lotQty=" + lotQty +
+                ", dateRec=" + dateRec +
+                ", dueDate=" + dueDate +
+                ", purchPrice=" + purchPrice +
+                ", factoryCode='" + factoryCode + '\'' +
+                ", location='" + location + '\'' +
+                ", warehouse='" + warehouse + '\'' +
+                ", dateCompleted=" + dateCompleted +
+                ", partBuyer='" + partBuyer + '\'' +
+                ", hostPoKey=" + hostPoKey +
+                ", siteCode='" + siteCode + '\'' +
+                ", unitOfMeasure='" + unitOfMeasure + '\'' +
+                ", inspPriority='" + inspPriority + '\'' +
+                ", mfgPartNumber='" + mfgPartNumber + '\'' +
+                ", supplierPartNumber='" + supplierPartNumber + '\'' +
+                ", receiptLine=" + receiptLine +
+                ", customerNumber='" + customerNumber + '\'' +
+                ", attachmentGrp=" + attachmentGrp +
+                ", attachmentOnlyUpdate='" + attachmentOnlyUpdate + '\'' +
+                ", releaseNum=" + releaseNum +
+                ", receiptNum='" + receiptNum + '\'' +
+                ", inspOrigin='" + inspOrigin + '\'' +
+                ", transactionType='" + transactionType + '\'' +
+                ", parentTransactionId='" + parentTransactionId + '\'' +
+                ", lotNumber='" + lotNumber + '\'' +
+                ", shipmentNum=" + shipmentNum +
+                ", workOrder='" + workOrder + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", projectId=" + projectId +
+                ", taskId=" + taskId +
+                ", custom1='" + custom1 + '\'' +
+                ", custom2='" + custom2 + '\'' +
+                ", custom3='" + custom3 + '\'' +
+                ", inspectionStatusCode='" + inspectionStatusCode + '\'' +
+                '}';
     }
-    
+
 }

@@ -8,6 +8,8 @@
    desc: ADD Contract, Project Priority Rating, Priority Sequence and Host Work Order Priority to SFE query builder
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

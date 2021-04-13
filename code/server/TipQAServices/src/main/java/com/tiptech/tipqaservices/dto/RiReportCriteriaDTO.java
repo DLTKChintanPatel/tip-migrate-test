@@ -1,6 +1,7 @@
-// LINT_TAG 6D6F5E28CB9BE4BB6545EECDEE3A18AD00153E83500668D28E2BB98729751785
+// LINT_TAG 9799E84B3160F6B34E80CFA8AB8102B4EFF346AF641BC5621D10B49392A6A94D
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import java.math.BigDecimal;
@@ -43,6 +44,10 @@ public class RiReportCriteriaDTO {
     List<ReceivingInspectionAttachmentReportDTO> viewabletAttList;
     // meaure details
     List<RICriteriaRecordDTO> measureList;
+
+
+    private List<MemoTextForReportDTO> resultCommentsDTO;
+    private List<MemoTextForReportDTO> instructionCommentsDTO;
 
     public long getRiResultPk() {
         return riResultPk;
@@ -273,5 +278,22 @@ public class RiReportCriteriaDTO {
             measureList = new ArrayList<>();
         }
         measureList.add(measure);
+    }
+
+
+    public List<MemoTextForReportDTO> getResultCommentsDTO() {
+        return resultCommentsDTO;
+    }
+
+    public void setResultCommentsDTO(List<MemoTextForReportDTO> resultCommentsDTO) {
+        this.resultCommentsDTO = resultCommentsDTO;
+    }
+
+    public List<MemoTextForReportDTO> getInstructionCommentsDTO() {
+        return instructionCommentsDTO;
+    }
+
+    public void setInstructionCommentsDTO(List<MemoTextForReportDTO> instructionCommentsDTO) {
+        this.instructionCommentsDTO = instructionCommentsDTO;
     }
 }

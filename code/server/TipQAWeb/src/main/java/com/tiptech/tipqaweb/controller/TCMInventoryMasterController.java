@@ -1,4 +1,4 @@
-// LINT_TAG B940DE514D5583509270757C16165FF3DAA5EF187EE4C8A4E989039DAC29FE3D
+// LINT_TAG C0FAA98B8173B2B447B38106D1BBE9F044A400A848646D742B60629A535CD3EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
@@ -44,6 +45,9 @@ import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
@@ -438,7 +442,7 @@ public class TCMInventoryMasterController {
         TCMInventoryMassUpdateResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.massUpdateInventory(req);
+                response = tcmInventoryMasterService.massUpdateOrRequalificationInventory(req);
             }
         } catch (Throwable e) {
             response = new TCMInventoryMassUpdateResponseDTO();
@@ -460,6 +464,40 @@ public class TCMInventoryMasterController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        return response;
+    }
+
+    @RequestMapping(value = "tcm/validateMatAllocForSingleUseItemNumber", method = RequestMethod.PUT)
+    public ValidateInventoryForSingleUseItemNumberResponseDTO validateMatAllocForSingleUseItemNumber(@RequestBody ValidateInventoryForSingleUseItemNumberRequestDTO request) {
+        ValidateInventoryForSingleUseItemNumberResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.validateMatAllocForSingleUseItemNumber(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "tcm/getTcmInventoryListMassCompletion", method = RequestMethod.PUT)
+    public TcmInventoryListResponseDTO getTcmInventoryListMassCompletion(@RequestBody TcmInventoryListMassCompeletionRequestDTO request) {
+        TcmInventoryListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getTcmInventoryListMassCompletion(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcmInventoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
 }

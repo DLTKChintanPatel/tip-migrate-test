@@ -8,6 +8,8 @@
        desc: Add Contract, Priority Rating, and Project to TCM_INVENTORY
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

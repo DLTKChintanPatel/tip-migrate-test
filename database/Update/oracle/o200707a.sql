@@ -8,6 +8,8 @@
        desc: Updating G_BUSINESS_UNIT to support adding Escalation Level Limit and Escalation Limit Exceded Contact(s)
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -429,7 +429,6 @@ public class SecurityDAO extends BaseDAO {
             menuItemDTO.setMenuItem((String) row[3]);
             menuItemDTO.setMenuItemDesc((String) row[4]);
             menuItemDTO.setMenuItemDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(menuItemDTO.getMenuItemDesc()));
-            System.err.println("THE VALUE FOR KEY " + menuItemDTO.getMenuItemDesc() + "in language file is : " + PropertyUtil.getString(menuItemDTO.getMenuItemDesc()));
             menuItemDTO.setMenuType((String) row[5]);
             menuItemDTO.setModuleType((String) row[6]);
             bd = ((BigDecimal) row[7]);

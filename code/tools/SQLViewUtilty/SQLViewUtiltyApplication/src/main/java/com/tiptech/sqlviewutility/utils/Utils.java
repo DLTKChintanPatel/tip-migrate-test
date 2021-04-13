@@ -20,13 +20,7 @@ public class Utils {
                 }
             }
 
-            String os = Settings.os;
-            String targetPath;
-            if(os.toLowerCase().contains("linux")) {
-                targetPath = sqlViewFolderPath + "/" + targetFile + ".inf";
-            } else {
-                targetPath = sqlViewFolderPath + "\\" + targetFile + ".inf";
-            }
+            String targetPath = sqlViewFolderPath + File.separator + targetFile + ".inf";
 
             try (PrintWriter out = new PrintWriter(targetPath)) {
                 out.println(info);
@@ -45,17 +39,10 @@ public class Utils {
                 return "";
             }
 
-            String os = Settings.os;
-            String directoryFilePath;
-
-            if(os.toLowerCase().contains("linux")) {
-                directoryFilePath = sqlViewUtilityFolderPath + "/" + targetFile + ".inf";
-            } else {
-                directoryFilePath = sqlViewUtilityFolderPath + "\\" + targetFile + ".inf";
-            }
+            String directoryFilePath = sqlViewUtilityFolderPath + File.separator + targetFile + ".inf";
 
             String response = new String(Files.readAllBytes(Paths.get(directoryFilePath)));
-            return response.substring(0, response.length() - 2);
+            return response.substring(0, response.length() - (Settings.os.toLowerCase().contains("linux") ? 1 : 2));
         } catch (Exception e) {
             return "";
         }

@@ -64,7 +64,7 @@
       <column length="30" name="SERVER_NAME"/>
     </property>
     <property name="sessionName" type="string">
-      <column length="30" name="SESSION_NAME"/>
+      <column length="255" name="SESSION_NAME"/>
     </property>
   </class>
 

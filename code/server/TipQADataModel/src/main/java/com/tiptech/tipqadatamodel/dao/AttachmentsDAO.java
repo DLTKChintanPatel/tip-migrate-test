@@ -1,4 +1,4 @@
-// LINT_TAG 53071541474F3673246D31D00DED30F7F74F8B6E8CF931E3C1F2DF0B5A6ABF10
+// LINT_TAG CB8128BDC3520C0ACD8A665870A754D7E2E1A0078D28B457066B5EBDFD637404
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -158,7 +158,7 @@ public class AttachmentsDAO extends BaseDAO {
         return nidg.getNext(session, 1).getNextId();
     }
 
-    private long getNextAttachmentGrp(String tableName, String businessUnit) {
+    public long getNextAttachmentGrp(String tableName, String businessUnit) {
         return getNextId(tableName, businessUnit, "ATTACHMENT_GRP");
     }
 
@@ -200,7 +200,8 @@ public class AttachmentsDAO extends BaseDAO {
 
         sql.append("SELECT att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, \n");
         sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, \n");
-        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(" \n");
+        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(", \n");
+        sql.append("att.PAGE \n");
         sql.append("FROM ").append(grpTableName).append(" rel \n");
         sql.append("INNER JOIN ").append(critTableName).append(" att ");
         sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
@@ -232,6 +233,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocRev((String) attachment[9]);
             responseDTO.setDocViewed((String) attachment[10]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[11]);
+            responseDTO.setPage(!isNull(attachment[12]) ? ((Number)attachment[12]).longValue() : null);
             return responseDTO;
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
@@ -256,7 +258,8 @@ public class AttachmentsDAO extends BaseDAO {
 
         sql.append("SELECT att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, \n");
         sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, att.ATTACHMENT, \n");
-        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(" \n");
+        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(", \n");
+        sql.append("att.PAGE \n");
         sql.append("FROM ").append(grpTableName).append(" rel \n");
         sql.append("INNER JOIN ").append(critTableName).append(" att ");
         sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
@@ -294,6 +297,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocRev((String) attachment[10]);
             responseDTO.setDocViewed((String) attachment[11]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
+            responseDTO.setPage(!isNull(attachment[13]) ? ((Number)attachment[13]).longValue() : null);
             responseList.add( responseDTO );
         }
         return responseList;
@@ -372,6 +376,275 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return responseDTO;
     }
+
+
+
+    @Transactional
+    public List<DMDocumentDTO> listDMDocumentsForAttachGrp(String module, String businessUnit, long attachGrp) {
+        Session session = sessionFactory.getCurrentSession();
+        return listDMDocumentsForAttachGrp(session, module, businessUnit, attachGrp);
+    }
+
+    public List<DMDocumentDTO> listDMDocumentsForAttachGrp(Session session, String module, String businessUnit, long attachGrp) {
+        StringBuilder sql = new StringBuilder(1000);
+        sql.append("SELECT d.DMSN, ");
+        sql.append("d.DOC_TITLE, ");
+        sql.append("d.DOC_REV, ");
+        sql.append("d.FILENAME, ");
+        sql.append("d.DM_CATEGORY, ");
+        sql.append("d.DM_TYPE_CODE, ");
+        sql.append("d.DM_REFERENCE_DOC, ");
+        sql.append("d.FACTORY_CODE, ");
+        sql.append("d.LOCATION, ");
+        sql.append("d.DMRSN, ");
+        sql.append("d.BUSINESS_UNIT, ");
+        sql.append("d.DM_STATUS ");
+        sql.append("FROM ").append(module).append("_GRP_TO_ATTACH rel, ");
+        sql.append("     ").append(module).append("_CRIT_ATTACH att, ");
+        sql.append("     DM_DOCUMENT d \n");
+        sql.append("WHERE rel.ATTACHMENT_GRP = :ATTACHMENT_GRP ");
+        sql.append("  AND rel.R_STATUS = 'A' ");
+        sql.append("  AND rel.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  AND att.AT_SN = rel.AT_SN ");
+        sql.append("  AND att.AT_REV = rel.AT_REV ");
+        sql.append("  AND att.BUSINESS_UNIT = rel.BUSINESS_UNIT ");
+        sql.append("  AND d.BUSINESS_UNIT = rel.BUSINESS_UNIT ");
+        sql.append("  AND att.DMSN = d.DMSN ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("ATTACHMENT_GRP", attachGrp);
+
+        List<Object[]> resultList = query.list();
+        List<DMDocumentDTO> response = new ArrayList<>();
+        for(Object[] row : resultList) {
+            DMDocumentDTO entry = new DMDocumentDTO();
+            entry.setDmsn((BigDecimal)row[0]);
+            entry.setDocTitle((String)row[1]);
+            entry.setDocRev((String)row[2]);
+            entry.setFilename((String)row[3]);
+            entry.setDmCategory((String)row[4]);
+            entry.setDmTypeCode((String)row[5]);
+            entry.setDmReferenceDoc((String)row[6]);
+            entry.setFactoryCode((String)row[7]);
+            entry.setLocation((String)row[8]);
+            entry.setDmrsn((BigDecimal)row[9]);
+            entry.setBusinessUnit((String)row[10]);
+            entry.setDmStatus((String)row[11]);
+            response.add(entry);
+        }
+        return response;
+    }
+
+    @Transactional
+    public List<DMDocumentDTO> listDMDocumentsForRIRecords(String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        return listDMDocumentsForRIRecords(session, businessUnit, serialNumber, partNumber, lotCode, dateCode, heatCode, traceCode, inventoryItemNumber);
+    }
+
+    public List<DMDocumentDTO> listDMDocumentsForRIRecords(Session session, String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber) {
+        if (isNullorEmpty(serialNumber) &&
+                isNullorEmpty(lotCode) &&
+                isNullorEmpty(dateCode) &&
+                isNullorEmpty(heatCode) &&
+                isNullorEmpty(traceCode) &&
+                isNullorEmpty(inventoryItemNumber)) {
+            return new ArrayList<>();
+        }
+        StringBuilder sql = new StringBuilder(1000);
+        sql.append("SELECT DISTINCT d.DMSN, ");
+        sql.append("d.DOC_TITLE, ");
+        sql.append("d.DOC_REV, ");
+        sql.append("d.FILENAME, ");
+        sql.append("d.DM_CATEGORY, ");
+        sql.append("d.DM_TYPE_CODE, ");
+        sql.append("d.DM_REFERENCE_DOC, ");
+        sql.append("d.FACTORY_CODE, ");
+        sql.append("d.LOCATION, ");
+        sql.append("d.DMRSN, ");
+        sql.append("d.BUSINESS_UNIT, ");
+        sql.append("d.DM_STATUS, ");
+        sql.append("ri.RECEIVER_NUM ");
+        sql.append("FROM RI_GRP_TO_ATTACH rel, ");
+        sql.append("     RI_CRIT_ATTACH att, ");
+        sql.append("     DM_DOCUMENT d, ");
+        sql.append("     RI_RECORD ri, ");
+        sql.append("     RI_TRANSACT rs ");
+        sql.append("WHERE rel.ATTACHMENT_GRP = ri.ATTACHMENT_GRP ");
+        sql.append("  AND rel.R_STATUS = 'A' ");
+        sql.append("  AND rel.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  AND att.AT_SN = rel.AT_SN ");
+        sql.append("  AND att.AT_REV = rel.AT_REV ");
+        sql.append("  AND att.BUSINESS_UNIT = rel.BUSINESS_UNIT ");
+        sql.append("  AND d.BUSINESS_UNIT = rel.BUSINESS_UNIT ");
+        sql.append("  AND att.DMSN = d.DMSN ");
+        sql.append("  AND ri.RECEIVER_NUM = rs.RECEIVER_NUM ");
+        sql.append("  AND ri.R_STATUS = 'A' ");
+        sql.append("  AND rs.R_STATUS = 'A' ");
+        sql.append("  AND ri.BUSINESS_UNIT = rel.BUSINESS_UNIT ");
+        sql.append("  AND rs.BUSINESS_UNIT = rel.BUSINESS_UNIT ");
+        if (!isNullorEmpty(serialNumber)) {
+            sql.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+        }
+        sql.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
+        if (!isNullorEmpty(lotCode)) {
+            sql.append(" and (rs.LOT_CODE = :LOT_CODE) ");
+        }
+        if (!isNullorEmpty(dateCode)) {
+            sql.append(" and (rs.DATE_CODE = :DATE_CODE) ");
+        }
+        if (!isNullorEmpty(heatCode)) {
+            sql.append(" and (rs.HEAT_CODE = :HEAT_CODE) ");
+        }
+        if (!isNullorEmpty(traceCode)) {
+            sql.append(" and (rs.TRACE_CODE = :TRACE_CODE) ");
+        }
+        if (!isNullorEmpty(inventoryItemNumber)) {
+            sql.append(" and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        if(!isNullorEmpty(serialNumber)) {
+            query.setParameter("BEGINNING_SN", serialNumber);
+        }
+        query.setParameter("PART_NUMBER", partNumber);
+        if (!isNullorEmpty(lotCode)) {
+            query.setParameter("LOT_CODE", lotCode);
+        }
+        if (!isNullorEmpty(dateCode)) {
+            query.setParameter("DATE_CODE", dateCode);
+        }
+        if (!isNullorEmpty(heatCode)) {
+            query.setParameter("HEAT_CODE", heatCode);
+        }
+        if (!isNullorEmpty(traceCode)) {
+            query.setParameter("TRACE_CODE", traceCode);
+        }
+        if (!isNullorEmpty(inventoryItemNumber)) {
+            query.setParameter("INVENTORY_ITEM_NUMBER", inventoryItemNumber);
+        }
+
+        List<Object[]> resultList = query.list();
+        List<DMDocumentDTO> response = new ArrayList<>();
+        for(Object[] row : resultList) {
+            DMDocumentDTO entry = new DMDocumentDTO();
+            entry.setDmsn((BigDecimal)row[0]);
+            entry.setDocTitle((String)row[1]);
+            entry.setDocRev((String)row[2]);
+            entry.setFilename((String)row[3]);
+            entry.setDmCategory((String)row[4]);
+            entry.setDmTypeCode((String)row[5]);
+            entry.setDmReferenceDoc((String)row[6]);
+            entry.setFactoryCode((String)row[7]);
+            entry.setLocation((String)row[8]);
+            entry.setDmrsn((BigDecimal)row[9]);
+            entry.setBusinessUnit((String)row[10]);
+            entry.setDmStatus((String)row[11]);
+            entry.setReceiverNum((String)row[12]);
+            response.add(entry);
+        }
+
+        sql = new StringBuilder(1000);
+        sql.append("SELECT DISTINCT d.DMSN, ");
+        sql.append("d.DOC_TITLE, ");
+        sql.append("d.DOC_REV, ");
+        sql.append("d.FILENAME, ");
+        sql.append("d.DM_CATEGORY, ");
+        sql.append("d.DM_TYPE_CODE, ");
+        sql.append("d.DM_REFERENCE_DOC, ");
+        sql.append("d.FACTORY_CODE, ");
+        sql.append("d.LOCATION, ");
+        sql.append("d.DMRSN, ");
+        sql.append("d.BUSINESS_UNIT, ");
+        sql.append("d.DM_STATUS, ");
+        sql.append("ri.RECEIVER_NUM ");
+        sql.append("FROM RI_GRP_TO_ATTACH rel, ");
+        sql.append("     RI_CRIT_ATTACH att, ");
+        sql.append("     DM_DOCUMENT d, ");
+        sql.append("     RI_RECORD ri, ");
+        sql.append("     RI_TRANSACT rs, ");
+        sql.append("     RI_RESULT rr ");
+        sql.append("WHERE rel.ATTACHMENT_GRP = rr.RESULT_ATTACHMENT_GRP ");
+        sql.append("  AND rel.R_STATUS = 'A' ");
+        sql.append("  AND rel.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  AND att.AT_SN = rel.AT_SN ");
+        sql.append("  AND att.AT_REV = rel.AT_REV ");
+        sql.append("  AND att.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  AND d.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  AND att.DMSN = d.DMSN ");
+        sql.append("  AND ri.RECEIVER_NUM = rs.RECEIVER_NUM ");
+        sql.append("  AND ri.R_STATUS = 'A' ");
+        sql.append("  AND rs.R_STATUS = 'A' ");
+        sql.append("  AND ri.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  AND rs.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("  AND rr.RISN = ri.RISN ");
+        sql.append("  AND rr.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        if (!isNullorEmpty(serialNumber)) {
+            sql.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+        }
+        sql.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
+        if (!isNullorEmpty(lotCode)) {
+            sql.append(" and (rs.LOT_CODE = :LOT_CODE) ");
+        }
+        if (!isNullorEmpty(dateCode)) {
+            sql.append(" and (rs.DATE_CODE = :DATE_CODE) ");
+        }
+        if (!isNullorEmpty(heatCode)) {
+            sql.append(" and (rs.HEAT_CODE = :HEAT_CODE) ");
+        }
+        if (!isNullorEmpty(traceCode)) {
+            sql.append(" and (rs.TRACE_CODE = :TRACE_CODE) ");
+        }
+        if (!isNullorEmpty(inventoryItemNumber)) {
+            sql.append(" and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
+        }
+
+        query = session.createNativeQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        if(!isNullorEmpty(serialNumber)) {
+            query.setParameter("BEGINNING_SN", serialNumber);
+        }
+        query.setParameter("PART_NUMBER", partNumber);
+        if (!isNullorEmpty(lotCode)) {
+            query.setParameter("LOT_CODE", lotCode);
+        }
+        if (!isNullorEmpty(dateCode)) {
+            query.setParameter("DATE_CODE", dateCode);
+        }
+        if (!isNullorEmpty(heatCode)) {
+            query.setParameter("HEAT_CODE", heatCode);
+        }
+        if (!isNullorEmpty(traceCode)) {
+            query.setParameter("TRACE_CODE", traceCode);
+        }
+        if (!isNullorEmpty(inventoryItemNumber)) {
+            query.setParameter("INVENTORY_ITEM_NUMBER", inventoryItemNumber);
+        }
+
+        resultList = query.list();
+        for(Object[] row : resultList) {
+            DMDocumentDTO entry = new DMDocumentDTO();
+            entry.setDmsn((BigDecimal)row[0]);
+            entry.setDocTitle((String)row[1]);
+            entry.setDocRev((String)row[2]);
+            entry.setFilename((String)row[3]);
+            entry.setDmCategory((String)row[4]);
+            entry.setDmTypeCode((String)row[5]);
+            entry.setDmReferenceDoc((String)row[6]);
+            entry.setFactoryCode((String)row[7]);
+            entry.setLocation((String)row[8]);
+            entry.setDmrsn((BigDecimal)row[9]);
+            entry.setBusinessUnit((String)row[10]);
+            entry.setDmStatus((String)row[11]);
+            entry.setReceiverNum((String)row[12]);
+            response.add(entry);
+        }
+
+        return response;
+    }
     
     @Transactional
     public List<DMDocumentDTO> listDMDocuments(List<String> businessUnits, ListDMDocumentsRequestDTO req) {
@@ -424,7 +697,8 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("  AND (d.DM_STATUS <> 'OBS') ");
         sql.append("  AND (d.DM_STATUS <> 'VD') ");
         sql.append("  AND ((t.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') ");
-        sql.append("        OR (d.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) ");
+        sql.append("        OR (d.DOC_REVIEW_DATE < CURRENT_TIMESTAMP) ");
+        sql.append("        OR ((d.DOC_REVIEW_DATE IS NULL) AND (t.REQ_REVIEW_SCHEDULED = 'F')))");
         sql.append("  AND ((t.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (d.DOC_SUPERSEDED = 'F')) ");
         sql.append("  AND (d.BUSINESS_UNIT IN :businessUnits) ");
         if(req.getDmsn() != null) {
@@ -741,7 +1015,8 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setBusinessUnit(businessUnit);
             responseDTO.setDmsn(dmsn);
             responseDTO.setDmsnBusinessUnit(businessUnit);
-            responseDTO.setDocRev(docRev);
+            responseDTO.setDocRev(docRev); // This code is incorrect, the following line should be used
+//            responseDTO.setDocRev(getDocRevForDmrsn(session, row.getDmrsn(), row.getBusinessUnit()));
 
             return responseDTO;
         } else {
@@ -749,6 +1024,20 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return responseDTO;
     }
+
+//    This code should be added later
+//
+//    public String getDocRevForDmrsn(Session session, long dmrsn, String businessUnit) {
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.EQ, "DMRSN", dmrsn));
+//        conditions.add(new QueryCondition(ConditionType.EQ, "BUSINESS_UNIT", businessUnit));
+//        List<DmReleased> results = queryList(DmReleased.class, conditions, session);
+//        if (!results.isEmpty()) {
+//            return results.get(0).getDocRev();
+//        } else {
+//            return null;
+//        }
+//    }
 
     public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit) {
         StringBuilder sql = new StringBuilder(200);
@@ -971,10 +1260,10 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(critTableName);
         sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
         sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-        sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED) ");
+        sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
         sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
         sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
-        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED)");
+        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, :PAGE)");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("AT_SN", aRequest.getAtSn());
@@ -989,6 +1278,7 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
         query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
+        query.setParameter("PAGE", aRequest.getPage());
         int rowCount = query.executeUpdate();
         if (rowCount == 1) {
 //            sql = new StringBuilder(200);
@@ -1066,14 +1356,26 @@ public class AttachmentsDAO extends BaseDAO {
         }
 
         StringBuilder sql = new StringBuilder(200);
-        sql.append("INSERT INTO ");
-        sql.append(critTableName);
-        sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
-        sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-        sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED) ");
-        sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
-        sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
-        sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED)");
+
+        if(!isNull(aRequest.getPage())) {
+            sql.append("INSERT INTO ");
+            sql.append(critTableName);
+            sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
+            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
+            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
+            sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
+            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
+            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, :PAGE)");
+        } else {
+            sql.append("INSERT INTO ");
+            sql.append(critTableName);
+            sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
+            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
+            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
+            sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
+            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
+            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, NULL)");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("AT_SN", newAtSn);
@@ -1088,6 +1390,9 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
         query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
+        if (!isNull(aRequest.getPage())) {
+            query.setParameter("PAGE", aRequest.getPage());
+        }
         int rowCount = query.executeUpdate();
         if (rowCount == 1) {
             responseDTO.setMessage("Success: Insert " + critTableName);
@@ -1317,6 +1622,7 @@ public class AttachmentsDAO extends BaseDAO {
             newCrit.setProprietary(srcCrit.getProprietary());
             newCrit.setStoreDoc(srcCrit.getStoreDoc());
             newCrit.setStoreFile(srcCrit.getStoreFile());
+            newCrit.setPage(srcCrit.getPage());
             if(shouldFetchAttachmentFromFileStorage(gSetup, srcCrit.getDmsn(), srcCrit.getStoreFile(), srcCrit.getAttachment() == null)) {
                 byte[] attachment = FileUtils.convertBlobToBytesAndFreeBlob(srcCrit.getAttachment());
                 FileUtils.saveAttachmentToFile(gSetup.getFileStoragePath(),

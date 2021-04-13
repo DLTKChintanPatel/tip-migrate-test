@@ -1,4 +1,4 @@
-// LINT_TAG 7F7D82310AC0AF66AF50C9FEB0FEBE90BCAECE2E3C39810D2330761FBDEDA73B
+// LINT_TAG 294DC60307B4655A3A569E7A2F6B3AC3D4F1AD0AB5E1ABBA4E941FE02F7EA9C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,7 @@ public final class TipUtils {
 
     public final static String DECLIC_PRIVATE_KEY = "TipTechWeb2020";
 
-    public final static String TIPWEB_IDENTIFIER = "TIP";
+    public final static String TIPWEB_IDENTIFIER = "WEB";
     
     public static void loadDependentLibs(String absoluteContextPath) {
         boolean isOSUnixBased = true;
@@ -140,5 +140,13 @@ public final class TipUtils {
         }
         return result;
     }
-    
+
+    public static <T extends Comparable<T> > T nullSafeMax(T n1, T n2) {
+        T maxValue = n1;
+        if (n1 == null ||
+                (n2 != null && n2.compareTo(n1) > 0)) {
+            maxValue = n2;
+        }
+        return maxValue;
+    }
 }

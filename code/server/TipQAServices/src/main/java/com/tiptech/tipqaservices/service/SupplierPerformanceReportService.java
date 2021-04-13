@@ -1,4 +1,4 @@
-// LINT_TAG BCB59A4532A9CBD23DFD503C6409C2B05AB7F2CCB0AFBB9ECEC80B663637ADAD
+// LINT_TAG 3E1819F2B29ADB1DD093115367A3903D04B25500036609671E4CAB130848E686
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetterQm;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
@@ -25,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierAddressResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
@@ -35,6 +38,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierPerformanceReportDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
@@ -113,6 +117,9 @@ public class SupplierPerformanceReportService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    SrSetupDAO srSetupDAO;
 
     @Autowired
     private AgentLog agentLog;
@@ -312,7 +319,9 @@ public class SupplierPerformanceReportService {
         parameters.put("author", reportDto.getAuthor());
         parameters.put("authorTitle", reportDto.getAuthorTitle());
         parameters.put("trendsText", reportDto.getTrendsText());
-        parameters.put("qualityPerformaceChartLabel", reportDto.getQualityPerformanceChartlabel());
+        parameters.put("deliveryPerformaceChartLabel", reportDto.getQualityPerformanceChartlabel());
+        parameters.put("receiverDueDateLabel", reportDto.getReceiverDueDateLabel());
+        parameters.put("poDueDateLabel", reportDto.getPoDueDateLabel());
         parameters.put("blendedRatingDataSubreport1", dataSource1);
         parameters.put("monthlyRatingHistoryDataSubreport4", dataSource4);
         parameters.put("yearMonthRangeDataSubreport5", dataSource5);
@@ -329,6 +338,7 @@ public class SupplierPerformanceReportService {
         parameters.put("showCaSummary", reportDto.getShowCaSummary());
         parameters.put("showNcSummary", reportDto.getShowNcSummary());
         parameters.put("showPoDelivery", reportDto.getShowPoDelivery());
+        parameters.put("showDeliveryDtl", reportDto.getShowDeliveryDtl());
         parameters.put("showDelvryChart", reportDto.getShowDelvryChart());
         parameters.put("showQualityChart", reportDto.getShowQualityChart());
         parameters.put("showSubjectLine", reportSetup.getShowSubjectLine());
@@ -384,7 +394,7 @@ public class SupplierPerformanceReportService {
     public ReportResponseDTO getLetterDistribution(SupplierLetterDistributionRequestDTO request, boolean doSend) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance"+File.separator+"compiled" + File.separator + "supplierPerformanceReport.jasper";
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance" + File.separator + "supplierPerformanceReport.jasper";
         logger.info("Compiled report path: "+compiledReportFilePath);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
@@ -409,7 +419,7 @@ public class SupplierPerformanceReportService {
         List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
         List<SupplierPerformanceReportDTO> reportDtoList = new ArrayList<>();
         this.fillCommonReportProperties(vendorList, reportDtoList, SrVendorLetter, letterSetupQm, request);
-        this.fillUncommonReportProperties(vendorList, reportDtoList);
+        this.fillUncommonReportProperties(vendorList, reportDtoList, request);
         Map<String, SupplierPerformanceReportDTO> reportDtoMap = new HashMap<>();
         for(SupplierPerformanceReportDTO reportDto : reportDtoList){
             String key = reportDto.getSupplier() + reportDto.getSiteCode();
@@ -417,6 +427,7 @@ public class SupplierPerformanceReportService {
         }
         
         List<JasperPrint> reportList = new ArrayList();
+        List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         boolean emailSent = false;
         for(SupplierSearchDTO vendorOrSite : vendorList){
             if(vendorOrSite.isUseForPrinting() && !(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
@@ -424,6 +435,13 @@ public class SupplierPerformanceReportService {
                 JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, vendorOrSite, reportDto, bySiteCode, businessUnitList);
                 if(jasperPrint != null){
                     reportList.add(jasperPrint);
+                    if("T".equals(request.getUseAllSiteCodes())){
+                        ReportResponseDTO reportResponse = new ReportResponseDTO();
+                        ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
+                        reportService.exportToPdf(jasperPrint, reportResponse, "Supplier_Performance_Report_with_Side_Code-" + vendorOrSite.getSiteCode() + ".pdf");
+                        reportToWrite.setReportResponse(reportResponse);
+                        reportToWriteList.add(reportToWrite);
+                    }
                 }
                 //When running from agent interface, vendors that have opted for receiving report by printer should not be sent email
                 if(request.isFromInterface() && "F".equals(vendorOrSite.getDestByEmail())) {
@@ -433,7 +451,7 @@ public class SupplierPerformanceReportService {
                 }
                 //Email report to vendorOrSite.destinationEmail
                 if(doSend && jasperPrint != null){
-                    reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
+                    reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + "_Supplier_Performance_Report.pdf");
                     String messageText = "Attached is your monthly supplier performance report.";
                     String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
                     emailSent |= emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText,
@@ -456,8 +474,17 @@ public class SupplierPerformanceReportService {
         }
             if(!doSend){
                 //Download
-                reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+                if("T".equals(request.getUseAllSiteCodes()) && !reportToWriteList.isEmpty()){
+                    try {
+                        response = reportService.generateZipReport(reportToWriteList, "Supplier_Performance_Report", request.getBusinessUnit());
+                    } catch (Throwable e) {
+                        throw new Exception(e);
+                    }
+                } else {
+                    reportService.exportToPdf(reportList, response, "Supplier_Performance_Report.pdf");
+                }
             }
+
         return response;
     }
     
@@ -537,6 +564,7 @@ public class SupplierPerformanceReportService {
             reportDto.setShowNcSummary(reportSetup.getShowNcSummary());
             reportDto.setShowDeliveryDetail(reportSetup.getShowDeliveryDtl());
             reportDto.setShowMonthDetail(reportSetup.getShowMonthDetail());
+            reportDto.setShowDeliveryDtl(reportSetup.getShowDeliveryDtl());
             reportDto.setShowPoDelivery(letterSetupQm.getShowPoDelivery());
             reportDto.setShowDelvryChart(reportSetup.getShowDelvryChart());
             reportDto.setShowQualityChart(reportSetup.getShowQualityChart());
@@ -544,10 +572,15 @@ public class SupplierPerformanceReportService {
         }
     }
     
-    private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList){
+    private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SupplierLetterDistributionRequestDTO request){
+        String businessUnit = request.getBusinessUnit();
+        String siteCode = "supplier".equals(request.getReportOption()) ? null : request.getSiteCode();
         //set Supplier, sitecode and Address
         for(int i=0; i<vendorList.size(); i++){
-            SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i));
+            if("T".equals(request.getUseAllSiteCodes())){
+                siteCode = vendorList.get(i).getSiteCode();
+            }
+            SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i), siteCode);
             if(supplierAddress == null){
                 vendorList.get(i).setUseForPrinting(false);
             }else{
@@ -558,6 +591,40 @@ public class SupplierPerformanceReportService {
             }
             reportDtoList.get(i).setSupplier(vendorList.get(i).getSupplier());
             reportDtoList.get(i).setSiteCode(vendorList.get(i).getSiteCode());
+        }
+
+        List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList);
+        Map<String, SrSetup> srCategories = new HashMap<>();
+        for (SrSetup srSetup : srSetupList) {
+            srCategories.put(srSetup.getSrCategory()+srSetup.getBusinessUnit(), srSetup);
+        }
+
+        //set Date date labels based on SR_SETUP
+        for(int i=0; i<vendorList.size(); i++){
+            String receiveDueDateLabel = "Due Date";
+            String poDueDateLabel = "Due Date";
+            SrSetup srSetup = srCategories.get(vendorList.get(i).getSrCategory()+vendorList.get(i).getBusinessUnit());
+            if(srSetup != null) {
+                if ("T".equals(srSetup.getUseRecDateScheduled())) {
+                    receiveDueDateLabel = "Date Scheduled";
+                } else if ("T".equals(srSetup.getUseRecDatePromised())){
+                    receiveDueDateLabel = "Date Promised";
+                } else if ("T".equals(srSetup.getUseRecDateMRP())){
+                    receiveDueDateLabel = "Date MRP Needed";
+                }
+
+                if ("T".equals(srSetup.getUsePoDateScheduled())) {
+                    poDueDateLabel = "Date Scheduled";
+                } else if ("T".equals(srSetup.getUsePoDatePromised())){
+                    poDueDateLabel = "Date Promised";
+                } else if ("T".equals(srSetup.getUsePoDateMRP())){
+                    poDueDateLabel = "Date MRP Needed";
+                }
+            }
+            reportDtoList.get(i).setReceiverDueDateLabel(receiveDueDateLabel);
+            reportDtoList.get(i).setPoDueDateLabel(poDueDateLabel);
         }
     }
     
@@ -643,5 +710,43 @@ public class SupplierPerformanceReportService {
         response.setSrLetterDistributionList(srLetterDistributionList);
 
         return response;
+    }
+
+    public SupplierAddressResponseDTO getSupplierAddressForReport(SupplierLetterDistributionRequestDTO request){
+        SupplierAddressResponseDTO supplierAddressResponseDTO = new SupplierAddressResponseDTO();
+
+        String defaultSiteCode = "";
+        if(request.isFromInterface()) {
+            defaultSiteCode = request.getDefaultSiteCode();
+        } else {
+            defaultSiteCode = userInfo.getDefaultSiteCode();
+        }
+
+        boolean bySiteCode = "supplier".equals(request.getReportOption())? false : true;
+
+        String siteCode = "supplier".equals(request.getReportOption()) ? null : request.getSiteCode();
+
+        List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
+
+        List<SupplierAddressDTO> supplierAddressList = new ArrayList<>();
+
+        for(SupplierSearchDTO vendorOrSite : vendorList){
+            if(!(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
+                if("T".equals(request.getUseAllSiteCodes())){
+                    siteCode = vendorOrSite.getSiteCode();
+                }
+
+                SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorOrSite, siteCode);
+                if(supplierAddress != null){
+                    supplierAddressList.add(supplierAddress);
+                }
+            }
+        }
+
+        if (supplierAddressList.size() > 0){
+            supplierAddressResponseDTO.setSupplierAddressList(supplierAddressList);
+        }
+
+        return supplierAddressResponseDTO;
     }
 }

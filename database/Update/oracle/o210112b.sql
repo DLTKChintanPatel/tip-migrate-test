@@ -1,0 +1,114 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2021
+   mods by: tab
+   date: 01/12/2021
+   versions: 10.0.0.15
+   issue: TWJ-969
+   desc: Change VALIDATE_ALPHANUM_VAL and CONFIGURATION_REPORTABLE
+         to be NOT NULL and DEFAULT 'F' for IP_CRITERIA and IP_CRITERIA_HIST table.
+*/
+
+set serveroutput on;
+
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+  is_nullable user_tab_columns.nullable%type;
+  column_not_exists EXCEPTION;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+BEGIN
+  filename := 'o210112b';
+  res := update_begin_step(filename, '10.0.0.15');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+		
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+      
+	 
+	  BEGIN
+        SELECT nullable INTO is_nullable
+	    FROM user_tab_columns
+	    WHERE table_name = 'IP_CRITERIA'
+	    AND   column_name = 'VALIDATE_ALPHANUM_VAL';
+
+	    IF is_nullable = 'Y' then
+          EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA SET VALIDATE_ALPHANUM_VAL = ''F'' WHERE VALIDATE_ALPHANUM_VAL IS NULL';
+          COMMIT;
+          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA MODIFY VALIDATE_ALPHANUM_VAL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+        END IF;
+      EXCEPTION
+        WHEN column_not_exists THEN
+          NULL;
+      END;
+      
+      BEGIN
+        SELECT nullable INTO is_nullable
+	    FROM user_tab_columns
+	    WHERE table_name = 'IP_CRITERIA_HIST'
+	    AND   column_name = 'VALIDATE_ALPHANUM_VAL';
+
+	    IF is_nullable = 'Y' then
+          EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA_HIST SET VALIDATE_ALPHANUM_VAL = ''F'' WHERE VALIDATE_ALPHANUM_VAL IS NULL';
+          COMMIT;
+          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA_HIST MODIFY VALIDATE_ALPHANUM_VAL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+        END IF;
+      EXCEPTION
+        WHEN column_not_exists THEN
+          NULL;
+      END;
+     
+      BEGIN
+        SELECT nullable INTO is_nullable
+	    FROM user_tab_columns
+	    WHERE table_name = 'IP_CRITERIA'
+	    AND   column_name = 'CONFIGURATION_REPORTABLE';
+        
+	    IF is_nullable = 'Y' then
+          EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA SET CONFIGURATION_REPORTABLE = ''F'' WHERE CONFIGURATION_REPORTABLE IS NULL';
+          COMMIT;
+          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA MODIFY CONFIGURATION_REPORTABLE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+        END IF;
+      EXCEPTION
+        WHEN column_not_exists THEN
+          NULL;
+      END;
+     
+      BEGIN
+        SELECT nullable INTO is_nullable
+	    FROM user_tab_columns
+	    WHERE table_name = 'IP_CRITERIA_HIST'
+	    AND   column_name = 'CONFIGURATION_REPORTABLE';
+        
+	    IF is_nullable = 'Y' then
+          EXECUTE IMMEDIATE 'UPDATE IP_CRITERIA_HIST SET CONFIGURATION_REPORTABLE = ''F'' WHERE CONFIGURATION_REPORTABLE IS NULL';
+          COMMIT;
+          EXECUTE IMMEDIATE 'ALTER TABLE IP_CRITERIA_HIST MODIFY CONFIGURATION_REPORTABLE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+        END IF;
+      EXCEPTION
+        WHEN column_not_exists THEN
+          NULL;
+      END;
+      
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/
+
+Exit;

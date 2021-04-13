@@ -1,4 +1,4 @@
-// LINT_TAG 8AF19FF2A361EED8825019B564481C75B88E4919637591404EC521922B491ED7
+// LINT_TAG FEA861ABBC5338493727211DB5980710FBAB195A84536CC8E0F945E2F3213107
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
@@ -614,6 +615,7 @@ public class DMDocumentService {
         attachUpdateReq.setLoginId(userInfo.getLoginId());
         attachUpdateReq.setDmsn(req.getDmsn());
         attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
+        attachUpdateReq.setPage(req.getPage());
         AttachmentResponseDTO attachUpdateResponse;
         try {
             attachUpdateResponse = attachmentsDAO.updateAttachment( attachUpdateReq );
@@ -1233,9 +1235,11 @@ public class DMDocumentService {
                     0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(),
                     req.getDocumentRevision(), userInfo.getLoginId(), temp.getOwner(), temp.getDocAuthor(),
                     userInfo.getLoginId());
-            if(dmType.getAutoFillTitle().equals("T")){
+            if("T".equals(dmType.getAutoFillTitle()) || "T".equals(temp.getAutoFillTitle())){
                 saveDocument.setDocTitle(temp.getFilename());
             }
+            PropertyHelper.copyProperties(req.getDmDocument(), saveDocument, PropertyHelper.getNullPropertyNames(req.getDmDocument()));
+            saveDocument.setFilename(temp.getFilename());
             saveDocument.setDateModified(dateUtils.getCurrentDBDate());
             saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),temp.getBusinessUnit()));
@@ -1695,7 +1699,7 @@ public class DMDocumentService {
     
     private String updateApprovalValidate(DmApprRequestDTO req){
         String response = "";
-        
+        DmDocument dmRecord = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<DmAppr> dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
         
@@ -1705,7 +1709,7 @@ public class DMDocumentService {
         }
         for(DmAppr dmApproval : dmApprList){
             String approvedBy = dmApproval.getPresp();
-            if(req.getDmApprPk() == 0 && approvedBy.equals(req.getPresp())){
+            if(req.getDmApprPk() == 0 && approvedBy.equals(req.getPresp()) && dmApproval.getDocRev().equals(dmRecord.getDocRev())){
                 response = "DUPLICATE_LOGINID_APPROVAL_GRP" ;
                 return response;
             }
@@ -1770,8 +1774,11 @@ public class DMDocumentService {
                                 dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
                     }
                     //updates current and saves current into hist
-                    dmDocumentDAO.saveDmDocument(dmDocument);  
-                    
+                    dmDocumentDAO.saveDmDocument(dmDocument);
+                    logger.info("Release Save DM Document Start");
+                    dmDocumentDAO.saveDmReleasedRecord(dmDocument);
+                    logger.info("Release Save DM Document Completed");
+
                     //AutoLink
                     linkDmDocument(dmDocument);
                 } else {
@@ -1937,7 +1944,9 @@ public class DMDocumentService {
                 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
+                logger.info("Release Save DM Document Start");
                 dmDocumentDAO.saveDmReleasedRecord(dmDocument);
+                logger.info("Release Save DM Document Completed");
                 
                 //AutoLink
                 linkDmDocument(dmDocument);
@@ -2363,7 +2372,11 @@ public class DMDocumentService {
             AttachmentUpdateRequestDTO updateAttachReqDTO = new AttachmentUpdateRequestDTO();
             updateAttachReqDTO.setUpdateKind(UpdateKind.Insert);
             updateAttachReqDTO.setFilename(dmRepository.getFilename());
-            updateAttachReqDTO.setStoreFile("F");
+            String storeFileTFflag = "F";
+            if(bytes != null && bytes.length > 0) {
+                storeFileTFflag = "T";
+            }
+            updateAttachReqDTO.setStoreFile(storeFileTFflag);
             updateAttachReqDTO.setAttachment(bytes);
             updateAttachReqDTO.setStoreDoc("T");
             updateAttachReqDTO.setProprietary("F");
@@ -2372,6 +2385,8 @@ public class DMDocumentService {
             updateAttachReqDTO.setrStatus("A");
             updateAttachReqDTO.setBusinessUnit(dmRepository.getBusinessUnit());
             updateAttachReqDTO.setDmsn(dmDocument.getDmsn());
+            updateAttachReqDTO.setDmsnBusinessUnit(dmDocument.getBusinessUnit());
+            updateAttachReqDTO.setDocRev(dmDocument.getDocRev());
             //updateAttachReqDTO.setAtRev(0);
             //updateAttachReqDTO.setAtSn(0);
 
@@ -3309,4 +3324,53 @@ public class DMDocumentService {
         response.setDmTypeList(dmTypeList);
         return response;
     }
+
+
+    public BaseDTO linkDmAttachmentToRi(DmAttachmentToRiLinkRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        RiRecord riRecord = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+
+        DmRepository dmRepository = dmDocumentDAO.getDmRepository(request.getDmDocument().getBusinessUnit(),
+                request.getDmDocument().getDmrsn());
+        byte [] bytes = dmRepository.getDocument().getBytes(1l, (int)dmRepository.getDocument().length());
+
+        AttachmentUpdateRequestDTO updateAttachReqDTO = getDefaultAttachmentRequestDTOForRi(request.getBusinessUnit());
+        updateAttachReqDTO.setAttachmentGrp(riRecord.getAttachmentGrp());
+        updateAttachReqDTO.setFilename(dmRepository.getFilename());
+        String storeFileTFflag = "F";
+        if(bytes != null && bytes.length > 0) {
+            storeFileTFflag = "T";
+        }
+        updateAttachReqDTO.setStoreFile(storeFileTFflag);
+        updateAttachReqDTO.setAttachment(bytes);
+        updateAttachReqDTO.setBusinessUnit(dmRepository.getBusinessUnit());
+        updateAttachReqDTO.setDmsn(request.getDmDocument().getDmsn());
+        updateAttachReqDTO.setDmsnBusinessUnit(request.getDmDocument().getBusinessUnit());
+        updateAttachReqDTO.setDocRev(request.getDmDocument().getDocRev());
+        AttachmentResponseDTO attachmentResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO);
+        riRecord.setRevision(riRecord.getRevision() + 1);
+        riRecord.setWhoModified(userInfo.getLoginId());
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        riRecord.setDateModified(currentDBDate);
+        riRecord.setAttachmentGrp(attachmentResponse.getAttachmentGrp());
+        receivingDAO.saveRiRecord(riRecord);
+        return response;
+    }
+
+    public AttachmentUpdateRequestDTO getDefaultAttachmentRequestDTOForRi(String businessUnit) {
+        AttachmentUpdateRequestDTO request = new AttachmentUpdateRequestDTO();
+        request.setModuleType("RI");
+        request.setUpdateKind(UpdateKind.Insert);
+        request.setAtRev(0);
+        request.setAtSn(0);
+        request.setBusinessUnit(businessUnit);
+        request.setStoreDoc("T");
+        request.setProprietary("F");
+        request.setDocViewed("F");
+        request.setrStatus("A");
+        request.setReuseAttachGrp(false);
+        request.setLoginId(userInfo.getLoginId());
+        return request;
+    }
+
 }

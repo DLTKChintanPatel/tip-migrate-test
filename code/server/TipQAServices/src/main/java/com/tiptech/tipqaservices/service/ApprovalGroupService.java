@@ -1,4 +1,4 @@
-// LINT_TAG 267591D90B90E201EFC420F4F12C81B5E02E3661DEED9A63CB02F9D624A1C34A
+// LINT_TAG DB3CBB71A4D9B27A45C710AD29E1E4533041DEBEA5A3113520EAC32BE1094750
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,8 @@ import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -421,6 +423,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.APQ.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.RI.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -795,5 +798,34 @@ public class ApprovalGroupService {
             }
         }
         return response;
+    }
+
+    public ValidatePermissionToDeleteResponseDTO getApprovalGroupsForLoginId (ValidatePermissionToDeleteRequestDTO request ) {
+        ValidatePermissionToDeleteResponseDTO response = new ValidatePermissionToDeleteResponseDTO();
+        boolean isValid = false;
+
+        Set<String> allowedApprovalGroupsSet =  getApprovalGroupsBySecurityGroup(request.getLoginId(), request.getBusinessUnit());
+        if(!isNullorEmpty(request.getValidApprovalGroup())){
+            isValid = allowedApprovalGroupsSet.contains(request.getValidApprovalGroup());
+        }else if(!isNull(request.getPlanningApprovalRelationList()) && !request.getPlanningApprovalRelationList().isEmpty()){
+            Set<String> allowedLoginIdsForApproval;
+            for(String responsibleForAppr : request.getPlanningApprovalRelationList()){
+                if(!allowedApprovalGroupsSet.contains(responsibleForAppr)){
+                    allowedLoginIdsForApproval = (getLoginIdsForNotification(null, request.getModuleName(),
+                            EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(request.getBusinessUnit()),
+                            responsibleForAppr ));
+                    if(allowedLoginIdsForApproval == null || !allowedLoginIdsForApproval.contains(request.getLoginId())){
+                        response.getMissingApprovalGroupList().add(responsibleForAppr);
+                    }
+                }
+            }
+            isValid = response.getMissingApprovalGroupList().isEmpty();
+
+        }else if(request.getPlanningApprovalRelationList().isEmpty()){
+            isValid = true;
+        }
+
+        response.setIsValid(isValid);
+        return  response;
     }
 }

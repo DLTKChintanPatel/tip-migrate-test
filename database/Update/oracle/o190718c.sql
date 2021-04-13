@@ -8,6 +8,8 @@
        desc: Insert new menu items for Export License tabs and Export Classification
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

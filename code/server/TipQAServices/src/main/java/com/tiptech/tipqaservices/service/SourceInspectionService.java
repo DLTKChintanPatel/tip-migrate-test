@@ -124,6 +124,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -1459,13 +1460,28 @@ public class SourceInspectionService {
                     CriteriaIntfc defaultCriteriaList = criteriaDAO.getDefaultCrit(businessUnitForCriteria);
                     siCriteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, siInitiateRequestDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit()));
                 } else {
-                    //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
-                    if (riSetup.getNoCritCmnt1() != null && riSetup.getNoCritCmnt2() != null && riSetup.getNoCritCmnt3() != null && riSetup.getNoCritCmnt1().concat(riSetup.getNoCritCmnt2()).concat(riSetup.getNoCritCmnt3()).length() > 0) {
-                        siInitiateResponseDTO.setMessage(riSetup.getNoCritCmnt1().concat("\n").concat(riSetup.getNoCritCmnt2()).concat("\n").concat(riSetup.getNoCritCmnt3()));
-                    } else {
-                        siInitiateResponseDTO.setMessage("No Criteria on file.  Please contact your System Administrator.");
+                    //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection.
+                    StringBuilder message = new StringBuilder();
+                    if(!isNullorEmpty(riSetup.getNoCritCmnt1())) {
+                        message.append(riSetup.getNoCritCmnt1());
                     }
-
+                    if(!isNullorEmpty(riSetup.getNoCritCmnt2())) {
+                        if(message.length() > 0) {
+                            message.append( "\n" );
+                        }
+                        message.append(riSetup.getNoCritCmnt2());
+                    }
+                    if(!isNullorEmpty(riSetup.getNoCritCmnt3())) {
+                        if(message.length() > 0) {
+                            message.append( "\n" );
+                        }
+                        message.append(riSetup.getNoCritCmnt3());
+                    }
+                    if ( message.length() <= 0 ) {
+                        message.append( "No Criteria on file.  Please contact your System Administrator." );
+                    }
+                    siInitiateResponseDTO.setMessage(message.toString());
+                    
                     siInitiateResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
             } else {

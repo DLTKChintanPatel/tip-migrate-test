@@ -11,6 +11,7 @@ public class TmPersonnelMasterSaveUpdateDTO extends BaseRequestDTO{
     private boolean isNew;
     private boolean userAcceptedWarnings;
     private boolean bypassValidation;
+    private Boolean isDeleteLoginIdRecords;
 
     public boolean isUserAcceptedWarnings() {
         return userAcceptedWarnings;
@@ -42,5 +43,13 @@ public class TmPersonnelMasterSaveUpdateDTO extends BaseRequestDTO{
 
     public void setBypassValidation(boolean bypassValidation) {
         this.bypassValidation = bypassValidation;
+    }
+
+    public Boolean isDeleteLoginIdRecords() {
+        return isDeleteLoginIdRecords;
+    }
+
+    public void setIsDeleteLoginIdRecords(Boolean deleteLoginIdRecords) {
+        isDeleteLoginIdRecords = deleteLoginIdRecords;
     }
 }

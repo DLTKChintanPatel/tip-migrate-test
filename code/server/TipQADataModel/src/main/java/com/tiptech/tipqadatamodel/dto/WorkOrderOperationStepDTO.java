@@ -1,3 +1,4 @@
+// LINT_TAG 47820E10194303A65BD0BAF1A8FB45D9161B421F916E8F58FEACE5ECD2EF90B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,9 @@ public class WorkOrderOperationStepDTO {
     private Long stepOrderSub;
     private String operationStatus;
     private String preventIfPriorIncomplete;
+    private String launchExternalType;
+    private String altOperation;
+    private Long alternateGrp;
 
     public WorkOrderOperationStepDTO() {
     }
@@ -60,4 +64,27 @@ public class WorkOrderOperationStepDTO {
         this.preventIfPriorIncomplete = preventIfPriorIncomplete;
     }
 
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
+    }
+
+    public String getAltOperation() {
+        return altOperation;
+    }
+
+    public void setAltOperation(String altOperation) {
+        this.altOperation = altOperation;
+    }
+
+    public Long getAlternateGrp() {
+        return alternateGrp;
+    }
+
+    public void setAlternateGrp(Long alternateGrp) {
+        this.alternateGrp = alternateGrp;
+    }
 }

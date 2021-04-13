@@ -5,12 +5,14 @@ import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.OutputStreamWriter;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -99,16 +101,12 @@ public class DatabaseConnection {
         String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
 
         String currentDirectory = Settings.directory;
-        String folderPath = currentDirectory+"\\WEB-INF\\database_scripts\\" + directoryName;
+        String folderPath = currentDirectory + File.separator + "WEB-INF"+ File.separator + "database_scripts" + File.separator + directoryName;
 
         if("oracle".equalsIgnoreCase(databaseType)) {
-            folderPath+="\\oracle";
+            folderPath+= File.separator +"oracle";
         } else {
-            folderPath+= "\\sqlserver";
-        }
-
-        if(Settings.os.contains("linux")) {
-            folderPath = folderPath.replaceAll("\\\\","/");
+            folderPath+= File.separator +"sqlserver";
         }
 
         File folder = new File(folderPath);
@@ -127,14 +125,14 @@ public class DatabaseConnection {
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
-        String updateSqlPrepFilePath  = folderPath + "\\update_prep.sql";
-        if(Settings.os.contains("linux")) {
-            updateSqlPrepFilePath = updateSqlPrepFilePath.replaceAll("\\\\","/");
-        }
+        String updateSqlPrepFilePath  = folderPath + File.separator +"update_prep.sql";
+
 
         File updatePrepSqlFile = new File(updateSqlPrepFilePath);
         if(updatePrepSqlFile.exists()) {
             runSQLFile(connectionSettings, serverName, updatePrepSqlFile);
+        } else {
+            Log.appendLog("Unable to execute the update prep SQL file : "+ updatePrepSqlFile.getAbsolutePath()+" \n");
         }
 
         
@@ -195,11 +193,12 @@ public class DatabaseConnection {
         ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
         Process proc;
+        boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
         try {
-            if(connectionSettings.getDatabaseType().equalsIgnoreCase("mssql")) {
+            if(isMsSQL) {
                 sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
             } else {
-                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
+                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
             }
 
             if(Settings.os.contains("win")) {
@@ -212,13 +211,17 @@ public class DatabaseConnection {
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
             String s = null;
+
+            if(!isMsSQL){
+                executeOracleScriptWithServerOutput(proc, file);
+            }
             
             while ((s = stdInput.readLine()) != null) {
                 if (s.toLowerCase().contains("skipped")) {
                     Log.appendLog(file.getName() + " : Skipped");
                     break;
                 } else if(s.toLowerCase().contains("error")) {
-                    Log.appendLog(file.getName() + " : Error");
+                    Log.appendLog(file.getName() + "-" +s +": Error");
                     throw new Exception("SQL error");
                 } else if(s.toLowerCase().contains("execute")) {
                     Log.appendLog(file.getName() + ": Executing");
@@ -227,7 +230,7 @@ public class DatabaseConnection {
             
             while ((s = stdError.readLine()) != null) {
                 if(!s.isEmpty()) {
-                    Log.appendLog(file.getName() + " : Error");
+                    Log.appendLog(file.getName() + "-" +s +": Error");
                     throw new Exception("SQL error");
                 }
             }
@@ -320,5 +323,18 @@ public class DatabaseConnection {
         logMsg = logMsg.concat(" " + String.valueOf(ss) + "s");
 
         Log.appendLog(logMsg);
+    }
+
+    private static void executeOracleScriptWithServerOutput(Process proc, File file)  throws Exception {
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(proc.getOutputStream()));
+        writer.newLine();
+        writer.write(Settings.ORACLE_SERVER_OUTPUT_SQL);
+        writer.newLine();
+        writer.flush();
+
+        writer.write("@\"" + file.getAbsolutePath()+"\"");
+        writer.newLine();
+        writer.flush();
+        writer.close();
     }
 }

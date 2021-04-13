@@ -1,25 +1,10 @@
-// LINT_TAG CF6E85C6D9052EA9499B7AF638CAC026A4EF6FEFCDDB0AA020402C15B0CE62FD
+// LINT_TAG 459C6DE7BC419F8976E2E7907951AFD2A433C2316E86C0B1F4967E437D177C00
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
-import com.tiptech.tipqaservices.dto.TcGetLowerRequestDTO;
-import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
-import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
-import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataRequestDTO;
-import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataResponseDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListResponseDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
-import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -27,41 +12,65 @@ import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
-import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcCompletionApprovalRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
+import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLowerLevelListsForMassCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveRequestDTO;
+import com.tiptech.tipqaservices.dto.TcMassApproveCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.TcMassCompleteRequestDTO;
+import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRepsonseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationReportRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRequestDTO;
@@ -71,28 +80,22 @@ import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateDrillDownOperationsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
-import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
-import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
-import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqaservices.service.TraceableConfigurationReportService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -109,6 +112,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 @RestController(value = "TraceableConfigurationController")
 public class TraceableConfigurationController {
@@ -411,6 +423,22 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new TraceableConfigurationLotHeatCodeResponseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+
+    }
+
+    @RequestMapping(value = "/traceableConfiguration/lookupLotCode", method = RequestMethod.PUT)
+    public TraceableConfigurationLotCodeResponseDTO lookupLotCode(@RequestBody TraceableConfigurationLotCodeRequestDTO requestDTO) throws Exception {
+        TraceableConfigurationLotCodeResponseDTO responseDTO = null;
+        try {
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = traceableConfigurationListService.lookupLotCode(requestDTO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new TraceableConfigurationLotCodeResponseDTO();
             responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;
@@ -1068,6 +1096,97 @@ public class TraceableConfigurationController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "/tc/getTcDrillDownData", method = RequestMethod.PUT)
+    public TcGetResponseDTO getTcDrillDownData(@RequestBody TcGetLowerRequestDTO request) {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTcDrillDownData(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/validateLowerTcForSingleUseItemNumber", method = RequestMethod.PUT)
+    public ValidateInventoryForSingleUseItemNumberResponseDTO validateLowerTcForSingleUseItemNumber(@RequestBody ValidateInventoryForSingleUseItemNumberRequestDTO req) {
+        ValidateInventoryForSingleUseItemNumberResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = traceableConfigurationListService.validateLowerTcForSingleUseItemNumber(req);
+            }
+        } catch (Exception e) {
+            response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getTcCompletionApprovalRecords", method = RequestMethod.PUT)
+    public SnUpperLevelListRepsonseDTO traceableConfigurationList(@RequestBody TcCompletionApprovalRecordsRequestDTO request) {
+        SnUpperLevelListRepsonseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTcCompletionApprovalRecords(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SnUpperLevelListRepsonseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/massApproveTc", method = RequestMethod.PUT)
+    public TcMassApproveCompleteResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
+        TcMassApproveCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return deviceApprovalService.massApproveTc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcMassApproveCompleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/massCompleteTc", method = RequestMethod.PUT)
+    public TcMassApproveCompleteResponseDTO massCompleteTc (@RequestBody TcMassCompleteRequestDTO request) {
+        TcMassApproveCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return traceableConfigurationListService.massCompleteTc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcMassApproveCompleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getLowerLevelListByUlsnList", method = RequestMethod.PUT)
+    public TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListByUlsnList (@RequestBody TcLowerLevelListsForMassCompleteRequestDTO request) {
+        TcLowerLevelListsForMassCompleteResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                return traceableConfigurationListService.getLowerLevelListByUlsnList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcLowerLevelListsForMassCompleteResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

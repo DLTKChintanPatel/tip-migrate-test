@@ -8,6 +8,8 @@
        desc: Changing APPLIES_TO_MFG_PLAN column to APPLIES_TO_MFG and changing column default and values to 'T'
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

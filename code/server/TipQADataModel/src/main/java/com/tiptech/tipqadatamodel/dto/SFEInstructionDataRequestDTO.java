@@ -1,4 +1,4 @@
-// LINT_TAG 1923810B5CB175CA79895197A34BEB1A9B092BF2684C23A8ADC7D67E33B0B73A
+// LINT_TAG FFC567F507EB14CDB3D0A7AACBC43A9A21B282F0A69978DFDA460BE5FB6632CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,10 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private String alternate;
     private boolean isFromSFEInstruction;
     private String operator;
-    
+    private Long opcodeRevision;
+    private Long changeEventNumber;
+    private boolean checkChangeEventNumber;
+
     public SFEInstructionDataRequestDTO() {
         super();
     }
@@ -204,6 +207,14 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         this.operator = operator;
     }
 
+    public Long getOpcodeRevision() {
+        return opcodeRevision;
+    }
+
+    public void setOpcodeRevision(Long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
+    }
+
     public boolean validate() throws Exception {
         boolean result;
         if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getPartRevision() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {
@@ -213,5 +224,21 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         result = true;
         
         return result;
+    }
+
+    public Long getChangeEventNumber() {
+        return changeEventNumber;
+    }
+
+    public void setChangeEventNumber(Long changeEventNumber) {
+        this.changeEventNumber = changeEventNumber;
+    }
+
+    public boolean isCheckChangeEventNumber() {
+        return checkChangeEventNumber;
+    }
+
+    public void setCheckChangeEventNumber(boolean checkChangeEventNumber) {
+        this.checkChangeEventNumber = checkChangeEventNumber;
     }
 }

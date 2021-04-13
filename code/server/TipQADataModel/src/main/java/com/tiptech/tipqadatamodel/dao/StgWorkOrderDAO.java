@@ -1,4 +1,4 @@
-// LINT_TAG FB8BEE25F1A5D8241F6B492F2CBFA1E9A897C16143183E6A3510B8017A442B39
+// LINT_TAG 5D0F4AF79DDC61AE7F17F8B427E9C936BC4C5187532DC341ECA054826E6936AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,8 +39,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -131,7 +136,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         Criteria cr = session.createCriteria(IntSnTransTmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("rStatus", "A"));
         List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
         return response;
     }
@@ -140,7 +145,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IntSnTransTmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", rStatus));
+        cr.add(Restrictions.eq("rStatus", rStatus));
         if(workOrder != null) {
             cr.add(Restrictions.eq("workOrder", workOrder));
         }
@@ -376,4 +381,44 @@ public class StgWorkOrderDAO extends BaseDAO{
         return null;
     }
 
+    List<String> getWorkOrders(List<String> workOrders, String businessUnit) {
+        List<String> workOrderResponse = new ArrayList<>();
+        Session session = null;
+        Transaction tx = null;
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<String> criteria = builder.createQuery(String.class);
+            Root<StgWorkOrder> root = criteria.from(StgWorkOrder.class);
+            List<Predicate> predicates = new ArrayList<>();
+            List<String> temporaryWorkOrderList = new ArrayList<>();
+            int totalWorkOrderCount = 0;
+            for (String workOrder : workOrders) {
+                temporaryWorkOrderList.add(workOrder);
+                totalWorkOrderCount++;
+                if (temporaryWorkOrderList.size() == 900 || totalWorkOrderCount == workOrders.size()) {
+                    predicates.clear();
+                    predicates.add(builder.in(root.get("workOrder")).value(temporaryWorkOrderList));
+                    predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+                    criteria.select(root.get("workOrder"))
+                            .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                            .distinct(true);
+                    workOrderResponse.addAll(session.createQuery(criteria).list());
+                    temporaryWorkOrderList.clear();
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw  ex;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return workOrderResponse;
+    }
 }

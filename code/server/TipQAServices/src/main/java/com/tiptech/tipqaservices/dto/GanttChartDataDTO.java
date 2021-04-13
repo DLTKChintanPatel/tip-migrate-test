@@ -1,15 +1,18 @@
-// LINT_TAG 8ED8F98C778055E6C9A40D666AD7917699BA09A5AC848DBB553E3A54114B7031
+// LINT_TAG 755575BB2734A038A90A42AFCECAFA218FB09D340B4B8A62C1324C7D2F5231F2
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
 public class GanttChartDataDTO {
+    private BigDecimal id;
+    private BigDecimal parentId;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date start;
@@ -20,6 +23,23 @@ public class GanttChartDataDTO {
     private String subTask;
     private BigDecimal percentage;
     private String label;
+    private String color;
+
+    public BigDecimal getId() {
+        return id;
+    }
+
+    public void setId(BigDecimal id) {
+        this.id = id;
+    }
+
+    public BigDecimal getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(BigDecimal parentId) {
+        this.parentId = parentId;
+    }
 
     public Date getStart() {
         return start;
@@ -67,5 +87,40 @@ public class GanttChartDataDTO {
 
     public void setLabel(String label) {
         this.label = label;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public void handleNullValeusInTaskData() {
+        Date minDate = null;
+        if(this.getStart() != null) {
+            if(minDate == null ) {
+                minDate = this.getStart();
+            } else if(minDate.compareTo(this.getStart()) > 0) {
+                minDate = this.getStart();
+            }
+        }
+        if(minDate == null) {
+            minDate = new Date();
+        }
+        if(this.getStart() == null || this.getEnd() == null) {
+            this.setStart(minDate);
+            this.setEnd(minDate);
+        }
+        if(this.getPercentage() == null) {
+            this.setPercentage(BigDecimal.ZERO);
+        }
+        if(StringHelper.isNullorEmpty(this.getTask())) {
+            this.setTask("");
+        }
+        if (StringHelper.isNullorEmpty(this.getSubTask())) {
+            this.setSubTask("");
+        }
     }
 }

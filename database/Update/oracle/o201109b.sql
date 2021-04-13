@@ -8,6 +8,8 @@
        desc: Allow color shift to let users easily know if non-production
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

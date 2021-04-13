@@ -1,4 +1,4 @@
-// LINT_TAG 9D6993319EE43D1BEB45D02A48240C701CBEFB52178AA20F2001451EEB0BA887
+// LINT_TAG E904AB6D62216A7E74E8918995B7C1B04825DFEF79F6BB2EBBD7AB17790BF47F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -556,7 +556,7 @@ public class SubscriptionDAO extends BaseDAO {
                 tx.commit();
                 session.close();
             } else {
-                response.setMessage("DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_NC");
+                response.setMessage("DUPLICATE_SUBSCRIBED_LOGIN_ID");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
         } catch (Exception e) {
@@ -658,6 +658,14 @@ public class SubscriptionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
         return querySingle(ApqSubscriptionRelation.class, conditions);
+    }
+
+    public ChSubscriptionRelation getChSubscriptionRelationByChSnLoginId(String loginId, long chsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chsn", chsn));
+        return querySingle(ChSubscriptionRelation.class, conditions);
     }
 }
 

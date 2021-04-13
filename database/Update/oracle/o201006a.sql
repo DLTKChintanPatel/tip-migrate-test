@@ -8,6 +8,8 @@
        desc: New Table SR_LETTER_DISTRIBUTION
 */
 
+set serveroutput on;
+
 DECLARE 
   filename VARCHAR(10);
   res NUMBER;

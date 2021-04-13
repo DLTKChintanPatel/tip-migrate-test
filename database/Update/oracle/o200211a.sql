@@ -8,6 +8,8 @@
        desc: Remove join for CALINE_CA_CO from q_join as it is now hardcoded into query
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,4 +1,4 @@
-// LINT_TAG 21EDFC6DDBD0B5BEB64612B157B6E4160AE3C4EE8217BD46D7BAE5419133C0EB
+// LINT_TAG A62AD6A2E2593EB9CB69F6E0588595028DE8173E6795109E4DA70A3BEC5ABA20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,7 @@ import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -227,7 +228,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -617,6 +617,30 @@ public class AuditService {
         String businessUnit = amRecord.getBusinessUnit();
         ValidationType validation = ValidationType.Off;
 
+        validation = ValidationType.fromString(amType.getSupplierValidate());
+        resultPair = validationService.validateSupplier(amRecord.getSupplier(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("SUPPLIER", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(amType.getSiteCodeValidate());
+        resultPair = validationService.validateSupplierSite(amRecord.getSiteCode(), businessUnit, validation, amRecord.getSupplier());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("SITE_CODE", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(amType.getLocationValidate());
+        resultPair = validationService.validateLocation(amRecord.getLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.AM, "F", amRecord.getProject());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("LOCATION_CODE", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(amType.getFactoryValidate());
+        resultPair = validationService.validateFactory(amRecord.getFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.AM);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("FACTORY_CODE", validation.getText(), null));
+        }
+
         validation = ValidationType.fromString(amType.getProgramValidate());
         resultPair = validationService.validateProgram(amRecord.getProgramCode(), businessUnit, validation, "F", "", "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
@@ -633,6 +657,13 @@ public class AuditService {
         resultPair = validationService.validateProject(amRecord.getProject(), businessUnit, validation, "F", amRecord.getProgramCode());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("PROJECT", validation.getText(), amRecord.getProgramCode()));
+        }
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        validation = ValidationType.fromString(amType.getFracasValidate());
+        resultPair = validationService.validateFracasIdentifier(amRecord.getFracasIdentifier(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("FRACAS_IDENTIFIER", validation.getText(), null));
         }
 
         String tempMessage = "";
@@ -2215,7 +2246,10 @@ public class AuditService {
     public GetPartGroupResponseDTO getPartGroupForPartGroupToCommonInAudit(GetPartGroupForAMRequestDTO request){
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        GBusinessUnit gBusUnit =  businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if(gBusUnit == null && !isNullorEmpty(request.getBusinessUnit())){
+            gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        }
         List<String> businessUnitList = null;
         if ("T".equals(gBusUnit.getBuIsMasterBu())) {
             if(request.isUsingChildren()) {
@@ -2225,13 +2259,18 @@ public class AuditService {
                 businessUnitList.add(userInfo.getBusinessUnit());
             }
         } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            if(!isNullorEmpty(request.getBusinessUnit())) {
+                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            }
+            else {
+                businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            }
         }
         List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, request.getPartGroup(), request.getDescription());
         response.setPartGroupList(partGroupList);
         return response;
     }
-    
+
     public GetAmPartGroupToCommonCritListResponseDTO getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(GetAmPartGroupToCommonCritListRequestDTO request){
         GetAmPartGroupToCommonCritListResponseDTO response = new GetAmPartGroupToCommonCritListResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();

@@ -1,4 +1,4 @@
-// LINT_TAG 3D127B4174C634ABE9A38C81CE080C3B5237BE353109C6A000CE30026A541CC4
+// LINT_TAG F97ECB2E8A5AA3059997289DDD55B1A7B789C14564B868A9739D0BC89E4B8BF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -305,7 +305,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private UtilService utilService;
-    
+
+    @Autowired
+    private AttachmentsService attachmentsService;
 
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -1803,7 +1805,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         if(!scheduleData.isEmpty()) {
             riRecord = scheduleData.get(0);
         }
-        
+
         List<ReceivingInspectionPurchasingDetailReportDTO> pusData = new ArrayList<>();
         List<ReceivingInspectionPurchasingDetailReportDTO> pusData1 = new ArrayList<>();
         List<RiReportFullPODetailsDTO> poDetailList = new ArrayList<>();
@@ -1890,8 +1892,8 @@ public class ReceivingInspectionCodeMaintenanceService {
                         }
                         String resultComment = getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit());
                         String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
-                        criteria.setResultComments(utilService.removeImageTagFromHtml(resultComment));
-                        criteria.setInstructionComments(utilService.removeImageTagFromHtml(instructionComment));
+                        criteria.setResultCommentsDTO(utilService.getMemoTextForReportDTO(resultComment));
+                        criteria.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
                             criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "G"));
                             if(request.isIncludeInspectionCriteria()) {
@@ -1934,11 +1936,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiReportMemoTextAttListDTO inspectorRemarks = new RiReportMemoTextAttListDTO();
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
-            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "G"));
+            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "RI"));
             if(isTraceable && riRecord.getAttachmentGrp() != null) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                 atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
-                atReq.setModuleType("G");
+                atReq.setModuleType("RI");
                 attachmentList.add(atReq);
             }
         }
@@ -2061,15 +2063,16 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
                     AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+                    copyProperties(response, tempRequest);
+
+//                        tempRequest.setAtSn(response.getAtSn());
+//                        tempRequest.setAtRev(response.getAtRev());
+//                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+//                        tempRequest.setBusinessUnit(response.getBusinessUnit());
 
                     tempRequest.setModuleType(aRequest.getModuleType());
                     tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                    responseList.add(attachmentsService.getAttachment(tempRequest));
                 }
                 
             } 

@@ -1,4 +1,4 @@
-// LINT_TAG 188D5970F682DD6A49D5D64DF495617986C53CCCDAC2BF403571F0D4655CE51B
+// LINT_TAG B063702EE671435D9DE4555426BF8C78A19027801B7EB57B7797BEB26F7E553C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -14,7 +14,9 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private String operationCode;
     private GRouteCode routeCode;
     private List<GRouteOperationSteps> operationSteps;
+    private List<GRouteOperationSteps> initOperationSteps;
     private List<String> forceCloneOperationList;
+    private boolean overwritePlanAlternate;
 
     public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
@@ -79,7 +81,23 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     public void setForceCloneOperationList(List<String> forceCloneOperationList) {
         this.forceCloneOperationList = forceCloneOperationList;
     }
-    
+
+    public List<GRouteOperationSteps> getInitOperationSteps() {
+        return initOperationSteps;
+    }
+
+    public void setInitOperationSteps(List<GRouteOperationSteps> initOperationSteps) {
+        this.initOperationSteps = initOperationSteps;
+    }
+
+    public boolean isOverwritePlanAlternate() {
+        return overwritePlanAlternate;
+    }
+
+    public void setOverwritePlanAlternate(boolean overwritePlanAlternate) {
+        this.overwritePlanAlternate = overwritePlanAlternate;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate();
@@ -94,5 +112,21 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "MfgPlanApplyRoutingStepsRequestDTO{" +
+                "planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", specInstSn=" + specInstSn +
+                ", operationCode='" + operationCode + '\'' +
+                ", routeCode=" + routeCode +
+                ", operationSteps=" + operationSteps +
+                ", initOperationSteps=" + initOperationSteps +
+                ", forceCloneOperationList=" + forceCloneOperationList +
+                ", overwritePlanAlternate=" + overwritePlanAlternate +
+                '}';
     }
 }

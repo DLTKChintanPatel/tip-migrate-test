@@ -1,4 +1,4 @@
-// LINT_TAG 5C3929EF34B21C3684D724C1B9DFD259B1311902165C48CBD500AF558BA97A30
+// LINT_TAG 10DC686C4B6D89BCF0E5A526D851521DB1AC9A742C376B4C53AAD60C0D3794F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1605,26 +1605,29 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "CRONS");
             query.setParameter("INTERFACE_TYPE", "CRONS");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
-        } 
-        
+        }
     }
     
     public void insertDefaultReportAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
@@ -1638,25 +1641,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "REPORTS");
             query.setParameter("INTERFACE_TYPE", "REPORTS");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
-        }    
+        }
         
     }
     
@@ -1674,24 +1682,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "DELTEK");
             query.setParameter("INTERFACE_TYPE", "DELTEKTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
-            if(!isNull(agentSettings)){
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
+            if (!isNull(agentSettings)) {
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+
         }
         
     }
@@ -1709,23 +1723,27 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
+            if(!isNull(agentSettings)) {
+                continue;
+            }
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "DELTEK");
             query.setParameter("INTERFACE_TYPE", "QATODELTEK");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
-            if(!isNull(agentSettings)){
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
+            if (!isNull(agentSettings)) {
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }  
       
@@ -1745,26 +1763,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "INFOR");
             query.setParameter("INTERFACE_TYPE", "INFORTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
-            agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
-            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        }  
 
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
+
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+        }
     }
     
     public void insertDefaultInforOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
@@ -1780,24 +1802,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "INFOR");
             query.setParameter("INTERFACE_TYPE", "QATOINFOR");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+
         }
         
     }
@@ -1815,25 +1843,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MANUGISTICS");
             query.setParameter("INTERFACE_TYPE", "QAVALIDATION");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -1848,25 +1881,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MANUGISTICS");
             query.setParameter("INTERFACE_TYPE", "MANUGISTICS");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -1884,25 +1922,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MSDAX");
             query.setParameter("INTERFACE_TYPE", "MSDAXTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -1919,26 +1962,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MSDAX");
             query.setParameter("INTERFACE_TYPE", "QATOMSDAX");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        }   
-        
+        }
     }
     
     public boolean checkDefaultOracleInboundAgents(String agentType, String interfaceType)
@@ -1969,25 +2016,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "ORACLE");
             query.setParameter("INTERFACE_TYPE", "ORACLETOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        }  
+        }
 
     }
     
@@ -2004,25 +2056,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "ORACLE");
             query.setParameter("INTERFACE_TYPE", "QATOORACLE");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
 
@@ -2038,6 +2095,11 @@ public class BusinessUnitHelperDAO {
                 "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "SAP");
             query.setParameter("INTERFACE_TYPE", "SAPTOQA");
@@ -2046,7 +2108,7 @@ public class BusinessUnitHelperDAO {
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
 
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
+            agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
@@ -2078,25 +2140,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "SAP");
             query.setParameter("INTERFACE_TYPE", "QATOSAP");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -2129,25 +2196,30 @@ public class BusinessUnitHelperDAO {
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "TIPQA");
             query.setParameter("INTERFACE_TYPE", "HOSTTOQA");
             query.setParameter("AGENT_TYPE", agentType[i]);
-            
+
             query.executeUpdate();
-            
+
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
-            
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
-            
+
             agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
-            
+
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
-        } 
+        }
         
     }
     
@@ -2287,7 +2359,7 @@ public class BusinessUnitHelperDAO {
                 agentOptions = "{\"TQAToInforOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "deltektoqa":
-                agentOptions = "{\"TDeltekToQAOptions.Data\":{\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                agentOptions = "{\"TDeltekToQAOptions.Data\":{\"AllowOrgIdFilteringWorkCenter\":true,\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "qatodeltek":
                 agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
@@ -2302,7 +2374,7 @@ public class BusinessUnitHelperDAO {
                 agentOptions = "{\"TOracleToQAOptions.Data\":{\"Project\":\"\",\"ParentBU\":\"\",\"StartDate\":\"\",\"ProjTblName\":\"\",\"CustSitePhoneType\":\"\",\"CustSiteFaxType\":\"\",\"CustSiteContactPhoneType\":\"\",\"CustSiteContactFaxType\":\"\",\"PrefixReceiver\":false,\"AttachmentCategories\":\"\",\"AttachmentTitleFilter\":\"\",\"SubstitutePartNumber\":\"\",\"RepairTypes\":\"\",\"RepairOrderStartDate\":\"\",\"ExplodeBOM\":false,\"SNAssignFrom\":0,\"SNAssignTransTypeList\":[],\"ActivateWorkOrderPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"ActivateAttachments\":false,\"AttachmentUsageType\":\"\",\"AttachmentOrganization\":\"\",\"ActivateReceiverDistributions\":false,\"ActivateRISerials\":false,\"ActivateReceiverInternal\":false,\"EmbeddedSNAssign\":false,\"ActivateWOCustomer\":false,\"MasterItemOrganization\":\"\",\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "qatooracle":
-                agentOptions = "{\"TQAToOracleOptions.Data\":{\"TransactionOption\":0,\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                agentOptions = "{\"TQAToOracleOptions.Data\":{ \"TransactionOwner\":null,\"TransactionOption\":0,\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "saptoqa":
                 agentOptions = "{\"TSAPOptions.Data\":{\"SAPSystems\":[{\"SystemId\":1,\"SystemName\":\"System1\",\"Description\":\"SystemDesc\",\"RStatus\":\"A\",\"SAPConnection\":{\"ClientPassword\":\"xxxx\",\"SystemId\":1,\"HostIP\":\"xxx\",\"HostService\":\"xx\",\"ProgramID\":\"TIPQADEV\",\"SystemNumber\":\"00\",\"Client\":\"800\",\"ClientUser\":\"MATTK\",\"Language\":\"EN\",\"SupportForQRfcOutbound\":false,\"SenderPartner\":\"T90CLNT090\",\"SenderPort\":\"3301\",\"SenderPartnerType\":\"LS\",\"ReceiverPartner\":\"TIPQADEV01\",\"ReceiverPort\":\"TIPQAPORT\",\"ReceiverPartnerType\":\"LS\",\"IsSAPSystemUnicodeEnabled\":true,\"ServiceConfigs\":[{\"SystemId\":1,\"ConfigId\":2,\"ServiceType\":\"\",\"AgentObject\":\"WorkCenter\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":3,\"ServiceType\":\"\",\"AgentObject\":\"Contract\",\"HostOrganization\":\"1000\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":4,\"ServiceType\":\"\",\"AgentObject\":\"Commodity\",\"HostOrganization\":\"\",\"FactoryCode\":\"\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":5,\"ServiceType\":\"\",\"AgentObject\":\"Vendor\",\"HostOrganization\":\"1000\",\"FactoryCode\":\"\",\"PurchOrganization\":\"1000\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":6,\"ServiceType\":\"\",\"AgentObject\":\"SNAssign\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":7,\"ServiceType\":\"\",\"AgentObject\":\"POLine\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"TogglePOInspRequired=F\"},{\"SystemId\":1,\"ConfigId\":8,\"ServiceType\":\"\",\"AgentObject\":\"Receiver\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"InspectInTIPQA=F\"},{\"SystemId\":1,\"ConfigId\":9,\"ServiceType\":\"\",\"AgentObject\":\"BOM\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":10,\"ServiceType\":\"\",\"AgentObject\":\"Routing\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":11,\"ServiceType\":\"\",\"AgentObject\":\"Customer\",\"HostOrganization\":\"1000\",\"FactoryCode\":\"\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":12,\"ServiceType\":\"\",\"AgentObject\":\"NC\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":13,\"ServiceType\":\"\",\"AgentObject\":\"Personnel\",\"HostOrganization\":\"1000\",\"FactoryCode\":\"\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":14,\"ServiceType\":\"\",\"AgentObject\":\"WorkOrder\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"},{\"SystemId\":1,\"ConfigId\":15,\"ServiceType\":\"\",\"AgentObject\":\"ItemMaster\",\"HostOrganization\":\"\",\"FactoryCode\":\"1000\",\"PurchOrganization\":\"1000\",\"BusinessUnit\":\"SAP\",\"RSTATUS\":\"A\",\"ObjectParams\":{\"ConfigId\":0,\"BusinessUnit\":\"\",\"InspectInTIPQA\":false,\"TogglePOInspRequired\":false},\"ObjectParamsStr\":\"\"}],\"SAPRfcTrace\":false,\"SAPClientRfcPingInterval\":60,\"SAPHostPingInterval\":60,\"SAPReconnectRfcPingInterval\":5,\"SAPAttemptsToReconnect\":5,\"SAPCertified\":true}}],\"CurrentSystemId\":1,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"Warnings\", \"plantCodes\":\"\"}}";

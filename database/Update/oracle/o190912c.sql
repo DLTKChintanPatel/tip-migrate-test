@@ -8,6 +8,8 @@
        desc: Do additional cleanup on AC_MENU_WEB table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

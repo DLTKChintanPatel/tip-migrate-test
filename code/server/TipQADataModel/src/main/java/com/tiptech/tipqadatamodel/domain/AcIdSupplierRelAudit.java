@@ -1,4 +1,4 @@
-// LINT_TAG 92120CFF02B86A1FCCEA6BB26DF4D808C246E7F9E64971820963E9B8D99DB66
+// LINT_TAG 3BBA18930DDA7BB8A216715A3283B574F13001649B60475277FE080FD3473A26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,9 @@ public class AcIdSupplierRelAudit extends DomainBase {
     private String whoModified;
     private String recordStatus;
     private String isDefault;
+
+    public AcIdSupplierRelAudit() {
+    }
 
     public AcIdSupplierRelAudit(AcIdSupplierRel acIdSupplierRel) {
         this.loginid = acIdSupplierRel.getLoginid();

@@ -94,7 +94,7 @@
       </column>
     </property>
     <property name="isTextRevised" type="string">
-      <column length="1" name="IS_TEXT_REVISED">
+      <column length="1" name="IS_TEXT_REVISED"  default = "'F'">
         <comment>Is Text Revised: When set (T)rue this field indicates that the text field of a memo has been modified.</comment>
       </column>
     </property>

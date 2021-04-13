@@ -1,4 +1,4 @@
-// LINT_TAG 97CF2A3CA7DA0FBF3BD2E48E0F641335C2887CB358D933F0243E38811E5C3680
+// LINT_TAG BA0E734E6C1F90AC324406DA7FFA94C09E74BD8BBC3B65D60764721B555026B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private Long hostWorkOrderPriority;
     private int allStepCount;
     private String groupNumber;
+    private String changeEventParent;
 
     public WorkOrderQueryRequestDTO() {
     }
@@ -600,7 +601,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     }
 
     public void setPrioritySequence(Long prioritySequence) {
-        this.prioritySequence = prioritySequence;
+        this.prioritySequence = (prioritySequence == null) ? 0L : prioritySequence;
     }
 
     public Long getHostWorkOrderPriority() {
@@ -625,5 +626,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setGroupNumber(String groupNumber) {
         this.groupNumber = groupNumber;
+    }
+
+    public String getChangeEventParent() {
+        return changeEventParent;
+    }
+
+    public void setChangeEventParent(String changeEventParent) {
+        this.changeEventParent = changeEventParent;
     }
 }

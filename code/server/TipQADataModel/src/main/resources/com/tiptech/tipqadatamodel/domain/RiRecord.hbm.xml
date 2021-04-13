@@ -51,7 +51,7 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
+      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
     </property>
     <property name="commRefNum" type="string">
       <column length="81" name="COMM_REF_NUM">
@@ -570,6 +570,9 @@
     </property>
     <property name="riApproved" type="string">
       <column length="1" name="RI_APPROVED"/>
+    </property>
+    <property name="locationAccept" type="string">
+      <column length="60" name="LOCATION_ACCEPT"/>
     </property>
   </class>
 

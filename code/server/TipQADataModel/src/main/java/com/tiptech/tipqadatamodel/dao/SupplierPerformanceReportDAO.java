@@ -1,4 +1,4 @@
-// LINT_TAG 49E65ACD72336767BE249F2216D1F566A25B84F68A5B8ED16B4EA4E01B83EFA1
+// LINT_TAG 7DC930B5D4F1A8973C186A69939CB16CE38D9EC8F8C344034D2CB44D18275446
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public SupplierAddressDTO getSupplierAddressForReport(SupplierSearchDTO vendorData){
+    public SupplierAddressDTO getSupplierAddressForReport(SupplierSearchDTO vendorData, String siteCode){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT V.V_NUMBER, V.V_NAME, VS.ADD1, VS.ADD2, VS.ADD3, VS.ADD4, VS.ADD5, VS.ADD6, VS.CITY, VS.STATE, VS.ZIP, VRS.V_QUAL_EMAIL\n" +
                     "FROM G_VENDOR V\n" +
@@ -57,13 +57,22 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
                     "  AND VRS.SITE_CODE     = VS.SITE_CODE\n" +
                     "  AND VRS.BUSINESS_UNIT = V.BUSINESS_UNIT\n" +
                     "WHERE \n" +
-                    "  V.V_NUMBER = :SUPPLIER AND\n" +
-                    "  VS.USE_FOR_REPORTS = 'T'\n" +
-                    "  AND V.BUSINESS_UNIT = :BUSINESS_UNIT");
+                    "  V.V_NUMBER = :SUPPLIER \n" +
+                    "  AND V.BUSINESS_UNIT = :BUSINESS_UNIT\n");
+
+        if (!StringHelper.isNullorEmpty(siteCode)) {
+            sql.append(" AND VS.SITE_CODE = :SITE_CODE ");
+        }else {
+            sql.append(" AND VS.USE_FOR_REPORTS = 'T' ");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("SUPPLIER", vendorData.getSupplier());
         query.setParameter("BUSINESS_UNIT", vendorData.getBusinessUnit());
+        if (!StringHelper.isNullorEmpty(siteCode)) {
+            query.setParameter("SITE_CODE", siteCode);
+        }
         List<Object[]> qryResponseList = query.list();
         SupplierAddressDTO dto = null;
         if(qryResponseList != null && !qryResponseList.isEmpty()){

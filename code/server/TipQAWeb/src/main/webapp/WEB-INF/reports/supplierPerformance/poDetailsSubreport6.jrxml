@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="poDetailsSubReport6" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="515" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5905061a-3af2-4abb-9a29-5ef4fd44db59">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<parameter name="receiverDueDateLabel" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -31,7 +32,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Top" markup="none">
 					<font fontName="SansSerif" size="10" isBold="true" isItalic="false" isUnderline="false" pdfFontName="Helvetica-Bold"/>
 				</textElement>
-				<text><![CDATA[Purchase Order Details]]></text>
+				<text><![CDATA[Receiver Details]]></text>
 			</staticText>
 		</band>
 	</pageHeader>
@@ -54,11 +55,11 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
 				<text><![CDATA[Date Received]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="290" y="-10" width="70" height="35" uuid="de83da41-78e9-4cb2-beab-8e21ca8360fb"/>
+			<textField>
+				<reportElement x="290" y="-10" width="70" height="35" uuid="9d987196-1325-47cb-b77b-3607f8a7f821"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<text><![CDATA[Date Due]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA[$P{receiverDueDateLabel}]]></textFieldExpression>
+			</textField>
 			<staticText>
 				<reportElement x="370" y="-10" width="60" height="34" uuid="c532e50f-bb56-42d1-af9e-4d51c5b51f16"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>

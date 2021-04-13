@@ -8,6 +8,8 @@
    desc: ADD PART_NUMBER_ANY for SM Query Builder
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

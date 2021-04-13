@@ -1,4 +1,4 @@
-// LINT_TAG 47D65A6BD2C16A461EF26C75C68F4B95BFAA79B114C860CD430AF22BA5DD28E0
+// LINT_TAG EA27163B0B6DC07094B01E3D2C07B987F4153C3546AD5DD655A67D3DE1CBD3E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import java.util.Date;
+
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -17,7 +22,11 @@ import org.apache.commons.lang3.StringUtils;
 public class DateRangeRequestDTO extends RequestDTO {
 
     private String businessUnit;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date rangeStart;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date rangeEnd;
 
     public DateRangeRequestDTO() {

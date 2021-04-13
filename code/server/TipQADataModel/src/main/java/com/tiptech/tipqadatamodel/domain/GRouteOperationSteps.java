@@ -1,4 +1,4 @@
-// LINT_TAG EAF70C90963A97B2EB62407A8EE1CD49C3C180A3BDB2175BB0C8F4D56DC0B8B5
+// LINT_TAG 4F4EE140F7C000851E9CC00A18BF372D7AB93FCB0B1D856E84BFFB22E5B802A3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -53,11 +53,13 @@ public class GRouteOperationSteps  extends DomainBase {
      private Long planRevision;
      private String mrpRouteRev;
      private String alternate;
+     private Long alternateGrp;
 
      // non-db field
      private String workCenterDesc;
      private String operationDesc;
      private String commonOperation;
+     private String cloneAssociatedSpecInst;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -337,14 +339,26 @@ public class GRouteOperationSteps  extends DomainBase {
         this.commonOperation = commonOperation;
     }
 
+    public Long getAlternateGrp() {
+        return alternateGrp;
+    }
+
+    public void setAlternateGrp(Long alternateGrp) {
+        this.alternateGrp = alternateGrp;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
+
     @Override
     public String toString() {
         return "GRouteOperationSteps{" + "GRouteOperationStepsPk=" + GRouteOperationStepsPk + ", routeCode=" + routeCode + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", routeRev=" + routeRev + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", hostItemid=" + hostItemid + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeNumber=" + routeNumber + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", routingSequenceId=" + routingSequenceId + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", opcodeRevision=" + opcodeRevision + '}';
     }
-
-
-
-
 }
 
 

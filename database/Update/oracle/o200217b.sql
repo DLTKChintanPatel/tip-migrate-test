@@ -8,6 +8,8 @@
        desc: Update database for GT Master Query Builder changes to add gtype and stockRoom Query Builder fields.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,4 +1,4 @@
-// LINT_TAG B0090957BAFC198D7D7D3946FD45143534DF835FDADA1CC24C8AD364EA6E02D6
+// LINT_TAG 19B886F16E944FA638DE00A2654256BB278207D746F22A235DB73B47552CDB6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,6 +223,17 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chEvaluationsStd;
     }
 
+    public ChEvaluationStd getChEvaluationStd(Session session, long chsn, String chLetter, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChEvaluationStd> criteria = builder.createQuery(ChEvaluationStd.class);
+        Root<ChEvaluationStd> root = criteria.from(ChEvaluationStd.class);
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("chLetter"), chLetter),
+                builder.equal(root.get("businessUnit"), businessUnit));
+        ChEvaluationStd chEvaluationsStd = session.createQuery(criteria).uniqueResult();
+        return chEvaluationsStd;
+    }
+
     public List<ChEvaluationStd> getChEvaluationsStandard(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -232,6 +243,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 builder.equal(root.get("businessUnit"), businessUnit));
         List<ChEvaluationStd> chChEvaluationsStd = session.createQuery(criteria).getResultList();
         return chChEvaluationsStd;
+    }
+
+    public List<ChEvaluation> getChEvaluationsPerNcsn(Session session, long ncsn, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChEvaluation> criteria = builder.createQuery(ChEvaluation.class);
+        Root<ChEvaluation> root = criteria.from(ChEvaluation.class);
+        criteria.select(root).where(builder.equal(root.get("ncsn"), ncsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
+        List<ChEvaluation> chEvaluations = session.createQuery(criteria).getResultList();
+        return chEvaluations;
     }
 
     public List<ChCca> getChCauseCorrectiveActions(long chsn, String businessUnit) {
@@ -404,7 +425,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Root<ChAging> root = criteria.from(ChAging.class);
         criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
                 builder.equal(root.get("businessUnit"), businessUnit));
-//        criteria.orderBy(Order.asc("actionDate"));
+        criteria.orderBy(builder.desc(root.get("actionDate")));
         List<ChAging> actionHistory = session.createQuery(criteria).getResultList();
         return actionHistory;
     }
@@ -3306,5 +3327,13 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<ChSerialProduct> chSerialMasterList = cr.list();
         return chSerialMasterList;
 
+    }
+
+    public List<ChSerialEvaluation> getChSerialEvaluationPerNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(ChSerialEvaluation.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<ChSerialEvaluation> record = cr.list();
+        return record;
     }
 }

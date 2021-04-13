@@ -58,13 +58,10 @@ Begin
 	  ERROR_MSG NVARCHAR(MAX),
 	  HOST_MRP_TYPE NVARCHAR(24)
     );
-
-    -- ----------------------------------------------------------------------
-	-- This EXECUTE MUST be here to prevent this batch from running again
-	-- ----------------------------------------------------------------------	
-	execute update_end_step @p_update_filename = @filename;	
 	
 end
+
+
 go
 DECLARE @filename varchar(10)
 DECLARE @res int

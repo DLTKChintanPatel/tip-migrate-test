@@ -1,0 +1,379 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Map;
+
+@Repository(value = "GDashboardAssignedUsersDAO")
+public class GDashboardAssignedUsersDAO extends GDashboardDAO {
+
+    public Map<String,Map<String,Integer>> getAssignedNcCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, NC_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("WHERE NC_WHO_RESP IN ( :whoRespList ) \n");
+        sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = NC_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (NC_STATUS <> 'VD') \n");
+        sql.append("AND (NC_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, NC_WHO_RESP ");
+
+        LOGGER.debug("getAssignedNcCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedCaCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, CA_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CORRECT \n");
+        sql.append("WHERE CA_WHO_RESP IN ( :whoRespList ) \n");
+
+            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CA_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (CA_STATUS <> 'VD') \n");
+        sql.append("AND (CA_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, CA_WHO_RESP ");
+
+        LOGGER.debug("getCaCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedChCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, CH_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CH_IDENTIFICATION \n");
+        sql.append("WHERE CH_WHO_RESP IN ( :whoRespList ) \n");
+
+            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CH_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (CH_STATUS <> 'VD') \n");
+        sql.append("AND (CH_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, CH_WHO_RESP ");
+
+        LOGGER.debug("getAssignedChCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedAmCounts(Session session, List<String> assignTO) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, ASSIGNED_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM AM_RECORD \n");
+        sql.append("WHERE ASSIGNED_TO IN ( :assignTOList ) \n");
+
+            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = ASSIGNED_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (R_STATUS = 'A') \n");
+        sql.append("AND (AUDIT_STATUS <> 'C') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, ASSIGNED_TO ");
+
+        LOGGER.debug("getAssignedAmCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignTOList", assignTO);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedDmCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM DM_DOCUMENT \n");
+        sql.append("WHERE WHO_RESP IN ( :whoRespList ) \n");
+        sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+        sql.append("AND (DM_STATUS IN ('WE', 'WA', 'WR') ) \n");
+        sql.append("GROUP BY BUSINESS_UNIT, WHO_RESP ");
+
+        LOGGER.debug("getAssignedDmCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    /*
+    public Map<String,Map<String,Integer>> getAssignedRiCriteriaCounts(Session session, List<String> logins) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT RI_CRITERIA.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
+        sql.append("FROM RI_CRITERIA \n");
+        sql.append("INNER JOIN RI_SETUP ON RI_CRITERIA.BUSINESS_UNIT = RI_SETUP.BUSINESS_UNIT AND  \n");
+        sql.append("      RI_SETUP.RISETUP_SN = (SELECT MAX (RISETUP_SN) FROM RI_SETUP WHERE BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT) AND \n");
+        sql.append("      RI_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = RI_SETUP.APPROVAL_GROUP AND \n");
+        sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_ID_SECGRP_REL ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
+        sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT \n");
+        sql.append("WHERE RI_CRITERIA.CRIT_STATUS = 'W' \n");
+        sql.append("AND RI_CRITERIA.R_STATUS = 'A' \n");
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :loginsList )  \n");
+        sql.append("AND RI_CRITERIA.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = AC_ID_SECGRP_REL.LOGINID AND ALLOW_BU_ACCESS = 'T') \n");
+
+        sql.append("GROUP BY RI_CRITERIA.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID \n");
+
+        LOGGER.debug("getAssignedRiCriteriaCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("loginsList", logins);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedRiCommCritCounts(Session session, List<String> logins) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT RI_COMM_CRIT.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
+        sql.append("FROM RI_COMM_CRIT \n");
+        sql.append("INNER JOIN RI_SETUP ON RI_COMM_CRIT.BUSINESS_UNIT = RI_SETUP.BUSINESS_UNIT AND  \n");
+        sql.append("      RI_SETUP.RISETUP_SN = (SELECT MAX (RISETUP_SN) FROM RI_SETUP WHERE BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT) AND \n");
+        sql.append("      RI_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = RI_SETUP.APPROVAL_GROUP AND \n");
+        sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_ID_SECGRP_REL ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
+        sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT \n");
+        sql.append("WHERE RI_COMM_CRIT.CRIT_STATUS = 'W' \n");
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :loginsList )  \n");
+
+            sql.append("AND RI_COMM_CRIT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = AC_ID_SECGRP_REL.LOGINID AND ALLOW_BU_ACCESS = 'T') \n");
+
+        sql.append("GROUP BY RI_COMM_CRIT.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID \n");
+
+        LOGGER.debug("getAssignedRiCommCritCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("loginsList", logins);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+
+    public Map<String,Map<String,Integer>> getAssignedIpCriteriaCounts(Session session, List<String> logins) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT IP_CRITERIA.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
+        sql.append("FROM IP_CRITERIA \n");
+        sql.append("INNER JOIN IP_SETUP ON IP_CRITERIA.BUSINESS_UNIT = IP_SETUP.BUSINESS_UNIT AND  \n");
+        sql.append("      IP_SETUP.IPSETUP_SN = (SELECT MAX (IPSETUP_SN) FROM IP_SETUP WHERE BUSINESS_UNIT = IP_CRITERIA.BUSINESS_UNIT) AND \n");
+        sql.append("      IP_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = IP_SETUP.APPROVAL_GROUP AND \n");
+        sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = IP_CRITERIA.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_ID_SECGRP_REL ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
+        sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = IP_CRITERIA.BUSINESS_UNIT \n");
+        sql.append("WHERE IP_CRITERIA.CRIT_STATUS = 'W' \n");
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :loginsList )  \n");
+        sql.append("AND IP_CRITERIA.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = AC_ID_SECGRP_REL.LOGINID AND ALLOW_BU_ACCESS = 'T') \n");
+        sql.append("GROUP BY IP_CRITERIA.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID \n");
+
+        LOGGER.debug("getAssignedIpCriteriaCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("loginsList", logins);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedIpCommCritCounts(Session session, List<String> logins) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT IP_COMM_CRIT.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
+        sql.append("FROM IP_COMM_CRIT \n");
+        sql.append("INNER JOIN IP_SETUP ON IP_COMM_CRIT.BUSINESS_UNIT = IP_SETUP.BUSINESS_UNIT AND  \n");
+        sql.append("      IP_SETUP.IPSETUP_SN = (SELECT MAX (IPSETUP_SN) FROM IP_SETUP WHERE BUSINESS_UNIT = IP_COMM_CRIT.BUSINESS_UNIT) AND \n");
+        sql.append("      IP_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = IP_SETUP.APPROVAL_GROUP AND \n");
+        sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = IP_COMM_CRIT.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN AC_ID_SECGRP_REL ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
+        sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = IP_COMM_CRIT.BUSINESS_UNIT \n");
+        sql.append("WHERE IP_COMM_CRIT.CRIT_STATUS = 'W' \n");
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :loginsList )  \n");
+
+            sql.append("AND IP_COMM_CRIT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = AC_ID_SECGRP_REL.LOGINID AND ALLOW_BU_ACCESS = 'T') \n");
+
+        sql.append("GROUP BY IP_COMM_CRIT.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID \n");
+
+        LOGGER.debug("getAssignedIpCommCritCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("loginsList", logins);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+*/
+
+    public Map<String,Map<String,Integer>> getAssignedApqCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, APQ_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM APQ_RECORD \n");
+        sql.append("WHERE APQ_WHO_RESP IN ( :whoRespList ) \n");
+
+            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (APQ_STATUS <> 'VD') \n");
+        sql.append("AND (APQ_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, APQ_WHO_RESP ");
+
+        LOGGER.debug("getAssignedApqCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedToApqTaskCounts(Session session, List<String> assignTo) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT APQ_RECORD.BUSINESS_UNIT, APQ_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM APQ_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT APQSN, BUSINESS_UNIT, ASSIGN_TO FROM APQ_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) APQ_TASK_PLAN " +
+                "ON APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE APQ_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+
+            sql.append("AND (APQ_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
+        sql.append("AND (APQ_RECORD.APQ_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY APQ_RECORD.BUSINESS_UNIT, APQ_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getAssignedToApqTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignToList", assignTo);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+
+    public Map<String,Map<String,Integer>> getAssignedToNcTaskCounts(Session session, List<String> assignTo) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT NONCONFORM.BUSINESS_UNIT, NC_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_TASK_PLAN ON NONCONFORM.NCSN = NC_TASK_PLAN.NCSN AND NONCONFORM.BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE NC_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+        sql.append("AND (NC_TASK_PLAN.TASK_COMPLETE = 'F') \n");
+
+        sql.append("AND (NONCONFORM.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = NC_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (NONCONFORM.NC_STATUS <> 'VD') \n");
+        sql.append("AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY NONCONFORM.BUSINESS_UNIT, NC_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getAssignedToNcTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignToList", assignTo);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedToCaTaskCounts(Session session, List<String> assignTo) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT CORRECT.BUSINESS_UNIT, CA_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CORRECT \n");
+        sql.append("INNER JOIN CA_TASK_PLAN ON CORRECT.CASN = CA_TASK_PLAN.CASN AND CORRECT.BUSINESS_UNIT = CA_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE CA_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+        sql.append("AND (CA_TASK_PLAN.VERIFIED_BY IS NULL OR CA_TASK_PLAN.VERIFIED_BY = '') \n");
+        sql.append("AND (CORRECT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CA_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (CORRECT.CA_STATUS <> 'VD') \n");
+        sql.append("AND (CORRECT.CA_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY CORRECT.BUSINESS_UNIT, CA_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getAssignedToCaTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignToList", assignTo);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedToDMTaskCounts(Session session, List<String> assignTo) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT DM_DOCUMENT.BUSINESS_UNIT, G_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM DM_DOCUMENT \n");
+        sql.append("INNER JOIN G_TASK_PLAN ON DM_DOCUMENT.DMSN = G_TASK_PLAN.SN AND DM_DOCUMENT.BUSINESS_UNIT = G_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE G_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+        sql.append("AND (G_TASK_PLAN.VERIFIED_BY IS NULL OR G_TASK_PLAN.VERIFIED_BY = '') \n");
+        sql.append("AND (DM_DOCUMENT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = G_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (DM_DOCUMENT.DM_STATUS <> 'VD') \n");
+        sql.append("AND (DM_DOCUMENT.DM_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY DM_DOCUMENT.BUSINESS_UNIT, G_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getAssignedToDMTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignToList", assignTo);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+}

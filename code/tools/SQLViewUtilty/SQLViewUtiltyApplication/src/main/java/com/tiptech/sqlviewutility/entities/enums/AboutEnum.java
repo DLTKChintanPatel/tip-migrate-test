@@ -2,7 +2,7 @@ package com.tiptech.sqlviewutility.entities.enums;
 
 public final class AboutEnum {
     public enum ABOUT_INFO {
-        LICENSE_INFO("Copyright© 2020 TIP Technologies, Inc. All rights reserved. Unpublished -- rights reserved under " +
+        LICENSE_INFO("Copyright© 2021 TIP Technologies, Inc. All rights reserved. Unpublished -- rights reserved under " +
                 "the copyrights laws of the United States. TIPQA, a trademark of TIP Technologies, Inc."),
         NOTICE_HEADER("Notice to Government Users: "),
         NOTICE_INFO("This is a restricted computer software as defined in 48 C.F.R. 52.227-19. As provided " +

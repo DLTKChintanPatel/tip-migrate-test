@@ -8,6 +8,8 @@
        desc: Adding Host Work Order Priority to stage and base work order table
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

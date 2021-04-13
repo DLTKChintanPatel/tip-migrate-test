@@ -1,7 +1,8 @@
-// LINT_TAG 50C4D48C8A00E82FD3ADD032B722867BD0B92F231415777A086230ECC4BD5433
+// LINT_TAG D445DB0976D20B8215C4959DB2A92E976936C4126452E6ADFE6C93A0A224FCA5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
@@ -403,6 +405,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private AccessControlDAO accessControlDao;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1468,8 +1473,10 @@ public class CorrectiveActionService extends BaseDAO {
         CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, req.getCorrect().getTypeRev(), req.getCorrect().getCaType());
         Date dateNow = dateUtils.getCurrentDBDate();
         if (req.isIsCaCreating()) {
+            AcIdsBum acIdsBum = accessControlDao.getAcIdsBumByLoginIdAndBusinessUnit(req.getLoginId(), req.getBusinessUnit());
             caRecord.setCaStatus("NEW");
             caRecord.setCaWhoResp(req.getLoginId());
+            caRecord.setCaDeptResp(acIdsBum.getDeptNum());
             caRecord.setCaDateCreat(dateNow);
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
@@ -1573,6 +1580,19 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 }
             });
+        }
+
+        // Validate fields
+        CalineDDTO currentCalineD = calineDList.stream().filter(x -> x.getCaLetter().equals(req.getCurrentLetter())).findFirst().orElse(null);
+        if (!isNull(currentCalineD) && !req.isUserAcceptedAllWarnings()) {
+            Correct caRecord = req.getCorrect();
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
+            String message = validateCaDiscrepancyData(currentCalineD, caType);
+            if (!isNullorEmpty(message)) {
+                response.setMessage(message);
+                return response;
+            }
         }
 
         for (CalineDDTO calineD : calineDList) {
@@ -2454,6 +2474,8 @@ public class CorrectiveActionService extends BaseDAO {
 
     public void reassignCa(Correct correctObj, String businessUnit, CaTypeHistDTO caTypeObj, String assignedTo, boolean isProcessing, String ccLoginId, boolean sendEmail) throws SQLException, Exception {
         correctObj.setCaWhoResp(assignedTo);
+        AcIdsBum acIdsBum = accessControlDao.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, businessUnit);
+        correctObj.setCaDeptResp(acIdsBum.getDeptNum());
         if ("T".equals(caTypeObj.getResetEscIfReassign()) || isProcessing) {
             correctObj.setLastEscLoginid("");
             //List all state in which escalation is required when processing or reassignment
@@ -4225,5 +4247,37 @@ public class CorrectiveActionService extends BaseDAO {
             correctiveActionDAO.deleteObject(caAssociatedParts);
         }
         return response;
+    }
+
+    private String validateCaDiscrepancyData(CalineDDTO calineD, CaType caType) throws Exception {
+        ValidationType validation;
+        ResultAndMessage resultPair;
+        Map<String, String> fails = new HashMap();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(calineD.getBusinessUnit());
+
+        validation = ValidationType.fromString(caType.getCategoryValidate());
+        resultPair = validationService.validateCategoryCodeForCA(calineD.getCaCategory(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("caCategory", validation.getText());
+        }
+
+        validation = ValidationType.fromString(caType.getProcessValidate());
+        resultPair = validationService.validateProcessCode(calineD.getProcessCode(), businessUnitList, validation, EnumTypes.MODULE_NAME.CA, false);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("processCode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(caType.getDefLocValidate());
+        resultPair = validationService.validateGDefectLocation(calineD.getDefectLocation(), businessUnitList, EnumTypes.MODULE_NAME.CA, validation);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("defectLocation", validation.getText());
+        }
+
+        String warningMessages = "";
+        if (fails.size() > 0) {
+            warningMessages = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return warningMessages;
     }
 }

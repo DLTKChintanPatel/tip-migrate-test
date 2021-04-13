@@ -1,4 +1,4 @@
-// LINT_TAG 691E6C46300ACB8E88F9206F50715E089C7D1BC2F22A555E7E74E55C929CCC7C
+// LINT_TAG A2735949A308839314445A5D5F560AA3AFDF17AAF0725D1E208E6991968656CB
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -121,7 +121,6 @@ public class ItemMasterDTO {
     private String temperatureControlledItem;
     private Long roomLifeMinutes;
     private Long roomLifeWarningMinutes;
-    private Long minimumWarmupDays;
     private Long requalificationLimit;
     private String cureType;
     private String planningApprovalType;
@@ -135,7 +134,9 @@ public class ItemMasterDTO {
     private Long warnDaysPastManufacture;
     private String suppressMatAllocToHost;
     private Long lifeLimitDays;
-
+    private Long minimumWarmupMinutes;
+    private String treatInventoryAsSingleItem;
+    private String dfltLocationAccept;
 
 
     // non-db fields
@@ -909,14 +910,6 @@ public class ItemMasterDTO {
         this.roomLifeWarningMinutes = roomLifeWarningMinutes;
     }
 
-    public Long getMinimumWarmupDays() {
-        return minimumWarmupDays;
-    }
-
-    public void setMinimumWarmupDays(Long minimumWarmupDays) {
-        this.minimumWarmupDays = minimumWarmupDays;
-    }
-
     public Long getRequalificationLimit() {
         return requalificationLimit;
     }
@@ -1051,5 +1044,29 @@ public class ItemMasterDTO {
 
     public void setLifeLimitDays(Long lifeLimitDays) {
         this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public Long getMinimumWarmupMinutes() {
+        return minimumWarmupMinutes;
+    }
+
+    public void setMinimumWarmupMinutes(Long minimumWarmupMinutes) {
+        this.minimumWarmupMinutes = minimumWarmupMinutes;
+    }
+
+    public String getTreatInventoryAsSingleItem() {
+        return treatInventoryAsSingleItem;
+    }
+
+    public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
+        this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
+    }
+
+    public String getDfltLocationAccept() {
+        return dfltLocationAccept;
+    }
+
+    public void setDfltLocationAccept(String dfltLocationAccept) {
+        this.dfltLocationAccept = dfltLocationAccept;
     }
 }

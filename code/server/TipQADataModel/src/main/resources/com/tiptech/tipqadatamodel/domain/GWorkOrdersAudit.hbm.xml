@@ -257,6 +257,16 @@
         <property name="hostWorkOrderPriority" type="java.lang.Long">
             <column name="HOST_WORK_ORDER_PRIORITY" precision="10" scale="0"/>
         </property>
+        <property name="holdStepOrder" type="java.lang.Long">
+            <column name="HOLD_STEP_ORDER" precision="10" scale="0">
+                <comment>If Hold step order and hold step order sub both populated, then all the approved steps greater than or equal to the hold step combination will not be editable in Shop Floor Execution</comment>
+            </column>
+        </property>
+        <property name="holdStepOrderSub" type="java.lang.Long">
+            <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0">
+                <comment>If Hold step order and hold step order sub both populated, then all the approved steps greater than or equal to the hold step combination will not be editable in Shop Floor Execution</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

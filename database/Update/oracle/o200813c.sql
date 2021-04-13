@@ -8,6 +8,8 @@
        desc: Add Owner Validation Field in NC TYPE EXT and CA TYPE EXT table.
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

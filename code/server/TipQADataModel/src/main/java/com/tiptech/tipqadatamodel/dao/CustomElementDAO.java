@@ -1,4 +1,4 @@
-// LINT_TAG C8EB794E6BDB4DEB295F16CC612D59C863DE7A8F971118F335D5D467A6BE768B
+// LINT_TAG 9D7253CA8E32EA0B29C107AB37608F86D620F0ACCE591E1D1435FDE23C2D1D3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,6 @@ import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections4.ListUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -53,11 +52,8 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -722,12 +718,21 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public List<GUiCustomRecords> getCustomRecordsByList(List<Long> moduleFk, String moduleName) {
-        Session session = sessionFactory.getCurrentSession();
-        return getCustomRecordsByList(session, moduleFk, moduleName);
+    public List<GUiCustomRecords> getCustomRecordsByList(Session session, List<Long> moduleFk, String moduleName) {
+        List<GUiCustomRecords> response = new ArrayList<>();
+
+        // Add 10000 as threshold to prevent ran out of internal resources
+        for (List<Long> moduleFkChunk: ListUtils.partition(moduleFk, 10000)) {
+            List<GUiCustomRecords> customRecords = getCustomRecordsByListChunk(session, moduleFkChunk, moduleName);
+            if(customRecords != null){
+                response.addAll(customRecords);
+            }
+        }
+
+        return response;
     }
     
-    public List<GUiCustomRecords> getCustomRecordsByList(Session session, List<Long> moduleFk, String moduleName) {
+    public List<GUiCustomRecords> getCustomRecordsByListChunk(Session session, List<Long> moduleFk, String moduleName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_CUSTOM_RECORDS A  \n" +
@@ -1021,7 +1026,10 @@ public class CustomElementDAO extends BaseDAO {
                     "   AND A.REVISION = B.REVISION ");
         if (!StringHelper.isNullorEmpty(RStatus)) {
             sql.append("   AND A.R_STATUS = :rStatus\n");
+        } else {
+            sql.append("   AND A.R_STATUS = 'A'\n");
         }
+
         if(isFromDataSegmentQuery){
             sql.append(" AND NOT (A.ELEMENT_TYPE = 'customDataCalculation' AND A.APPLIES_TO_OPERATION = 'F') ");
         }

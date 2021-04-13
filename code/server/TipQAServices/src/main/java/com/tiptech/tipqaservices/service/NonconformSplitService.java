@@ -516,7 +516,7 @@ public class NonconformSplitService {
         // get NCLINE records for current nonconform
         List<Ncline> curLines = nonconformanceDAO.getNclines(session, req.getNcsn(), busUnit);
         List<NclineC> curCLines = nonconformanceDAO.getNclinesCaCo(session, req.getNcsn(), busUnit);
-        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit);
+        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit, null);
 
         String[] lexclude = {"ncLetter", "nclinePk", "ncsn", "revision", "lineQty", "defectQty"};
         String[] lcexclude = {"ncLetter", "nclineCPk", "ncsn", "revision"};
@@ -780,7 +780,8 @@ public class NonconformSplitService {
         //update splitToNcnumber and description message
         if (req.isSplitFromDisposition()) {
             NclineD nclineD = nonconformanceDAO.getNclineD(req.getNcsn(), req.getBusinessUnit(), "A", 1);
-            String message = memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText();
+            String message = ((nclineD != null && nclineD.getDispMtsn() !=null) ?
+                    memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText() : "");
             message = getDiscripancyText(message, ncNew, ncOrig);
             long dispMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), message, 0L);
 
@@ -798,7 +799,8 @@ public class NonconformSplitService {
             nonconformanceDAO.updateNclineD(session, nclineD);
         } else {
             Ncline ncline = nonconformanceDAO.getNcline(req.getNcsn(), "A", req.getBusinessUnit());
-            String comment = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncline.getNclineMtsn()), req.getBusinessUnit()).getText();
+            String comment = ((ncline != null && ncline.getNclineMtsn() !=null) ?
+                    memoService.getMemoText(new MemoRequestDTO("NC", "A", ncline.getNclineMtsn()), req.getBusinessUnit()).getText() : "");
             comment = getDiscripancyText(comment, ncNew, ncOrig);
             long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), comment, 0L);
 
@@ -934,7 +936,7 @@ public class NonconformSplitService {
         // get NCLINE records for current nonconform
         List<Ncline> curLines = nonconformanceDAO.getNclines(session, req.getNcsn(), busUnit);
         List<NclineC> curCLines = nonconformanceDAO.getNclinesCaCo(session, req.getNcsn(), busUnit);
-        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit);
+        List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit, null);
 
         String[] lexclude = {"ncLetter", "nclinePk", "ncsn", "revision"};
         String[] lcexclude = {"ncLetter", "nclineCPk", "ncsn", "revision"};

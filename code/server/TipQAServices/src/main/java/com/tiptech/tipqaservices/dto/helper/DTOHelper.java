@@ -1,4 +1,4 @@
-// LINT_TAG F3F2A74BA195FD004F2B0AA3F13C543E8A1E1D6BB914DDB74483A6FA49F87914
+// LINT_TAG F118770C72A2C27269550DA68F75FCF54565DAF58F0D29F831D0D782239A7F29
 package com.tiptech.tipqaservices.dto.helper;
 
 import com.tiptech.tipqadatamodel.domain.IpResult;
@@ -22,12 +22,12 @@ public class DTOHelper {
         ipResult.setCritSn(inspectionCriteriaDTO.getCritSN());
         ipResult.setCritType(inspectionCriteriaDTO.getCritType());
         ipResult.setDefectCode(inspectionCriteriaDTO.getDefectCode());
-        ipResult.setFailQty(new BigDecimal(inspectionCriteriaDTO.getFailQty()));
+        ipResult.setFailQty(inspectionCriteriaDTO.getFailQty());
         ipResult.setIntCritType(inspectionCriteriaDTO.getInternalCritType());
         ipResult.setLoginId(inspectionCriteriaDTO.getLoginID());
         ipResult.setOperationStatus(inspectionCriteriaDTO.getOperationStatus());
         ipResult.setOriginatingBusinessUnit(inspectionCriteriaDTO.getOriginatingBusinessUnit());
-        ipResult.setPassQty(new BigDecimal(inspectionCriteriaDTO.getPassQty()));
+        ipResult.setPassQty(inspectionCriteriaDTO.getPassQty());
         ipResult.setPlanCode(inspectionCriteriaDTO.getPlanCode());
         ipResult.setPercentQty(inspectionCriteriaDTO.getPercentQty());
         inspectionCriteriaDTO.setResultAttachmentGrp(inspectionCriteriaDTO.getResultAttachmentGrp() == null ? 0L : inspectionCriteriaDTO.getResultAttachmentGrp());

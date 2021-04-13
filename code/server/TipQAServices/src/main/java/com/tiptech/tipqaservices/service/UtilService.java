@@ -1,4 +1,4 @@
-// LINT_TAG C6A47172CDBD2278E6D0964363A9E62A5EF69D35882902EC2603CB73D1BE16E4
+// LINT_TAG 828B9EF363C3F8D9EAC7CF569CD7F1310A4F5A587CFAA584756D8028E8CBDAA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,21 +11,39 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Stack;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.apache.maven.shared.utils.StringUtils;
+
+import javax.imageio.ImageIO;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -36,6 +54,8 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 @Service(value = "UtilService")
 @Scope("singleton")
 public class UtilService {
+
+    final static Logger logger = LogManager.getLogger(UtilService.class);
     
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
@@ -48,6 +68,9 @@ public class UtilService {
     
     @Autowired
     private DateUtils dateUtils;
+
+    static Set<String> selfClosingHtmlElements = new HashSet<>(Arrays.asList("area", "base", "br", "col", "embed", "hr",
+            "img", "input", "link", "meta", "param", "source", "track", "wbr"));
        
     public String loginOrGroup(String name, String bu) {
         if ( name == null ) {
@@ -133,5 +156,214 @@ public class UtilService {
     public String removeImageTagFromHtml(String htmlText) {
         String regexToRemoveImage = "<img .*?>";
         return isNullorEmpty(htmlText) ? htmlText : htmlText.replaceAll(regexToRemoveImage, "");
+    }
+
+    public List<MemoTextForReportDTO> getMemoTextForReportDTO(String htmlText) {
+        List<MemoTextForReportDTO> memoTextForReportDTOList = new ArrayList<>();
+        if (isNullorEmpty(htmlText)) {
+            return memoTextForReportDTOList;
+        }
+
+        int startIndex = 0;
+
+        Stack<String> openedTagNames = new Stack<>();
+        Stack<String> openedTags = new Stack<>();
+        String prefix = "";
+
+        String regexToFindHtmlTag = "<[^<]+?>";
+        Pattern htmlTagPattern = Pattern.compile(regexToFindHtmlTag);
+        Matcher matcher = htmlTagPattern.matcher(htmlText);
+
+        while (matcher.find()) {
+            String tag = matcher.group();
+            String tagName = getTagName(tag);
+            boolean isImage = tagName.equalsIgnoreCase("img");
+            Long customElementId = isCustomElementTag(tag);
+            if (isImage || customElementId != null) {
+                if(startIndex != matcher.start()) {
+                    String text = getSubHtmlText(htmlText, startIndex, matcher.start(), openedTagNames, prefix);
+                    if(!isNullorEmpty(text) && text.contains("<table")) {
+                        List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
+                        memoTextForReportDTOList.addAll(htmlTables);
+                    } else {
+                        memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
+                    }
+                }
+                prefix = String.join("\n", openedTags);
+            }
+            if (isImage) {
+                try {
+                    BufferedImage image = getImageFromHtml(tag);
+                    if (image != null) {
+                        memoTextForReportDTOList.add(new MemoTextForReportDTO(image));
+                        startIndex = matcher.end();
+                    }
+                } catch (Exception ex) {
+                    System.out.println("Error generating image from HTML : " + ex.getMessage());
+                    logger.error("Error generating image from HTML : ", ex);
+                }
+            } else if (customElementId != null) {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(customElementId));
+                startIndex = matcher.end();
+            }
+            int numberOfAddedElements = addOrRemoveHtmlTagFromStack(tag, tagName, openedTags, openedTagNames);
+            if(numberOfAddedElements > 0 && customElementId != null) {
+                startIndex = removeCurrentOpenedElement(matcher, htmlText.length(), openedTags, openedTagNames);
+            }
+        }
+
+        if (startIndex < htmlText.length()) {
+            String text = getSubHtmlText(htmlText, startIndex, htmlText.length(), openedTagNames, prefix);
+            if(!isNullorEmpty(text) && text.contains("<table")) {
+                List<MemoTextForReportDTO> htmlTables = splitHtmlTables(text);
+                memoTextForReportDTOList.addAll(htmlTables);
+            } else {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
+            }
+        }
+        return memoTextForReportDTOList;
+    }
+
+    public List<MemoTextForReportDTO> splitHtmlTables(String text) {
+        List<MemoTextForReportDTO> memoTextForReportDTOList = new ArrayList<>();
+        int n = 0;
+        while(n < text.length()) {
+            //find table
+            int index = text.indexOf("<table", n);
+            if(index >= 0) {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text.substring(n, index)));
+                int closingTag = text.indexOf("/table>", index+7);
+                String tableText = text.substring(index, closingTag+7);
+                tableText = tableText.replace("class=\"table table-bordered\"", "border=\"1\" style=\"border-collapse:collapse\"");
+                MemoTextForReportDTO rptDto = new MemoTextForReportDTO();
+                rptDto.setHtmlTable(tableText);
+                memoTextForReportDTOList.add(rptDto);
+                n = closingTag+7;
+            } else {
+                memoTextForReportDTOList.add(new MemoTextForReportDTO(text.substring(n, text.length())));
+                break;
+            }
+        }
+        return memoTextForReportDTOList;
+    }
+
+    public BufferedImage getImageFromHtml(String htmlImageSource) throws IOException {
+        BufferedImage image = null;
+        String imageSrc = getImageSrcFromImageElement(htmlImageSource);
+        if(htmlImageSource.contains("http")) {
+            String url = imageSrc.replace(" ", "%20");
+            InputStream imageStream = new URL(url).openStream();
+            image = ImageIO.read(imageStream);
+        } else if(htmlImageSource.contains("data:image")) {
+            String imageData = imageSrc.split(",")[1];
+            byte[] imageBytes = Base64.getDecoder().decode(imageData);
+            InputStream imageStream = new ByteArrayInputStream(imageBytes);
+            image = ImageIO.read(imageStream);
+        }
+        return  image;
+    }
+
+    public String getImageSrcFromImageElement(String imageElement) {
+        String regexToFindSrc = "src=\".*?\"";
+        Pattern pattern = Pattern.compile(regexToFindSrc);
+        Matcher matcher = pattern.matcher(imageElement);
+        String source = matcher.find() ? matcher.group() : "";
+        if(source.contains("\"")) {
+            source = source.split("\"")[1];
+        }
+        return source;
+    }
+
+    private int removeCurrentOpenedElement(Matcher matcher, int defaultValue, Stack<String> openedTags, Stack<String> openedTagNames) {
+        // TODO: need to clean up if not used
+        int reduceLengthTo = openedTagNames.size() - 1;
+        int lastIndex = matcher.end();
+        while (openedTagNames.size() > reduceLengthTo && matcher.find()) {
+            String tag = matcher.group();
+            String tagName = getTagName(tag);
+            addOrRemoveHtmlTagFromStack(tag, tagName, openedTags, openedTagNames);
+            lastIndex = matcher.end();
+        }
+        return openedTagNames.size() > reduceLengthTo ? defaultValue : lastIndex;
+    }
+
+    /**
+     *
+     * @param tag
+     * @param tagName
+     * @param openedTags
+     * @param openedTagNames
+     * @return 1 if tag added, -x if x number of tag removed, 0 if neither add nor remove
+     */
+    private int addOrRemoveHtmlTagFromStack(String tag, String tagName, Stack<String> openedTags, Stack<String> openedTagNames) {
+        int numberOfOperations = 0;
+        if (isClosingTag(tag, tagName)) {
+            if ((!isSelfClosingTag(tag, tagName)) && openedTagNames.search(tagName) >= 0) {
+                while (!openedTagNames.isEmpty()) {
+                    String topTagName = openedTagNames.pop();
+                    openedTags.pop();
+                    numberOfOperations--;
+                    if (topTagName.equalsIgnoreCase(tagName)) {
+                        break;
+                    }
+                }
+            }
+        } else {
+            openedTags.push(tag);
+            openedTagNames.push(tagName);
+            numberOfOperations++;
+        }
+        return numberOfOperations;
+    }
+
+    private String getSubHtmlText(String htmlText, int beginIndex, int endIndex, Stack<String> openedTagName, String prefix) {
+        StringBuilder text = new StringBuilder();
+        if(beginIndex != endIndex) {
+            text.append(prefix);
+            text.append(htmlText, beginIndex, endIndex);
+            text.append(openedTagName.stream().map(name -> "</" + name + ">").collect(Collectors.joining("\n")));
+        }
+        return text.toString();
+    }
+
+    private Long isCustomElementTag(String tag) {
+        Long id = null;
+        if (tag.contains("class=\"customElement\"")) {
+            Pattern pattern = Pattern.compile(" id=\\\"");
+            Matcher matcher = pattern.matcher(tag);
+            if (matcher.find()) {
+                int startIndex = matcher.end();
+                int endIndex = startIndex;
+                while (endIndex < tag.length()) {
+                    if (tag.charAt(endIndex) == '\"') {
+                        break;
+                    }
+                    endIndex++;
+                }
+                if (endIndex != startIndex) {
+                    try {
+                        id = Long.valueOf(tag.substring(startIndex, endIndex));
+                    } catch (Throwable e) {
+                        logger.error("Could not parse custom element id from tag");
+                    }
+                }
+            }
+        }
+        return id;
+    }
+
+    private String getTagName(String tag) {
+        String regex = "(\\w+)";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(tag);
+        return matcher.find() ? matcher.group() : "";
+    }
+
+    private boolean isClosingTag(String tag, String tagName) {
+        return isSelfClosingTag(tag, tagName) || tag.contains("</");
+    }
+
+    private boolean isSelfClosingTag(String tag, String tagName) {
+        return selfClosingHtmlElements.contains(tagName) || tag.contains("/>");
     }
 }

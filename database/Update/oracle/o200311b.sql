@@ -8,6 +8,8 @@
        desc: Add SN Assign outbound agent of DELTEK ERP for all existing business unit
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -38,8 +40,9 @@ BEGIN
 	   FETCH business_unit_cursor into BusinessUnit; 
 		  EXIT WHEN business_unit_cursor%notfound;    
 		DECLARE agent_exists number := 0;
+		
 		BEGIN
-		   SELECT COUNT(*) INTO agent_exists FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = 'DELTEK' AND AGENT_TYPE = 'SNAssignOut';      	
+			SELECT COUNT(*) INTO agent_exists FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = 'DELTEK' AND AGENT_TYPE = 'SNAssignOut';      	
 			 IF (agent_exists = 0) THEN
 				INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) VALUES (BusinessUnit, 'DELTEK', 'QATODELTEK', 'SNAssignOut');
 				  
@@ -55,7 +58,10 @@ BEGIN
 				
 				INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentServersPk, AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
 
-		 END IF;
+			END IF;
+		EXCEPTION
+		WHEN no_data_found THEN
+		  NULL;
 		END;
 	   END LOOP; 
 	   CLOSE business_unit_cursor;

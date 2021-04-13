@@ -1,4 +1,4 @@
-// LINT_TAG D81C7BB9DCE4C4A7FA97108A9321743C508E4AC169199AE46B844D9531F13272
+// LINT_TAG 27B8B3ECB084D420FDC12C0157222DCC15A0B4E29256A39D6A6B7FD34CF55268
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -348,7 +348,8 @@ public class ItemDAO extends BaseDAO {
         sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, ");
         sb.append(" SN_LOWER_LEVEL_EXT.CURE_STEP_ORDER, ");
         sb.append(" SN_LOWER_LEVEL_EXT.CURE_SUB_STEP_ORDER, ");
-        sb.append(" SN_LOWER_LEVEL.LL_SUPPLY_TYPE ");
+        sb.append(" SN_LOWER_LEVEL.LL_SUPPLY_TYPE, ");
+        sb.append(" G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK)  ");
@@ -461,7 +462,7 @@ public class ItemDAO extends BaseDAO {
 
     public List<as9102form1DTO> getSnLowerLevelAs9102(Session session, String busUnit, Long ulsn, BigDecimal ulRev, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT LL_PART_NUMBER, PART_DESC, LL_SERIAL_NUMBER \n");
+        sb.append("SELECT LL_PART_NUMBER, PART_DESC, LL_SERIAL_NUMBER, LL_PART_REVISION \n");
         sb.append("FROM SN_LOWER_LEVEL \n");
         sb.append("LEFT JOIN G_ITEM_MASTER ON SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
 
@@ -487,6 +488,7 @@ public class ItemDAO extends BaseDAO {
             dto.setPartNumber((String) item[0]);
             dto.setPartDesc((String) item[1]);
             dto.setSerialNum((String) item[2]);
+            dto.setPartRevision((String) item[3]);
 
             response.add(dto);
         }
@@ -810,7 +812,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public BigDecimal getSnUpperLevelConfigCount(String workOrder, String businessUnit, String isConfigComplete, String deviceApproved) {
+    public BigDecimal getSnUpperLevelConfigCount(String workOrder, String businessUnit, String scrapOperation, String isConfigComplete, String deviceApproved) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT count(*)  ");
         sb.append("from SN_UPPER_LEVEL  ");
@@ -818,7 +820,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("and ((UL_SERIAL_NUMBER IS NULL) or (UL_SERIAL_NUMBER = ''))  ");
         sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sb.append("and (R_STATUS = 'A') ");
-
+        sb.append("and UL_OPERATION <> :SCRAP_OPERATION) ");
         if (isConfigComplete.length() > 0) {
             sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
         }
@@ -831,6 +833,7 @@ public class ItemDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("SCRAP_OPERATION", scrapOperation);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
         Object result = (Number) query.uniqueResult();
         BigDecimal configCount = new BigDecimal(result.toString());
@@ -947,6 +950,7 @@ public class ItemDAO extends BaseDAO {
         BigDecimal dupCount = new BigDecimal(result.toString());
         return dupCount;
     }
+    
 
     @Transactional
     public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {
@@ -979,6 +983,12 @@ public class ItemDAO extends BaseDAO {
         if (snLowerLevel.getLlsn() == 0) {
             ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
             snLowerLevel.setLlsn(zNextIdSnUpperLevel.getNextId());
+        }
+
+        if(snLowerLevel.getComponentId() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "COMPONENT_ID");
+            snLowerLevel.setComponentId(zNextIdSnUpperLevel.getNextId());
+            snLowerLevel.setComponentRev(1);
         }
         
         Session session = sessionFactory.openSession();
@@ -1341,18 +1351,19 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND i.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND ism.serial_num = :sn  \n");  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append("AND ism.lot_code = :lotCode  \n");  
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append("AND ism.heat_code = :heatCode  \n");  
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append("AND ism.date_code = :dateCode  \n");  
-        }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            sb.append("AND i.work_order = :workOrder  \n");
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND ism.lot_code = :lotCode  \n");
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                sb.append("AND ism.heat_code = :heatCode  \n");
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                sb.append("AND ism.date_code = :dateCode  \n");
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                sb.append("AND i.work_order = :workOrder  \n");
+            }
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -1362,18 +1373,19 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          query.setParameter("lotCode", lotCode);   
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          query.setParameter("heatCode", heatCode);   
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          query.setParameter("dateCode", dateCode);   
-        }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            query.setParameter("workOrder", workOrder);
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode);
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                query.setParameter("heatCode", heatCode);
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                query.setParameter("dateCode", dateCode);
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                query.setParameter("workOrder", workOrder);
+            }
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
@@ -1397,17 +1409,17 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND i.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND ism.serial_num = :sn  \n");  
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND ism.lot_code = :lotCode  \n");
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                sb.append("AND ism.heat_code = :heatCode  \n");
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                sb.append("AND ism.date_code = :dateCode  \n");
+            }
         }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append("AND ism.lot_code = :lotCode  \n");  
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append("AND ism.heat_code = :heatCode  \n");  
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append("AND ism.date_code = :dateCode  \n");  
-        }
-        
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -1415,15 +1427,16 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          query.setParameter("lotCode", lotCode);   
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          query.setParameter("heatCode", heatCode);   
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          query.setParameter("dateCode", dateCode);   
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode);
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                query.setParameter("heatCode", heatCode);
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                query.setParameter("dateCode", dateCode);
+            }
         }
 
        List<Object[]> resultTemp =  query.list();
@@ -1446,8 +1459,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND n.nc_pn = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND nsm.sn = :sn  \n");  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
+        } else if ( StringUtils.isNotEmpty( lotCode ) ) {
           sb.append("AND nsm.lot_code = :lotCode  \n");  
         } 
         if ( StringUtils.isNotEmpty( heatCode ) ) {
@@ -1467,8 +1479,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
+        } else if ( StringUtils.isNotEmpty( lotCode ) ) {
           query.setParameter("lotCode", lotCode);   
         } 
         if ( StringUtils.isNotEmpty( heatCode ) ) {
@@ -1501,22 +1512,22 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND r.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND rsm.beginning_sn = :sn  \n");  
+        } else {
+            if (buObject != null && StringUtils.isNotEmpty(buObject.getReceiverAsLotCode()) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND r.receiver_num like :lotCode ");
+            } else if (StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND rsm.lot_code = :lotCode  \n");
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                sb.append("AND rsm.heat_code = :heatCode  \n");
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                sb.append("AND rsm.date_code = :dateCode  \n");
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                sb.append("AND r.work_order = :workOrder  \n");
+            }
         }
-        if(buObject != null && StringUtils.isNotEmpty( buObject.getReceiverAsLotCode() ) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty( lotCode )) {
-          sb.append("AND r.receiver_num like :lotCode ");
-        } else if( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append("AND rsm.lot_code = :lotCode  \n");  
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append("AND rsm.heat_code = :heatCode  \n");  
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append("AND rsm.date_code = :dateCode  \n");  
-        }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            sb.append("AND r.work_order = :workOrder  \n");
-        }
-        
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -1524,20 +1535,21 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
-        }
-        if(buObject != null && StringUtils.isNotEmpty( buObject.getReceiverAsLotCode() ) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty( lotCode )) {
-            query.setParameter("lotCode", lotCode + "%");
-        } else if( StringUtils.isNotEmpty( lotCode ) ) {
-            query.setParameter("lotCode", lotCode);
-        }
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          query.setParameter("heatCode", heatCode);   
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          query.setParameter("dateCode", dateCode);   
-        }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            query.setParameter("workOrder", workOrder);
+        } else {
+            if (buObject != null && StringUtils.isNotEmpty(buObject.getReceiverAsLotCode()) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode + "%");
+            } else if (StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode);
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                query.setParameter("heatCode", heatCode);
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                query.setParameter("dateCode", dateCode);
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                query.setParameter("workOrder", workOrder);
+            }
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
@@ -1561,15 +1573,16 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND r.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND rsm.beginning_sn = :sn  \n");  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append("AND rsm.lot_code = :lotCode  \n");  
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append("AND rsm.heat_code = :heatCode  \n");  
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append("AND rsm.date_code = :dateCode  \n");  
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND rsm.lot_code = :lotCode  \n");
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                sb.append("AND rsm.heat_code = :heatCode  \n");
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                sb.append("AND rsm.date_code = :dateCode  \n");
+            }
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -1579,15 +1592,16 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          query.setParameter("lotCode", lotCode);   
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          query.setParameter("heatCode", heatCode);   
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          query.setParameter("dateCode", dateCode);   
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode);
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                query.setParameter("heatCode", heatCode);
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                query.setParameter("dateCode", dateCode);
+            }
         }
 
         List<Object[]> resultTemp =  query.list();
@@ -1608,18 +1622,19 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND t.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND t.serialnum = :sn  \n");  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append("AND t.lot_code = :lotCode  \n");  
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append("AND t.heat_code = :heatCode  \n");  
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append("AND t.date_code = :dateCode  \n");  
-        }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            sb.append("AND t.work_order = :workOrder  \n");
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND t.lot_code = :lotCode  \n");
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                sb.append("AND t.heat_code = :heatCode  \n");
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                sb.append("AND t.date_code = :dateCode  \n");
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                sb.append("AND t.work_order = :workOrder  \n");
+            }
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -1629,18 +1644,19 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("pn", pn); 
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          query.setParameter("lotCode", lotCode);   
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          query.setParameter("heatCode", heatCode);   
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          query.setParameter("dateCode", dateCode);   
-        }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            query.setParameter("workOrder", workOrder);
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode);
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                query.setParameter("heatCode", heatCode);
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                query.setParameter("dateCode", dateCode);
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                query.setParameter("workOrder", workOrder);
+            }
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
@@ -1895,7 +1911,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS");
+        sql.append("G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, ");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM");
         cnt++;
         
         return cnt;
@@ -2079,7 +2097,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER.ALLOW_DUP_LL_FOR_QTY, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT");
+        sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.DFLT_LOCATION_ACCEPT");
         cnt++;
         return cnt;
     }
@@ -2313,7 +2333,7 @@ public class ItemDAO extends BaseDAO {
         //Date
         
         if(!isNullorEmpty(request.getAllowSnSpecialChars())){
-            sql.append(" AND (ALLOW_SN_SPECIAL_CHARS = :allowSnSpecialNumber) ");
+            sql.append(" AND (ALLOW_SN_SPECIAL_CHARS = :allowSnSpecialChars) ");
         }
         
         if(!isNullorEmpty(request.getTraceBySerialNumber())){
@@ -2419,7 +2439,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getPrvntWoCloseRoutedQty())){
-            sql.append(" AND (PRVNT_WO_CLOSE_ROUTED_QTY = :prvntWoCloseRouteQty) ");
+            sql.append(" AND (PRVNT_WO_CLOSE_ROUTED_QTY = :prvntWoCloseRoutedQty) ");
         }
         
         if(!isNullorEmpty(request.getProprietary())){
@@ -2662,7 +2682,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId()) || !isNullorEmpty(request.getEmailReceipt())){
-             sql.append(" AND MODEL_NUMBER IN (SELECT MODEL_NUMBER FROM G_MODEL_TO_LOGIN_REL WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
+             sql.append(" AND MODEL_NUMBER IN (SELECT MODEL_NUMBER FROM G_MODEL_TO_LOGINID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) \n");
                 if(!isNullorEmpty(request.getEndUsePartModelNumberLoginId())){
                     if(request.getEndUsePartModelNumberLoginId().contains("%") || request.getEndUsePartModelNumberLoginId().contains("_")){
                         sql.append(" AND (LOGINID like :endUsePartModelNumberLoginId)\n");
@@ -2704,6 +2724,22 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNull(request.getRequalificationLimit())) {
             sql.append(" AND (REQUALIFICATION_LIMIT = :requalificationLimit)\n");
+        }
+
+        if(!isNull(request.getRouteNumber())) {
+            sql.append(" AND (ROUTE_NUMBER = :routeNumber)\n");
+        }
+
+        if (!isNull(request.getPartStdCost())) {
+            sql.append(" AND (PART_STD_COST = :partStdCost)\n");
+        }
+
+        if (!isNullorEmpty(request.getUnitOfMeasure())) {
+            if (request.getUnitOfMeasure().contains("_") || request.getUnitOfMeasure().contains("%")) {
+                sql.append(" AND (UNIT_OF_MEASURE like :unitOfMeasure)\n");
+            } else {
+                sql.append(" AND (UNIT_OF_MEASURE = :unitOfMeasure)\n");
+            }
         }
         
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
@@ -2754,7 +2790,7 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("prodGroup", request.getProdGroup());
         }
         if(!isNullorEmpty(request.getProductSubgroup())){
-            query.setParameter("productSubgroup", request.getProductSubgroup());
+            query.setParameter("prodSubgroup", request.getProductSubgroup());
         }
         if(!isNullorEmpty(request.getRouteCodeSn())){
             query.setParameter("routeCodeSn", request.getRouteCodeSn());
@@ -2880,7 +2916,7 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("manageByAssetNumber", request.getManageByAssetNumber());
         }
         if(!isNullorEmpty(request.getExternallyManaged())){
-            query.setParameter("enaternallyManaged", request.getExternallyManaged());
+            query.setParameter("externallyManaged", request.getExternallyManaged());
         }
         if(!isNull(request.getReceivingOpportunityCount())){
             query.setParameter("receivingOpportunityCount", request.getReceivingOpportunityCount());
@@ -2897,10 +2933,10 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(request.getSoftwareTypeCsc())){
             query.setParameter("softwareTypeCsc", request.getSoftwareTypeCsc());
         }
-        if(!isNullorEmpty(request.getSoftwareTypeCsc())){
+        if(!isNullorEmpty(request.getSoftwareTypeCsci())){
             query.setParameter("softwareTypeCsci", request.getSoftwareTypeCsci());
         }
-        if(!isNullorEmpty(request.getSoftwareTypeCsc())){
+        if(!isNullorEmpty(request.getSoftwareTypeNa())){
             query.setParameter("softwareTypeNa", request.getSoftwareTypeNa());
         }
         if(!isNullorEmpty(request.getItemTypeEng())){
@@ -2990,6 +3026,18 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNull(request.getRequalificationLimit())) {
             query.setParameter( "requalificationLimit",  request.getRequalificationLimit());
+        }
+
+        if(!isNull(request.getRouteNumber())) {
+            query.setParameter( "routeNumber",  request.getRouteNumber());
+        }
+
+        if (!isNull(request.getPartStdCost())) {
+            query.setParameter( "partStdCost",  request.getPartStdCost());
+        }
+
+        if (!isNullorEmpty(request.getUnitOfMeasure())) {
+            query.setParameter( "unitOfMeasure",  request.getUnitOfMeasure());
         }
 //        query.setParameter("rStatus", request.getrStatus());
         
@@ -4102,5 +4150,83 @@ public class ItemDAO extends BaseDAO {
             snLowerLevelExt.setTraceByInventoryItemNumber("F");
         }
         return snLowerLevelExt;
+    }
+
+    @Transactional
+    public SnUpperLevel getSnUpperLevelTraceableConfiguration(LowerLevelResponseDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+
+
+        if (isNullorEmpty(request.getLlSerialNumber())) {
+            if (!isNullorEmpty(request.getInventoryItemNumber())) {
+                cr.add(Restrictions.eq("inventoryItemNumber", request.getInventoryItemNumber()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("inventoryItemNumber", ""), Restrictions.isNull("inventoryItemNumber")));
+
+                if (!isNullorEmpty(request.getWorkOrder())) {
+                    cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
+                } else {
+                    cr.add(Restrictions.or(
+                            Restrictions.eq("workOrder", ""),
+                            Restrictions.eq("workOrder", "N/A"),
+                            Restrictions.isNull("workOrder")));
+                }
+            }
+            if (!isNullorEmpty(request.getLotCode())) {
+                cr.add(Restrictions.eq("ulLotCode", request.getLotCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulLotCode", ""), Restrictions.isNull("ulLotCode")));
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                cr.add(Restrictions.eq("ulDateCode", request.getDateCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulDateCode", ""), Restrictions.isNull("ulDateCode")));
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                cr.add(Restrictions.eq("ulTraceCode", request.getTraceCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulTraceCode", ""), Restrictions.isNull("ulTraceCode")));
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                cr.add(Restrictions.eq("ulHeatCode", request.getHeatCode()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulHeatCode", ""), Restrictions.isNull("ulHeatCode")));
+            }
+            if (!isNullorEmpty(request.getReceiverNumber())) {
+                cr.add(Restrictions.eq("ulReceiverNumber", request.getReceiverNumber()));
+            } else {
+                cr.add(Restrictions.or(Restrictions.eq("ulReceiverNumber", ""), Restrictions.isNull("ulReceiverNumber")));
+            }
+        }
+
+        if(!isNullorEmpty(request.getLlSerialNumber())) {
+            cr.add(Restrictions.eq("ulSerialNumber", request.getLlSerialNumber()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulSerialNumber", ""), Restrictions.isNull("ulSerialNumber")));
+        }
+        if(!isNullorEmpty(request.getLlPartNumber())) {
+            cr.add(Restrictions.eq("ulPartNumber", request.getLlPartNumber()));
+        }else{
+            cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
+        }
+
+
+        cr.addOrder(Order.asc("ulPartNumber"));
+        SnUpperLevel snUpperLevel = null;
+        List<SnUpperLevel> snUpperLevelList = cr.list();
+        if (!snUpperLevelList.isEmpty()) {
+            snUpperLevel = snUpperLevelList.get(0); //Return first record in list.
+            if (snUpperLevelList.size() > 1) {
+                logger.debug("getSnUpperLevel found " + snUpperLevelList.size() + " upper level records.");
+            }
+        } else {
+            logger.debug("getSnUpperLevel found no matching upper level SN records.");
+        }
+
+        return snUpperLevel;
     }
 }

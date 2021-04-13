@@ -1,4 +1,4 @@
-// LINT_TAG D6574F2CCA8A5AFC0A25A52EF3A74A6F9250AF40F43145A2B763667192B853A6
+// LINT_TAG D644D28C89AE28744D146B45F04745F56109914E57E3EBCFAAF3D3F282D35CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,13 +115,13 @@ public class GetItemMasterQueryResponseObject {
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
+    private String dfltLocationAccept;
     // ext
     private Long shelfLifeWarningDays;
     private Long shelfLifeDaysWip;
     private String temperatureControlledItem;
     private Long roomLifeMinutes;
     private Long roomLifeWarningMinutes;
-    @JsonProperty("minimumWarmupDays")
     private Long minimumWarmupMinutes;
     private Long requalificationLimit;
     private String cureType;
@@ -135,6 +135,7 @@ public class GetItemMasterQueryResponseObject {
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
     private Long lifeLimitDays;
+    private String treatInventoryAsSingleItem;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -256,26 +257,28 @@ public class GetItemMasterQueryResponseObject {
         this.allowDupLlForAQty = (String)queryResult[86];
         this.allowDupLlForQty = (queryResult[87] != null) ? ((BigDecimal)queryResult[87]).longValue() : null;
         this.receivingOpportunityCount = (queryResult[88] != null) ? ((BigDecimal)queryResult[88]).longValue() : null;
+        this.dfltLocationAccept = (String)queryResult[89];
         //ext fields
-        this.shelfLifeWarningDays = (queryResult[89] != null) ? ((BigDecimal)queryResult[89]).longValue() : null;
-        this.shelfLifeDaysWip = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
-        this.temperatureControlledItem = (String)queryResult[91];
-        this.roomLifeMinutes = (queryResult[92] != null) ? ((BigDecimal)queryResult[92]).longValue() : null;
-        this.roomLifeWarningMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
-        this.minimumWarmupMinutes = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
-        this.requalificationLimit = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
-        this.cureType = (String)queryResult[96];
-        this.planningApprovalType = (String)queryResult[97];
-        this.manufacturingPlanRequired = (String)queryResult[98];
-        this.traceByInventoryItemNumber = (String)queryResult[99];
-        this.coolerLifeMinutes = (queryResult[100] != null) ? ((BigDecimal)queryResult[100]).longValue() : null;
-        this.coolerLifeWarningMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
-        this.tcmOverConsumptionVld = (String)queryResult[102];
-        this.sendBuyerMatOverConsNotif = (String)queryResult[103];
-        this.requireManufactureDate = (String)queryResult[104];
-        this.warnDaysPastManufacture = (queryResult[105] != null) ? ((BigDecimal)queryResult[105]).longValue() : null;
-        this.suppressMatAllocToHost = (String)queryResult[106];
-        this.lifeLimitDays = (queryResult[107] != null) ? ((BigDecimal)queryResult[107]).longValue() : 0;
+        this.shelfLifeWarningDays = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
+        this.shelfLifeDaysWip = (queryResult[91] != null) ? ((BigDecimal)queryResult[91]).longValue() : null;
+        this.temperatureControlledItem = (String)queryResult[92];
+        this.roomLifeMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
+        this.roomLifeWarningMinutes = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
+        this.minimumWarmupMinutes = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
+        this.requalificationLimit = (queryResult[96] != null) ? ((BigDecimal)queryResult[96]).longValue() : null;
+        this.cureType = (String)queryResult[97];
+        this.planningApprovalType = (String)queryResult[98];
+        this.manufacturingPlanRequired = (String)queryResult[99];
+        this.traceByInventoryItemNumber = (String)queryResult[100];
+        this.coolerLifeMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
+        this.coolerLifeWarningMinutes = (queryResult[102] != null) ? ((BigDecimal)queryResult[102]).longValue() : null;
+        this.tcmOverConsumptionVld = (String)queryResult[103];
+        this.sendBuyerMatOverConsNotif = (String)queryResult[104];
+        this.requireManufactureDate = (String)queryResult[105];
+        this.warnDaysPastManufacture = (queryResult[106] != null) ? ((BigDecimal)queryResult[106]).longValue() : null;
+        this.suppressMatAllocToHost = (String)queryResult[107];
+        this.lifeLimitDays = (queryResult[108] != null) ? ((BigDecimal)queryResult[108]).longValue() : 0;
+        this.treatInventoryAsSingleItem = (String)queryResult[109];
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }
@@ -1040,6 +1043,14 @@ public class GetItemMasterQueryResponseObject {
         this.receivingOpportunityCount = receivingOpportunityCount;
     }
 
+    public String getDfltLocationAccept() {
+        return dfltLocationAccept;
+    }
+
+    public void setDfltLocationAccept(String dfltLocationAccept) {
+        this.dfltLocationAccept = dfltLocationAccept;
+    }
+
     @Override
     public String toString() {
         return "GetItemMasterQueryResponseObject{" + "GItemMasterPk=" + getGItemMasterPk() + ", partNumber=" + getPartNumber() + ", partDesc=" + getPartDesc() + ", commRefNum=" + getCommRefNum() + ", partDesc2=" + getPartDesc2() + ", partStdCost=" + getPartStdCost() + ", classCode=" + getClassCode() + ", invCode=" + getInvCode() + ", partBuyer=" + getPartBuyer() + ", partPlanner=" + getPartPlanner() + ", RStatus=" + getRStatus() + ", prodGroup=" + getProdGroup() + ", routeCodeSn=" + getRouteCodeSn() + ", shelfLife=" + getShelfLife() + ", patternNumber=" + getPatternNumber() + ", tariffCode=" + getTariffCode() + ", partGroup=" + getPartGroup() + ", primaryLocation=" + getPrimaryLocation() + ", factoryCode=" + getFactoryCode() + ", partRevision=" + getPartRevision() + ", businessUnit=" + getBusinessUnit() + ", traceBySerialNumber=" + getTraceBySerialNumber() + ", traceByLotCode=" + getTraceByLotCode() + ", traceByDateCode=" + getTraceByDateCode() + ", traceByReceiverNumber=" + getTraceByReceiverNumber() + ", whoModified=" + getWhoModified() + ", dateModified=" + getDateModified() + ", unitOfMeasure=" + getUnitOfMeasure() + ", modelNumber=" + getModelNumber() + ", itemMake=" + getItemMake() + ", itemBuy=" + getItemBuy() + ", inspRequired=" + getInspRequired() + ", riPlanningRequired=" + getRiPlanningRequired() + ", designAuthority=" + getDesignAuthority() + ", appliesToFracas=" + getAppliesToFracas() + ", traceByHeatCode=" + getTraceByHeatCode() + ", traceByTraceCode=" + getTraceByTraceCode() + ", autoGenSerialNumber=" + getAutoGenSerialNumber() + ", startingSerialNumber=" + getStartingSerialNumber() + ", lastSerialNumberUsed=" + getLastSerialNumberUsed() + ", serialNumberUniqueness=" + getSerialNumberUniqueness() + ", partFamily=" + getPartFamily() + ", partCriticalityCode=" + getPartCriticalityCode() + ", itemCfeGfe=" + getItemCfeGfe() + ", proprietary=" + getProprietary() + ", classKDefectLimit=" + getClassKDefectLimit() + ", countryCode=" + getCountryCode() + ", traceByUid=" + getTraceByUid() + ", drawingNumber=" + getDrawingNumber() + ", traceByWorkOrder=" + getTraceByWorkOrder() + ", configurationRequired=" + getConfigurationRequired() + ", excessiveReworkLimit=" + getExcessiveReworkLimit() + ", excessiveDeliddingLimit=" + getExcessiveDeliddingLimit() + ", prvntWoCloseOpenIp=" + getPrvntWoCloseOpenIp() + ", prvntWoCloseOpenNc=" + getPrvntWoCloseOpenNc() + ", prvntWoCloseMissingConfig=" + getPrvntWoCloseMissingConfig() + ", prvntWoCloseIncompConfig=" + getPrvntWoCloseIncompConfig() + ", prvntWoCloseDeviceConfig=" + getPrvntWoCloseDeviceConfig() + ", prvntWoCloseRoutedQty=" + getPrvntWoCloseRoutedQty() + ", endingSerialNumber=" + getEndingSerialNumber() + ", traceByShelfLife=" + getTraceByShelfLife() + ", lifeCycleDuration=" + getLifeCycleDuration() + ", timeControlledItem=" + getTimeControlledItem() + ", softwareRequired=" + getSoftwareRequired() + ", hazmatControlled=" + getHazmatControlled() + ", msdsNumber=" + getMsdsNumber() + ", nationalStockNumber=" + getNationalStockNumber() + ", partIsOnHold=" + getPartIsOnHold() + ", itemType=" + getItemType() + ", softwareType=" + getSoftwareType() + ", hostMrpType=" + getHostMrpType() + ", hostOrganization=" + getHostOrganization() + ", hostLastImportDate=" + getHostLastImportDate() + ", lineReplaceableUnit=" + getLineReplaceableUnit() + ", mslLevel=" + getMslLevel() + ", productSubgroup=" + getProductSubgroup() + ", released=" + getReleased() + ", cotsItem=" + getCotsItem() + ", promptCustSnInfo=" + getPromptCustSnInfo() + ", manageByAssetNumber=" + getManageByAssetNumber() + ", customerReportable=" + getCustomerReportable() + ", externallyManaged=" + getExternallyManaged() + ", allowQtyGreaterThanOne=" + getAllowQtyGreaterThanOne() + ", routeNumber=" + getRouteNumber() + ", routingSequenceId=" + getRoutingSequenceId() + ", allowSnSpecialChars=" + getAllowSnSpecialChars() + ", allowDupLlForAQty=" + getAllowDupLlForAQty() + ", allowDupLlForQty=" + getAllowDupLlForQty() + ", receivingOpportunityCount=" + getReceivingOpportunityCount() + ", itemMakeBoolean=" + isItemMakeBoolean() + ", itemBuyBoolean=" + isItemBuyBoolean() + ", inspRequiredBoolean=" + isInspRequiredBoolean() + ", riPlanningRequiredBoolean=" + isRiPlanningRequiredBoolean() + ", itemTypeFullName=" + getItemTypeFullName() + ", modelLoginId=" + getModelLoginId() + '}';
@@ -1179,5 +1190,13 @@ public class GetItemMasterQueryResponseObject {
 
     public void setLifeLimitDays(Long lifeLimitDays) {
         this.lifeLimitDays = lifeLimitDays;
+    }
+
+    public String getTreatInventoryAsSingleItem() {
+        return treatInventoryAsSingleItem;
+    }
+
+    public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
+        this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
     }
 }

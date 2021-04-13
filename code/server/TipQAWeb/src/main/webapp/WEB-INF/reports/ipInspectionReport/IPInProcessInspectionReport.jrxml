@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-11-11T12:42:23 -->
+<!-- 2021-04-12T14:31:59 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.3310000000000004"/>
@@ -96,9 +96,11 @@
 	<field name="typeCode" class="java.lang.String"/>
 	<field name="attachFileNames" class="java.util.ArrayList"/>
 	<field name="lotResultText" class="java.lang.String"/>
-	<group name="ReportContents" isReprintHeaderOnEachPage="true">
+	<group name="ReportContents" isReprintHeaderOnEachPage="true" footerPosition="StackAtBottom" keepTogether="true">
 		<groupFooter>
-			<band/>
+			<band>
+				<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			</band>
 		</groupFooter>
 	</group>
 	<title>
@@ -1305,33 +1307,33 @@
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="32" splitType="Stretch">
+		<band height="55" splitType="Stretch">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="140" y="11" width="300" height="17" isRemoveLineWhenBlank="true" uuid="7a5009ad-85c1-4230-8710-ff1ee5d978eb">
+				<reportElement positionType="FixRelativeToBottom" mode="Opaque" x="138" y="14" width="300" height="17" isRemoveLineWhenBlank="true" uuid="7a5009ad-85c1-4230-8710-ff1ee5d978eb">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($P{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" markup="html"/>
 				<textFieldExpression><![CDATA[$P{pageFooterText}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="450" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement positionType="FixRelativeToBottom" x="448" y="17" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="507" y="14" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement positionType="FixRelativeToBottom" x="505" y="17" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<textElement textAlignment="Left"/>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="0" y="7" width="555" height="1" uuid="5ffbe8e7-e2bc-4153-983f-02cfdea768d1"/>
+				<reportElement positionType="FixRelativeToBottom" x="-2" y="10" width="555" height="1" uuid="5ffbe8e7-e2bc-4153-983f-02cfdea768d1"/>
 			</line>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="6" y="11" width="130" height="18" uuid="e2322631-7fba-4e4d-b4f5-3e9858585f8c"/>
+				<reportElement positionType="FixRelativeToBottom" x="4" y="14" width="130" height="18" uuid="e2322631-7fba-4e4d-b4f5-3e9858585f8c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="5" y="11" width="130" height="18" uuid="1bb8e705-64ab-48e5-b06a-8add56f6d1d8"/>
+				<reportElement positionType="FixRelativeToBottom" x="3" y="14" width="130" height="18" uuid="1bb8e705-64ab-48e5-b06a-8add56f6d1d8"/>
 				<textElement>
 					<font isUnderline="false" isStrikeThrough="false"/>
 				</textElement>

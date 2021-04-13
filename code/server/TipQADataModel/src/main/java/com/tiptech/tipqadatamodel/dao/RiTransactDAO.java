@@ -1,4 +1,4 @@
-// LINT_TAG 2E48FDBBA3558110C7A0A560CDE166531E462FE1E8E8CFF2BE1B53A748459B08
+// LINT_TAG 7932A89F64127428B0DF26E3A4D3ECBF7D09B0137BEDDC411D0C1586154A4104
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,12 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum) {
         Session session = sessionFactory.getCurrentSession();
+        return getRiTransactByReceiver(businessUnit, receiverNum, session);
+    }
+
+    @Transactional
+    public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum, Session session) {
+
         Criteria cr = session.createCriteria(RiTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("receiverNum", receiverNum));
@@ -157,7 +163,7 @@ public class RiTransactDAO extends BaseDAO {
     }
     
     @Transactional
-    public RiTransact getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum, String inventoryItemNumber) {
+    public List<RiTransact> getRiTransactRec(Session session, String busUnit, String lotCode, String receiverNum, String inventoryItemNumber) {
        StringBuilder sb = new StringBuilder(1048);
         sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
                 + " AND RI_TRANSACT.R_STATUS = 'A' \n"
@@ -184,9 +190,7 @@ public class RiTransactDAO extends BaseDAO {
         if(!isNullorEmpty(inventoryItemNumber)) {
             query.setParameter("inventoryItemNumber", inventoryItemNumber);
         }
-
-        RiTransact result = (RiTransact)query.uniqueResult();
-        return result;
+        return query.list();
     }
 
 
@@ -272,10 +276,16 @@ public class RiTransactDAO extends BaseDAO {
     public RiTransact getLastRiTransact(Session session, List<String> buList, List<String> partList, String serialNum) {
         StringBuilder sb = new StringBuilder(256);
 
+        List<String> partsWithQuote = new ArrayList<>();
+        for (String partNumber : partList) {
+            partsWithQuote.add("'" + partNumber +"'");
+        }
+
         sb.append("SELECT * \n");
         sb.append("FROM RI_TRANSACT \n");
-        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
-        sb.append("AND PART_NUMBER IN ( :partList ) \n");
+        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) AND \n");
+//        sb.append("AND PART_NUMBER IN ( :partList ) \n");
+        sb.append(getInClause("PART_NUMBER", partsWithQuote));
         sb.append("AND BEGINNING_SN = :serialNum \n");
         sb.append("AND R_STATUS = 'A' \n");
         sb.append("ORDER BY DATE_TRANSACT DESC \n");
@@ -284,7 +294,7 @@ public class RiTransactDAO extends BaseDAO {
         query.addEntity(RiTransact.class);
 
         query.setParameterList("buList", buList);
-        query.setParameterList("partList", partList);
+//        query.setParameterList("partList", partList);
         query.setParameter("serialNum", serialNum);
 
         List<RiTransact> qlist = query.list();

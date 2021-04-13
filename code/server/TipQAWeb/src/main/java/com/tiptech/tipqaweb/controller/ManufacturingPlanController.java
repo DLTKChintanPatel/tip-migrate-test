@@ -1,13 +1,17 @@
-// LINT_TAG D9872ED0FA2D16C176A29FC6D1411182D1948CE5332A81EB0A844792F21654DA
+// LINT_TAG 35E0097CEC891480406D831CA31A5C2429A3CF3271E3C8A4B56B3D73A0305B00
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
@@ -16,7 +20,7 @@ import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.CopyRouteStepsToWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyStepsToWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
@@ -31,6 +35,7 @@ import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
 import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetManufacturingPlanReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
@@ -62,17 +67,19 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
+import java.util.ArrayList;
+import java.util.List;
+
 
 @RestController(value = "ManufacturingPlanController")
 public class ManufacturingPlanController {
@@ -287,12 +294,12 @@ public class ManufacturingPlanController {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.applyRoutingOperationSteps(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new RoutingUpdateResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
-        
+
         return response;
     }
     
@@ -319,7 +326,7 @@ public class ManufacturingPlanController {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.copyPlanRouteSteps(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new RoutingUpdateResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
@@ -406,14 +413,19 @@ public class ManufacturingPlanController {
     }
 
     @RequestMapping(value = "gd/cancelChangeEvent", method = RequestMethod.PUT)
-    public BaseDTO cancelChangeEvent(@RequestBody CancelChangeEventRequestDTO request) throws Throwable {
-        BaseDTO response = null;
+    public WorkInstChangeEventResponseDTO cancelChangeEvent(@RequestBody CancelChangeEventRequestDTO request) throws Throwable {
+        WorkInstChangeEventResponseDTO response = null;
         try{
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.cancelChangeEvent(request);
+                if(response.getApprovedWorkOrders() != null) {
+                    for(GWorkOrders wo: response.getApprovedWorkOrders()) {
+                        publishWorkOrderApprovedNotification(wo, null, false);
+                    }
+                }
             }
         } catch(Exception e) {
-            response = new BaseDTO();
+            response = new WorkInstChangeEventResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
@@ -507,13 +519,12 @@ public class ManufacturingPlanController {
                     workOrderRequest.setWorkOrder(request.getWorkOrder());
                     workOrderRequest.setBusinessUnit(request.getBusinessUnit());
                     GWorkOrders wo = workOrderService.getWorkOrder(workOrderRequest).getWorkOrder();
-                    String businessUnit = wo.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload
-                            = new WorkOrderUpdateNotificationDTO();
-                    payload.setWorkOrderInfo(wo);
-                    payload.setAuthorInfo(userInfo);
-                    payload.setForApprStatus(true);
-                    pushNotificationService.publish(businessUnit, payload);
+                    publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), false);
+                    if(response.getUpdatedChildWorkOrders() != null) {
+                        for(GWorkOrders childWo: response.getUpdatedChildWorkOrders()) {
+                            publishWorkOrderApprovedNotification(childWo, response.getStepsChangedUnderLatestChangeEvent(), true);
+                        }
+                    }
                 }
             }
         } catch(Throwable e){
@@ -565,14 +576,12 @@ public class ManufacturingPlanController {
                     response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
                 }
                 if (request.getPlanItem().equals("WORK ORDER") && "APPROVED".equals(response.getgWorkOrderResponse().getPlanApprovalStatus())) {
-                    GWorkOrders wo = response.getgWorkOrderResponse();
-                    String businessUnit = wo.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload
-                            = new WorkOrderUpdateNotificationDTO();
-                    payload.setWorkOrderInfo(wo);
-                    payload.setAuthorInfo(userInfo);
-                    payload.setForApprStatus(true);
-                    pushNotificationService.publish(businessUnit, payload);
+                    publishWorkOrderApprovedNotification(response.getgWorkOrderResponse(), response.getStepsChangedUnderLatestChangeEvent(), false);
+                    if(response.getUpdatedChildWorkOrders() != null) {
+                        for(GWorkOrders wo: response.getUpdatedChildWorkOrders()) {
+                            publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), true);
+                        }
+                    }
                 }
                 manufacturingPlanService.applyApprovalToWOs(request, response);
             }
@@ -672,49 +681,72 @@ public class ManufacturingPlanController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "gd/getManufacturingPlanReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> getManufacturingPlanReport(@ModelAttribute GetSpecificInstructiosForPlanRequestDTO req) {
+
+    @RequestMapping(value = "gd/getManufacturingPlanReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getManufacturingPlanReport(@RequestBody GetManufacturingPlanReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-            if (req != null && req.validate()) {
-
+            if (req != null) {
                 ReportResponseDTO attachment = manufacturingPlanService.generateManufacturingPlanReport(req);
-
                 byte[] contents = attachment.getAttachment();
-
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
-
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-            //response.setMessage("Service failed due to unexpected exception.");
-
         }
         return response;
     }
 
-    @RequestMapping(value ="gd/copyRouteStepsToWorkOrder", method = RequestMethod.PUT)
-    public SaveWorkOrderResponseDTO copyRouteStepsToWorkOrder(@RequestBody CopyRouteStepsToWorkOrderRequestDTO request){
+    @RequestMapping(value = "gd/copyStepsToWorkOrder", method = RequestMethod.PUT)
+    public SaveWorkOrderResponseDTO copyStepsToWorkOrder(@RequestBody CopyStepsToWorkOrderRequestDTO request) {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = manufacturingPlanService.copyRouteStepsToWorkOrder(request);
+                response = manufacturingPlanService.copyStepsToWorkOrder(request);
             }
         } catch (Throwable e) {
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
         return response;
+    }
+
+    private void publishWorkOrderApprovedNotification(GWorkOrders workOrder, List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps,
+                                                      boolean updateWithCurrentLogin) throws JsonProcessingException {
+        String businessUnit = workOrder.getBusinessUnit();
+        WorkOrderUpdateNotificationDTO payload = new WorkOrderUpdateNotificationDTO();
+        payload.setWorkOrderInfo(workOrder);
+        payload.setAuthorInfo(userInfo);
+        payload.setForApprStatus(true);
+        payload.setWorkOrderRevision(workOrder.getWorkOrderRevision());
+        if(updatedSteps != null) {
+            List<WorkOrderOperationStepModifiedResponseDTO> clonedUpdatedSteps = new ArrayList<>();
+            for (WorkOrderOperationStepModifiedResponseDTO step : updatedSteps) {
+                WorkOrderOperationStepModifiedResponseDTO clonedStep = new WorkOrderOperationStepModifiedResponseDTO();
+                PropertyHelper.copyProperties(step, clonedStep);
+                if(updateWithCurrentLogin) {
+                    clonedStep.setLoginId(userInfo.getLoginId());
+                    clonedStep.setFirstName(userInfo.getFirstName());
+                    clonedStep.setLastName(userInfo.getLastName());
+                }
+                clonedUpdatedSteps.add(clonedStep);
+            }
+            payload.setUpdatedSteps(clonedUpdatedSteps);
+        }
+        pushNotificationService.publish(businessUnit, payload);
     }
 
 }

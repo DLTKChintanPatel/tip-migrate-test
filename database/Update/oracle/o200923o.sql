@@ -8,6 +8,8 @@
        desc: Add APQ_MEMO_TEXT Table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

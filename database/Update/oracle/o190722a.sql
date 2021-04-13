@@ -8,6 +8,8 @@
        desc: Add Export Classification fields to AC_EXPORT_LICENSE and AUDIT
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

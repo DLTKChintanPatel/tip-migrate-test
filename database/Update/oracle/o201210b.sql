@@ -8,6 +8,8 @@
        desc: Assoiciate LOGINID linked to PERSONNEL_ID in TM_PERSONNEL table where LOGINID is null.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename VARCHAR(10);
   res NUMBER;

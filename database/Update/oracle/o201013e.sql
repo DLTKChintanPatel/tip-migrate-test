@@ -8,6 +8,8 @@
    desc: Rename Display key of Project Priority Rating field
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

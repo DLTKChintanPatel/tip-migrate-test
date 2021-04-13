@@ -1,4 +1,4 @@
-// LINT_TAG 15F0A4FAC6943B83903BB720BBC2004DDBF9C28ECAE5D81D4095C58FA719318A
+// LINT_TAG F8D6D62021C06F659B37E4CCF520E02E12A8627E4F0B9F8178CCAF2C59BBDA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
+import com.tiptech.tipqadatamodel.dto.GworkOrderOperationStepListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -23,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
@@ -54,6 +57,7 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateWorkOrderHoldStepRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
@@ -68,6 +72,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -242,7 +247,7 @@ public class WorkOrderController {
     }
 
     @RequestMapping(value = "/saveOrUpdateWorkOrderData", method = RequestMethod.PUT)
-    public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) {
+    public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;
         try {
             if ( request != null && request.validate() ) {
@@ -255,6 +260,8 @@ public class WorkOrderController {
                             = new WorkOrderUpdateNotificationDTO();
                     payload.setWorkOrderInfo(r);
                     payload.setAuthorInfo(userInfo);
+                    payload.setWorkOrderRevision(r.getWorkOrderRevision());
+                    payload.setStepOrderChangeNotification(true);
                     pushNotificationService.publish(businessUnit, payload);
                 }
                 
@@ -407,22 +414,24 @@ public class WorkOrderController {
         return response;
     }
     
-    @RequestMapping(value = "/workOrderTravelerReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@ModelAttribute WorkOrderQueryRequestDTO req) {
+    @RequestMapping(value = "/workOrderTravelerReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@RequestBody WorkOrderQueryRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-                ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
-
+            ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
+            byte[] contents = attachment.getAttachment();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+            logger.error("Traveller Report debug -> " + e.getMessage() , e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
@@ -646,6 +655,19 @@ public class WorkOrderController {
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.workInstChangeEvent(req);
+                WorkOrderUpdateNotificationDTO payload =
+                        new WorkOrderUpdateNotificationDTO();
+                payload.setWorkOrder(req.getQryResult().getWorkOrder());
+                payload.setForApprStatus(false); // i.e approval status has been changed to NEW
+                payload.setFromChangeEvent(true);
+                payload.setAuthorInfo(userInfo);
+                payload.setBusinessUnit(req.getBusinessUnit());
+                payload.setRoutingRev(req.getQryResult().getRouteRev() == null? 0: req.getQryResult().getRouteRev());
+                payload.setWorkOrderRevision(req.getQryResult().getWorkOrderRevision());
+                payload.setChangeEventNum(response.getWorkOrder().getChangeEventNum());
+                payload.setHoldStepOrder(response.getWorkOrder().getHoldStepOrder());
+                payload.setHoldStepOrderSub(response.getWorkOrder().getHoldStepOrderSub());
+                pushNotificationService.publish(req.getBusinessUnit(), payload);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -747,4 +769,66 @@ public class WorkOrderController {
 
         return response;
     }
+
+    @RequestMapping(value = "wo/getGWorkOrderOperationStepList", method = RequestMethod.PUT)
+    public GworkOrderOperationStepListResponseDTO getGWorkOrderOperationStepList(@RequestBody WoOpStepRelRequestDTO req) {
+        GworkOrderOperationStepListResponseDTO response = new GworkOrderOperationStepListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.getGWorkOrderOperationStepList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new GworkOrderOperationStepListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "wo/getWorkOrderAssociatedPlan", method = RequestMethod.PUT)
+    public WorkOrderAssociatedPlanResponseDTO getWorkOrderAssociatedPlan(@RequestBody WorkOrderAssociatedPlanRequestDTO req) {
+        WorkOrderAssociatedPlanResponseDTO response = new WorkOrderAssociatedPlanResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.getWorkOrderAssociatedPlan(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderAssociatedPlanResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "wo/updateWorkOrderHoldStep", method = RequestMethod.PUT)
+    public WorkOrderResponseDTO updateWorkOrderHoldStep(@RequestBody UpdateWorkOrderHoldStepRequestDTO req) {
+        WorkOrderResponseDTO response = new WorkOrderResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.updateWorkOrderHoldStep(req);
+                for(GWorkOrders workOrders : response.getUpdatedWorkOrderList()) {
+                    WorkOrderUpdateNotificationDTO payload =
+                            new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrder(workOrders.getWorkOrder());
+                    payload.setForApprStatus(false);
+                    payload.setFromChangeEvent(true);
+                    payload.setAuthorInfo(userInfo);
+                    payload.setBusinessUnit(workOrders.getBusinessUnit());
+                    payload.setRoutingRev(workOrders.getRouteRev() == null? 0: workOrders.getRouteRev());
+                    payload.setWorkOrderRevision(workOrders.getWorkOrderRevision());
+                    payload.setChangeEventNum(workOrders.getChangeEventNum());
+                    payload.setHoldStepOrder(workOrders.getHoldStepOrder());
+                    payload.setHoldStepOrderSub(workOrders.getHoldStepOrderSub());
+                    pushNotificationService.publish(workOrders.getBusinessUnit(), payload);
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
 }

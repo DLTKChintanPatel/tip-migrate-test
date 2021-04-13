@@ -17,18 +17,21 @@ public class DashboardActionCountDTO {
     private int chCount;
     private int amCount;
     private int dmCount;
-    private int ipCriteriaCount;
-    private int ipCommCritCount;
-    private int riCriteriaCount;
-    private int riCommCritCount;
-    private int manufacturingPlanCount;
-    private int workOrderCount;
-    private String approvalGroup;
-    private String groupName;
+    private int dmTaskCount;
     private int apqCount;
     private int apqTaskCount;
+    /*private int ipCriteriaCount;
+    private int ipCommCritCount;
+    private int riCriteriaCount;
+    private int riCommCritCount;*/
+    private int manufacturingPlanCount;
+    private int workOrderCount;
+    /*private String approvalGroup;
+    private String groupName;*/
+
 
     public DashboardActionCountDTO() {
+        super();
     }
 
     public String getLoginid() {
@@ -119,7 +122,7 @@ public class DashboardActionCountDTO {
         this.dmCount = dmCount;
     }
 
-    public int getIpCriteriaCount() {
+    /*public int getIpCriteriaCount() {
         return ipCriteriaCount;
     }
 
@@ -149,7 +152,7 @@ public class DashboardActionCountDTO {
 
     public void setRiCommCritCount(int riCommCritCount) {
         this.riCommCritCount = riCommCritCount;
-    }
+    }*/
 
     public int getManufacturingPlanCount() {
         return manufacturingPlanCount;
@@ -159,7 +162,7 @@ public class DashboardActionCountDTO {
         this.manufacturingPlanCount = manufacturingPlanCount;
     }
 
-    public String getApprovalGroup() {
+    /*public String getApprovalGroup() {
         return approvalGroup;
     }
 
@@ -173,7 +176,7 @@ public class DashboardActionCountDTO {
 
     public void setGroupName(String groupName) {
         this.groupName = groupName;
-    }
+    }*/
 
     public int getApqCount() {
         return apqCount;
@@ -189,5 +192,13 @@ public class DashboardActionCountDTO {
 
     public void setApqTaskCount(int apqTaskCount) {
         this.apqTaskCount = apqTaskCount;
+    }
+
+    public int getDmTaskCount() {
+        return dmTaskCount;
+    }
+
+    public void setDmTaskCount(int dmTaskCount) {
+        this.dmTaskCount = dmTaskCount;
     }
 }

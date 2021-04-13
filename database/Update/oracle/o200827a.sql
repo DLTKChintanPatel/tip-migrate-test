@@ -8,6 +8,8 @@
        desc: Fixed STG_GT_CAL_RECORD trigger
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

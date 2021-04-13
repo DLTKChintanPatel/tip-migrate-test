@@ -1,4 +1,4 @@
-// LINT_TAG 144AFFF8B0BAD5C08A5FFF95DB7316E0FDC2C7AA6347E7F7531FC96365550FF7
+// LINT_TAG E4BD1BDE776EF1495E4D40976E0A33DC8A6D4BE7368B5764B0E9F52B689BB114
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,8 +65,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String msdsNumber;
     private long poReleaseNum;
     private long remainingRoomMinutes;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateReceiverCompleted;
     private String mslLevel;
     private long shelfLifeWarningDays;

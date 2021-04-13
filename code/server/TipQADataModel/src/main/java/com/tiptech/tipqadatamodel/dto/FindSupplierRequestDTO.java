@@ -1,3 +1,4 @@
+// LINT_TAG A781140A1887451A843AA8849C5F566BAF41C8A2E25162A934202907CE3E1131
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +22,7 @@ public class FindSupplierRequestDTO {
     private String siteCode;
     private String supplierName;
     private String supplierName2;
-    private String srCategoty;
+    private String srCategory;
     private String city;
     private String state;
     private String purchasingContact;
@@ -72,12 +73,12 @@ public class FindSupplierRequestDTO {
         this.supplierName2 = supplierName2;
     }
 
-    public String getSrCategoty() {
-        return srCategoty;
+    public String getSrCategory() {
+        return srCategory;
     }
 
-    public void setSrCategoty(String srCategoty) {
-        this.srCategoty = srCategoty;
+    public void setSrCategory(String srCategory) {
+        this.srCategory = srCategory;
     }
 
     public String getCity() {

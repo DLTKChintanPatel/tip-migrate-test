@@ -1,4 +1,4 @@
-// LINT_TAG 318A01056353F63305F9F05EC28E9854D512F0D256EAC113F528BF577F218746
+// LINT_TAG 3FF3A9BA9441270D25133AB15377F5F0332718F4B9BD95741BF32B80C1A1CB41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,7 @@ import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
@@ -93,6 +94,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -124,6 +126,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormGWorkOrderOperationStepsDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
@@ -439,6 +442,12 @@ public class LookupService {
     @Autowired
     private GApprovalClassDAO gApprovalClassDAO;
 
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+
+    @Autowired
+    private WorkOrderService workOrderService;
+
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -499,6 +508,7 @@ public class LookupService {
                 if (item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
                     item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
                     item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+                    item.setManufacturingPlanRequired(itemExt.getManufacturingPlanRequired());
                     break;
                 }
             }
@@ -866,8 +876,12 @@ public class LookupService {
 
     public FindFormReceiverResponseDTO getReceiverList(FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<RiRecord> receiverList = riRecordDAO.getReceiverList(req, businessUnits);
+        List<RiRecord> receiverList = riRecordDAO.getReceiverList(
+                req,
+                "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
+                businessUnits);
         response.setReceiverList(receiverList);
         return response;
     }
@@ -994,7 +1008,7 @@ public class LookupService {
     public FindFormIpCommonCriteriaResponseDTO queryIpCommonCriteriaList(QueryIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.getPrvntIfPriorCritIncmp(), req.getApproved(), req.getCompleted(), req.isRequireRevision(), req.getMachineDataDeviceId());
+        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(),req.getAccountabilityType(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.getPrvntIfPriorCritIncmp(), req.getApproved(), req.getCompleted(), req.isRequireRevision(), req.getMachineDataDeviceId());
         response.setCommonCriteriaList(commCritList);
         return response;
     }
@@ -1309,8 +1323,28 @@ public class LookupService {
     public GetGWorkOrderOperationStepsListResponseDTO getWorkOrderOperationStepsListFindForm(GetGWorkOrderOperationStepsListRequestDTO request){
         GetGWorkOrderOperationStepsListResponseDTO response = new GetGWorkOrderOperationStepsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setOperationCodeList(gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
-                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn()));
+        Long changeEventNum = null;
+        if(request.isFromWorkOrderHoldStep()) {
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
+            changeEventNum = workOrder.getChangeEventNum();
+            if(!EnumTypes.PLAN_APPROVAL_STATUS.APPROVED.getValue().equals(workOrder.getPlanApprovalStatus())) {
+                changeEventNum = changeEventNum - 1;
+                response.setWorkOrderHoldStepOrder(workOrder.getHoldStepOrder());
+                response.setWorkOrderHoldStepOrderSub(workOrder.getHoldStepOrderSub());
+            }
+        }
+        List<FindFormGWorkOrderOperationStepsDTO> operationStepList = gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum);
+        if(request.isFromWorkOrderHoldStep()) {
+            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
+                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
+                PropertyHelper.copyProperties(r, step);
+                return step;
+            }).collect(Collectors.toList()));
+            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
+        }
+        response.setOperationCodeList(operationStepList);
+
         return response;
     }
 

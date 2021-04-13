@@ -1,4 +1,4 @@
-// LINT_TAG 34C17F9631F8F3CEE71E05ED535BC2C8A9D235865870AD1DE6DE68D60E402CC
+// LINT_TAG E83C3EF9A2B584FE7FEADA12F63C6CF1B2B5228514CC363FD96BBB82A4CFD596
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -80,6 +80,10 @@ public class ApqType extends DomainBase {
     private String autoAssignAuthorWa;
     private String autoAssignAuthorWcl;
     private String useEmailForApq;
+    private String scheduleAutomation;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date nextRunDate;
 
     public long getApqTypePk() {
         return apqTypePk;
@@ -615,5 +619,21 @@ public class ApqType extends DomainBase {
 
     public void setUseEmailForApq(String useEmailForApq) {
         this.useEmailForApq = useEmailForApq;
+    }
+
+    public String getScheduleAutomation() {
+        return scheduleAutomation;
+    }
+
+    public void setScheduleAutomation(String scheduleAutomation) {
+        this.scheduleAutomation = scheduleAutomation;
+    }
+
+    public Date getNextRunDate() {
+        return nextRunDate;
+    }
+
+    public void setNextRunDate(Date nextRunDate) {
+        this.nextRunDate = nextRunDate;
     }
 }

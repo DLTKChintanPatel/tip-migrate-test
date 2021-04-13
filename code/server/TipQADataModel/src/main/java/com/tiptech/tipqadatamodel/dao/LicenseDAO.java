@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
+import com.tiptech.tipqadatamodel.domain.GAuditHourlyCnt;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -74,7 +75,7 @@ public class LicenseDAO extends BaseDAO {
     @Autowired
     private DateUtils dateUtils;
 
-    public TipQALicenseInfo getLicense1(String businessUnit, String qaVersion, Boolean isVersionAbove77, String absoluteContextPath) throws Exception {
+    public TipQALicenseInfo getLicense() throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo = null;
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
@@ -82,27 +83,11 @@ public class LicenseDAO extends BaseDAO {
         if (gSetup != null && gSetup.getSerialNum() != null) {  //For Global license
             licenseInString = gSetup.getSerialNum();
             String lic = decryptLicKey(licenseInString, secret);
-            System.out.println("Decrypted License String is : " + lic);
 
             ObjectMapper mapper = new ObjectMapper();
             mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
             // mapper.configure(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES, false);
 
-            //mapper.setPropertyNamingStrategy(PropertyNamingStrategy.PASCAL_CASE_TO_CAMEL_CASE);
-            //Also using @JsonProperty annotation in TipQALicenseInfo and TipQALicense classes to matchup the JSON coming from Delphi with mixed-case.
-            //Alternatively, we can modify in Delphi to matchup with java-style JSON as well.
-            /*mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.UpperCamelCaseStrategy() {
-                @Override
-                public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
-                    final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
-                    if (annotation != null) {
-                        return annotation.value();
-                    }
-                    return super.nameForGetterMethod(config, method, defaultName);
-                }
-            });*/
-            //  String lic1 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\" instanceID\":\"TIP_TEST\",\"Number of Users\":\"100\",\"Location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":false,\"ViewOnlySeats\":\"\",\"Supplier\":false,\"SuppplierSeats\":\"\",\"Customer\":false,\"CustomerSeats\":\"\"}}";
-            //  String lic2 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\"instanceID\":\"TIP_TEST\",\"licenseType\":\"sTEST\",\"version\":\"10.0.0.15\",\"siteName\":\"Test Field\",\"modSeats\":\"100\",\"location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":true,\"viewonlyseats\":\"100\",\"Supplier\":true,\"suppplierseats\":\"150\",\"Customer\":true,\"customerseats\":\"100\"}}";
             licenseInfo = mapper.readValue(lic, TipQALicenseInfo.class);
             logger.debug(licenseInfo.qaLicense.version);
             licenseInfo.setCompanyId(gSetup.getCompanyId());
@@ -112,68 +97,6 @@ public class LicenseDAO extends BaseDAO {
         return licenseInfo;
     }
 
-        public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, Boolean isVersionAbove77, String absoluteContextPath) throws Exception {
-        String licenseInString = "";
-        TipQALicenseInfo licenseInfo;
-        GSetup gSetup = gSetupDAO.getGSetup("TIP");
-        if (gSetup.getSerialNum() != null) {  //For Global license
-            licenseInString = gSetup.getSerialNum();
-        } 
-        
-        //For 7.7.x
-        if (!isVersionAbove77) {
-            licenseInfo = new TipQALicenseInfo(licenseInString,
-                    qaVersion,
-                    gSetup.getCompanyId(),
-                    gSetup.getCompanyName(),
-                    gSetup.getLocation(),
-                    gSetup.getNumUsers(),
-                    dateUtils.getCurrentDBDate());
-        } else {  //For 7.8.x and up
-            /** @TODO This is just for testing in 7.8x only, once we figure out encryption, will remove this. */
-            //licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
-            
-            TipUtils.loadDependentLibs(absoluteContextPath);
-            CkCrypt2 crypt = new CkCrypt2();
-
-            boolean success = crypt.UnlockComponent(TipUtils.CHILKAT_UNLOCKBUNDLE_CODE);
-            if (success != true) {
-                throw new Exception("License is corrupt and invalid.");
-            }
-            crypt.put_CryptAlgorithm("3des");
-            crypt.put_CipherMode("cbc");
-            crypt.put_KeyLength(192);
-            crypt.put_PaddingScheme(0);
-            crypt.put_EncodingMode("base64");
-            crypt.SetSecretKeyViaPassword(qaVersion + gSetup.getCompanyId());
-            String lic = crypt.decryptStringENC(licenseInString);
-            ObjectMapper mapper = new ObjectMapper();
-
-            //mapper.setPropertyNamingStrategy(PropertyNamingStrategy.PASCAL_CASE_TO_CAMEL_CASE);
-            //Also using @JsonProperty annotation in TipQALicenseInfo and TipQALicense classes to matchup the JSON coming from Delphi with mixed-case.
-            //Alternatively, we can modify in Delphi to matchup with java-style JSON as well.
-            mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy() {
-                @Override
-                public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
-                    final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
-                    if (annotation != null) {
-                        return annotation.value();
-                    }
-                    return super.nameForGetterMethod(config, method, defaultName);
-                }
-            });
-            
-            licenseInfo = mapper.readValue(lic, TipQALicenseInfo.class);
-            logger.debug(licenseInfo.qaLicense.version);
-
-            licenseInfo.setCompanyId(gSetup.getCompanyId());
-        }
-
-        licenseInfo.setMaxLoginComputers(gSetup.getMaxLoginComputers());
-
-        return licenseInfo;
-    }
-    
     public Boolean getUserAlreadyLoggedIn(String loginId, String machine, String moduleId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAudit.class);
@@ -183,7 +106,19 @@ public class LicenseDAO extends BaseDAO {
         List<GAudit> gAudits = cr.list();
         
         return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
-    }    
+    }
+
+    public boolean recordHourlyCount() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAudit.class);
+        List<GAudit> gAudits = cr.list();
+        GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
+        hourlyCount.setDateHour(dateUtils.getCurrentDBDate());
+        hourlyCount.setUserCount(new Long(gAudits.size()));
+        hourlyCount.setBusinessUnit("!!!");
+        session.save(hourlyCount);
+        return true;
+    }
 
     public int getUserCount(String moduleId) {
         Session session = sessionFactory.getCurrentSession();
@@ -337,6 +272,7 @@ public class LicenseDAO extends BaseDAO {
                     gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
                     gAudit.setModuleid(moduleId);
                     gAudit.setBusinessUnit(businessUnit);
+                    gAudit.setSessionName(sessionId);
                     gAudit.setComments(dateUtils.getCurrentDBDate().toString());
                     session.update(gAudit);
                     logger.info("Syncing audit: login id "+ loginId + " updated");

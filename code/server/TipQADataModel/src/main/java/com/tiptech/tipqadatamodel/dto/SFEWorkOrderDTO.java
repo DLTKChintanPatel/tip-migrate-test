@@ -1,4 +1,4 @@
-// LINT_TAG 680F77B8DDAFE2EC55674580DE3E5F2CBD1859C8878BB429EF9645F25CCD2CFF
+// LINT_TAG E8AE1F84E5FECAE739EF2FE63E6E00D3D15742B9FA52FB16D2292017C5356499
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,9 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String projectPriorityRating;
     private Long prioritySequence;
     private Long hostWorkOrderPriority;
+    private long changeEventNum;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
     
 
     public String getPlanApprovalStatus() {
@@ -665,7 +668,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planningGroup = planningGroup;
     }
     
-    public long getPlanNumber() {
+    public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
     }
 
@@ -673,7 +676,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
-    public long getPlanRevision() {
+    public Long getPlanRevision() {
         return (planRevision != null ? planRevision : 0L);
     }
 
@@ -710,7 +713,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     }
 
     public void setPrioritySequence(Long prioritySequence) {
-        this.prioritySequence = prioritySequence;
+        this.prioritySequence = (prioritySequence == null) ? 0L : prioritySequence;
     }
 
     public Long getHostWorkOrderPriority() {
@@ -719,5 +722,31 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
+    }
+
+
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 }

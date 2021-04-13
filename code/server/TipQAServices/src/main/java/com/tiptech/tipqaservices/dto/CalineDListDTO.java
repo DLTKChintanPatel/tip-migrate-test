@@ -1,4 +1,4 @@
-// LINT_TAG 63C4D347D4451E3D0141CE03973ABF48160BD9F155018070F0951DA13CAED21
+// LINT_TAG 772E23714ADC7F59CBCDEB4B3178335A0E9DF10114C7FE47CC940F73EFBC88B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,8 @@ public class CalineDListDTO extends CaBaseDTO{
     //added for risk assesment 
     private Correct correct;
     private boolean riskInitiated;
+    private String currentLetter;
+    private boolean userAcceptedAllWarnings;
 
     public List<CalineCls> getCaLineCls() {
         return caLineCls;
@@ -70,5 +72,20 @@ public class CalineDListDTO extends CaBaseDTO{
     public String toString() {
         return "CalineDListDTO{" + "caLineDList=" + caLineDList + '}';
     }
-                
+
+    public String getCurrentLetter() {
+        return currentLetter;
+    }
+
+    public void setCurrentLetter(String currentLetter) {
+        this.currentLetter = currentLetter;
+    }
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
 }

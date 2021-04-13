@@ -1,4 +1,4 @@
-// LINT_TAG A83304644049542CBAC9135071E8866E25083E8167AFBB1D4D18D5D06DDF5EF3
+// LINT_TAG B6C62F875D8418DC7C9A1134571E2801463882A7F87F2AEF956C5A98B0D97493
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -72,6 +73,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1427,9 +1429,9 @@ public class NotificationTemplateService {
             String ccEmails2 = sb2.toString();
 
             Date today = dateUtils.getCurrentDBDate();
-
-            //TODO: What should be the recipient code
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, "", rtype, primlog,
+            // Since recipient cannot be blank or null, we are setting personnel id as recipient
+            String recipientCode = StringHelper.isNullorEmpty(templateFieldsDTO.getPersonnelId()) ? primlog: templateFieldsDTO.getPersonnelId();
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
             sendEmailAndInsertLogEmail(emailMsg, today,
@@ -1637,7 +1639,7 @@ public class NotificationTemplateService {
         //Training Class fields
         text = text.replace("<Planned Start Date>", !isNull(templateFieldsDTO.getPlannedStartDate()) ?
                 getDateStringWithoutTime(templateFieldsDTO.getPlannedStartDate()) : "&lt;no date specified&gt;");
-        text = text.replace("<Course/Description>", StringHelper.isNullorEmpty(templateFieldsDTO.getCourseDesc()) ? templateFieldsDTO.getCourseDesc() : "");
+        text = text.replace("<Course/Description>", !StringHelper.isNullorEmpty(templateFieldsDTO.getCourseDesc()) ? templateFieldsDTO.getCourseDesc() : "");
 
         template.setContentText(text);
         // to handle default notifications
@@ -1963,42 +1965,41 @@ public class NotificationTemplateService {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
         }
-        text = text.replace(generateKeyForFields("DM Number"), String.valueOf(dmRecord.getDmsn()));
-        text = text.replace(generateKeyForFields("DM Type"), dmRecord.getDmTypeCode());
-        text = text.replace(generateKeyForFields("DM Status"), dmRecord.getDmStatus());
-        text = text.replace(generateKeyForFields("DM Title"), sanitizeString(dmRecord.getDocTitle()));
+        text = text.replace(generateKeyForFields(forSubject, "DM Number"), String.valueOf(dmRecord.getDmsn()));
+        text = text.replace(generateKeyForFields(forSubject, "DM Type"), dmRecord.getDmTypeCode());
+        text = text.replace(generateKeyForFields(forSubject, "DM Status"), dmRecord.getDmStatus());
+        text = text.replace(generateKeyForFields(forSubject, "DM Title"), sanitizeString(dmRecord.getDocTitle()));
 
-        if (!forSubject) {
-            // Extra fields to support default Notifications
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DMSN"), String.valueOf(dmRecord.getDmsn()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
-            text = text.replace(generateKeyForFields("DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL"),
-                    getLoginIdDetailsString(dmRecord.getWhoResp()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DATE_MODIFIED"),
-                    getDateString(dmRecord.getDateModified()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.BUSINESS_UNIT"), dmRecord.getBusinessUnit());
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.OWNER"), sanitizeString(dmRecord.getOwner()));
-            text = text.replace(generateKeyForFields("DM_OWNER.FIRSTNAME_LASTNAME_EMAIL"),
-                    getLoginIdDetailsString(dmRecord.getOwner()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DOC_AUTHOR"), sanitizeString(dmRecord.getDocAuthor()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.CHECKEDOUT_BY"), sanitizeString(dmRecord.getCheckedoutBy()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DATE_CHECKEDOUT"),
-                    getDateString(dmRecord.getDateCheckedout()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.PROJECT"), sanitizeString(dmRecord.getProject()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_CATEGORY"), sanitizeString(dmRecord.getDmCategory()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DEPT_NUMBER"), sanitizeString(dmRecord.getDeptNumber()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
-            text = text.replace(generateKeyForFields("DM_DOCUMENT.WHO_MODIFIED"),
-                    sanitizeString(dmRecord.getWhoModified()));
-            text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
-                    getLoginIdDetailsString(dmRecord.getWhoModified()));
+        // Extra fields to support default Notifications
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DMSN"), String.valueOf(dmRecord.getDmsn()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL"),
+                getLoginIdDetailsString(dmRecord.getWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DATE_MODIFIED"),
+                getDateString(dmRecord.getDateModified()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.BUSINESS_UNIT"), dmRecord.getBusinessUnit());
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.OWNER"), sanitizeString(dmRecord.getOwner()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_OWNER.FIRSTNAME_LASTNAME_EMAIL"),
+                getLoginIdDetailsString(dmRecord.getOwner()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DOC_AUTHOR"), sanitizeString(dmRecord.getDocAuthor()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.CHECKEDOUT_BY"), sanitizeString(dmRecord.getCheckedoutBy()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DATE_CHECKEDOUT"),
+                getDateString(dmRecord.getDateCheckedout()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.PROJECT"), sanitizeString(dmRecord.getProject()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DM_CATEGORY"), sanitizeString(dmRecord.getDmCategory()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DEPT_NUMBER"), sanitizeString(dmRecord.getDeptNumber()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DM_WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.WHO_MODIFIED"),
+                sanitizeString(dmRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields(forSubject, "WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
+                getLoginIdDetailsString(dmRecord.getWhoModified()));
 
-            if (StringHelper.isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
-            } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
-            }
+        if (StringHelper.isNullorEmpty(comments)) {
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
+        } else {
+            text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
         }
+
         return text;
     }
 
@@ -2191,7 +2192,7 @@ public class NotificationTemplateService {
     public Boolean writeEmailRecordForCh(org.hibernate.Session session, ChIdentification chRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
                                          AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
-        Boolean response = false;
+        Boolean response = true;
         if (chRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default CH Escalation Template" : "Default CH Notification " +
@@ -3221,8 +3222,17 @@ public class NotificationTemplateService {
         Map<String, String> emailByLogin = new HashMap<>();
         Map<String, String> nameByLogin = new HashMap<>();
         Set<String> primaryLogins = new HashSet<>();
-        AcIdsBum currentUser = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(),
-                userInfo.getBusinessUnit());
+        String userLoginId = "";
+        String userBusinessUnit = "";
+        try {
+            userLoginId = userInfo.getLoginId();
+            userBusinessUnit = userInfo.getBusinessUnit();
+        } catch(BeanCreationException ex) {
+            userLoginId = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
+            userBusinessUnit = oldSnUpperLevel.getBusinessUnit();
+        }
+        AcIdsBum currentUser = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userLoginId,
+                userBusinessUnit);
         lastSuccessfulEmailReceiver = getEmailReeceiver(oldSnUpperLevel, businessUnits, emailByLogin, nameByLogin,
                 primaryLogins, currentUser);
         String rtype = "U";

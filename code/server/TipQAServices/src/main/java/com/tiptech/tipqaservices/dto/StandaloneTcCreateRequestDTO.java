@@ -1,4 +1,4 @@
-// LINT_TAG FC897FC0BEE9E21A819A751982CD684EB25A5B3646718FC23EDF9B2B93ABE985
+// LINT_TAG 5CE1B68D7A823F2617C35996DA5F88D4728E94FCF438D03231AF2789B4FE8B61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date configEffDate;
     private String inventoryItemNumber;
+    private long ulsn;
     
     //flags
     private boolean isPnAccepted;
@@ -313,5 +314,13 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public long getUlsn() {
+        return ulsn;
+    }
+
+    public void setUlsn(long ulsn) {
+        this.ulsn = ulsn;
     }
 }

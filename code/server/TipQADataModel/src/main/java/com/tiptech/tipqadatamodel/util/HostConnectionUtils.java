@@ -99,10 +99,10 @@ public final class HostConnectionUtils {
         String driverClass = null;
 
         if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
-            dialect = "org.hibernate.dialect.Oracle10gDialect";
+            dialect = "com.tiptech.tipqadatamodel.util.TipERPOracleDialect";
             driverClass = "oracle.jdbc.driver.OracleDriver";
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-            dialect = "org.hibernate.dialect.SQLServerDialect";
+            dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
         }
         prop.setProperty("hibernate.dialect", dialect);

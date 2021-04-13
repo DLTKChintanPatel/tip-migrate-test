@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardActionCountDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardApprGrpCountDTO;
+
 import java.util.List;
 
 /**
@@ -11,17 +13,26 @@ import java.util.List;
  */
 public class DashboardCountResponseDTO extends BaseDTO {
 
-    private List<DashboardActionCountDTO> records;
+    private List<DashboardActionCountDTO> dashboardAssignedToCountList;
+    private List<DashboardApprGrpCountDTO> dashboardApprGroupCountList;
 
     public DashboardCountResponseDTO() {
+        super();
     }
 
-    public List<DashboardActionCountDTO> getRecords() {
-        return records;
+    public List<DashboardActionCountDTO> getDashboardAssignedToCountList() {
+        return dashboardAssignedToCountList;
     }
 
-    public void setRecords(List<DashboardActionCountDTO> records) {
-        this.records = records;
+    public void setDashboardAssignedToCountList(List<DashboardActionCountDTO> dashboardAssignedToCountList) {
+        this.dashboardAssignedToCountList = dashboardAssignedToCountList;
     }
 
+    public List<DashboardApprGrpCountDTO> getDashboardApprGroupCountList() {
+        return dashboardApprGroupCountList;
+    }
+
+    public void setDashboardApprGroupCountList(List<DashboardApprGrpCountDTO> dashboardApprGroupCountList) {
+        this.dashboardApprGroupCountList = dashboardApprGroupCountList;
+    }
 }

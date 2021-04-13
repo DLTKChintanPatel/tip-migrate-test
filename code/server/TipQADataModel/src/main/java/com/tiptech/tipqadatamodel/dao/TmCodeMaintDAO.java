@@ -20,6 +20,8 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -402,14 +404,13 @@ public class TmCodeMaintDAO extends BaseDAO{
     public void saveTmSetup(TmSetup tmSetup) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        
         try {  //This list should never be so big we need to commit in batches. 
             Date currentDate = dateUtils.getCurrentDBDate();
             tmSetup.setRevisionDate(currentDate);
 //            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1); DDD: added in the service
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            session.save( tmSetup );
+            session.saveOrUpdate( tmSetup );
             tx.commit();
 //                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
             session.clear();

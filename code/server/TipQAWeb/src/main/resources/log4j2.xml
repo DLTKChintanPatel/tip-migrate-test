@@ -54,7 +54,7 @@
             <AppenderRef ref="AuditRollingFile" />
         </Logger>
 
-        <Logger name="org.hibernate" level="ERROR" additivity="false">
+        <Logger name="org.hibernate" level="INFO" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
 

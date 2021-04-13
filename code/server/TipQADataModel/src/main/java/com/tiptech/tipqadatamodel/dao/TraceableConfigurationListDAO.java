@@ -1,4 +1,4 @@
-// LINT_TAG 6325A83733BA231EB627241733BB10453110EE18FF21163B8A0A1E66F5FD5C4B
+// LINT_TAG 11C8B64F9A97BC56F9FE3ED5AB8907009933AF30CFEC146C5B40E218767A928B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -143,6 +145,11 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     
     public void saveOrUpdateSnLowerLevel(SnLowerLevel snLowerLevel)throws Exception{
         Transaction tx = null;
+        if(snLowerLevel.getComponentId() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "COMPONENT_ID");
+            snLowerLevel.setComponentId(zNextIdSnUpperLevel.getNextId());
+            snLowerLevel.setComponentRev(1);
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
@@ -803,7 +810,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameter("businessUnitList", businessUnitList);
         return query.list();
     }
-    
+
     public List<SnBomUpper> getSnBomUpperrList(String workOrder, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_BOM_UPPER A\n");
@@ -817,7 +824,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
         sql.append(" WHERE A.WORK_ORDER = :workOrder\n");
         sql.append(" AND A.BUSINESS_UNIT IN ( :businessUnitList )");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnBomUpper.class);
         query.setParameter("workOrder", workOrder);
@@ -848,4 +855,161 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
         return response;
     }
+
+    public SnUpperLevelDTO getTraceableConfigurationByTraceability(TcGetLowerRequestDTO request, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+
+
+
+        if (isNullorEmpty(request.getSerialNumber())) {
+
+            if (!isNullorEmpty(request.getWorkOrder())) {
+                sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+            }
+            if (!isNullorEmpty(request.getInventoryItemNumber())) {
+                sql.append(" AND SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+            }
+
+            if (!isNullorEmpty(request.getLotCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :lotCode ");
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :dateCode ");
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :traceCode ");
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :heatCode ");
+            }
+            if (!isNullorEmpty(request.getReceiverNumber())) {
+                sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :receiverNumber ");
+            }
+        }
+        if(!isNullorEmpty(request.getSerialNumber())) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
+        }
+
+        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+
+
+        if (isNullorEmpty(request.getSerialNumber())) {
+
+            if (!isNullorEmpty(request.getWorkOrder())) {
+                query.setParameter("workOrder", request.getWorkOrder());
+            }
+            if (!isNullorEmpty(request.getInventoryItemNumber())) {
+                query.setParameter("inventoryItemNumber", request.getInventoryItemNumber());
+            }
+            if (!isNullorEmpty(request.getLotCode())) {
+                query.setParameter("lotCode", request.getLotCode());
+            }
+            if (!isNullorEmpty(request.getDateCode())) {
+                query.setParameter("dateCode", request.getDateCode());
+            }
+            if (!isNullorEmpty(request.getTraceCode())) {
+                query.setParameter("traceCode", request.getTraceCode());
+            }
+            if (!isNullorEmpty(request.getHeatCode())) {
+                query.setParameter("heatCode", request.getHeatCode());
+            }
+            if(!isNullorEmpty(request.getReceiverNumber())) {
+                query.setParameter("receiverNumber", request.getReceiverNumber());
+            }
+        }
+        if(!isNullorEmpty(request.getSerialNumber())) {
+            query.setParameter("ulSerialNumber", request.getSerialNumber());
+        }
+        if(!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("ulPartNumber", request.getPartNumber());
+        }
+
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null && !queryResponse.isEmpty()){
+            response = new SnUpperLevelDTO(queryResponse.get(0));
+        }
+
+        return response;
+    }
+
+    @Transactional
+    public List<DuplicateInventoryForSingleUseItemNumberResultDTO> getDuplicateInventoryForLowerTCWarning(List<String> businessUnitList, String inventoryItemNumber, String partNumber) {
+        StringBuilder sql = new StringBuilder(6144);
+
+        sql.append("SELECT SN_UPPER_LEVEL.UL_PART_NUMBER, \n");
+        sql.append("       SN_UPPER_LEVEL.UL_SERIAL_NUMBER, \n");
+        sql.append("       SN_UPPER_LEVEL.WORK_ORDER, \n");
+        sql.append("       SN_LOWER_LEVEL.LOT_CODE, \n");
+        sql.append("       SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER \n");
+        sql.append("FROM SN_LOWER_LEVEL \n");
+        sql.append("LEFT JOIN SN_UPPER_LEVEL \n");
+        sql.append("    ON SN_UPPER_LEVEL.ULSN = SN_LOWER_LEVEL.LL_ULSN \n");
+        sql.append("    AND SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV \n");
+        sql.append("    AND SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN SN_LOWER_LEVEL_EXT \n");
+        sql.append("    ON SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK \n");
+        sql.append("WHERE SN_LOWER_LEVEL_EXT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
+        sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :partNumber \n");
+        sql.append("AND SN_LOWER_LEVEL.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("AND SN_UPPER_LEVEL.R_STATUS = 'A' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<DuplicateInventoryForSingleUseItemNumberResultDTO> result = new ArrayList<>();
+
+        for(Object item[]: queryResponse) {
+            DuplicateInventoryForSingleUseItemNumberResultDTO addItem = new DuplicateInventoryForSingleUseItemNumberResultDTO();
+            int index = 0;
+            addItem.setUlPartNumber((String) item[index++]);
+            addItem.setUlSerialNumber((String) item[index++]);
+            addItem.setWorkOrder((String) item[index++]);
+            addItem.setLotCode((String) item[index++]);
+            addItem.setInventoryItemNumber((String) item[index++]);
+
+            result.add(addItem);
+        }
+
+        return result;
+    }
+
+    public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(String businessUnit, List<String> snUpperLevelPkList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_UPPER_LEVEL A\n");
+        sql.append(" INNER JOIN\n");
+        sql.append(" ( SELECT ULSN, MAX(UL_REV) UL_REV, BUSINESS_UNIT, WORK_ORDER \n");
+        sql.append(" FROM SN_UPPER_LEVEL \n");
+        sql.append(" GROUP BY ULSN, BUSINESS_UNIT, WORK_ORDER ) B\n");
+        sql.append(" ON A.ULSN = B.ULSN\n");
+        sql.append(" AND A.UL_REV = B.UL_REV\n");
+        sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
+        sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
+        sql.append(" WHERE  A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND (A.IS_CONFIG_COMPLETE <> 'T' \n");
+        sql.append("    OR A.DEVICE_APPROVED <> 'T') \n");
+        sql.append(" AND A.R_STATUS = 'A' AND \n");
+        sql.append(getInClause("A.SN_UPPER_LEVEL_PK", snUpperLevelPkList));
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnUpperLevel.class);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
+    }
+
 }

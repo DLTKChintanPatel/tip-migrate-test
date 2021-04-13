@@ -1,4 +1,4 @@
-// LINT_TAG BC517BE8615B1792E64AD7499EA3DB8DB688C210199C3F45A14FADD1CD408E91
+// LINT_TAG B6104FEE9471AD7A92D1DB3B8AAC98B21755B7936712E1C3602676BB4E1CF03F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReverseOpStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
@@ -35,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
@@ -45,18 +47,25 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSfeGroupNotesRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeBatchLockRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
@@ -90,6 +99,7 @@ import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseD
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
+import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
@@ -114,6 +124,11 @@ import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -125,6 +140,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
+
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
  *
@@ -143,6 +160,9 @@ public class ShopFloorController {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
 
     @RequestMapping(value = "sf/getWorkOrderList", method = RequestMethod.PUT)
     public SFEWorkOrderListResponseDTO getWorkOrderList(@RequestBody QueryRequestDTO req) {
@@ -755,6 +775,20 @@ public class ShopFloorController {
         return response;
     }
 
+    @RequestMapping(value = "sf/getOpWitnessTransListWithLoginIdDetails", method = RequestMethod.PUT)
+    public SFEWitnessTransResponseDTO getActiveWitnessTransListWithLoginIdDetails(@RequestBody SFEWitnessTransRequestDTO req) {
+        SFEWitnessTransResponseDTO response = null;
+        try {
+            response = shopFloorService.getWitnessOpTransListForWitnessWithLoginIdDetails(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SFEWitnessTransResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "sf/getOpWitnessTransList", method = RequestMethod.PUT)
     public SFEWitnessTransResponseDTO getActiveWitnessTransList(@RequestBody SFEWitnessTransRequestDTO req) {
         SFEWitnessTransResponseDTO response = null;
@@ -938,26 +972,45 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "/massUpdateWorkInstructionForWorkOrder", method = RequestMethod.PUT)
-    public BaseDTO massUpdateWorkInstructionForWorkOrder(@RequestBody MassUpdateWorkInstructionWorkOrderRequestDTO req) {
-        BaseDTO response = null;
+    public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(@RequestBody MassUpdateWorkInstructionWorkOrderRequestDTO req) {
+        WorkOrderResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
-                String step = req.getSpecificInstruction().getStepOrder().toString();
-                for (GWorkOrders r : req.getWorkOrderList()) {
+                boolean updatingChangeEventParentWorkOrder = req.getChangeEventParentWorkOrder() != null && !req.getChangeEventParentWorkOrder().isEmpty();
+                List<GWorkOrders> requestWorkOrderList = req.getWorkOrderList();
+                String step = req.getSpecificInstruction() != null ? req.getSpecificInstruction().getStepOrder().toString(): "";
+                for (GWorkOrders r : requestWorkOrderList) {
                     final String businessUnit = r.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload = 
+                    WorkOrderUpdateNotificationDTO payload =
                             new WorkOrderUpdateNotificationDTO();
                     payload.setWorkOrderInfo(r);
-                    payload.setForWOInst(true);
+                    if (!updatingChangeEventParentWorkOrder) {
+                        payload.setForWOInst(true);
+                        payload.setOperationStep(step);
+                    } else if ("NEW".equals(r.getPlanApprovalStatus())) {
+                        payload.setForApprStatus(false);
+                        payload.setFromChangeEvent(true);
+                        payload.setRoutingRev(r.getRouteRev());
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision());
+                        payload.setChangeEventNum(r.getChangeEventNum());
+                        payload.setHoldStepOrder(r.getHoldStepOrder());
+                        payload.setHoldStepOrderSub(r.getHoldStepOrderSub());
+                    } else if ("APPROVED".equals(r.getPlanApprovalStatus())) {
+                        payload.setForApprStatus(true);
+                        payload.setFromChangeEvent(false);
+                        payload.setRoutingRev(r.getRouteRev());
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision());
+                        payload.setHoldStepOrder(r.getHoldStepOrder());
+                        payload.setHoldStepOrderSub(r.getHoldStepOrderSub());
+                    }
                     payload.setAuthorInfo(userInfo);
-                    payload.setOperationStep(step);
                     pushNotificationService.publish(businessUnit, payload);
                 }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new WorkOrderResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1370,6 +1423,129 @@ public class ShopFloorController {
             response = new GetAllOpenGroupsResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/reverseWorkOrderOperation", method = RequestMethod.PUT)
+    public @ResponseBody
+    ReverseOpStatusResponseDTO reverseWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req) {
+        ReverseOpStatusResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = shopFloorService.reverseWorkOrderOperation(req);
+            }
+        } catch (Exception e) {
+            response = new ReverseOpStatusResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/sfeProductIdentReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadProductIdentReport(@ModelAttribute SfeProductIdentRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = shopFloorService.generateProductIdentFunction(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    @RequestMapping(value = "sf/getDataSegmentExportListing", method = RequestMethod.PUT)
+    public DataSegmentExportListResponseDTO getViewTransactionQueryList(@RequestBody QueryRequestDTO request) {
+        DataSegmentExportListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getDataSegmentExportListing(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DataSegmentExportListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/lockBatchRecord", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO lockSfeBatchRecord(@RequestBody SfeBatchLockRequestDTO request) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = recordLockingService.lockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit(), false);
+                if(response.isSuccess()) {
+                    pushNotificationService.publish("SNB" + request.getSfeBatchRecordsPk() + request.getBusinessUnit(), response.getLockStatus());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/unlockBatchRecord", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO unlockBatchRecord(@RequestBody SfeBatchLockRequestDTO request) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = recordLockingService.unLockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/dataSegmentOverride", method = RequestMethod.PUT) //todo
+    public BaseDTO dataSegmentOverride(@RequestBody DataSegmentOverrideRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.overrideDataSegment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getDataSegmentOverride", method = RequestMethod.PUT)
+    public DataSegmentOverrideResponseDTO getDataSegmentOverrideList(@RequestBody DataSegmentOverrideRequestDTO request) {
+        DataSegmentOverrideResponseDTO response = new DataSegmentOverrideResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getDataSegmentOverrideList(request);
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

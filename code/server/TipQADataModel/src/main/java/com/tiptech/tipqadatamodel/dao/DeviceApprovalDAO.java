@@ -1,4 +1,4 @@
-// LINT_TAG 3871DDE476AD1FF4B971617512CEA41FDBC3C729261FC7161C9720B0756CCD10
+// LINT_TAG E291D9016EA6253C5F939423293BAE1737A848D6BBA90AE83A37D230884F2059
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -40,6 +42,8 @@ import static java.util.Objects.isNull;
 public class DeviceApprovalDAO {
     @Autowired
     private SessionFactory sessionFactory;
+
+    final static Logger logger = LogManager.getLogger(DeviceApprovalDAO.class);
 
     private static boolean nullOrEmpty(String s) {
         return s == null || s.isEmpty();
@@ -135,7 +139,7 @@ public class DeviceApprovalDAO {
         return snUpperLevelHistList;
     }
 
-    public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean showAllNcViewConfig, SnSetupDTO snSetup, Boolean isFromException) throws SQLException {
+    public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean showAllNcViewConfig, SnSetupDTO snSetup, Boolean isFromException) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
         StringBuilder sql = new StringBuilder(1000);
@@ -155,7 +159,7 @@ public class DeviceApprovalDAO {
         String baseSql = sql.toString(); // save this for reuse later if we need it
 
         if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
-            if (snUniquePartSerial) {
+            if(!nullOrEmpty(snUpperLevel.getUlPartNumber())) {
                 sql.append(" and (nc_pn = :NC_PN) ");
             }
             sql.append(" and (ncsn in (select ncsn from nc_serial_master nsm ");
@@ -166,7 +170,7 @@ public class DeviceApprovalDAO {
             query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
             query.setParameter("SN", snUpperLevel.getUlSerialNumber());
             query.setParameter("NC_STATUS", "VD");
-            if (snUniquePartSerial) {
+            if(!nullOrEmpty(snUpperLevel.getUlPartNumber())) {
                 query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
             }
             resultList = query.list();
@@ -557,7 +561,7 @@ public class DeviceApprovalDAO {
         return responseList;
     }
 
-    public List<DeviceApprovalRiRecordDTO> getReceiverInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, SnSetupDTO snSetup) {
+    public List<DeviceApprovalRiRecordDTO> getReceiverInfo(SnUpperLevel snUpperLevel, SnSetupDTO snSetup) {
         if (isNullorEmpty(snUpperLevel.getUlSerialNumber()) &&
                 isNullorEmpty(snUpperLevel.getUlLotCode()) &&
                 isNullorEmpty(snUpperLevel.getUlHeatCode()) &&
@@ -569,17 +573,18 @@ public class DeviceApprovalDAO {
 
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
-        sb.append("select ri.RISN, ri.RECEIVER_NUM, ");
-        sb.append("ri.QTY_ACCEPTED, ri.QTY_REJECTED, ri.DATE_COMPLETED, ");
-        sb.append("ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION, rs.LOT_CODE, rs.HEAT_CODE, rs.DATE_CODE, ri.INSP_STATUS, rs.BEGINNING_SN, rs.INVENTORY_ITEM_NUMBER ");
-        sb.append("from RI_RECORD RI, RI_TRANSACT rs ");
-        sb.append("where (ri.RECEIVER_NUM = rs.RECEIVER_NUM) ");
-        sb.append("and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
-        sb.append("and (ri.R_STATUS = 'A') and (rs.R_STATUS = 'A') ");
-        sb.append("and (ri.BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        if (snUniquePartSerial) {
-            sb.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
+        sb.append(" select ri.RISN, ri.RECEIVER_NUM, ");
+        sb.append(" ri.QTY_ACCEPTED, ri.QTY_REJECTED, ri.DATE_COMPLETED, ");
+        sb.append(" ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION, rs.LOT_CODE, rs.HEAT_CODE, rs.DATE_CODE, ri.INSP_STATUS, rs.BEGINNING_SN, rs.INVENTORY_ITEM_NUMBER ");
+        sb.append(" from RI_RECORD RI, RI_TRANSACT rs ");
+        sb.append(" where (ri.RECEIVER_NUM = rs.RECEIVER_NUM) ");
+        sb.append(" and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
+        sb.append(" and (ri.R_STATUS = 'A') and (rs.R_STATUS = 'A') ");
+        sb.append(" and (ri.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        if(!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
+            sb.append(" and (rs.PART_NUMBER = :PART_NUMBER) ");
         }
+
         if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) { // Check "Prevent Device Approval for Serial Number without Accept RI Disposition", if true then check combinations else no
 
             if(isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T")){ //Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt" if true, else no
@@ -592,10 +597,13 @@ public class DeviceApprovalDAO {
             }
             else if(snSetup.getPvtDvaprSerialNoAcptRidis().equals("T")) //Check "Prevent Device Approval for Serial Number without Accept RI Disposition" if true, else Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt"
             {
-                sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+                sb.append(" and (rs.BEGINNING_SN = :BEGINNING_SN) ");
             }
         }
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
+        if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
+            sb.append(" and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
+        }
+        if(!isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) && snSetup.getShowAllNonUniqTraceByRi().equals("F")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
             }
@@ -608,12 +616,13 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
             }
-            if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
-                sb.append("and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
-            }
-        }
 
+        }
         sb.append("ORDER BY ri.DATE_INSP desc");
+
+        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.error("DEBUG:The device approval query for receivers is : " + sb.toString());
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -622,7 +631,11 @@ public class DeviceApprovalDAO {
                         //&& (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
             query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
         }
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
+        if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
+            query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
+        }
+
+        if(!isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) && snSetup.getShowAllNonUniqTraceByRi().equals("F")){
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
             }
@@ -635,12 +648,10 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
             }
-            if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
-                query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
-            }
+
         }
 
-        if (snUniquePartSerial) {
+        if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
             query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
         }
         
@@ -673,7 +684,7 @@ public class DeviceApprovalDAO {
         return responseList;
     }
 
-    public List<DeviceApprovalIpRecordDTO> getInspectionInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean useDeviceHistoryOnly, SnSetupDTO snSetup) {
+    public List<DeviceApprovalIpRecordDTO> getInspectionInfo(SnUpperLevel snUpperLevel, boolean useDeviceHistoryOnly, SnSetupDTO snSetup) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         sb.append("SELECT IP.IPSN, IP.PART_NUMBER, ");
@@ -705,12 +716,12 @@ public class DeviceApprovalDAO {
             sb.append("and (ip.operation_code in (select OPERATION_CODE from G_OPERATION g ");
             sb.append("where g.business_unit = ip.business_unit and USE_AS_DEVHIST_REC = 'T')) ");
         }
-        if (snUniquePartSerial) {
+        if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
             sb.append("and (ip.PART_NUMBER = :PART_NUMBER) ");
         }
-
-
-
+        logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
+        logger.error("DEBUG SN SETUP is : " + snSetup.toString());
+        logger.error("DEBUG:The device approval query for IP is : " + sb.toString());
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -729,7 +740,7 @@ public class DeviceApprovalDAO {
             }
         }
         
-        if (snUniquePartSerial) {
+        if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
             query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
         }
 
@@ -761,7 +772,7 @@ public class DeviceApprovalDAO {
         return responseList;
     }
 
-    public List<SnTransHist> getSnTransHists(SnUpperLevel snUpperLevel, boolean snUniquePartSerial,
+    public List<SnTransHist> getSnTransHists(SnUpperLevel snUpperLevel,
             boolean useDeviceHistoryOnly, boolean removeFailChainChildRecs) {
 
         StringBuilder sb = new StringBuilder(200);
@@ -773,7 +784,7 @@ public class DeviceApprovalDAO {
         if (removeFailChainChildRecs) {
            sb.append("AND ((FAILURE_PARENT IS NULL) or (FAILURE_PARENT = 0)) ");
         }
-        if (snUniquePartSerial) {
+        if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
            sb.append("AND (PART_NUMBER = :PART_NUMBER) ");
         }
         if (useDeviceHistoryOnly) {
@@ -792,7 +803,7 @@ public class DeviceApprovalDAO {
         query.addEntity(SnTransHist.class);
         query.setParameter("SERIALNUM", snUpperLevel.getUlSerialNumber());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-        if (snUniquePartSerial) {
+        if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
            query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
         }
 
@@ -848,7 +859,7 @@ public class DeviceApprovalDAO {
                 sb.append("from g_work_order_operation_steps gwo ");
                 sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
                 if (useAltOpDeviceApproval) {
-                    sb.append("and (ALT_OPERATION = 'N')  ");
+                    sb.append("and (OPERATION_STATUS <> 'A')  ");
                 }
                 sb.append("and R_STATUS = 'A' ");
                 sb.append("and STEP_SN in (  ");
@@ -856,7 +867,7 @@ public class DeviceApprovalDAO {
                 sb.append("  where WORK_ORDER = :WORK_ORDER ");
                 sb.append("  and BUSINESS_UNIT = :BUSINESS_UNIT2 ");
                 sb.append("  and ROUTE_REV <= :ROUTE_REV ");
-                sb.append("  group by STEP_ORDER, STEP_ORDER_SUB) ");
+                sb.append("  group by GROUP_ID) ");
                 if (useDeviceHistoryOnly) {
                    sb.append("and operation_code in (select OPERATION_CODE from g_operation ");
                    sb.append("     WHERE USE_AS_DEVHIST_REC = 'T' ");
@@ -898,22 +909,19 @@ public class DeviceApprovalDAO {
                     "            max(route_rev) route_rev\n" +
                     "          , business_unit\n" +
                     "          , work_order\n" +
-                    "          , step_order\n" +
-                    "          , step_order_sub\n" +
+                    "          , group_id\n" +
                     "         from \n" +
                     "            g_work_order_operation_steps\n" +
                     "         group by\n" +
                     "            business_unit \n" +
                     "          , work_order \n" +
-                    "          , step_order         \n" +
-                    "          , step_order_sub \n" +
+                    "          , group_id         \n" +
                     "      ) mrr \n" +
                     " where o.business_unit       = gwo.business_unit\n" +
                     "  and o.operation_code      = gwo.operation_code\n" +
                     "  and gwo.business_unit     = mrr.business_unit\n" +
                     "  and gwo.work_order        = mrr.work_order\n" +
-                    "  and gwo.step_order        = mrr.step_order\n" +
-                    "  and gwo.step_order_sub    = mrr.step_order_sub  \n" +
+                    "  and gwo.group_id        = mrr.group_id\n" +
                     "  and gwo.route_rev         = mrr.route_rev\n" +
                     "  and  gwo.work_order = g_work_orders.work_order\n" +
                     "  and  gwo.business_unit = g_work_orders.business_unit\n" +
@@ -928,7 +936,7 @@ public class DeviceApprovalDAO {
                     sb.append("      and op2.business_unit = :businessUnit ) = 0 ) ");
                     sb.append(" ) ");
                     if(!isNullorEmpty(snSteup.getUseAltOpDeviceApproval()) && snSteup.getUseAltOpDeviceApproval().equals("T")){
-                        sb.append("  and gwo.alt_operation = 'N' \n");
+                        sb.append("  and gwo.OPERATION_STATUS <> 'A' \n");
                     }
                     sb.append("  and gwo.business_unit = :businessUnit\n "+
                                 " and gwo.work_order = :workOrder ");

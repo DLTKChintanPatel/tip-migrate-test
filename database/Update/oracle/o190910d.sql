@@ -8,6 +8,8 @@
        desc: Move AC_MENU to its own table for web
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);

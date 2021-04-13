@@ -1,4 +1,4 @@
-// LINT_TAG BAE91A30B0530F5C0415B8FDBD4979AEA4B417634E7F6C9414B84EFFBC7CC620
+// LINT_TAG 5D41325FF8416A265ADA620B1E75379FB181C6FAD9F066D2289C18297755AD16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,9 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList, String module){
+        if (caTypesToCreate.isEmpty()) {
+            return new ArrayList<>();
+        }
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("type", caTypesToCreate));
@@ -241,10 +244,10 @@ public class CaTypeDAO extends BaseDAO {
         criteria.orderBy(builder.desc(root.get("typeRev")));
         List<CaTypeHist> recordList = session.createQuery(criteria).getResultList();
 
-        if ( isNull( recordList ) ) {
-            return null;
-        } else {
+        if (!isNull(recordList) && !recordList.isEmpty()) {
             return recordList.get(0);
+        } else {
+            return null;
         }
     }
     
@@ -306,13 +309,19 @@ public class CaTypeDAO extends BaseDAO {
         caTypeExtHist.setCaTypeHist(caTypeHist);
         session.save(caTypeHist);
     }
+
+    public Boolean deleteCaType(String type, String businessUnit) {
+        deleteCaTypeRecord(type, businessUnit, "CA_TYPE", "TYPE");
+        deleteCaTypeRecord(type, businessUnit, "CA_TYPE_EXT", "TYPE_CODE");
+        return true;
+    }
     
-    public Boolean deleteCaTypeRecord(String type, String businessUnit) {
+    public void deleteCaTypeRecord(String type, String businessUnit, String tableName, String typeFieldName) {
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("DELETE \n");
-        sb.append("FROM CA_TYPE \n");
-        sb.append("WHERE TYPE = :type \n");
-        sb.append("AND BUSINESS_UNIT = :businessUnit \n");
+        sb.append("DELETE FROM ");
+        sb.append(tableName);
+        sb.append(" WHERE ").append(typeFieldName).append(" = :type ");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -320,7 +329,7 @@ public class CaTypeDAO extends BaseDAO {
         query.setParameter("type", type);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
-        return true;
+
     }
 
     public List<CaTypeApprGroupRelDTO> getCaTypeApprGroupRelList(String caType, List<String> businessUnits){

@@ -1,4 +1,4 @@
-// LINT_TAG 9304576E57BB135E2610AFA09F2DEF310650B464A631FB8E7DEB26C734EED959
+// LINT_TAG 8D782404BDAA5EF8C6A48B5015A6E46866F3179F3813697498B9135BC0286034
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,7 +97,10 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String planningApprovalType;
     private String woPlanningApprovalType;
     private Long workOrderRevision;
-    
+    private String changeEventParentWorkOrder;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
+
     //GItemMaster
     private String proprietary;
     private String countryCode;
@@ -661,7 +664,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     }
 
     public void setPrioritySequence(Long prioritySequence) {
-        this.prioritySequence = prioritySequence;
+        this.prioritySequence = (prioritySequence == null) ? 0L : prioritySequence;
     }
 
     public Long getHostWorkOrderPriority() {
@@ -678,5 +681,29 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setWorkOrderRevision(Long workOrderRevision) {
         this.workOrderRevision = workOrderRevision;
+    }
+
+    public String getChangeEventParentWorkOrder() {
+        return changeEventParentWorkOrder;
+    }
+
+    public void setChangeEventParentWorkOrder(String changeEventParentWorkOrder) {
+        this.changeEventParentWorkOrder = changeEventParentWorkOrder;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 }

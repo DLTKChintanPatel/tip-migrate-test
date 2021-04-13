@@ -1,4 +1,4 @@
-// LINT_TAG 731619BAB627044309BCD51AD736EAD9266C8CB26317D60317CC6D0D8B0B230B
+// LINT_TAG 786BAB7BC43112008F18CD3EC2BEBC3C28CCE2ABB10B26C5D047FF58A0B11209
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
@@ -196,6 +197,13 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
+                if(pwadmin == null) {
+                    success = false;
+                    String errorMessage = PropertyUtil.getString("MODULE_SETUP_MISSING").replace("%s", "TCM");
+                    response.setMessage(errorMessage);
+                    response.setTakeConfirmation(false);
+                    break;
+                }
                 if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
@@ -246,9 +254,19 @@ public class TemperatureControlledMaterialService {
                     response.setMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN");
                 }
                 Calendar currentDate = Calendar.getInstance();
+                //update time to start of day because material is not expired till eod
                 currentDate.setTime(dateUtils.getCurrentDBDate());
+                currentDate.set(Calendar.HOUR_OF_DAY, 0);
+                currentDate.set(Calendar.MINUTE, 0);
+                currentDate.set(Calendar.SECOND, 0);
+                currentDate.set(Calendar.MILLISECOND, 0);
+
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.set(Calendar.HOUR_OF_DAY, 0);
+                compareDate.set(Calendar.MINUTE, 0);
+                compareDate.set(Calendar.SECOND, 0);
+                compareDate.set(Calendar.MILLISECOND, 0);
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
@@ -296,7 +314,10 @@ public class TemperatureControlledMaterialService {
                 if (transactionInRecord != null) {
                     Date outDate = dateUtils.getCurrentDBDate();
                     Date inDate = transactionInRecord.getInDate();
-                    long diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
+                    long diffInMillies = 0;
+                    if (outDate != null && inDate != null) {
+                        diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
+                    }
                     long diff = TimeUnit.MINUTES.convert(diffInMillies, TimeUnit.MILLISECONDS);
                     materialAllocation.setRemainingCoolerMinutes(diff);
                 }

@@ -384,13 +384,13 @@
       <column length="40" name="MACHINE_DATA_TEST_NAME"/>
     </property>
     <property name="validateAlphanumVal" type="string">
-      <column length="1" name="VALIDATE_ALPHANUM_VAL"/>
+      <column length="1" name="VALIDATE_ALPHANUM_VAL" not-null="true" default="'F'"/>
     </property>
     <property name="alphaNumericTarget" type="string">
       <column length="50" name="ALPHA_NUMERIC_TARGET"/>
     </property>
     <property name="configurationReportable" type="string">
-      <column length="1" name="CONFIGURATION_REPORTABLE"/>
+      <column length="1" name="CONFIGURATION_REPORTABLE" not-null="true" default="'F'"/>
     </property>
   </class>
 

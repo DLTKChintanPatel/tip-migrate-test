@@ -1,4 +1,4 @@
-// LINT_TAG C6DB625B998E5031B993A32220355FA587218402A91A10DA7364DEDC59FC9B04
+// LINT_TAG 94D09AFFD6EB25A6044F6D038E2904E57A8D7750A7383EA9DCF51A8866C19313
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2390,6 +2390,15 @@ public class ReceivingDAO extends BaseDAO {
         return result;
     }
 
+    public List<RiResult> getRiResultPerNcsn(Session session, long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(RiResult.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("childNcsn", ncsn));
+
+        List<RiResult> riResults = cr.list();
+        return riResults;
+    }
+
     public int clearNcsnInRiResult(Session session, long ncsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(128);
         sql.append("UPDATE RI_RESULT SET CHILD_NCSN = NULL \n");
@@ -4001,4 +4010,38 @@ public class ReceivingDAO extends BaseDAO {
 
         return list;
     }
+
+    @Transactional
+    public void updateReceiverRelatedTablesForCombinedReceiver(String tableName, String receiptNum, String receiverNum, String businessUnit) {
+        Session session = null;
+        Transaction tx = null;
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" UPDATE  ").append(tableName);
+        sql.append(" SET RECEIVER_NUM = :receiverNum ");
+        sql.append(" WHERE  RECEIVER_NUM LIKE :receiptNum ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        try{
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("receiverNum", receiverNum);
+            query.setParameter("receiptNum", receiptNum + "-%");
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            tx.commit();
+        }catch(Exception ex){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw ex;
+        }
+        finally{
+            if(session != null) {
+                session.close();
+            }
+        }
+    }
+
+
 }

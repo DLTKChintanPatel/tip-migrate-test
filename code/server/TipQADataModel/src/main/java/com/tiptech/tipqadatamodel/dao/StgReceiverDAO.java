@@ -1,4 +1,4 @@
-// LINT_TAG FD0DF598FCE7E98B82AC0FD657EF68978CBF593873D1EBC5E40626C29D1C7A35
+// LINT_TAG A3505E4D4B10F8ED72E4AC5B9905468D0DB80C6C3D9C3C8B7CF758C9F307137E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -33,6 +33,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
@@ -107,6 +109,7 @@ public class StgReceiverDAO {
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
+        cr.addOrder(Order.asc("hostOrderNumber"));
         List<StgReceiver> response = (List<StgReceiver>) cr.list();
         return response;
     }
@@ -163,7 +166,7 @@ public class StgReceiverDAO {
         return isSuccess;
     }
 
-    public RiRecord getCombineRecord(StgReceiver stgReceiver, boolean prefixReceiver) {
+    public RiRecord getCombineRecord(StgReceiver stgReceiver, boolean prefixReceiver, Map<String, String> defaultReceiverData) {
         String receiptNumQueryParam = stgReceiver.getReceiptNum() + "-%";
         if(prefixReceiver) {
             receiptNumQueryParam = stgReceiver.getWarehouse()+"-"+receiptNumQueryParam;
@@ -186,15 +189,19 @@ public class StgReceiverDAO {
         cr.add(Restrictions.eq("inspStatus","W"));
         cr.add(Restrictions.eq("RStatus","A"));
         cr.add(Restrictions.eq("hostOrganization", stgReceiver.getHostOrganization()));
-        if(StringHelper.isNullorEmpty(stgReceiver.getPartNumber())) {
+        if(StringHelper.isNullorEmpty(stgReceiver.getPartNumber()) && defaultReceiverData.get("dfltKeyValue") == null) {
             cr.add(Restrictions.isNull("partNumber"));
         } else{
-            cr.add(Restrictions.eq("partNumber", stgReceiver.getPartNumber()));
+            String partNumber = StringHelper.isNullorEmpty(stgReceiver.getPartNumber()) ?
+                    defaultReceiverData.get("dfltKeyValue") : stgReceiver.getPartNumber();
+            cr.add(Restrictions.eq("partNumber", partNumber));
         }
-        if(StringHelper.isNullorEmpty(stgReceiver.getPartRevision())) {
+        if(StringHelper.isNullorEmpty(stgReceiver.getPartRevision()) && defaultReceiverData.get("partRev") == null) {
             cr.add(Restrictions.isNull("partRevision"));
         } else{
-            cr.add(Restrictions.eq("partRevision", stgReceiver.getPartRevision()));
+            String partRevision = StringHelper.isNullorEmpty(stgReceiver.getPartRevision()) ?
+                    defaultReceiverData.get("partRev") : stgReceiver.getPartRevision();
+            cr.add(Restrictions.eq("partRevision", partRevision));
         }
         if(StringHelper.isNullorEmpty(stgReceiver.getLocation())) {
             cr.add(Restrictions.isNull("location"));

@@ -1,4 +1,4 @@
-// LINT_TAG C09076B317B9093884C837E079BEFDA9D06D99A85073D037AE8AC8DCF6CB5797
+// LINT_TAG 53E2A5F515C65956789032A658700AA1C179143B07802759A65DF9FB39D3C3BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
 import com.habarisoft.scroogexhtml.converter.DocumentType;
@@ -125,6 +126,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -404,9 +406,11 @@ public class TrainingManagementService {
         }
 
         validation = ValidationType.fromString(tmSetup.getWorkCenterValidate());
-        resultPair = validationService.validateWorkCenter(req.getWorkCenter(), req.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("workCenter", validation.getText(), null));
+        if(!(ValidationType.Lookup.equals(validation) && isNullorEmpty(req.getWorkCenter()))) {
+            resultPair = validationService.validateWorkCenter(req.getWorkCenter(), req.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("workCenter", validation.getText(), null));
+            }
         }
 
         validation = ValidationType.fromString(tmSetup.getLocationValidate());
@@ -780,6 +784,15 @@ public class TrainingManagementService {
                     response.setMessage("THE_CLASS_CANNOT_BE_CLOSED");
                     return response;
                 }
+            boolean isDateCompletedUpdated = false;
+            if (!isNull(tmClassScheduleDTO.getDateCompleted())) {
+                if (!isNull(tmTrainingClassOld.getDateCompleted())) {
+                    SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+                    isDateCompletedUpdated = !sdf.format(tmTrainingClassOld.getDateCompleted()).equals(sdf.format(tmClassScheduleDTO.getDateCompleted()));
+                } else {
+                    isDateCompletedUpdated = true;
+                }
+            }
             TmTrainingClass  tmTrainingClass = new TmTrainingClass();
             PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
             tmTrainingClass.setWhoModified(userInfo.getLoginId());
@@ -808,6 +821,18 @@ public class TrainingManagementService {
             }
             trainingManagementDAO.updateSaveTrainingClass(tmTrainingClass, req.isIsNew());
             PropertyHelper.copyProperties(tmTrainingClass, tmClassScheduleDTO, getNullPropertyNames(tmTrainingClass));
+
+            // For saving test data when date completed is updated
+            if (isDateCompletedUpdated) {
+                List<TmSchedulingDTO> tmSchedulingDTOList = tmClassScheduleDTO.getTmSchedulingDTO();
+                if(!isNull(tmSchedulingDTOList) && tmSchedulingDTOList.size() > 0) {
+                    for(TmSchedulingDTO result: tmSchedulingDTOList) {
+                        TmClassSchedule  tmClassSchedule = new TmClassSchedule();
+                        PropertyHelper.copyProperties(result, tmClassSchedule, getNullPropertyNames(result));
+                        saveOrUpdateGSkillsToEmpTestFromClassSchedule(req, result, tmClassScheduleDTO, tmClassSchedule);
+                    }
+                }
+            }
         }else{
         //Save Scheduling Data
             List<TmSchedulingDTO> tmSchedulingDTOList = new ArrayList();
@@ -900,6 +925,7 @@ public class TrainingManagementService {
                                   "training which is scheduled to begin on <Planned Start Date>.";
 
                           toIds.add(tmClassSchedule.getPersonnelId());
+                          templateFieldsDTO.setPersonnelId(tmClassSchedule.getPersonnelId());
                           templateFieldsDTO.setPersonnelFirstName(result.getFirstname());
                           templateFieldsDTO.setPersonnelLastName(result.getLastname());
                           templateFieldsDTO.setCourseDesc(tmClassScheduleDTO.getCourseDesc());
@@ -912,48 +938,9 @@ public class TrainingManagementService {
                 else if(req.getIsDeleting()){
                     trainingManagementDAO.deleteTmClassSchedule(tmClassSchedule);
                 }
-                TmPersonnel personnel = null;
-                List<TmPersonnel> personnelList = trainingManagementDAO.getTmPersonnelByPersonnelId(result.getPersonnelId());
-                if(personnelList != null && personnelList.size() > 0) {
 
-                    //As per requirement there should not be same personnel id for multiple login id.
-                    //But in database we found that there exist multiple record with same personnel id and different login id
-                    //That's why we are applying this filter.
-                    //If we found nothing then we are taking first one.
-                    personnel = personnelList.stream()
-                            .filter(item -> item.getPersonnelId().equals(result.getPersonnelId())
-                                    && ((item.getLoginid() == null && result.getLoginid() == null)
-                                    || (item.getLoginid() != null && item.getLoginid().equals(result.getLoginid()))))
-                            .findFirst()
-                            .orElse(null);
-
-                    if(personnel == null) {
-                        personnel = personnelList.get(0); //PersonnelId should be unique
-                    }
-                }
-                GSkillsToEmpTest gSkillsToEmpTest = null;
-                if(personnel != null) {
-                    gSkillsToEmpTest = inspSkillLevelDAO.getSkillToTestResult(personnel.getPisn(), tmClassScheduleDTO.getSkillLevel(),
-                        tmClassSchedule.getClassScheduleSn(), tmClassScheduleDTO.getBusinessUnit());
-                }
-
-                if(req.getIsDeleting() == null || !req.getIsDeleting()) {
-                    if(gSkillsToEmpTest == null) {
-                        gSkillsToEmpTest = new GSkillsToEmpTest();
-                        gSkillsToEmpTest.setTestConsumed("F");
-                    }
-                    PropertyHelper.copyProperties(tmClassSchedule, gSkillsToEmpTest);
-                    if(personnel != null) {
-                    setValuesInSkillToEmpTest(gSkillsToEmpTest, tmClassScheduleDTO, personnel.getPisn());
-                    }
-                    if("F".equals(gSkillsToEmpTest.getTestConsumed()) && tmClassScheduleDTO.getDateCompleted() != null) {
-                        trainingManagementDAO.saveUpdateObject(gSkillsToEmpTest);
-                    }
-                } else if(req.getIsDeleting() && gSkillsToEmpTest != null && "F".equals(gSkillsToEmpTest.getTestConsumed())
-                        && tmClassScheduleDTO.getDateCompleted() != null) {
-                    trainingManagementDAO.deleteObject(gSkillsToEmpTest);
-                }
-
+                // For updating test data
+                saveOrUpdateGSkillsToEmpTestFromClassSchedule(req, result, tmClassScheduleDTO, tmClassSchedule);
             }
         }
 
@@ -961,6 +948,53 @@ public class TrainingManagementService {
         PropertyHelper.copyProperties(tmClassScheduleDTO, request, getNullPropertyNames(tmClassScheduleDTO));
         response = getTmClassSchedulingList(request);
         return response;
+    }
+
+    private void saveOrUpdateGSkillsToEmpTestFromClassSchedule(SaveClassSchedulingRequestDTO req,
+                                                               TmSchedulingDTO tmSchedulingDTO,
+                                                               TmClassScheduleDTO tmClassScheduleDTO,
+                                                               TmClassSchedule  tmClassSchedule) throws Exception{
+        TmPersonnel personnel = null;
+        List<TmPersonnel> personnelList = trainingManagementDAO.getTmPersonnelByPersonnelId(tmSchedulingDTO.getPersonnelId());
+        if(personnelList != null && personnelList.size() > 0) {
+
+            //As per requirement there should not be same personnel id for multiple login id.
+            //But in database we found that there exist multiple record with same personnel id and different login id
+            //That's why we are applying this filter.
+            //If we found nothing then we are taking first one.
+            personnel = personnelList.stream()
+                    .filter(item -> item.getPersonnelId().equals(tmSchedulingDTO.getPersonnelId())
+                            && ((item.getLoginid() == null && tmSchedulingDTO.getLoginid() == null)
+                            || (item.getLoginid() != null && item.getLoginid().equals(tmSchedulingDTO.getLoginid()))))
+                    .findFirst()
+                    .orElse(null);
+
+            if(personnel == null) {
+                personnel = personnelList.get(0); //PersonnelId should be unique
+            }
+        }
+        GSkillsToEmpTest gSkillsToEmpTest = null;
+        if(personnel != null) {
+            gSkillsToEmpTest = inspSkillLevelDAO.getSkillToTestResult(personnel.getPisn(), tmClassScheduleDTO.getSkillLevel(),
+                    tmClassSchedule.getClassScheduleSn(), tmClassScheduleDTO.getBusinessUnit());
+        }
+
+        if(req.getIsDeleting() == null || !req.getIsDeleting()) {
+            if(gSkillsToEmpTest == null) {
+                gSkillsToEmpTest = new GSkillsToEmpTest();
+                gSkillsToEmpTest.setTestConsumed("F");
+            }
+            PropertyHelper.copyProperties(tmClassSchedule, gSkillsToEmpTest);
+            if(personnel != null) {
+                setValuesInSkillToEmpTest(gSkillsToEmpTest, tmClassScheduleDTO, personnel.getPisn());
+            }
+            if("F".equals(gSkillsToEmpTest.getTestConsumed()) && tmClassScheduleDTO.getDateCompleted() != null) {
+                trainingManagementDAO.saveUpdateObject(gSkillsToEmpTest);
+            }
+        } else if(req.getIsDeleting() && gSkillsToEmpTest != null && "F".equals(gSkillsToEmpTest.getTestConsumed())
+                && tmClassScheduleDTO.getDateCompleted() != null) {
+            trainingManagementDAO.deleteObject(gSkillsToEmpTest);
+        }
     }
 
     private void setValuesInSkillToEmpTest(GSkillsToEmpTest gSkillsToEmpTest, TmClassScheduleDTO tmClassScheduleDTO, long pisn) {
@@ -1399,15 +1433,39 @@ public class TrainingManagementService {
         return response;
     }
 
+    private String checkValidationParametersForCourseTemplate(TmCourseTemplates courseTemplate, String businessUnit) throws JsonProcessingException {
+        TmSetup tmSetup = trainingManagementDAO.getTmSetup(businessUnit);
+        Map<String, String> fails = new HashMap<>();
+        if("V".equals(tmSetup.getTrainingMethodValidate()) && isNullorEmpty(courseTemplate.getTrainingMethod())) {
+            fails.put("trainingMethod", "V");
+        }
+        if("V".equals(tmSetup.getRoomSetupValidate()) && isNullorEmpty(courseTemplate.getRoomSetup())) {
+            fails.put("roomSetup", "V");
+        }
+        if("V".equals(tmSetup.getSurveyFreqValidate()) && isNullorEmpty(courseTemplate.getSurveyFreq())) {
+            fails.put("surveyFreq", "V");
+        }
+        return fails.size() > 0 ? new ObjectMapper().writeValueAsString(fails).trim(): null;
+    }
+
     public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(TmCourseTemplateSaveUpdateRequestDTO request) throws Exception {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
-
+        if(isNullorEmpty(request.getTmCourseTemplate().getCourseId())){
+            response.setMessage("ENTER_VALID_COURSE_ID");
+            return response;
+        }
         TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), request.getBusinessUnit());
         if(tmCourseTemplate != null && !(request.getTmCourseTemplate().getTmCourseTemplatesPk() > 0)){
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
-        
+
+        boolean rstatusChanged = false;
+
+        if(tmCourseTemplate != null) {
+            rstatusChanged = !tmCourseTemplate.getRStatus().equals(request.getTmCourseTemplate().getRStatus());
+        }
+
         tmCourseTemplate = request.getTmCourseTemplate();
         tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
         tmCourseTemplate.setWhoModified(userInfo.getLoginId());
@@ -1417,6 +1475,14 @@ public class TrainingManagementService {
 
         if(skillLevel == null) {
             throw new Exception("THE_SKILL_LEVEL_ENTERED_IS_NOT_VALID");
+        }
+        if(!rstatusChanged) { // when deleting a record, not checking validation
+            String tmSetupValidationMsg = checkValidationParametersForCourseTemplate(tmCourseTemplate, request.getBusinessUnit());
+            if(!isNullorEmpty(tmSetupValidationMsg)) {
+                response.setMessage(tmSetupValidationMsg);
+                response.setTmSetupValidationFailed(true);
+                return response;
+            }
         }
 
         if (!isNull(request.isMemoTextEdited()) && request.isMemoTextEdited()) {
@@ -1497,9 +1563,33 @@ public class TrainingManagementService {
         }
         
         List<TmPersonnel> personnelList = tmPersonnelDAO.checkIfRecordsWithLoginidExist(tmPersonnelDTO.getLoginid());
-        if(personnelList != null && personnelList.size() > 0 && (request.isIsNew() || isNull(personnel) || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
-            response.setMessage("DUPLICATE_LOGIN_ID_EXIST");
+        if(personnelList != null && personnelList.size() > 0 && (request.isIsNew() || isNull(personnel) || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk()) && (request.isDeleteLoginIdRecords() == null)) {
+            response.setMessage("WARN_LOGIN_ID_PERSONNEL_MASTER");
             return response;
+        } else if(personnelList != null && personnelList.size() > 0 && request.isDeleteLoginIdRecords()!= null && request.isDeleteLoginIdRecords()){
+            TmPersonnelBum tmPersonnelBum = null;
+            List<TmPersonnelBumAudit> tmPersonnelBumAudit = new ArrayList<>();
+            List<TmPersonnelBumJob> tmPersonnelBumJob = new ArrayList<>();
+            for (TmPersonnel tmPersonnel : personnelList) {
+                tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit());
+                if (tmPersonnelBum != null) {
+                    trainingManagementDAO.deleteObject(tmPersonnelBum);
+                }
+                tmPersonnelBumAudit = trainingManagementDAO.getTmPersonalBumAudit(tmPersonnel.getPisn(), request.getBusinessUnit());
+                if (tmPersonnelBumAudit != null && tmPersonnelBumAudit.size() > 0) {
+                    trainingManagementDAO.deleteObjects(tmPersonnelBumAudit);
+                }
+
+                tmPersonnelBumJob = trainingManagementDAO.getTmPersonnelBumJobList(tmPersonnel.getPisn(), request.getBusinessUnit());
+                if (tmPersonnelBumJob != null && tmPersonnelBumJob.size() > 0) {
+                    trainingManagementDAO.deleteObjects(tmPersonnelBumJob);
+                }
+            }
+            trainingManagementDAO.deleteObjects(personnelList);
+            List<TmPersonnelAudit> tmPersonnelAuditList = tmPersonnelDAO.checkIfRecordsWithLoginidExistInAudit(tmPersonnelDTO.getLoginid());
+            if (tmPersonnelAuditList != null && tmPersonnelAuditList.size() > 0) {
+                trainingManagementDAO.deleteObjects(tmPersonnelAuditList);
+            }
         }
         
         if(!isNull(tmPersonnelDTO)){
@@ -1558,6 +1648,13 @@ public class TrainingManagementService {
         BeanUtils.copyProperties(tmPersonnel , tmPersonnelAudit);
         tmPersonnelAudit.setTmPersonnelAuditPk(0);
         trainingManagementDAO.saveUpdateObject(tmPersonnelAudit);
+        if (request.isDeleteLoginIdRecords() != null && request.isDeleteLoginIdRecords()) {
+            AcIds acIdsToUpdate = accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid());
+            acIdsToUpdate.setPersonnelId(tmPersonnel.getPersonnelId());
+            acIdsToUpdate.setRevision(acIdsToUpdate.getRevision() + 1);
+            accessControlDAO.saveOrUpdateLoginId(acIdsToUpdate, false);
+        }
+
 
         
         TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit());

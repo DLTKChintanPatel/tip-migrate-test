@@ -1,8 +1,6 @@
 // LINT_TAG 82E55347C51E0DFE698C90400FC61D3343819281801E1D054E360D721C00871B
 package com.tiptech.tipqadatamodel.dao;
 
-import com.chilkatsoft.CkGlobal;
-import com.chilkatsoft.CkPrng;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -17,7 +15,7 @@ import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
+import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -27,7 +25,7 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -177,15 +175,10 @@ public class UserDAO extends BaseDAO {
     }
 
     public String getPasswordSalt() {
-        CkGlobal ckGlobal = new CkGlobal();
-        boolean success = ckGlobal.UnlockBundle(TipUtils.CHILKAT_UNLOCKBUNDLE_CODE);
-        if (success != true) {
-            logger.error("Installation looks corrupt. The error text is :" + ckGlobal.lastErrorText());
-            System.exit(-1);
-        }
-
-        CkPrng ckPrng = new CkPrng();
-        return ckPrng.genRandom(32, "hex");
+        SecureRandom random = new SecureRandom();
+        byte[] salt = new byte[32];
+        random.nextBytes(salt);
+        return Base64.encodeBase64URLSafeString(salt);
     }
     
     public List<AcIdsPwAndSaltDTO> getOldPasswords(String loginId, int maxNumPasswords){

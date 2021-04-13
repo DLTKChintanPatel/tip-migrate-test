@@ -1,4 +1,4 @@
-// LINT_TAG 833E63DD5D65217A0CE6053FCFF240CD8F1E28848AEDDAAB9C9310D7D1E3B3F7
+// LINT_TAG D68563E789EFE0D4D17B05F8DA00D2BA7000745CF9438F0F5B249A4ED962B930
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,8 +64,8 @@ public class WorkOrderOperationsResponseDTO {
     private BigDecimal qtyMfg;
     private long GWorkOrderOperStepsPk;
     private long opcodeRevision;
-    private long planNumber;
-    private long planRevision;
+    private Long planNumber;
+    private Long planRevision;
     private String operationDesc;
     private BigDecimal workOrderQty;
     private BigDecimal ipCompletedQty;
@@ -87,6 +87,10 @@ public class WorkOrderOperationsResponseDTO {
     private String allowGroupOpCompletion;
     private BigDecimal availableQuantity;
     private boolean associatedToGroup;
+    private Long alternateGrp;
+    private String commonOperation;
+    private String cloneAssociatedSpecInst;
+    private long changeEventNum;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -151,6 +155,8 @@ public class WorkOrderOperationsResponseDTO {
         this.allowProcessPreReleaseTcm = (String) element[55];
         this.minStepSn = ( element[56] != null ) ? ( (BigDecimal) element[56] ).longValue() : 0;
         this.allowGroupOpCompletion = (String) element[57];
+        this.alternateGrp = (element[58] != null) ? ( (BigDecimal) element[58]).longValue() : null;
+        this.changeEventNum = ( element[59] != null ) ? ( (BigDecimal) element[59] ).longValue() : 0;
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -601,20 +607,20 @@ public class WorkOrderOperationsResponseDTO {
         this.minToolsRequired = minToolsRequired;
     }
 
-    public long getPlanNumber() {
-        return planNumber;
+    public Long getPlanNumber() {
+        return planNumber == null ? 0L : planNumber;
     }
 
-    public void setPlanNumber(long planNumber) {
-        this.planNumber = planNumber;
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = (planNumber == null ? 0L : planNumber);
     }
 
-    public long getPlanRevision() {
-        return planRevision;
+    public Long getPlanRevision() {
+        return planRevision == null ? 0L : planRevision;
     }
 
-    public void setPlanRevision(long planRevision) {
-        this.planRevision = planRevision;
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision == null ? 0L : planRevision);
     }
 
     public String getPlanApprovalStatus() {
@@ -658,4 +664,35 @@ public class WorkOrderOperationsResponseDTO {
         this.associatedToGroup = associatedToGroup;
     }
 
+    public Long getAlternateGrp() {
+        return alternateGrp;
+    }
+
+    public void setAlternateGrp(Long alternateGrp) {
+        this.alternateGrp = alternateGrp;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+
+    public String getCloneAssociatedSpecInst() {
+        return cloneAssociatedSpecInst;
+    }
+
+    public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
+        this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
+
+    public long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(long changeEventNum) {
+        this.changeEventNum = changeEventNum;
+    }
 }

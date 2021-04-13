@@ -8,6 +8,8 @@
        desc: Add column LAST_APQ_MOTD_SN field in G_MOTD_LAST_READ table
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

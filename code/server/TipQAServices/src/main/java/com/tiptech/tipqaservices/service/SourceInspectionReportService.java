@@ -133,7 +133,7 @@ public class SourceInspectionReportService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, riRecord.getRisn()+"_"+"SI Process Report.pdf");
+        reportService.exportToPdf(jasperPrint, response, riRecord.getRisn()+"_"+"SI_Proces_Report.pdf");
         return response;
     }
    

@@ -1,4 +1,4 @@
-// LINT_TAG DE955B667C0031F9C27F5A01C063F0C70FFA3ADF38AAEE15AC41B100DBE4DE5C
+// LINT_TAG F1D83633F3B793F679C2E9A551ADF5BD9C746E20AA05D40D598FDFC09186A080
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -545,8 +545,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                 "Started Agent EscalationForTm.",
                 logs);
-        if((tmSetup.getEscNotify() == null || tmSetup.getEscNotify() == 0)
-                && (tmSetup.getEscOverdue() == null || tmSetup.getEscOverdue() == 0)) {
+        if(tmSetup == null || ((tmSetup.getEscNotify() == null || tmSetup.getEscNotify() == 0)
+                && (tmSetup.getEscOverdue() == null || tmSetup.getEscOverdue() == 0))) {
             agentLog.addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Completed Agent EscalationForTm.",
@@ -1458,7 +1458,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (caTaskPlanList != null && caTaskPlanList.size() > 0) {
             for (CaTaskPlan record : caTaskPlanList) {
                 Correct caRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
-                if ("VD".equals(caRecord.getCaStatus()) || "CLS".equals(caRecord.getCaStatus())) {
+                if ("VD".equals(caRecord.getCaStatus()) || "NEW".equals(caRecord.getCaStatus()) || "WCA".equals(caRecord.getCaStatus()) || "WA".equals(caRecord.getCaStatus()) || "CLS".equals(caRecord.getCaStatus())) {
                     continue;
                 }
                 CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(),
@@ -2440,8 +2440,13 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         SupplierLetterDistributionRequestDTO supplierLetterDistributionRequestDTO = new SupplierLetterDistributionRequestDTO();
         try {
-            supplierLetterDistributionRequestDTO.setMonth(srLetterDistribution.getMonth());
-            supplierLetterDistributionRequestDTO.setYear(srLetterDistribution.getYear());
+
+            Date now = dateUtils.getCurrentDBDate();
+            int month = DateUtils.getMonthFromDate(now);
+            int year = DateUtils.getYearFromDate(now);
+            supplierLetterDistributionRequestDTO.setMonth(String.valueOf(month));
+            supplierLetterDistributionRequestDTO.setYear(String.valueOf(year));
+
             supplierLetterDistributionRequestDTO.setLimitRating(srLetterDistribution.getLimitRating());
             supplierLetterDistributionRequestDTO.setIncludeMonth(srLetterDistribution.getIncludeMonth());
             supplierLetterDistributionRequestDTO.setUseSupplier(srLetterDistribution.getUseSupplier());

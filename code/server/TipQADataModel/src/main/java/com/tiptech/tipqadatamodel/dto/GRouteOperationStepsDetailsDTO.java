@@ -1,9 +1,9 @@
-// LINT_TAG 15FAADE77C3665BC0F6D3FDF616A36E04EE87EEE43C85D3E2A6C93F47F30383D
+// LINT_TAG 6E0FEFE00CDF9F6346C8D416BEB8D94998C27F9441BF6C231C8E043F5E0F4966
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 
-public class GRouteOperationStepsDetailsDTO {
+public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperationStepsDetailsDTO> {
 
     private Long stepOrder;
     private String stepOrderDesc;
@@ -29,6 +29,12 @@ public class GRouteOperationStepsDetailsDTO {
     private String priorityOverrideType;
     private String mrpRouteRev;
     private String alternate;
+    private Long alternateGrp;
+
+    // Non DB Field. Will be used for report preparation.
+    private String isWas;
+    private boolean deleted;
+    private String preventIfPriorIncomplete;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -65,6 +71,8 @@ public class GRouteOperationStepsDetailsDTO {
         this.priorityOverrideType = (String) element[i++];
         this.mrpRouteRev = (String) element[i++];
         this.alternate = (String) element[i++];
+        this.preventIfPriorIncomplete = (String) element[i++];
+        this.alternateGrp = element[i] == null ? null : ((Number) element[i]).longValue();
     }
 
     public Long getStepOrder() {
@@ -258,5 +266,47 @@ public class GRouteOperationStepsDetailsDTO {
     public void setAlternate(String alternate) {
         this.alternate = alternate;
     }
-    
+
+    public String getIsWas() {
+        return isWas;
+    }
+
+    public void setIsWas(String isWas) {
+        this.isWas = isWas;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
+    public String getPreventIfPriorIncomplete() {
+        return preventIfPriorIncomplete;
+    }
+
+    public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
+        this.preventIfPriorIncomplete = preventIfPriorIncomplete;
+    }
+
+    public Long getAlternateGrp() {
+        return alternateGrp;
+    }
+
+    public void setAlternateGrp(Long alternateGrp) {
+        this.alternateGrp = alternateGrp;
+    }
+
+    public int compareTo(GRouteOperationStepsDetailsDTO comparingObject) {
+        if(((comparingObject.getStepOrder().equals(this.getStepOrder())) && comparingObject.getStepOrderSub() > this.getStepOrderSub()) ||
+                comparingObject.getStepOrder() > this.getStepOrder()) {
+            return -1;
+        }
+        if((comparingObject.getStepOrder().equals(this.getStepOrder()))  && (comparingObject.getStepOrderSub().equals(this.getStepOrderSub()))){
+            return 0;
+        }
+        return 1;
+    }
 }

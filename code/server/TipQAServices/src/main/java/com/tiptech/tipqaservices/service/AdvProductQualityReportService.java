@@ -1,4 +1,4 @@
-// LINT_TAG 18AB9B995B0B2E6E8F52A577CDA182C1561BC629AC1D076289138737479559A1
+// LINT_TAG 5CFAC825A7C85EB809D96458DF987B6CA0D63A91326B384828706B3D371ABE3D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -211,7 +211,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         if(!apqsnList.isEmpty()){
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
             apqDataList = advProductQualityDAO.getApqList(null, null, null,
-                    businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, apqsnList);
+                    businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, apqsnList, false);
         }
 
         /* Convert List to JRBeanCollectionDataSource */
@@ -227,7 +227,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "APQ Process Report For All APQ.pdf");
+        reportService.exportToPdf(jasperPrint, response, "APQ_Process_Report_For_All_APQ.pdf");
 
         return response;
     }

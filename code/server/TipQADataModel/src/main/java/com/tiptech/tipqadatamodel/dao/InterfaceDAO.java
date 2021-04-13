@@ -1,4 +1,4 @@
-// LINT_TAG CFD2FFCAF58939EAC93C545591CBE7D466737F532F230AFFC2B2E9CFF356A696
+// LINT_TAG C9CBCDE0D0225733FE090D4EAEC0A9DDE0AD1FA2FDA96BD4FE582242268AF004
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -103,7 +102,16 @@ public class InterfaceDAO {
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select B.BUSINESS_UNIT, P.* ");
+		sql.append("select B.BUSINESS_UNIT, ");
+		sql.append("P.PROFILE_NAME, ");
+        sql.append("P.MRP_TYPE, ");
+        sql.append("P.MRP_VERSION, ");
+        sql.append("P.INTERFACE_DB_TYPE, ");
+        sql.append("P.DB_CONN_URL, ");
+        sql.append("P.SCHEMA_NAME, ");
+        sql.append("P.SCHEMA_PASSWORD, ");
+        sql.append("P.REVISED_BY, ");
+        sql.append("P.DATE_REVISED ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.PROFILE_NAME = :profileName");
@@ -120,7 +128,16 @@ public class InterfaceDAO {
 
     public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_VERSION mrpVersion) {
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select B.BUSINESS_UNIT, P.* ");
+        sql.append("select B.BUSINESS_UNIT, ");
+        sql.append("P.PROFILE_NAME, ");
+        sql.append("P.MRP_TYPE, ");
+        sql.append("P.MRP_VERSION, ");
+        sql.append("P.INTERFACE_DB_TYPE, ");
+        sql.append("P.DB_CONN_URL, ");
+        sql.append("P.SCHEMA_NAME, ");
+        sql.append("P.SCHEMA_PASSWORD, ");
+        sql.append("P.REVISED_BY, ");
+        sql.append("P.DATE_REVISED ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -150,7 +167,16 @@ public class InterfaceDAO {
 
     public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, String mrpVersion) {
         StringBuilder sql = new StringBuilder();
-        sql.append("select B.BUSINESS_UNIT, P.* ");
+        sql.append("select B.BUSINESS_UNIT, ");
+        sql.append("P.PROFILE_NAME, ");
+        sql.append("P.MRP_TYPE, ");
+        sql.append("P.MRP_VERSION, ");
+        sql.append("P.INTERFACE_DB_TYPE, ");
+        sql.append("P.DB_CONN_URL, ");
+        sql.append("P.SCHEMA_NAME, ");
+        sql.append("P.SCHEMA_PASSWORD, ");
+        sql.append("P.REVISED_BY, ");
+        sql.append("P.DATE_REVISED ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
         sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
         sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -182,7 +208,16 @@ public class InterfaceDAO {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select B.BUSINESS_UNIT, P.* ");
+        sql.append("select B.BUSINESS_UNIT, ");
+        sql.append("P.PROFILE_NAME, ");
+        sql.append("P.MRP_TYPE, ");
+        sql.append("P.MRP_VERSION, ");
+        sql.append("P.INTERFACE_DB_TYPE, ");
+        sql.append("P.DB_CONN_URL, ");
+        sql.append("P.SCHEMA_NAME, ");
+        sql.append("P.SCHEMA_PASSWORD, ");
+        sql.append("P.REVISED_BY, ");
+        sql.append("P.DATE_REVISED ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -226,17 +261,36 @@ public class InterfaceDAO {
 //    }
     
     public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
+        return getInterfaceProfilesByMrpAndBU(mrpType, null);
+    }
+
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits) {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select PB.BUSINESS_UNIT, P.* ");
-		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
-		sql.append("  and P.MRP_TYPE = :mrpType");
+        sql.append("select PB.BUSINESS_UNIT, ");
+        sql.append("P.PROFILE_NAME, ");
+        sql.append("P.MRP_TYPE, ");
+        sql.append("P.MRP_VERSION, ");
+        sql.append("P.INTERFACE_DB_TYPE, ");
+        sql.append("P.DB_CONN_URL, ");
+        sql.append("P.SCHEMA_NAME, ");
+        sql.append("P.SCHEMA_PASSWORD, ");
+        sql.append("P.REVISED_BY, ");
+        sql.append("P.DATE_REVISED ");
+        sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+        sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+        sql.append("  and P.MRP_TYPE = :mrpType");
+        if(businessUnits != null && !businessUnits.isEmpty()) {
+            sql.append("  and PB.BUSINESS_UNIT IN :businessUnits");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
+        if(businessUnits != null && !businessUnits.isEmpty()) {
+            query.setParameter("businessUnits", businessUnits);
+        }
 
         List<Object[]> profiles = query.list();
         for (Object[] queryResult : profiles) {
@@ -251,7 +305,16 @@ public class InterfaceDAO {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select PB.BUSINESS_UNIT, P.* ");
+        sql.append("select PB.BUSINESS_UNIT, ");
+        sql.append("P.PROFILE_NAME, ");
+        sql.append("P.MRP_TYPE, ");
+        sql.append("P.MRP_VERSION, ");
+        sql.append("P.INTERFACE_DB_TYPE, ");
+        sql.append("P.DB_CONN_URL, ");
+        sql.append("P.SCHEMA_NAME, ");
+        sql.append("P.SCHEMA_PASSWORD, ");
+        sql.append("P.REVISED_BY, ");
+        sql.append("P.DATE_REVISED ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
 		sql.append("  and P.MRP_TYPE IN (:mrpTypes)");
@@ -364,7 +427,23 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
+		sql.append("select AGENT_STATUS_PK, ");
+        sql.append("AGENT_SERVERS_PK, ");
+        sql.append("AGENT_SERVER, ");
+        sql.append("AGENT_PK, ");
+        sql.append("BUSINESS_UNIT, ");
+        sql.append("SERVICE_TYPE, ");
+        sql.append("INTERFACE_TYPE, ");
+        sql.append("AGENT_TYPE, ");
+        sql.append("AGENT_STATUS, ");
+        sql.append("NEXT_START_TIME, ");
+        sql.append("LAST_RUN_TIME, ");
+        sql.append("INTERFACE_OPTIONS_PK, ");
+        sql.append("INTERFACE_OPTIONS, ");
+        sql.append("AGENT_OPTIONS_PK, ");
+        sql.append("AGENT_OPTIONS, ");
+        sql.append("REVISED_BY, ");
+        sql.append("DATE_REVISED ");
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("  and SERVICE_TYPE = :serviceType ");
@@ -395,7 +474,23 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
+        sql.append("select AGENT_STATUS_PK, ");
+        sql.append("AGENT_SERVERS_PK, ");
+        sql.append("AGENT_SERVER, ");
+        sql.append("AGENT_PK, ");
+        sql.append("BUSINESS_UNIT, ");
+        sql.append("SERVICE_TYPE, ");
+        sql.append("INTERFACE_TYPE, ");
+        sql.append("AGENT_TYPE, ");
+        sql.append("AGENT_STATUS, ");
+        sql.append("NEXT_START_TIME, ");
+        sql.append("LAST_RUN_TIME, ");
+        sql.append("INTERFACE_OPTIONS_PK, ");
+        sql.append("INTERFACE_OPTIONS, ");
+        sql.append("AGENT_OPTIONS_PK, ");
+        sql.append("AGENT_OPTIONS, ");
+        sql.append("REVISED_BY, ");
+        sql.append("DATE_REVISED ");
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("and AGENT_TYPE = :agentType ");
@@ -461,11 +556,45 @@ public class InterfaceDAO {
 
         StringBuilder sql = new StringBuilder(1024);
         if ( mrpType != null && (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue()) || EnumTypes.MRP_TYPE.REPORTS.getValue().equals(mrpType.getValue()) )) {
-            sql.append("select V.*");
+            sql.append("select V.AGENT_STATUS_PK, ");
+            sql.append("V.AGENT_SERVERS_PK, ");
+            sql.append("V.AGENT_SERVER, ");
+            sql.append("V.AGENT_PK, ");
+            sql.append("V.BUSINESS_UNIT, ");
+            sql.append("V.SERVICE_TYPE, ");
+            sql.append("V.INTERFACE_TYPE, ");
+            sql.append("V.AGENT_TYPE, ");
+            sql.append("V.AGENT_STATUS, ");
+            sql.append("V.NEXT_START_TIME, ");
+            sql.append("V.LAST_RUN_TIME, ");
+            sql.append("V.INTERFACE_OPTIONS_PK, ");
+            sql.append("V.INTERFACE_OPTIONS, ");
+            sql.append("V.AGENT_OPTIONS_PK, ");
+            sql.append("V.AGENT_OPTIONS, ");
+            sql.append("V.REVISED_BY, ");
+            sql.append("V.DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" WHERE AGENT_SERVER = :agentServer ");
         } else if ( mrpType == null){
-            sql.append("select V.*, P.MRP_VERSION, P.DATE_REVISED MRP_DATE_REVISED ");
+            sql.append("select V.AGENT_STATUS_PK, ");
+            sql.append("V.AGENT_SERVERS_PK, ");
+            sql.append("V.AGENT_SERVER, ");
+            sql.append("V.AGENT_PK, ");
+            sql.append("V.BUSINESS_UNIT, ");
+            sql.append("V.SERVICE_TYPE, ");
+            sql.append("V.INTERFACE_TYPE, ");
+            sql.append("V.AGENT_TYPE, ");
+            sql.append("V.AGENT_STATUS, ");
+            sql.append("V.NEXT_START_TIME, ");
+            sql.append("V.LAST_RUN_TIME, ");
+            sql.append("V.INTERFACE_OPTIONS_PK, ");
+            sql.append("V.INTERFACE_OPTIONS, ");
+            sql.append("V.AGENT_OPTIONS_PK, ");
+            sql.append("V.AGENT_OPTIONS, ");
+            sql.append("V.REVISED_BY, ");
+            sql.append("V.DATE_REVISED, ");
+            sql.append("P.MRP_VERSION, ");
+            sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" LEFT JOIN G_INTERFACE_PROFILE P");
             sql.append(" ON V.SERVICE_TYPE = P.MRP_TYPE");
@@ -475,7 +604,25 @@ public class InterfaceDAO {
             sql.append(" where AGENT_SERVER = :agentServer");
             sql.append(" ");
         } else {
-            sql.append("select V.*, P.MRP_VERSION, P.DATE_REVISED MRP_DATE_REVISED ");
+            sql.append("select V.AGENT_STATUS_PK, ");
+            sql.append("V.AGENT_SERVERS_PK, ");
+            sql.append("V.AGENT_SERVER, ");
+            sql.append("V.AGENT_PK, ");
+            sql.append("V.BUSINESS_UNIT, ");
+            sql.append("V.SERVICE_TYPE, ");
+            sql.append("V.INTERFACE_TYPE, ");
+            sql.append("V.AGENT_TYPE, ");
+            sql.append("V.AGENT_STATUS, ");
+            sql.append("V.NEXT_START_TIME, ");
+            sql.append("V.LAST_RUN_TIME, ");
+            sql.append("V.INTERFACE_OPTIONS_PK, ");
+            sql.append("V.INTERFACE_OPTIONS, ");
+            sql.append("V.AGENT_OPTIONS_PK, ");
+            sql.append("V.AGENT_OPTIONS, ");
+            sql.append("V.REVISED_BY, ");
+            sql.append("V.DATE_REVISED, ");
+            sql.append("P.MRP_VERSION, ");
+            sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
             sql.append("where AGENT_SERVER = :agentServer ");
             sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
@@ -533,7 +680,23 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
+        sql.append("select AGENT_STATUS_PK, ");
+        sql.append("AGENT_SERVERS_PK, ");
+        sql.append("AGENT_SERVER, ");
+        sql.append("AGENT_PK, ");
+        sql.append("BUSINESS_UNIT, ");
+        sql.append("SERVICE_TYPE, ");
+        sql.append("INTERFACE_TYPE, ");
+        sql.append("AGENT_TYPE, ");
+        sql.append("AGENT_STATUS, ");
+        sql.append("NEXT_START_TIME, ");
+        sql.append("LAST_RUN_TIME, ");
+        sql.append("INTERFACE_OPTIONS_PK, ");
+        sql.append("INTERFACE_OPTIONS, ");
+        sql.append("AGENT_OPTIONS_PK, ");
+        sql.append("AGENT_OPTIONS, ");
+        sql.append("REVISED_BY, ");
+        sql.append("DATE_REVISED ");
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where AGENT_STATUS_PK = :agentStatusPk ");
 		
@@ -561,14 +724,49 @@ public class InterfaceDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()) || interfaceType.equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
-            sql.append("select V.* ");
+
+            sql.append("select V.AGENT_STATUS_PK, ");
+            sql.append("V.AGENT_SERVERS_PK, ");
+            sql.append("V.AGENT_SERVER, ");
+            sql.append("V.AGENT_PK, ");
+            sql.append("V.BUSINESS_UNIT, ");
+            sql.append("V.SERVICE_TYPE, ");
+            sql.append("V.INTERFACE_TYPE, ");
+            sql.append("V.AGENT_TYPE, ");
+            sql.append("V.AGENT_STATUS, ");
+            sql.append("V.NEXT_START_TIME, ");
+            sql.append("V.LAST_RUN_TIME, ");
+            sql.append("V.INTERFACE_OPTIONS_PK, ");
+            sql.append("V.INTERFACE_OPTIONS, ");
+            sql.append("V.AGENT_OPTIONS_PK, ");
+            sql.append("V.AGENT_OPTIONS, ");
+            sql.append("V.REVISED_BY, ");
+            sql.append("V.DATE_REVISED ");
             sql.append("from G_AGENT_STATUS_V V");
             sql.append("  where V.BUSINESS_UNIT = :businessUnit ");
             sql.append("  and V.SERVICE_TYPE = :serviceType ");
             sql.append("  and V.INTERFACE_TYPE = :interfaceType ");
             sql.append("  and AGENT_TYPE = :agentType ");
         } else {
-            sql.append(" select V.*, P.MRP_VERSION, P.DATE_REVISED MRP_DATE_REVISED ");
+            sql.append("select V.AGENT_STATUS_PK, ");
+            sql.append("V.AGENT_SERVERS_PK, ");
+            sql.append("V.AGENT_SERVER, ");
+            sql.append("V.AGENT_PK, ");
+            sql.append("V.BUSINESS_UNIT, ");
+            sql.append("V.SERVICE_TYPE, ");
+            sql.append("V.INTERFACE_TYPE, ");
+            sql.append("V.AGENT_TYPE, ");
+            sql.append("V.AGENT_STATUS, ");
+            sql.append("V.NEXT_START_TIME, ");
+            sql.append("V.LAST_RUN_TIME, ");
+            sql.append("V.INTERFACE_OPTIONS_PK, ");
+            sql.append("V.INTERFACE_OPTIONS, ");
+            sql.append("V.AGENT_OPTIONS_PK, ");
+            sql.append("V.AGENT_OPTIONS, ");
+            sql.append("V.REVISED_BY, ");
+            sql.append("V.DATE_REVISED, ");
+            sql.append("P.MRP_VERSION, ");
+            sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
             sql.append(" where P.PROFILE_NAME = PB.PROFILE_NAME ");
             sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
@@ -720,13 +918,16 @@ public class InterfaceDAO {
     public long getAgentServerPkByAgentServer(String agentServer) {
         long response = 0L;
         StringBuilder sql = new StringBuilder(200);
-        sql.append(" SELECT * FROM G_AGENT_SERVERS WHERE AGENT_SERVER = ");
+        sql.append(" SELECT AGENT_SERVERS_PK FROM G_AGENT_SERVERS WHERE AGENT_SERVER = ");
         sql.append(" '" + agentServer + "'");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         List<Object[]> queryResult = sqlQuery.list();
         if (queryResult.size() > 0) {
-            response = ((BigDecimal) queryResult.get(0)[0]).longValue();
+            Object agentServerPkObj = queryResult.get(0);
+            if(agentServerPkObj instanceof Number) {
+                response = ((Number)agentServerPkObj).longValue();
+            }
         }
         return response;
     }
@@ -806,7 +1007,24 @@ public class InterfaceDAO {
 
         //If Transaction Type (2) "Send Receiving DELIVER Transactions for Subinventory Locations" is selected, the force Business Unit parameter "Only Send Receiving..." to be checked
 
-        sql.append("select * from G_AGENT_STATUS_V");
+        sql.append("select AGENT_STATUS_PK, ");
+        sql.append("AGENT_SERVERS_PK, ");
+        sql.append("AGENT_SERVER, ");
+        sql.append("AGENT_PK, ");
+        sql.append("BUSINESS_UNIT, ");
+        sql.append("SERVICE_TYPE, ");
+        sql.append("INTERFACE_TYPE, ");
+        sql.append("AGENT_TYPE, ");
+        sql.append("AGENT_STATUS, ");
+        sql.append("NEXT_START_TIME, ");
+        sql.append("LAST_RUN_TIME, ");
+        sql.append("INTERFACE_OPTIONS_PK, ");
+        sql.append("INTERFACE_OPTIONS, ");
+        sql.append("AGENT_OPTIONS_PK, ");
+        sql.append("AGENT_OPTIONS, ");
+        sql.append("REVISED_BY, ");
+        sql.append("DATE_REVISED ");
+        sql.append("from G_AGENT_STATUS_V ");
         sql.append("  where BUSINESS_UNIT = :businessUnit ");
         sql.append("  and SERVICE_TYPE = :serviceType ");
         sql.append("  and INTERFACE_TYPE = :interfaceType ");
@@ -1149,9 +1367,6 @@ public class InterfaceDAO {
                                                             CriteriaBuilder builder, Root<T> root) {
         List<Predicate> predicates = new ArrayList<>();
         String rStatusField = "rStatus";
-        if(agentMaintenanceGridDataQueryDTO.getDomain() == IntSnTransTmp.class) {
-            rStatusField = "RStatus";
-        }
         String businessUnitField = "businessUnit";
         if(agentMaintenanceGridDataQueryDTO.getDomain() == StgPersonnel.class) {
             businessUnitField = "dfltBusinessUnit";

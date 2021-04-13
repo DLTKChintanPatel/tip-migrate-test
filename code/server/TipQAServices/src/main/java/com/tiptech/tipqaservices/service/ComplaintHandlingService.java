@@ -1,4 +1,4 @@
-// LINT_TAG 2C2246182C31FF97F5E5E4375A4AE02DBA75F0C134CFEA9CE3C181051BC730A4
+// LINT_TAG 5221897D29EA7938B4E7D627E834E71BCCCAC424B5EB1879D4AEF00ADC932B27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2821,8 +2821,7 @@ public class ComplaintHandlingService {
         ComplaintHandlingStatus result = currentStatus;
         boolean isStatusFound = false;        
         while (!isStatusFound) {
-            result.getNext();
-            if(currentStatus == result.NEW){
+            if (result == ComplaintHandlingStatus.NEW) {
                 //Skip the status WC since it's not required
                 result = result.getNext();   
             }
@@ -3424,7 +3423,7 @@ public class ComplaintHandlingService {
         boolean isClosed = true;
         List<ChProduct> chLineList = complaintHandlingDAO.getChProducts(chRecord.getChsn(), chRecord.getBusinessUnit());
         for(ChProduct chProdcut: chLineList){
-            if(chProdcut.getCasn() != 0){
+            if(chProdcut.getCasn() != null && chProdcut.getCasn() != 0){
                 Correct caRecord = correctiveActionDAO.getCaRecords(chRecord.getBusinessUnit(), chProdcut.getCasn());
                 if(caRecord.getCaStatus().equals("CLS") || caRecord.getCaStatus().equals("VD")){
                     //Closed
@@ -3710,13 +3709,13 @@ public class ComplaintHandlingService {
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         /*reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp(),
                 req.getReassignComntText(), req.getCcLoginId());*/
+        if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
+            chRecord.setChWhoResp(req.getNewChWhoResp());
+        }
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
-        if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
-            chRecordResp.setChWhoResp(req.getNewChWhoResp());
-            chRecord.setChWhoResp(req.getNewChWhoResp());
-        }
+
         response.setChRecord(chRecordResp);
         
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();

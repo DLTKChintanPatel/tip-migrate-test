@@ -1,4 +1,4 @@
-// LINT_TAG 3A6C74B038A96C73118DAE5A214155DC8C808C2606416842BE7F6146BFEE3263
+// LINT_TAG 8975A0AA8CABF371569C9C1B7C6DF515AD407EF319819EB2F17C1A1013D61401
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,18 @@ public class SFEFindWorkOrderRequestDTO {
     private String alternate;
     private boolean checkAlternate; // if true then will check alternate; if null then check for null alternate
     private String lotCode;
+    private List<String> excludingWorkOrders;
+    private Long projectId;
+    private Long taskId;
+    private String planningGroup;
+    private String warehouse;
+    private String hostOrganization;
+    private List<String> parametersNeedToBeChecked;
+    private String mrpRouteRev;
+    private boolean checkMrpRouteRev;
+    private Long planNumber;
+    private Long planRevision;
+    private String fromScreen;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -278,5 +290,101 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setLotCode(String lotCode) {
         this.lotCode = lotCode;
+    }
+
+    public List<String> getExcludingWorkOrders() {
+        return excludingWorkOrders;
+    }
+
+    public void setExcludingWorkOrders(List<String> excludingWorkOrders) {
+        this.excludingWorkOrders = excludingWorkOrders;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+
+    public List<String> getParametersNeedToBeChecked() {
+        return parametersNeedToBeChecked;
+    }
+
+    public void setParametersNeedToBeChecked(List<String> parametersNeedToBeChecked) {
+        this.parametersNeedToBeChecked = parametersNeedToBeChecked;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public boolean isCheckMrpRouteRev() {
+        return checkMrpRouteRev;
+    }
+
+    public void setCheckMrpRouteRev(boolean checkMrpRouteRev) {
+        this.checkMrpRouteRev = checkMrpRouteRev;
+    }
+
+    public String getFromScreen() {
+        return fromScreen;
+    }
+
+    public void setFromScreen(String fromScreen) {
+        this.fromScreen = fromScreen;
+    }
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
     }
 }

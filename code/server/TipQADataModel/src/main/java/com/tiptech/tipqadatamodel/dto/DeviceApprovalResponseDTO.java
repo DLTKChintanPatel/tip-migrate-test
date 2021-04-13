@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,6 +14,7 @@ public class DeviceApprovalResponseDTO extends BaseDTO {
     private Boolean deviceApproved;
     private Boolean isConfigComplete;
     private Boolean canApprove;
+    private SnUpperLevelDTO snUpperLevel;
     private List<String> results;
 
     public DeviceApprovalResponseDTO() {
@@ -56,5 +59,13 @@ public class DeviceApprovalResponseDTO extends BaseDTO {
 
     public void setResults(List<String> results) {
         this.results = results;
+    }
+
+    public SnUpperLevelDTO getSnUpperLevel() {
+        return snUpperLevel;
+    }
+
+    public void setSnUpperLevel(SnUpperLevelDTO snUpperLevel) {
+        this.snUpperLevel = snUpperLevel;
     }
 }

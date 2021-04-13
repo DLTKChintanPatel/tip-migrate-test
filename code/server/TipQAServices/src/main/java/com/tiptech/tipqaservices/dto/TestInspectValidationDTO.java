@@ -1,3 +1,4 @@
+// LINT_TAG AD85AA894C45E664162A87040E1FC263481E4BBFFA57FB574FCF7C591E60BE5F
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -7,6 +8,8 @@ public class TestInspectValidationDTO extends BaseDTO{
 
     private boolean isSuccessful;
     private boolean createNc;
+    private String failedField;
+    private String validationTypeOfFailure;
     
     public TestInspectValidationDTO() {
         this.isSuccessful = true;
@@ -29,5 +32,21 @@ public class TestInspectValidationDTO extends BaseDTO{
 
     public void setCreateNc(boolean createNc) {
         this.createNc = createNc;
+    }
+
+    public String getFailedField() {
+        return failedField;
+    }
+
+    public void setFailedField(String failedField) {
+        this.failedField = failedField;
+    }
+
+    public String getValidationTypeOfFailure() {
+        return validationTypeOfFailure;
+    }
+
+    public void setValidationTypeOfFailure(String validationTypeOfFailure) {
+        this.validationTypeOfFailure = validationTypeOfFailure;
     }
 }

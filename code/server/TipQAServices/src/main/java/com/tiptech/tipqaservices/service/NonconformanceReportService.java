@@ -1,4 +1,4 @@
-// LINT_TAG 64A9CFC7C27B30645CF3BFE86AC909840871FD4367E6A8042A501440A1984E9D
+// LINT_TAG D10AEF519CD09F9DA0C17B4A539020D111612D524449B7B4697E0453FABE8030
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
@@ -471,14 +472,16 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Process Report For All NC.pdf");
+        reportService.exportToPdf(jasperPrint, response, "NC_Process_Report_For_All_NC.pdf");
 
         return response;
     }
     
-    private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
-        Nonconform ncRecord = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
+        Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
+        Nonconform ncRecord = new Nonconform();
+        BeanUtils.copyProperties(ncRecordFromDb, ncRecord);
         GItemMaster itemMaster = itemDAO.getItemMaster(ncRecord.getNcPn(), buList, session);
         if(!isNull(ncRecord.getAttachGrpAppr())  && (ncRecord.getAttachGrpAppr() > 0)){
             attachmentList.add(ncRecord.getAttachGrpAppr());
@@ -552,9 +555,18 @@ public class NonconformanceReportService {
         // Retrieving multiple associated work order and printing them together to save space
         List<String> multipleWo = nonconformanceDAO.getAssociatedWorkOrders(ncRecord.getNcsn(), ncRecord.getBusinessUnit(),
                 userService.getParentBusinessUnit(ncRecord.getBusinessUnit())).stream().map(x -> x.getWorkOrder()).collect(Collectors.toList());
-        multipleWo.add(ncRecord.getWorkOrder());
+        if (!isNullorEmpty(ncRecord.getWorkOrder())) {
+            multipleWo.add(ncRecord.getWorkOrder());
+        }
         multipleWo = multipleWo.stream().distinct().collect(Collectors.toList());
         ncRecord.setWorkOrder(multipleWo.size() > 0 ? String.join(", ", multipleWo) : null);
+
+        List<String> multipleReceiver = nonconformanceDAO.getNcMultipleAssociatedReceivers(ncRecord.getNcsn(), ncRecord.getBusinessUnit()).stream().map(x -> x.getReceiverNum()).collect(Collectors.toList());;
+        if (!isNullorEmpty(ncRecord.getNcRecNum())) {
+            multipleReceiver.add(ncRecord.getNcRecNum());
+        }
+        multipleReceiver = multipleReceiver.stream().distinct().collect(Collectors.toList());
+        ncRecord.setNcRecNum(multipleReceiver.size() > 0 ? String.join(", ", multipleReceiver) : null);
 
         ncIdentificationData.add(ncRecord);
 
@@ -739,7 +751,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC Process Report.pdf");
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
         
         return response;
     }
@@ -1175,7 +1187,7 @@ public class NonconformanceReportService {
                 if(subAssyInfo.getSerialNumber() == null || subAssyInfo.getSerialNumber().isEmpty()){
                    subAssyInfo.setSerialNumber(null);
                 }
-                if(ncLine.getChildDocNcsn() != null){
+                if(ncLine.getChildDocNcsn() != null && ncLine.getChildDocNcsn() > 0){
                     Nonconform childNc = nonconformanceDAO.getNonconformance(ncLine.getChildDocNcsn(),
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
@@ -1429,7 +1441,7 @@ public class NonconformanceReportService {
                 if(subAssyInfo.getSerialNumber() == null || subAssyInfo.getSerialNumber().isEmpty()){
                    subAssyInfo.setSerialNumber(null);
                 }
-                if(ncLineD.getChildDocNcsn() != null){
+                if(ncLineD.getChildDocNcsn() != null && ncLineD.getChildDocNcsn() > 0){
                     Nonconform childNc = nonconformanceDAO.getNonconformance(ncLineD.getChildDocNcsn(),
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
@@ -1477,6 +1489,7 @@ public class NonconformanceReportService {
     }
     
     private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+        List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
@@ -1496,7 +1509,12 @@ public class NonconformanceReportService {
             String closureLetter = nclineCls.getNcLetter() + Long.toString(nclineCls.getLineNumber());
             letter.setLetter(closureLetter);
             letter.setPhyQuantity(nclineCls.getPhysicalQty());
-            letter.setQuantity(nclineCls.getLineQty());
+             if (nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() && (nclinesCls.size() == nclinesD.size())) {
+                 for (int i = 0; i < nclinesD.size(); i++) {
+                     nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
+                 }
+             }
+             letter.setQuantity(nclineCls.getLineQty());
             letter.setDateRev(nclineCls.getNdate());
             letter.setRevision(nclineCls.getRevision());
             letter.setRevisedBy(nclineCls.getLoginid() + "  "+getLoginIdFullName(nclineCls.getLoginid()));
@@ -1818,9 +1836,9 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "Work Order Specific Router.pdf");
+            reportService.exportToPdf(jasperPrint, response, "Work_Order_Specific_Router.pdf");
         }else{
-            reportService.exportToExcel(jasperPrint, response, "Work Order Specific Router.pdf");
+            reportService.exportToExcel(jasperPrint, response, "Work_Order_Specific_Router.pdf");
         }
         return response;
     }
@@ -2060,7 +2078,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
         
         return response;
     }
@@ -2227,7 +2245,7 @@ public class NonconformanceReportService {
         String dateCreate = df.format(ncRecord.getNcDateCreat());
         ncLabel.setDate(dateCreate);
         
-        ncLabel.setNcQty(ncRecord.getNcQtyNc() != null ? ncRecord.getNcQtyNc().stripTrailingZeros().toString():"0");
+        ncLabel.setNcQty(ncRecord.getNcQtyNc() != null ? ncRecord.getNcQtyNc().stripTrailingZeros().toPlainString():"0");
         ncLabel.setWoNumber(ncRecord.getWorkOrder());
         ncLabel.setPartNumber(ncRecord.getNcPn());
         ncLabel.setRevision(ncRecord.getNcPnRev());
@@ -2250,7 +2268,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC Label.pdf");
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf");
 
         return response;
     }
@@ -2268,7 +2286,7 @@ public class NonconformanceReportService {
         nonconformanceDAO.fillNcToCaRelationDataSource(dataSource, request);
         JRBeanCollectionDataSource ncToCaRelationDataSource = new JRBeanCollectionDataSource(dataSource);
         
-        String reportName = "NC to CA Relation";
+        String reportName = "NC_to_CA_Relation";
         Map parameters = new HashMap();
         parameters.put("reportHeader", reportName);
         
@@ -2364,9 +2382,9 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Nc Listing.pdf");
+            reportService.exportToPdf(jasperPrint, response, "NC_Listing.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "Nc Listing.xls");
+            reportService.exportToExcel(jasperPrint, response, "NC_Listing.xls");
         }
         return response;
     }

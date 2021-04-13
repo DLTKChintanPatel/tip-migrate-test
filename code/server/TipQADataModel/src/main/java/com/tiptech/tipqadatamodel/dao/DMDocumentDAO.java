@@ -1,4 +1,4 @@
-// LINT_TAG ACB78D4BF80DC3D0B70B0D091606F5244489EC9E6316BFC00EF151BA8A271A7
+// LINT_TAG 6F90D9BED5E8BB7F8A80C93B5F2D6CA42056AEDC242BE7F25B1341693A287346
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -366,19 +366,25 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " t.alw_view_superseded_doc, \n" );
         sql.append( " t.alw_view_exp_review_date_doc, \n" );
         sql.append( " r.document_stored_as, \n" );
-        sql.append( " d.is_fill_in_template \n");
+        sql.append( " d.is_fill_in_template, \n");
+        sql.append( " dd.dm_status as latest_dm_status \n");
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
-        sql.append( "inner join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
+        sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
             sql.append( "inner join dm_document_to_keyword k on k.dmsn = d.dmsn and k.business_unit = d.business_unit \n");
         }
+        if (!"T".equals(req.getIsForAttachmentBar())) {
+            sql.append("inner join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
+        } else {
+            sql.append("left join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
+        }
         sql.append( " WHERE d.revision = (SELECT MAX (revision) \n" );
         sql.append( "     FROM dm_document_hist x \n" );
-        sql.append( "     WHERE     x.doc_rev = r.doc_rev \n" );
+        sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
         sql.append( "     AND x.dmsn = d.dmsn \n" );
         sql.append( "     AND x.business_unit = d.business_unit) \n" );
-       sql.append( " AND d.dm_type_code NOT IN \n" );
+        sql.append( " AND d.dm_type_code NOT IN \n" );
         sql.append( " (SELECT dm_type_code \n" );
         sql.append( " FROM g_sec_to_dm_type \n" );
         sql.append( " WHERE     security_group IN \n" );
@@ -390,16 +396,16 @@ public class DMDocumentDAO extends BaseDAO {
 
         // Superseded
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
-            sql.append(" AND (r.doc_superseded = 'F') \n");
+            sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
         } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()) )  {
-            sql.append(" AND (t.alw_view_superseded_doc <> 'P' OR r.doc_superseded = 'F') \n");
+            sql.append(" AND (t.alw_view_superseded_doc <> 'P' OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n");
         } else if (!"T".equals(req.getIsForAttachmentBar())) {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
+            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
         } else {
-            sql.append( " AND (r.doc_superseded = 'F') \n" );
+            sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
         }
 
-        sql.append( " AND r.business_unit IN ( :businessUnitList ) \n" );
+        sql.append( " AND (r.business_unit IN ( :businessUnitList ) OR r.business_unit IS NULL) \n" );
 
         // current version (which may not be released yet) is obsolete
         sql.append( " AND d.dmsn IN \n" );
@@ -414,7 +420,11 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        sql.append( " (business_unit = d.business_unit) AND (revision = d.revision)) \n" );
+        if ("T".equals(req.getIsForAttachmentBar())) {
+            sql.append(" (business_unit = d.business_unit)) \n");
+        } else {
+            sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
+        }
 
         // match bus unit
         sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
@@ -563,16 +573,16 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " OR (d.project IS NULL))) \n" );
 
         if ( StringUtils.isNotEmpty( req.getPartNumber() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " AND d.dmsn IN \n" );
             sql.append( " (SELECT dmsn \n" );
             sql.append( " FROM G_DM_ITEM_MASTER_REL \n" );
             sql.append(" WHERE ");
             sql.append(equalOrLike("PART_NUMBER", req.getPartNumber()));
             sql.append(" \n" );
-            sql.append( " AND business_unit = r.business_unit) \n" );
+            sql.append( " AND business_unit = d.business_unit) \n" );
         }
         if ( StringUtils.isNotEmpty( req.getCustomerNumber() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " AND d.dmsn IN \n" );
             sql.append( " (SELECT DISTINCT DR.DMSN \n" );
             sql.append( " FROM DM_RELEASED DR, \n" );
             sql.append( " G_DM_CUSTOMER_REL  DCL, \n" );
@@ -595,22 +605,22 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
         }
         if ( StringUtils.isNotEmpty( req.getSupplier() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " AND d.dmsn IN \n" );
             sql.append( " (SELECT dmsn \n" );
             sql.append( " FROM G_DM_VENDOR_REL \n" );
             sql.append(" WHERE ");
             sql.append(equalOrLike("SUPPLIER", req.getSupplier()));
             sql.append(" \n" );
-            sql.append( " AND business_unit = r.business_unit) \n" );
+            sql.append( " AND business_unit = d.business_unit) \n" );
         }
         if ( StringUtils.isNotEmpty( req.getSiteCode() ) ) {
-            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " AND d.dmsn IN \n" );
             sql.append( " (SELECT dmsn \n" );
             sql.append( " FROM G_DM_VENDOR_REL \n" );
             sql.append(" WHERE ");
             sql.append(equalOrLike("SITE_CODE", req.getSiteCode()));
             sql.append(" \n" );
-            sql.append( " AND business_unit = r.business_unit) \n" );
+            sql.append( " AND business_unit = d.business_unit) \n" );
         }
         sql.append( "order by d.dmsn ASC" );
 
@@ -652,6 +662,9 @@ public class DMDocumentDAO extends BaseDAO {
         }    
         if ( !isNull( req.getDocReviewDateTo() ) ) {
             query.setParameter( "docReviewDateTo", req.getDocReviewDateTo() );
+        }
+        if ( StringUtils.isNotEmpty( req.getPriorityRating() ) ) {
+            query.setParameter( "priorityRating", req.getPriorityRating() );
         }
 
         //Execute query and get response:
@@ -696,6 +709,7 @@ public class DMDocumentDAO extends BaseDAO {
             record.setAlwViewExpReviewDateDoc( (String) element[34] );
             record.setDocumentStoredAs( (String) element[35] );
             record.setIsFillInTemplate( (String) element[36] );
+            record.setLatestDmStatus( (String) element[37] );
 
             response.add( record );
         }
@@ -1211,54 +1225,57 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentHist> getupperLevelDocumentHistList ( Session session, String businessUnit, Long dmsn ) {
 
-        StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT \n " );
-        sb.append(getDMDocumentHistColumnString());
-        sb.append( " FROM DM_DOCUMENT_HIST hist \n" );
-        sb.append( "WHERE     DMSN = :DMSN \n" );
-        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
-        sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n" );
-        sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
-        
-        if(session == null){
-            session = sessionFactory.getCurrentSession();
-        }
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.setParameter( "BUSINESS_UNIT", businessUnit );
-        query.setParameter( "DMSN", dmsn );
         List<DmDocumentHist> histList = new ArrayList<>();
-        //Execute query and get response:
-        List<Object[]> queryResponseList = query.list();
-        for ( Object[] element : queryResponseList ) {
-            DmDocumentHist record = new DmDocumentHist(element);
-            histList.add( record );
-        }
+        if (dmsn != null && businessUnit != null) {
+            StringBuilder sb = new StringBuilder(200);
+            sb.append("SELECT \n ");
+            sb.append(getDMDocumentHistColumnString());
+            sb.append(" FROM DM_DOCUMENT_HIST hist \n");
+            sb.append("WHERE     DMSN = :DMSN \n");
+            sb.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+            sb.append("AND DM_STATUS = 'REL' \n");
+            sb.append("AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n");
+            sb.append("ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
 
-        //Update the DM_RELEASED table if we want to supersedes the prior
-        for(int i = 1; i < histList.size(); i++) {
-            if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
+            if (session == null) {
+                session = sessionFactory.getCurrentSession();
+            }
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("DMSN", dmsn);
+
+            //Execute query and get response:
+            List<Object[]> queryResponseList = query.list();
+            for (Object[] element : queryResponseList) {
+                DmDocumentHist record = new DmDocumentHist(element);
+                histList.add(record);
+            }
+
+            //Update the DM_RELEASED table if we want to supersedes the prior
+            for (int i = 1; i < histList.size(); i++) {
+                if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
+                    DmDocumentHist hist = histList.get(i);
+                    if ("F".equals(histList.get(i).getDocSuperseded())) {
+                        hist.setDocSuperseded("T");
+                    }
+                    DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+                    if (released != null && "F".equals(released.getDocSuperseded())) {
+                        released.setDocSuperseded("T");
+                    }
+                }
+            }
+
+            //One we update the data then set correct flag in DmDocumentHist response dto
+            for (int i = 0; i < histList.size(); i++) {
                 DmDocumentHist hist = histList.get(i);
-                if("F".equals(histList.get(i).getDocSuperseded())) {
+                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+                if (released != null && "T".equals(released.getDocSuperseded())) {
                     hist.setDocSuperseded("T");
                 }
-                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-                if (released != null && "F".equals(released.getDocSuperseded())) {
-                    released.setDocSuperseded("T");
+
+                if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
+                    hist.setFilename(released.getFilename());
                 }
-            }
-        }
-
-        //One we update the data then set correct flag in DmDocumentHist response dto
-        for(int i = 0; i < histList.size(); i++) {
-            DmDocumentHist hist = histList.get(i);
-            DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-            if (released != null && "T".equals(released.getDocSuperseded())) {
-                hist.setDocSuperseded("T");
-            }
-
-            if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
-                hist.setFilename(released.getFilename());
             }
         }
         
@@ -1331,8 +1348,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "FROM DM_CHILD_DOCS C \n" );
         sb.append( "LEFT JOIN DM_RELEASED R \n" );
         sb.append( "ON (C.BUSINESS_UNIT = R.BUSINESS_UNIT AND C.CHILD_DMSN = R.DMSN AND C.CHILD_DOC_REV = R.DOC_REV )\n");
-        sb.append( "AND R.DOC_REV_INDEX = \n" );
-        sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+        sb.append( "AND R.DM_RELEASED_PK = \n" );
+        sb.append( "(SELECT MAX (DM_RELEASED_PK) \n" );
         sb.append( "FROM DM_RELEASED x \n" );
         sb.append( "WHERE     x.DMSN = R.DMSN \n" );
         sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
@@ -1349,8 +1366,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND x.DMSN = D.DMSN \n" );
         sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT) \n" );
         if(!showAllDocs) {
-            sb.append( "AND R.DOC_REV_INDEX = \n" );
-            sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+            sb.append( "AND R.DM_RELEASED_PK = \n" );
+            sb.append( "(SELECT MAX (DM_RELEASED_PK) \n" );
             sb.append( "FROM DM_RELEASED x \n" );
             sb.append( "WHERE     x.DMSN = R.DMSN \n" );
             sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
@@ -2682,13 +2699,14 @@ public class DMDocumentDAO extends BaseDAO {
         DmRepository dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
         DmReleased dmReleased = new DmReleased();
         org.apache.commons.beanutils.BeanUtils.copyProperties(dmReleased, doc);
-        if (doc.getAlwReleaseSecdOnly().equals("T") && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
+        if (("T").equals(doc.getAlwReleaseSecdOnly()) && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
             dmReleased.setDmrsn(doc.getDmrsnSecondary());
             dmReleased.setFilename(doc.getFilenameSecondary());
         }
         if(!isNull(dmRepo)){
            dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
         }
+        logger.info("Release Doc:" + dmReleased.toString());
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
@@ -2708,6 +2726,7 @@ public class DMDocumentDAO extends BaseDAO {
         } finally {
             session.close();
         }
+        logger.info("Release Doc commit status:"  + isSuccess.toString());
         return isSuccess;
     }
     
@@ -2732,5 +2751,27 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+
+    public List<DmDocument> getDmDocumentPerNcsnList(Session session, long ncsn, String businessUnit) {
+        Criteria ca = session.createCriteria( DmDocument.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "ncsn", ncsn ) );
+        List<DmDocument> result = ca.list();
+        return result;
+    }
+
+    public int clearNcsnDmRelease(Session session, long ncsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(128);
+        sql.append("UPDATE DM_RELEASED SET NCSN = NULL \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("  AND NCSN = :ncsn ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("busUnit", businessUnit);
+
+        int result = query.executeUpdate();
+        return result;
     }
 }

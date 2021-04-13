@@ -1,4 +1,4 @@
-// LINT_TAG ACD16AF31ACD7277A99AE2A5FCA80055D14FFB3F12B030B21202BA32129E232F
+// LINT_TAG A5CE38943805BB61D9CE6D9B462A3C999851C322A6E43C2EE787D57E128AE8ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -133,6 +134,7 @@ import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 
 import java.io.IOException;
+import java.net.UnknownHostException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -152,11 +154,16 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.naming.NamingException;
 
 /**
  *
@@ -181,7 +188,7 @@ public class InterfaceService {
     private DateUtils dateUtils;
 
     @Autowired
-    private GBusinessUnitDAO businessUnitDAO;
+    private GBusinessUnitDAO gBusinessUnitDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -204,6 +211,12 @@ public class InterfaceService {
     @Autowired
     private UtilDAO utilDAO;
 
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -217,15 +230,22 @@ public class InterfaceService {
         
         return response;
     }
-    
-    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws Exception {
+
+    @Transactional
+    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws Exception, SQLException, UnknownHostException, NamingException {
 
         String revisedBy = userInfo.getLoginId();
         if(request.isIsCreating() && interfaceDAO.getInterfaceProfile(request.getProfileName()) != null){
             throw new Exception("DUPLICATE_PROFILE_NAME");
         }
         Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
-        
+
+        if(response){
+            Session session = sessionFactory.getCurrentSession();
+            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit(), session);
+            businessUnitService.handleAgentsDefaultData(businessUnit, session, request.getMrpType());
+        }
+
         return response;
     }
     
@@ -414,7 +434,7 @@ public class InterfaceService {
     public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException, Exception {
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
         if(request.isUpdateVendorOptions() == true) {
-            GBusinessUnit bu = businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit());
+            GBusinessUnit bu = gBusinessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit());
 
             if(request.getOraPurchaseSupplierOnly() == null) {
                 request.setOraPurchaseSupplierOnly("F");
@@ -439,7 +459,7 @@ public class InterfaceService {
             businessUnitService.saveOrUpdateBusinessUnit(saveBuRequestDto);
             
             UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
-            response.setCurrentBusinsessUnit(businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit()));
+            response.setCurrentBusinsessUnit(gBusinessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit()));
             return response;
         }
         if(agentStatus == null) {
@@ -1541,541 +1561,87 @@ public class InterfaceService {
                 ignoredColumns = new ArrayList();
                 break;
         }
+        ignoredColumns.add("savedClassProperties");
+        ignoredColumns.add("logger");
         return ignoredColumns;
     }
     
     public List<String> getNonEditableColumnForAgentMaintenance(String tableType) {
-        List<String> nonEditableColumns;
-        switch(tableType) {
-            case "asl":
-               nonEditableColumns = new ArrayList() {
-                    {
-                        add("id");
-                        add("transactionType");
-                        add("errorCode");
-                        add("errorMsg");
-                        
-                    }
-               };
-               break;
-            case "aslStatus":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("id");
-                        add("transactionType");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "bomUpperLevel":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("bomUpperId");
-                    }
-                };
-                break;
-            case "bomLowerLevel":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("bomUpperId");
-                        add("bomLowerId");
-                    }
-                };
-                break;
-            case "commCode":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("commCodeId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "project":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("projectId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "customer":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("customerId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "department":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("departmentId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "customerSites":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("customerSitesId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "customerSiteContacts":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("customerSiteContactsId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "itemMaster":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("itemMasterId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-
-            case "personnel":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgPersonnelId");
-                        add("errorCode");
-                        add("errorMsg");
-                        add("personnelId");
-                    }
-                };
-                break;
-            case "personnelBum":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("personnelBumId");
-                        add("errorCode");
-                        add("errorMsg");
-                        add("personnelId");
-                    }
-                };
-                break;
-            case "personnelBumJob":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("personnelBumJobId");
-                        add("errorCode");
-                        add("errorMsg");
-                        add("personnelId");
-                    }
-                };
-                break;
-            case "poLineItem":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("poLineItemId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "poLineItemClause":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("poLineItemClauseId");
-                        add("errorCode");
-                        add("errorMsg");        
-                    }
-                };
-                break;
-            case "receiver":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("receiverId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "receiverStock":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgReceiverStockId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "stgSnConfig":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgSnConfigId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "serialNum":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("serialNumId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "receiverDates":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgReceiverDatesId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "repairOrder":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("repairOrderId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "operaion":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("operationId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "routing":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("routeCodeId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "intSnTransStamp":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("intSnTransTmpPk");
-                        add("fromHost");
-                    }
-                };
-                break;
-            case "vendor":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("vendorId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "vendorSites":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("vendorSitesId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "workCenter":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("workCenterId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "workOrder":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("workOrderId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "workOrderOperationSteps":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("workOrderOperationStepsId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "workOrderPickList":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("woPickListId");
-                        add("errorCode");
-                        add("errorMsg");
-                        add("picklistSeqNo");
-                        add("whoModified");
-                        add("dateModified");
-                    }
-                };
-                break;
-            case "woBomUpperLevel":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("bomUpperId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "vendorPartStatus":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("transId");
-                        add("businessUnit");
-                        add("hostMrpType");
-                        add("hostTransDate");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "gHostVendorStatus":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("transId");
-                        add("VNumber");
-                        add("businessUnit");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "vendorCommodityStatus":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("transId");
-                        add("businessUnit");
-                        add("hostMrpType");
-                        add("hostTransDate");
-                    }
-                };
-                break;
-            case "gHostTrans":
-                nonEditableColumns = new ArrayList(){
-                    {
-                        add("qaOrderNumber");
-                        add("transId");
-                        add("businessUnit");
-                        add("errorMsg");
-                        add("moduleCode");
-                        add("hostInspId");
-                    }
-                };
-                break;
-            case "gHostTransDeltek":
-                nonEditableColumns = new ArrayList(){
-                    {
-                        add("qaOrderNumber");
-                        add("transId");
-                        add("businessUnit");
-                        add("errorMsg");
-                        add("moduleCode");
-                        add("hostInspId");
-                    }
-                };
-                break;
-            case "gHostTransDisp":
-                nonEditableColumns = new ArrayList(){
-                    {
-                        add("transId");
-                        add("qaOrderNumber");
-                        add("hostInspId");
-                    }
-                };
-                break;
-            case "snTransactions":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("hostLastImportDate");
-                        add("hostLastModifiedDate");
-                        add("businessUnit");
-                        add("rStatus");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "specificCriteria":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgSpecificCriteriaId");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "lotTransactions":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("hostLastImportDate");
-                        add("hostLastModifiedDate");
-                        add("businessUnit");
-                        add("rStatus");
-                        add("errorCode");
-                        add("errorMsg");
-                        add("transType");
-                    }
-                };
-                break;
-            case "gHostTransOperation":
-                nonEditableColumns = new ArrayList(){
-                    {
-                        add("moduleCode");
-                        add("transtat");
-                        add("businessUnit");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "gHostTransMaterialTransactions":
-                nonEditableColumns = new ArrayList(){
-                    {
-                        add("transtat");
-                        add("businessUnit");
-                        add("moduleCode");
-                        add("locatorId");
-                        add("taskId");
-                        add("projectId");
-                    }
-                };
-                break;
-            case "gHostTransDispMaterialTransactions":
-                nonEditableColumns = new ArrayList(){
-                    {
-                        add("transtat");
-                        add("businessUnit");
-                        add("moduleCode");
-                    }
-                };
-                break;
-            case "gtCalibration":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgGtCalRecordPk");
-                        add("errorCode");
-                        add("errorMsg");
-                        add("fileAttachment");
-                        add("fileAttachmentBlob");
-                    }
-                };
-                break;
-            case "gtCalibrationResult":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgGtCalResultPk");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "gtCalibrationStdUsed":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgGtCalStdUsedPk");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "ncHeader":
-                nonEditableColumns = new ArrayList(){
-                    {
-                        add("headerId");
-                    }
-                };
-                break;
-            case "ncDetail":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("headerId");
-                        add("detailId");
-                    }
-                };
-                break;
-            case "ncSerial":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("detailId");
-                        add("detailSnId");
-                    }
-                };
-                break;
-            case "gage":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("stgGageMasterPk");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "gHostTransManufacturing":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("qaOrderNumber");
-                        add("transId");
-                        add("businessUnit");
-                        add("errorMsg");
-                        add("moduleCode");
-                    }
-                };
-                break;
-            case "gHostSerialAssignments":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("transId");
-                        add("businessUnit");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "poClause":
-                nonEditableColumns = new ArrayList() {
-                    {
-                        add("clauseCodeId");
-                        add("businessUnit");
-                        add("errorCode");
-                        add("errorMsg");
-                    }
-                };
-                break;
-            case "altItem":
-                nonEditableColumns = new ArrayList() {
-                {
-                    add("stgAltItemId");
-                    add("transactionType");
-                    add("errorCode");
-                    add("errorMsg");
-                }
-            };
-                break;
-            default:
-                nonEditableColumns = new ArrayList();
-                break;
+        List<String> nonEditableColumns = new ArrayList<>(80);
+        nonEditableColumns.add("VNumber");
+        nonEditableColumns.add("agentStat");
+        nonEditableColumns.add("bomLowerId");
+        nonEditableColumns.add("bomUpperId");
+        nonEditableColumns.add("businessUnit");
+        nonEditableColumns.add("clauseCodeId");
+        nonEditableColumns.add("commCodeId");
+        nonEditableColumns.add("customerId");
+        nonEditableColumns.add("customerSiteContactsId");
+        nonEditableColumns.add("customerSitesId");
+        nonEditableColumns.add("dateModified");
+        nonEditableColumns.add("departmentId");
+        nonEditableColumns.add("detailId");
+        nonEditableColumns.add("detailSnId");
+        nonEditableColumns.add("errorCode");
+        nonEditableColumns.add("errorMsg");
+        nonEditableColumns.add("errorMsg");
+        nonEditableColumns.add("fileAttachment");
+        nonEditableColumns.add("fileAttachmentBlob");
+        nonEditableColumns.add("fromHost");
+        nonEditableColumns.add("headerId");
+        nonEditableColumns.add("hostInspId");
+        nonEditableColumns.add("hostLastImportDate");
+        nonEditableColumns.add("hostLastModifiedDate");
+        nonEditableColumns.add("hostMrpType");
+        nonEditableColumns.add("hostTransDate");
+        nonEditableColumns.add("id");
+        nonEditableColumns.add("intSnTransTmpPk");
+        nonEditableColumns.add("itemMasterId");
+        nonEditableColumns.add("locatorId");
+        nonEditableColumns.add("moduleCode");
+        nonEditableColumns.add("operationId");
+        nonEditableColumns.add("personnelBumId");
+        nonEditableColumns.add("personnelBumJobId");
+        if(tableType != "gHostTransDeltek") {
+            nonEditableColumns.add("personnelId");
         }
+        nonEditableColumns.add("picklistSeqNo");
+        nonEditableColumns.add("poLineItemClauseId");
+        nonEditableColumns.add("poLineItemId");
+        nonEditableColumns.add("projectId");
+        nonEditableColumns.add("qaOrderNumber");
+        nonEditableColumns.add("rStatus");
+        nonEditableColumns.add("receiverId");
+        nonEditableColumns.add("repairOrderId");
+        nonEditableColumns.add("routeCodeId");
+        nonEditableColumns.add("serialNumId");
+        nonEditableColumns.add("stgGageMasterPk");
+        nonEditableColumns.add("stgGtCalRecordPk");
+        nonEditableColumns.add("stgGtCalResultPk");
+        nonEditableColumns.add("stgGtCalStdUsedPk");
+        nonEditableColumns.add("stgPersonnelId");
+        nonEditableColumns.add("stgReceiverDatesId");
+        nonEditableColumns.add("stgReceiverStockId");
+        nonEditableColumns.add("stgSnConfigId");
+        nonEditableColumns.add("stgSpecificCriteriaId");
+        nonEditableColumns.add("taskId");
+        nonEditableColumns.add("transId");
+        nonEditableColumns.add("transType");
+        nonEditableColumns.add("transactionType");
+        nonEditableColumns.add("transtat");
+        nonEditableColumns.add("vendorId");
+        nonEditableColumns.add("vendorSitesId");
+        nonEditableColumns.add("whoModified");
+        nonEditableColumns.add("woPickListId");
+        nonEditableColumns.add("workCenterId");
+        nonEditableColumns.add("workOrderId");
+        nonEditableColumns.add("workOrderOperationStepsId");
+        nonEditableColumns.add("agentStat");
+        nonEditableColumns.add("errorCode");
+        nonEditableColumns.add("errorMsg");
+        nonEditableColumns.add("stgAltItemId");
+        nonEditableColumns.add("transactionType");
+
         return nonEditableColumns;
     }
     

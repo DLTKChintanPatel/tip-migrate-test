@@ -1,4 +1,4 @@
-// LINT_TAG C3F2ACB5FE83136DEA0DE372F7362E542712200982B6C87133136FDA6EBDBED3
+// LINT_TAG B8FA45E47B007FF3128AD315E97D27881FC6260475CD224E7219C7EFCFC0E64A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,9 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.RiResultLabelGenerateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiResultSerialLabelGenerateRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -49,23 +52,58 @@ public class RiResultLabelGenerateService {
     @Autowired
     private UserInfo userInfo;
 
-    public ReportResponseDTO generateLabel(RiResultLabelGenerateRequestDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateLabel(RiResultSerialLabelGenerateRequestDTO request) throws Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        GVendor vendor = null;
 
-        GVendor vendor = gVendorDAO.getGVendor(request.getSupplier(), userInfo.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(request.getSupplier())) {
+            vendor = gVendorDAO.getGVendor(request.getSupplier(), userInfo.getBusinessUnit());
+        }
 
         if(!isNull(vendor)) {
             request.setSupplierName(vendor.getVName());
         }
-
-        ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath;
         compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "riLabelVersion" + request.getRiLabelOption() + File.separator + "riLabelVersion" + request.getRiLabelOption() + ".jasper";
-        response = this.fillLabel(compiledReportFilePath, request);
+        List<RiResultLabelGenerateRequestDTO> requestDTOList = request.convertToLabelGenerateRequestList();
+
+        if( request.getSerialList() != null && request.getSerialList().size() > 1 && "M".equals(request.getPdfType())){
+            List<JasperPrint> jasperList = new ArrayList<>();
+            for(RiResultLabelGenerateRequestDTO requestDTO : requestDTOList){
+                JasperPrint responsePdf = this.fillLabelJasperPrint(compiledReportFilePath, requestDTO);
+                jasperList.add(responsePdf);
+                reportService.exportToPdf(jasperList, response, "RiLabel.pdf");
+            }
+        } else {
+            List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
+            for(RiResultLabelGenerateRequestDTO requestDTO : requestDTOList){
+                ReportResponseDTO responsePdf = this.fillLabel(compiledReportFilePath, requestDTO);
+                reportToWriteList.add(new ReportRequestToWriteDTO(responsePdf,null));
+                response = reportService.generateZipReport(reportToWriteList, "RiLabel", this.userInfo.getBusinessUnit(), false);
+            }
+        }
+
+
         return response;
     }
 
     public ReportResponseDTO fillLabel(String compiledReportFilePath, RiResultLabelGenerateRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Sample Report");
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = fillLabelJasperPrint(compiledReportFilePath, request);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        String reportNameExtension = !StringHelper.isNullorEmpty(request.getSerialNumber()) ? "_" + request.getSerialNumber() : "";
+        reportService.exportToPdf(jasperPrint, response, "RiLabel" + reportNameExtension + ".pdf");
+
+        return response;
+ 
+    }
+
+    public JasperPrint fillLabelJasperPrint(String compiledReportFilePath, RiResultLabelGenerateRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
 
         List<RiResultLabelGenerateRequestDTO> test = new ArrayList<>();
         test.add(request);
@@ -74,16 +112,12 @@ public class RiResultLabelGenerateService {
 
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Sample Report");
-        long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, riLabelDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "RiLabel.pdf");
 
-        return response;
- 
+
+        return jasperPrint;
+
     }
-    
 
 }
 

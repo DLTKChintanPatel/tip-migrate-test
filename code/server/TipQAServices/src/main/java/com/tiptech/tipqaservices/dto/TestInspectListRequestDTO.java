@@ -1,7 +1,8 @@
-// LINT_TAG 26044E4C35BD811F13D9E1ABDF40F304238DC81671AF96545C2440E9648508CB
+// LINT_TAG 95D971D38793643346F1BA5D72F0E631CCC65D52E3C15466F38E971088C2D049
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class TestInspectListRequestDTO {
@@ -21,6 +22,8 @@ public class TestInspectListRequestDTO {
     private Long planRevision;
     
     private Long gOperationPk;
+    private String operationStatus;
+    private BigDecimal qtyMfg;
 
     public Long getgOperationPk() {
         return gOperationPk;
@@ -124,6 +127,22 @@ public class TestInspectListRequestDTO {
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public BigDecimal getQtyMfg() {
+        return qtyMfg;
+    }
+
+    public void setQtyMfg(BigDecimal qtyMfg) {
+        this.qtyMfg = qtyMfg;
     }
 
     public boolean validate() throws Exception {

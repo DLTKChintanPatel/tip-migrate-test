@@ -181,11 +181,6 @@ public class TipQALicenseInfo {
     public void setUserAlreadyLoggedIn(boolean userAlreadyLoggedIn) {
         this.userAlreadyLoggedIn = userAlreadyLoggedIn;
     }
-    
-    @JsonIgnore
-    public boolean hasSqmLicense() {
-        return this.qaLicense.sQM;
-    }
 
     @JsonIgnore
     public boolean hasSfsLicense() {
@@ -254,7 +249,7 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasTCMLicense() {
-        return this.qaLicense.sfe;
+        return this.qaLicense.tcm;
     }
     
     @JsonIgnore
@@ -273,8 +268,8 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public boolean hasSRLicense() {
-        return this.qaLicense.sr;
+    public boolean hasSMLicense() {
+        return this.qaLicense.sm;
     }
     
     @JsonIgnore
@@ -289,7 +284,7 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasAPQLicense() {
-        return true; //this.qaLicense.apq;
+        return this.qaLicense.apq;
     }
     @JsonIgnore
     public boolean hasFMELicense() {
@@ -355,11 +350,6 @@ public class TipQALicenseInfo {
     public boolean hasSupplierSeatsLicense() {
         return (this.qaLicense.supplierseats > 0);
     }
-
-    @JsonIgnore
-    public boolean hasSQMSeatsLicense() {
-        return (this.qaLicense.sQMSeats > 0);
-    }  
     
     @JsonIgnore
     public int getUserCount() {
@@ -492,7 +482,7 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, boolean isVersionAbove77, Date currentDBDate) {
+    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, Date currentDBDate) {
         String resp = "";
         if (!qaLicense.version.equals(getNormalizedVersion(qaVersion))) {
             resp = "License version is invalid";
@@ -558,7 +548,7 @@ public class TipQALicenseInfo {
 
     @JsonIgnore
     public boolean hasRSKLicense() {
-        return this.qaLicense.RSK;
+        return this.qaLicense.rsk;
     }
     @JsonIgnore
     public boolean hasPSRLicense() {

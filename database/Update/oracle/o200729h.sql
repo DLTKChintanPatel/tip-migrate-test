@@ -8,6 +8,8 @@
        desc: Adding CH_TYPE_KEY to give us a stable value across all versions of the CH_TYPE.
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

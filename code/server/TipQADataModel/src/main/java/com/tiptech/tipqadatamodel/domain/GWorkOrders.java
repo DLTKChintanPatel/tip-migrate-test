@@ -1,4 +1,4 @@
-// LINT_TAG 7C6ABB9B6BD3AEBEF93DB050E4E81FDF2E0136294CC91CB963BE414F76CEE3C9
+// LINT_TAG 396BE01CF97C0B088474E644A571CCBC996A3DDB29D2626CB86BA510422D9EED
  // LINT_TAG BB9805E9ED60236DFDCD76A0A7DE13BD06DAB5DEA3ED945BB2290D065BEB86BD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -95,6 +95,7 @@ public class GWorkOrders  extends DomainBase {
     private String alternate;
     private long changeEventNum;
     private Long hostWorkOrderPriority;
+    private String changeEventParentWorkOrder;
 
     @Getter
     @Setter
@@ -107,6 +108,8 @@ public class GWorkOrders  extends DomainBase {
     private long workOrderRevision;
 
     private String lotCode;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
 
     public GWorkOrders() {
         super();
@@ -641,6 +644,30 @@ public class GWorkOrders  extends DomainBase {
 
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public String getChangeEventParentWorkOrder() {
+        return changeEventParentWorkOrder;
+    }
+
+    public void setChangeEventParentWorkOrder(String changeEventParentWorkOrder) {
+        this.changeEventParentWorkOrder = changeEventParentWorkOrder;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 
     @Override

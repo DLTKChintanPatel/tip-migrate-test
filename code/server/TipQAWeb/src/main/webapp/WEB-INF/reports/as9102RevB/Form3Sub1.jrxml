@@ -143,8 +143,8 @@
 	<detail>
 		<band height="15" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="0" y="0" width="86" height="15" backcolor="#FCFAA4" uuid="c0632fc3-76a6-41db-8b97-7e5393579e35">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="0" y="0" width="86" height="15" backcolor="#FCFAA4" uuid="c0632fc3-76a6-41db-8b97-7e5393579e35">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ed005bac-4deb-42ad-a687-9492a46a024a"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -161,8 +161,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{charNo}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="86" y="0" width="115" height="15" backcolor="#C4E7FF" uuid="5c12e864-aa69-43b6-8207-ef7f1079468b">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="86" y="0" width="115" height="15" backcolor="#C4E7FF" uuid="5c12e864-aa69-43b6-8207-ef7f1079468b">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8976a0a4-acfd-4609-85e2-223c1496e6ab"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -179,8 +179,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{refLocation}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="200" y="0" width="97" height="15" backcolor="#C4E7FF" uuid="ceeb7303-0f47-4793-9c0f-3d9cebc70eeb">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="200" y="0" width="97" height="15" backcolor="#C4E7FF" uuid="ceeb7303-0f47-4793-9c0f-3d9cebc70eeb">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f113a7a2-fa43-4ff0-88b1-3c7951b46b8f"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -197,7 +197,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{designator}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="297" y="0" width="97" height="15" backcolor="#FCFAA4" uuid="af891e36-4524-433a-86a8-daabe8ef7e3b">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="19ea7af0-dbb5-4299-b463-0a82be1fcb52"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -215,7 +215,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{requirement}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="394" y="0" width="162" height="15" backcolor="#FCFAA4" uuid="b424a681-e4d7-4ab3-912a-7ac473f3d4ef">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f87286ef-31c5-4fc4-8afb-385235e73049"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -228,13 +228,13 @@
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement verticalAlignment="Middle">
+				<textElement verticalAlignment="Middle" markup="html">
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{results}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="556" y="0" width="87" height="15" backcolor="#C4E7FF" uuid="65215487-92ed-407b-a78c-f9108af602aa">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="556" y="0" width="87" height="15" backcolor="#C4E7FF" uuid="65215487-92ed-407b-a78c-f9108af602aa">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="02e9eb09-7b06-49bb-9024-6607ca8df21e"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -251,8 +251,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tooling}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="643" y="0" width="109" height="15" backcolor="#C4E7FF" uuid="b3cc7ce6-c008-4c54-bed6-231fe30c5b69">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="643" y="0" width="109" height="15" backcolor="#C4E7FF" uuid="b3cc7ce6-c008-4c54-bed6-231fe30c5b69">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="52aca503-3591-4f41-b657-d50a5392c189"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 4E91E3396EF28F2EB30A7D421CB2FE21619C9F7248273236CD0FA23BCEAA3FCD
+// LINT_TAG 1A3D6F3D3AA97DCBC4E6DAF2FDCEF2441356BEDE22B58F7EC4BE228F528C1161
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -473,13 +473,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
                 sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
                 sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
-            } else {
+            }
+            /*else {
                 sql.append("AND (N.NCSN IN ( \n");
                 sql.append("    SELECT NCSN \n");
                 sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
                 sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
                 sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit)) \n");
-            }
+            }*/
             sql.append("AND S.SN = :serialNumber \n");
             sql.append("AND N.NC_SERIALS = 'T' \n");
             sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD') \n");
@@ -832,7 +833,9 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("(SELECT COUNT(1) FROM NCLINE_C WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CAUSE,  \n");
         sql.append("(SELECT COUNT(1) FROM NCLINE_D WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_DISP,  \n");
         sql.append("(SELECT COUNT(1) FROM NC_APPR WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_APPR,  \n");
-        sql.append("(SELECT COUNT(1) FROM NCLINE_CLS WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CLOSE \n");
+        sql.append("(SELECT COUNT(1) FROM NCLINE_CLS WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CLOSE, \n");
+        sql.append("NC_TYPE, \n");
+        sql.append("NC_TYPE_REV \n");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -908,10 +911,12 @@ public class NonconformanceListDAO extends BaseDAO {
             dto.setCntDisp(((Number)item[20]).longValue());
             dto.setCntAppr(((Number)item[21]).longValue());
             dto.setCntClose(((Number)item[22]).longValue());
-            
+            dto.setNcType((String)item[23]);
+            dto.setNcTypeRev((item[24]) == null? 0L: ((Number)item[24]).longValue());
+
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 22;
+                int i = 24;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

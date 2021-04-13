@@ -1,4 +1,4 @@
-// LINT_TAG 41839D2D669D269FE366DA55585049887DC2DB01BB99A3EF5326CAAB0AB12C77
+// LINT_TAG 7F9CFD3983CAE1737501A2FF305DA4E24E67E9DA86D0F408A3A61F8443F2C24B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,14 +13,13 @@ import java.math.BigDecimal;
  *
  * @author Dhaivat
  */
-public class UpdateWorkOrderOperationStepsRequestDTO {
+public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     private String workOrder;
     private String operationStatus;
     private String operationCode;
     private String whoModifiedStep;
     private long stepOrder;
     private long stepOrderSub;
-    private String businessUnit;
     private long routeRev;
     private Long mfgQty;
     private String partNumber;
@@ -37,6 +36,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
     private String lotCode;
     private String traceCode;
     private BigDecimal qtyAccepted;
+    private String altOperation;
     
     public String getWorkOrder() {
         return workOrder;
@@ -76,14 +76,6 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
 
     public void setStepOrderSub(long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 
     public long getRouteRev() {
@@ -220,5 +212,13 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
 
     public void setQtyAccepted(BigDecimal qtyAccepted) {
         this.qtyAccepted = qtyAccepted;
+    }
+
+    public String getAltOperation() {
+        return altOperation;
+    }
+
+    public void setAltOperation(String altOperation) {
+        this.altOperation = altOperation;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 996FBAC1DEC00209B92FCBB0881619C10D7D41050051544D071DDC406140475B
+// LINT_TAG 66E1A1374694AD9A6392CF4F1AF79B4F0F7972E44F10575804EC061213D0ED80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,8 @@ public class QueryRequestDTO extends RequestDTO {
     private String containerOpened;
     private String showGroupOp;
     private Boolean scheduledAssetsOnly;
-        
+    private Boolean showTaskPlanningDetail;
+
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
     }
@@ -259,6 +260,14 @@ public class QueryRequestDTO extends RequestDTO {
         this.scheduledAssetsOnly = scheduledAssetsOnly;
     }
 
+    public Boolean getShowTaskPlanningDetail() {
+        return showTaskPlanningDetail;
+    }
+
+    public void setShowTaskPlanningDetail(Boolean showTaskPlanningDetail) {
+        this.showTaskPlanningDetail = showTaskPlanningDetail;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
@@ -266,7 +275,7 @@ public class QueryRequestDTO extends RequestDTO {
             message = addMessage(message, "\nQuery Type : ");
             message.append(getQueryType());
         }
-        if(StringUtils.isEmpty(getQueryType())) {
+        if(StringUtils.isEmpty(getConditions())) {
             message = addMessage(message, "\nConditions : ");
             message.append(getConditions());
         }

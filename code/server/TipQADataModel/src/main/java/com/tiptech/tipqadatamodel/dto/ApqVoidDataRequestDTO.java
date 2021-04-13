@@ -1,4 +1,4 @@
-// LINT_TAG BE21232FE382721675801C365046DA97A6CBAD82B86FEBD3D10B5B5024C0AEDF
+// LINT_TAG DE31EBFE09AF0F3128267E696A4CCE1F29FE61FD723D687CAB6419A031EF6FAA
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
@@ -7,7 +7,7 @@ public class ApqVoidDataRequestDTO {
 
     private String apqNumber;
     private String apqPo;
-    private String apqLn;
+    private Long apqLn;
     private List<String> apqStatus;
 
     public ApqVoidDataRequestDTO(){}
@@ -28,11 +28,11 @@ public class ApqVoidDataRequestDTO {
         this.apqPo = apqPo;
     }
 
-    public String getApqLn() {
+    public Long getApqLn() {
         return apqLn;
     }
 
-    public void setApqLn(String apqLn) {
+    public void setApqLn(Long apqLn) {
         this.apqLn = apqLn;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2D1548AD0D28EB613AF9C221CC9438A2B3E6813E3CC3660A3BC2819C1C6B9610
+// LINT_TAG 8CB60372338B5FD282591554DB5B19259BDE8B5CE5CC22C730FC71B4BD380372
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,6 +122,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -302,10 +303,12 @@ public class CorrectiveActionReportService {
         Session session = sessionFactory.getCurrentSession();
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
-                request.getBusinessUnit());
+                request.getCaBusinessUnit());
         //get report header dto
+        List<String> reportBusinessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
+                request.getReportBusinessUnit());
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(),
-                businessUnitList);
+                reportBusinessUnitList);
         if ("T".equals(reportType.getAddPageHeader())) {
             reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session,
                     new MemoRequestDTO("CA", "A",
@@ -404,7 +407,7 @@ public class CorrectiveActionReportService {
                 if (request.isUseEmail()) {
                     long casn = request.getCasnList().get(0);
                     reports.add(ImmutableTriple.of(casn, responsePdf, attachMgr));
-                    unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
+                    unsent = emailReport(session, reports, request.getCaBusinessUnit(), request.getReportType());
                 } else {
                     unsent = reports;
                 }
@@ -444,7 +447,7 @@ public class CorrectiveActionReportService {
                     reports.add(Triple.of(casn, responsePdf, attachMgr));
                 }
                 if (request.isUseEmail()) {
-                    unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
+                    unsent = emailReport(session, reports, request.getCaBusinessUnit(), request.getReportType());
                 } else {
                     unsent = reports;
                 }
@@ -516,6 +519,14 @@ public class CorrectiveActionReportService {
                                                                         List<String> businessUnitList) throws JRException {
         List<Correct> caRecordList = correctiveActionDAO.getCorrectiveActionList(session, caSnList, businessUnitList);
 
+        if(caRecordList.size() > 0) {
+            for(Correct caRecord : caRecordList) {
+                if(caRecord.getCaLotQty()!= null) {
+                    caRecord.setCaLotQty(caRecord.getCaLotQty().setScale(0, RoundingMode.DOWN));
+                }
+            }
+        }
+
         JRBeanCollectionDataSource caRecordListSource = new JRBeanCollectionDataSource(caRecordList);
 
         /* Map to hold Jasper report Parameters */
@@ -556,14 +567,16 @@ public class CorrectiveActionReportService {
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws IOException, JRException,
                                           IllegalArgumentException, IllegalAccessException, SQLException {
-        Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getBusinessUnit(), request.getCasn());
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getCaBusinessUnit());
+        Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels =
         webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
          "caProcessReport" + File.separator + "caProcessReport.properties";
+
         Map<String, String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
@@ -635,7 +648,7 @@ public class CorrectiveActionReportService {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
             causeCustRec.add(copy);
         }
-        fillCaCauseCorrectiveData(session, caCauseCorrectiveData, caRecord, reportLabels, attachMgr, request, causeCustRec, custData);
+        fillCaCauseCorrectiveData(session, caCauseCorrectiveData, caRecord, reportLabels, attachMgr, request, causeCustRec, custData, caType);
         if ("T".equals(reportType.getShowBlankWca()) && (isNull(
                 caCauseCorrectiveData) || caCauseCorrectiveData.size() == 0)) {
             ProcessReportDTO showBlankWca = new ProcessReportDTO();
@@ -851,7 +864,7 @@ public class CorrectiveActionReportService {
         headerContents.add(new LabelValuePairDTO("CA Number", correct.getCanumber()));
         headerContents.add(new LabelValuePairDTO("Revision", correct.getCaRev()));
         headerContents.add(new LabelValuePairDTO("CA Quantity",
-                correct.getCaLotQty() != null ? correct.getCaLotQty().toString() : null));
+                correct.getCaLotQty() != null ? correct.getCaLotQty().stripTrailingZeros().toPlainString() : null));
         headerContents.add(new LabelValuePairDTO("Status", correct.getCaStatus()));
         headerContents.add(new LabelValuePairDTO("barcode", correct.getCanumber()));
         headerContents.add(new LabelValuePairDTO("Assigned To", correct.getCaWhoResp()));
@@ -1037,7 +1050,7 @@ public class CorrectiveActionReportService {
     private void fillCaCauseCorrectiveData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                            Map<String, String> reportLabels, AttachmentManager attachMgr,
                                            CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                           List<CaCustomData> custData) throws IllegalArgumentException,
+                                           List<CaCustomData> custData, CaType caType) throws IllegalArgumentException,
                                             IllegalAccessException, SQLException {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caCauseCorrectiveAction", caRecord.getCaType(),
@@ -1100,6 +1113,10 @@ public class CorrectiveActionReportService {
                 reportService.buildCustFields(caRecord.getBusinessUnit(), viewCustRec, caCustomData, attachMgr, "CA", request.isPrintRelatedAttachments());
                 sect.setCustomData(caCustomData);
             } else {
+                //remove rca defined if not tops
+                if(!"T".equals(caType.getTypeStyle())) {
+                    reportLabels.remove("cca.rca.rcaDefined");
+                }
                 reportService.createLableValuePairForReport(letterContent, caLetter, reportLabels, "cca.rca");
             }
             sect.setContents(letterContent);
@@ -1128,6 +1145,10 @@ public class CorrectiveActionReportService {
                 reportService.buildCustFields(caRecord.getBusinessUnit(), viewCustRec, caCustomData, attachMgr, "CA", request.isPrintRelatedAttachments());
                 sect.setCustomData(caCustomData);
             } else {
+                //remove pca Defined if not tops
+                if(!"T".equals(caType.getTypeStyle())) {
+                    reportLabels.remove("cca.pca.pcaDefined");
+                }
                 reportService.createLableValuePairForReport(letterContent, caLetter, reportLabels, "cca.pca");
             }
             sect.setContents(letterContent);
@@ -1456,8 +1477,10 @@ public class CorrectiveActionReportService {
 
     public CaProcessReportListResponseDTO getCaProcessReportList(CaProcessReportRequestDTO request) {
         CaProcessReportListResponseDTO response = new CaProcessReportListResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+//        Reverting TEJ-1195 changes for 42834
+//        List<String> businessUnitList = new ArrayList<>();
+//        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(
                 request.getCaRptType(), businessUnitList);
         response.setCaProcessReportList(caProcessReportList);
@@ -2333,9 +2356,9 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA Response Pending.pdf");
+            reportService.exportToPdf(jasperPrint, response, "CA_Response_Pending.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "CA Response Pending.xls");
+            reportService.exportToExcel(jasperPrint, response, "CA_Response_Pending.xls");
         }
         return response;
     }

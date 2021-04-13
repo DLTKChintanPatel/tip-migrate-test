@@ -55,7 +55,7 @@ public class SupplierDelivery {
     private BigDecimal lotLate;
     private String srCategory;
     private long srCategoryRev;
-
+    private String status;
     
     public SupplierDelivery(Object[] queryResult) {
         this.businessUnit = (String)queryResult[0];
@@ -290,6 +290,14 @@ public class SupplierDelivery {
 
     public void setSrCategoryRev(long srCategoryRev) {
         this.srCategoryRev = srCategoryRev;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     @Override

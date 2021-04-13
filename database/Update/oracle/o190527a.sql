@@ -9,6 +9,8 @@
  New Fields: TRACE_BY_INVENTORY_ITEM_NUMBER
 */
 
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;

@@ -1,4 +1,4 @@
-// LINT_TAG 4094618EEAA89FAD79EA2DA0748E566015F9340C63096655FEBF7877DC49F9D
+// LINT_TAG 977294FFE6DDD3FFF555D61C887B37054327F9288D00056315D3D45895D2EF51
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -121,7 +121,7 @@ public class IntSnTransTmp  extends DomainBase {
      private String traceCode;
      private Long partModSn;
      private String componentSn;
-     private String RStatus;
+     private String rStatus;
      private Long nextOperationStepOrder;
      private String factoryCode;
      private Long stepOrderSub;
@@ -129,138 +129,6 @@ public class IntSnTransTmp  extends DomainBase {
      private String createConfiguration;
      private Long opcodeRevision;
 
-    public IntSnTransTmp() {
-    }
-
-	
-    public IntSnTransTmp(long intSnTransTmpPk, String partNumber, String operation, long attachmentGrp, String businessUnit, String fromHost, String RStatus) {
-        this.intSnTransTmpPk = intSnTransTmpPk;
-        this.partNumber = partNumber;
-        this.operation = operation;
-        this.attachmentGrp = attachmentGrp;
-        this.businessUnit = businessUnit;
-        this.fromHost = fromHost;
-        this.RStatus = RStatus;
-    }
-    public IntSnTransTmp(long intSnTransTmpPk, String serialnum, String partNumber, String workOrder, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transTmpMtsn, String operresp, BigDecimal queTimeHrs, String retestInsp, Long defectQty, Long ncsn, Byte chamber, String testSet, Byte system, String station, Byte channel, String cycle, String temp, String voltage, String vib, Long notesMtsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSessionSn, Date essTestdate, Long essSetNumber, Long essSetPosition, long attachmentGrp, Long defectPopupSn, String testCycle, String testTime, String eti, String failDepOnEnv, String ambient, String burninTemp, String burninTempDesc, String vibrLvl, String vibrLvlDesc, String otherEnv, String bit, String functional, String atp, String ate, String visual, String photometrics, String otherDetect, String otherDetectDesc, String businessUnit, String partRev, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, String snPopupType, BigDecimal field1, BigDecimal field2, BigDecimal field3, BigDecimal field4, BigDecimal field5, BigDecimal field6, BigDecimal field7, BigDecimal field8, BigDecimal field9, BigDecimal field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, Long stepOrder, String heatCode, String transactionType, String siteCode, Long usageSn, String custSerialNumber, String contract, Long contractLine, String assetId, String customerNumber, String locateCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long partModSn, String componentSn, String RStatus, Long nextOperationStepOrder, String factoryCode, Long stepOrderSub, String project, String createConfiguration, Long opcodeRevision) {
-       this.intSnTransTmpPk = intSnTransTmpPk;
-       this.serialnum = serialnum;
-       this.partNumber = partNumber;
-       this.workOrder = workOrder;
-       this.operation = operation;
-       this.opdatetime = opdatetime;
-       this.operator = operator;
-       this.defectnum = defectnum;
-       this.component = component;
-       this.designate = designate;
-       this.compvend = compvend;
-       this.transTmpMtsn = transTmpMtsn;
-       this.operresp = operresp;
-       this.queTimeHrs = queTimeHrs;
-       this.retestInsp = retestInsp;
-       this.defectQty = defectQty;
-       this.ncsn = ncsn;
-       this.chamber = chamber;
-       this.testSet = testSet;
-       this.system = system;
-       this.station = station;
-       this.channel = channel;
-       this.cycle = cycle;
-       this.temp = temp;
-       this.voltage = voltage;
-       this.vib = vib;
-       this.notesMtsn = notesMtsn;
-       this.failureSn = failureSn;
-       this.failureGrouping = failureGrouping;
-       this.failureParent = failureParent;
-       this.essSessionSn = essSessionSn;
-       this.essTestdate = essTestdate;
-       this.essSetNumber = essSetNumber;
-       this.essSetPosition = essSetPosition;
-       this.attachmentGrp = attachmentGrp;
-       this.defectPopupSn = defectPopupSn;
-       this.testCycle = testCycle;
-       this.testTime = testTime;
-       this.eti = eti;
-       this.failDepOnEnv = failDepOnEnv;
-       this.ambient = ambient;
-       this.burninTemp = burninTemp;
-       this.burninTempDesc = burninTempDesc;
-       this.vibrLvl = vibrLvl;
-       this.vibrLvlDesc = vibrLvlDesc;
-       this.otherEnv = otherEnv;
-       this.bit = bit;
-       this.functional = functional;
-       this.atp = atp;
-       this.ate = ate;
-       this.visual = visual;
-       this.photometrics = photometrics;
-       this.otherDetect = otherDetect;
-       this.otherDetectDesc = otherDetectDesc;
-       this.businessUnit = businessUnit;
-       this.partRev = partRev;
-       this.prevWorkOrder = prevWorkOrder;
-       this.ncnumber = ncnumber;
-       this.ncLetter = ncLetter;
-       this.lineQty = lineQty;
-       this.workCenter = workCenter;
-       this.dateCode = dateCode;
-       this.accepted = accepted;
-       this.dateCodeQuantity = dateCodeQuantity;
-       this.lotCode = lotCode;
-       this.snPopupType = snPopupType;
-       this.field1 = field1;
-       this.field2 = field2;
-       this.field3 = field3;
-       this.field4 = field4;
-       this.field5 = field5;
-       this.field6 = field6;
-       this.field7 = field7;
-       this.field8 = field8;
-       this.field9 = field9;
-       this.field10 = field10;
-       this.field11 = field11;
-       this.field12 = field12;
-       this.field13 = field13;
-       this.field14 = field14;
-       this.field15 = field15;
-       this.field16 = field16;
-       this.field17 = field17;
-       this.field18 = field18;
-       this.field19 = field19;
-       this.field20 = field20;
-       this.customPopRevision = customPopRevision;
-       this.storedUid = storedUid;
-       this.rawUid = rawUid;
-       this.concatenatedUid = concatenatedUid;
-       this.labelPrinted = labelPrinted;
-       this.stepOrder = stepOrder;
-       this.heatCode = heatCode;
-       this.transactionType = transactionType;
-       this.siteCode = siteCode;
-       this.usageSn = usageSn;
-       this.custSerialNumber = custSerialNumber;
-       this.contract = contract;
-       this.contractLine = contractLine;
-       this.assetId = assetId;
-       this.customerNumber = customerNumber;
-       this.locateCode = locateCode;
-       this.fromHost = fromHost;
-       this.hostMrpType = hostMrpType;
-       this.hostOrganization = hostOrganization;
-       this.hostLastImportDate = hostLastImportDate;
-       this.traceCode = traceCode;
-       this.partModSn = partModSn;
-       this.componentSn = componentSn;
-       this.RStatus = RStatus;
-       this.nextOperationStepOrder = nextOperationStepOrder;
-       this.factoryCode = factoryCode;
-       this.stepOrderSub = stepOrderSub;
-       this.project = project;
-       this.createConfiguration = createConfiguration;
-       this.opcodeRevision = opcodeRevision;
-    }
-   
     public long getIntSnTransTmpPk() {
         return this.intSnTransTmpPk;
     }
@@ -1024,12 +892,12 @@ public class IntSnTransTmp  extends DomainBase {
     public void setComponentSn(String componentSn) {
         this.componentSn = componentSn;
     }
-    public String getRStatus() {
-        return this.RStatus;
+    public String getrStatus() {
+        return this.rStatus;
     }
     
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
     public Long getNextOperationStepOrder() {
         return this.nextOperationStepOrder;
@@ -1072,6 +940,43 @@ public class IntSnTransTmp  extends DomainBase {
     
     public void setOpcodeRevision(Long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
+    }
+
+    public String getLoggableString() {
+        StringBuilder strBuilder = new StringBuilder(200);
+
+        strBuilder.append("[ ");
+        if (partNumber != null) {
+            strBuilder.append("Part Number: ");
+            strBuilder.append(partNumber);
+        }
+        if (serialnum != null) {
+            strBuilder.append(", ");
+            strBuilder.append("Serial Number: ");
+            strBuilder.append(serialnum);
+        }
+        if (workOrder != null) {
+            strBuilder.append(", ");
+            strBuilder.append("Work Order: ");
+            strBuilder.append(workOrder);
+        }
+        if (dateCode != null) {
+            strBuilder.append(", ");
+            strBuilder.append("Date Code: ");
+            strBuilder.append(dateCode);
+        }
+        if (lotCode != null) {
+            strBuilder.append(", ");
+            strBuilder.append("Lot Code: ");
+            strBuilder.append(lotCode);
+        }
+        if (heatCode != null) {
+            strBuilder.append(", ");
+            strBuilder.append("Heat Code: ");
+            strBuilder.append(heatCode);
+        }
+        strBuilder.append(" ]");
+        return strBuilder.toString();
     }
 }
 

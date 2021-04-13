@@ -75,17 +75,18 @@ public class SpxDelivery extends SpDelivery implements Cloneable{
     }
 
     public static BigDecimal calculateResultOutstanding(BigDecimal qtyOrdered, BigDecimal qtyTotal) {
+        BigDecimal resultInPercent = BigDecimal.ZERO;
         BigDecimal result = SpxDelivery.calculateOutstanding(qtyOrdered, qtyTotal);
         try {
             if ((result.compareTo(BigDecimal.ZERO) > 0) && (qtyOrdered.compareTo(BigDecimal.ZERO) > 0) ) {
-                result = (result.divide(qtyOrdered, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                resultInPercent = (result.divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
             }
         }
         catch (ArithmeticException e) {
             e.printStackTrace();
             logger.error("Error on calculating Supplier Performance PO Delivery Result Outstanding Calculation");
         }
-        return result;
+        return resultInPercent;
     }
 
     public void calculateResultOutstanding() {

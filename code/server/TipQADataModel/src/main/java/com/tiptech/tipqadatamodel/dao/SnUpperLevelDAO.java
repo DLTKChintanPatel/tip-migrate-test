@@ -1,4 +1,4 @@
-// LINT_TAG D208875689D08440F2086FD1397F7C90C1FB276A2862B87C42CE5F9A6928DAA5
+// LINT_TAG 9C5A606E254D08CBA0AEF34CA61D9F7B482E695318F624F268586E2ECCFAEFDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,7 +140,7 @@ public class SnUpperLevelDAO extends BaseDAO {
 
     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode,
                                                             String traceCode, String businessUnit, String partNumber, String serialNumber, String rStatus) {
-        return getSnUpperLevelByTraceability(workOrder, receiverNumber, lotCode, heatCode, dateCode, traceCode, businessUnit, partNumber, serialNumber, rStatus);
+        return getSnUpperLevelByTraceability(workOrder, receiverNumber, lotCode, heatCode, dateCode, traceCode, businessUnit, partNumber, serialNumber, rStatus, null);
     }
      
     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, 
@@ -152,7 +152,7 @@ public class SnUpperLevelDAO extends BaseDAO {
         Root<SnUpperLevel> root = criteria.from(SnUpperLevel.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        if (!isNullorEmpty(workOrder)) {
+        if (!isNullorEmpty(partRevision)) {
             predicates.add(builder.equal(root.get("ulPartRev"), partRevision));
         }
         if (!isNullorEmpty(workOrder)) {

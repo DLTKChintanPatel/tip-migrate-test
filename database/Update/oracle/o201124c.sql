@@ -8,6 +8,8 @@
        desc: Cleaning up old bad data in SR_VENDOR tables
 */
 
+set serveroutput on;
+
 
 DECLARE 
   filename varchar(10);
@@ -35,10 +37,10 @@ BEGIN
 				LEFT JOIN SR_VENDOR_RATE_ACTIVITY srvl 
 					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
 						AND srv.V_NUMBER = srvl.V_NUMBER 
-						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND (srv.SITE_CODE = srvl.SITE_CODE OR (srv.SITE_CODE IS NULL AND srvl.SITE_CODE IS NULL)) 
 						AND srv.RATING_TYPE = srvl.RATING_TYPE 
-						AND srv.PART_NUMBER = srvl.PART_NUMBER 
-						AND srv.COMM_REF = srvl.COMM_REF 
+						AND (srv.PART_NUMBER = srvl.PART_NUMBER OR (srv.PART_NUMBER IS NULL AND srvl.PART_NUMBER IS NULL))
+						AND (srv.COMM_REF = srvl.COMM_REF OR (srv.COMM_REF IS NULL AND srvl.COMM_REF IS NULL)) 
 						AND srv.R_YR = srvl.R_MNT 
 						AND srv.R_MNT = srvl.R_YR
 				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
@@ -50,10 +52,10 @@ BEGIN
 				LEFT JOIN SR_VENDOR_RATE_QM srvl 
 					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
 						AND srv.V_NUMBER = srvl.V_NUMBER 
-						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND (srv.SITE_CODE = srvl.SITE_CODE OR (srv.SITE_CODE IS NULL AND srvl.SITE_CODE IS NULL)) 
 						AND srv.RATING_TYPE = srvl.RATING_TYPE 
-						AND srv.PART_NUMBER = srvl.PART_NUMBER 
-						AND srv.COMM_REF = srvl.COMM_REF 
+						AND (srv.PART_NUMBER = srvl.PART_NUMBER OR (srv.PART_NUMBER IS NULL AND srvl.PART_NUMBER IS NULL))
+						AND (srv.COMM_REF = srvl.COMM_REF OR (srv.COMM_REF IS NULL AND srvl.COMM_REF IS NULL)) 
 						AND srv.R_YR = srvl.R_MNT 
 						AND srv.R_MNT = srvl.R_YR
 				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
@@ -65,7 +67,7 @@ BEGIN
 				LEFT JOIN SR_VENDOR_RATE_QIC srvl 
 					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
 						AND srv.SUPPLIER_NUMBER = srvl.SUPPLIER_NUMBER 
-						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND (srv.SITE_CODE = srvl.SITE_CODE OR (srv.SITE_CODE IS NULL AND srvl.SITE_CODE IS NULL))  
 						AND srv.QIC_CODE = srvl.QIC_CODE 
 						AND srv.R_YR = srvl.R_MNT 
 						AND srv.R_MNT = srvl.R_YR
@@ -78,8 +80,8 @@ BEGIN
 				LEFT JOIN SR_VENDOR_RATE_CC srvl 
 					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
 						AND srv.V_NUMBER = srvl.V_NUMBER 
-						AND srv.SITE_CODE = srvl.SITE_CODE 
-						AND srv.COMM_REF = srvl.COMM_REF 
+						AND (srv.SITE_CODE = srvl.SITE_CODE OR (srv.SITE_CODE IS NULL AND srvl.SITE_CODE IS NULL))  
+						AND (srv.COMM_REF = srvl.COMM_REF OR (srv.COMM_REF IS NULL AND srvl.COMM_REF IS NULL)) 
 						AND srv.R_YR = srvl.R_MNT 
 						AND srv.R_MNT = srvl.R_YR
 				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
@@ -91,8 +93,8 @@ BEGIN
 				LEFT JOIN SR_VENDOR_RATE_PN srvl 
 					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
 						AND srv.V_NUMBER = srvl.V_NUMBER 
-						AND srv.SITE_CODE = srvl.SITE_CODE 
-						AND srv.PART_NUMBER = srvl.PART_NUMBER 
+						AND (srv.SITE_CODE = srvl.SITE_CODE OR (srv.SITE_CODE IS NULL AND srvl.SITE_CODE IS NULL)) 
+						AND (srv.PART_NUMBER = srvl.PART_NUMBER OR (srv.PART_NUMBER IS NULL AND srvl.PART_NUMBER IS NULL)) 
 						AND srv.R_YR = srvl.R_MNT 
 						AND srv.R_MNT = srvl.R_YR
 				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
