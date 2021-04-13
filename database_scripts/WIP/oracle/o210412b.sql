@@ -28,6 +28,8 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
+		-- Delete SQL only for MSSQL script, since it was mistakenly added only in MSSQL database but not in Oracle --
+		
 
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME) VALUES('APQ', 1042, 14, 'apqTskScheduleStatus');

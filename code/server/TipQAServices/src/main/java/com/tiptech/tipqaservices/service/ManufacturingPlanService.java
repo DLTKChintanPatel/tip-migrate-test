@@ -1,4 +1,4 @@
-// LINT_TAG E036CC94F76909ED902C5A3ABB8EEAB8964594DCAE52A4E15602B1E1E5A76D9C
+// LINT_TAG 83C552AB7E969292860B42ACFAB1C4A6386C8234D19851856EEE70173CE5D3D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1867,7 +1867,7 @@ public class ManufacturingPlanService {
         response.setSpecificInstructionList(snSpecInstructionsList);
         return response;
     }
-    
+
     public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) throws SQLException {
         AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
         Date dateModified = dateUtils.getCurrentDBDate();
@@ -2445,6 +2445,7 @@ public class ManufacturingPlanService {
                          manufacturingPlanDAO.updateRouteOperationStep(gOperationResponse, session);
                          break;
                      case "INSTRUCTIONS":
+                         SnSpecInstructions oldSpecInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), null);
                          SnSpecInstructions snSpecInstructionsResponse = manufacturingPlanDAO.UpdateGInstruction(request.specInstSn,
                                  request.businessUnit,
                                  userInfo.getLoginId(),
@@ -2462,6 +2463,7 @@ public class ManufacturingPlanService {
                                  request.planRevision,
                                  businessUnitList,
                                  "S", "WAITING");
+                         updateSnInstructionsDataSegments(snSpecInstructionsResponse, oldSpecInstruction);
                          session.flush();
                          session.clear();
                          if (!isNull(changeRecord)) {
