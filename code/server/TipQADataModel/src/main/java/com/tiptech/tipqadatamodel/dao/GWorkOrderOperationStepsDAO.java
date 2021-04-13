@@ -1,4 +1,4 @@
-// LINT_TAG A2FFC19A5A35419BB3699968D96012A32C1834F5D5ED2A07A438F1D7F1CF5F03
+// LINT_TAG 87D6F4A33F2ABDD24862A448D9887B64852D7B9D7C332D936F0F50D95DC7F3F0
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -23,7 +23,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
-    public String getMaxStepSnSqlToGetLatestSteps(String workOrderAlias, String routeRevAlias, String businessUnitCondition) {
+    public String getMaxStepSnSqlToGetLatestSteps(String workOrderAlias, String routeRevAlias, String businessUnitCondition, String changeEventAlias) {
         StringBuilder sb = new StringBuilder();
         sb.append(" SELECT MAX(STEP_SN)\n")
                 .append("FROM G_WORK_ORDER_OPERATION_STEPS B\n");
@@ -34,12 +34,15 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         if (!isNullorEmpty(routeRevAlias)) {
             sb.append("AND B.ROUTE_REV <= ").append(routeRevAlias).append("\n");
         }
+        if (!isNullorEmpty(changeEventAlias)) {
+            sb.append("AND B.CHANGE_EVENT_NUM <= ").append(changeEventAlias).append("\n");
+        }
         sb.append("GROUP BY B.GROUP_ID ");
         return sb.toString();
     }
     
     public List<FindFormGWorkOrderOperationStepsDTO> getWorkOrderOperationStepsList(String workOrder, String operationCode, 
-            String operationDesc, List<String> businessUnitList, String appliesToIp, String appliesToSn){
+            String operationDesc, List<String> businessUnitList, String appliesToIp, String appliesToSn, Long changeEventNum){
         StringBuilder sql = new StringBuilder(3000);
         sql.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
@@ -47,7 +50,8 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" G_OPERATION.OPERATION_DESC, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, ");
         sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV ) AS ROUTE_REV, ");
-        sql.append(" G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER ");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, ");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS ");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS ");
         sql.append(" LEFT JOIN G_WORK_ORDERS ");
         sql.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
@@ -57,7 +61,10 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
         sql.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)");
         sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN ( ")
-                .append(getMaxStepSnSqlToGetLatestSteps(isNullorEmpty(workOrder) ? null: ":workOrder", null, "IN (:businessUnitList)"))
+                .append(getMaxStepSnSqlToGetLatestSteps(isNullorEmpty(workOrder) ? null: ":workOrder",
+                        null,
+                        "IN (:businessUnitList)",
+                        changeEventNum == null ? null: ":changeEventNum"))
                 .append(" ) ");
         sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' ");
         if(!isNullorEmpty(operationCode)){
@@ -90,8 +97,8 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append("      AND OP2.BUSINESS_UNIT in (:businessUnitList) ) = 0 ) ");
         sql.append(" ) ");
         sql.append(" GROUP BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,");
-        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, G_OPERATION.OPERATION_DESC, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER");
-        sql.append(" ORDER BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, G_OPERATION.OPERATION_DESC, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS");
+        sql.append(" ORDER BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -106,7 +113,10 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             query.setParameter("operationDesc", operationDesc);
         }
         query.setParameterList("businessUnitList", businessUnitList);
-        
+        if(changeEventNum != null){
+            query.setParameter("changeEventNum", changeEventNum);
+        }
+
         List<Object[]> queryResponse = query.list();
         List<FindFormGWorkOrderOperationStepsDTO> response = new ArrayList<>();
         if(queryResponse != null && !queryResponse.isEmpty()){
@@ -138,7 +148,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
         sql.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit");
         sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN ( ")
-                .append(getMaxStepSnSqlToGetLatestSteps(isNullorEmpty(workOrder) ? null: ":workOrder", null, "= :businessUnit"))
+                .append(getMaxStepSnSqlToGetLatestSteps(isNullorEmpty(workOrder) ? null: ":workOrder", null, "= :businessUnit", null))
                 .append(" ) ");
         sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A'");
         sql.append(" AND ( ");

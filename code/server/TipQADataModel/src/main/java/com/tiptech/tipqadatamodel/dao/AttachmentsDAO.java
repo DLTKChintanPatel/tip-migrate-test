@@ -1,4 +1,4 @@
-// LINT_TAG 71BA52B76F7A08B1350A8CEE539360DB94F9A3501C68AB2D9C79D93A7F79DDFF
+// LINT_TAG CB8128BDC3520C0ACD8A665870A754D7E2E1A0078D28B457066B5EBDFD637404
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -158,7 +158,7 @@ public class AttachmentsDAO extends BaseDAO {
         return nidg.getNext(session, 1).getNextId();
     }
 
-    private long getNextAttachmentGrp(String tableName, String businessUnit) {
+    public long getNextAttachmentGrp(String tableName, String businessUnit) {
         return getNextId(tableName, businessUnit, "ATTACHMENT_GRP");
     }
 

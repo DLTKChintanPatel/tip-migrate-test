@@ -87,6 +87,8 @@ public class GWorkOrdersAudit extends DomainBase{
     private long changeEventNum;
     private String lotCode;
     private Long hostWorkOrderPriority;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
     
     public GWorkOrdersAudit() {
         super();
@@ -610,6 +612,22 @@ public class GWorkOrdersAudit extends DomainBase{
 
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 
     @Override

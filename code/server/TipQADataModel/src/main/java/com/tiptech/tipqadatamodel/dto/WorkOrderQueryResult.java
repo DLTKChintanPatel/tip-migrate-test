@@ -1,4 +1,4 @@
-// LINT_TAG 8CEA520BA154BBBCC3EBAB75F63EF2FA2DFD9BA63CA72E40763106DD7B1958C9
+// LINT_TAG 8D782404BDAA5EF8C6A48B5015A6E46866F3179F3813697498B9135BC0286034
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,7 +98,9 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String woPlanningApprovalType;
     private Long workOrderRevision;
     private String changeEventParentWorkOrder;
-    
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
+
     //GItemMaster
     private String proprietary;
     private String countryCode;
@@ -687,5 +689,21 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setChangeEventParentWorkOrder(String changeEventParentWorkOrder) {
         this.changeEventParentWorkOrder = changeEventParentWorkOrder;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
     }
 }

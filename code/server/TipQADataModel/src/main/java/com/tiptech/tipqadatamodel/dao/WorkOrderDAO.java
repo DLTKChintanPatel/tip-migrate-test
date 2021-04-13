@@ -1,4 +1,4 @@
-// LINT_TAG 4818824D1104CDB19492E82429B9E694A1B41E3AB1E81D4E70E0E4ED34DA5D51
+// LINT_TAG C61B4CA32E3E5E02555001A5E632E1E0A7E6115278C547008C189B820DD91CB6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -572,10 +572,7 @@ public class WorkOrderDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
-            session.saveOrUpdate(gWorkOrders);
-            copyProperties(gWorkOrders, gWorkOrdersAudit);
-            session.saveOrUpdate(gWorkOrdersAudit);
+            saveGWorkOrders(session, gWorkOrders);
             tx.commit();
             session.close();
 
@@ -586,6 +583,13 @@ public class WorkOrderDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+
+    public void saveGWorkOrders(Session session, GWorkOrders gWorkOrders) {
+        GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+        session.saveOrUpdate(gWorkOrders);
+        copyProperties(gWorkOrders, gWorkOrdersAudit);
+        session.saveOrUpdate(gWorkOrdersAudit);
     }
 
     public void reactivateGWorkOrders(GWorkOrders gWorkOrders) throws Exception {
@@ -1762,7 +1766,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_PROJECT.PRIORITY_RATING, \n ");
         sb.append("SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
         sb.append("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
-        sb.append("G_WORK_ORDERS.CHANGE_EVENT_PARENT_WORK_ORDER \n");
+        sb.append("G_WORK_ORDERS.CHANGE_EVENT_PARENT_WORK_ORDER, \n");
+        sb.append("G_WORK_ORDERS.HOLD_STEP_ORDER, \n");
+        sb.append("G_WORK_ORDERS.HOLD_STEP_ORDER_SUB \n");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -2293,6 +2299,8 @@ public class WorkOrderDAO extends BaseDAO {
 			record.setPrioritySequence((element[69] != null) ? ((BigDecimal) element[69]).longValue() : 0L);
 			record.setHostWorkOrderPriority((element[70] != null) ? ((BigDecimal) element[70]).longValue() : null);
             record.setChangeEventParentWorkOrder((String) element[71]);
+            record.setHoldStepOrder((element[72] != null) ? ((BigDecimal) element[72]).longValue() : null);
+            record.setHoldStepOrderSub((element[73] != null) ? ((BigDecimal) element[73]).longValue() : null);
 			response.add(record);
         }
         return response;
@@ -3516,6 +3524,9 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<GWorkOrders> getChildWorkOrders(Session session, String changeEventParentWorkOrder, String businessUnit) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "changeEventParentWorkOrder", changeEventParentWorkOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));

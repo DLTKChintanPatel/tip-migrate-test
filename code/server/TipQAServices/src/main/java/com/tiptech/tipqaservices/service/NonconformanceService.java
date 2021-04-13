@@ -7756,6 +7756,7 @@ public class NonconformanceService {
             List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
             for( RiTransact riTrans : riTransact) {
                 //get full closure traceable list
+                BigDecimal remainingQty = riTrans.getQtySn();
                 List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
                 if(ncLineClsList != null && ncLineClsList.size() > 0){
                     boolean firstTrans = true;
@@ -7764,6 +7765,9 @@ public class NonconformanceService {
                         BeanUtils.copyProperties(riTrans, trans);
                         trans.setAction(ncLine.getMrpDisCode());
                         trans.setQtySn(ncLine.getQuantity());
+                        if(remainingQty.compareTo(BigDecimal.ZERO) < 1) {
+                            continue;
+                        }
                         // Make new rows if qty was split in nc
                         if(!firstTrans){
                             trans.setRiTransactPk(0L);
@@ -7786,6 +7790,7 @@ public class NonconformanceService {
                                 }
                             }
                         }
+                        remainingQty = remainingQty.subtract(ncLine.getQuantity());
                         firstTrans = false;
                         riTransactList.add(trans);
                     }
