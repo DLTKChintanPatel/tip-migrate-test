@@ -824,7 +824,9 @@ class ncClosureController extends NonconformanceController {
     }
 
     clickLast () {
-        this.setActiveRecord( this.ncData.nclinesCls.length - 1 );
+        if(this.ncData && this.ncData.nclinesCls) {
+            this.setActiveRecord( this.ncData.nclinesCls.length - 1 );
+        }
     }
 
     clickCancel () {
