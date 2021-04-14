@@ -68,7 +68,8 @@ public class StgWoPickListDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
 
-        stgWoPickList.setQtyRequired(trimValue(stgWoPickList.getQtyRequired()));
+        stgWoPickList.setQtyRequired(
+                ((stgWoPickList.getQtyRequired() != null) ? trimValue(stgWoPickList.getQtyRequired()) : BigDecimal.ZERO));
 
         try {
             validateWoPickList(stgWoPickList, logId, agentInfo, logs);
