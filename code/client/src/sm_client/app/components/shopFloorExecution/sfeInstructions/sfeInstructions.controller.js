@@ -1,4 +1,4 @@
-// LINT_TAG 834F5EB60D1B4FAC39856CE0ECA330537D6F3C91BBDCFA9D20CC618BB60A3C27
+// LINT_TAG 59D4D9486A97F44EC8D737A698D496CF687852F96684431A36F991BEBAAF1742
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -853,12 +853,17 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     customeElementDataInstUpdated() {
-        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
-                this.domain.customElementsUpdated = true;
-                this.isCustomElementEdited = true;
-            }
-        });
+        if (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther) {
+            this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                    this.domain.customElementsUpdated = true;
+                    this.isCustomElementEdited = true;
+                }
+            });
+        } else {
+            this.domain.customElementsUpdated = true;
+            this.isCustomElementEdited = true;
+        }
     }
 
     // toggleImage () {

@@ -1,4 +1,4 @@
-// LINT_TAG C2C212C3A6D587ACDA6B57690DABF3A7566900DD6149387BF15B522D4D4BEFF
+// LINT_TAG 8DD58D5B1AF48EA410D08504BF4698A995DF2CAA858ED2A86CD1483B91F8F148
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -832,6 +832,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.closeMaintenanceMenu();
         var jsonData = JSON.stringify(attachmentUploadDTO);
         var url = API_BASE_URL + "updateAttachment";
+
+        attachmentUploadDTO = {};
 
         $http.put(url, jsonData)
             .then(function(response) {
