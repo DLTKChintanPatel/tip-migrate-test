@@ -5126,7 +5126,16 @@ public class ShopFloorService {
         if(("assetNumber".equals(request.getAssetInputType()) || "assetFamily".equals(request.getAssetInputType()))
                 && request.getAllowedAssetNumberOrFamily() != null
                 && request.getAllowedAssetNumberOrFamily().size() > 0) {
-            boolean isAllowedAssetNumberOrFamily = request.getAllowedAssetNumberOrFamily().contains(gtMaster.getToolNum());
+
+            boolean isInputAssetNumber = ("assetNumber".equals(request.getAssetInputType()));
+            boolean isAllowedAssetNumberOrFamily = false;
+            if (isInputAssetNumber) {
+                isAllowedAssetNumberOrFamily = request.getAllowedAssetNumberOrFamily().contains(gtMaster.getToolNum());
+            } else {
+                //Should be asset family then
+                isAllowedAssetNumberOrFamily = request.getAllowedAssetNumberOrFamily().contains(gtMaster.getToolFamily());
+            }
+
             if(!isAllowedAssetNumberOrFamily) {
                 response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER_FOR_THE_SPECIFIED_GROUP");
                 return  response;
