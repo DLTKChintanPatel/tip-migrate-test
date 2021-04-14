@@ -25,10 +25,10 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+      <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="preferredPart" type="string">
-      <column length="1" name="PREFERRED_PART" not-null="true" default = "'T'">
+      <column length="1" name="PREFERRED_PART" not-null="true">
         <comment>A flag which denotes the preferrred Alternate Part Number.</comment>
       </column>
     </property>

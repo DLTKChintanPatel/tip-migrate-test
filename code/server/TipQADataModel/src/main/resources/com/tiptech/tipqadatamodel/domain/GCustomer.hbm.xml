@@ -30,7 +30,7 @@
       <column length="20" name="HOST_CUSTOMER_ID"/>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+      <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="appliesToFracas" type="string">
       <column length="1" name="APPLIES_TO_FRACAS" not-null="true">

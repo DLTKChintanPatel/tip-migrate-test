@@ -820,7 +820,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("and ((UL_SERIAL_NUMBER IS NULL) or (UL_SERIAL_NUMBER = ''))  ");
         sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sb.append("and (R_STATUS = 'A') ");
-        sb.append("and UL_OPERATION <> :SCRAP_OPERATION) ");
+        sb.append("and UL_OPERATION <> :SCRAP_OPERATION ");
         if (isConfigComplete.length() > 0) {
             sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
         }

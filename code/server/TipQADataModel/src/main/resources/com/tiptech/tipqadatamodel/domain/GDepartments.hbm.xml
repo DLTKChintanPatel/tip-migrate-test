@@ -38,7 +38,7 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+      <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
       <column name="HOST_LAST_IMPORT_DATE" length="8"/>
