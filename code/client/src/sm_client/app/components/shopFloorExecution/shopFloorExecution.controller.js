@@ -1622,7 +1622,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (operationsList && operationsList.length > 0) {
             let rowToBeSelected = {};
             for (let i = 0; i < operationsList.length; i++) {
-                if (operationsList[i].operationStatus != "C" && operationsList[i].launchExternalType != "P") {
+                if (operationsList[i].operationStatus != "C" && operationsList[i].launchExternalType != "P" && operationsList[i].altOperation != "Y") {
                     rowToBeSelected = operationsList[i];
                     break;
                 }
