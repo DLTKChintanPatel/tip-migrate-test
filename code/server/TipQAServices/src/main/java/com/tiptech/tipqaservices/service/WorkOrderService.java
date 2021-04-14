@@ -1756,12 +1756,12 @@ public class WorkOrderService {
                     orderQtyIPScrap = orderQtyIPScrap.add(ipRecord.getQtyScrap());
                 }
                 String tempLaunchtType = gWorkOrderOperationSteps.getLaunchExternalType();
-                if(!"N".equals(tempLaunchtType) && (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
+                if(!"N".equals(tempLaunchtType) && !"P".equals(tempLaunchtType) && (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
                     response.setCanClose("N");
                     response.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                     break;
-                }
-                if("N".equals(tempLaunchtType)) {
+                } 
+                if("N".equals(tempLaunchtType) || "P".equals(tempLaunchtType)) {
                     BigDecimal scrapQty = gWorkOrderOperationSteps.getQtyScrap() == null 
                             ? new BigDecimal(0L)
                             : gWorkOrderOperationSteps.getQtyScrap();
