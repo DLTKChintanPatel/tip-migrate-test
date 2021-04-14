@@ -52,6 +52,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.Date;
 import java.util.List;
 
 
@@ -108,15 +109,25 @@ public class LicenseDAO extends BaseDAO {
         return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }
 
-    public boolean recordHourlyCount() {
+    public synchronized boolean recordHourlyCount(Date timeNow) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAudit.class);
-        List<GAudit> gAudits = cr.list();
-        GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
-        hourlyCount.setDateHour(dateUtils.getCurrentDBDate());
-        hourlyCount.setUserCount(new Long(gAudits.size()));
-        hourlyCount.setBusinessUnit("!!!");
-        session.save(hourlyCount);
+
+        Criteria cr = session.createCriteria(GAuditHourlyCnt.class);
+        cr.add(Restrictions.eq("dateHour", timeNow));
+        cr.add(Restrictions.eq("businessUnit", "!!!"));
+        GAuditHourlyCnt gAuditHourlyCnt = (GAuditHourlyCnt) cr.uniqueResult();
+
+        if(gAuditHourlyCnt == null) {
+            List<GAudit> gAudits = session.createCriteria(GAudit.class).list();
+            GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
+            hourlyCount.setDateHour(dateUtils.getCurrentDBDate());
+            hourlyCount.setUserCount(new Long(gAudits.size()));
+            hourlyCount.setBusinessUnit("!!!");
+            session.save(hourlyCount);
+        } else {
+            logger.info("Recording hourly user count skipped");
+        }
+
         return true;
     }
 

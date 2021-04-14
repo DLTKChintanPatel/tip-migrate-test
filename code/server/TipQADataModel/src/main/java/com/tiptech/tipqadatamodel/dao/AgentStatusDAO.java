@@ -1,6 +1,7 @@
 // LINT_TAG F11EFFAFFD092ECC23036B3DAD5781F24D78D360B614F31AC0032EF1CF2C8922
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -17,6 +18,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * @author touhid
@@ -69,6 +71,34 @@ public class AgentStatusDAO {
         }
 
         return agentStatus;
+    }
+
+    public boolean isAgentServerUsed(String agentServer) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" SELECT * FROM G_AGENT_SERVERS ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(GAgentServers.class);
+        List<GAgentServers> statusList = query.list();
+
+        if(statusList.isEmpty()) {
+            //If there is no record in G_AGENT_SERVERS
+            return true;
+        } else {
+            sb = new StringBuilder(200);
+            sb.append(" SELECT * \n" +
+                    "FROM G_AGENT_SERVERS\n" +
+                    "WHERE UPPER(AGENT_SERVER) = :agentServer AND AGENT_SERVERS_PK =\n" +
+                    "  (SELECT AGENT_SERVERS_PK\n" +
+                    "  FROM G_AGENT_STATUS\n" +
+                    "  WHERE AGENT_STATUS_PK =\n" +
+                    "    (SELECT MAX(AGENT_STATUS_PK) FROM G_AGENT_STATUS)) ");
+            SQLQuery query2 = session.createSQLQuery(sb.toString());
+            query2.setParameter("agentServer", agentServer.toUpperCase());
+            query2.addEntity(GAgentServers.class);
+            statusList = query2.list();
+            return !statusList.isEmpty();
+        }
     }
 
     public void update(GAgentStatus status) {
