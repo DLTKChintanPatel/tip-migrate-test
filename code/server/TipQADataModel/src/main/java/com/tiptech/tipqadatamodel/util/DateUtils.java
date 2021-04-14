@@ -400,6 +400,15 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     };
+
+    public static Date truncateSeconds(Date date) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        Date result = cal.getTime();
+        return result;
+    };
     
     public static Date endDate(Date date) {
         Calendar cal = Calendar.getInstance();
