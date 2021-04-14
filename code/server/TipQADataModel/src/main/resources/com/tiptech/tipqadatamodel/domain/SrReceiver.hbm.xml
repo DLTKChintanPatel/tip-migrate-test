@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="receiverNum" type="string">
-            <column length="50" name="RECEIVER_NUM" not-null="true">
+            <column length="50" name="RECEIVER_NUM">
                 <comment>Receiver Number: The number of the Receiving Report on which the parts were received at the site.</comment>
             </column>
         </property>
@@ -38,7 +38,7 @@
             </column>
         </property>
         <property name="RStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+            <column length="1" name="R_STATUS" not-null="true"/>
         </property>
         <property name="srReceiverId" type="long">
             <column name="SR_RECEIVER_ID" not-null="true" precision="10" scale="0">
@@ -61,7 +61,7 @@
             <column length="1" name="COMBINED"/>
         </property>
         <property name="shipmentNum" type="long">
-            <column name="SHIPMENT_NUM" not-null="true" precision="10" scale="0" />
+            <column name="SHIPMENT_NUM" precision="10" scale="0"/>
         </property>
         <property name="quantityDelivered" type="big_decimal">
             <column name="QUANTITY_DELIVERED" precision="14" scale="4"  default="0"/>

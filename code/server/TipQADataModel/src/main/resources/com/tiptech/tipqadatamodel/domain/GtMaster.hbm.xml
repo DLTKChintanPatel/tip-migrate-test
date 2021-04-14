@@ -116,7 +116,7 @@
       </column>
     </property>
     <property name="calIntOrExt" type="string">
-      <column length="1" name="CAL_INT_OR_EXT" default = "'I'">
+      <column length="1" name="CAL_INT_OR_EXT">
         <comment>Calibration Internal External: Two types of Calibration/Inspection may be specified:I = InternalE = External</comment>
       </column>
     </property>
@@ -126,12 +126,12 @@
       </column>
     </property>
     <property name="calStandard" type="string">
-      <column length="1" name="CAL_STANDARD" not-null="true" default = "'F'">
+      <column length="1" name="CAL_STANDARD" not-null="true">
         <comment>Calibration Standard Check Box: If checked (true), standard calibration option will be used.</comment>
       </column>
     </property>
     <property name="gtStatusCode" type="string">
-      <column length="4" name="GT_STATUS_CODE" default = "'NEW'">
+      <column length="4" name="GT_STATUS_CODE">
         <comment>Tool Status: A user-defined field to describe whether a tool is in stock, out for repair, checked out, etc., so the user knows if the unit is
                 available.</comment>
       </column>
@@ -257,7 +257,7 @@
       </column>
     </property>
     <property name="useAsTstStation" type="string">
-      <column length="1" name="USE_AS_TST_STATION" not-null="true" default = "'F'" >
+      <column length="1" name="USE_AS_TST_STATION" not-null="true">
         <comment>Use as a Test Station</comment>
       </column>
     </property>
@@ -278,7 +278,7 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+      <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="origFrequency" type="java.lang.Long">
       <column name="ORIG_FREQUENCY" precision="10" scale="0">
@@ -484,7 +484,7 @@
       <column name="CALIBRATION_COST" precision="15" scale="4"/>
     </property>
     <property name="invLastAccounted" type="string">
-      <column length="1" name="INV_LAST_ACCOUNTED" not-null="true" default = "'F'"/>
+      <column length="1" name="INV_LAST_ACCOUNTED" not-null="true"/>
     </property>
     <property name="technician" type="string">
       <column length="8" name="TECHNICIAN"/>

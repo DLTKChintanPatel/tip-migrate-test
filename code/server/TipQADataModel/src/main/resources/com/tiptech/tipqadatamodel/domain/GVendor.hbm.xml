@@ -150,7 +150,7 @@
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+      <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="ratemonth" type="java.lang.Long">
       <column name="RATEMONTH" precision="10" scale="0">
@@ -271,7 +271,7 @@
       </column>
     </property>
     <property name="subtierType" type="string">
-      <column length="1" name="SUBTIER_TYPE" not-null="true" default = "'P'">
+      <column length="1" name="SUBTIER_TYPE" not-null="true">
         <comment>3 valid values, P (Primary) S (subtier) B (both).</comment>
       </column>
     </property>

@@ -23,7 +23,7 @@
           <column length="1" name="SOURCE_INSP" default="'F'" not-null="true"/>
         </property>
         <property name="operationCode" type="string">
-          <column length="15" name="OPERATION_CODE" not-null="true"/>
+          <column length="15" name="OPERATION_CODE"/>
         </property>
         <property name="partNumber" type="string">
           <column length="50" name="PART_NUMBER"/>
@@ -89,7 +89,7 @@
           <column length="25" name="DEFECT_LOCATION"/>
         </property>
         <property name="processCode" type="string">
-          <column length="20" name="PROCESS_CODE" not-null="true"/>
+          <column length="20" name="PROCESS_CODE"/>
         </property>
         <property name="periodType" type="string">
           <column length="1" name="PERIOD_TYPE" default="'N'" not-null="true"/>
@@ -131,7 +131,7 @@
           <column length="1" name="TOLERANCE_TYPE" default="'D'" not-null="true"/>
         </property>
         <property name="preloadQtyType" type="string">
-          <column length="1" name="PRELOAD_QTY_TYPE" not-null="true"/>
+          <column length="1" name="PRELOAD_QTY_TYPE"/>
         </property>
         <property name="numberRowsPerPiece" type="java.lang.Long">
           <column name="NUMBER_ROWS_PER_PIECE" precision="10" scale="0"/>
