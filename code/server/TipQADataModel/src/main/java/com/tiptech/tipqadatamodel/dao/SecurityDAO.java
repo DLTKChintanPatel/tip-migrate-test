@@ -1452,6 +1452,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("tcmAccess", "TCM");
         modulePropertyMap.put("apqAccess", "APQ");
         modulePropertyMap.put("fmeAccess", "FME");
+        modulePropertyMap.put("rskAccess", "RSK");
 
         return modulePropertyMap;
     }

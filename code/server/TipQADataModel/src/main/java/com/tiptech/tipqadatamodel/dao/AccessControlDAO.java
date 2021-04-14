@@ -822,6 +822,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
             acIdsBum.setTcmAccess(acIdsBumExt.getTcmAccess());
             acIdsBum.setApqAccess(acIdsBumExt.getApqAccess());
+            acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
             acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
         }
 
@@ -962,6 +963,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setMdAccess(login.getMdAccess());
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
             acIdsBumExt.setApqAccess(login.getApqAccess());
+            acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.update(acIdsBumExt);
         } else {
@@ -971,6 +973,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setMdAccess(login.getMdAccess());
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
             acIdsBumExt.setApqAccess(login.getApqAccess());
+            acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.save(acIdsBumExt);
         }
@@ -983,6 +986,7 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
         bumAuditExt.setTcmAccess(acIdsBumAudit.getTcmAccess());
         bumAuditExt.setApqAccess(acIdsBumAudit.getApqAccess());
+        bumAuditExt.setRskAccess(acIdsBumAudit.getRskAccess());
         bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
@@ -2071,6 +2075,10 @@ public class AccessControlDAO extends BaseDAO {
             case "APQ":
                 moduleParam = "appliesToApq";
                 lastModuleReadParam = "lastApqMotdSn";
+                break;
+            case "RSK":
+                moduleParam = "appliesToRsk";
+                lastModuleReadParam = "lastRskMotdSn";
                 break;
             default:
                 moduleParam = null;
