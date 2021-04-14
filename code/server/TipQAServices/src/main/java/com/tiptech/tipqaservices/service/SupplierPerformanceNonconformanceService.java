@@ -186,8 +186,8 @@ public class SupplierPerformanceNonconformanceService {
             totalLots = qualityLots.getQtyAccepted().add(qualityLots.getQtyRejected());
         }
           
-        BigDecimal wtPcs = new BigDecimal(srSetup.getNcWeightPieces());
-        BigDecimal wtLots = new BigDecimal(srSetup.getNcWeightLots());
+        BigDecimal wtPcs = ((srSetup!= null && srSetup.getNcWeightPieces() != null) ? new BigDecimal(srSetup.getNcWeightPieces()) : BigDecimal.ZERO);
+        BigDecimal wtLots = ((srSetup!= null && srSetup.getNcWeightLots() != null) ?new BigDecimal(srSetup.getNcWeightLots()): BigDecimal.ZERO);
             
         BigDecimal ncPcsEval = BigDecimal.ZERO;
         BigDecimal ncLotsEval = BigDecimal.ZERO;
