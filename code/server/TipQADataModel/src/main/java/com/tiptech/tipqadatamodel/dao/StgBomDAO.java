@@ -261,7 +261,7 @@ public class StgBomDAO {
         stgBomLower.setLlPartNumber((String) queryResult[11]);
         stgBomLower.setLlPartRev((String) queryResult[12]);
         stgBomLower.setLlComponentFindNumber(queryResult[9] == null ? null: queryResult[9].toString());
-        stgBomLower.setLlQuantity(queryResult[13] == null ? null: (BigDecimal) queryResult[13]);
+        stgBomLower.setLlQuantity(queryResult[13] == null ? BigDecimal.ZERO: (BigDecimal) queryResult[13]);
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[17]);
         stgBomLower.setLlEffectStartDate((Date) queryResult[16]);
@@ -323,7 +323,7 @@ public class StgBomDAO {
         stgBomLower.setLlPartNumber((String) queryResult[13]);
         stgBomLower.setLlPartRev((String) queryResult[15]);
         stgBomLower.setLlComponentFindNumber(queryResult[16] == null ? null: queryResult[16].toString());
-        stgBomLower.setLlQuantity(queryResult[18] == null ? null: (BigDecimal) queryResult[18]);
+        stgBomLower.setLlQuantity(queryResult[18] == null ? BigDecimal.ZERO: (BigDecimal) queryResult[18]);
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[20]);
         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);

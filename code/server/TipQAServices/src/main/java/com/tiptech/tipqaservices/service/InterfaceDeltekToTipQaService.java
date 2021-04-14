@@ -310,7 +310,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setLlPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[4]));
                         stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
                         stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
-                        stgBomLower.setLlQuantity(queryResult[6] == null ? null: (BigDecimal) queryResult[6]);
+                        stgBomLower.setLlQuantity(queryResult[6] == null ? BigDecimal.ZERO: (BigDecimal) queryResult[6]);
                         stgBomLower.setLlComponentReleaseDate((Date) queryResult[18]);
                         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
                         stgBomLower.setLlEffectEndDate((Date) queryResult[22]);
@@ -859,7 +859,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setSoftwareType((lowerQueryResult[28] != null) ? String.valueOf(lowerQueryResult[28]) : "F");
             stgBomLower.setAttachmentGrp((lowerQueryResult[32] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[32])) : 0L);
             stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
-            stgBomLower.setLlQuantity((BigDecimal) lowerQueryResult[3]);
+            stgBomLower.setLlQuantity(lowerQueryResult[3] == null ? BigDecimal.ZERO: (BigDecimal) lowerQueryResult[3]);
             stgBomLower.setLlCustCode((lowerQueryResult[4] != null) ? String.valueOf(lowerQueryResult[4]) : null);
             stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(lowerQueryResult[5]));
             stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[10]));
