@@ -67,6 +67,7 @@ public class StgWoPickListDAO {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+
         stgWoPickList.setQtyRequired(trimValue(stgWoPickList.getQtyRequired()));
 
         try {
@@ -308,12 +309,15 @@ public class StgWoPickListDAO {
     }
 
     private BigDecimal trimValue(BigDecimal bigDecimalvalue) {
-        Long value = bigDecimalvalue.longValue();
-        String stringValue = String.valueOf(value);
-        if(stringValue.length() <= 9) {
-            return bigDecimalvalue;
+        BigDecimal result = bigDecimalvalue;
+        if(bigDecimalvalue != null) {
+            Long value = bigDecimalvalue.longValue();
+            String stringValue = String.valueOf(value);
+            if (stringValue.length() > 9) {
+                result = BigDecimal.valueOf(Long.parseLong(stringValue.substring(0, 8)));
+            }
         }
-        return  BigDecimal.valueOf(Long.parseLong(stringValue.substring(0,8)));
+        return result;
     }
 
     public BigDecimal getPickListSequenceNo(String workOrder, String hostOrganization, String businessUnit) {
