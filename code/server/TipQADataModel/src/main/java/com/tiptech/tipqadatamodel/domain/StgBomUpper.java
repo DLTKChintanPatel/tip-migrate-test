@@ -1,4 +1,4 @@
-// LINT_TAG AECEDD27D2704ED4D9CD4CB7593CFA38277C72AD7D9BD340B7A51A84B1A7CD1B
+// LINT_TAG 6BB21E50E1246116BB450DE1B6050E57CD874B37B808C63E781CC93CE68AA6A9
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -8,8 +8,6 @@ public class StgBomUpper extends StgMasterBase {
     private String ulPartNumber;
     private String ulPartRev;
     private String businessUnit;
-    private String rStatus;
-    private String transType;
     private String workOrder;
     private Long ulBomMtsn;
     private long attachmentGrp;
@@ -48,26 +46,6 @@ public class StgBomUpper extends StgMasterBase {
     @Override
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-
-    @Override
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    @Override
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
-    @Override
-    public String getTransType() {
-        return transType;
-    }
-
-    @Override
-    public void setTransType(String transType) {
-        this.transType = transType;
     }
 
     public String getWorkOrder() {
@@ -112,7 +90,7 @@ public class StgBomUpper extends StgMasterBase {
 
     @Override
     public String toString() {
-        return "StgBomUpper{" + "bomUpperId=" + bomUpperId + ", ulPartNumber=" + ulPartNumber + ", ulPartRev=" + ulPartRev + ", businessUnit=" + businessUnit + ", rStatus=" + rStatus + ", transType=" + transType + ", workOrder=" + workOrder + ", ulBomMtsn=" + ulBomMtsn + ", attachmentGrp=" + attachmentGrp + ", alternate=" + alternate + ", bomConfigId=" + bomConfigId + '}';
+        return "StgBomUpper{" + "bomUpperId=" + bomUpperId + ", ulPartNumber=" + ulPartNumber + ", ulPartRev=" + ulPartRev + ", businessUnit=" + businessUnit + ", workOrder=" + workOrder + ", ulBomMtsn=" + ulBomMtsn + ", attachmentGrp=" + attachmentGrp + ", alternate=" + alternate + ", bomConfigId=" + bomConfigId + '}';
     }
     
     

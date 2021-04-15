@@ -1,4 +1,4 @@
-// LINT_TAG 39B1AECE0BC1163C5424A7AD98E64F6CAE1AD8AC39C21C258BA1D7772E4C00A
+// LINT_TAG AFD98035204D156466498E919800FEE3AF1BF79F99F82078134501D7C136EE7C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8582,7 +8582,7 @@ public class ReceivingInspectionService {
     public GItemMaster getTraceabilityInformation(String businessUnit, String warehouse, String partNumber, GItemMaster itemMaster){
         GBusinessUnit gBusinessUnit = businessUnitDao.getMaxRevBusinessUnit(businessUnit);
         GItemMaster traceabilityInformation = new GItemMaster();
-        GWarehouseToItemRel warehouseItemRelation = gWarehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, partNumber, warehouse, itemMaster.getHostOrganization());
+        GWarehouseToItemRel warehouseItemRelation = gWarehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, partNumber, warehouse, null);
         if("F".equals(gBusinessUnit.getEnableWarehouseItemRel()) || warehouseItemRelation == null){
             traceabilityInformation = itemMaster;
         }else{

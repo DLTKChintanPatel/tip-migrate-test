@@ -1,4 +1,4 @@
-// LINT_TAG 53E2A5F515C65956789032A658700AA1C179143B07802759A65DF9FB39D3C3BA
+// LINT_TAG 12C1BDEFBD7481C5A1FD2C177886E18B4FA0B828219543621315195FD875E859
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1732,13 +1732,19 @@ public class TrainingManagementService {
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
         
         List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria);
+
+        List<TmPersonnelDTO> filteredListWithoutDuplicate = new ArrayList<>();
         
         for(TmPersonnelDTO tmPersonnelDTO: list){
-            List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
-            tmPersonnelDTO.setTmpersonnelJobDTO(jobList);
+            TmPersonnelDTO duplicateTmPersonnel = filteredListWithoutDuplicate.stream().filter(record -> record.getTmPersonnelPk() == tmPersonnelDTO.getTmPersonnelPk()).findAny().orElse(null);
+            if(duplicateTmPersonnel == null) {
+                filteredListWithoutDuplicate.add(tmPersonnelDTO);
+                List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
+                tmPersonnelDTO.setTmpersonnelJobDTO(jobList);
+            }
         }
         
-        response.setTmPersonnelDTO(list);
+        response.setTmPersonnelDTO(filteredListWithoutDuplicate);
         
         return response;
     }
