@@ -5870,7 +5870,7 @@ class AppController extends ComponentController {
     getEditorConfigBuConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = 400;
         editorConfig.readOnly = 'true'; // Readonly parms or function
         editorConfig.bindingOptions = {
             "value":    'vm.buHomeScreenComment',
