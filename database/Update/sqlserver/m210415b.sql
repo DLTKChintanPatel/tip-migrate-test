@@ -40,9 +40,9 @@ Begin
 						   BUSINESS_UNIT,
 						   DM_TYPE_CODE,
 						   'T',
-						   'DEFAULT DM ESCALATION TEMPLATE',
-						   'DEFAULT DM NOTIFICATION TEMPLATE',
-						   'DEFAULT DM ESCALATION TEMPLATE'
+						   'Default DM Escalation Template',
+						   'Default DM Notification Template',
+						   'Default DM Escalation Template'
 					FROM
 						   DM_TYPE
 					WHERE
@@ -71,9 +71,9 @@ Begin
 						   DM_TYPE_CODE,
 						   BUSINESS_UNIT,
 						   'T',
-						   'DEFAULT DM ESCALATION TEMPLATE',
-						   'DEFAULT DM NOTIFICATION TEMPLATE',
-						   'DEFAULT DM ESCALATION TEMPLATE'
+						   'Default DM Escalation Template',
+						   'Default DM Notification Template',
+						   'Default DM Escalation Template'
 					FROM
 						   DM_TYPE_HIST
 					WHERE
