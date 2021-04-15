@@ -1,4 +1,4 @@
-// LINT_TAG F268FBB73234E05F24137F4D1C80229F6EFDDA0C3549CBB27CF535C7980585DA
+// LINT_TAG 56D6DB88ED39EBBF0A42B3B31751C3AB18EF5BDA0FB13B1D01E9EA074DB7501
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1387,7 +1387,7 @@ class IpInspectResultController extends IpInspectController {
                 if (data.message) {
                     reject(data.message);
                 } else {
-                    if(data.results && data.results.length > 0) {
+                    if (data.results && data.results.length > 0) {
                         for (let result of data.results) {
                             if (result.wecoResult) {
                                 let rulesViolated = [];
@@ -3515,7 +3515,8 @@ class IpInspectResultController extends IpInspectController {
     validateSerialNumForNC(mrbSerials, uniqueCriteriaList, instructionsList) {
         let failedSerials = [];
         mrbSerials.forEach(serial => {
-            let index = this.selectedCriteria.findIndex(row => row.serialNumber === serial.serialNum);
+            // TWJ-4901 issue is one or the other serial numbers when trace by is lot could be null or blank string
+            let index = this.selectedCriteria.findIndex(row => ((row.serialNumber === serial.serialNum) || ((row.serialNumber == null || row.serialNumber == "") && (serial.serialNum == null || serial.serialNum == ""))));
             if (index < 0) {
                 failedSerials.push(serial.serialNum);
             }

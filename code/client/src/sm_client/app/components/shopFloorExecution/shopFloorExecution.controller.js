@@ -9075,12 +9075,16 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.domain.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                let serialNumbers = [];
+                                if(this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
+                                    serialNumbers = this.domain.workOrderSerialNumbers.map(x => x.serialnum);
+                                }
                                 let params1 = {
                                     "workOrderOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
                                     "currentWoOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
                                     "nextWoOperationStep":    this.getNextWoOperationRecord(),
                                     "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
-                                    "serialNumbers":          this.domain.workOrderSerialNumbers ? this.domain.workOrderSerialNumbers : [],
+                                    "serialNumbers":          serialNumbers,
                                     "customElementsData":     this.customElementsDataFromDb,
                                     "routeRev":               this.domain.selectedWorkOrderData.routeRev,
                                     "planNumber":             this.domain.selectedWorkOrderData.planNumber,
