@@ -1,4 +1,4 @@
-// LINT_TAG F8D6D62021C06F659B37E4CCF520E02E12A8627E4F0B9F8178CCAF2C59BBDA4
+// LINT_TAG DEC60CEBF1413A370F81FD52E6BA63BD7BE639F9F487BB73CE1656A0377D7202
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -431,7 +431,7 @@ public class WorkOrderController {
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
         } catch (Exception e) {
-            logger.error("Traveller Report debug -> " + e.getMessage() , e);
+            logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
