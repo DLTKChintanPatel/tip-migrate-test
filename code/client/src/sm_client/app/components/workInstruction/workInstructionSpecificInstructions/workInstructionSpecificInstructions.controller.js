@@ -1,4 +1,4 @@
-// LINT_TAG 55AAA4A1747144C46CF718640B34F08193776FAE10AD4337130CEC34E65F7FC6
+// LINT_TAG 48FED5995EBE5FF24E67D7FE03B0DDB3682EDEC067A963CB8ED951E6E7B408C7
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -450,7 +450,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         //clear out specific instructions domain
                         this.clearSpecificInstructionDomain();
                     }
-                    this.getWorkOrder();
+                    this.updateWorkOrder();
                     this.scope.$broadcast(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED);
                 }
             });
@@ -592,7 +592,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         }
     }
 
-    getWorkOrder() {
+    updateWorkOrder() {
         if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
             let params = {
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
