@@ -29,17 +29,10 @@ Begin
 
     -- Delete SQL only for MSSQL script, since it was mistakenly added only in MSSQL database but not in Oracle --
 
-	select @cnt = count(1) from Q_FIELD where ID = 1041;
-    if @cnt > 0
-    BEGIN
-		DELETE FROM Q_FIELD WHERE ID = 1041;
-	END;
-	
-	select @cnt = count(1) from Q_TYPE_FIELDS where ID = 1041;
-    if @cnt > 0
-    BEGIN
-		DELETE FROM Q_TYPE_FIELDS WHERE ID = 1041;
-	END;
+    DELETE FROM Q_FIELD WHERE ID = 1041;
+
+    DELETE FROM Q_TYPE_FIELDS WHERE Q_FIELD_ID = 1041;
+
 
     select @cnt = count(1) from Q_TYPE_QUICKFIELD where Q_TYPE = 'APQ' and Q_FIELD_ID = 1043;
     if @cnt < 1
