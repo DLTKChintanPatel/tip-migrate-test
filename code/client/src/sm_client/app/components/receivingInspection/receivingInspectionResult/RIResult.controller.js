@@ -1,4 +1,4 @@
-// LINT_TAG 93D06B21ED11D8DC9FA08C374A62614BF7A46C00A70D174501D4BDA6DF2E08F8
+// LINT_TAG 61061A97DC40FADD7D65AFBC4FE4A53B5F4317B3EBD375D0A9579520A160DF30
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1008,14 +1008,14 @@ class RIResultController extends ReceivingInspectionController {
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-                        
+
             this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     var self = this;
                     let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
                         return element[0] == self.domain.focusId;
                     });
-            
+
                     if (index > -1) {
                         this.domain.savedDataConfirmMsgs.splice(index, 1);
                         this.resultAcceptedWarnings.push(this.domain.focusId);
@@ -1685,7 +1685,8 @@ class RIResultController extends ReceivingInspectionController {
     validateSerialNumForNC(mrbSerials, qtyInsp, qtyMrb) {
         let failedSerials = [];
         mrbSerials.forEach(serial => {
-            let index = this.selectedFailedCriteria.findIndex(row => row.serialNum === serial.beginningSn);
+            // TWJ-4901 issue is one or the other serial numbers when trace by is lot could be null or blank string
+            let index = this.selectedFailedCriteria.findIndex(row => ( (row.serialNum === serial.beginningSn) || ((row.serialNum == null || row.serialNum == "") && (serial.beginningSn == null || serial.beginningSn == ""))));
             if (index < 0) {
                 failedSerials.push(serial.beginningSn);
             }
