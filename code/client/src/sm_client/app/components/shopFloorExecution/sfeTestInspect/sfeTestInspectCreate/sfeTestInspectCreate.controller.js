@@ -1,4 +1,4 @@
-// LINT_TAG B35D20F4D3B0840176167E08645AE9A7C8DD7649565DBB45B75B2B9744034549
+// LINT_TAG D74AD3A178F80B0E8F5872F46922167ABCA7A21A1443543A113909940A60F01B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -235,7 +235,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         });
         this.userData = this.dataService.getUser().getUserData();
         this.sfeTestAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
-        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C') {
+
+        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C' && !this.domain.readonlyOpSteps) {
             if (this.sfeTestAccess) {
                 if (this.sfeTestAccess.accessType == 'V') {
                     this.inspectionViewOnly = true;
