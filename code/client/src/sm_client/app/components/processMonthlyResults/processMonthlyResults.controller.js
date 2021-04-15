@@ -1,4 +1,4 @@
-// LINT_TAG A99F57E62F7776663D1BE5F7231920953205E69689FF070F02995757E76B9CAB
+// LINT_TAG 917B13E929E15114B15D3F0CAD1DBCDC0AD364F7A2E465F7321A8B8AB683D514
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -460,9 +460,9 @@ class ProcessMonthlyResultsController extends ComponentController {
             case "PO_LINE_RATING":
                 return [ "OrderedPieces", "EarlyPieces", "LatePieces" ];
             case "CA_PENALTY":
-                return [ "TotalQty", "pmCa", "LateAction", "pmLa", "taskPlanLateAction", "LateResponse", "pmLr" ];
+                return [ "TotalQty", "pmCA", "LateAction", "pmLA", "taskPlanLateAction", "LateResponse", "pmLR" ];
             case "CA_RATING":
-                return [ "Monthsfound", "penalty" ];
+                return [ "MonthsFound", "Penalty" ];
             case "NC_RATING_1":
                 return [ "DeliveryPcs", "NcPcsEval", "WtPcs", "DeliveryLots", "NcLotsEval", "WtLots" ];
             case "NC_RATING_2":
