@@ -1,4 +1,4 @@
-// LINT_TAG 9E66725818951F4CA4E7A760BF51BD54CBC73EFEFB74A975C6854512A4C05B36
+// LINT_TAG 46720064DF1D1B221526C5F763E15B2E4F01296747313AD230199194515DB3D6
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -78,12 +78,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } );
 
         $scope.$on( 'BATCH_LOCKED', function ( event, arg ) {
-            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true);
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true, true);
         } );
 
         $scope.$on( 'OP_STEP_READONLY_LOGIC_CHANGED', (event, arg) => {
             let isReadOnly = arg ? arg.opStepReadOnly : true;
-            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, isReadOnly);
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, isReadOnly, true);
         } );
 
         $scope.$on( 'tip:logout', ( event ) => {
@@ -259,6 +259,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     buildCustomDataElements() {
         this.setSpecificInstructions();
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
+            || (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.status == 'C') || this.domain.sfeViewOnly;
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
                 element.embeddedHtml = true;
@@ -1298,8 +1300,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         let batchNumber = null;
         if (!this.objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;
-            this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
-            || batchRecord.status == 'C' || this.domain.sfeViewOnly;
         }
         //this.customElementInstData = {};
         let customDataCaptureInstViewIndexsThatHaveData = new Set();

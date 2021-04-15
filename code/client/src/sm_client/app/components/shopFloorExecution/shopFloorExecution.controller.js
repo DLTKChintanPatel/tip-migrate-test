@@ -1,4 +1,4 @@
-// LINT_TAG 2A80F1199A4A4BC8229561E35D14E035A200C627ECAEFC7F3CC9B6B0AFFA005C
+// LINT_TAG 50BACEA8F5FF98B4BC3472654390D9E60FA5ABF8C4F6837E21C43B355F3A7668
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17451,16 +17451,20 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    setCustomeElementsReadonlyFlag(customElements, isReadOnly) {
+    setCustomeElementsReadonlyFlag(customElements, isReadOnly, forInstructions) {
         if (customElements && customElements.length > 0) {
             customElements.forEach(element => {
                 element.isReadOnly = isReadOnly;
+                element.isViewOnlyUser = isReadOnly;
                 if (element.elementType === "recordAsset") {
                     if (element.subElements && element.subElements.length > 0) {
                         element.subElements.forEach(subElement => {
                             subElement.isReadOnly = element.isReadOnly;
                         });
                     }
+                }
+                if (element.elementType === 'attachmentbarWithTextarea') {
+                    element.attachmentSettings = this.getAttachmentSettings(forInstructions);
                 }
             });
         }
