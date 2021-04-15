@@ -1,4 +1,4 @@
-// LINT_TAG F9A0D7468D90F8C151CFD1CB46299C8C7B5C7246D1C9F13DB8978A3279C6D85A
+// LINT_TAG 50BACEA8F5FF98B4BC3472654390D9E60FA5ABF8C4F6837E21C43B355F3A7668
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -164,7 +164,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.showDetailsForQty = false;
         this.suppressingMatAllocForInventory = false;
         this.tempInventoryItemData = {};
-        this.domain.readonlyOpSteps = false;
         this.hasSelectedLotCode = false;
         this.selectedLotCode = null;
         this.selectedSerialNumber = null;
@@ -464,8 +463,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.fromSfeInstruction) {
             this.scope.$broadcast('BATCH_LOCKED');
         } else {
-            this.setCustomeElementsReadonly(this.customDataCaptureView);
-            this.setCustomeElementsReadonly(this.customDataCaptureInstView);
+            this.setCustomeElementsReadonlyFlag(this.customDataCaptureView, true);
+            this.setCustomeElementsReadonlyFlag(this.customDataCaptureInstView, true);
         }
         this.updateBatchLockStatus(0, true);
     }
@@ -523,6 +522,13 @@ class ShopFloorExecutionController extends ComponentController {
                             if (!this.domain.readonlyOpSteps) {
                                 this.enableCompletion(this, true);
                             }
+                            this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
+                            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
+                            if (this.domain.fromSfeInstruction) {
+                                this.scope.$broadcast('OP_STEP_READONLY_LOGIC_CHANGED', { "opStepReadOnly": this.recordIsViewOnly });
+                            }
+                            this.setCustomeElementsReadonlyFlag(this.domain.customDataCaptureView, this.recordIsViewOnly);
+                            this.setCustomeElementsReadonlyFlag(this.domain.customDataCaptureInstView, this.recordIsViewOnly);
                         }
                     }
                     if (!this.domain.woNotificationSet[data.workOrder + data.businessUnit + rev] || workOrderHoldStepInfoNeedToDisplay) {
@@ -1622,7 +1628,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (operationsList && operationsList.length > 0) {
             let rowToBeSelected = {};
             for (let i = 0; i < operationsList.length; i++) {
-                if (operationsList[i].operationStatus != "C" && operationsList[i].launchExternalType != "P") {
+                if (operationsList[i].operationStatus != "C" && operationsList[i].launchExternalType != "P" && operationsList[i].altOperation != "Y") {
                     rowToBeSelected = operationsList[i];
                     break;
                 }
@@ -2535,7 +2541,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly;
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelTransactionTypeList = [];
@@ -2960,7 +2966,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
 
-            this.recordIsViewOnly = (this.domain.currentOperationInfo.isOperationReadOnly && !groupManagementInfo)
+            this.recordIsViewOnly = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps) && !groupManagementInfo)
             || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly || this.domain.batchLockedByOther;
 
             let promise1;
@@ -6014,7 +6020,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isReadOnlyOrNoEditAccess() {
-        return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C';
+        return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || this.domain.readonlyOpSteps;
     }
 
     getAttachmentSettings(forInstructions = false) {
@@ -12478,7 +12484,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.newBatchIndex = highestBatchNumber - 1;
         this.domain.batchList.push(this.domain.currentSelectedBatch);
         this.domain.currentBatchSerialNumbers = [];
-        this.recordIsViewOnly = (this.domain.currentOperationInfo.isOperationReadOnly && !groupManagementInfo) || this.domain.sfeViewOnly;
+        this.recordIsViewOnly = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps)
+            && !groupManagementInfo) || this.domain.sfeViewOnly;
 
         // if(!this.objectIsEmpty(groupManagementInfo)) {
         //     groupManagementInfo.batchNumber = this.domain.currentSelectedBatch.batchNumber;
@@ -13077,6 +13084,8 @@ class ShopFloorExecutionController extends ComponentController {
                     subElement.isReadOnly = element.isReadOnly;
                 });
             }
+        } else if (element.elementType == 'attachmentbarWithTextarea') {
+            element.attachmentSettings.isViewOnly = element.isReadOnlyOrig || batchViewOnly;
         }
     }
 
@@ -13105,7 +13114,7 @@ class ShopFloorExecutionController extends ComponentController {
             groupManagementEditionalCondition = !this.domain.isNewBatch;
         }
         return this.domain.workOrderSerializable || this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || groupManagementEditionalCondition || (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F')
-        || this.domain.batchLockedByOther;
+        || this.domain.batchLockedByOther || this.domain.readonlyOpSteps;
     }
 
     viewSerialNumber() {
@@ -13637,9 +13646,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setFocusToBarcodeInput(id) {
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#' + id).focus();
-        }, 50);
+        }, 100);
     }
 
     assetUsageModalClickOk() {
@@ -17442,16 +17451,20 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    setCustomeElementsReadonly(customElements) {
+    setCustomeElementsReadonlyFlag(customElements, isReadOnly, forInstructions) {
         if (customElements && customElements.length > 0) {
             customElements.forEach(element => {
-                element.isReadOnly = true;
+                element.isReadOnly = isReadOnly;
+                element.isViewOnlyUser = isReadOnly;
                 if (element.elementType === "recordAsset") {
                     if (element.subElements && element.subElements.length > 0) {
                         element.subElements.forEach(subElement => {
                             subElement.isReadOnly = element.isReadOnly;
                         });
                     }
+                }
+                if (element.elementType === 'attachmentbarWithTextarea') {
+                    element.attachmentSettings = this.getAttachmentSettings(forInstructions);
                 }
             });
         }

@@ -29,6 +29,11 @@
                         <input class="form-control input-sm" ng-model="vm.record.serialNmber" maxlength="50" 
                             capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:0')" >
                     </div>
+                    <div class="col-sm-6 text-right" style="color:red">
+                        <label>{{vm.vari[0].AT_LEAST_ONE_CRITERIA_ENTER_NEEDED}}</label>
+                        <br>
+                        <label>{{vm.vari[0].PART_REVISION_NEEDED_PART_NUMBER}}</label>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">

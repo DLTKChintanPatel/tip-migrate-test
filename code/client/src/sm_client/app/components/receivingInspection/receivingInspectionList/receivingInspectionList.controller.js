@@ -133,7 +133,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.domain.currentSelectedRI = item;
         getGridInstance(this.receivingInspectionGridContainer).refresh();
         this.timeout(() => {
-            this.domain.currentRIIndex = this.domain.receivingInspectionListData.indexOf(item);
+            this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
             this.changeSelectedRow();
             this.initializeRiIdentificationFields();
         }, 0);
@@ -207,6 +207,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     "store":    self.domain.receivingInspectionListData,
                     "paginate": false
                 });
+                self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
                     self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
@@ -455,12 +456,17 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     self.mapSource.load().done(function (items) {
                         $log.info('My filtered datasource', items);
                         self.domain.currentReceivingInspectionGridResults = items;
+                        if (!self.domain.selectedRowsData || self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.selectedRowsData) < 0) {
+                            self.domain.currentRIIndex = 0;
+                            self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[0];
+                        }
                         self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                         self.initializeRiIdentificationFields();
                     });
                 } else {
                     self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                 }
+                self.changeSelectedRow();
             }
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
@@ -491,7 +497,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     self.$state.go('app.receivinginspection.receivinginspectionidentification');
                 } else {
                     self.domain.currentSelectedRI = e.data;
-                    self.domain.currentRIIndex = self.domain.receivingInspectionListData.indexOf(e.data);
+                    self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                     self.changeSelectedRow();
                     self.timeout(() => {
                         if (!self.doubleClicked) {

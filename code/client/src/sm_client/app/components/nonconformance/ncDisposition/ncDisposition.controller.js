@@ -6158,7 +6158,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     disableTraceHist() {
-        if (this.ncRecord && this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
+        
+        if (!this.ncRecord || (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F')) {
             return true;
         }
         let states = [ "NEW", "SPR", "WCA", "WPD" ];

@@ -1,4 +1,4 @@
-// LINT_TAG F16D9D59480229D419DD29EB96BA6FC5FFD6C83BD972365951E788F7202B1140
+// LINT_TAG F9F4966812E5E8B0A7BACC0E01605CCADCB1C733289F4A4570EE500968F47AC5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -322,6 +322,9 @@ class GaApprovalsController extends ComponentController {
         }
         if (this.parentVm.refreshParentData) {
             this.parentVm.refreshParentData();
+        }
+        if (this.parentVm.refreshSpecInstData) {
+            this.parentVm.refreshSpecInstData(data.snSpecInstructionsResponse);
         }
         if (data.gWorkOrderResponse) {
             if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {

@@ -1,4 +1,4 @@
-// LINT_TAG BA1C05191C3635B1CDC50DBBC1E0F4D4CE4CA945E18D846608CC5A68D277D3B2
+// LINT_TAG 11E6638579A81FDAF9D347ACF4157C6B9D0801C354750435AD4CFA40EDBBDB8E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3344,7 +3344,8 @@ class IpInspectController extends ComponentController {
         } else if ( this.domain.IPAccess != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow;
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
+                && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps))) && !this.domain.ncHoldStatusWorkflow;
         } else if (this.domain.ncHoldStatusWorkflow) {
             returnVal = false;
         }

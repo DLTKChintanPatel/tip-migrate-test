@@ -104,7 +104,7 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <span ng-if="!vm.userData.dmViewerOnly">
+            <span ng-if="!vm.userData.dmViewerOnly && !vm.userData.restrictSupplier && !vm.userData.restrictCustomer">
                 <span class="logo-title"><b>{{vm.vari[0].WORKFLOW_SELECT}}</b></span>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <a ng-click="vm.switchApplication('TIPQA')" >

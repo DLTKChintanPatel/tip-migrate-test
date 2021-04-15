@@ -1,4 +1,4 @@
-// LINT_TAG 258BCEF07E1795D211B45F99C315FB9083B91E9A3B7229285B4331F3E23BB471
+// LINT_TAG 46720064DF1D1B221526C5F763E15B2E4F01296747313AD230199194515DB3D6
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -78,7 +78,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } );
 
         $scope.$on( 'BATCH_LOCKED', function ( event, arg ) {
-            self.setCustomeElementsReadonly(self.customDataCaptureInstView);
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true, true);
+        } );
+
+        $scope.$on( 'OP_STEP_READONLY_LOGIC_CHANGED', (event, arg) => {
+            let isReadOnly = arg ? arg.opStepReadOnly : true;
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, isReadOnly, true);
         } );
 
         $scope.$on( 'tip:logout', ( event ) => {
@@ -254,6 +259,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     buildCustomDataElements() {
         this.setSpecificInstructions();
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
+            || (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.status == 'C') || this.domain.sfeViewOnly;
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
                 element.embeddedHtml = true;
@@ -266,11 +273,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.machineEventName = 'machine';
                     element.acceptPolingValueEventName = 'acceptPolingValueForMachineFunction';
                 }
-                if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C') {
+                if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C' || this.domain.readonlyOpSteps) {
                     element.isReadOnly = true;
                 } else {
                     element.isReadOnly = false;
                 }
+                element.isViewOnlyUser = this.domain.sfeViewOnly || this.recordIsViewOnly;
                 element.isVisible = true;
                 element.canDelete = false;
                 element.startStampClickEventName = 'stampClickEvent';
@@ -852,12 +860,17 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     customeElementDataInstUpdated() {
-        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
-                this.domain.customElementsUpdated = true;
-                this.isCustomElementEdited = true;
-            }
-        });
+        if (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther) {
+            this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                    this.domain.customElementsUpdated = true;
+                    this.isCustomElementEdited = true;
+                }
+            });
+        } else {
+            this.domain.customElementsUpdated = true;
+            this.isCustomElementEdited = true;
+        }
     }
 
     // toggleImage () {
@@ -1497,7 +1510,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     setRecordInstDataCapture(transHistSn) {
         let promise1 = this.loadCustomElements();
-        this.recordIsViewOnly = (transHistSn == 0) ? this.domain.currentOperationInfo.isOperationReadOnly : true;
+        this.recordIsViewOnly = (transHistSn == 0) ? this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps : true;
         this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
         Promise.all([ promise1 ]).then(data1 => {
             this.getSavedElementsInstData(transHistSn);
@@ -2444,7 +2457,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     setRecordDataCapture() {
         this.domain.currentSelectedBatch = angular.copy(this.domain.batchList[this.domain.currentSelectedBatchIndex]);
         this.setCurrentBatchSerialNumbers();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
         || this.domain.currentSelectedBatch.status == 'C' || this.domain.sfeViewOnly;
         this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then( data => {
             if (!this.objectIsEmpty(data)) {
