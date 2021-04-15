@@ -1,4 +1,4 @@
-// LINT_TAG 854ABA72D8E9910B318FB8464C3F18CA087D4EB74ABCA2F673E7AE42E9E5B2EB
+// LINT_TAG 364BF1F87FE48D7D3736D7F15F155FB3283940B4895736D4E574710B11E019D0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -653,6 +653,8 @@ class SmGeneralController extends SupplierMasterController {
             this.smRecord.isSmCreating = "T";
         }
         this.smRecord.isCommentsRevised = "F";
+        this.smRecord.siteCode = this.domain.getCurrentSiteCode();
+        this.tempCurrSiteCode = this.smRecord.siteCode;
         //this.loadMemoText();
         this.smLineItem.smResults = this.smRecord;
         this.formatDate();
@@ -793,31 +795,38 @@ class SmGeneralController extends SupplierMasterController {
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
-                            this.saveCustomElementsData(this.smRecord).then(() => {
-                                if (data.defualtSiteCreated) {
-                                    this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
-                                    this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                            if (data.defualtSiteCreated) {
+                                this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
+                                this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                            }
+                            if (this.domain.isCreating) {
+                                this.domain.supplierList.push(this.smRecord);
+                                this.domain.currentGridResults.push(this.smRecord);
+                                this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                            }
+                            this.domain.setCurrentSupplier(this.smRecord);
+                            this.loadGVendor();
+                            this.formatDate();
+                            this.eraseRedBorders();
+                            this.setHeaderInfo(this.smRecord);
+                            this.domain.dataEdited = false;
+                            this.domain.isCreating = false;
+                            this.domain.setSupplierSelected(true);
+                            this.domain.setSupplierReadOnly(false);
+                            let dataSegmentsToSave = this.createCustomElemenetDataDto();
+                            if (dataSegmentsToSave && dataSegmentsToSave.length > 0) {
+                                if (this.domain.currentSiteCode || !this.activateBySiteCode) {
+                                    this.saveCustomElementsData(this.smRecord).then(() => {
+                                        this.stepsToPerformAfterCustomDataHandled();
+                                    });
+                                } else {
+                                    this.warningMessage = this.vari[0].CUSTOM_DATA_NOT_SAVED_FOR_SITE_CODE_MANAGED_SUPPLIER_WITH_MISSING_SITE_CODE;
+                                    this.performClickOk = this.navToAddressTab;
+                                    angular.element('#warningMess').modal('show');
                                 }
-                                if (this.domain.isCreating) {
-                                    this.domain.supplierList.push(this.smRecord);
-                                    this.domain.currentGridResults.push(this.smRecord);
-                                    this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                                }
-                                this.domain.setCurrentSupplier(this.smRecord);
-                                this.loadGVendor();
-                                this.formatDate();
-                                this.eraseRedBorders();
-                                this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                                this.setHeaderInfo(this.smRecord);
-                                this.domain.dataEdited = false;
-                                this.domain.isCreating = false;
-                                this.domain.setSupplierSelected(true);
-                                this.domain.setSupplierReadOnly(false);
-                                this.getSrSetupRecord(this.smRecord).then(data => {
-                                    this.domain.setSrSetup(data);
-                                    this.loadUILayout();
-                                });
-                            });
+                            } else {
+                                this.stepsToPerformAfterCustomDataHandled();
+                            }
                         }
                     });
             } else {
@@ -826,6 +835,23 @@ class SmGeneralController extends SupplierMasterController {
             }
         } else {
             this.drawRedBorders();
+        }
+    }
+
+    stepsToPerformAfterCustomDataHandled() {
+        this.tempCurrSiteCode = this.domain.getCurrentSiteCode();
+        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+        this.getSrSetupRecord(this.smRecord).then(data => {
+            this.domain.setSrSetup(data);
+            this.loadUILayout();
+        });
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        } else {
+            angular.element("#warningMess").modal('hide');
         }
     }
 
@@ -1499,6 +1525,7 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.fromHost = 'F';
         this.smRecord.toolMfgOnly = 'F';
         this.smRecord.supplierStatus = 'U';
+        this.tempCurrSiteCode = this.domain.getCurrentSiteCode();
 
         this.subtierTypeTransform(this.smRecord.subtierType);
         this.initAttachmentBars();
@@ -1523,6 +1550,7 @@ class SmGeneralController extends SupplierMasterController {
             this.$state.go('app.suppliermaster.supplierquery');
         }
         this.smRecord.isCommentsRevised = "F";
+        this.domain.setCurrentSiteCode(this.tempCurrSiteCode);
     }
 
     onNotificationRatingChange(bindValue, id) {
