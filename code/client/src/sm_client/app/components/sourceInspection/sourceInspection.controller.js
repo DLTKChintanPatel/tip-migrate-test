@@ -1,4 +1,4 @@
-// LINT_TAG C25A49746839CFFB7341E7519BC4891F8C6F38A9E81D86F7B66BF18E428F8379
+// LINT_TAG 37487C84FBBAA278D8815AAD3F7351622FCED484450213500EE8BBC291B0C9B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -257,7 +257,7 @@ class SourceInspectionController extends ComponentController {
     }
 
     populateFields() {
-        if (!this.siPoLineLock && this.poNumber != null && this.poLineNumber != null) {
+        if (this.poNumber != null && (this.siConfigData.reqPoLineNumSi == 'F' || this.poLineNumber != null)) {
             this.populateData();
         }
     }
