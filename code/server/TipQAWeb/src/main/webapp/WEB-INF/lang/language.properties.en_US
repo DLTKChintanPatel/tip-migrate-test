@@ -10323,3 +10323,6 @@ YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOL
 ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2 = One or more selected Step Order Sub Step Order records to copy are less than the Hold Step Order %1% Sub Step Order %2%
 WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER = Work Order is to be held at Step Order %so% Sub Step Order %sso%
 SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED=Select at least one criteria to proceed.
+AT_LEAST_ONE_CRITERIA_ENTER_NEEDED = *At least One criteria must be entered to generate the report
+PART_REVISION_NEEDED_PART_NUMBER = *Part Revision must be used in combination with Part Number
+
