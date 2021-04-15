@@ -1,4 +1,4 @@
-// LINT_TAG D8F894B0A967B36E8734F6530C2070C80934527E86B47F66D4F773DBD96311B3
+// LINT_TAG 55AAA4A1747144C46CF718640B34F08193776FAE10AD4337130CEC34E65F7FC6
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -450,6 +450,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         //clear out specific instructions domain
                         this.clearSpecificInstructionDomain();
                     }
+                    this.getWorkOrder();
                     this.scope.$broadcast(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED);
                 }
             });
@@ -536,6 +537,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.domain.workInstructions.selectedWo = data.data.workOrder;
                     this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                     this.convertDates(this.domain.workInstructions.selectedWo);
+                    if (this.domain.workInstructions.workOrderList) {
+                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                    }
 
                     if (data.data.workOrder && data.data.workOrder.planApprovalStatus) {
                         this.setWorkOrderApprovalStatus(data.data.workOrder.planApprovalStatus);
@@ -585,6 +589,23 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         }
         if ( elem.hostLastImportDate ) {
             elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
+    }
+
+    getWorkOrder() {
+        if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
+            let params = {
+                "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.workOrder) {
+                    this.domain.workInstructions.selectedWo = data.data.workOrder;
+                    if (this.domain.workInstructions.workOrderList) {
+                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+                    }
+                }
+            });
         }
     }
 }
