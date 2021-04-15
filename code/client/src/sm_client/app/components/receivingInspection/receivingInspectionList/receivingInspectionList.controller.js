@@ -466,7 +466,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 } else {
                     self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                 }
-                //self.changeSelectedRow();
+                self.changeSelectedRow();
             }
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
