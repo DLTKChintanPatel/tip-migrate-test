@@ -1,4 +1,4 @@
-// LINT_TAG 2EEF7314D8B746F01DA984AE5B0E369E9B6500624A818AE71457A6DE7DCD71B0
+// LINT_TAG 9B0FC6496408D6DFAF6DE48ACC86C3956D97F24DE517C2EE145A429AED762A8F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1850,7 +1850,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       String partRevision,
                                                                       String mrpRouteRev,
                                                                       String alternate,
-                                                                      List<String> businessUnitList) {
+                                                                      List<String> businessUnitList,
+                                                                      String substituteWorkOrder) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
@@ -1892,6 +1893,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
 
         sql.append("        AND A.R_STATUS = 'A'");
+        sql.append(" AND A.WORK_ORDER = :substituteWorkOrder ");
 
 
         Session session = sessionFactory.getCurrentSession();
@@ -1925,6 +1927,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
         if (stepOrderSub != null) {
             query.setParameter("stepOrderSub", stepOrderSub);
         }
+
+        query.setParameter("substituteWorkOrder", substituteWorkOrder);
 
         List<SnSpecInstructions> specificInstructions = query.list();
 
