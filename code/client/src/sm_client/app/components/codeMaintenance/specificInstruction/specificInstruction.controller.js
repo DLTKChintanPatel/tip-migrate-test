@@ -1,4 +1,4 @@
-// LINT_TAG A2753FFC38E0A1A04ADC9A32C4D7D80D03BC0FEFA1E298E538A76672249FCCD0
+// LINT_TAG 94E5ADDD9D1ED291E133432644A4D9BC5F9F2997CAADFA095C89BF85AE9FBB35
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -86,7 +86,6 @@ class SpecificInstructionController extends ComponentController {
     initStateForManufacturingPlan() {
         if (this.isInMfgPlanSpecificInstruction()) {
             this.domain.hideField = {
-                "routeCode":      true,
                 "routingNumber":  true,
                 "planNumber":     false,
                 "approvalStatus": false,
@@ -99,7 +98,6 @@ class SpecificInstructionController extends ComponentController {
             this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
         } else {
             this.domain.hideField = {
-                "routeCode":      false,
                 "routingNumber":  false,
                 "planNumber":     true,
                 "approvalStatus": true,
