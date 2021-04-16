@@ -4740,11 +4740,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Sub Agent Receiver Record Warning : Warehouse not found for the Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                         }
                     }
+                    String orgCode = orgIdCodeMap.get(hostOrganizationID);
                     if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver && !isNull(wareHouse)) {
-                        receiverNum = wareHouse + "-" + receiverNum;
+                        receiverNum = orgCode + "-" + receiverNum;
                     }
                     stgReceiver.setReceiverNum(receiverNum);
-                    stgReceiver.setHostOrganization(wareHouse);
+                    stgReceiver.setHostOrganization(orgCode);
                     stgReceiver.setWarehouse(wareHouse);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                     String location = null;

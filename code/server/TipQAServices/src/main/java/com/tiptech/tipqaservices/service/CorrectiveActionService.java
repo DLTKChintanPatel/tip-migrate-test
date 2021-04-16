@@ -2475,7 +2475,7 @@ public class CorrectiveActionService extends BaseDAO {
     public void reassignCa(Correct correctObj, String businessUnit, CaTypeHistDTO caTypeObj, String assignedTo, boolean isProcessing, String ccLoginId, boolean sendEmail) throws SQLException, Exception {
         correctObj.setCaWhoResp(assignedTo);
         AcIdsBum acIdsBum = accessControlDao.getAcIdsBumByLoginIdAndBusinessUnit(assignedTo, businessUnit);
-        correctObj.setCaDeptResp(acIdsBum.getDeptNum());
+        correctObj.setCaDeptResp(acIdsBum != null ? acIdsBum.getDeptNum(): null);
         if ("T".equals(caTypeObj.getResetEscIfReassign()) || isProcessing) {
             correctObj.setLastEscLoginid("");
             //List all state in which escalation is required when processing or reassignment
