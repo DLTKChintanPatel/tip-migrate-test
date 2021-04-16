@@ -91,7 +91,7 @@ class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupContr
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.chPersonOrApprovalGroupGridContainer, self.chPersonOrApprovalGroupListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.chPersonOrApprovalGroupGridContainer, self.chPersonOrApprovalGroupListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.chPersonOrApprovalGroupGridContainer, self.chPersonOrApprovalGroupListGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
         };
         return gridConfig;
     }

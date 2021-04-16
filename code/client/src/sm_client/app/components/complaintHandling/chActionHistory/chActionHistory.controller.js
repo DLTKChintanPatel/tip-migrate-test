@@ -112,7 +112,7 @@ class ChActionHistoryController extends ComplaintHandlingController {
 
         gridConfig.stateStoring = initGridStateStoring( self, self.chActionHistoryGridContainer, self.chActionHistoryGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.chActionHistoryGridContainer, self.chActionHistoryGenericName, self.chActionHistoryGridConfig, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.chActionHistoryGridContainer, self.chActionHistoryGenericName, self.chActionHistoryGridConfig, self.vari[0], self.qyeryButton, gridConfig.columns );
         };
         return gridConfig;
     }

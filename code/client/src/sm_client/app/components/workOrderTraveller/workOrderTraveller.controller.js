@@ -1,4 +1,4 @@
-// LINT_TAG CEC86CB54E94DBDD1DB44DD8BA18214CED040D0EFD485B3A213E4A2BFD3596DA
+// LINT_TAG CA4A55E4C05BBE6B148535970534C393C70DA7ED11B889DBE8DD8579FBA8F69A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -164,7 +164,7 @@ class workOrderTravellerController extends ComponentController {
 
     isInputEmpty() {
         return !(this.record.serialNmber || this.record.partNumber || this.record.partRevision
-             || this.record.workOrder || this.record.workCenter | this.record.project);
+             || this.record.workOrder || this.record.workCenter || this.record.project || this.record.templateRouteCodeUsed);
     }
 }
 

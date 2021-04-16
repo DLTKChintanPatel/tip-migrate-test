@@ -3433,9 +3433,9 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    {
+                    /*{
                         "menuName": lang.REPORTS
-                    },
+                    },*/
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [
@@ -3479,9 +3479,9 @@ class AppController extends ComponentController {
 
                                 ]
                             },
-                            {
+                            /*{
                                 "name": lang.GENERAL
-                            }
+                            }*/
                         ]
                     },
                     {

@@ -101,7 +101,7 @@ class ChEscalationListController extends ChEscalationController {
 
         gridConfig.stateStoring = initGridStateStoring(self, self.chEscalationGridContainer, self.chEscalationGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.chEscalationGridContainer, self.chEscalationGridGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.chEscalationGridContainer, self.chEscalationGridGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

@@ -520,12 +520,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.grouping = {
+        /*gridConfig.grouping = {
             "autoExpandAll": false
         };
         gridConfig.groupPanel = {
             "visible": false
-        };
+        };*/
+        gridConfig.grouping = {
+            "autoExpandAll": true,
+            "expandMode":    "rowClick"
+        },
+        gridConfig.groupPanel = {
+            "visible": true
+        },
         gridConfig.editing = {
             "mode": 'cell'
         };

@@ -131,7 +131,7 @@ class ChTypeListController extends ChTypeController {
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.chTypeListGridContainer, self.chTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.chTypeListGridContainer, self.chTypeListGenericName, self.chTypeListCurrentGridConfig, self.vari[0]);
+            getToolBarConfig(e, self, self.chTypeListGridContainer, self.chTypeListGenericName, self.chTypeListCurrentGridConfig, self.vari[0], false, gridConfig.columns);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

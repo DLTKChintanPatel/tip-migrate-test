@@ -1,4 +1,4 @@
-// LINT_TAG 48FED5995EBE5FF24E67D7FE03B0DDB3682EDEC067A963CB8ED951E6E7B408C7
+// LINT_TAG 93D2E4C958F4D79F8381C85CA06D1E6CFF2D0D3EB57B39A00EEB461C1A37DB82
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -532,15 +532,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOperationStepsList;
-                    this.domain.current.gridResults[this.domain.current.recordIndex] = data.data.workOrder;
-                    let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
-                    this.domain.workInstructions.selectedWo = data.data.workOrder;
-                    this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
-                    this.convertDates(this.domain.workInstructions.selectedWo);
-                    if (this.domain.workInstructions.workOrderList) {
-                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                    }
-
+                    this.postWorkOrderUpdate(data.data.workOrder);
                     if (data.data.workOrder && data.data.workOrder.planApprovalStatus) {
                         this.setWorkOrderApprovalStatus(data.data.workOrder.planApprovalStatus);
                     }
@@ -600,12 +592,20 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             };
             this.dataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
-                    this.domain.workInstructions.selectedWo = data.data.workOrder;
-                    if (this.domain.workInstructions.workOrderList) {
-                        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
-                    }
+                    this.postWorkOrderUpdate(data.data.workOrder);
                 }
             });
+        }
+    }
+
+    postWorkOrderUpdate(workOrder) {
+        this.domain.current.gridResults[this.domain.current.recordIndex] = workOrder;
+        let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
+        this.domain.workInstructions.selectedWo = workOrder;
+        this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
+        this.convertDates(this.domain.workInstructions.selectedWo);
+        if (this.domain.workInstructions.workOrderList) {
+            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
         }
     }
 }
