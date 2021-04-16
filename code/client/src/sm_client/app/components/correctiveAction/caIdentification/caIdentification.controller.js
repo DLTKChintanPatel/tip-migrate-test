@@ -1,4 +1,4 @@
-// LINT_TAG 2F5A85DD5904125844A2AFEF5569189510803C9BC2647A891E2ABF73084D5BB9
+// LINT_TAG 4722770EAC87F56A77CA9306BC827D1C23896F02CA5CE46E4CD54FC622C3487F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2424,6 +2424,9 @@ class CaIdentificationController extends CorrectiveActionController {
                     if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
                         if (this.lookUpUIElementById[key].isLocked == true) {
                             this.lookUpUIElementById[key].isReadOnly = true;
+                            if (this.lookUpUIElementById[key].attachmentSettings) {
+                                this.lookUpUIElementById[key].attachmentSettings.isViewOnly = true;
+                            }
                         }
                     }
                 }

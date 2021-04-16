@@ -1,4 +1,4 @@
-// LINT_TAG D6B3F2F2992042C0DE1C6A5630B088296A8FFA34F93A02EE914F326BAE50AE73
+// LINT_TAG 227F3DFD94B9427C04E4583FE20A9D281795355B16886AA967B2D0A53E35829
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2479,6 +2479,9 @@ class NcIdentificationController extends NonconformanceController {
                 if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
                     if (this.lookUpUIElementById[key].isLocked == true) {
                         this.lookUpUIElementById[key].isReadOnly = true;
+                        if (this.lookUpUIElementById[key].attachmentSettings) {
+                            this.lookUpUIElementById[key].attachmentSettings.isViewOnly = true;
+                        }
                     }
                 }
             }
