@@ -1,4 +1,4 @@
-// LINT_TAG 8644A3A139A09FFB17F6A782448445F41493EC7EBB616FE90E054EE23AD6B58B
+// LINT_TAG 5CAF50170ABCBA6E52D56C679CB3549CB766CA0117F68C0AA3230BADA0E3BE36
 package com.tiptech.tipqaservices.service;
 
 import java.util.HashMap;
@@ -104,7 +104,7 @@ public class ApqBackgroundTaskExecutor implements Runnable {
             for (ApqTaskPlan apqTaskPlan : apqTaskPlanList) {
                 ApqTaskPlanDTO apqTaskPlanDTO = new ApqTaskPlanDTO();
                 BeanUtils.copyProperties(apqTaskPlan, apqTaskPlanDTO);
-                advProductQualityService.evaluateScheduleStatus(apqTaskPlanDTO, headerPlanStatus);
+                advProductQualityService.evaluateScheduleStatus(apqTaskPlanDTO, headerPlanStatus, false);
                 listToGetProcessingStatus.add(apqTaskPlanDTO);
 
                 if ("T".equals(apqTaskPlan.getIsHeader())) {
