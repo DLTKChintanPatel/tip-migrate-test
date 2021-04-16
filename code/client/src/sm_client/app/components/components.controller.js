@@ -1,4 +1,4 @@
-// LINT_TAG FE71825EDF8638C5FA14E1F0BC28D51205A0AD5A2266AC94D1A7E3021B1DB8B9
+// LINT_TAG DEA0CBE137580F3AF8A1D086F0579600F49A2056BA516F1C45C6F673E7991769
 /**
  * Base controller class
  */
@@ -976,7 +976,7 @@ class ComponentController {
         } else {
             columns = dataGrid.option("columns");
         }
-        
+
         dataGrid.beginUpdate();
         dataGrid.clearGrouping();
         dataGrid.clearSorting();
@@ -2539,6 +2539,10 @@ class ComponentController {
                 dataGrid.pageIndex(pageIndex);
             }
         }
+    }
+
+    extractReportFileNameFromHeader(contentDispositionHeader) {
+        return contentDispositionHeader.split("filename=")[1].slice(1, -1);
     }
 }
 
