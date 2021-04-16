@@ -321,6 +321,8 @@ class TransferController extends ComponentController {
         let workFlowTab = angular.copy(this.userData.moduleId);
         if (window.localStorage.getItem("tabWorkFlow") && window.localStorage.getItem("tabWorkFlow") != "") {
             workFlowTab = angular.copy(window.localStorage.getItem("tabWorkFlow"));
+            //need to set module id so it loads screens properly
+            this.userData.moduleId = angular.copy(workFlowTab);
             window.localStorage.removeItem('tabWorkFlow');
         }
         if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
