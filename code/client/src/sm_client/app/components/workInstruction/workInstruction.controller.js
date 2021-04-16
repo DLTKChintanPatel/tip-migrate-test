@@ -1,4 +1,4 @@
-// LINT_TAG E4E4657A88C897C617823C5C23724CD8FCDC6433C4C6B12017B0509A60A2D45A
+// LINT_TAG 20B8D2DF6BC0EB80DA21D8C5190D676D87C0B71B401E8B4ADCF2B6F97DFD9520
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -1055,7 +1055,7 @@ class WorkInstructionController extends ComponentController {
             holdStepOrderSub != null &&
             operationStep &&
             (operationStep.stepOrder < holdStepOrder ||
-                (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub <= holdStepOrderSub)
+                (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub < holdStepOrderSub)
             );
     }
 }
