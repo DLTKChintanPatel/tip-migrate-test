@@ -1,4 +1,4 @@
-// LINT_TAG 50BACEA8F5FF98B4BC3472654390D9E60FA5ABF8C4F6837E21C43B355F3A7668
+// LINT_TAG A18F0252813F812E889C2E4BE9409504DDFEDD9375FF5C1D52ED05EC7B969609
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4483,6 +4483,10 @@ class ShopFloorExecutionController extends ComponentController {
                     if (dataGrid) {
                         dataGrid.deselectAll();
                     }
+                    let dataGrid2 = getGridInstance(this.sfeBatchPartialCompletionGridContainer);
+                    if (dataGrid2) {
+                        dataGrid2.deselectAll();
+                    }
                     angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("show");
                 } else {
                     noCompletableBatch = true;
@@ -6520,7 +6524,7 @@ class ShopFloorExecutionController extends ComponentController {
         let deferred = this.$q.defer();
         serialNumberList = serialNumberList ? serialNumberList : [];
         let isValid = true;
-        if (this.enableCustomDataCapture || (groupManagementInfo && this.domain.hasCustomDataCapure)
+        if (this.enableCustomDataCapture || (this.customDataCaptureInstView && this.customDataCaptureInstView.length) || (groupManagementInfo && this.domain.hasCustomDataCapure)
         || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {  //validate required field if completing partially/all
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             let batches =  [];
@@ -9076,7 +9080,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 let serialNumbers = [];
-                                if(this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
+                                if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
                                     serialNumbers = this.domain.workOrderSerialNumbers.map(x => x.serialnum);
                                 }
                                 let params1 = {
