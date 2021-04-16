@@ -321,7 +321,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmClassSchedulingListGridContainer, self.tmClassSchedulingListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.tmClassSchedulingListGridContainer, self.tmClassSchedulingListGenericName, self.tmClassSchedulingListGridConfig, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.tmClassSchedulingListGridContainer, self.tmClassSchedulingListGenericName, self.tmClassSchedulingListGridConfig, self.vari[0], self.qyeryButton, gridConfig.columns );
         };
         return gridConfig;
     }

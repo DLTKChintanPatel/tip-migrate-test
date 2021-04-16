@@ -124,7 +124,7 @@ class ChVoidComplaintListController extends ChVoidComplaintController {
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.chVoidComplaintGridContainer, self.chVoidComplaintGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.chVoidComplaintGridContainer, self.chVoidComplaintGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.chVoidComplaintGridContainer, self.chVoidComplaintGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

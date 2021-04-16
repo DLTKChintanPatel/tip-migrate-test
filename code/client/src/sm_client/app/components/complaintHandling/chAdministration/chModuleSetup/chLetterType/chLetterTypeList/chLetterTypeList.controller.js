@@ -143,7 +143,7 @@ class ChLetterTypeListController extends ChLetterTypeController {
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.chLetterTypeGridContainer, self.chLetterTypeGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.chLetterTypeGridContainer, self.chLetterTypeGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.chLetterTypeGridContainer, self.chLetterTypeGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

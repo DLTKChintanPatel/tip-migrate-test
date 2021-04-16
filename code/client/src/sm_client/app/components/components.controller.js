@@ -38,6 +38,7 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        this.selectedGridColumnsWithOriginalOrder = null;
         //Added to clear domain on business Unit change
         if (domain) {
             this.userData = dataService.getUser().getUserData();
@@ -933,12 +934,13 @@ class ComponentController {
     // }
 
     //Grid stuff
-    onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
+    onGridConfigDeleteClick(gridContainer, confirm, pageScope, gridColumns) {
         let self = pageScope;
         angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
         if (!confirm &&  self.gridConfigList[gridContainer].length > 0 && self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
             this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
             angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
+            this.selectedGridColumnsWithOriginalOrder = gridColumns;
             return;
         }
         if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
@@ -956,13 +958,41 @@ class ComponentController {
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
                     self.selectedGridLayoutConfig[gridContainer] = {};
-                    let dataGrid = getGridInstance(gridContainer);
-                    if (dataGrid) {
-                        dataGrid.clearFilter();
-                    }
+                    self.restoreOriginalGridConfig(gridContainer);
                 }
             });
         }
+    }
+
+    restoreOriginalGridConfig(gridContainer) {
+        let dataGrid = getGridInstance(gridContainer);
+        if (!dataGrid) {
+            return;
+        }
+
+        let columns = [];
+        if (this.selectedGridColumnsWithOriginalOrder && this.selectedGridColumnsWithOriginalOrder.length > 0) {
+            columns = this.selectedGridColumnsWithOriginalOrder;
+        } else {
+            columns = dataGrid.option("columns");
+        }
+        
+        dataGrid.beginUpdate();
+        dataGrid.clearGrouping();
+        dataGrid.clearSorting();
+        dataGrid.clearFilter();
+
+        let columnSize = columns.length;
+        for (let columnIndex = 0; columnIndex < columnSize; columnIndex++) {
+            dataGrid.columnOption(columns[columnIndex].dataField, "visibleIndex", columnIndex);
+            dataGrid.columnOption(columns[columnIndex].dataField, "visible", true);
+        }
+        let visibleColumns = dataGrid.getVisibleColumns();
+        dataGrid.option().customizeColumns(visibleColumns);
+        dataGrid.option("columns", visibleColumns);
+
+        dataGrid.endUpdate();
+        dataGrid.refresh();
     }
 
     onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
@@ -2430,7 +2460,7 @@ class ComponentController {
         };
         let shortLetters = [];
         let longLetters = [];
-        if(objects) {
+        if (objects) {
             objects.forEach(item => {
                 if (func(item) && this.letterOfLetterLine(func(item)).length > 1) {
                     longLetters.push(item);

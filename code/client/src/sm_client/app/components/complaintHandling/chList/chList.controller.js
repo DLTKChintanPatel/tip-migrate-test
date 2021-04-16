@@ -427,7 +427,7 @@ class ChListController extends ComplaintHandlingController {
         gridConfig.onToolbarPreparing = (e) => {
             $log.info(`onToolbarPreparing start: ${new Date().getTime() - this.domain.startMs}`);
             e.component.beginUpdate();
-            getToolBarConfig(e, self, self.chListGridContainer, self.chListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+            getToolBarConfig(e, self, self.chListGridContainer, self.chListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns);
             let mr = {
                 "location": "after",
                 "widget":   "dxButton",

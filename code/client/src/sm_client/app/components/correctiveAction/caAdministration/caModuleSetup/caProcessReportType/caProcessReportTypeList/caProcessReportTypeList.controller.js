@@ -121,7 +121,7 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.caProcessReportTypeListGridContainer, self.caProcessReportTypeListGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.caProcessReportTypeListGridContainer, self.caProcessReportTypeListGridGenericName, self.caProcessReportTypeListGridConfig, self.vari[0]);
+            getToolBarConfig(e, self, self.caProcessReportTypeListGridContainer, self.caProcessReportTypeListGridGenericName, self.caProcessReportTypeListGridConfig, self.vari[0], false, gridConfig.columns);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

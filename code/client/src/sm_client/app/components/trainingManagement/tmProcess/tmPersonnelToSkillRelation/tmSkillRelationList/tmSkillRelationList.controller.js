@@ -330,7 +330,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
             //Add pivot grid button
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.tmSkillRelationListGridData );
         };
@@ -704,7 +704,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
         gridConfig.stateStoring = initGridStateStoring( self, self.tmTestResultListGridContainer, self.tmTestResultListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.tmTestResultListGridContainer, self.tmTestResultListGenericName, self.gridConfigList, self.vari[0], false );
+            getToolBarConfig( e, self, self.tmTestResultListGridContainer, self.tmTestResultListGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns );
             //Add pivot grid button
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.tmTestResultGridData );
         };
@@ -786,7 +786,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tmEmpToSkillHistListGridContainer, this.tmEmpToSkillHistListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.tmEmpToSkillHistListGridContainer, this.tmEmpToSkillHistListGenericName, this.gridConfigList, this.vari[0], false );
+            getToolBarConfig( e, this, this.tmEmpToSkillHistListGridContainer, this.tmEmpToSkillHistListGenericName, this.gridConfigList, this.vari[0], false, gridConfig.columns );
             //Add pivot grid button
             activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.tmEmpToSkillHistList );
         };

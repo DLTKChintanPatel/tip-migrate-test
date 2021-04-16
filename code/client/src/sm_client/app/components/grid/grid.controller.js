@@ -627,7 +627,7 @@ export function initGridStateStoring ( pageScope, gridContainer, genericConfigNa
     return config;
 }
 
-export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericConfigName, globalConfigList, lang, qyeryButton ) {
+export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericConfigName, globalConfigList, lang, qyeryButton, gridColumns ) {
     var dataGrid = thisGrid.component;
     let configList = globalConfigList[gridContainer] = [];
     /**Uncomment following code for filter builder */
@@ -723,7 +723,7 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
                 "hint":    lang.DELETE_GRID_CONFIG,
                 "icon":    "trash",
                 "onClick": function ( e ) {
-                    pageScope.onGridConfigDeleteClick( gridContainer, false, pageScope );
+                    pageScope.onGridConfigDeleteClick( gridContainer, false, pageScope, gridColumns );
                 }
             }
         }
