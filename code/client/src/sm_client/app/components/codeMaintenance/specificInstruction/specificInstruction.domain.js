@@ -1,5 +1,5 @@
 
-// LINT_TAG 3CE6F3D78DC9CA252BF75EEEA139AF52294E12D7A0BF00C0279D43F9AE39C80C
+// LINT_TAG 505EF7E1875B7FDD7F693C12DCD5F23EB69C6C6B1E232EA14F52715357B65722
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -33,14 +33,6 @@ class SpecificInstructionDomain {
         this.activeRecords = true;
         this.syncSpecificInstructionSelection = false;
         this.syncOperationStepSelection = false;
-        this.hideField = {
-            "routeCode":      true,
-            "routingNumber":  true,
-            "planNumber":     false,
-            "approvalStatus": false,
-            "approvalType":   false,
-            "planRevision":   false
-        };
         this.operationStepsLoaded = false;
         this.isListCreatedOutsideOfPlan = false;
     }
