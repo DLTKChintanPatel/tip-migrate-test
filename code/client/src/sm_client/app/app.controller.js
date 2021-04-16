@@ -72,6 +72,9 @@ class AppController extends ComponentController {
                 case 'RI':
                     self.dmTreeGridList = self.favorite.riMenu;
                     break;
+                case 'RSK':
+                    self.dmTreeGridList = self.favorite.rskMenu;
+                    break;
                 case 'SN':
                     self.dmTreeGridList = self.favorite.snMenu;
                     break;
@@ -248,7 +251,8 @@ class AppController extends ComponentController {
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
-                self.isAPQEnabled = self.isModuleEnabled('APQ');
+              //  self.isAPQEnabled = self.isModuleEnabled('APQ');
+                self.isRSKEnabled = self.isModuleEnabled('RSK');
                 self.isCAEnabled = self.isModuleEnabled('CA');
                 self.isCHEnabled = self.isModuleEnabled('CH');
                 self.isDMEnabled = self.isModuleEnabled('DM');
@@ -257,6 +261,7 @@ class AppController extends ComponentController {
                 self.isIPEnabled = self.isModuleEnabled('IP');
                 self.isNCEnabled = self.isModuleEnabled('NC');
                 self.isRIEnabled = self.isModuleEnabled('RI');
+                self.isRSKEnabled = self.isModuleEnabled('RSK');
                 self.isSNEnabled = self.isModuleEnabled('SN');
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
@@ -6035,6 +6040,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "RI")).length == 0) {
                 modList = modList.filter(row => row.appliesToRi === "T");
                 this.openedModules.push("RI");
+            } else {
+                modList = [];
+            }
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
+                modList = modList.filter(row => row.appliesToRsk === "T");
+                this.openedModules.push("RSK");
             } else {
                 modList = [];
             }

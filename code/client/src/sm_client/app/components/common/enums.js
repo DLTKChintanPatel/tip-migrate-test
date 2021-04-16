@@ -1543,8 +1543,8 @@ class Enums {
         this.FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName';
 
         // FME Task Plan Grids
-        this.enums.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
-        this.enums.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
+        // this.enums.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
+        // this.enums.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
         // this.enums.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
         // this.enums.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
     }

@@ -242,7 +242,6 @@ class DataManagerController extends ComponentController {
         this.addDataSet.whereClause = "";
         this.addDataSet.fromClause = "";
         this.addDataSet.cronBusinessUnit = this.userData.businessUnit;
-
         this.isFreeFormDataset = false;
         this.isDrillDown = "";
         this.plusButtonClicked = false;
@@ -600,6 +599,10 @@ class DataManagerController extends ComponentController {
                 break;
             case "APQ":
                 uniqueId = 912;
+                this.aggregateFunctionDisabled = false;
+                break;
+            case "RSK":
+                uniqueId = 1114;
                 this.aggregateFunctionDisabled = false;
                 break;
             default:
