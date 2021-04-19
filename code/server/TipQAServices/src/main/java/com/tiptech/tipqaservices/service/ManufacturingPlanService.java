@@ -1815,7 +1815,11 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setStepOrderMtsn(0);
                         workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
-                        workOrderOperationSteps.setOperationStatus("W");
+                        if ("Y".equals(workOrderOperationSteps.getAltOperation())) {
+                            workOrderOperationSteps.setOperationStatus("A");
+                        } else {
+                            workOrderOperationSteps.setOperationStatus("W");
+                        }
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
@@ -2305,7 +2309,11 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
                     workOrderOperationSteps.setStepOrderMtsn(0);
                     workOrderOperationSteps.setStepOrderAttachmentGrp(0);
-                    workOrderOperationSteps.setOperationStatus("W");
+                    if ("Y".equals(workOrderOperationSteps.getAltOperation())) {
+                        workOrderOperationSteps.setOperationStatus("A");
+                    } else {
+                        workOrderOperationSteps.setOperationStatus("W");
+                    }
                     workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
@@ -3401,7 +3409,11 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setStepOrderMtsn(0);
                         workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
-                        workOrderOperationSteps.setOperationStatus("W");
+                        if("Y".equals(workOrderOperationSteps.getAltOperation())) {
+                            workOrderOperationSteps.setOperationStatus("A");
+                        } else {
+                            workOrderOperationSteps.setOperationStatus("W");
+                        }
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
