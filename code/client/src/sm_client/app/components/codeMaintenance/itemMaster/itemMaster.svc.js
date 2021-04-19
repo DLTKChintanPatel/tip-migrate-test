@@ -1,4 +1,4 @@
-// LINT_TAG 4F3600FC347D2C28E37C77D903412F20EFC7D3FC064054C53EEECDB28F373D9D
+// LINT_TAG E2F364E700F5AF93CB4AD6413C3E5231B87D64C459885982A58DE20EF7644C32
 'use strict';
 
 class ItemMasterService {
@@ -209,6 +209,16 @@ class ItemMasterService {
                 "alignment": 'center',
                 "dataField": 'itemType',
                 "caption":   lang.ITEM_TYPE
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByInventoryItemNumber',
+                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true) ? true : false;
+                    return cellvalue;
+                },
             }
         ];
         return columns;
