@@ -1,4 +1,4 @@
-// LINT_TAG 7D7961CEB16B61D7555E2B8A2D74D4BAA38F0941AA1847849AFD114201A5ADA4
+// LINT_TAG 1EDA485455C909A3883CEE673A4CF5F8A392D084641148D44F0ED14F7CFF3B28
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -584,6 +584,7 @@ public class ManufacturingPlanService {
 
         List<SnSpecInstructions> instructionList = new ArrayList<>();
         Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
+        Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
 
         for (GRouteOperationSteps step : opSteps) {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
@@ -593,6 +594,20 @@ public class ManufacturingPlanService {
             GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
             if(newRouteStepSet.contains(step.getStepOrder() + "#" + step.getStepOrderSub() + "#" + step.getOperationCode())) {
                 cloneSpecInstForCurrentOpStep(step, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteNumber(), 0, 0);
+
+                if (canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
+                    cloneSpecicInstForOpStepWithPlanZero(
+                            step,
+                            plan,
+                            origOperation,
+                            instructionList,
+                            dataSegmentsOfPlanZeroInsts,
+                            businessUnitList,
+                            req.getRouteCode().getRouteCode(),
+                            req.getRouteCode().getRouteNumber(),
+                            step.getStepOrder(),
+                            step.getStepOrderSub());
+                }
             }
             for(GOperation op: oldOperationList) {
                 if(op.getOperationCode() == null ? step.getOperationCode() == null : op.getOperationCode().equals(step.getOperationCode())) {
@@ -661,6 +676,7 @@ public class ManufacturingPlanService {
                 updateSnInstructionsDataSegments(newInst, entry.getValue());
             }
         }
+        updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
         return response;
     }
 
@@ -4778,7 +4794,7 @@ public class ManufacturingPlanService {
     }
 
     private boolean canClonePlanZeroSpecificInstAssociatedWithOpCode(GOperation operation) {
-        return !isNull(operation) && "A".equals(operation.getRStatus()) && ("F".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
+        return !isNull(operation) && "A".equals(operation.getRStatus()) && (!"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
     }
 
     private boolean ignoreInstructionWithPlanZeroForCopy(SnSpecInstructions instruction, SnSetupDTO snSetup) {
