@@ -1,4 +1,4 @@
-// LINT_TAG DEA0CBE137580F3AF8A1D086F0579600F49A2056BA516F1C45C6F673E7991769
+// LINT_TAG CA2220E539B849FC1CA365733DF1702013D7F3C6A918207AA6311DD4BC2788C
 /**
  * Base controller class
  */
@@ -2543,6 +2543,20 @@ class ComponentController {
 
     extractReportFileNameFromHeader(contentDispositionHeader) {
         return contentDispositionHeader.split("filename=")[1].slice(1, -1);
+    }
+
+    isNewFilterOrSortApplied(previousFilter, newFilter, previousSortOption, newSortOption) {
+        if (!previousFilter && !newFilter) { // why? because, lodash says null != undefined
+            newFilter = null;
+            previousFilter = null;
+        }
+        if (!previousSortOption && !newSortOption) { // why? because, lodash says null != undefined
+            newSortOption = null;
+            previousSortOption = null;
+        }
+        let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
+        let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
+        return isFilterChanged || isSortChanged;
     }
 }
 

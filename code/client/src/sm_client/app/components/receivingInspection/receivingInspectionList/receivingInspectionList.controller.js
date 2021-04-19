@@ -1,4 +1,4 @@
-// LINT_TAG F56063B9E9DB04A9939BFC3A4884852372DB04E15C39D263CDE0FF097C13933C
+// LINT_TAG 8D1AA7536001D823BB6EFB7D8CBB9B9B376FE207D68E98E186C2AC5F3F23A586
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -77,6 +77,8 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             this.addListItem(arg);
             // }
         });
+
+        this.domain.firstRILoad = true;
     }
 
     checkEscape(e) {
@@ -208,6 +210,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     "paginate": false
                 });
                 self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
+                self.filter = null;
+                self.sortOptions = null;
+                self.clearGridSelection();
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
                     self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
@@ -323,8 +328,15 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
-        dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRIIndex);
+
+        if (dataGrid) {
+            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
+                dataGrid.selectRows(this.domain.allSelectedListRows, false);
+            } else {
+                dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
+            }
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRIIndex);
+        }
     }
 
     buildAdditionalGridColumns(self) {
@@ -411,7 +423,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -422,51 +434,57 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e, true);
-            let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
 
             if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                if (self.domain.firstRILoad) {
+                    self.domain.firstRILoad = false;
 
-                if (this.$state.previousState.name.includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
-                    self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
-                    self.domain.modifiedRiIdentRec = {};
-                    self.$state.go('app.receivinginspection.receivinginspectionidentification');
+                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
+
+                    if (this.$state.previousState.name.includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
+                        self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
+                        self.domain.modifiedRiIdentRec = {};
+                        self.$state.go('app.receivinginspection.receivinginspectionidentification');
+                    }
+
+                    let keys = e.component.getSelectedRowKeys();
+                    if (keys.length == 0 && (self.domain.currentSelectedRI == null || Object.keys(self.domain.currentSelectedRI).length === 0)) {
+                        e.component.selectRowsByIndexes(0);
+                        let receivingInspectionRowData = e.component.getSelectedRowsData(0)[0];
+                        if (receivingInspectionRowData) {
+                            self.domain.currentSelectedRI = receivingInspectionRowData;
+                            self.domain.currentRIIndex = 0;
+                        }
+                    } else {
+                        self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
+                    }
+                    self.changeSelectedRow();
+                    self.initializeRiIdentificationFields();
                 }
 
-                let lastSelectedRow = self.domain.currentSelectedRI;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
-                    e.component.selectRowsByIndexes(0);
-                    let receivingInspectionRowData = e.component.getSelectedRowsData(0)[0];
-                    if (receivingInspectionRowData) {
-                        self.domain.currentSelectedRI = receivingInspectionRowData;
-                        self.domain.currentRIIndex = 0;
-                        self.initializeRiIdentificationFields();
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentReceivingInspectionGridResults = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
                     }
                 }
-
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
-
-                if (filter || sortOptions) {
-                    self.mapSource.load().done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self.domain.currentReceivingInspectionGridResults = items;
-                        if (!self.domain.selectedRowsData || self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.selectedRowsData) < 0) {
-                            self.domain.currentRIIndex = 0;
-                            self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[0];
-                        }
-                        self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
-                        self.initializeRiIdentificationFields();
-                    });
-                } else {
-                    self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
-                }
-                self.changeSelectedRow();
             }
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
@@ -509,7 +527,13 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            this.domain.allSelectedListRows = e.selectedRowsData;
+            if (e.selectedRowsData.length > 0) {
+                self.domain.allSelectedListRows = e.selectedRowsData;
+                self.domain.currentSelectedRI = e.selectedRowsData[0];
+                self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
         };
 
         return gridConfig;
@@ -745,6 +769,31 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 }
             }
         }
+    }
+
+    clearGridSelection() {
+        this.domain.currentRIIndex = -1;
+        this.domain.currentSelectedRI = null;
+        this.domain.allSelectedListRows = [];
+        let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
+        if (this.domain.currentRIIndex == -1) {
+            if (this.domain.currentReceivingInspectionGridResults.length > 0) {
+                this.domain.currentRIIndex = 0;
+                this.domain.currentSelectedRI = this.domain.currentReceivingInspectionGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
+        this.initializeRiIdentificationFields();
     }
 }
 
