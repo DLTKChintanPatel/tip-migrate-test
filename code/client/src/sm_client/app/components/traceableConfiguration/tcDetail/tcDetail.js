@@ -1,4 +1,4 @@
-// LINT_TAG 38A7EBDDA6B761D6884AAA7107542B8AAA21091F6569B9B9CDB40964182E7673
+// LINT_TAG 733DFE5D6916945303B2F598CF26DD69FCD09419F5E4C1C4A5A5BFC2FBDDB61
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,11 +16,12 @@ import serialAssignFindForm  from '../../common/serialAssignFindForm/serialAssig
 import receiverFindForm  from '../../common/receiverFindForm/receiverFindForm';
 import workOrderFindForm  from '../../common/workOrderFindForm/workOrderFindForm';
 import uidForm from '../../common/uidForm/uidForm';
+import riTraceSelect from '../../common/riTraceSelect/riTraceSelect';
 
 let tcDetail = angular.module( 'tcDetail', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform',
     'operationfindform', 'serialassignfindform', 'partnumberfindform', 'receiverfindform', 'workorderfindform',
-    uidForm.name
+    uidForm.name, riTraceSelect.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
