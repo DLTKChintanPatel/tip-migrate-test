@@ -1,4 +1,4 @@
-// LINT_TAG 405B170801B3833B418DA9F927A352722AA9D28A381983E7A623B0D929EE73DD
+// LINT_TAG 7A48639EA8893AC1DD6DC0263F8261A39DE7AE9CA7BFB92B79AAFDEE8358D915
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3894,7 +3894,7 @@ public class TraceableConfigurationListService {
             snObj.setUlPartPlanner((String) obj[i++]);
             snObj.setUlPartRev((String) obj[i++]);
             snObj.setUlWorkOrder((String) obj[i++]);
-            snObj.setTraceByInventoryItemNumber((String) obj[i]);
+            snObj.setTraceByInventoryItemNumber((String) obj[i++]);
 
             lowerLevelList.add(snObj);
         }
