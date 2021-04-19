@@ -282,7 +282,7 @@ public class AuditProcessReportService {
                 memoRequest.setMtsn(criteria.getInstMtsn());
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
-                if("A".equals(criteria.getrStatus())) {
+                if("A".equals(criteria.getrStatus()) || "X".equals(criteria.getAmResult().getCritType())) {
                     memoResponse = auditService.getMemoText(memoRequest, false);
                 } else {
                     memoResponse = auditService.getMemoText(memoRequest, true);
