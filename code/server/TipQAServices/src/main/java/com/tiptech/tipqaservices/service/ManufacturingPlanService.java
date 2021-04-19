@@ -1,4 +1,4 @@
-// LINT_TAG 1EDA485455C909A3883CEE673A4CF5F8A392D084641148D44F0ED14F7CFF3B28
+// LINT_TAG A861AC3FC4016C389C82729A7295AB560D20CA986ADEEA74431BA0D0892995B2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4435,8 +4435,7 @@ public class ManufacturingPlanService {
      * will clone all instructions related to step to the plan based on the operation parameters
      *
      * 1. if the source step already has a plan number that is not zero and not equal to the target plan, then copy all instructions related to the source step and source plan despite of operation parameter check
-     * 2. if source step has no plan number (0) then clone non-route instructions related to that step and the non-route instructions that does not have any step to the plan only if the operation clone specific instruction is checked
-     * 3. if source steps has plan that is same as the target plan and clone instruction is allowed for that operation, then if common then follow the point 2, if not common then will try to follow point 1 first and if no instructions then point 2
+     * 2. if source steps has plan that is same as the target plan and clone instruction is allowed for that operation, then if common then follow the point 2, if not common then will try to follow point 1 first and if no instructions then point 2
      * @param step the source operation step from which we are cloning the instructions
      * @param plan the target plan where we are cloning into
      * @param origOperation the operation that will be relate to the instruction
