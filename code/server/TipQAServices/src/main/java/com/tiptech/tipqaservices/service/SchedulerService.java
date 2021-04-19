@@ -51,6 +51,7 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "SchedulerService")
 @EnableScheduling
+@Scope( "singleton" )
 public class SchedulerService {
 
     final static Logger LOGGER = LogManager.getLogger(SchedulerService.class);

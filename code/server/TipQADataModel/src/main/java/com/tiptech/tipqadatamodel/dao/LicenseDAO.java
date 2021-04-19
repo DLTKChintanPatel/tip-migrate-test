@@ -33,6 +33,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -63,6 +64,7 @@ import java.util.List;
 
 @Repository(value = "LicenseDAO")
 @Transactional
+@Scope( "singleton" )
 public class LicenseDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(LicenseDAO.class);
@@ -120,7 +122,7 @@ public class LicenseDAO extends BaseDAO {
         if(gAuditHourlyCnt == null) {
             List<GAudit> gAudits = session.createCriteria(GAudit.class).list();
             GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
-            hourlyCount.setDateHour(dateUtils.getCurrentDBDate());
+            hourlyCount.setDateHour(timeNow);
             hourlyCount.setUserCount(new Long(gAudits.size()));
             hourlyCount.setBusinessUnit("!!!");
             session.save(hourlyCount);

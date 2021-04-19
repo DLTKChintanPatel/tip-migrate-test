@@ -1,4 +1,4 @@
-// LINT_TAG 8499B7D4FE82E835C37DC2FF1814E796AC41EBC9268945345771076B6EC17A5E
+// LINT_TAG CE0AE6B8467AAD412757560C57E2430368BB348D521DB37D8DD3B35B725E5E50
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
@@ -1423,7 +1424,7 @@ public class AdvProductQualityService extends BaseDAO {
             }
             taskPlanFromReq.setScheduledStartDate(dateToday);
         }
-        evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus);
+        evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus, !StringHelper.areEqual(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()));
     }
 
     private void updateTaskPlanMemoText(ApqTaskPlanDTO taskPlan, boolean isNew) {
@@ -1464,25 +1465,27 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus) {
-        Date endDate = isNull(taskPlanFromReq.getDateExtended()) ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-        Date currentDate = dateUtils.getCurrentDBDate();
-        if (isNull(endDate)) {
-            return;
-        } else if (!isNull(taskPlanFromReq.getDateCompleted())) {
-            taskPlanFromReq.setScheduleStatus(endDate.before(taskPlanFromReq.getDateCompleted()) ? "Late" : "");
-        } else if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
-            long timeRange = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), endDate);
-            long timeElapsed = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
-            if (timeElapsed > timeRange) {
-                taskPlanFromReq.setScheduleStatus("Late");
+    public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus, boolean updateHeaderOnly) {
+        if (!updateHeaderOnly) {
+            Date endDate = isNull(taskPlanFromReq.getDateExtended()) ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+            Date currentDate = dateUtils.getCurrentDBDate();
+            if (isNull(endDate)) {
+                return;
+            } else if (!isNull(taskPlanFromReq.getDateCompleted())) {
+                taskPlanFromReq.setScheduleStatus(endDate.before(taskPlanFromReq.getDateCompleted()) ? "Late" : "");
+            } else if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
+                long timeRange = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), endDate);
+                long timeElapsed = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
+                if (timeElapsed > timeRange) {
+                    taskPlanFromReq.setScheduleStatus("Late");
+                } else {
+                    long percentTimeRangeElapsed = (timeElapsed * 100) / timeRange;
+                    taskPlanFromReq.setScheduleStatus(taskPlanFromReq.getPercentComplete().longValue() >= percentTimeRangeElapsed
+                            ? "" : "Pending");
+                }
             } else {
-                long percentTimeRangeElapsed = (timeElapsed * 100) / timeRange;
-                taskPlanFromReq.setScheduleStatus(taskPlanFromReq.getPercentComplete().longValue() >= percentTimeRangeElapsed
-                        ? "" : "Pending");
+                taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "");
             }
-        } else {
-            taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "");
         }
 
         if ("Late".equals(taskPlanFromReq.getScheduleStatus()) && !"Late".equals(headerTaskPlanStatus.toString())) {

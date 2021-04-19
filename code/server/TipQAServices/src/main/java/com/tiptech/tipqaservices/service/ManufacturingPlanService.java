@@ -1,4 +1,4 @@
-// LINT_TAG 83C552AB7E969292860B42ACFAB1C4A6386C8234D19851856EEE70173CE5D3D
+// LINT_TAG 7D7961CEB16B61D7555E2B8A2D74D4BAA38F0941AA1847849AFD114201A5ADA4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1854,7 +1854,8 @@ public class ManufacturingPlanService {
                         null,
                         null,
                         null,
-                        businessUnitList);
+                        businessUnitList,
+                        snSetup.getSubstWorkOrder());
 
                 if (snSpecList != null) {
                     snSpecInstructionsListOfNonPlan.addAll(snSpecList);
@@ -4277,6 +4278,7 @@ public class ManufacturingPlanService {
                                                                 long stepOrder,
                                                                 long stepOrderSub) {
         Date currentDBDate = dateUtils.getCurrentDBDate();
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(toPlan.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
                 step.getOperationCode(),
                 step.getStepOrder(),
@@ -4287,7 +4289,8 @@ public class ManufacturingPlanService {
                 toPlan.getPartRevision(),
                 null, // is not consistent to UI and also not part of the header, plan details would be enough in this case
                 null, // is not consistent to UI and also not part of the header, plan details would be enough in this case
-                businessUnitList
+                businessUnitList,
+                snSetup.getSubstWorkOrder() // might not occur, cause after a plan approved there is no way to edit the plan and wihout approve, a plan will not be applied to wo
         );
         if(existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty()) {
             return;
@@ -4864,7 +4867,8 @@ public class ManufacturingPlanService {
                 null,
                 null,
                 null,
-                businessUnitList);
+                businessUnitList,
+                snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
 
         for (SnSpecInstructions instruction : instructionsToBeCopied) {
             if (ignoreInstructionWithPlanZeroForCopy(instruction, snSetup) || !allowInstructionWithPlanZeroForCopy(instruction, toPlan.getPartNumber(), step.getStepOrder(), step.getStepOrderSub(), snSetup)) {
