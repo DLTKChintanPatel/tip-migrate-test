@@ -1,4 +1,4 @@
-// LINT_TAG 14C30B96AAEAEBC6B68E8E25999498571B2CE507F7FAC526490A139DB2244939
+// LINT_TAG 59F13F61C3D274F20E87B723F3E0A05856EDF1A326CB0E5F9E7D1662B3ADCEF4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2539,6 +2539,11 @@ class ShopFloorExecutionController extends ComponentController {
             this.getSavedElementsData();
             this.loadUILayout();
             this.loadPieceLevelDataCaptureGrid();
+            if (this.domain.workOrderSerializable) {
+                this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
+            } else {
+                this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
+            }
         });
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
@@ -2555,11 +2560,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.materialExpirViewOverrideGridData = [];
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         this.filterChange(this);
-        if (this.isSerialized) {
-            this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
-        } else {
-            this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
-        }
     }
 
     applyValue () {
@@ -8909,8 +8909,9 @@ class ShopFloorExecutionController extends ComponentController {
         let comboFilter = [];
 
         let dataGrid = getGridInstance(self.tcLowerLevelGridContainer);
-        dataGrid.clearFilter("dataSource");
-
+        if (dataGrid) {
+            dataGrid.clearFilter("dataSource");
+        }
         if (self.showCurrentOperationSelected) {
             if (self.domain.currentOperationInfo.woOperationStepRecord) {
                 let currentOp = self.domain.currentOperationInfo.woOperationStepRecord;
@@ -12962,7 +12963,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if (!this.domain.isTimeLapseElementInStep || this.isSerialized) {
+        if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
             this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
             return;
         }
