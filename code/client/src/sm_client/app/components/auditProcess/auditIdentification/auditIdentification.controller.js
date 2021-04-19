@@ -1,4 +1,4 @@
-// LINT_TAG 8769975CF830F69448027B04BCB7989F42B529946BE64377609552E7117A3015
+// LINT_TAG 9ABC9E46497E172C68B13142B4FDA99391C892F90DFBF256E9A0F65A05276B8E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -757,7 +757,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.criticalView = [
             {
                 "id":                      1,
-                "elementType":             "textarea",
+                "elementType":             "textareaForTextSummary",
                 "displayLabelID":          "AUDIT_SUMMARY",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
@@ -772,7 +772,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isSummaryElement":        true,
-                "helpdoc_key":             "SUMMARY"
+                "helpdoc_key":             "SUMMARY",
+                "maxlength":               255
             },
             {
                 "id":                      2,

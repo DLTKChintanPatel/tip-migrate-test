@@ -1,4 +1,4 @@
-// LINT_TAG DD06F0324904A520350E7C62D92A20219AC944C0C561A1B234AA1DB131FE23D3
+// LINT_TAG C689654A532B592FFB16205B65AB6767E14EF3127D94AC572FF71D2D7638F3ED
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -261,6 +261,12 @@ class TcDetailController extends TraceableConfigurationController {
 
         $scope.$on('TRIGGER_DEVICE_APPROVAL', () => {
             this.triggerDeviceApprovalAfterTcComplete();
+        });
+
+        $scope.$on('OPERATION_CHANGED', function(event, arg) {
+            if (self.domain.isShopFloorTc) {
+                self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+            }
         });
     }
 
