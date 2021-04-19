@@ -1,4 +1,4 @@
-// LINT_TAG 8D662597C25D1F2A48635A6AC326EC4CBEA04DAFC2E5A7D786026185C343F745
+// LINT_TAG 74B420C611881BA7B322026CD1501DA542CBFD35B10FE75E8304C32E7F500A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -930,6 +930,8 @@ public class ShopFloorService {
         if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(specificInstructionToSave.getBusinessUnit());
+
+            SnSetupDTO snSetup = snSetUpDAO.getSnSetup(specificInstructionToSave.getBusinessUnit());
             
             ManufacturingPlanDTO existingManufacturingPlanDto = null;
             if (!isNullorEmpty(request.getSnSpecificInstruction().getOperationCode()) && !"N/A".equals(request.getSnSpecificInstruction().getOperationCode())
@@ -946,15 +948,15 @@ public class ShopFloorService {
                 response.setMessage("PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING");
                 return response;
             }
-            if (!isNullorEmpty(request.getSnSpecificInstruction().getPartNumber())&& !"N/A".equals(request.getSnSpecificInstruction().getPartNumber())
-                    && validationService.validatePartNumber(specificInstructionToSave.getPartNumber(),
-                        userInfo.getBusinessUnit()).isIsValid() != true) {
+            if (!isNullorEmpty(request.getSnSpecificInstruction().getPartNumber())&& !request.getSnSpecificInstruction().getPartNumber().equals(snSetup.getSubstPartNumber())
+                    && !validationService.validatePartNumber(specificInstructionToSave.getPartNumber(),
+                    userInfo.getBusinessUnit()).isIsValid()) {
                     response.setMessage("INVALID_PART_NUMBER");
                     return response;
             }
-            if (!isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())
-                    && validationService.validateWorkOrder(specificInstructionToSave.getWorkOrder(),
-                        userInfo.getBusinessUnit(), ValidationType.Validation).isIsSuccessful() != true) {
+            if (!isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) && !request.getSnSpecificInstruction().getWorkOrder().equals(snSetup.getSubstWorkOrder())
+                    && !validationService.validateWorkOrder(specificInstructionToSave.getWorkOrder(),
+                    userInfo.getBusinessUnit(), ValidationType.Validation).isIsSuccessful()) {
                     response.setMessage("ENTER_VALID_WORK_ORDER");
                     return response;
             }
@@ -970,7 +972,8 @@ public class ShopFloorService {
                         response.setMessage("INVALID_PLAN_NUMBER");
                         return response;
                     } else if(!"NEW".equals(existingManufacturingPlanDto.getPlanApprovalStatus()) &&
-                            (isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) || "N/A".equals(request.getSnSpecificInstruction().getWorkOrder()))) {
+                            (isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) ||
+                                    request.getSnSpecificInstruction().getWorkOrder().equals(snSetup.getSubstWorkOrder()))) {
                         response.setMessage("MANUFACTURING_PLAN_IS_NOT_NEW");
                         return response;
                     }
@@ -1001,7 +1004,6 @@ public class ShopFloorService {
                     return response;
                 }
             } else {
-                SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
                 boolean invlaidRouteCombination = false;
                 if(isNullorEmpty(specificInstructionToSave.getRouteCode())
                         || specificInstructionToSave.getRouteNumber() == null) {
