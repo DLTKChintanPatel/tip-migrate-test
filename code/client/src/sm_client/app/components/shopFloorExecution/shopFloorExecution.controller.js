@@ -1,4 +1,4 @@
-// LINT_TAG 59F13F61C3D274F20E87B723F3E0A05856EDF1A326CB0E5F9E7D1662B3ADCEF4
+// LINT_TAG 1646E692EF73F390C4B9541D049EF003F6C81AF6BE50D63766C5EEE10718874F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17862,7 +17862,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     editReceiverNumber () {
         this.timeout(() => {
-            this.currentLowerRecord.receiverNumber = null;
+            this.clearTraceability(this.currentLowerRecord);
             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
             let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
             let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");

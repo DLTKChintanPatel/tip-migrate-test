@@ -1,4 +1,4 @@
-// LINT_TAG C689654A532B592FFB16205B65AB6767E14EF3127D94AC572FF71D2D7638F3ED
+// LINT_TAG B04FF0DE59F86A62C8B40DA89C7F0302D81577B8E127D94839CE1B215DC5B8A4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1633,7 +1633,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     editReceiverNumber () {
         this.$timeout(() => {
-            this.currentLowerRecord.receiverNumber = null;
+            this.clearTraceability(this.currentLowerRecord);
             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
             let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
             let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
