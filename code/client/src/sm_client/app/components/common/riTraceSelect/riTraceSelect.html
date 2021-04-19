@@ -1,0 +1,38 @@
+<!-- riTrace Code Find Form -->
+<div class="modal" id="riTraceSelect" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_A_TRACEABLE_ELEMENT_TRANSACTION_RECORD}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <div class="row">
+                        <label ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <input type="text" class="form-control" style="width: 200px;" ng-model="vm.receiverNum" ng-disabled="true">
+                    </div>
+                    <div class="row">
+                        <div ng-keyup="$event.keyCode == 13 && vm.riTraceGridClickOK()">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <tipgrid gridcontainer="vm.riTraceListGridContainer" gridconfig="vm.riTraceListGridConfig" results="vm.riTraceListGridData"></tipgrid>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="pull-right">
+                                    <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.riTraceGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" ng-click="vm.riTraceGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}">
+                                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

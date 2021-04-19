@@ -1,4 +1,4 @@
-// LINT_TAG 47731819AC2AFD06F1DDA165160C6F04E52E30CFAC9E457044D579F47782A8D
+// LINT_TAG 5D7394A7369ED51AF629D3E725CAAAE0B507B48688F890FF3E840DB683F33572
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,7 +12,7 @@ import tcDetailService from '../../../traceableconfiguration/tcDetail/tcDetail.s
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import template from '../../../traceableconfiguration/tcDetail/tcDetail.html!text';
 import controller from '../../../traceableconfiguration/tcDetail/tcDetail.controller';
-'zoommemoform'
+
 let tcDetailComponent = function () {
     return {
         template,
@@ -33,13 +33,13 @@ let tcDetail = angular.module( 'sfeTcDetail', [
 
         $stateProvider
             .state( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', {
-                "url":      '/sfetcdetail',
+                "url":    '/sfetcdetail',
                 "params": {
-                    "serialNum": null,
-                    "partNumber":   null,
-                    "snSetup":      null,
-                    "snPwadmin":    null,
-                    "ulsn": null
+                    "serialNum":  null,
+                    "partNumber": null,
+                    "snSetup":    null,
+                    "snPwadmin":  null,
+                    "ulsn":       null
                 },
                 "template": '<sfetcdetail></sfetcdetail>'
             } );
