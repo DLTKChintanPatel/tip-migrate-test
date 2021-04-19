@@ -1,4 +1,4 @@
-// LINT_TAG 9430FB291A01C169A53F7D9D4738CC5A3DAC7E721BBEDC909472F367D23F1D2
+// LINT_TAG E7347B30C45C215821A1E186656448B1AC62D4E598BE09C570BB543C4F062B30
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1561,6 +1561,7 @@ public class TraceableConfigurationListService {
 
             BeanUtils.copyProperties(tempTree, lowerList1);
             tempTree.setLlInventoryItemNumber(lowerList1.getInventoryItemNumber());
+            tempTree.setLlWorkOrder(lowerList1.getWorkOrder());
             tempTree.setParentId(req.getUlsn());
             List<Nonconform> ncList = new ArrayList<>();
             boolean isNcOpen = false;
