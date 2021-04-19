@@ -7359,14 +7359,14 @@ public class ReceivingInspectionService {
             //}
 
             //Insert each disposition into seperate row of G_HOST_TRANS
+            if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+            }
             if ((riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0)) {
                 saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
             }
             if(riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
                 saveGHostTables(BigDecimal.ZERO, riRecordQtyRejected, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
-            }
-            if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
-                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
             }
             if(riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
                 saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyScrap, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);

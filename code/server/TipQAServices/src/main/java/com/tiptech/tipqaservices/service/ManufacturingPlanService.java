@@ -1,4 +1,4 @@
-// LINT_TAG 7D7961CEB16B61D7555E2B8A2D74D4BAA38F0941AA1847849AFD114201A5ADA4
+// LINT_TAG A861AC3FC4016C389C82729A7295AB560D20CA986ADEEA74431BA0D0892995B2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -584,6 +584,7 @@ public class ManufacturingPlanService {
 
         List<SnSpecInstructions> instructionList = new ArrayList<>();
         Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
+        Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
 
         for (GRouteOperationSteps step : opSteps) {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
@@ -593,6 +594,20 @@ public class ManufacturingPlanService {
             GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
             if(newRouteStepSet.contains(step.getStepOrder() + "#" + step.getStepOrderSub() + "#" + step.getOperationCode())) {
                 cloneSpecInstForCurrentOpStep(step, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteNumber(), 0, 0);
+
+                if (canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
+                    cloneSpecicInstForOpStepWithPlanZero(
+                            step,
+                            plan,
+                            origOperation,
+                            instructionList,
+                            dataSegmentsOfPlanZeroInsts,
+                            businessUnitList,
+                            req.getRouteCode().getRouteCode(),
+                            req.getRouteCode().getRouteNumber(),
+                            step.getStepOrder(),
+                            step.getStepOrderSub());
+                }
             }
             for(GOperation op: oldOperationList) {
                 if(op.getOperationCode() == null ? step.getOperationCode() == null : op.getOperationCode().equals(step.getOperationCode())) {
@@ -661,6 +676,7 @@ public class ManufacturingPlanService {
                 updateSnInstructionsDataSegments(newInst, entry.getValue());
             }
         }
+        updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
         return response;
     }
 
@@ -4419,8 +4435,7 @@ public class ManufacturingPlanService {
      * will clone all instructions related to step to the plan based on the operation parameters
      *
      * 1. if the source step already has a plan number that is not zero and not equal to the target plan, then copy all instructions related to the source step and source plan despite of operation parameter check
-     * 2. if source step has no plan number (0) then clone non-route instructions related to that step and the non-route instructions that does not have any step to the plan only if the operation clone specific instruction is checked
-     * 3. if source steps has plan that is same as the target plan and clone instruction is allowed for that operation, then if common then follow the point 2, if not common then will try to follow point 1 first and if no instructions then point 2
+     * 2. if source steps has plan that is same as the target plan and clone instruction is allowed for that operation, then if common then follow the point 2, if not common then will try to follow point 1 first and if no instructions then point 2
      * @param step the source operation step from which we are cloning the instructions
      * @param plan the target plan where we are cloning into
      * @param origOperation the operation that will be relate to the instruction
@@ -4778,7 +4793,7 @@ public class ManufacturingPlanService {
     }
 
     private boolean canClonePlanZeroSpecificInstAssociatedWithOpCode(GOperation operation) {
-        return !isNull(operation) && "A".equals(operation.getRStatus()) && ("F".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
+        return !isNull(operation) && "A".equals(operation.getRStatus()) && (!"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
     }
 
     private boolean ignoreInstructionWithPlanZeroForCopy(SnSpecInstructions instruction, SnSetupDTO snSetup) {

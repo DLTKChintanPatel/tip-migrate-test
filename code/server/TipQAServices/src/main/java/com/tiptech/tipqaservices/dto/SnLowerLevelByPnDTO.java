@@ -1,4 +1,4 @@
-// LINT_TAG 3E4941855EAA16D03E8F761BA54BA50711D7FFD3B43626B511BA48E7647B7962
+// LINT_TAG 9F760AC8F6D99F7308F1F642597D12388AAD339302ED8180FE2A22AC0869A280
 package com.tiptech.tipqaservices.dto;
 
 public class SnLowerLevelByPnDTO {
@@ -26,6 +26,7 @@ public class SnLowerLevelByPnDTO {
     private String softwareRequired;
     private String softwareType;
     private String itemType;
+    private String traceByInventoryItemNumber;
 
     public SnLowerLevelByPnDTO() {
     }
@@ -220,5 +221,13 @@ public class SnLowerLevelByPnDTO {
 
     public void setItemType(String itemType) {
         this.itemType = itemType;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 }

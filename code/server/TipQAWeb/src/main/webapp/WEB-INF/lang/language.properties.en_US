@@ -10325,4 +10325,5 @@ WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER = Work Order is to be held
 SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED=Select at least one criteria to proceed.
 AT_LEAST_ONE_CRITERIA_ENTER_NEEDED = *At least One criteria must be entered to generate the report.
 PART_REVISION_NEEDED_PART_NUMBER = *Part Revision must be used in combination with Part Number.
-
+CUSTOM_DATA_NOT_SAVED_FOR_SITE_CODE_MANAGED_SUPPLIER_WITH_MISSING_SITE_CODE = Custom Data Segment was not saved because there is no Site Code for the Site Code managed Supplier. Please add a Site Code before adding Data Segment.
+TASK_HEADER = Task Header

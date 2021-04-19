@@ -1,4 +1,4 @@
-// LINT_TAG 9430FB291A01C169A53F7D9D4738CC5A3DAC7E721BBEDC909472F367D23F1D2
+// LINT_TAG 7A48639EA8893AC1DD6DC0263F8261A39DE7AE9CA7BFB92B79AAFDEE8358D915
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1561,6 +1561,7 @@ public class TraceableConfigurationListService {
 
             BeanUtils.copyProperties(tempTree, lowerList1);
             tempTree.setLlInventoryItemNumber(lowerList1.getInventoryItemNumber());
+            tempTree.setLlWorkOrder(lowerList1.getWorkOrder());
             tempTree.setParentId(req.getUlsn());
             List<Nonconform> ncList = new ArrayList<>();
             boolean isNcOpen = false;
@@ -3893,6 +3894,7 @@ public class TraceableConfigurationListService {
             snObj.setUlPartPlanner((String) obj[i++]);
             snObj.setUlPartRev((String) obj[i++]);
             snObj.setUlWorkOrder((String) obj[i++]);
+            snObj.setTraceByInventoryItemNumber((String) obj[i++]);
 
             lowerLevelList.add(snObj);
         }
@@ -3929,6 +3931,12 @@ public class TraceableConfigurationListService {
 
                 newLowerLevel.setUlRev(newUlRev);
                 newLowerLevel.setSnBomLowerPk(0);
+                if(isNull(newLowerLevel.getSnBomLowerExt())) {
+                    newLowerLevel.setSnBomLowerExt(new SnBomLowerExt());
+                    newLowerLevel.getSnBomLowerExt().setTraceByInventoryItemNumber("F");
+                }
+                newLowerLevel.getSnBomLowerExt().setSnBomLower(newLowerLevel);
+                newLowerLevel.getSnBomLowerExt().setSnBomLowerPk(0);
                 if (lowerLevelPkList.contains(oldLowerLevel.getSnBomLowerPk())) {
                     newLowerLevel.setTraceByDateCode(itemMaster.getTraceByDateCode());
                     newLowerLevel.setTraceByHeatCode(itemMaster.getTraceByHeatCode());
@@ -3940,6 +3948,7 @@ public class TraceableConfigurationListService {
                     newLowerLevel.setTraceByTraceCode(itemMaster.getTraceByTraceCode());
                     newLowerLevel.setTraceByWorkOrder(itemMaster.getTraceByWorkOrder());
                     newLowerLevel.setTraceByInventoryItemNumber(itemMaster.getTraceByInventoryItemNumber());
+                    newLowerLevel.getSnBomLowerExt().setTraceByInventoryItemNumber(itemMaster.getTraceByInventoryItemNumber());
                 }
                 snBomLowerForSave.add(newLowerLevel);
             }
