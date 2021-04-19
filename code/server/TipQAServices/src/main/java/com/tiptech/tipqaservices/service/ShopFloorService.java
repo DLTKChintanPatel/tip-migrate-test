@@ -3177,9 +3177,13 @@ public class ShopFloorService {
         boolean performMrbUpload = true;
         UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
         for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
-            if(!operation.getOperationStatus().equals("C")){
-                allOperationsComplete = false;
-                //break;
+            if(!operation.getOperationStatus().equals("C")) {
+                if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
+                    //consider it as complete
+                } else {
+                    allOperationsComplete = false;
+                    //break;
+                }
             }
             if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()){
                 //if(operation.getQtyMfg() == operation.getWorkOrderQty()){
@@ -3189,7 +3193,6 @@ public class ShopFloorService {
                     response.setIsStepComplete(false);
                 }
             }
-            
 //            if( ((operation.getOperationCode()).equals(request.getCurrentWoOperationStep().getOperationCode()))
 //                    && (operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder())
 //                    // if operation has sub steps they need to be completed before we send to host
@@ -3293,8 +3296,12 @@ public class ShopFloorService {
         boolean allOperationsComplete = true;
         for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
             if(!operation.getOperationStatus().equals("C")){
-                allOperationsComplete = false;
-                break;
+                if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
+                    //consider it as complete
+                } else {
+                    allOperationsComplete = false;
+                    break;
+                }
             }
         }
         if(allOperationsComplete || request.isForceClose()){

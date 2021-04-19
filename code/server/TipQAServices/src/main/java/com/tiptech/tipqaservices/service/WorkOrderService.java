@@ -1724,7 +1724,7 @@ public class WorkOrderService {
                     continue;
                 }
 
-                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() != null) {
+                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() == null) {
                     continue;
                 }
 
