@@ -1,4 +1,4 @@
-// LINT_TAG A18F0252813F812E889C2E4BE9409504DDFEDD9375FF5C1D52ED05EC7B969609
+// LINT_TAG 14C30B96AAEAEBC6B68E8E25999498571B2CE507F7FAC526490A139DB2244939
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1639,6 +1639,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
             self.sfeOperationQuickGridData = self.domain.originalOperationGridData;
             self.setCurrentOperation(rowToBeSelected, self);
+        } else if (self.$state.current.name.includes('app.shopfloorexecution.sfetraceableconfiguration')) {
+            self.$state.go('app.shopfloorexecution.sfelist');
         }
     }
 
