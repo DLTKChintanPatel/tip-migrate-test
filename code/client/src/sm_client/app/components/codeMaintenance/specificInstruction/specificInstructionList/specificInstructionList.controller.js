@@ -1,4 +1,4 @@
-// LINT_TAG C1DC319B0044056AD58560206014D57922B603947ACEB8C9418CFC32504D0857
+// LINT_TAG 7C22BE449B487374899288DB3E111E4CC939AAD77D41193577E446196DA509B4
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -373,10 +373,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         } else {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
         }
-        if (this.isInMfgPlanSpecificInstruction() && this.domain.selectedStep && this.domain.selectedStep.operationCode &&
-            this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'T') {
-            this.getSpectInstForPlanZero();
-        } else if (this.domain.syncSpecificInstructionSelection) {
+        if (this.domain.syncSpecificInstructionSelection) {
             this.selectSpecificInstBasedOnOperationStepGridRecord();
         }
 
