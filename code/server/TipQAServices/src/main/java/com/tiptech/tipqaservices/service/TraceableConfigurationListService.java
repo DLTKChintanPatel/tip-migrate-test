@@ -1,4 +1,4 @@
-// LINT_TAG E7347B30C45C215821A1E186656448B1AC62D4E598BE09C570BB543C4F062B30
+// LINT_TAG 405B170801B3833B418DA9F927A352722AA9D28A381983E7A623B0D929EE73DD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3894,6 +3894,7 @@ public class TraceableConfigurationListService {
             snObj.setUlPartPlanner((String) obj[i++]);
             snObj.setUlPartRev((String) obj[i++]);
             snObj.setUlWorkOrder((String) obj[i++]);
+            snObj.setTraceByInventoryItemNumber((String) obj[i]);
 
             lowerLevelList.add(snObj);
         }
@@ -3930,6 +3931,12 @@ public class TraceableConfigurationListService {
 
                 newLowerLevel.setUlRev(newUlRev);
                 newLowerLevel.setSnBomLowerPk(0);
+                if(isNull(newLowerLevel.getSnBomLowerExt())) {
+                    newLowerLevel.setSnBomLowerExt(new SnBomLowerExt());
+                    newLowerLevel.getSnBomLowerExt().setTraceByInventoryItemNumber("F");
+                }
+                newLowerLevel.getSnBomLowerExt().setSnBomLower(newLowerLevel);
+                newLowerLevel.getSnBomLowerExt().setSnBomLowerPk(0);
                 if (lowerLevelPkList.contains(oldLowerLevel.getSnBomLowerPk())) {
                     newLowerLevel.setTraceByDateCode(itemMaster.getTraceByDateCode());
                     newLowerLevel.setTraceByHeatCode(itemMaster.getTraceByHeatCode());
@@ -3941,6 +3948,7 @@ public class TraceableConfigurationListService {
                     newLowerLevel.setTraceByTraceCode(itemMaster.getTraceByTraceCode());
                     newLowerLevel.setTraceByWorkOrder(itemMaster.getTraceByWorkOrder());
                     newLowerLevel.setTraceByInventoryItemNumber(itemMaster.getTraceByInventoryItemNumber());
+                    newLowerLevel.getSnBomLowerExt().setTraceByInventoryItemNumber(itemMaster.getTraceByInventoryItemNumber());
                 }
                 snBomLowerForSave.add(newLowerLevel);
             }
