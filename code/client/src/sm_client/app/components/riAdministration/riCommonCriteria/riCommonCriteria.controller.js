@@ -1,4 +1,4 @@
-// LINT_TAG 2C70975C873B5848112A711F0EE55809739D42E42DD6CC4769E3CCA3C4D180D8
+// LINT_TAG CC73033F0457FC65EA6D346DCD83084A0E5F4EE4DFC7634B98CA9CDFE0AE35B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -627,6 +627,9 @@ class RiCommonCriteriaController extends ComponentController {
 
     checkCustomTolerance(saveToDb) {
         let record = this.domain.selectedListRow;
+        if (!record) {
+            return;
+        }
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {
                 let params = {

@@ -1,4 +1,4 @@
-// LINT_TAG 8FEA68EBBE308F54112A8EA9AB425185AF8A60D9653563B11905E483A9088592
+// LINT_TAG 8BFF98F02EF6FF120AC0F59B83A5B7DF1F437C628C176EB1EBBC4F88CEFEE2E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -301,6 +301,9 @@ class IpCommonCriteriaController extends ComponentController {
             record = this.domain.modifiedCritRecord;
         } else {
             record = this.domain.selectedListRow;
+        }
+        if (!record) {
+            return;
         }
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {

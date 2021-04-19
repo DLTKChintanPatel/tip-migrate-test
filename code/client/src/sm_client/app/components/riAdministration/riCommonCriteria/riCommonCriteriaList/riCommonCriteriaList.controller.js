@@ -1,4 +1,4 @@
-// LINT_TAG F8769D83AEBDFEF2B4E88CB2618FDAFA0289F4D009161ACA074253127FF9725E
+// LINT_TAG 43804E6D6512D03253AD49AAFC125AB450DC37B93393D3FC53646CC6CAAAE1C0
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riCommonCriteria.controller';
@@ -107,7 +107,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 && this.firstLoad ) {
+            if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.riCommonCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
