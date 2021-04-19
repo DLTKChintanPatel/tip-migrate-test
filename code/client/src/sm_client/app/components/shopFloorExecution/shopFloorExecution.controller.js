@@ -1,4 +1,4 @@
-// LINT_TAG 1646E692EF73F390C4B9541D049EF003F6C81AF6BE50D63766C5EEE10718874F
+// LINT_TAG 1E728B22D3A0826D7D81CB5A73D43A3650D755AAC558D03BD9487AB1DCD5C83F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5855,6 +5855,9 @@ class ShopFloorExecutionController extends ComponentController {
                                             groupNames.push(record.groupName);
                                             groupsToShow.push(record);
                                         } else {
+                                            if (!this.groupToRequiredAssetValMap[record.groupNo]) {
+                                                this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                            }
                                             this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                         }
                                     });
@@ -6020,11 +6023,15 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     customeElementDataUpdated() {
-        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
-                this.isCustomElementEdited = true;
-            }
-        });
+        if (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther) {
+            this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                    this.isCustomElementEdited = true;
+                }
+            });
+        } else {
+            this.isCustomElementEdited = true;
+        }
     }
 
     isReadOnlyOrNoEditAccess() {
@@ -16176,12 +16183,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     customeElementDataInstUpdated() {
-        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
-                this.domain.customElementsUpdated = true;
-                this.isCustomElementEdited = true;
-            }
-        });
+        if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+            this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                    this.domain.customElementsUpdated = true;
+                    this.isCustomElementEdited = true;
+                }
+            });
+        } else {
+            this.domain.customElementsUpdated = true;
+            this.isCustomElementEdited = true;
+        }
     }
 
     getAllElementsInAStepForGroupManagement(customElementObjList) {
