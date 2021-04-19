@@ -1106,8 +1106,13 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if(stgBomUpper.getErrorCode() != EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED.getErrorCode()){
-                        ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
-                        stgBomUpper.setrStatus(response ? "C" : "E");
+                        if(errorMessage.equals("expireDateNotMet")){
+                            errorMessage = null;
+                            ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
+                        } else {
+                            ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
+                            stgBomUpper.setrStatus(response ? "C" : "E");
+                        }
                     }
 
                     try {
@@ -1212,6 +1217,10 @@ public class InterfaceToTipQaDataService {
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
+            boolean setInactive = stgBomlower.getLlEffectEndDate() != null ? (stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) < 1 ? true : false) : false;
+            if(setInactive){
+                stgBomlower.setTransType("D");
+            }
             if("D".equals(stgBomlower.getTransType()) && isWOSubAgent) {
                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
                         snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
@@ -1338,10 +1347,14 @@ public class InterfaceToTipQaDataService {
 
             stgBomlower.setLlPartRev(origStgLlPartRev);
             ErrorHandler.handleError(ErrorHandler.getStat(lowerBomResponse), errorMessage, stgBomlower);
-            stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");
-
+            //TWJ-4417 Keeping record in staging table as active until date expired is met so we can remove it.
+            boolean expireDateNotMet = lowerBomResponse ? (stgBomlower.getLlEffectEndDate() != null ? stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) > 0 ? true : false : false ) : false;
+            stgBomlower.setrStatus(lowerBomResponse ? expireDateNotMet ? "A" : "C" : "E");
             try {
                 stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+                if(isNullorEmpty(errorMessage) && expireDateNotMet) {
+                    errorMessage = "expireDateNotMet";
+                }
             } catch (Exception e) {
                 errorMessage = e.getMessage();
                 String stackTrace =  AgentUtil.getStackTraceMessage(e);
