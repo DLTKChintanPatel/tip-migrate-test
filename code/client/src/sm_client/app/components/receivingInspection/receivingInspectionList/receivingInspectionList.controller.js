@@ -1,4 +1,4 @@
-// LINT_TAG 8D1AA7536001D823BB6EFB7D8CBB9B9B376FE207D68E98E186C2AC5F3F23A586
+// LINT_TAG BA23A2B93998C824E9DC4BF98AEB9687A36A22F08B6EE3BC2CEDE871A6A4F3E5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -449,17 +449,13 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
                     let keys = e.component.getSelectedRowKeys();
                     if (keys.length == 0 && (self.domain.currentSelectedRI == null || Object.keys(self.domain.currentSelectedRI).length === 0)) {
-                        e.component.selectRowsByIndexes(0);
-                        let receivingInspectionRowData = e.component.getSelectedRowsData(0)[0];
-                        if (receivingInspectionRowData) {
-                            self.domain.currentSelectedRI = receivingInspectionRowData;
-                            self.domain.currentRIIndex = 0;
-                        }
-                    } else {
-                        self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
+                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[0];
                     }
-                    self.changeSelectedRow();
-                    self.initializeRiIdentificationFields();
+                    self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
+                    if (self.domain.currentRIIndex >= 0) {
+                        self.changeSelectedRow();
+                        self.initializeRiIdentificationFields();
+                    }
                 }
 
                 let newFilter = e.component.getCombinedFilter();
