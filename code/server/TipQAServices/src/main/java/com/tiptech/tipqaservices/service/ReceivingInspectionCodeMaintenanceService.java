@@ -343,11 +343,21 @@ public class ReceivingInspectionCodeMaintenanceService {
         long critSn = 0;
         RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
-            riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            if (requestData.getRiCommCritPk() > 0) {
+                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            } else {
+                riCriteria = riCommCritDAO.getRiCommonCriteriaByRequest(requestData);
+
+            }
+
             riCommCritDAO.deleteRiCommonCriteria(riCriteria);
         }
         else if(request.isIsUpdating()){
-            riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            if (requestData.getRiCommCritPk() > 0) {
+                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            } else {
+                riCriteria = riCommCritDAO.getRiCommonCriteriaByRequest(requestData);
+            }
             if(!isNull(riCriteria)){
                 riCriteriaPk = riCriteria.getRiCommCritPk();
                 requestData.setCritRev(riCriteria.getCritRev()+1);

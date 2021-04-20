@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -18,6 +19,8 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -156,6 +159,49 @@ public class RiCommCritDAO {
         List<RiCommCrit> response = session.createQuery(criteria).getResultList();
         if (!response.isEmpty()) {
             return response.get(0);
+        }
+        return null;
+    }
+
+    public RiCommCrit getRiCommonCriteriaByRequest(RiCommCrit requestData)
+    {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCommCrit> criteria = builder.createQuery(RiCommCrit.class);
+        Root<RiCommCrit> root = criteria.from(RiCommCrit.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
+        predicates.add(builder.in(root.get("RStatus")).value("A"));
+
+        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+            predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getDefectLocation())){
+            predicates.add(builder.equal(root.get("defectLocation"), requestData.getDefectLocation()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getReferenceLocation())){
+            predicates.add(builder.equal(root.get("referenceLocation"), requestData.getReferenceLocation()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getClassification())){
+            predicates.add(builder.equal(root.get("classification"), requestData.getClassification()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getSkillLevel())){
+            predicates.add(builder.equal(root.get("skillLevel"), requestData.getSkillLevel()));
+        }
+        if(!StringHelper.isNullorEmpty(requestData.getAccountability())){
+            predicates.add(builder.equal(root.get("accountability"), requestData.getAccountability()));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiCommCrit> critList = session.createQuery(criteria).getResultList();
+
+        if(!critList.isEmpty()) {
+            return critList.get(0);
         }
         return null;
     }
