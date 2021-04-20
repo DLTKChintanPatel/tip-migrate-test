@@ -3196,6 +3196,7 @@ public class InspectionService {
             }
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
+            BigDecimal acceptedMrbQty = BigDecimal.ZERO;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
@@ -3286,10 +3287,15 @@ public class InspectionService {
                     transactionDAO.saveIpTransact( ipTransact );
                     //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                     //SnTrans record when the NC is completed.
-                    // WR-II-35481-0098.02 - only create if ipType param enabled                    
-                    if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() ) && !"N".equals( ipTransact.getMrpStatus() ) ) {
+                    // WR-II-35481-0098.02 - only create if ipType param enabled
+                    boolean isCurrentRecordMrbAccepted = "N".equals( ipTransact.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
+                    if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
+                            && ((!"N".equals( ipTransact.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                         logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
-                        writeSnTestInspectRecord( ipRecord, ipTransact );
+                        writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted);
+                        if(isCurrentRecordMrbAccepted) {
+                            acceptedMrbQty = acceptedMrbQty.add(BigDecimal.ONE);
+                        }
                         writeWoUpdates = true;
                     }
                 }
@@ -3314,18 +3320,19 @@ public class InspectionService {
                 }
             }
             
-            if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO ))) {
+            if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO ) || !acceptedMrbQty.equals(BigDecimal.ZERO))) {
                 String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
                         ipRecord.getBusinessUnit(),
                         ( ( req.getMasterBusinessUnit() != null ) ? req.getMasterBusinessUnit() : "" ),
                         ipRecord.getOperationCode(),
                         ( ( ipRecord.getStepOrder() != null ) ? Math.toIntExact( ipRecord.getStepOrder() ) : 0 ),
                         ( ( ipRecord.getStepOrderSub() != null ) ? Math.toIntExact( ipRecord.getStepOrderSub() ) : 0 ),
-                        ( ( !( "T".equals( ipRecord.getReinspect() ) ) ) && ( ipRecord.getQtyAccepted() != null ) ),
+                        ( ( !( "T".equals( ipRecord.getReinspect() ) ) ) && ( ipRecord.getQtyAccepted() != null || acceptedMrbQty != null ) ),
                         inspectionQtyToAddOrRemove,
                         inspectionQtyToScrap,
                         req.getWhoModified(),
-                        currentDBDate ); //In Proficy's case, we are sending accepted quantity alone
+                        currentDBDate,
+                        acceptedMrbQty); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
             }
             
@@ -3761,7 +3768,11 @@ public class InspectionService {
         }
     }
     
-    public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact ) throws Exception {
+    public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact) throws Exception {
+        return writeSnTestInspectRecord(ipRecord, ipTransact, false);
+    }
+
+    public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact, boolean mrbQtyHasBeenAccepted) throws Exception {
         if ( isNull( ipRecord ) || isNull( ipRecord.getQtyAccepted() ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( ipRecord, IpRecord.class ) );
         }
@@ -3774,7 +3785,7 @@ public class InspectionService {
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
-        boolean isReinspect = ( "T".equals( ipRecord.getReinspect() ) || ipTransact.getChildNcsn() != null );
+        boolean isReinspect = ( "T".equals( ipRecord.getReinspect() ) || (ipTransact.getChildNcsn() != null && !mrbQtyHasBeenAccepted) );
         if ( !"".equals( ipTransact.getSerialNum() ) ) {
             snProcRequestDTO.getSerialnum().add( ipTransact.getSerialNum() );
             if ( isReinspect ) {
@@ -3796,7 +3807,8 @@ public class InspectionService {
         snProcRequestDTO.setReinspect( isReinspect );
         snProcRequestDTO.setStepOrder( ipRecord.getStepOrder() );
         snProcRequestDTO.setStepOrderSub( ipRecord.getStepOrderSub() );
-        if ( ipRecord.getQtyAccepted().compareTo( BigDecimal.ZERO ) == 1 ) {
+        // since when mrb qty is transforming to accepted qty
+        if ( ipRecord.getQtyAccepted().compareTo( BigDecimal.ZERO ) == 1 || mrbQtyHasBeenAccepted) {
             snProcRequestDTO.setAccepted( Boolean.TRUE );
         } else {
             snProcRequestDTO.setAccepted( Boolean.FALSE );
@@ -6805,7 +6817,7 @@ public class InspectionService {
             }
 
             list = itemDAO.getSnLowerLevelAs9102(snUpper.getBusinessUnit(), snUpper.getUlsn(), snUpper.getUlRev(), buList);
-            if (list != null || !list.isEmpty()) {
+            if (list != null && !list.isEmpty()) { // fixing Lint: Method call on object which may be null
                 for(as9102form1DTO listRecord : list) {
                     IpFirstReceipt ipFirstReceiptRecWithSn = inspectionDAO.getIpFirstReceiptForAs9102(listRecord.getPartNumber(), listRecord.getPartRevision(), listRecord.getSerialNum(), true);
                     if(ipFirstReceiptRecWithSn != null) {
