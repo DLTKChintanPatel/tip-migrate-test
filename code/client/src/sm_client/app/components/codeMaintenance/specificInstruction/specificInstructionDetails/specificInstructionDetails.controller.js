@@ -1,4 +1,4 @@
-// LINT_TAG 293818C2B025E12AC4C964A97FFE63EE9B402696685B9A068634BE6B4B312DAB
+// LINT_TAG 560189C762637D5F850C51B32002D30759EE8DFF02976B7168F0770FE34259DC
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -155,7 +155,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "image": [],
                 "link":  [],
                 "air":   []
-            }
+            },
+            'disableDragAndDrop': true
         };
         return config;
     }
@@ -310,6 +311,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.recordChanged = "F";
             this.timeout( function () {
                 $('.note-editable').attr('contenteditable', true);
+                $('.note-editable').on('drop', (event) => {
+                    event.preventDefault();
+                });
                 $('#summernote').summernote('enable');
             }, 500 );
         }
@@ -415,6 +419,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.enableSummerNoteFullScreenButton();
             } else {
                 $('.note-editable').attr('contenteditable', true);
+                $('.note-editable').on('drop', (event) => {
+                    event.preventDefault();
+                });
                 $('#summernote').summernote('enable');
             }
             this.domain.isDataModified = false;
@@ -749,6 +756,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     this.enableSummerNoteFullScreenButton();
                 } else {
                     $('.note-editable').attr('contenteditable', true);
+                    $('.note-editable').on('drop', (event) => {
+                        event.preventDefault();
+                    });
                     $('#summernote').summernote('enable');
                 }
                 this.domain.isDataModified = false;
@@ -1784,6 +1794,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     } else {
                         this.getOperationTimeLapseData(this.specificInstructionRecord.goperationPk, timeLapseEvent.guiElementsPk).then(data=>{
                             let attributes = timeLapseEvent.attributes;
+
+                            data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
                             for (let i = 0; i < attributes.length; i++) {
                                 let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk);

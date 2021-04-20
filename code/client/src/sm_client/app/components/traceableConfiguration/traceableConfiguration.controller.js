@@ -1,4 +1,4 @@
-// LINT_TAG 5A30FCB413688CF1EFE42B97F65D6D5F3A76D0B35C742BA073FFEA436E341F48
+// LINT_TAG 5892B189FFEC8D9ADC3CA44E810AFCBBBEC3916343850C7023B1FF11242E0818
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -323,7 +323,11 @@ class TraceableConfigurationController extends ComponentController {
                         "businessUnit": self.userData.businessUnit,
                     };
                     self.traceableConfigurationService.tcUlCompletionValidation( params ).then( data => {
-                        if ( data.lowerLevelCompleted == true ) {
+                        if (data.message) {
+                            self.warningMessage = data.message;
+                            //self.warningMessage = self.vari[0].self.warningMessage;
+                            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                        } else if ( data.lowerLevelCompleted == true ) {
                             resolve( true );
                         } else {
                             if ( self.domain.snSetup.validateLowerLevelComplete == "M" ) {

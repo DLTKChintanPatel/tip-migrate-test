@@ -1,4 +1,4 @@
-// LINT_TAG 88D71F2FBAEBB456D223E792421A4B7EDB8430DCAC230D1C8C1F9F380D36A1D4
+// LINT_TAG B22D3DA30FFAFDFBE23C08635BA25941E0927074EF207912D949DB39037938FE
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -44,21 +44,30 @@ class GridViewController extends PurchasingDetailController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        $scope.$on('RECORD_DELETED', function (event, arg) {
+            self.createMapSource();
+        });
+
         $log.info('gvc:poLineList-' + this.gridViewService.poLineList.length);
         if ( !this.gridViewService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
             $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
             this.gridViewService.getDefaultPurchaseData(this.dataService.getUser().getUserData());
         }
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.gridViewService.poLineList,
-            "paginate": false
-        });
+
+        this.createMapSource();
 
         this.gridViewService.firstLoad = true;
         this.gridViewService.shipFirst = false;
         this.gridViewService.shipPrev = false;
         this.gridViewService.shipNext = false;
         this.gridViewService.shipLast = false;
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.gridViewService.poLineList,
+            "paginate": false
+        });
     }
 
     listGridConfig() {
@@ -68,76 +77,65 @@ class GridViewController extends PurchasingDetailController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.scrolling = {
-            "mode":          "virtual",
-            "showScrollbar": "always"
+            "mode": "virtual"
         };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.focusedRowEnabled = true;
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.selection.mode = this.selectMode;
-        gridConfig.keyExpr = [ "poNumber", "poLine", "releaseNumber", "businessUnit", "routeCode", "inspRequired", "poLineStatus", "hostOrganization", "revision" ];
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info('onContentReady');
-            let dataGrid = e.component;
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if (sortOptions && sortOptions.length > 0) {
-                let opt = sortOptions[0];
-                if (opt) {
-                    if ((typeof opt.selector) == 'function') {
-                        dataGrid.getDataSource().sort(null);
-                    }
-                }
-            }
-            superOnContentReady(e);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
 
-            if (this.gridViewService.poLineList.length > 0) {
+            if (self.gridViewService.poLineList && self.gridViewService.poLineList.length > 0) {
+                if (self.gridViewService.firstLoad) {
+                    self.gridViewService.firstLoad = false;
+                    self.gridViewService.sortedFilteredGpoLineList = self.mapSource.store()._array;
+
+                    let keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && (!self.gridViewService.origPoLine || angular.equals(self.gridViewService.origPoLine, {}))) {
+                        self.gridViewService.opLineIndex = 0;
+                        self.gridViewService.origPoLine = self.gridViewService.sortedFilteredGpoLineList[0];
+                        self.selectPOLine(self.gridViewService.origPoLine);
+                    } else {
+                        self.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex((row) => self.gridViewService.origPoLine && row.riPoLineItemPk == self.gridViewService.origPoLine.riPoLineItemPk);
+                    }
+
+                    self.changeSelectedRow();
+                }
                 self.gridViewService.anyPurchaseOrders = true;
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                $log.info("sortOptions", sortOptions);
 
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 ) {
-                    e.component.selectRowsByIndexes(0);
-                    let rowData = e.component.getSelectedRowsData(0)[0];
-                    if (rowData) {
-                        this.gridViewService.opLineIndex = 0;
-                        dataGrid.option("focusedRowIndex", this.gridViewService.opLineIndex);
-                        this.selectPOLine(rowData);
-                        self.updateHeaderSection(rowData);
-                    }
-                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                self.gridViewService.sortedFilteredGpoLineList = self.mapSource.store()._array;
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                let self_ = this;
-                if (filter || sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
+                    self.gridViewService.sortedFilteredGpoLineList = self.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
                             $log.info('My filtered datasource', items);
-                            self_.gridViewService.sortedFilteredGpoLineList  = items;
-                            if (self_.gridViewService.firstLoad) {
-                                self_.gridViewService.firstLoad = false;
-                                self_.gridViewService.opLineIndex = 0;
-                                if (self_.gridViewService.sortedFilteredGpoLineList.length > 0) {
-                                    // self.gridViewService.getPurchaseLineData(e.data);
-                                    self_.selectPOLine(self.gridViewService.sortedFilteredGpoLineList[self.gridViewService.opLineIndex]);
-                                    self_.updateHeaderSection(self.gridViewService.sortedFilteredGpoLineList[self.gridViewService.opLineIndex]);
-                                    // self_.changeSelectedRow();
-                                }
-                            }
+                            self.gridViewService.sortedFilteredGpoLineList = items;
+                            self.setRecordAfterSortOrFilterChanged();
                         });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             } else {
                 self.gridViewService.anyPurchaseOrders = false;
             }
+            e.component.endUpdate();
         };
 
         gridConfig['onRowClick'] = (e) => {
@@ -156,13 +154,23 @@ class GridViewController extends PurchasingDetailController {
                     this.timeout(() => {
                         this.gridViewService.getPurchaseLineData(e.data);
                     }, 350);
-                    this.updateHeaderSection(e.data);
                     this.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex( (rec) => {
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
                     this.changeSelectedRow();
                 }
             }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig['onSelectionChanged'] = (e) => {
+            if (e.selectedRowsData.length > 0) {
+                self.gridViewService.origPoLine = e.selectedRowsData[0];
+                self.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex((row) => row.riPoLineItemPk == e.selectedRowsData[0].riPoLineItemPk);
+            } else {
+                self.clearGridSelection();
+            }
+            superOnRowScroll(e);
         };
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseGridGenericName);
@@ -203,7 +211,7 @@ class GridViewController extends PurchasingDetailController {
         $('#gridViewContainer').dxDataGrid('instance').option('selection.mode', this.selectMode);
     }
     updateHeaderSection(rowData) {
-        this.gridViewService.opLineIndex = this.gridViewService.sortedFilteredGpoLineList.indexOf(rowData);
+        this.gridViewService.opLineIndex = this.gridViewService.sortedFilteredGpoLineList.findIndex((row) => rowData && row.riPoLineItemPk == rowData.riPoLineItemPk);
         this.gridViewService.purchaseData.poNumber = rowData.poNumber;
         this.gridViewService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.gridViewService.purchaseData.poLine = rowData.poLine;
@@ -288,15 +296,37 @@ class GridViewController extends PurchasingDetailController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.gridContainer);
-        let selectedRowData = this.gridViewService.sortedFilteredGpoLineList[this.gridViewService.opLineIndex];
-        dataGrid.selectRows(selectedRowData, false);
-        this.gridViewService.origPoLine = angular.copy(selectedRowData);
-        dataGrid.option('focusedRowIndex', this.gridViewService.opLineIndex);
+        this.gridViewService.origPoLine = this.gridViewService.sortedFilteredGpoLineList[this.gridViewService.opLineIndex];
+        dataGrid.selectRows(this.gridViewService.origPoLine, false);
+        this.updateHeaderSection(this.gridViewService.origPoLine);
 
-        // let element = dataGrid.getRowElement(this.gridViewService.opLineIndex);
-        // dataGrid.getScrollable().scrollToElement(element);
+        this.timeout(()=> {
+            this.scrollToSelectedListRow(dataGrid, this.gridViewService.opLineIndex);
+        }, 800);
+    }
 
-        this.scrollToSelectedListRow(dataGrid, this.gridViewService.opLineIndex);
+    clearGridSelection() {
+        this.gridViewService.opLineIndex = -1;
+        this.gridViewService.origPoLine = null;
+        let dataGrid = getGridInstance(this.gridContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.gridViewService.opLineIndex = this.gridViewService.sortedFilteredGpoLineList.findIndex((row) => this.gridViewService.origPoLine && row.riPoLineItemPk == this.gridViewService.origPoLine.riPoLineItemPk);
+        if (this.gridViewService.opLineIndex == -1) {
+            if (this.gridViewService.sortedFilteredGpoLineList.length > 0) {
+                this.gridViewService.opLineIndex = 0;
+                this.gridViewService.origPoLine = this.gridViewService.sortedFilteredGpoLineList[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
+        this.selectPOLine(this.gridViewService.origPoLine);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2BF9B0A5F5E2F9250AB89A4523682A73B6F1361ED466DDAE1C060C773F001C72
+// LINT_TAG 28FCEC926253A66ABC5F95E7461798E2C1D851516A64F40DC567897B38A92461
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -4547,7 +4547,8 @@ class NonconformanceController extends ComponentController {
     canEditThisRecord(record) {
         let setup = this.domain.ncData.ncTypeObject;
         let currentLoginId = this.userData.loginId;
-        return !(record && setup && currentLoginId && record.ncStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.ncWhoResp);
+        return !(record && setup && currentLoginId && record.ncStatus == 'WCL'
+                && setup.restrictCls == 'T' && !this.isSameLoginIdOrValidApprGrpMember(currentLoginId, record.ncWhoResp, this.enums.MODULE_NAME.NC));
     }
 
     startStampClickEvent(element) {

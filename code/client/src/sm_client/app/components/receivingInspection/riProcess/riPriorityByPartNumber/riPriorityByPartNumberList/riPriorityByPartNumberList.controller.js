@@ -1,4 +1,4 @@
-// LINT_TAG C21B44F4F67DF7EEB4A5573220C4DCB3C57887053A4E27E1FBD68421ADC69520
+// LINT_TAG 64AD00398320DE21A831D23A35E6052AA5CEB71C7109BAB9DCD78E19E139F888
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
@@ -28,6 +28,8 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
         });
         this.domain.createMapSource();
         this.loadData();
+
+        this.domain.firstLoad = true;
     }
 
     loadData() {
@@ -37,6 +39,10 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.riPriorityByPartNumberGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.setAccess();
+        this.timeout(()=> {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        }, 300);
     }
 
     getListGridConfig(self) {
@@ -54,6 +60,7 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
             "enabled":  false,
             "pageSize": 8
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -61,47 +68,49 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);
-            let dataGrid = getGridInstance(self.riPriorityByPartNumberGridContainer);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
 
-            self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
+            if (self.domain.originalGridData && self.domain.originalGridData.length > 0) {
+                if (self.domain.firstLoad) {
+                    self.domain.firstLoad = false;
+                    self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
 
-            if (this.domain.originalGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
-
-                let lastSelectedRow = self.domain.currentSelectedRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    self.riPriorityByPartNumberRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.riPriorityByPartNumberRowData) {
-                        this.domain.currentSelectedRecord = self.riPriorityByPartNumberRowData;
+                    let keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && (self.domain.currentSelectedRecord == null || Object.keys(self.domain.currentSelectedRecord).length === 0) ) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedRecord = angular.copy(self.domain.originalGridDataResults[0]);
+                    } else  {
+                        self.domain.currentRecordIndex = self.domain.originalGridDataResults.findIndex(row => self.domain.currentSelectedRecord && row.riPriorityPk == self.domain.currentSelectedRecord.riPriorityPk);
                     }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+
+                    self.changeSelectedRow();
                 }
 
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                if (filter || sortOptions) {
-                    self.domain.mapSource.load()
-                        .done(function (items) {
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.originalGridDataResults = self.domain.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
                             $log.info('My filtered datasource', items);
                             self.domain.originalGridDataResults = items;
-                            if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.originalGridDataResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
+                            self.setRecordAfterSortOrFilterChanged();
                         });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             }
-            this.setAccess();
+
+            e.component.endUpdate();
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.riPriorityByPartNumberGridContainer, self.riPriorityByPartNumberGridGenericName);
@@ -113,21 +122,49 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
                 if (gridDoubleClick(e)) {
                     this.$state.go('app.riprioritybypartnumber.riprioritybypartnumberformview');
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.setAccess();
-                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                    this.domain.currentSelectedRecord = angular.copy(e.data);
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.riPriorityPk == e.data.riPriorityPk);
                     this.changeSelectedRow();
                 }
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
-                self.scrollToSelectedListRow(e.component, self.domain.originalGridDataResults.indexOf(e.selectedRowsData[0]));
+                self.domain.currentSelectedRecord = angular.copy(e.selectedRowsData[0]);
+                this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.riPriorityPk == e.selectedRowsData[0].riPriorityPk);
+            } else {
+                self.clearGridSelection();
             }
+            superOnRowScroll(e);
         };
 
         return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.riPriorityByPartNumberGridContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => this.domain.currentSelectedRecord && row.riPriorityPk == this.domain.currentSelectedRecord.riPriorityPk);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.originalGridDataResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridDataResults[0]);
+            } else {
+                this.clearGridSelection();
+            }
+        }
+
+        this.changeSelectedRow();
     }
 }
 

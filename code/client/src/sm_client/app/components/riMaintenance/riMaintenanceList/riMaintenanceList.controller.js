@@ -1,4 +1,4 @@
-// LINT_TAG EB566B975018CAE4CC414C50B7F748E5C59034A5494BC712E04191A9008F83FF
+// LINT_TAG EC8527EC618F45CAEB3D374608278A183CDB0ABEE40B71B607C6641480FD87F
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -33,10 +33,9 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         $scope.$on('RI_MAINTENANCE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.riMaintenanceListData.slice(),
-            "paginate": false
-        });
+
+        this.createMapSource();
+
         this.riMaintenanceGridConfig = this.getListGridConfig(this);
         0;
         this.addCol = {};
@@ -58,6 +57,12 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
+
+        $scope.$on('RI_MAINTENANCE_RECORD_DELETED', function (event, arg) {
+            self.createMapSource();
+        });
+
+        this.domain.firstRILoad = true;
     }
 
     refreshList() {
@@ -99,12 +104,20 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             } else {
                 self.domain.clear();
                 self.domain.riMaintenanceListData = data.riRecords;
-                self.mapSource = new DevExpress.data.DataSource({
-                    "store":    self.domain.riMaintenanceListData,
-                    "paginate": false
-                });
+                self.createMapSource();
+                self.filter = null;
+                self.sortOptions = null;
+                self.clearGridSelection();
             }
         });
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.riMaintenanceListData.slice(),
+            "paginate": false
+        });
+        this.domain.currentRiMaintenanceGridResults = this.mapSource.store()._array.slice();
     }
 
     warningClickOk() {
@@ -114,6 +127,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.riMaintenanceGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRI, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRIIndex);
     }
 
     getListGridConfig(self) {
@@ -132,7 +146,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -143,50 +157,45 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             e.component.beginUpdate();
             $log.info('onContentReady');
             superOnContentReady(e, true);
-            let dataGrid = getGridInstance(self.riMaintenanceGridContainer);
 
-            self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array;
+            if (self.domain.riMaintenanceListData.length > 0) {
+                if (self.domain.firstRILoad) {
+                    self.domain.firstRILoad = false;
+                    self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array.slice();
 
-            if (this.domain.riMaintenanceListData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
-
-                let lastSelectedRow = self.domain.currentSelectedRI;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    let riMaintenanceRowData = e.component.getSelectedRowsData(0)[0];
-                    if (riMaintenanceRowData) {
-                        this.domain.currentSelectedRI = riMaintenanceRowData;
+                    let keys = e.component.getSelectedRowKeys();
+                    if (keys.length == 0 && (self.domain.currentSelectedRI == null || angular.equals(self.domain.currentSelectedRI, {}))) {
+                        self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[0];
+                    }
+                    self.domain.currentRIIndex = self.domain.currentRiMaintenanceGridResults.indexOf(self.domain.currentSelectedRI);
+                    if (self.domain.currentRIIndex >= 0) {
+                        self.changeSelectedRow();
                         super.initializeRiRecord();
                     }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if (filter || sortOptions) {
-                    self.mapSource.load()
-                        .done(function (items) {
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
                             $log.info('My filtered datasource', items);
                             self.domain.currentRiMaintenanceGridResults = items;
-                            const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRI);
-                            // if (!self.domain.firstRILoad) {
-                            if (newCurrentRecordIndex == -1) {
-                                self.domain.currentRIIndex = 0;
-                                self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[self.domain.currentRIIndex];
-                                super.initializeRiRecord();
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.currentRIIndex = newCurrentRecordIndex;
-                            }
-                            // } else {
-                            self.domain.firstRILoad = false;
-                            // }
+                            self.setRecordAfterSortOrFilterChanged();
                         });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             }
             e.component.endUpdate();
@@ -214,7 +223,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                 if (this.doubleClickDelay) {
                     this.doubleClickDelay = false;
                     this.domain.currentSelectedRI = e.data;
-                    this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
+                    this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(e.data);
                     this.domain.modifiedRiIdentRec = {};
                     super.initializeRiRecord();
                     this.changeSelectedRow();
@@ -228,7 +237,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                             if (this.doubleClickDelay) {
                                 this.doubleClickDelay = false;
                                 this.domain.currentSelectedRI = e.data;
-                                this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
+                                this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(e.data);
                                 this.domain.modifiedRiIdentRec = {};
                                 super.initializeRiRecord();
                                 this.changeSelectedRow();
@@ -241,11 +250,38 @@ class ReceivingInspectionListController extends RiMaintenanceController {
 
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
-                self.scrollToSelectedListRow(e.component, self.domain.currentRiMaintenanceGridResults.indexOf(e.selectedRowsData[0]));
+                self.domain.currentSelectedRI = e.selectedRowsData[0];
+                self.domain.currentRIIndex = self.domain.currentRiMaintenanceGridResults.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
             }
         };
 
         return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.domain.currentRIIndex = -1;
+        this.domain.currentSelectedRI = null;
+        let dataGrid = getGridInstance(this.riMaintenanceGridContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(this.domain.currentSelectedRI);
+        if (this.domain.currentRIIndex == -1) {
+            if (this.domain.currentRiMaintenanceGridResults.length > 0) {
+                this.domain.currentRIIndex = 0;
+                this.domain.currentSelectedRI = this.domain.currentRiMaintenanceGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        super.initializeRiRecord();
+        this.changeSelectedRow();
     }
 }
 

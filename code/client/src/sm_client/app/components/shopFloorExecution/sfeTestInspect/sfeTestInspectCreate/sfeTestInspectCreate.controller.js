@@ -1,4 +1,4 @@
-// LINT_TAG D74AD3A178F80B0E8F5872F46922167ABCA7A21A1443543A113909940A60F01B
+// LINT_TAG FC6D64631780BCF53238BC7F459A53CFE558F4123CF3351FB9F82D08DA8821BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -252,7 +252,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.inspectionViewOnly = true;
         }
 
-        if (this.domain.sfeViewOnly) {
+        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly) {
             this.inspectionViewOnly = true;
         }
 
@@ -1210,6 +1210,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 super.cleanup("unloadHandler");
             }
         }
+        if (eventType == "stateChange") {
+            this.domain.clearData();
+        }
         return doLogout;
     }
     saveTestInspect(params) {
@@ -1542,11 +1545,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     snCompletionRight() {
+        if (this.priorStepOrdersIncomplete()) {
+            return;
+        }
         var selectedOpts = $('#unassignedSerial option:selected');
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionRightAll() {
+        if (this.priorStepOrdersIncomplete()) {
+            return;
+        }
         var selectedOpts = $('#unassignedSerial option:enabled');
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
@@ -2339,6 +2348,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     validateInspQty() {
+        if (this.priorStepOrdersIncomplete()) {
+            this.dataObject.inspQty = null;
+            this.inspectionViewOnly = true;
+            return;
+        }
         if (this.dataObject.inspQty > this.workOrderQty) {
             this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
             angular.element('#warningMess').modal('show');

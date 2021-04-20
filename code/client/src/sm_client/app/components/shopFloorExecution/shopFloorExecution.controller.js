@@ -1,4 +1,4 @@
-// LINT_TAG D776CB8BF21F712F809DC24CB502064789ACD28101FBD6573130139E9E447094
+// LINT_TAG 7026921EA34CBAE0C298FB806CE24838B2D9DC236C11BC1368A300CD7AE47B97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -203,6 +203,10 @@ class ShopFloorExecutionController extends ComponentController {
 
         $scope.$on('UPDATE_OP_STATUS', function () {
             self.startOperationIfNotStarted();
+        });
+
+        $scope.$on('CHECK_OP_VALIDATION', function () {
+            self.checkNavigationSkillLevel();
         });
 
         $scope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS', function () {
@@ -1779,7 +1783,9 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.isOperationEditable = false;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
                     self.domain.userHasSkill = false;
-                    self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                    if (!self.$state.current.name.includes('sfelist')) {
+                        self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                    }
                     self.disableSubMenu(self);
                     if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
                         self1.scope.$broadcast('OPERATION_CHANGED');
@@ -1793,6 +1799,13 @@ class ShopFloorExecutionController extends ComponentController {
             // self.scope.$broadcast( 'OPERATION_CHANGED' );
             // $log.info( "setCurrentOperation exit" );
         });
+    }
+
+    //Put in place to check skill level when user navigates to instruction tab or operation tab instead of warning them when they are still on the list tab.
+    checkNavigationSkillLevel() {
+        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.userHasSkill != null && !this.domain.userHasSkill) {
+            this.performValidationForSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord, this);
+        }
     }
 
     //Memo text from G_MEMO_TEXT
@@ -5019,7 +5032,7 @@ class ShopFloorExecutionController extends ComponentController {
                             self.domain.currentOperationInfo.operation.serialValidate = data.data;
                         }
                         if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                            self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
+                            self.domain.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
                             this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
                             $("#incompOpGridContainer").dxDataGrid({
                                 "dataSource": {
@@ -9127,7 +9140,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (incompleteOperation && failedOpCodeList.length > 0) {
             // this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
-            this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
+            this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
             $("#incompOpGridContainer").dxDataGrid({
                 "dataSource": {
@@ -10117,6 +10130,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
+        list = list.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
         var eventGridRows = JSON.parse(eventAttribute);
         if (eventGridRows.length > 1 && list != null) {
             for (var i = 0; i < list.length; i++) {

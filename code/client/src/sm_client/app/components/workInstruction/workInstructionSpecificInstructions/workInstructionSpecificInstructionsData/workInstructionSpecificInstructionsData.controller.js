@@ -1,4 +1,4 @@
-// LINT_TAG 71FE2870E300759C1FD3F451D7C5BA9F918AB314F069DB4BB0D1F301B140AC93
+// LINT_TAG 2913F09ACA8CE91F02665363029C68726D79E8194F1C7CEE5F3D80DFB5D9EA70
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -166,7 +166,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 "image": [],
                 "link":  [],
                 "air":   []
-            }
+            },
+            'disableDragAndDrop': true
         };
         return config;
     }
@@ -219,6 +220,9 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         $('#summernote').summernote('disable');
                     } else {
                         $('.note-editable').attr('contenteditable', true);
+                        $('.note-editable').on('drop', (event) => {
+                            event.preventDefault();
+                        });
                         $('#summernote').summernote('enable');
                     }
                     this.domain.workInstructions.recordEdited = false;
@@ -227,6 +231,9 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 this.setCustomDataCaptureView();
                 setTimeout(() => {
                     $('.note-editable').attr('contenteditable', true);
+                    $('.note-editable').on('drop', (event) => {
+                        event.preventDefault();
+                    });
                     $('#summernote').summernote('enable');
                     $('#summernote').summernote('insertText', '');
                 }, 500);

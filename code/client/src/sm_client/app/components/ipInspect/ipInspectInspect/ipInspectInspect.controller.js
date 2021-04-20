@@ -1,4 +1,4 @@
-// LINT_TAG E0B25CEC046C0E1074B921904E2A71C92FAA160BDAE57286BBE075E4C3D16B87
+// LINT_TAG 37CBF80F687158729D380E06754B68989C4F9B1D6786B0395D8CC9786FD6792C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -814,14 +814,21 @@ class IpInspectInspectController extends IpInspectController {
         let result = true;
         if (this.inspectionData.ipRec.isSerialized === "T") {
             for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != null & this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].critCode == critCode && this.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.ipInspectInspectionGridData[i].serialNumber != null && this.selectedRowIndex != i && critType != "X" && critType != "I" && this.ipInspectInspectionGridData[i].critType != "X" && this.ipInspectInspectionGridData[i].critType != "I") {
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != null
+                    && this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].critCode == critCode
+                    && this.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.ipInspectInspectionGridData[i].serialNumber != ""
+                    && this.ipInspectInspectionGridData[i].serialNumber != null && this.selectedRowIndex != i && critType != "X" && critType != "I"
+                    && this.ipInspectInspectionGridData[i].critType != "X" && this.ipInspectInspectionGridData[i].critType != "I") {
                     result = false;
                     this.ipInspectInspectionGridData[i].serialNumber = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
-                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].piece != null && piece != "" && piece != null && this.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && serialNumber != "" && serialNumber != null && this.selectedRowIndex != i) {
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != ""
+                    && this.ipInspectInspectionGridData[i].piece != null && piece != "" && piece != null
+                    && this.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.ipInspectInspectionGridData[i].serialNumber != ""
+                    && this.ipInspectInspectionGridData[i].serialNumber != null  && serialNumber != "" && serialNumber != null && this.selectedRowIndex != i) {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
