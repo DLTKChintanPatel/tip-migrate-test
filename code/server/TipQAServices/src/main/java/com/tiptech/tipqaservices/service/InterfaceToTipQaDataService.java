@@ -1106,7 +1106,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if(stgBomUpper.getErrorCode() != EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED.getErrorCode()){
-                        if(errorMessage.equals("expireDateNotMet")){
+                        if("expireDateNotMet".equals(errorMessage)) {
                             errorMessage = null;
                             ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
                         } else {
