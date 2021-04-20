@@ -2317,6 +2317,9 @@ public class TraceableConfigurationListService {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
         SnUpperLevel upperRec = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
+        if (upperRec == null) {
+            throw new Exception(PropertyUtil.getString("RECORD_ALREADY_UPDATED"));
+        }
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(upperRec.getBusinessUnit(), upperRec.getUlsn(), upperRec.getUlRev(), businessUnits, null);
         setAlterOperationFlag(lowerList, upperRec.getWorkOrder(), upperRec.getBusinessUnit());
         //checking lower level upperlevel and if config is complete 
