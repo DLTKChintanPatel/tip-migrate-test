@@ -1,4 +1,4 @@
-// LINT_TAG D6FFD2609717B05A0F49664F7D25D66D78F5A5BF33365C585A5E0368FE4914B2
+// LINT_TAG 816DFCD57F27B468034237CEB9C5CE21D2429DF358303C4394638385E899D389
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5019,7 +5019,7 @@ class ShopFloorExecutionController extends ComponentController {
                             self.domain.currentOperationInfo.operation.serialValidate = data.data;
                         }
                         if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                            self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
+                            self.domain.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
                             this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
                             $("#incompOpGridContainer").dxDataGrid({
                                 "dataSource": {
@@ -9258,7 +9258,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (incompleteOperation && failedOpCodeList.length > 0) {
             // this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
-            this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
+            this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
             $("#incompOpGridContainer").dxDataGrid({
                 "dataSource": {
