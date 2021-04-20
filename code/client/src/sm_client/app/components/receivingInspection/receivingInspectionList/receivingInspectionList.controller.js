@@ -1,4 +1,4 @@
-// LINT_TAG BA23A2B93998C824E9DC4BF98AEB9687A36A22F08B6EE3BC2CEDE871A6A4F3E5
+// LINT_TAG C2DF066FC19817630021048107B3659CEB090F4C3C7DBF2E7B774F2B12556389
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -522,6 +522,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
                 self.domain.allSelectedListRows = e.selectedRowsData;
@@ -530,6 +531,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             } else {
                 self.clearGridSelection();
             }
+            superOnRowScroll(e);
         };
 
         return gridConfig;

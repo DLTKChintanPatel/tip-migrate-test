@@ -1,4 +1,4 @@
-// LINT_TAG D76C3CAD64D4B36DC6155602D2EB8190E2BCD74619881DBD885D4F8CB98B6B75
+// LINT_TAG 124DD00FBBC6F47BBA3FE1945E30FC1DEFB0E5D96CA32D147BC12DB3D6A7CD67
 /**
  * Base controller class
  */
@@ -2533,9 +2533,11 @@ class ComponentController {
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
     scrollToSelectedListRow(dataGrid, rowIndex) {
         if (rowIndex >= 0) {
+            dataGrid.beginUpdate();
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor(rowIndex / pgSize);
             dataGrid.pageIndex(pageIndex);
+            dataGrid.endUpdate();
         }
     }
 

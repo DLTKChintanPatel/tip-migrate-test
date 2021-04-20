@@ -1,4 +1,4 @@
-// LINT_TAG F9569C5F3CA3139AFD22C180E364C6718BCDE73FCBBF39FAA1FFBA0D8C57317E
+// LINT_TAG 17A2FB7D4E7152721D9C60E9C6B7D2852E7F44B25D2C6A705C52AA61BC51FEB5
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -162,6 +162,7 @@ class GridViewController extends PurchasingDetailController {
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig['onSelectionChanged'] = (e) => {
             if (e.selectedRowsData.length > 0) {
                 self.gridViewService.origPoLine = e.selectedRowsData[0];
@@ -169,6 +170,7 @@ class GridViewController extends PurchasingDetailController {
             } else {
                 self.clearGridSelection();
             }
+            superOnRowScroll(e);
         };
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseGridGenericName);
@@ -300,7 +302,7 @@ class GridViewController extends PurchasingDetailController {
 
         this.timeout(()=> {
             this.scrollToSelectedListRow(dataGrid, this.gridViewService.opLineIndex);
-        }, 300);
+        }, 800);
     }
 
     clearGridSelection() {

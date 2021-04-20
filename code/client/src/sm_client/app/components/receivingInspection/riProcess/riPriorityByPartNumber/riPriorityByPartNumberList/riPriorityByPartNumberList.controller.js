@@ -1,4 +1,4 @@
-// LINT_TAG 35FF14791BE62359D2F8CA11703FDFC9F3CF0DA0B09305A14BB095E4D72DC2BE
+// LINT_TAG 7D9B59555085419E9C60B0F3542D249C0FF7541624ED211EE51D5E45C1F7EA9D
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
@@ -129,6 +129,7 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = angular.copy(e.selectedRowsData[0]);
@@ -136,6 +137,7 @@ class RiPriorityByPartNumberListController extends RiPriorityByPartNumberControl
             } else {
                 self.clearGridSelection();
             }
+            superOnRowScroll(e);
         };
 
         return gridConfig;

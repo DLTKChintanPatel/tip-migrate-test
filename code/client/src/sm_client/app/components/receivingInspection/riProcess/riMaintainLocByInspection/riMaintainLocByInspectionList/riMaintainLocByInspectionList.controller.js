@@ -1,4 +1,4 @@
-// LINT_TAG 28DD02C3EE06ABC2AC48144790E7B4C8E3A38B8C33EDC67A51FAA599A1FDEAB4
+// LINT_TAG 5C910622B35D9A1FBCD2A48A5ED46743D132A21FE3FF2A5D5FE8F6B6A5D200BF
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -127,6 +127,7 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
                 self.domain.originalSelectedRecord =  e.selectedRowsData[0];
@@ -135,6 +136,7 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
             } else {
                 self.clearGridSelection();
             }
+            superOnRowScroll(e);
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.riMaintainLocByInspectionListGridContainer, self.riMaintainLocByInspectionListGenericName);
