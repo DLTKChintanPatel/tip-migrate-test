@@ -2096,7 +2096,7 @@
     <Map Name="ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT" Link="TIPQADefinitions/maddefA/Allow Device Approval for Serial Number With RTV Disposition and Subsequence Accept Receipt.htm" ResolvedId="127" />
     <Map Name="ALLOW_DM_CATEGORY_CODE_TO_BE_AVAILABLE" Link="TIPQADefinitions/maddefA/Allow DM Category Code to be available.htm" ResolvedId="128" />
     <Map Name="ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE" Link="TIPQADefinitions/maddefA/Allow DM Type Code to be available.htm" ResolvedId="129" />
-    <Map Name="ALLOW_DOCUMENT_VIEWED_FROM_PORTAL" Link="TIPQADefinitions/maddefA/Allow Document Viewed from Portal.htm" ResolvedId="130" />
+    <Map Name="ALLOW_RELEASED_DOCUMENT_TO_BE_VIEWED_BY_ALL_PORTAL_USERS" Link="TIPQADefinitions/maddefA/Allow Released Document to be Viewed by all Portal Users.htm" ResolvedId="130" />
     <Map Name="ALLOW_DUP_LOWER_LEVEL_ENTRIES" Link="TIPQADefinitions/maddefA/Allow Dup Lower Level Entries.htm" ResolvedId="131" />
     <Map Name="ALLOW_EDIT_OF_CALIBRATION" Link="TIPQADefinitions/maddefA/Allow Edit of Calibration.htm" ResolvedId="132" />
     <Map Name="ALLOW_EDIT_OF_CONTRACT" Link="TIPQADefinitions/maddefA/Allow Edit of Contract.htm" ResolvedId="133" />
