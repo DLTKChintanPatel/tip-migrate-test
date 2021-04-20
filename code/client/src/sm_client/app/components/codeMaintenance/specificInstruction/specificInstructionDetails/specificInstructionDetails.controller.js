@@ -1,4 +1,4 @@
-// LINT_TAG 293818C2B025E12AC4C964A97FFE63EE9B402696685B9A068634BE6B4B312DAB
+// LINT_TAG 3F12B7CCFDBCECDC12C8BA12008358FE3085AC2BC31F7BB11C6A208BE1DCFA92
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1784,6 +1784,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     } else {
                         this.getOperationTimeLapseData(this.specificInstructionRecord.goperationPk, timeLapseEvent.guiElementsPk).then(data=>{
                             let attributes = timeLapseEvent.attributes;
+
+                            data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
                             for (let i = 0; i < attributes.length; i++) {
                                 let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk);

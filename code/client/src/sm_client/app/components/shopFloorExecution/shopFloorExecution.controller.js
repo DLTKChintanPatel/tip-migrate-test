@@ -1,4 +1,4 @@
-// LINT_TAG 1E728B22D3A0826D7D81CB5A73D43A3650D755AAC558D03BD9487AB1DCD5C83F
+// LINT_TAG D6FFD2609717B05A0F49664F7D25D66D78F5A5BF33365C585A5E0368FE4914B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10248,6 +10248,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
+        list = list.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
         var eventGridRows = JSON.parse(eventAttribute);
         if (eventGridRows.length > 1 && list != null) {
             for (var i = 0; i < list.length; i++) {
