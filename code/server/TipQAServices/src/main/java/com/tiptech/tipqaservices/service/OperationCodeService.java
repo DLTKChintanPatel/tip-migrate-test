@@ -1,4 +1,4 @@
-// LINT_TAG 59B1DFB68FB390FCFDA8FBD0EE22687DD25DD34E56F3D543AECF89E0F25707DE
+// LINT_TAG 8F3B188682B17229CF1AA876D1987DD6E3C0E42C55089F85E6AFDC848DCB3EE1
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -108,6 +110,9 @@ public class OperationCodeService {
 
     @Autowired
     private WarehouseDAO warehouseDAO;
+
+    @Autowired
+    private SnSetupDAO snSetupDAO;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -847,10 +852,11 @@ public class OperationCodeService {
 
     public List<SnSpecInstructions> getInstructionsAssociatedToTheRouteStepInactivated(List<GRouteOperationSteps> routeSteps, List<String> buList, GManufacturingPlan plan) {
         List<SnSpecInstructions> instructionsInactivated = new ArrayList<>();
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(plan.getBusinessUnit());
         for(GRouteOperationSteps routeStep: routeSteps) {
             List<SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(routeStep.getOperationCode(), routeStep.getStepOrder(),
                     routeStep.getStepOrderSub(), routeStep.getPlanNumber(),
-                    routeStep.getPlanRevision(), plan.getPartNumber(), plan.getPartRevision(), null, null, buList);
+                    routeStep.getPlanRevision(), plan.getPartNumber(), plan.getPartRevision(), null, null, buList, snSetup.getSubstWorkOrder()); // to make instruction fetch consistent, though it is not required here and the function would still fetch only non work order instructions
             for (SnSpecInstructions instruction : instructions) {
                 SnSpecInstructions instructionInactivated = new SnSpecInstructions();
                 BeanUtils.copyProperties(instruction, instructionInactivated);

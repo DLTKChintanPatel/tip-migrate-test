@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -87,6 +88,62 @@ public class RiCriteriaDAO extends BaseDAO{
         );
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
         
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+
+    public  RiCriteria getRiSpecCriteriaByRequest(RiCriteria requestData) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
+        Root<RiCriteria> root = criteria.from(RiCriteria.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
+        predicates.add(builder.in(root.get("RStatus")).value("A"));
+
+        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+            predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getPartNumber())){
+            predicates.add(builder.equal(root.get("partNumber"), requestData.getPartNumber()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getPartRevision())){
+            predicates.add(builder.equal(root.get("partRevision"), requestData.getPartRevision()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getSupplier())){
+            predicates.add(builder.equal(root.get("supplier"), requestData.getSupplier()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getSiteCode())){
+            predicates.add(builder.equal(root.get("siteCode"), requestData.getSiteCode()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getManufacturer())){
+            predicates.add(builder.equal(root.get("manufacturer"), requestData.getManufacturer()));
+        }
+
+        if(requestData.getPoLine() != null){
+            predicates.add(builder.equal(root.get("poLine"), requestData.getPoLine()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getPoNumber())){
+            predicates.add(builder.equal(root.get("poNumber"), requestData.getPoNumber()));
+        }
+
+        if(!StringHelper.isNullorEmpty(requestData.getCustomerNumber())){
+            predicates.add(builder.equal(root.get("customerNumber"), requestData.getCustomerNumber()));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiCriteria> critList = session.createQuery(criteria).getResultList();
+
         if(!critList.isEmpty()) {
             return critList.get(0);
         }

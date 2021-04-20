@@ -1,4 +1,4 @@
-// LINT_TAG B6C62F875D8418DC7C9A1134571E2801463882A7F87F2AEF956C5A98B0D97493
+// LINT_TAG 3E13D9B478D242DC9194D46F4A3FA9AA5C4B4B5B779C79E546ADC32B9D38D4E8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -94,6 +94,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Service(value = "NotificationTemplateService")
@@ -324,7 +325,7 @@ public class NotificationTemplateService {
                                               String successMessage, TEmailOptions emailOptions) {
         Boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -337,7 +338,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public Boolean sendEmailAndInsertLogEmail(org.hibernate.Session session, GEmailMsgWeb emailMsg, Date today,
+    public Boolean sendEmailAndInsertLogEmail(Session session, GEmailMsgWeb emailMsg, Date today,
                                               String errorMsgHeader, String successMessage,
                                               TEmailOptions emailOptions) {
         Boolean response = false;
@@ -426,7 +427,7 @@ public class NotificationTemplateService {
         } else {
             toId = ncRecord.getNcWhoResp();
         }
-        if (!StringHelper.isNullorEmpty(toId)) {
+        if (!isNullorEmpty(toId)) {
             response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false);
         } else {
             emailResponse.setSupervisorNotFound(true);
@@ -460,21 +461,21 @@ public class NotificationTemplateService {
         return sb.toString();
     }
 
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC) {
         approvalGroupLogins(session, apprGroup, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level, forceCC,
                 MODULE_NAME.NC);
     }
 
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC,
                                      MODULE_NAME moduleName) {
         approvalGroupLogins(session, apprGroup, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level, forceCC,
                 moduleName, false);
     }
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC,
                                      MODULE_NAME moduleName, boolean appliesApprovals) {
@@ -482,7 +483,7 @@ public class NotificationTemplateService {
                 moduleName, appliesApprovals, false);
     }
 
-    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+    private void approvalGroupLogins(Session session, String apprGroup, String bu,
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC,
                                      MODULE_NAME moduleName, boolean appliesApprovals, boolean useAsPrimary) {
@@ -576,7 +577,7 @@ public class NotificationTemplateService {
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -590,14 +591,14 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
+    public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
                 null, isProcessing, doNotCcAssignee, forApprovalRow);
-    }
+}
 
-    public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
+    public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId, String ccLoginId,
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean result = false;
@@ -699,9 +700,13 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-                primaryLogins.addAll(ccLogins);
-                ccLogins.removeAll(ccLogins);
+//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+//                primaryLogins.addAll(ccLogins);
+//                ccLogins.removeAll(ccLogins);
+//            }
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
             }
 
             result = sendNcEmail(session, notificationTemplate, templateDescription, escalation, ncRecord, emailOptions,
@@ -749,7 +754,7 @@ public class NotificationTemplateService {
         }
     }
 
-    private boolean sendNcEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate,
+    private boolean sendNcEmail(Session session, GNotificationTemplate notificationTemplate,
                                 String templateDescription, boolean escalation, Nonconform ncRecord,
                                 TEmailOptions emailOptions, String rtype, String ncTaskPlanAssignTo, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
@@ -821,7 +826,7 @@ public class NotificationTemplateService {
         }
     }
 
-    private boolean sendCHEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate,
+    private boolean sendCHEmail(Session session, GNotificationTemplate notificationTemplate, //NOPMD
                                 String templateDescription, boolean escalation, ChIdentification chRecord,
                                 TEmailOptions emailOptions, String rtype, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
@@ -947,7 +952,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("NONCONFORM.FRACAS_IDENTIFIER"), sanitizeString(ncRecord.getFracasIdentifier()));
             text = text.replace(generateKeyForFields("NONCONFORM.CUSTOMER_NCNUMBER"), sanitizeString(ncRecord.getCustomerNcnumber()));
             text = text.replace(generateKeyForFields("NONCONFORM.WORK_CENTER"), sanitizeString(ncRecord.getWorkCenter()));
-            if (StringHelper.isNullorEmpty(comments)) {
+            if (isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
@@ -1020,7 +1025,7 @@ public class NotificationTemplateService {
                                          List<String> toIds, String subject, boolean escalation) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1039,7 +1044,7 @@ public class NotificationTemplateService {
                                          boolean isProcessing, String taskCode, String taskDescription, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1057,7 +1062,7 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId, forApprovalRow);
@@ -1068,7 +1073,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public boolean writeEmailRecordForDm(org.hibernate.Session session, DmDocument dmRecord, String templateDescription,
+    public boolean writeEmailRecordForDm(Session session, DmDocument dmRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean result = false;
@@ -1149,9 +1154,13 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-                primaryLogins.addAll(ccLogins);
-                ccLogins.removeAll(ccLogins);
+//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+//                primaryLogins.addAll(ccLogins);
+//                ccLogins.removeAll(ccLogins);
+//            }
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
             }
 
             if (!primaryLogins.isEmpty()) {
@@ -1203,7 +1212,7 @@ public class NotificationTemplateService {
         return result;
     }
 
-    public boolean writeEmailRecordForTm(org.hibernate.Session session, TmNotificationTemplateFieldsDTO templateFieldsDTO, String templateDescription, List<String> toIds, String subject, boolean escalation) throws Exception {
+    public boolean writeEmailRecordForTm(Session session, TmNotificationTemplateFieldsDTO templateFieldsDTO, String templateDescription, List<String> toIds, String subject, boolean escalation) throws Exception {
         boolean result = false;
         if (templateFieldsDTO != null) {
             AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, templateFieldsDTO.getBusinessUnit(), "CRONS", "EMAIL",
@@ -1243,7 +1252,7 @@ public class NotificationTemplateService {
         return result;
     }
 
-    public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
+    public boolean writeEmailRecordForCa(Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing,
                                          String taskCode, String taskDescription, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
@@ -1341,9 +1350,13 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-                primaryLogins.addAll(ccLogins);
-                ccLogins.removeAll(ccLogins);
+//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+//                primaryLogins.addAll(ccLogins);
+//                ccLogins.removeAll(ccLogins);
+//            }
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
             }
 
             String sep = System.lineSeparator();
@@ -1430,7 +1443,7 @@ public class NotificationTemplateService {
 
             Date today = dateUtils.getCurrentDBDate();
             // Since recipient cannot be blank or null, we are setting personnel id as recipient
-            String recipientCode = StringHelper.isNullorEmpty(templateFieldsDTO.getPersonnelId()) ? primlog: templateFieldsDTO.getPersonnelId();
+            String recipientCode = isNullorEmpty(templateFieldsDTO.getPersonnelId()) ? primlog: templateFieldsDTO.getPersonnelId();
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
@@ -1521,7 +1534,7 @@ public class NotificationTemplateService {
 
     // 39586: the email should address the email message with the assignee in the to block and the lower levels in
     // the escalation chain
-    public boolean updateCCForEscalation(org.hibernate.Session session, Set<String> ccLogins, String currentLogin,
+    public boolean updateCCForEscalation(Session session, Set<String> ccLogins, String currentLogin,
                                       String uptoLogin, String businessUnit, Map<String, String> emailByLogin,
                                       Map<String, String> nameByLogin, Boolean sendCC, long level, MODULE_NAME moduleName) throws Exception {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
@@ -1581,7 +1594,7 @@ public class NotificationTemplateService {
         } else {
             acIdsBum = businessUnitDAO.getAcIdsBum(currentLogin, businessUnit);
         }
-        if (acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+        if (acIdsBum != null && !isNullorEmpty(acIdsBum.getSupervisor())) {
             return updateCCForEscalation(session, ccLogins, acIdsBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin,
                     nameByLogin, sendCC, level + 1, moduleName);
         } else {
@@ -1639,7 +1652,7 @@ public class NotificationTemplateService {
         //Training Class fields
         text = text.replace("<Planned Start Date>", !isNull(templateFieldsDTO.getPlannedStartDate()) ?
                 getDateStringWithoutTime(templateFieldsDTO.getPlannedStartDate()) : "&lt;no date specified&gt;");
-        text = text.replace("<Course/Description>", !StringHelper.isNullorEmpty(templateFieldsDTO.getCourseDesc()) ? templateFieldsDTO.getCourseDesc() : "");
+        text = text.replace("<Course/Description>", !isNullorEmpty(templateFieldsDTO.getCourseDesc()) ? templateFieldsDTO.getCourseDesc() : "");
 
         template.setContentText(text);
         // to handle default notifications
@@ -1713,7 +1726,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_REV"), sanitizeString(caRecord.getCaDrawRev()));
             text = text.replace(generateKeyForFields("CORRECT.DATE_EFFECTIVENESS_DUE"), sanitizeString(getDateString(caRecord.getDateEffectivenessDue())));
 
-            if (StringHelper.isNullorEmpty(comments)) {
+            if (isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
@@ -1730,7 +1743,7 @@ public class NotificationTemplateService {
          "Notification Template <NT>\n" + "\n";
         errorMsg = errorMsg.replace("<RT>", recordType);
         errorMsg = errorMsg.replace("<RN>", recordNumber);
-        if(!StringHelper.isNullorEmpty(user)) {
+        if(!isNullorEmpty(user)) {
         errorMsg = errorMsg.replace("<USER>", user);
         }
         errorMsg = errorMsg.replace("<NT>", templateDescription);
@@ -1743,7 +1756,7 @@ public class NotificationTemplateService {
          "Notification Template <NT>";
         msg = msg.replace("<RT>", recordType);
         msg = msg.replace("<RN>", recordNumber);
-        if(!StringHelper.isNullorEmpty(user)) {
+        if(!isNullorEmpty(user)) {
         msg = msg.replace("<USER>", user);
         }
         msg = msg.replace("<NT>", templateDescription);
@@ -1885,7 +1898,7 @@ public class NotificationTemplateService {
                     getDateString(chRecord.getChDateAware()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.SOURCE_CODE"),
                     sanitizeString(chRecord.getReportedByName()));
-            if (StringHelper.isNullorEmpty(comments)) {
+            if (isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
@@ -1994,7 +2007,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
                 getLoginIdDetailsString(dmRecord.getWhoModified()));
 
-        if (StringHelper.isNullorEmpty(comments)) {
+        if (isNullorEmpty(comments)) {
             text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
         } else {
             text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
@@ -2028,7 +2041,7 @@ public class NotificationTemplateService {
             // will arrive here if coming from cron job, as there is no userInfo object
         }
 
-        if (!StringHelper.isNullorEmpty(toId) && !userLogin.equals(toId)) {
+        if (!isNullorEmpty(toId) && !userLogin.equals(toId)) {
             response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
                     ncTaskPlanAssignTo, false, false, false);
             if(toId != null && !TipUtils.isApprovalGroup(toId)) {
@@ -2061,7 +2074,7 @@ public class NotificationTemplateService {
         } else {
             toId = isTaskNotification ? taskAssignee : caRecord.getCaWhoResp();
         }
-        if (!StringHelper.isNullorEmpty(toId)) {
+        if (!isNullorEmpty(toId)) {
             response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, taskCode, taskCodeDesc, false, false);
         } else {
             emailResponse.setSupervisorNotFound(
@@ -2087,7 +2100,7 @@ public class NotificationTemplateService {
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
         String toId = "";
-        if (sendToSupervisor && !StringHelper.isNullorEmpty(templateFieldsDTO.getLastEscLoginId())) {
+        if (sendToSupervisor && !isNullorEmpty(templateFieldsDTO.getLastEscLoginId())) {
             List<TmPersonnel> lastEscalatedPersonnels = trainingManagementDAO.getTmPersonnelByPersonnelId(templateFieldsDTO.getLastEscLoginId());
             if(lastEscalatedPersonnels != null && lastEscalatedPersonnels.size() > 0) {
                 TmPersonnelBum personnelBum = trainingManagementDAO.getTmPersonalBum(lastEscalatedPersonnels.get(0).getPisn(), templateFieldsDTO.getBusinessUnit());
@@ -2101,7 +2114,7 @@ public class NotificationTemplateService {
         } else {
             toId = templateFieldsDTO.getPersonnelId();
         }
-        if (!StringHelper.isNullorEmpty(toId)) {
+        if (!isNullorEmpty(toId)) {
             List<String> toIds = new ArrayList<>();
             toIds.add(toId);
             response = writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, escalation);
@@ -2137,7 +2150,7 @@ public class NotificationTemplateService {
         } else {
             toId = chRecord.getChWhoResp();
         }
-        if (!StringHelper.isNullorEmpty(toId)) {
+        if (!isNullorEmpty(toId)) {
             if(!TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
@@ -2175,7 +2188,7 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -2189,7 +2202,7 @@ public class NotificationTemplateService {
     }
 
 
-    public Boolean writeEmailRecordForCh(org.hibernate.Session session, ChIdentification chRecord,
+    public Boolean writeEmailRecordForCh(Session session, ChIdentification chRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
                                          AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         Boolean response = true;
@@ -2275,10 +2288,15 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-                primaryLogins.addAll(ccLogins);
-                ccLogins.removeAll(ccLogins);
+//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+//                primaryLogins.addAll(ccLogins);
+//                ccLogins.removeAll(ccLogins);
+//            }
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
             }
+
             response &= sendCHEmail(session, notificationTemplate, templateDescription, escalation, chRecord, emailOptions,
                     rtype, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
 
@@ -2340,7 +2358,7 @@ public class NotificationTemplateService {
 
         if (!userLogin.equals(toId)) {
 
-            if (!StringHelper.isNullorEmpty(toId)) {
+            if (!isNullorEmpty(toId)) {
                 if(!TipUtils.isApprovalGroup(toId)) {
                     acIds = businessUnitDAO.getAcIds(toId);
                 }
@@ -2427,7 +2445,7 @@ public class NotificationTemplateService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(userInfo.getBusinessUnit());
         GNotificationTemplate notificationTemplate = null;
-        if (!StringHelper.isNullorEmpty(templateDescription)) {
+        if (!isNullorEmpty(templateDescription)) {
             notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "TCM",
                     businessUnitList);
         }
@@ -2541,7 +2559,7 @@ public class NotificationTemplateService {
     public void sendEmailNotificationUsingTemplate(GNotificationTemplate notificationTemplate,
                                                    AcIds loginId) throws Exception {
         String email = loginId.getEmail();
-        if (!StringHelper.isNullorEmpty(email)) {
+        if (!isNullorEmpty(email)) {
             try {
                 AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(notificationTemplate.getBusinessUnit(), "CRONS",
                         "EMAIL", "CRONS");
@@ -2674,8 +2692,8 @@ public class NotificationTemplateService {
         }
         }
 
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
-        if (!StringHelper.isNullorEmpty(toId)) {
+        Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(toId)) {
             response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
         } else {
             emailResponse.setSupervisorNotFound(true);
@@ -2695,16 +2713,16 @@ public class NotificationTemplateService {
     @Transactional
     public boolean writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId) throws Exception {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();
         return writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, ccLoginId);
     }
 
-    public boolean writeEmailRecordForAm(org.hibernate.Session session, AmRecord amRecord, String templateDescription,
+    public boolean writeEmailRecordForAm(Session session, AmRecord amRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId) throws Exception {
         return writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, ccLoginId, false);
     }
-    public boolean writeEmailRecordForAm(org.hibernate.Session session, AmRecord amRecord, String templateDescription,
+    public boolean writeEmailRecordForAm(Session session, AmRecord amRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean dontSendToAssignedUserIfNotAdded) throws Exception {
         boolean result = false;
@@ -2810,9 +2828,13 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-                primaryLogins.addAll(ccLogins);
-                ccLogins.removeAll(ccLogins);
+//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+//                primaryLogins.addAll(ccLogins);
+//                ccLogins.removeAll(ccLogins);
+//            }
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
             }
 
             if (!primaryLogins.isEmpty()) {
@@ -2850,14 +2872,14 @@ public class NotificationTemplateService {
 
                 Date today = dateUtils.getCurrentDBDate();
 
-                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, StringHelper.isNullorEmpty(toId) ? "": toId, rtype,
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, isNullorEmpty(toId) ? "": toId, rtype,
                         primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
                 sendEmailAndInsertLogEmail(session, emailMsg, today,
                         getEmailErrorTextHeader(templateDescription, "Audit Management",
-                                Long.toString(amRecord.getAmsn()), StringHelper.isNullorEmpty(toId) ? "": toId),
+                                Long.toString(amRecord.getAmsn()), isNullorEmpty(toId) ? "": toId),
                         getEmailSuccessfulMessage(templateDescription, "Audit Management",
-                                Long.toString(amRecord.getAmsn()), StringHelper.isNullorEmpty(toId) ? "": toId), emailOptions);
+                                Long.toString(amRecord.getAmsn()), isNullorEmpty(toId) ? "": toId), emailOptions);
 
                 result = allFit && allFitCc;
             }
@@ -2911,7 +2933,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
                 getLoginIdDetailsString(amRecord.getWhoModified()));
         text = text.replace(generateKeyForFields("AM_RECORD.DATE_MODIFIED"), getDateString(amRecord.getDateModified()));
-        if (StringHelper.isNullorEmpty(comments)) {
+        if (isNullorEmpty(comments)) {
             text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
         } else {
             text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
@@ -2936,7 +2958,7 @@ public class NotificationTemplateService {
         } else {
             toId = record.getStatusCodeLogin();
         }
-        if (!StringHelper.isNullorEmpty(toId)) {
+        if (!isNullorEmpty(toId)) {
             response = writeEmailRecordForGt(record, pmRecord, templateDescription, comments, escalation, toId,
                     ccLoginIdList);
         } else {
@@ -2964,7 +2986,7 @@ public class NotificationTemplateService {
                                          List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(ccLoginIdList == null) {
@@ -2981,7 +3003,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public boolean writeEmailRecordForGt(org.hibernate.Session session, GtMaster record, GtPreventMaintenance pmRecord,
+    public boolean writeEmailRecordForGt(Session session, GtMaster record, GtPreventMaintenance pmRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
                                          List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean result = false;
@@ -3076,9 +3098,13 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-                primaryLogins.addAll(ccLogins);
-                ccLogins.removeAll(ccLogins);
+//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+//                primaryLogins.addAll(ccLogins);
+//                ccLogins.removeAll(ccLogins);
+//            }
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
             }
 
             if (!primaryLogins.isEmpty()) {
@@ -3202,7 +3228,7 @@ public class NotificationTemplateService {
                                                                        List<LowerConfigurationDTO> addedLowerLevelConfigurations,
                                                                        List<String> businessUnits,
                                                                        SnSetupDTO snSetup) throws Exception {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();
         Boolean emailSendSuccess = false;
         AcIds lastSuccessfulEmailReceiver = null;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
@@ -3306,7 +3332,7 @@ public class NotificationTemplateService {
         String upperLevelData = llUpdateRecord.getCurrentSnUpperLevel().getUlPartNumber();
         GItemMaster upperLevelItemMaster = itemDAO.getItemMaster(
                 llUpdateRecord.getCurrentSnUpperLevel().getUlPartNumber(), llUpdateRecord.getBusinessUnits());
-        if (upperLevelItemMaster != null && !StringHelper.isNullorEmpty(upperLevelItemMaster.getPartDesc())) {
+        if (upperLevelItemMaster != null && !isNullorEmpty(upperLevelItemMaster.getPartDesc())) {
             upperLevelData += " - " + upperLevelItemMaster.getPartDesc() + " (Part and P-Desc)<br>";
         } else {
             upperLevelData += "<br>";
@@ -3314,7 +3340,7 @@ public class NotificationTemplateService {
         if (llUpdateRecord.getCurrentSnUpperLevel().getUlsn() > 0L) {
             upperLevelData += llUpdateRecord.getCurrentSnUpperLevel().getUlsn();
         }
-        if (!StringHelper.isNullorEmpty(llUpdateRecord.getCurrentSnUpperLevel().getUlLotCode())) {
+        if (!isNullorEmpty(llUpdateRecord.getCurrentSnUpperLevel().getUlLotCode())) {
             if (llUpdateRecord.getCurrentSnUpperLevel().getUlsn() > 0L) {
                 upperLevelData += " - ";
             }
@@ -3323,7 +3349,7 @@ public class NotificationTemplateService {
         } else {
             upperLevelData += " (Traceability: SN, Lot Code or both)<br>";
         }
-        if (!StringHelper.isNullorEmpty(llUpdateRecord.getCurrentSnUpperLevel().getWorkOrder())) {
+        if (!isNullorEmpty(llUpdateRecord.getCurrentSnUpperLevel().getWorkOrder())) {
             upperLevelData += llUpdateRecord.getCurrentSnUpperLevel().getWorkOrder() + "  (Work order)<br>";
         } else {
             upperLevelData += "<br>";
@@ -3339,7 +3365,7 @@ public class NotificationTemplateService {
             for (LowerLevelResponseDTO item : lowerLevelReesponseList) {
                 GItemMaster itemMaster = itemDAO.getItemMaster(item.getLlPartNumber(), businessUnits);
                 lowerLevelReesponseListStringified += item.getLlPartNumber();
-                if (itemMaster != null && !StringHelper.isNullorEmpty(item.getPartDesc())) {
+                if (itemMaster != null && !isNullorEmpty(item.getPartDesc())) {
                     lowerLevelReesponseListStringified += " - " + itemMaster.getPartDesc() + "<br>";
                 } else {
                     lowerLevelReesponseListStringified += "<br>";
@@ -3358,7 +3384,7 @@ public class NotificationTemplateService {
             for (LowerConfigurationDTO item : lowerConfigurationList) {
                 GItemMaster itemMaster = itemDAO.getItemMaster(item.getLlPartNumber(), businessUnits);
                 lowerConfigurationStringified += item.getLlPartNumber();
-                if (itemMaster != null && !StringHelper.isNullorEmpty(item.getPartDesc())) {
+                if (itemMaster != null && !isNullorEmpty(item.getPartDesc())) {
                     lowerConfigurationStringified += " - " + itemMaster.getPartDesc() + "<br>";
                 } else {
                     lowerConfigurationStringified += "<br>";
@@ -3375,7 +3401,7 @@ public class NotificationTemplateService {
                                    Set<String> primaryLogins, AcIdsBum currentUser) {
         GItemMaster upperLevelItemMaster = itemDAO.getItemMaster(oldSnUpperLevel.getUlPartNumber(), businessUnits);
         AcIds lastSuccessfulEmailReceiver = null;
-        if (!StringHelper.isNullorEmpty(currentUser.getSupervisor())) {
+        if (!isNullorEmpty(currentUser.getSupervisor())) {
             AcIds supervisor = accessControlDAO.getLoginId(currentUser.getSupervisor());
             primaryLogins.add(supervisor.getLoginid());
             String fullName = StringHelper.getConcatenatedString(supervisor.getFirstname(), supervisor.getLastname());
@@ -3384,7 +3410,7 @@ public class NotificationTemplateService {
             lastSuccessfulEmailReceiver = supervisor;
         }
 
-        if (!StringHelper.isNullorEmpty(upperLevelItemMaster.getPartPlanner())) {
+        if (!isNullorEmpty(upperLevelItemMaster.getPartPlanner())) {
             AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(upperLevelItemMaster.getPartPlanner(), "PLANNER");
             if(acIdAssociation != null){
                 AcIds planner = accessControlDAO.getLoginId(acIdAssociation.getLoginid());
@@ -3507,7 +3533,7 @@ public class NotificationTemplateService {
         String toId = "";
         String lastEscLoginid = (isTaskAssignee) ? taskPlanRecord.getLastEscLoginid() : apqRecord.getLastEscLoginid();
 
-        if (!StringHelper.isNullorEmpty(lastEscLoginid)) {
+        if (!isNullorEmpty(lastEscLoginid)) {
             AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscLoginid, apqRecord.getBusinessUnit());
             if (acIdsBums != null) {
                 toId = acIdsBums.getSupervisor();
@@ -3516,15 +3542,15 @@ public class NotificationTemplateService {
             toId = (isTaskAssignee) ? taskPlanRecord.getAssignTo() : apqRecord.getApqWhoResp();
         }
 
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
-        if (!StringHelper.isNullorEmpty(toId)) {
+        Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(toId)) {
             isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
                     toId, null, true,
                     isTaskAssignee, taskPlanRecord, false).getLeft();
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
-        if(!StringHelper.isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+        if(!isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
             acIds = businessUnitDAO.getAcIds(session, toId);
         }
         if (isEmailSent) {
@@ -3540,7 +3566,7 @@ public class NotificationTemplateService {
                                                             boolean isTaskAssignee, ApqTaskPlan taskPlanRecord, boolean forApprovals) {
         Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
         Transaction tx = null;
-        org.hibernate.Session session = sessionFactory.openSession();
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -3561,7 +3587,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    private TEmailOptions getEmailOptions(org.hibernate.Session session, String businessUnit) throws Exception {
+    private TEmailOptions getEmailOptions(Session session, String businessUnit) throws Exception {
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "EMAIL",
                 "CRONS");
         TEmailOptions emailOptions = new TEmailOptions();
@@ -3575,7 +3601,7 @@ public class NotificationTemplateService {
         return acIds != null && StringUtils.isNotEmpty(acIds.getEmail()) && "T".equals(receiveEmailForModule);
     }
 
-    private String processRecipientIdForEmail(org.hibernate.Session session, String recipientId, String businessUnit, Map<String, String> emailByLogin,
+    private String processRecipientIdForEmail(Session session, String recipientId, String businessUnit, Map<String, String> emailByLogin,
                                               Map<String, String> nameByLogin,
                                               Set<String> primaryLogins,
                                               Set<String> ccLogins,
@@ -3603,7 +3629,7 @@ public class NotificationTemplateService {
         return rtype;
     }
 
-    public Pair<Boolean,Set<String>> writeEmailRecordForApq(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
+    public Pair<Boolean,Set<String>> writeEmailRecordForApq(Session session, ApqRecord apqRecord, String templateDescription, String comments,
                                                             String toId, String ccLoginId, boolean escalation,
                                                             boolean isTaskAssignee, ApqTaskPlan taskPlanRecord,  boolean forApprovals) throws Exception {
         boolean result;
@@ -3662,9 +3688,13 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-                primaryLogins.addAll(ccLogins);
-                ccLogins.removeAll(ccLogins);
+//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+//                primaryLogins.addAll(ccLogins);
+//                ccLogins.removeAll(ccLogins);
+//            }
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
             }
 
             String sep = System.lineSeparator();
@@ -3689,7 +3719,7 @@ public class NotificationTemplateService {
                                                              Set<String> ignoreLoginIds) {
         boolean result;
         Transaction tx = null;
-        org.hibernate.Session session = sessionFactory.openSession();
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
@@ -3725,7 +3755,7 @@ public class NotificationTemplateService {
         return result;
     }
 
-    private boolean sendApqEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+    private boolean sendApqEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
                                  boolean escalation, ApqRecord apqRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                  Map<String, String> emailByLogin, ApqTaskPlan taskPlanRecord, boolean forApprovals){
@@ -3789,7 +3819,7 @@ public class NotificationTemplateService {
         Date today = dateUtils.getCurrentDBDate();
 
 
-        String recipientCode = StringHelper.isNullorEmpty(whoResp) ? primlog : whoResp;
+        String recipientCode = isNullorEmpty(whoResp) ? primlog : whoResp;
 
         GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, recipientType, primlog,
                 cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -3868,7 +3898,7 @@ public class NotificationTemplateService {
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
-            if (StringHelper.isNullorEmpty(comments)) {
+            if (isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
@@ -3877,7 +3907,7 @@ public class NotificationTemplateService {
         return text;
     }
 
-    private void getApqSubscriptions(org.hibernate.Session session, long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+    private void getApqSubscriptions(Session session, long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
         List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(session, apqsn, bu, true);
         for (ApqSubscriptionInfoDTO dto : subscriptions) {
             String login = dto.getLoginid();

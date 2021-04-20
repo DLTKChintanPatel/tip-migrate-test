@@ -202,7 +202,7 @@ public class AuditProcessReportService {
     private void fillIdentificationData(List<LabelValuePairDTO> headerContents, AmRecord amRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
 //        Field[] fields = AmRecord.class.getDeclaredFields();
 //        System.out.println(fields[0].getName()+" : " + fields[0].get(amRecord));
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
 
         if(!isNullorEmpty(amRecord.getSummary())){
             headerContents.add(new LabelValuePairDTO(languageMap.get("summary"), amRecord.getSummary()));
@@ -282,7 +282,11 @@ public class AuditProcessReportService {
                 memoRequest.setMtsn(criteria.getInstMtsn());
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
-                memoResponse = auditService.getMemoText(memoRequest);
+                if("A".equals(criteria.getrStatus()) || "X".equals(criteria.getAmResult().getCritType())) {
+                    memoResponse = auditService.getMemoText(memoRequest, false);
+                } else {
+                    memoResponse = auditService.getMemoText(memoRequest, true);
+                }
 //                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText().replaceAll("\\<.*?\\>", "")); // invalid regex, not all html tags are removing
                 criteriaDetailReportRow.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText())); // only taking the elements inside the body tag
             }
@@ -291,11 +295,11 @@ public class AuditProcessReportService {
                 memoRequest.setMtsn(criteria.getAmResult().getResultMtsn());
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
-                memoResponse = auditService.getMemoText(memoRequest);
+                memoResponse = auditService.getMemoText(memoRequest, false);
                 criteriaDetailReportRow.setDescriptionText2(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
             }
 
-            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
 
             List<LabelValuePairDTO> criteriaContents = new ArrayList<>();
             if(!isNullorEmpty(criteria.getAmResult().getCritCode())){
@@ -356,11 +360,11 @@ public class AuditProcessReportService {
             memoRequest.setMtsn(amRecord.getInspMtsn());
             memoRequest.setBusinessUnit(amRecord.getBusinessUnit());
             MemoResponseDTO memoResponse = new MemoResponseDTO();
-            memoResponse = auditService.getMemoText(memoRequest);
+            memoResponse = auditService.getMemoText(memoRequest, false);
             criteriaDetailReport.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
         }
 
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
         
         List<LabelValuePairDTO> labelValuePair = new ArrayList<>();
         

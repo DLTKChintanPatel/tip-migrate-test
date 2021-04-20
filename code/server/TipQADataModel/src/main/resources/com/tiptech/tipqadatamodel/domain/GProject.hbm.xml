@@ -38,7 +38,7 @@
           <column name="CONTRACT_TYPE" length="125"/>
         </property>
         <property name="rStatus" type="string">
-          <column name="R_STATUS" length="1" not-null="true" default = "'A'"/>
+          <column name="R_STATUS" length="1" not-null="true"/>
         </property>
         <property name="hostMrpType" type="string">
           <column name="HOST_MRP_TYPE" length="12"/>

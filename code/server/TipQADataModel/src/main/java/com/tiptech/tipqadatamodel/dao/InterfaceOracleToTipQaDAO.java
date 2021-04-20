@@ -4498,8 +4498,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " LOCATION_DESCRIPTION, " +
                 " LOCATION_ID from  TIPQA_LOCATION_CODE_V ");
         sql.append(" where (LOCATION_ID IN :LOCATION_IDS) ");
-        sql.append(" INVENTORY_ORGANIZATION_ID IN :INVENTORY_ORGS");
-        sql.append(" ORDER BY (LAST_UPDATE_DATE DESC) ");
+        sql.append(" AND INVENTORY_ORGANIZATION_ID IN :INVENTORY_ORGS ");
+        sql.append(" ORDER BY LAST_UPDATE_DATE DESC ");
 
         Session session = sessionFactoryORA.openSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -4740,11 +4740,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Sub Agent Receiver Record Warning : Warehouse not found for the Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                         }
                     }
+                    String orgCode = orgIdCodeMap.get(hostOrganizationID);
                     if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver && !isNull(wareHouse)) {
-                        receiverNum = wareHouse + "-" + receiverNum;
+                        receiverNum = orgCode + "-" + receiverNum;
                     }
                     stgReceiver.setReceiverNum(receiverNum);
-                    stgReceiver.setHostOrganization(wareHouse);
+                    stgReceiver.setHostOrganization(orgCode);
                     stgReceiver.setWarehouse(wareHouse);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                     String location = null;

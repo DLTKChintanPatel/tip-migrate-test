@@ -1,4 +1,4 @@
-// LINT_TAG 28ADCA2DC58ACBE9F2F23CBCBF3FB68B57A4CDC895939590DBB64119424E5BBD
+// LINT_TAG C5BB9E1B1142A3C3832FF74724CC0E9BC19D3F3C5DE9ACFC893AA9984FF49EA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,6 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -1288,14 +1287,10 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        logger.error("Traveler report debug -> Before fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
-        logger.error("Traveler report debug -> After fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         long start = System.currentTimeMillis();
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        logger.error("Traveler report debug -> Before exporting the joined traveler report, Time: " + dateUtils.getCurrentDBDate());
         reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
-        logger.error("Traveler report debug -> After exporting the joined traveler report, Time: " + dateUtils.getCurrentDBDate());
         return response;
     }
 
@@ -1305,62 +1300,62 @@ public class WorkOrderService {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null, true);
         for (WorkOrderQueryResult workOrder : workOrderTravelerReportList) {
-            try{
-                List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailList = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(),
-                        workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
-                List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = prepareWorkOrderTravelerDataForReport(workOrderTravelerDetailList,
-                        workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber());
-                List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
-                List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
-                if (request.getSelectedWorkOrderSteps() != null) {
-                    String[] stepOrdersToPrint = request.getSelectedWorkOrderSteps().split("\\s+");
+            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailList = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(),
+                    workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
+            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = prepareWorkOrderTravelerDataForReport(workOrderTravelerDetailList,
+                    workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber());
+            List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+            List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+            if (request.getSelectedWorkOrderSteps() != null) {
+                String[] stepOrdersToPrint = request.getSelectedWorkOrderSteps().split("\\s+");
 
-                    if (workOrderTravelerDetailReportData.size() > stepOrdersToPrint.length) {
-                        isAllStepInclude = false;
-                    }
-
-                    for (int i = workOrderTravelerDetailReportData.size() - 1; i >= 0; i--) {
-                        if (!ArrayUtils.contains(stepOrdersToPrint, workOrderTravelerDetailReportData.get(i).getStepOrder().toString())) {
-                            workOrderTravelerDetailReportData.remove(i);
-                        }
-                    }
+                if (workOrderTravelerDetailReportData.size() > stepOrdersToPrint.length) {
+                    isAllStepInclude = false;
                 }
 
-                Map parameters = new HashMap();
-                parameters.put("reportHeader", "WORK ORDER TRAVELER");
-                parameters.put("workOrder", workOrder.getWorkOrder());
-                parameters.put("partNumber", workOrder.getPartNumber());
-                parameters.put("orderQty", workOrder.getOrderQty());
-                parameters.put("woPriority", workOrder.getWoPriority());
-                parameters.put("workOrderType", workOrder.getWorkOrderType());
-                parameters.put("adddate", workOrder.getAdddate());
-                parameters.put("schCompleteDate", workOrder.getSchCompleteDate());
-                parameters.put("jobdate", workOrder.getJobdate());
-                parameters.put("partRevision", workOrder.getPartRevision());
-                parameters.put("project", workOrder.getProject());
-                parameters.put("partDesc", workOrder.getPartDesc());
-                parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
-                parameters.put("partCriticalityCode", workOrder.getPartCriticalityCode());
-                parameters.put("changeEventNum", request.getChangeEventNum());
+                for (int i = workOrderTravelerDetailReportData.size() - 1; i >= 0; i--) {
+                    if (!ArrayUtils.contains(stepOrdersToPrint, workOrderTravelerDetailReportData.get(i).getStepOrder().toString())) {
+                        workOrderTravelerDetailReportData.remove(i);
+                    }
+                }
+            }
 
-                if (request.isPrintOneReportForEachSerial() && serialNums != null && !serialNums.isEmpty()) {
-                    for (String serialNum : serialNums) {
-                        List<String> singleSerialList = Arrays.asList(serialNum);
-                        parameters.put("serialNums", singleSerialList);
-                        for (int i = 0; i < workOrderTravelerDetailReportData.size(); i++) {
-                            WorkOrderTravelerDetailReportDTO workOrderDetailReportDTO = workOrderTravelerDetailReportData.get(i);
-                            if (workOrderDetailReportDTO.getProcesInspectionListBySerial() != null && workOrderDetailReportDTO.getProcesInspectionListBySerial().get(serialNum) != null) {
-                                workOrderDetailReportDTO.setProcesInspectionList(workOrderDetailReportDTO.getProcesInspectionListBySerial().get(serialNum));
-                            } else {
-                                workOrderDetailReportDTO.setProcesInspectionList(new ArrayList<>());
-                            }
-                            if (workOrderDetailReportDTO.getTransactionSequencesListBySerial() != null && workOrderDetailReportDTO.getTransactionSequencesListBySerial().get(serialNum) != null) {
-                                workOrderDetailReportDTO.setTransactionSequencesList(workOrderDetailReportDTO.getTransactionSequencesListBySerial().get(serialNum));
-                            } else {
-                                workOrderDetailReportDTO.setTransactionSequencesList(new ArrayList<>());
-                            }
+            Map parameters = new HashMap();
+            parameters.put("reportHeader", "WORK ORDER TRAVELER");
+            parameters.put("workOrder", workOrder.getWorkOrder());
+            parameters.put("partNumber", workOrder.getPartNumber());
+            parameters.put("orderQty", workOrder.getOrderQty());
+            parameters.put("woPriority", workOrder.getWoPriority());
+            parameters.put("workOrderType", workOrder.getWorkOrderType());
+            parameters.put("adddate", workOrder.getAdddate());
+            parameters.put("schCompleteDate", workOrder.getSchCompleteDate());
+            parameters.put("jobdate", workOrder.getJobdate());
+            parameters.put("partRevision", workOrder.getPartRevision());
+            parameters.put("project", workOrder.getProject());
+            parameters.put("partDesc", workOrder.getPartDesc());
+            parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
+            parameters.put("partCriticalityCode", workOrder.getPartCriticalityCode());
+            parameters.put("changeEventNum", request.getChangeEventNum());
+
+            if (request.isPrintOneReportForEachSerial() && serialNums != null && !serialNums.isEmpty()) {
+                for (String serialNum : serialNums) {
+                    List<String> singleSerialList = Arrays.asList(serialNum);
+                    parameters.put("serialNums", singleSerialList);
+                    for (int i = 0; i < workOrderTravelerDetailReportData.size(); i++) {
+                        WorkOrderTravelerDetailReportDTO workOrderDetailReportDTO = workOrderTravelerDetailReportData.get(i);
+                        if (workOrderDetailReportDTO.getProcesInspectionListBySerial() != null && workOrderDetailReportDTO.getProcesInspectionListBySerial().get(serialNum) != null) {
+                            workOrderDetailReportDTO.setProcesInspectionList(workOrderDetailReportDTO.getProcesInspectionListBySerial().get(serialNum));
+                        } else {
+                            workOrderDetailReportDTO.setProcesInspectionList(new ArrayList<>());
                         }
+                        if (workOrderDetailReportDTO.getTransactionSequencesListBySerial() != null && workOrderDetailReportDTO.getTransactionSequencesListBySerial().get(serialNum) != null) {
+                            workOrderDetailReportDTO.setTransactionSequencesList(workOrderDetailReportDTO.getTransactionSequencesListBySerial().get(serialNum));
+                        } else {
+                            workOrderDetailReportDTO.setTransactionSequencesList(new ArrayList<>());
+                        }
+                    }
 
+                    if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
                         JRBeanCollectionDataSource workOrderTravelerReportDataSource
                                 = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
                         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource.cloneDataSource());
@@ -1368,8 +1363,10 @@ public class WorkOrderService {
                             reportList.add(jasperPrint);
                         }
                     }
-                } else {
-                    parameters.put("serialNums", serialNums);
+                }
+            } else {
+                parameters.put("serialNums", serialNums);
+                if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
                     JRBeanCollectionDataSource workOrderTravelerReportDataSource
                             = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
                     JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
@@ -1377,17 +1374,7 @@ public class WorkOrderService {
                         reportList.add(jasperPrint);
                     }
                 }
-            }catch (Exception e){
-                logger.error("Traveller Report debug ->" +
-                        " Work Order: " + workOrder.getWorkOrder() +
-                        ", Part Number: " + workOrder.getPartNumber() +
-                        ", Business Unit: " + workOrder.getBusinessUnit() +
-                        e.getMessage() +
-                        " Time: " + dateUtils.getCurrentDBDate()
-                        , e);
-                throw e;
             }
-
         }
         return reportList;
     }
@@ -1737,7 +1724,7 @@ public class WorkOrderService {
                     continue;
                 }
 
-                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() != null) {
+                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() == null) {
                     continue;
                 }
 
@@ -1756,12 +1743,12 @@ public class WorkOrderService {
                     orderQtyIPScrap = orderQtyIPScrap.add(ipRecord.getQtyScrap());
                 }
                 String tempLaunchtType = gWorkOrderOperationSteps.getLaunchExternalType();
-                if(!"N".equals(tempLaunchtType) && (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
+                if(!"N".equals(tempLaunchtType) && !"P".equals(tempLaunchtType) && (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
                     response.setCanClose("N");
                     response.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                     break;
-                }
-                if("N".equals(tempLaunchtType)) {
+                } 
+                if("N".equals(tempLaunchtType) || "P".equals(tempLaunchtType)) {
                     BigDecimal scrapQty = gWorkOrderOperationSteps.getQtyScrap() == null 
                             ? new BigDecimal(0L)
                             : gWorkOrderOperationSteps.getQtyScrap();
@@ -1878,9 +1865,7 @@ public class WorkOrderService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
-        logger.error("Traveler report debug -> Before fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
-        logger.error("Traveler report debug -> After fetching all traveler report JasperPrint, Time: " + dateUtils.getCurrentDBDate());
         if (reportList.isEmpty()) {
             logger.info("Can not find any workOrder based on your inputs.");
             response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");

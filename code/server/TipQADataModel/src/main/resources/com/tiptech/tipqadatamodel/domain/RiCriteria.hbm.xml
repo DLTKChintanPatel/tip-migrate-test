@@ -46,7 +46,7 @@
       </column>
     </property>
     <property name="critCode" type="string">
-      <column length="20" name="CRIT_CODE" not-null="true"/>
+      <column length="20" name="CRIT_CODE"/>
     </property>
     <property name="critDesc" type="string">
       <column length="30" name="CRIT_DESC">
@@ -67,7 +67,7 @@
       </column>
     </property>
     <property name="measurementReq" type="string">
-      <column length="1" name="MEASUREMENT_REQ" not-null="true" default = "'F'">
+      <column length="1" name="MEASUREMENT_REQ" not-null="true">
         <comment>Measurement Required: The Units of Measure field defines the default unit of measure that will appear when creating criteria that have the measurements
                 required box checked (true). The user can change the value when creating the criteria. This parameter establishes a default unit of measurement that will be filled
                 in automatically when measurements are recorded as part of the planning criteria unless overridden at the criteria level.</comment>
@@ -117,23 +117,23 @@
       </column>
     </property>
     <property name="firstarticle" type="string">
-      <column length="1" name="FIRSTARTICLE" not-null="true" default = "'F'">
+      <column length="1" name="FIRSTARTICLE" not-null="true">
         <comment>First Article: The first time material with a unique part number/supplier combination is received.</comment>
       </column>
     </property>
     <property name="engineering" type="string">
-      <column length="1" name="ENGINEERING" not-null="true" default = "'F'">
+      <column length="1" name="ENGINEERING" not-null="true">
         <comment>Engineering: A selection option to denote a type of inspection desired by the user that is different than First Article, Lot by Lot, Periodic or Rework
                 inspections.</comment>
       </column>
     </property>
     <property name="lotByLot" type="string">
-      <column length="1" name="LOT_BY_LOT" not-null="true" default = "'F'">
+      <column length="1" name="LOT_BY_LOT" not-null="true">
         <comment>Standard Lot: Standard Lot inspections type.</comment>
       </column>
     </property>
     <property name="periodicInsp" type="string">
-      <column length="1" name="PERIODIC_INSP" not-null="true" default = "'F'">
+      <column length="1" name="PERIODIC_INSP" not-null="true">
         <comment>Flag (True/False) to denote where the criteria applies to Periodic Inspections</comment>
       </column>
     </property>
@@ -166,23 +166,23 @@
       </column>
     </property>
     <property name="percentQty" type="java.lang.Long">
-      <column name="PERCENT_QTY" precision="10" scale="0" default = "100">
+      <column name="PERCENT_QTY" precision="10" scale="0">
         <comment>Quantity / Percent: Displays fixed or percent quantity for sample method</comment>
       </column>
     </property>
     <property name="appliesToCertify" type="string">
-      <column length="1" name="APPLIES_TO_CERTIFY" not-null="true" default = "'F'">
+      <column length="1" name="APPLIES_TO_CERTIFY" not-null="true">
         <comment>Applies to Certified: When true, this parameter indicates the criteria being developed or maintained applies to certified suppliers as well as any
                 other</comment>
       </column>
     </property>
     <property name="sourceInsp" type="string">
-      <column length="1" name="SOURCE_INSP" not-null="true" default = "'F'">
+      <column length="1" name="SOURCE_INSP" not-null="true">
         <comment>Flag (True/False) to denote where the criteria applies to Source Inspections</comment>
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true" default = "'A'"/>
+      <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="spcCritSn" type="java.lang.Long">
       <column name="SPC_CRIT_SN" precision="10" scale="0">
@@ -269,7 +269,7 @@
       </column>
     </property>
     <property name="accountability" type="string">
-      <column length="1" name="ACCOUNTABILITY" not-null="true" default = "'C'">
+      <column length="1" name="ACCOUNTABILITY" not-null="true">
         <comment>Accountability Type: Signifies whether the criteria has a type of (C)haracteristic or (P)roduct. The default for IP_COMM_CRIT is (P)roduct.</comment>
       </column>
     </property>
@@ -291,12 +291,12 @@
       <column name="POSITIVE_TOLERANCE" precision="13" scale="6"/>
     </property>
     <property name="measurementType" type="string">
-      <column length="1" name="MEASUREMENT_TYPE" not-null="true" default = "'A'">
+      <column length="1" name="MEASUREMENT_TYPE" not-null="true">
         <comment>Indicates the type of measurement taken. 'V' for Variable, 'A' for Attribute</comment>
       </column>
     </property>
     <property name="toleranceType" type="string">
-      <column length="1" name="TOLERANCE_TYPE" not-null="true" default = "'D'">
+      <column length="1" name="TOLERANCE_TYPE" not-null="true">
         <comment>Bi-Lateral/Unilateral/Target Only/Data Collection</comment>
       </column>
     </property>
@@ -324,7 +324,7 @@
       </column>
     </property>
     <property name="toolNumbersRequired" type="string">
-      <column length="1" name="TOOL_NUMBERS_REQUIRED" not-null="true" default = "'F'">
+      <column length="1" name="TOOL_NUMBERS_REQUIRED" not-null="true">
         <comment>Require Tool Number Entry</comment>
       </column>
     </property>
@@ -337,7 +337,7 @@
       <column length="50" name="COMPONENT_PART_NUMBER"/>
     </property>
     <property name="allowAttributeSpecs" type="string">
-      <column length="1" name="ALLOW_ATTRIBUTE_SPECS" not-null="true" default = "'F'"/>
+      <column length="1" name="ALLOW_ATTRIBUTE_SPECS" not-null="true"/>
     </property>
     <property name="hostMrpType" type="string">
       <column length="12" name="HOST_MRP_TYPE">

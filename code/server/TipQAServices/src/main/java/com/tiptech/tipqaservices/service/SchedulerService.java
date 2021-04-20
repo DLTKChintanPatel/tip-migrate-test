@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
@@ -16,11 +17,15 @@ import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.StringReader;
 import java.math.BigDecimal;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -46,6 +51,7 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "SchedulerService")
 @EnableScheduling
+@Scope( "singleton" )
 public class SchedulerService {
 
     final static Logger LOGGER = LogManager.getLogger(SchedulerService.class);
@@ -87,6 +93,12 @@ public class SchedulerService {
     @Autowired
     private LicenseDAO licenseDao;
 
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private AgentStatusDAO agentStatusDao;
+
     private static Long lastAuditRecordTime = 0L;
 
     // ToDo: We'll probably want to make the schedule run time configurable
@@ -103,7 +115,7 @@ public class SchedulerService {
 
     //Run evey hour
     @Scheduled(cron = "0 0 * * * *")
-    public synchronized void recordHourlyCount() {
+    public synchronized void recordHourlyCount() throws UnknownHostException {
         if(lastAuditRecordTime == null) {
             lastAuditRecordTime = 0L;
         }
@@ -113,15 +125,22 @@ public class SchedulerService {
             return;
         }
         lastAuditRecordTime = currentTime;
-        LOGGER.info("Recording hourly user count.");
-        boolean recorded = licenseDao.recordHourlyCount();
-        if (!recorded) {
-            LOGGER.error("Error in saving hourly user count.");
+        String serverName = InetAddress.getLocalHost().getHostName();
+        boolean isAgentServerUsed = agentStatusDao.isAgentServerUsed(serverName);
+        if(isAgentServerUsed) {
+            Date currentDate = dateUtils.getCurrentDBDate();
+            currentDate.setSeconds(currentDate.getSeconds() + 5); //This is to avoid any delay of time between database and server (when it's 3 PM on server it's possible that database will have 2.59.59 PM)
+            Date timeNow = dateUtils.truncateSeconds(currentDate);
+            LOGGER.info("Recording hourly user count.");
+            boolean recorded = licenseDao.recordHourlyCount(timeNow);
+            if (!recorded) {
+                LOGGER.error("Error in saving hourly user count.");
+            }
         }
     }
 
-//    @PostConstruct
-private void scheduleOverdueJobs() {
+    //    @PostConstruct
+    private void scheduleOverdueJobs() {
         List<GDashboardConfigWeb> jobs = gDashboardConfigWebDAO.getScheduledJobs();
 
         LOGGER.info(jobs.size() + " jobs found ===================================");

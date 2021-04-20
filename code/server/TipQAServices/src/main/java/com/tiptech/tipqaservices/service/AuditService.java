@@ -438,7 +438,7 @@ public class AuditService {
         MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
         memoRequestDTO.setBusinessUnit(req.getBusinessUnit());
         memoRequestDTO.setMtsn(objCommentMtsn);
-        MemoResponseDTO memoResponse = getMemoText(memoRequestDTO);
+        MemoResponseDTO memoResponse = getMemoText(memoRequestDTO, false);
         response.setObjCommentText(memoResponse.getText());
         AmType amTypeRecord = new AmType();
         if(req.getAuditTypeCode() != null){
@@ -780,14 +780,18 @@ public class AuditService {
         }
     }
     
-    public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
+    public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO, boolean useHistory) {
         memoRequestDTO.setrStatus("A");
         memoRequestDTO.setModuleType("AM");
         MemoResponseDTO memoResponse = new MemoResponseDTO();
         if (!isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
-            memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
-            if(memoResponse.getMtsn() == 0 || isNullorEmpty(memoResponse.getText().trim()) || isNullorEmpty(memoResponse.getText().trim())){
-                memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true); 
+            if(!useHistory) {
+                memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false);
+                if(memoResponse.getMtsn() == 0 || isNullorEmpty(memoResponse.getText().trim()) || isNullorEmpty(memoResponse.getText().trim())){
+                    memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true);
+                }
+            } else {
+                memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true);
             }
             memoResponse.setText(memoResponse.getText());
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 27B8B3ECB084D420FDC12C0157222DCC15A0B4E29256A39D6A6B7FD34CF55268
+// LINT_TAG F6B94D001161926414FCE6A422BE007F32590495C4C4269D22D277847631CA13
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -820,7 +820,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("and ((UL_SERIAL_NUMBER IS NULL) or (UL_SERIAL_NUMBER = ''))  ");
         sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sb.append("and (R_STATUS = 'A') ");
-        sb.append("and UL_OPERATION <> :SCRAP_OPERATION) ");
+        sb.append("and UL_OPERATION <> :SCRAP_OPERATION ");
         if (isConfigComplete.length() > 0) {
             sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
         }
@@ -3991,8 +3991,11 @@ public class ItemDAO extends BaseDAO {
         sql.append("	SN_BOM_UPPER.UL_PART_NUMBER, \n");
         sql.append("	SN_BOM_UPPER.UL_PART_PLANNER, \n");
         sql.append("	SN_BOM_UPPER.UL_PART_REV, \n");
-        sql.append("	SN_BOM_UPPER.WORK_ORDER \n");
+        sql.append("	SN_BOM_UPPER.WORK_ORDER, \n");
+        sql.append("    SN_BOM_LOWER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER \n");
         sql.append("FROM SN_BOM_LOWER \n");
+        sql.append(" LEFT JOIN SN_BOM_LOWER_EXT \n");
+        sql.append("    ON SN_BOM_LOWER.SN_BOM_LOWER_PK = SN_BOM_LOWER_EXT.SN_BOM_LOWER_PK \n");
         sql.append("INNER JOIN ( \n");
         sql.append("	SELECT BUSINESS_UNIT, \n");
         sql.append("		ULSN, \n");

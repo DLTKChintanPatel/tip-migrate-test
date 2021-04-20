@@ -2567,7 +2567,6 @@ SLD_WC_DATE_SHIPPED=WC - Date Shipped
 DESTINATION_COUNTRY=Destination Country
 DATE_CALIBRATION_COMPLETED=Date Calibration Completed
 TRAIN_CLASS_GROUP=- Training Class -
-ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL=Allow Document to be viewed portal
 CUSTOMER_REPORTABLE_ONLY=Customer Reportable Only
 AUTO_CREATE_LOT_CONFIGURATION=When Applying a Lot Number Assignment, Auto-Create Configuration(s) where there is a Record Required by the Item Master
 PLEASE_ENTER_A_DATE_REPAIR_STARTED_BEFORE_CONTINUING=Please enter a Date Repair Started before continuing.
@@ -10323,3 +10322,10 @@ YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOL
 ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2 = One or more selected Step Order Sub Step Order records to copy are less than the Hold Step Order %1% Sub Step Order %2%
 WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER = Work Order is to be held at Step Order %so% Sub Step Order %sso%
 SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED=Select at least one criteria to proceed.
+AT_LEAST_ONE_CRITERIA_ENTER_NEEDED = *At least One criteria must be entered to generate the report.
+PART_REVISION_NEEDED_PART_NUMBER = *Part Revision must be used in combination with Part Number.
+CUSTOM_DATA_NOT_SAVED_FOR_SITE_CODE_MANAGED_SUPPLIER_WITH_MISSING_SITE_CODE = Custom Data Segment was not saved because there is no Site Code for the Site Code managed Supplier. Please add a Site Code before adding Data Segment.
+TASK_HEADER = Task Header
+RECORD_ALREADY_UPDATED = The record you are attempting to process is not the latest revision. Please re-query and process.
+ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL=Allow Released Document to be Viewed by all Portal Users
+

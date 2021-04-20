@@ -14,7 +14,7 @@
       <column name="UL_PART_NUMBER" length="50" not-null="true"/>
     </property>
     <property name="ulPartRev" type="string">
-      <column name="UL_PART_REV" not-null="true" length="20"/>
+      <column name="UL_PART_REV" length="20"/>
     </property>
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
@@ -26,7 +26,7 @@
       <column name="TRANS_TYPE" length="1" not-null="true"/>
     </property>
     <property name="workOrder" type="string">
-      <column name="WORK_ORDER" not-null="true" length="50"/>
+      <column name="WORK_ORDER" length="50"/>
     </property>
     <property name="ulBomMtsn" type="java.lang.Long">
       <column name="UL_BOM_MTSN" precision="10" scale="0"/>
