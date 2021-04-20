@@ -3180,6 +3180,8 @@ public class ShopFloorService {
             if(!operation.getOperationStatus().equals("C")) {
                 if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
                     //consider it as complete
+                } else if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() != null && this.allSubStepsInAlternateGroupComplete(operation, operationList.getWorkOrderOperationsList())) {
+                    //consider it as complete
                 } else {
                     allOperationsComplete = false;
                     //break;
@@ -3297,6 +3299,8 @@ public class ShopFloorService {
         for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
             if(!operation.getOperationStatus().equals("C")){
                 if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
+                    //consider it as complete
+                } else if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() != null && this.allSubStepsInAlternateGroupComplete(operation, operationList.getWorkOrderOperationsList())) {
                     //consider it as complete
                 } else {
                     allOperationsComplete = false;
@@ -3947,6 +3951,33 @@ public class ShopFloorService {
         for(WoOpStepResultDTO woOpStepResult : woOpStepRelList) {
             if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && "C".equals(woOpStepResult.getOperationStatus())
                 && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
+                isComplete = true;
+                break;
+            }
+        }
+        return isComplete;
+    }
+
+    //Need to verify that all steps of alternate group is complete (not just one)
+    private boolean allSubStepsInAlternateGroupComplete(WorkOrderOperationsResponseDTO woOpStep, List<WorkOrderOperationsResponseDTO> woOpStepRelList) {
+        Long alternateGroup = woOpStep.getAlternateGrp();
+        if(alternateGroup == null) {
+            return false;
+        }
+        boolean isComplete = false;
+        Map<Long, Boolean> stepByCompletionStatus = new HashMap<>();
+        for(WorkOrderOperationsResponseDTO woOpStepResult : woOpStepRelList) {
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
+                if(stepByCompletionStatus.get(woOpStepResult.getStepOrder()) == null) {
+                    stepByCompletionStatus.put(woOpStepResult.getStepOrder(), true);
+                }
+            }
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && !"C".equals(woOpStepResult.getOperationStatus()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
+                stepByCompletionStatus.put(woOpStepResult.getStepOrder(), false);
+            }
+        }
+        for (Map.Entry<Long, Boolean> entry : stepByCompletionStatus.entrySet()) {
+            if(entry.getValue()) {
                 isComplete = true;
                 break;
             }
