@@ -1,4 +1,4 @@
-// LINT_TAG 39654A23B7D3E6410DD04B856835E0A5E8A29B349A13121E7A26D4C624675EEC
+// LINT_TAG 8F310762FCEA5281EDD112FF442A9BEE18784183C05F516B62E61555A04D37FF
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -263,6 +263,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                         } else {
                             visibleIndex = this.domain.currentRIIndex;
                         }
+                        this.scope.$broadcast('RI_MAINTENANCE_RECORD_DELETED');
                         if (visibleIndex > 0) {
                             visibleIndex -= 1;
                             this.domain.currentRIIndex = visibleIndex;

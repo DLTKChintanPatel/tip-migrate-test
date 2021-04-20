@@ -1,4 +1,4 @@
-// LINT_TAG C1156B15F4685E177918B0DA975EFD25D4C94F5519CF51E70364CCC043647D96
+// LINT_TAG 30B9EF7EE40DA359D2B81F1D9AD05FE68C91610CA596D46000AE5C2D392AD8FE
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -368,6 +368,7 @@ class PurchasingDetailController extends SupplierManagementController {
                     this.pdService.sortedFilteredGpoLineList.splice(0, 1);
                 }
             }
+            this.pdService.scope.$broadcast('RECORD_DELETED');
             let rowData = this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex];
             this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.indexOf(rowData);
             this.pdService.purchaseData.poNumber = rowData.poNumber;

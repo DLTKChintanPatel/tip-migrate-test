@@ -1,4 +1,4 @@
-// LINT_TAG F639739675362252003354EFE95758C9309B339EEAB1390C2B2A2214B36D2B16
+// LINT_TAG E8E0F22A93E7E1BAACAD0120BFAF994442D06A72C749496D7E73A39CDEE6F74A
 'use strict';
 import $log from 'hlog';
 
@@ -27,8 +27,8 @@ class RiMaintenanceDomain {
         // List Tab
         this.riMaintenanceListData = [];
         this.currentRiMaintenanceGridResults = [];
-        this.currentRIIndex = 0;
-        this.firstRILoad = false;
+        this.currentRIIndex = -1;
+        this.firstRILoad = true;
         this.currentSelectedRI = {};
 
         // Identification tab
