@@ -1,4 +1,4 @@
-// LINT_TAG 4543982C9B9F7E7547011D8BDBEAD76F4C260B2DF99D9F8CBBE833BC2C79E265
+// LINT_TAG 84FE5093CAAD1073B7DF8741C0D0AA9F9939933C4DDB30B6FBED1E9CDB4698C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6817,7 +6817,7 @@ public class InspectionService {
             }
 
             list = itemDAO.getSnLowerLevelAs9102(snUpper.getBusinessUnit(), snUpper.getUlsn(), snUpper.getUlRev(), buList);
-            if (list != null && !list.isEmpty()) { // fixing Lint: Method call on object which may be null
+            if (list != null && !list.isEmpty()) { // fixing Lint: Method call on object which may be null 
                 for(as9102form1DTO listRecord : list) {
                     IpFirstReceipt ipFirstReceiptRecWithSn = inspectionDAO.getIpFirstReceiptForAs9102(listRecord.getPartNumber(), listRecord.getPartRevision(), listRecord.getSerialNum(), true);
                     if(ipFirstReceiptRecWithSn != null) {
