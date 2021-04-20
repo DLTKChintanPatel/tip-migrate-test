@@ -340,7 +340,7 @@ public class AuditController {
         MemoResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = auditService.getMemoText(req);
+                response = auditService.getMemoText(req, false);
             }
         } catch (Exception e) {
             response = new MemoResponseDTO();

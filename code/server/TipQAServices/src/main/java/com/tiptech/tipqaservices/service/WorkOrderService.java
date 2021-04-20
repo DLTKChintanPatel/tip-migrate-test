@@ -1,4 +1,4 @@
-// LINT_TAG 1A3AFCF7142866126F6598B56C7E0D95A813BFD5667484D7B8A0E2B110C99986
+// LINT_TAG C5BB9E1B1142A3C3832FF74724CC0E9BC19D3F3C5DE9ACFC893AA9984FF49EA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1355,20 +1355,24 @@ public class WorkOrderService {
                         }
                     }
 
-                    JRBeanCollectionDataSource workOrderTravelerReportDataSource
-                            = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
-                    JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource.cloneDataSource());
-                    if (jasperPrint != null) {
-                        reportList.add(jasperPrint);
+                    if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
+                        JRBeanCollectionDataSource workOrderTravelerReportDataSource
+                                = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
+                        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource.cloneDataSource());
+                        if (jasperPrint != null) {
+                            reportList.add(jasperPrint);
+                        }
                     }
                 }
             } else {
                 parameters.put("serialNums", serialNums);
-                JRBeanCollectionDataSource workOrderTravelerReportDataSource
-                        = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
-                JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
-                if (jasperPrint != null) {
-                    reportList.add(jasperPrint);
+                if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
+                    JRBeanCollectionDataSource workOrderTravelerReportDataSource
+                            = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
+                    JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
+                    if (jasperPrint != null) {
+                        reportList.add(jasperPrint);
+                    }
                 }
             }
         }
@@ -1720,7 +1724,7 @@ public class WorkOrderService {
                     continue;
                 }
 
-                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() != null) {
+                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() == null) {
                     continue;
                 }
 

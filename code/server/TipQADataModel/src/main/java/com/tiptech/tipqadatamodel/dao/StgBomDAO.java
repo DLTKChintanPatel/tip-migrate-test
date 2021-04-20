@@ -487,4 +487,24 @@ public class StgBomDAO {
         }
         return snBomLowerExt;
     }
+
+    public boolean deleteObject(Object object) {
+        Transaction tx = null;
+        boolean success = true;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(object);
+            tx.commit();
+            success = true;
+        } catch (Exception e) {
+            tx.rollback();
+            success = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
 }

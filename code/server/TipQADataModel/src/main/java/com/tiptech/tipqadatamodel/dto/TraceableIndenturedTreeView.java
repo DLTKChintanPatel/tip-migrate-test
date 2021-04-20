@@ -1,4 +1,4 @@
-// LINT_TAG A68EDE412C0DD1FDA4EA795CD4F6AE7EB55A2E95AF92A70CC6DCEC169949C28C
+// LINT_TAG ED81DF818EB934C41DD9B2EF3254F0A708235A63EE04495471A939FB25E81036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,6 +150,7 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+    private String llWorkOrder;
 
     // From SN_LOWER_LEVEL_EXT
     private String container;
@@ -1143,5 +1144,12 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     public String toString() {
         return "TraceableIndenturedTreeView{" + "keyId=" + keyId + ", parentId=" + parentId + ", hasNc=" + hasNc + ", ulsn=" + ulsn + ", ulSerialNumber=" + ulSerialNumber + ", ulPartNumber=" + ulPartNumber + ", ulOperation=" + ulOperation + ", RStatus=" + RStatus + ", ulPartRev=" + ulPartRev + ", ulConfigMtsn=" + ulConfigMtsn + ", deviceApproved=" + deviceApproved + ", isConfigComplete=" + isConfigComplete + ", ulLotCode=" + ulLotCode + ", ulDateCode=" + ulDateCode + ", ulHeatCode=" + ulHeatCode + ", ulTraceCode=" + ulTraceCode + ", ulQuantity=" + ulQuantity + ", configEffDate=" + configEffDate + ", ulBomRev=" + ulBomRev + ", systemVersion=" + systemVersion + ", systemRevision=" + systemRevision + ", ulReceiverNumber=" + ulReceiverNumber + ", ulPartPlanner=" + ulPartPlanner + ", ulRev=" + ulRev + ", businessUnit=" + businessUnit + ", attachmentGrp=" + attachmentGrp + ", uidConfirmed=" + uidConfirmed + ", dateConfirmed=" + dateConfirmed + ", whoConfirmed=" + whoConfirmed + ", storedUid=" + storedUid + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + ", workOrder=" + workOrder + ", lineReplaceableUnit=" + lineReplaceableUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", drawingRev=" + drawingRev + ", drawingNumber=" + drawingNumber + ", customerReportable=" + customerReportable + ", partNumber=" + partNumber + ", serialNumber=" + serialNumber + ", partDesc=" + partDesc + ", partPlanner=" + partPlanner + ", partCriticality=" + partCriticality + ", externallyManaged=" + externallyManaged + ", snLowerLevelPk=" + snLowerLevelPk + ", llUlsn=" + llUlsn + ", llSerialNumber=" + llSerialNumber + ", llPartNumber=" + llPartNumber + ", llCustCode=" + llCustCode + ", llsn=" + llsn + ", llPartRevision=" + llPartRevision + ", risn=" + risn + ", llCustMtsn=" + llCustMtsn + ", llRefDesignator=" + llRefDesignator + ", llOrder=" + llOrder + ", lotCode=" + lotCode + ", dateCode=" + dateCode + ", receiverNumber=" + receiverNumber + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByDateCode=" + traceByDateCode + ", traceByReceiverNumber=" + traceByReceiverNumber + ", heatCode=" + heatCode + ", traceCode=" + traceCode + ", traceByHeatCode=" + traceByHeatCode + ", traceByTraceCode=" + traceByTraceCode + ", llQuantity=" + llQuantity + ", llQtyType=" + llQtyType + ", llComponentFindNumber=" + llComponentFindNumber + ", llComponentLnNumber=" + llComponentLnNumber + ", llComponentType=" + llComponentType + ", llMakeBuy=" + llMakeBuy + ", llEffectStartDate=" + llEffectStartDate + ", llEffectEndDate=" + llEffectEndDate + ", llComponentRelease=" + llComponentRelease + ", llComponentReleaseDate=" + llComponentReleaseDate + ", llComponentBomConfigId=" + llComponentBomConfigId + ", traceByUid=" + traceByUid + ", traceByWorkOrder=" + traceByWorkOrder + ", llDesignRevision=" + llDesignRevision + ", allowRevDifference=" + allowRevDifference + ", traceByShelfLife=" + traceByShelfLife + ", lifeCycleDuration=" + lifeCycleDuration + ", timeControlledItem=" + timeControlledItem + ", softwareRequired=" + softwareRequired + ", itemType=" + itemType + ", softwareType=" + softwareType + ", softwareCscName=" + softwareCscName + ", softwareVersion=" + softwareVersion + ", removedLlSerialNumber=" + removedLlSerialNumber + ", buildComment=" + buildComment + ", componentId=" + componentId + ", componentRev=" + componentRev + ", qaConfirmed=" + qaConfirmed + ", dateQaConfirmed=" + dateQaConfirmed + ", whoQaConfirmed=" + whoQaConfirmed + ", supplier=" + supplier + ", faiNumber=" + faiNumber + ", llPartPlanner=" + llPartPlanner + ", phantomNextAssembly=" + phantomNextAssembly + ", ecpNumber=" + ecpNumber + ", ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncStatus=" + ncStatus + '}';
     }
-    
+
+    public String getLlWorkOrder() {
+        return llWorkOrder;
+    }
+
+    public void setLlWorkOrder(String llWorkOrder) {
+        this.llWorkOrder = llWorkOrder;
+    }
 }
