@@ -1,4 +1,4 @@
-// LINT_TAG E38342A164E89E23D3BC6E8E6041D5A61154727E87FB94B98D50E125BACBA00D
+// LINT_TAG 816DFCD57F27B468034237CEB9C5CE21D2429DF358303C4394638385E899D389
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4486,7 +4486,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     // Non Serilized Completion
     completePartialModalOpen() {
-        if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
+        if ((this.enableCustomDataCapture || this.customDataCaptureInstView.length > 0 || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
             let noCompletableBatch = false;
             if (this.domain.batchList.length > 0) {
                 let completableBatches = this.domain.batchList.filter(x => {
@@ -5032,7 +5032,7 @@ class ShopFloorExecutionController extends ComponentController {
                             self.domain.currentOperationInfo.operation.serialValidate = data.data;
                         }
                         if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                            self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
+                            self.domain.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
                             this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
                             $("#incompOpGridContainer").dxDataGrid({
                                 "dataSource": {
@@ -9271,7 +9271,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (incompleteOperation && failedOpCodeList.length > 0) {
             // this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
-            this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
+            this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
             $("#incompOpGridContainer").dxDataGrid({
                 "dataSource": {
@@ -10261,6 +10261,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
+        list = list.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
         var eventGridRows = JSON.parse(eventAttribute);
         if (eventGridRows.length > 1 && list != null) {
             for (var i = 0; i < list.length; i++) {
@@ -13343,7 +13344,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completeAllOpenQtyValidation(completableQty) {
-        if ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
+        if ((this.enableCustomDataCapture || this.customDataCaptureInstView.length > 0 || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
             let openQty = 0;
             if (this.domain.batchList.length > 0) {
                 this.domain.batchList.forEach(batchRecord => {

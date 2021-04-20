@@ -1,4 +1,4 @@
-// LINT_TAG AAE6920318EC972D30A53BC50EA6689A87B0F3653C46139A9C3111B9ED143477
+// LINT_TAG C5CB590777BD3C87212F080D9052D9995EA51B5F04E414A2A6039CCA5ECC9644
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -152,7 +152,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.specificcriteriadomain.criteriaGridData && this.specificcriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
+            if ( this.specificcriteriadomain.criteriaGridData && this.specificcriteriadomain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.specificCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();

@@ -1,4 +1,4 @@
-// LINT_TAG 677B68A879ED19A2EF7D296DAFC58A2803EF782AB5E991B8ED599835ECBD5618
+// LINT_TAG 5C910622B35D9A1FBCD2A48A5ED46743D132A21FE3FF2A5D5FE8F6B6A5D200BF
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -21,6 +21,7 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
+        this.timeout = $timeout;
         this.loadData();
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
@@ -35,6 +36,8 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
             "store":    this.domain.riMaintainLocByInspectionGridData,
             "paginate": false
         });
+
+        this.domain.firstLoad = true;
     }
 
     loadData() {
@@ -56,54 +59,59 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
             "enabled":  false,
             "pageSize": 8
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);
-            let dataGrid = getGridInstance(self.riMaintainLocByInspectionListGridContainer);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
 
-            self.domain.originalGridData = self.mapSource.store()._array;
+            if (self.domain.riMaintainLocByInspectionGridData && self.domain.riMaintainLocByInspectionGridData.length > 0) {
+                if (self.domain.firstLoad) {
+                    self.domain.firstLoad = false;
+                    self.domain.originalGridData = self.mapSource.store()._array;
 
-            if (this.domain.riMaintainLocByInspectionGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                let lastSelectedRow = self.domain.currentSelectedRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
-                    e.component.selectRowsByIndexes(0);
-                    let rowData = e.component.getSelectedRowsData(0)[0];
-                    if (rowData) {
-                        this.domain.currentRecordIndex = 0;
-                        this.domain.originalSelectedRecord = rowData;
-                        this.domain.currentSelectedRecord = angular.copy(rowData);
-                        this.updateReadOnly();
+                    let keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && (self.domain.currentSelectedRecord == null || Object.keys(self.domain.currentSelectedRecord).length === 0) ) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.originalSelectedRecord = self.domain.originalGridData[0];
+                        self.domain.currentSelectedRecord = angular.copy(self.domain.originalGridData[0]);
+                    } else  {
+                        self.domain.currentRecordIndex = self.domain.originalGridData.findIndex(row => self.domain.currentSelectedRecord && row.risn == self.domain.currentSelectedRecord.risn);
                     }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+
+                    self.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                let self_ = this;
-                if (filter || sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.originalGridData = self.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
                             $log.info('My filtered datasource', items);
-                            self_.domain.originalGridData = items;
-                            if (!self_.domain.firstLoad) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                            } else {
-                                self_.domain.firstLoad = false;
-                            }
+                            self.domain.originalGridData = items;
+                            self.setRecordAfterSortOrFilterChanged();
                         });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             }
+
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -113,16 +121,22 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
                 } else {
                     this.domain.originalSelectedRecord = e.data;
                     this.domain.currentSelectedRecord = angular.copy(e.data);
-                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                    this.updateReadOnly();
+                    this.domain.currentRecordIndex = this.domain.originalGridData.findIndex(row => row.risn == e.data.risn);
+                    this.changeSelectedRow();
                 }
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
-                self.scrollToSelectedListRow(e.component, self.domain.originalGridData.indexOf(e.selectedRowsData[0]));
+                self.domain.originalSelectedRecord =  e.selectedRowsData[0];
+                self.domain.currentSelectedRecord = angular.copy(e.selectedRowsData[0]);
+                this.domain.currentRecordIndex = this.domain.originalGridData.findIndex(row => row.risn == e.selectedRowsData[0].risn);
+            } else {
+                self.clearGridSelection();
             }
+            superOnRowScroll(e);
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.riMaintainLocByInspectionListGridContainer, self.riMaintainLocByInspectionListGenericName);
@@ -136,6 +150,35 @@ class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionC
         let dataGrid = getGridInstance(this.riMaintainLocByInspectionListGridContainer);
         dataGrid.selectRows(this.domain.originalSelectedRecord, false);
         this.updateReadOnly();
+        this.timeout(()=> {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        }, 300);
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        this.domain.originalSelectedRecord = null;
+        let dataGrid = getGridInstance(this.riMaintainLocByInspectionListGridContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.originalGridData.findIndex(row => this.domain.currentSelectedRecord && row.risn == this.domain.currentSelectedRecord.risn);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.originalGridData.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.originalSelectedRecord =  this.domain.originalGridData[0];
+                this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridData[0]);
+            } else {
+                this.clearGridSelection();
+            }
+        }
+
+        this.changeSelectedRow();
     }
 }
 

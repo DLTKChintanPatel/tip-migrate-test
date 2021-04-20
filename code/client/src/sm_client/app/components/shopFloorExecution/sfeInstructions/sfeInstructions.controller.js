@@ -1,4 +1,4 @@
-// LINT_TAG 2AF1721CC9B3E59256FD78A715D250823FF3C6254721D3689CB158CD0604DE3F
+// LINT_TAG 9DF707F2A3CB95DD0CC2D0D3696E34D572F456B0428445E07C85AF32E2A0FB51
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -263,7 +263,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     buildCustomDataElements() {
         this.setSpecificInstructions();
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
-            || (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.status == 'C') || this.domain.sfeViewOnly;
+            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
                 element.embeddedHtml = true;
@@ -449,6 +449,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                         groupNames.push(record.groupName);
                                         groupsToShow.push(record);
                                     } else {
+                                        if (this.isNullOrUndefined(this.groupToRequiredAssetValMap[record.groupNo])) {
+                                            this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        }
                                         this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                     }
                                 });

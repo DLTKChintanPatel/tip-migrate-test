@@ -1,4 +1,4 @@
-// LINT_TAG D1875ECC863840C8EB425FE102BF377E039F75C0EB52A17B8B40AD5B4683A569
+// LINT_TAG 69F6D14CDA4A1BB6FFB7647B57F698B34B895F6070A163509190B03A71637736
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1406,6 +1406,9 @@ class SpecificCriteriaController extends ComponentController {
             record = this.domain.modifiedCritRecord;
         } else {
             record = this.domain.selectedListRow;
+        }
+        if (!record) {
+            return;
         }
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {

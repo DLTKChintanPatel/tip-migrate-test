@@ -1,4 +1,4 @@
-// LINT_TAG 6BEE48A4CA3ACA2130239C918503C1D2485D9072E658BE4FDF72142E1AD18315
+// LINT_TAG 4B31B0C4687A553FD785DDD5910BD3F2B12492A4FD87C669B0217232D07752A7
 'use strict';
 import $log from 'hlog';
 
@@ -29,8 +29,8 @@ class ReceivingInspectionDomain {
         // List Tab
         this.receivingInspectionListData = [];
         this.currentReceivingInspectionGridResults = [];
-        this.currentRIIndex = 0;
-        this.firstRILoad = false;
+        this.currentRIIndex = -1;
+        this.firstRILoad = true;
         this.currentSelectedRI = {};
 
         // Identification tab
@@ -42,18 +42,18 @@ class ReceivingInspectionDomain {
         this.customElementData = {};
         this.lookUpUIElementById = {};
         this.displayLabelID = {
-            "supplier":     'SUPPLIER',
-            "siteCode":     'SITE_CODE',
-            "manufacturer": 'MANUFACTURER',
-            "location":     'LOCATION_CODE',
-            "factoryCode":  'FACTORY_CODE',
-            "programCode":  'PROGRAM_CODE',
-            "wdsProject":   'PROJECT',
-            "contract":     'CONTRACT',
-            "poNumber":     'PO_NUMBER',
-            "partFamily":   'PART_FAMILY',
-            "partRevision": 'PART_REVISION',
-            "lotResult":    'INSPECTORS_REMARKS',
+            "supplier":           'SUPPLIER',
+            "siteCode":           'SITE_CODE',
+            "manufacturer":       'MANUFACTURER',
+            "location":           'LOCATION_CODE',
+            "factoryCode":        'FACTORY_CODE',
+            "programCode":        'PROGRAM_CODE',
+            "wdsProject":         'PROJECT',
+            "contract":           'CONTRACT',
+            "poNumber":           'PO_NUMBER',
+            "partFamily":         'PART_FAMILY',
+            "partRevision":       'PART_REVISION',
+            "lotResult":          'INSPECTORS_REMARKS',
             "acceptanceLocation": "ACCEPTANCE_LOCATION"
         };
         this.savedDataConfirmMsgs = [];
