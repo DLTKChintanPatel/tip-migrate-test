@@ -1,4 +1,4 @@
-// LINT_TAG DEA0CBE137580F3AF8A1D086F0579600F49A2056BA516F1C45C6F673E7991769
+// LINT_TAG 124DD00FBBC6F47BBA3FE1945E30FC1DEFB0E5D96CA32D147BC12DB3D6A7CD67
 /**
  * Base controller class
  */
@@ -2533,16 +2533,30 @@ class ComponentController {
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
     scrollToSelectedListRow(dataGrid, rowIndex) {
         if (rowIndex >= 0) {
+            dataGrid.beginUpdate();
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
+            dataGrid.pageIndex(pageIndex);
+            dataGrid.endUpdate();
         }
     }
 
     extractReportFileNameFromHeader(contentDispositionHeader) {
         return contentDispositionHeader.split("filename=")[1].slice(1, -1);
+    }
+
+    isNewFilterOrSortApplied(previousFilter, newFilter, previousSortOption, newSortOption) {
+        if (!previousFilter && !newFilter) { // why? because, lodash says null != undefined
+            newFilter = null;
+            previousFilter = null;
+        }
+        if (!previousSortOption && !newSortOption) { // why? because, lodash says null != undefined
+            newSortOption = null;
+            previousSortOption = null;
+        }
+        let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
+        let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
+        return isFilterChanged || isSortChanged;
     }
 }
 
