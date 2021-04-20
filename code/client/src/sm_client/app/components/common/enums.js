@@ -1,5 +1,5 @@
 
-// LINT_TAG D2AB5804C23A60DBBA542D4673BC439E1B3E45BDB808C4E36A948908EEF9D17C
+// LINT_TAG 182D9AB04C4343B66FCEFAB181E0BD09A4822452F52A42FF2FF40D1A943D6232
 'use strict';
 
 class Enums {
@@ -1517,6 +1517,9 @@ class Enums {
         //NC Disposition Code Grid
         this.NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer";
         this.NC_DISPOSITION_CODE_GRID_GENERIC_NAME = "ncDispositionCodeGridGenericName";
+
+        // RI Trace Select Grid
+        this.RI_TRACE_SELECT_GRID_CONTAINER = "riTraceSelectGridContainer";
     }
 }
 

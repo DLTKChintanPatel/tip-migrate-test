@@ -1,4 +1,4 @@
-// LINT_TAG 46720064DF1D1B221526C5F763E15B2E4F01296747313AD230199194515DB3D6
+// LINT_TAG E96D000C671D4AE0E95FAE9249880B2246F5A1DCAFCEE03550AA3AB7AA8F73E1
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -260,7 +260,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     buildCustomDataElements() {
         this.setSpecificInstructions();
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
-            || (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.status == 'C') || this.domain.sfeViewOnly;
+            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
                 element.embeddedHtml = true;

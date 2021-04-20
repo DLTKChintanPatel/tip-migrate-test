@@ -1,4 +1,4 @@
-// LINT_TAG 623A71D321D01B6F8AEB855204016AEC461D956BF1438ECA1691EEC57E03FF0E
+// LINT_TAG 3C016647CE2FB517519328420DFAAF82AB45DAA18164493ECC17B865F5B357F8
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1447,6 +1447,9 @@ class RiSpecificCriteriaController extends ComponentController {
             record = this.domain.modifiedCritRecord;
         } else {
             record = this.domain.selectedListRow;
+        }
+        if (!record) {
+            return;
         }
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {

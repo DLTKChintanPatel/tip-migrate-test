@@ -1,4 +1,4 @@
-// LINT_TAG 3DD6B2073D3D7EABB50210CE20A6D983E29123F123454D3C10722CE5F7C50264
+// LINT_TAG 1570F20A2CBF3C0A1DB36B326C8D88AD07CB14F0076FA23D457BF893EEB754D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -323,6 +323,8 @@ class TcListController extends TraceableConfigurationController {
                             "paginate": false
                         });
                     } else {
+                        this.domain.allSelectedListRows = [];
+                        this.domain.tcSelectedRow = null;
                         this.traceableConfigList = data.tcList;
                         this.domain.tcList = this.traceableConfigList;
                         this.mapSource = new DevExpress.data.DataSource({

@@ -1080,7 +1080,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{vm.domain.warningMessage}}
                 <label><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
                 <div class="row">
                     <div class="col-sm-12">
@@ -3103,3 +3103,4 @@
 </div>
 
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>
+<tipritraceselect lang="vm.vari[0]" pagescope="vm"></tipritraceselect> <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->

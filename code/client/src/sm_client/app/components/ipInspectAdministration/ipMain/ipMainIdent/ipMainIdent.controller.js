@@ -1,4 +1,4 @@
-// LINT_TAG EEE09F6D340B62A175FCD93D00D7E597CFB7A0C7BB0A744ED60A3460286EED44
+// LINT_TAG 486D6CA68CA2BA6610EBC96B405B170E7A037649C4F0F99BB6A733EA825240EC
 'use strict';
 
 import $log from 'hlog';
@@ -125,8 +125,10 @@ class IpMainIdentController extends IpMainController {
         this.domain.inspectDetails.ipRec.ipTypes = [];
         this.domain.inspectDetails.userAcceptedWarnings = [];
         this.domain.ipTypes.forEach(type => {
-            this.domain.inspectDetails.ipRec.ipTypes.push({ "id":   type.typeCode,
-                "name": type.typeCode + ' - ' + type.typeDesc });
+            this.domain.inspectDetails.ipRec.ipTypes.push({
+                "id":   type.typeCode,
+                "name": this.isNullOrEmptyString(type.typeDesc) ? type.typeCode : (type.typeCode + ' - ' + type.typeDesc)
+            });
         });
         this.domain.inspectDetails.ipRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
         if (this.userData.businessUnitObj.ipTypeCodeDefault) {
