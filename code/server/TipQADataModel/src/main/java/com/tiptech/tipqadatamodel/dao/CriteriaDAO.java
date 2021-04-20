@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -1383,7 +1384,8 @@ public class CriteriaDAO extends BaseDAO{
         
         return result;
     }
-    
+
+
     //insert/updateRelation any opCodeToComCriteria. if rStatus is "I", sets to "A" and continues
     //save op to common criteria relation, save to op_to_crit_ext in same transaction by grabbing new ip_operation_to_crit_pk        
     public boolean createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request, List<String> businessUnitList) throws Exception{
@@ -2549,6 +2551,54 @@ public class CriteriaDAO extends BaseDAO{
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).distinct(true);
         List<IpProcessToCrit> response = session.createQuery(criteria).getResultList();
         return response.get(0);
+    }
+
+    public RiClauseToCrit getRiCritRelRecByquest(RiClauseToCrit requestData)
+    {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiClauseToCrit> criteria = builder.createQuery(RiClauseToCrit.class);
+        Root<RiClauseToCrit> root = criteria.from(RiClauseToCrit.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
+        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+            predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
+        }
+        if(!StringHelper.isNullorEmpty(requestData.getClauseCode())){
+            predicates.add(builder.equal(root.get("clauseCode"), requestData.getClauseCode()));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiClauseToCrit> critList = session.createQuery(criteria).getResultList();
+
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+
+    public RiCommToCrit getRiCommToCritByquest(RiCommToCrit requestData)
+    {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCommToCrit> criteria = builder.createQuery(RiCommToCrit.class);
+        Root<RiCommToCrit> root = criteria.from(RiCommToCrit.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
+        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+            predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
+        }
+        if(!StringHelper.isNullorEmpty(requestData.getCommRefNum())){
+            predicates.add(builder.equal(root.get("commRefNum"), requestData.getCommRefNum()));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiCommToCrit> critList = session.createQuery(criteria).getResultList();
+
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
     }
 
 }
