@@ -10328,4 +10328,9 @@ CUSTOM_DATA_NOT_SAVED_FOR_SITE_CODE_MANAGED_SUPPLIER_WITH_MISSING_SITE_CODE = Cu
 TASK_HEADER = Task Header
 RECORD_ALREADY_UPDATED = The record you are attempting to process is not the latest revision. Please re-query and process.
 ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL=Allow Released Document to be Viewed by all Portal Users
-
+PLEASE_SELECT_A_TRACEABLE_ELEMENT_TRANSACTION_RECORD = Please Select a Traceable Element Transaction Record
+TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING = The Traceability Associated to the Receiver Number entered does not match the existing Traceable Elements recorded.
+PLEASE_SELECT_A_ROW_BEFORE_CONTINUING = Please select a row before continuing
+TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN = The Traceability Associated to the Receiver Number entered does not match the existing Traceable Elements recorded.  Continuing will update Traceability to match the Receiver. Do you wish to continue?
+RECEIVER_IS_NOT_TRACEABLE = The Receiver Number entered is not Traceable. Continuing will add Receiver Number and leave existing Traceability. Do you wish to continue?
+RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST = A Receiver Number cannot be entered at this time as no Picklist record exists
