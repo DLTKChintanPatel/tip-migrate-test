@@ -1,4 +1,4 @@
-// LINT_TAG 294908DE808262E676E0CC054A4F90A6DF4D8100BB42054011E907D55427F8AF
+// LINT_TAG 8F6454D8009E5419CE18674D4C62661FEE1FF8153EF0950755904215C7B7A3C8
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -24,6 +24,7 @@ class SfeListController extends ShopFloorExecutionController {
         //     this.qyeryButton = false;
         // }
         this.domain.tab = 'OP';
+        this.$scope = $scope;
 
         var self = this;
 
@@ -57,7 +58,9 @@ class SfeListController extends ShopFloorExecutionController {
         //this.loadOperationsList();
         this.hideSideBar();
         this.domain.fullScreenDisable = true;
-
+        if (!$state.previousState.name.includes('sfeoperations') && !$state.previousState.name.includes('sfeinstructions')) {
+            this.$scope.$emit('CHECK_OP_VALIDATION');
+        }
         super.activate();
     }
 

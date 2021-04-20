@@ -1,4 +1,4 @@
-// LINT_TAG 46720064DF1D1B221526C5F763E15B2E4F01296747313AD230199194515DB3D6
+// LINT_TAG 2AF1721CC9B3E59256FD78A715D250823FF3C6254721D3689CB158CD0604DE3F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -112,6 +112,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         }
         this.showSideBar();
+        if (!this.$state.previousState.name.includes('sfeoperations') && !this.$state.previousState.name.includes('sfeinstructions')) {
+            this.$scope.$emit('CHECK_OP_VALIDATION');
+        }
         super.activate();
     }
 
