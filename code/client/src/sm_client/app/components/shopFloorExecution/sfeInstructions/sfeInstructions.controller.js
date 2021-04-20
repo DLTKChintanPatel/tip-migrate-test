@@ -1,4 +1,4 @@
-// LINT_TAG E96D000C671D4AE0E95FAE9249880B2246F5A1DCAFCEE03550AA3AB7AA8F73E1
+// LINT_TAG 9DF707F2A3CB95DD0CC2D0D3696E34D572F456B0428445E07C85AF32E2A0FB51
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -446,6 +446,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                         groupNames.push(record.groupName);
                                         groupsToShow.push(record);
                                     } else {
+                                        if (this.isNullOrUndefined(this.groupToRequiredAssetValMap[record.groupNo])) {
+                                            this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        }
                                         this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                     }
                                 });
