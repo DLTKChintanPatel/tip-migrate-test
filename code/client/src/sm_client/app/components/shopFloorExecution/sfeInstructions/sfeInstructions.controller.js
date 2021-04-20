@@ -112,6 +112,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         }
         this.showSideBar();
+        if (!this.$state.previousState.name.includes('sfeoperations') && !this.$state.previousState.name.includes('sfeinstructions')) {
+            this.$scope.$emit('CHECK_OP_VALIDATION');
+        }
         super.activate();
     }
 

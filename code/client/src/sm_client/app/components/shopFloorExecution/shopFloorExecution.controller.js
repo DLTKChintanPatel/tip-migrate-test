@@ -205,6 +205,10 @@ class ShopFloorExecutionController extends ComponentController {
             self.startOperationIfNotStarted();
         });
 
+        $scope.$on('CHECK_OP_VALIDATION', function () {
+            self.checkNavigationSkillLevel();
+        });
+
         $scope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS', function () {
             self.startOperationIfNotStarted();
         });
@@ -1779,7 +1783,9 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.isOperationEditable = false;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
                     self.domain.userHasSkill = false;
-                    self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                    if (!self.$state.current.name.includes('sfelist')) {
+                        self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                    }
                     self.disableSubMenu(self);
                     if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
                         self1.scope.$broadcast('OPERATION_CHANGED');
@@ -1793,6 +1799,13 @@ class ShopFloorExecutionController extends ComponentController {
             // self.scope.$broadcast( 'OPERATION_CHANGED' );
             // $log.info( "setCurrentOperation exit" );
         });
+    }
+
+    //Put in place to check skill level when user navigates to instruction tab or operation tab instead of warning them when they are still on the list tab.
+    checkNavigationSkillLevel() {
+        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.userHasSkill != null && !this.domain.userHasSkill) {
+            this.performValidationForSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord, this);
+        }
     }
 
     //Memo text from G_MEMO_TEXT
