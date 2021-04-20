@@ -2577,4 +2577,28 @@ public class CriteriaDAO extends BaseDAO{
         return null;
     }
 
+    public RiCommToCrit getRiCommToCritByquest(RiCommToCrit requestData)
+    {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCommToCrit> criteria = builder.createQuery(RiCommToCrit.class);
+        Root<RiCommToCrit> root = criteria.from(RiCommToCrit.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
+        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+            predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
+        }
+        if(!StringHelper.isNullorEmpty(requestData.getCommRefNum())){
+            predicates.add(builder.equal(root.get("commRefNum"), requestData.getCommRefNum()));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiCommToCrit> critList = session.createQuery(criteria).getResultList();
+
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+
 }
