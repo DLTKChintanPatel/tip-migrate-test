@@ -1,4 +1,4 @@
-// LINT_TAG CA2220E539B849FC1CA365733DF1702013D7F3C6A918207AA6311DD4BC2788C
+// LINT_TAG D76C3CAD64D4B36DC6155602D2EB8190E2BCD74619881DBD885D4F8CB98B6B75
 /**
  * Base controller class
  */
@@ -2535,9 +2535,7 @@ class ComponentController {
         if (rowIndex >= 0) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
+            dataGrid.pageIndex(pageIndex);
         }
     }
 
