@@ -1,4 +1,4 @@
-// LINT_TAG 3F12B7CCFDBCECDC12C8BA12008358FE3085AC2BC31F7BB11C6A208BE1DCFA92
+// LINT_TAG 69F9B624F57BBB1F14A0A17308F2AEA8D7610E9B7FCB757A7218F06D6EBC892B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -155,7 +155,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "image": [],
                 "link":  [],
                 "air":   []
-            }
+            },
+            'disableDragAndDrop': true
         };
         return config;
     }
@@ -310,6 +311,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.recordChanged = "F";
             this.timeout( function () {
                 $('.note-editable').attr('contenteditable', true);
+                $('.note-editable').on('drop', (event) => {
+                    event.preventDefault();
+                });
                 $('#summernote').summernote('enable');
             }, 500 );
         }
@@ -415,6 +419,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.enableSummerNoteFullScreenButton();
             } else {
                 $('.note-editable').attr('contenteditable', true);
+                $('.note-editable').on('drop', (event) => {
+                    event.preventDefault();
+                });
                 $('#summernote').summernote('enable');
             }
             this.domain.isDataModified = false;
@@ -749,6 +756,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     this.enableSummerNoteFullScreenButton();
                 } else {
                     $('.note-editable').attr('contenteditable', true);
+                    $('.note-editable').on('drop', (event) => {
+                        event.preventDefault();
+                    });
                     $('#summernote').summernote('enable');
                 }
                 this.domain.isDataModified = false;
