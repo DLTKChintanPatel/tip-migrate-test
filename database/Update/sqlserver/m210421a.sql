@@ -6,8 +6,7 @@
    versions: 10.0.0.16
       issue: TWJ-4675
        desc: Add column G_OPERATION_HIST_PK to G_WORK_ORDER_OPERATION_STEPS,
-             Add column G_OPERATION_HIST_PK to G_ROUTE_OPERATION_STEPS,
-             Add column G_OPERATION_HIST_PK to G_OPERATION_TO_SKILL
+             Add column G_OPERATION_HIST_PK to G_ROUTE_OPERATION_STEPS
 */
 
 DECLARE @filename varchar(10)
