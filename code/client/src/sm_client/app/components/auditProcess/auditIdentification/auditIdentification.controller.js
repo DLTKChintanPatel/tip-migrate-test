@@ -794,7 +794,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "STANDARD_AUDIT_OBJECTIVE"
+                "helpdoc_key":             "Standard_Audit_Objective"
             },
             {
                 "id":                      3,

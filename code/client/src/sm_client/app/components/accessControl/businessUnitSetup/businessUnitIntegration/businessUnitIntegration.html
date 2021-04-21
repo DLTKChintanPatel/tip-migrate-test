@@ -29,7 +29,7 @@
                             </div>
                             <div class="col-md-1 col-sm-1 col-xs-2">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.inclNullProjects" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LOGIN_ID_ACCESS_TO_NULL_PROJ, 'ALLOW_LOGIN_ID_ACCESS_TO_NULL_PROJ', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:2')"  >                                
+                                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LOGIN_ID_ACCESS_TO_NULL_PROJ, 'Allow_Login_Id_Access_To_Null_Proj', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:2')"  >                                
                             </div>
                         </div>
                     </fieldset>
@@ -130,7 +130,7 @@
                                     <div class="col-md-12">
                                         <div class="pull-right">
                                             <label>{{vm.vari[0].GENERATE_DATEBASE_RECORD}}</label>
-                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="D" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_DATABASE_RECORD, 'Generate_Database_Record', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:12')"/>
+                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="D" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_DATEBASE_RECORD, 'Generate_Database_Record', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:12')"/>
                                         </div>
                                     </div>
                                 </div>
@@ -247,7 +247,7 @@
                         <label style="float:right"> {{vm.vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT }} </label>
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4" ng-if="vm.domain.currentBuRecord.activateExcessiveDelidding == 'T'"
-                    ng-focus="vm.helpModalLisng-focus(vm.vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:23')" >
+                    ng-focus="vm.helpModalLisng-focus(vm.vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:23')" >
                         <select class="form-control" ng-model="vm.domain.currentBuRecord.dfltItemMasterDelidLimit" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
                             <option ng-repeat="select in vm.limitArray" value="{{select}}">{{select}}</option>
                         </select> 
@@ -332,7 +332,7 @@
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-1">
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified();vm.showWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSnSpecialChars" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS, 'ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:31')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBER, 'ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:31')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateSnSpecialChars == 'T'">
