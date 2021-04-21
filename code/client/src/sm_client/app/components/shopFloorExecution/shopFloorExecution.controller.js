@@ -1,4 +1,4 @@
-// LINT_TAG 4322CAFC0F23206D895C6E5B8AC53A1C7663FD15D269B9527B50C405BAFB60BE
+// LINT_TAG 9DC4320C906792CEA547E21C30F3DB867CE4AF6A8FBEE459807817FAD6F3BF8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9297,51 +9297,24 @@ class ShopFloorExecutionController extends ComponentController {
         return travelerReportGridConfig;
     }
 
-    processTravelerReport() {
-        // if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
-        //     let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
-        //     this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-        //         angular.element('#travelerReportModal').modal('hide');
-        //     });
-        //     return;
-        // }
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
-    }
-
     cancelTravelerReport() {
         angular.element('#travelerReportModal').modal('hide');
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "workOrderTravelerReport";
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+    processTravelerReport () {
+        var params = this.prepParamsForReport();
+        this.dataService.downloadTravellerReport(params).then(result => {
+            let contentDispositionHeader = result.headers('Content-Disposition');
+            let fileName = this.extractReportFileNameFromHeader(contentDispositionHeader);
+            let file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#travelerReportModal').modal('hide');
+        });
     }
 
     prepParamsForReport () {
