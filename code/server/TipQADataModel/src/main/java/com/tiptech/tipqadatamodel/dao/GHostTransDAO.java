@@ -1,4 +1,4 @@
-// LINT_TAG 9109C8D773B32B4C1C08A2EEB26C7A99C245E9EB1A54C15794C17473AA5CF57E
+// LINT_TAG 9F25812B362B2B4B08B8E35B875D9EB08FF1D88E86E9A3016EAF883598D05AA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -79,12 +79,12 @@ public class GHostTransDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<GHostTrans> getGHostTransListForManufacturingOutbound(String businessUnit, String hostOrganization) {
+    public List<GHostTrans> getGHostTransListForManufacturingOutbound(String businessUnit, String hostOrganization, List<String> moduleCodeList) {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT * \n");
         sql.append("FROM G_HOST_TRANS \n");
         sql.append("WHERE \n");
-        sql.append("    MODULE_CODE = 'TCM' \n");
+        sql.append("    MODULE_CODE in :moduleCodeList \n");
         sql.append("    AND OP_CONTROL_MANUFACTURING = 'T' \n");
         sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND TRANSTAT = 'R' \n");
@@ -94,6 +94,7 @@ public class GHostTransDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString(), GHostTrans.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("hostOrganization", Arrays.asList(hostOrganization.split(";")));
+        query.setParameterList("moduleCodeList", moduleCodeList);
         List<GHostTrans> response = query.list();
         for(GHostTrans status: response) {
             session.detach(status);
