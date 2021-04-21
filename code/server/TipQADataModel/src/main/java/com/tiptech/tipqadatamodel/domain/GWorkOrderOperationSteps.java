@@ -1,4 +1,4 @@
-// LINT_TAG 1D758BD9EF639EAB0148F376B40581B0EF5A9E8086DD8D9F4810AE8253A02532
+// LINT_TAG 3CA0189C6690A2B30D8D1BDD7073207A7B46FCBF454DDCF5EE1AAD08E74ADD63
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -57,15 +57,6 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private String planApprovalStatus;
     private long changeEventNum;
     private Long alternateGrp;
-    private String commonOperation;
-
-    public String getCommonOperation() {
-        return commonOperation;
-    }
-
-    public void setCommonOperation(String commonOperation) {
-        this.commonOperation = commonOperation;
-    }
 
     public GWorkOrderOperationSteps() {
     }
