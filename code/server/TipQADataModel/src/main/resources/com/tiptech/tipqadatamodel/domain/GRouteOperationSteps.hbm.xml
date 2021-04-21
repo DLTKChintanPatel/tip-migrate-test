@@ -148,11 +148,6 @@
         <comment>Detect alternate BOM items associated to an Alternate Operation</comment>
       </column>
     </property>
-    <property name="commonOperation" type="string">
-      <column length="1" name="COMMON_OPERATION" default="F">
-        <comment>Detect alternate BOM items associated to an Alternate Operation</comment>
-      </column>
-    </property>
   </class>
 
   <database-object>

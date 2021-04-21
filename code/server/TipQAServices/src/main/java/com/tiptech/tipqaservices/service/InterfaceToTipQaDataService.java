@@ -6545,7 +6545,7 @@ public class InterfaceToTipQaDataService {
         if(!isNullorEmpty(dfltKeyValue)) {
             defaultReceiverData.put("dfltKeyValue", dfltKeyValue);
         }
-        if(itemMaster != null && "T".equals(riSetup.getUseItemMasterPartGroup())) {
+        if(itemMaster != null) {
             defaultReceiverData.put("partGroup", itemMaster.getPartGroup());
         }
 

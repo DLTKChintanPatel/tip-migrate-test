@@ -1,4 +1,4 @@
-// LINT_TAG 46B91506B6D591559F5A76FCFBCB5D5D3AE5627748F4D33374A7C644DDD9DBEC
+// LINT_TAG B0C29CA0437A15A67941887C8C8BF7A943757158308D458912043F24057F19B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -467,8 +467,13 @@ public class CustomDataCaptureService {
         return typeField;
     }
     
-    private void updateQueryBuilder(Session session, long elementPk, String module, String screenName) throws Throwable {
-        GUiElements elem = customElementDao.getUiElementByPk(session, elementPk);
+    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev) throws Throwable {
+        GUiElements elem;
+        if(maxRev != null) {
+            elem = customElementDao.getGUiElementOfSpecificRevision(elementID, maxRev);
+        } else {
+            elem = customElementDao.getUiElementByElementId(elementID);
+        }
         
         LOGGER.debug("The element retrieved for the session is : "+ elem);
         
@@ -683,7 +688,7 @@ public class CustomDataCaptureService {
                     
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
-                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName());
+                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev);
                     }
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
