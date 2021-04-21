@@ -1,4 +1,4 @@
-// LINT_TAG 1BCE57C8389D1C33AD9FD27E0D213578C3F987E87290B827B40AF176003F60F5
+// LINT_TAG E3D7249A3D5823BA0339BA374E2285DC7C7F6C94F11E48C45478D3AB4D16C36B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -302,9 +302,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 + "    <REJ_QTY>%QTY_SCRAP%</REJ_QTY>"
                 + "    <REJ_RSN_CD>%REASON_CD_SCRAP%</REJ_RSN_CD>"
                 + "    <S_MO_REJ_DISPN_CD>S</S_MO_REJ_DISPN_CD>"
-                + "    <PCMSFR_MAINHDR tranType=\"UPDATE\">"
-                + "        <EMPL_ID>%PERSONNEL_ID%</EMPL_ID>"
-                + "    </PCMSFR_MAINHDR>"
+                + "    <COMPLETION_DT>%DATE_COMPLETED%</COMPLETION_DT>"
+                + "    <COMPLTD_QTY>%COMPL_QTY_VAL%</COMPLTD_QTY>"
+                + "    <INSP_EMPL_ID>%PERSONNEL_ID%</INSP_EMPL_ID>"
                 + "</PCMSFR_MOROUTLNINSP_HDR>"
                 + "</tipqapcminsp>";
 
@@ -321,6 +321,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
         Date currentDate = dateUtils.getCurrentDBDate();
         String inspDate = sdf.format(currentDate);
+        String dateCompleted = sdf.format(operationInsp.getDateCompleted());
 
         xml = xml.replaceAll("%QA_ORDER_NUMBER%", qaOrderNumber);
         xml = xml.replaceAll("%OPERATION_CODE%", operationCode);
@@ -329,6 +330,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replaceAll("%STEP_ORDER_SUB%", subStepOrder == null ? "0" : String.valueOf(subStepOrder));
         xml = xml.replaceAll("%ORIG_LOT_QTY%", origLotQty == null ? "0" : String.valueOf(origLotQty));
         xml = xml.replaceAll("%QTY_ACCEPTED%", qtyAccepted.compareTo(BigDecimal.valueOf(0)) > 0 ? String.valueOf(qtyAccepted) : "0");
+        xml = xml.replaceAll("%DATE_COMPLETED%", dateCompleted);
+        xml = xml.replaceAll("%COMPL_QTY_VAL%", qtyAccepted.compareTo(BigDecimal.valueOf(0)) > 0 ? String.valueOf(qtyAccepted) : "0");
         xml = xml.replaceAll("%PERSONNEL_ID%", personnelId == null ? "" : personnelId);
 
         if (qtyScrap.compareTo(BigDecimal.valueOf(0)) > 0) {
