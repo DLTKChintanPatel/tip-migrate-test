@@ -1,4 +1,4 @@
-// LINT_TAG 3F7953E7EAFA4F283353D24F4F2909DEFC1D873AB76137AEDBE6F457919D21B1
+// LINT_TAG B025588F131AA4568458DD2974D0DD2357ED1BB7642FBC2E09295D54793BCC30
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -140,6 +140,18 @@ class ReceivingInspectionCriteriaService {
         return count;
     }
 
+    shouldShowPassFailQty(options, domain, thisScope) {
+        let self = this;
+        let showPassFailQty = true;
+        if (options.data && options.data.sampleSize > 1
+            && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == options.data.sampleSize
+            && ((options.data.measurementType == 'A' && thisScope.isNullOrEmptyString(options.data.attribute))
+                || (options.data.measurementType == 'V' && thisScope.isNullOrEmptyString(options.data.measure)))) {
+            showPassFailQty = false;
+        }
+        return showPassFailQty;
+    }
+
     getListGridColumns(lang, riSetup, riRecord, domain, allowEdit, thisScope) {
         let self = this;
         let columns = [ {
@@ -228,7 +240,11 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'passQty',
             "caption":      lang.PASS_QUANTITY,
             "cellTemplate": function ( container, options ) {
-                container[0].innerText = options.data.passQty;
+                if (self.shouldShowPassFailQty(options, domain, thisScope)) {
+                    container[0].innerText = options.data.passQty;
+                } else {
+                    container[0].innerText = '';
+                }
                 // if ( options.data.passQty > 0 ) {
                 //     container.css( 'background-color', '#01FF33' );
                 // }
@@ -244,7 +260,11 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'failQty',
             "caption":      lang.FAIL_QUANTITY,
             "cellTemplate": function ( container, options ) {
-                container[0].innerText = options.data.failQty;
+                if (self.shouldShowPassFailQty(options, domain, thisScope)) {
+                    container[0].innerText = options.data.failQty;
+                } else {
+                    container[0].innerText = '';
+                }
                 // if ( options.data.failQty > 0 ) {
                 //     container.css( 'background-color', 'red' );
                 // }

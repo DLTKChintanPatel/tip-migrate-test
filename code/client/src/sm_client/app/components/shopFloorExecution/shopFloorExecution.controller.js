@@ -1,4 +1,4 @@
-// LINT_TAG 816DFCD57F27B468034237CEB9C5CE21D2429DF358303C4394638385E899D389
+// LINT_TAG 4322CAFC0F23206D895C6E5B8AC53A1C7663FD15D269B9527B50C405BAFB60BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7006,6 +7006,7 @@ class ShopFloorExecutionController extends ComponentController {
                             });
                             return;
                         }
+                        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                         let promise2 = this.getBatchInfo(groupManagementInfo);
                         if (!this.preventReload) {
                             let promise1;
@@ -7023,7 +7024,6 @@ class ShopFloorExecutionController extends ComponentController {
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
-                        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                         this.materialExpirSupOverrides = [];
                         // possible new batch recrods send batch update.
                         if (this.objectIsEmpty(groupManagementInfo)) {
@@ -8463,11 +8463,15 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
-                        }
-                        if (options.data.traceByInventoryItemNumber === 'T') {
-                            container.addClass('tip-required-traceability-blue-background');
+                        if (self.isTraceabilityReadOnly(options.data)) {
+                            container.addClass('readonly');
+                        } else {
+                            if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
+                                container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
+                            }
+                            if (options.data.traceByInventoryItemNumber === 'T') {
+                                container.addClass('tip-required-traceability-blue-background');
+                            }
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -8488,141 +8492,6 @@ class ShopFloorExecutionController extends ComponentController {
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openItemNumberFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
-                        }
-                    };
-                // } else if (col.dataField == 'receiverNumber') {
-                //     col.cellTemplate = (container, options) => {
-                //         if (options.data.receiverNumber) {
-                //             container.append(`${options.data.receiverNumber} `);
-                //         } else {
-                //             container.append(`${""} `);
-                //         }
-                //         if (self.gridCanEdit) {
-                //             let template = "";
-                //             template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openReceiverFindModalFromGrid(${options.rowIndex})">`;
-                //             template += `</i>`;
-                //             container.append(self.$compile(template)(self.scope));
-                //         }
-                //     };
-                //     col.editCellTemplate = (cellElement, options) => {
-                //         $('<div>')
-                //             .appendTo(cellElement)
-                //             .dxTextBox({
-                //                 "value":          options.data.receiverNumber,
-                //                 "onValueChanged": (e) => {
-                //                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                //                     self.currentLowerRecord.receiverNumber = (e.value ? e.value : '');
-                //                     self.evaluateReceiver();
-                //                 },
-                //                 "inputAttr": {
-                //                     'style': "text-transform: uppercase"
-                //                 }
-                //             });
-                //         if (self.gridCanEdit) {
-                //             let template = "";
-                //             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                //                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openReceiverFindModalFromGrid(${options.rowIndex})">`;
-                //             template += `</i>`;
-                //             cellElement.append(self.$compile(template)(self.scope));
-                //         }
-                //     };
-                } else if (col.dataField == 'llSerialNumber') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.llSerialNumber ? options.data.llSerialNumber : '');
-                        // container.append('</span>');
-                        if (self.isLlSerialNumberReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                        //  else if (options.data.traceBySerialNumber != 'F') {
-                        //     container.addClass('tip-required-traceability-blue-background');
-                        // }
-                    };
-                } else if (col.dataField == 'lotCode') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.lotCode ? options.data.lotCode : '');
-                        // container.append('</span>');
-                        if (self.isLotCodeReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                        //  else if (options.data.traceByLotCode != 'F') {
-                        //     container.addClass('tip-required-traceability-blue-background');
-                        // }
-                    };
-                } else if (col.dataField == 'heatCode') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.heatCode ? options.data.heatCode : '');
-                        // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                        //  else if (options.data.traceByHeatCode != 'F') {
-                        //     container.addClass('tip-required-traceability-blue-background');
-                        // }
-                    };
-                } else if (col.dataField == 'dateCode') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.dateCode ? options.data.dateCode : '');
-                        // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                        //  else if (options.data.traceByDateCode != 'F') {
-                        //     container.addClass('tip-required-traceability-blue-background');
-                        // }
-                    };
-                } else if (col.dataField == 'traceCode') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.traceCode ? options.data.traceCode : '');
-                        // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                        //  else if (options.data.traceByTraceCode != 'F') {
-                        //     container.addClass('tip-required-traceability-blue-background');
-                        // }
-                    };
-                } else if (col.dataField == 'inventoryItemNumber') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.inventoryItemNumber ? options.data.inventoryItemNumber : '');
-                        // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                        //  else if (options.data.traceByInventoryItemNumber != 'F') {
-                        //     container.addClass('tip-required-traceability-blue-background');
-                        // }
-                    };
-                } else if (col.dataField == 'container') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.container ? options.data.container : '');
-                        // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                    };
-                } else if (col.dataField == 'shelfLifeExpiration') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.shelfLifeExpiration ? options.data.shelfLifeExpiration : '');
-                        // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        }
-                    };
-                } else if (col.dataField == 'shelfLifeWipExpiration') {
-                    col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.shelfLifeWipExpiration ? options.data.shelfLifeWipExpiration : '');
-                        // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
                         }
                     };
                 }
@@ -8814,13 +8683,13 @@ class ShopFloorExecutionController extends ComponentController {
         //     e.component.refresh();
         // };
 
-        gridConfig.onCellPrepared = (options) => {
-            if (options.row && options.row.data && options.column.dataField == 'shelfLifeExpiration') {
-                if (options.row.data.traceByShelfLife == 'T') {
-                    options.cellElement.addClass('tip-required-traceability-blue-background');
-                }
-            }
-        };
+        // gridConfig.onCellPrepared = (options) => {
+        //     if (options.row && options.row.data && options.column.dataField == 'shelfLifeExpiration') {
+        //         if (options.row.data.traceByShelfLife == 'T') {
+        //             options.cellElement.addClass('tip-required-traceability-blue-background');
+        //         }
+        //     }
+        // };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
