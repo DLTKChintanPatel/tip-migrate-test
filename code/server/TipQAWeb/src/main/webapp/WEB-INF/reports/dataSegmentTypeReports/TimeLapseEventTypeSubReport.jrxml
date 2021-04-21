@@ -16,6 +16,13 @@
 	<field name="timeLapseEventLabel" class="java.lang.String"/>
 	<field name="subStepOrder" class="java.lang.String"/>
 	<field name="showFrameBool" class="java.lang.Boolean"/>
+	<field name="collectOperationCode" class="java.lang.String"/>
+	<field name="collectStepOrder" class="java.lang.String"/>
+	<field name="collectSubStepOrder" class="java.lang.String"/>
+	<field name="collectSegmentName" class="java.lang.String"/>
+	<field name="completionDate" class="java.lang.String"/>
+	<field name="batchNumber" class="java.lang.String"/>
+	<field name="endTime" class="java.lang.String"/>
 	<pageHeader>
 		<band height="107" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -156,41 +163,41 @@
 			</textField>
 			<frame>
 				<reportElement stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="17" width="748" height="55" isRemoveLineWhenBlank="true" uuid="0a847a50-85b1-443e-b699-12fe43409d09">
-					<printWhenExpression><![CDATA[$F{timeLapseEventLabel} == null]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{showFrameBool}]]></printWhenExpression>
 				</reportElement>
 				<textField>
 					<reportElement mode="Opaque" x="1" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="4a14714b-c433-4530-b5bb-8146e99e8ad1">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{collectOperationCode}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement mode="Opaque" x="120" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="3f7261a5-3764-4a06-bb4a-4c8e6dda594a">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{collectStepOrder}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement mode="Opaque" x="239" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="bbe24df7-ce3f-43d2-b843-905a9467b197">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{collectSubStepOrder}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement mode="Opaque" x="360" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="c2d0db30-6233-410c-9e1a-23dea67fe368">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{collectSegmentName}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement mode="Opaque" x="491" y="15" width="120" height="15" backcolor="#B3B1B1" uuid="b659573b-e962-4051-bcc5-f68146937c78"/>
-					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{completionDate}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement mode="Opaque" x="119" y="36" width="100" height="15" backcolor="#B8B6B6" uuid="1b5341f8-de22-4c59-a9ef-6efd9e00a3c7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{endTime}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement x="0" y="0" width="100" height="15" uuid="c4b30c34-a298-4255-9d18-cdb06de72f8e"/>
@@ -228,7 +235,7 @@
 					<reportElement mode="Opaque" x="640" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="b33342c4-060a-4c7e-8682-06f327b79b53">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{batchNumber}]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

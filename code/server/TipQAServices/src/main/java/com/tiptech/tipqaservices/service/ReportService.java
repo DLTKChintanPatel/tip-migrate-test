@@ -1,4 +1,4 @@
-// LINT_TAG FE0A63AF576E0F72E3A04A28C47937897650FDE2301D483AAC41308259B30FBA
+// LINT_TAG AD2F74CF4493BC03869318EC36D22DDC9DB86BC4150D2D1CA6A16673AEC4DFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,9 @@ import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CheckboxAndSectionHeaderTypeDTO;
@@ -50,10 +53,14 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GanttChartDataDTO;
 import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -152,7 +159,10 @@ public class ReportService {
 
     @Autowired
     DateUtils dateUtils;
-    
+
+    @Autowired
+    CustomDataCaptureService customDataCaptureService;
+
     /**
      * Convert only one report to pdf stream
      */
@@ -994,7 +1004,8 @@ public class ReportService {
         List<GanttChartDataDTO> parentTasks = taskData.stream().filter(task -> BigDecimal.ZERO.compareTo(task.getParentId()) == 0).collect(Collectors.toList());
         List<String> subTasks;
         GanttChartDataDTO temp;
-        int currentIndex, nextTaskpos;
+        int currentIndex;
+        int nextTaskpos;
         for (GanttChartDataDTO parentTask : parentTasks){
             currentIndex = taskData.indexOf(parentTask);
             nextTaskpos = 1;
@@ -1097,7 +1108,8 @@ public class ReportService {
                         .filter(record -> record.getElementId() == memoTextForReportDTO.getCustomElementId())
                         .findFirst().orElse(null);
                 if (element != null) {
-                    specInstructEditorDTO = getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse, reportFrom);
+                    specInstructEditorDTO = getPreparedSpecInstDTOForReport(element, operationPkForOperationTimeLapse,
+                            reportFrom);
                 }
             }
             if (!StringHelper.isNullorEmpty(specInstructEditorDTO.getText()) || !StringHelper.isNullorEmpty(specInstructEditorDTO.getHtmlTable()) || specInstructEditorDTO.getImage() != null || specInstructEditorDTO.getDataSegmentTypesDTO() != null) {
@@ -1107,71 +1119,79 @@ public class ReportService {
         return specificInstructionEditorDTOList;
     }
 
-    public SpecificInstructionEditorDTO getFormattedCustomDataForReport(CustomElementDTO element, long operationPkForOperationTimeLapse, String reportFrom) {
+    public SpecificInstructionEditorDTO getPreparedSpecInstDTOForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
+                                                                        String reportFrom) {
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
-        DataSegmentTypeReportDTO dataSegmentTypeReportDTO = new DataSegmentTypeReportDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
 
-        if (isOnlyLabelValueTypeDataSegment(element.getElementType())) {
-            prepareLabelValueTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("textarea".equals(element.getElementType()) || "attachmentbarWithTextarea".equals(element.getElementType())) {
-            prepareTextBoxAndAttachmentTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("checkbox".equals(element.getElementType()) || "sectionHeader".equals(element.getElementType())) {
-            prepareCheckboxAndSectionHeaderTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("recordAsset".equals(element.getElementType())) {
-            prepareRecordAssetTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("spcDataEntry".equals(element.getElementType())) {
-            prepareSpcDataTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("timeControlled".equals(element.getElementType())) {
-            prepareTimeControlledTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("radiogroup".equals(element.getElementType())) {
-            prepareRadioGroupTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("customDataCalculation".equals(element.getElementType())) {
-            preparecustomDataCalTypeDataSegment(element, dataSegmentTypeReportDTO);
-        } else if ("timeLapseEvent".equals(element.getElementType())) {
-            if ("workOrderTravelerReport".equals(reportFrom)) {
-                List<TimeLapseEventTypeDTO> timeLapseEventTypeDtoList = new ArrayList<>();
-                TimeLapseEventTypeDTO timeLapseDto = new TimeLapseEventTypeDTO();
-                timeLapseDto.setShowFrameBool(true);
-                timeLapseEventTypeDtoList.add(timeLapseDto);
-                dataSegmentTypeReportDTO.setTimeLapseEventList(timeLapseEventTypeDtoList);
-            } else {
-                prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse);
-            }
-        }
-        dataSegmentTypeReportDTOList.add(dataSegmentTypeReportDTO);
+        dataSegmentTypeReportDTOList.add(getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse,
+                reportFrom, null, null, null, null));
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);
         return specInstructEditorDTO;
     }
+
     private boolean isOnlyLabelValueTypeDataSegment(String elementType) {
         return ("input".equals(elementType) || "dropdown".equals(elementType) || "number".equals(elementType)
                 || "date".equals(elementType) || "datetime".equals(elementType));
     }
 
-    private void prepareLabelValueTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
-        LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getLabel(), "", element.getElementType());
+    private void prepareLabelValueTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                  SnCustomData customData) {
+
+        LabelValuePairDTO labelValuePairDTO = new LabelValuePairDTO(element.getLabel(),
+                getValueForSingleValueCustomElement(customData, element.getElementType()), element.getElementType());
         List<LabelValuePairDTO> labelValuePairDTOList = new ArrayList<>();
         labelValuePairDTOList.add(labelValuePairDTO);
         dataSegmentTypeReportDTO.setFieldLabelAndValueList(labelValuePairDTOList);
     }
 
-    private void prepareTextBoxAndAttachmentTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
+    private void prepareTextBoxAndAttachmentTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                            SnCustomData customData) {
         TextBoxAndAttachmentTypeDTO textBoxAndAttachmentTypeDTO = new TextBoxAndAttachmentTypeDTO();
         List<TextBoxAndAttachmentTypeDTO> textBoxAndAttachmentTypeDTOList = new ArrayList<>();
         textBoxAndAttachmentTypeDTO.setTextBoxLabel(element.getLabel());
+
         if ("attachmentbarWithTextarea".equals(element.getElementType())) {
             textBoxAndAttachmentTypeDTO.setShowAttachmentsBool(true);
+
+            if (!isNull(customData) && customData.getAttachmentGrp() > 0L) {
+                try {
+                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                    attachmentRequest.setAttachmentGrp(customData.getAttachmentGrp());
+                    attachmentRequest.setBusinessUnit(customData.getBusinessUnit());
+                    attachmentRequest.setrStatus("A");
+                    attachmentRequest.setModuleType("SN");
+                    List<AttachmentResponseDTO> attachmentResponseList = attachmentsDAO.getAttachmentList(attachmentRequest);
+                    if (!isNull(attachmentResponseList) && !attachmentResponseList.isEmpty()) {
+                        List<String> fileNames = new ArrayList<>();
+                        for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                            fileNames.add(attachmentResponse.getFilename());
+                        }
+                        textBoxAndAttachmentTypeDTO.setFileNames(fileNames);
+                    }
+                } catch (SQLException ex) {
+                    logger.error(ex.getMessage(), ex);
+                }
+            }
         }
+
+        if (!isNull(customData) && customData.getTextMtsn() > 0L) {
+            MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
+            textBoxAndAttachmentTypeDTO.setTextBoxValue(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml());
+        }
+
         textBoxAndAttachmentTypeDTOList.add(textBoxAndAttachmentTypeDTO);
+
         dataSegmentTypeReportDTO.setTextboxValueAndAttachmentList(textBoxAndAttachmentTypeDTOList);
     }
 
-    private void prepareCheckboxAndSectionHeaderTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
+    private void prepareCheckboxAndSectionHeaderTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                                SnCustomData customData) {
         CheckboxAndSectionHeaderTypeDTO checkboxAndSectionHeaderTypeDTO = new CheckboxAndSectionHeaderTypeDTO();
         List<CheckboxAndSectionHeaderTypeDTO> checkboxAndSectionList = new ArrayList<>();
         if ("checkbox".equals(element.getElementType())) {
             checkboxAndSectionHeaderTypeDTO.setCheckboxLabel(element.getLabel());
-            checkboxAndSectionHeaderTypeDTO.setCheckboxCheckedBool(false);
+            checkboxAndSectionHeaderTypeDTO.setCheckboxCheckedBool("T".equals(getValueForSingleValueCustomElement(customData, element.getElementType())));
             checkboxAndSectionHeaderTypeDTO.setCheckboxTypeSegBool(true);
         } else {
             checkboxAndSectionHeaderTypeDTO.setSectionHeaderLabel(element.getLabel());
@@ -1181,7 +1201,8 @@ public class ReportService {
         dataSegmentTypeReportDTO.setCheckboxAndSectionHeaderList(checkboxAndSectionList);
     }
 
-    private void prepareRecordAssetTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
+    private void prepareRecordAssetTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                   List <SnAssetCustomData>  assetCustomData) {
         String attributes = element.getAttributes();
         ObjectMapper mapper = new ObjectMapper();
         try {
@@ -1200,8 +1221,13 @@ public class ReportService {
                            label = PropertyUtil.getString("RECORD_ASSET_FAMILY_WHEN_USED");
                        }
                        String groupName = recordAssetGroupList.get(i).get("groupName") != null ? recordAssetGroupList.get(i).get("groupName").textValue() : "";
+                       long groupNo = recordAssetGroupList.get(i).get("groupNo") != null ? recordAssetGroupList.get(i).get("groupNo").longValue() : 0L;
                        label = label.replace("%1%", groupName);
                        labelValuePairDTO.setFieldLabel(label);
+                       if (!isNull(assetCustomData) && !assetCustomData.isEmpty()) {
+                           SnAssetCustomData assetRecord = assetCustomData.stream().filter(rec -> rec.getGroupNo() == groupNo).findAny().orElse(null);
+                           labelValuePairDTO.setFieldValue(isNull(assetRecord) ? "" : assetRecord.getAssetValue());
+                       }
                        labelValuePairDTOList.add(labelValuePairDTO);
                    }
                }
@@ -1212,7 +1238,8 @@ public class ReportService {
         }
     }
 
-    private void prepareSpcDataTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
+    private void prepareSpcDataTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                               SfeBatchRecords batchRecord) {
         SpcDataEntryTypeDTO spcDto = new SpcDataEntryTypeDTO();
         List<SpcDataEntryTypeDTO> spcDtoList = new ArrayList<>();
         String attributes = element.getAttributes();
@@ -1229,6 +1256,12 @@ public class ReportService {
                 spcDto.setSampleMethod(attributesJson.get("sampleMethod") != null ? attributesJson.get("sampleMethod").asText() : "");
                 spcDto.setSampleSize(attributesJson.get("sampleSize") != null ? attributesJson.get("sampleSize").asText() : "");
             }
+
+            if (!isNull(batchRecord)) {
+                long sampleQty = batchRecord.getQuantity()*(StringUtils.isNumeric(spcDto.getSampleSize()) ? Long.parseLong(spcDto.getSampleSize()) : 0L);
+                spcDto.setSampleQty(Long.toString(sampleQty));
+            }
+
             spcDtoList.add(spcDto);
             dataSegmentTypeReportDTO.setSpcDataEntryList(spcDtoList);
         } catch (Exception ex) {
@@ -1236,7 +1269,8 @@ public class ReportService {
         }
     }
 
-    private void prepareTimeControlledTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
+    private void prepareTimeControlledTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                      SnCustomData customData) {
         TimeDurationTypeDTO timeDurationTypeDTO = new TimeDurationTypeDTO();
         List<TimeDurationTypeDTO> timeDurationTypeDTOList = new ArrayList<>();
         String attributes = element.getAttributes();
@@ -1251,6 +1285,12 @@ public class ReportService {
                 timeDurationTypeDTO.setDuration(attributesJson.get("duration") != null ? attributesJson.get("duration").asText() : "");
                 timeDurationTypeDTO.setMinDuration(attributesJson.get("minDuration") != null ? attributesJson.get("minDuration").asText() : "");
                 timeDurationTypeDTO.setMaxDuration(attributesJson.get("maxDuration") != null ? attributesJson.get("maxDuration").asText() : "");
+
+                if (!isNull(customData)) {
+                    timeDurationTypeDTO.setStartTime(isNull(customData.getStartTime()) ? "" : customData.getStartTime().toString());
+                    timeDurationTypeDTO.setEndTime(isNull(customData.getEndTime()) ? "" : customData.getEndTime().toString());
+                    timeDurationTypeDTO.setElapsedTime(isNull(customData.getElapsedTime()) ? "" : customData.getElapsedTime().toString());
+                }
             }
             timeDurationTypeDTOList.add(timeDurationTypeDTO);
             dataSegmentTypeReportDTO.setTimeDurationList(timeDurationTypeDTOList);
@@ -1259,15 +1299,17 @@ public class ReportService {
         }
     }
 
-    private void prepareRadioGroupTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
+    private void prepareRadioGroupTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                  SnCustomData customData) {
         List<RadioSelectTypeDTO> radioSelectTypeDtoList = new ArrayList<>();
         String attributes = element.getAttributes();
         ObjectMapper mapper = new ObjectMapper();
+        String selectedOption = getValueForSingleValueCustomElement(customData, element.getElementType());
         try {
             List<RadioOptionsSubReportDTO> radioOptionList = new ArrayList<>();
             JsonNode attributesJson = mapper.readTree(attributes);
             if(attributesJson != null) {
-                radioOptionList = getRadioOptions(attributesJson);
+                radioOptionList = getRadioOptions(attributesJson, selectedOption);
             }
             RadioSelectTypeDTO radioSelectTypeDto = new RadioSelectTypeDTO();
             radioSelectTypeDto.setRadioSelectLabel(element.getLabel());
@@ -1279,7 +1321,7 @@ public class ReportService {
         }
     }
 
-    private List<RadioOptionsSubReportDTO> getRadioOptions(JsonNode attributesJson) {
+    private List<RadioOptionsSubReportDTO> getRadioOptions(JsonNode attributesJson, String selectedOption) {
         List<RadioOptionsSubReportDTO> radioOptionList = new ArrayList<>();
         JsonNode optionsList = attributesJson.get("radioGroupOptions");
         if (optionsList != null) {
@@ -1287,16 +1329,34 @@ public class ReportService {
                 JsonNode option = optionsList.get(i);
                 RadioOptionsSubReportDTO radioOption = new RadioOptionsSubReportDTO();
                 radioOption.setRadioOptionValue(option != null ? option.asText() : "");
-                radioOption.setRadioOptionCheckedBool(false);
+                radioOption.setRadioOptionCheckedBool(selectedOption.equals(radioOption.getRadioOptionValue()));
                 radioOptionList.add(radioOption);
             }
         }
         return radioOptionList;
     }
 
-    private void preparecustomDataCalTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO) {
+    private void preparecustomDataCalTypeDataSegment(CustomElementDTO element, DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                     SnCustomData customData, String batchNumber) {
         List<CustomDataCalculationTypeDTO> customDataCalDtoList = new ArrayList<>();
-        String attributes = element.getAttributes();
+
+        String attributes = "";
+        if (!isNull(customData) && !StringHelper.isNullorEmpty(batchNumber)) {
+            try {
+                GetCustomDataCalcRunTimeDataForSnRequestDTO customDataCalcDataRequest = new GetCustomDataCalcRunTimeDataForSnRequestDTO();
+                customDataCalcDataRequest.setSnsn(customData.getSnsn());
+                customDataCalcDataRequest.setBusinessUnit(customData.getBusinessUnit());
+                customDataCalcDataRequest.setElementId(element.getElementId());
+                customDataCalcDataRequest.setBatchNumber(batchNumber);
+                GetCustomDataCalcRunTimeDataForSnResponseDTO customDataCalcDataRequestResponse = customDataCaptureService.getCustomDataCalcRunTimeDataForSn(customDataCalcDataRequest);
+                attributes = customDataCalcDataRequestResponse.getCustomData().getCustomDataCalc();
+            } catch (Exception ex) {
+                logger.error(ex.getMessage(), ex);
+            }
+        } else {
+            attributes = element.getAttributes();
+        }
+
         ObjectMapper mapper = new ObjectMapper();
         try {
             JsonNode attributesJson = mapper.readTree(attributes);
@@ -1314,6 +1374,7 @@ public class ReportService {
                     customDataCalDto.setDeviceId(gridRow.get("deviceId") != null ? gridRow.get("deviceId").asText() : "");
                     customDataCalDto.setToleranceMin(gridRow.get("toleranceMin") != null ? gridRow.get("toleranceMin").asText() : "");
                     customDataCalDto.setFormula(gridRow.get("formula") != null ? gridRow.get("formula").asText() : "");
+                    customDataCalDto.setMeasure(gridRow.get("measure") != null ? gridRow.get("measure").asText() : "");
                     customDataCalDtoList.add(customDataCalDto);
                 }
             }
@@ -1337,14 +1398,9 @@ public class ReportService {
                         timeLapseDto.setTimeLapseEventLabel(element.getLabel());
                         JsonNode gridRow = attributesJson.get(i);
                         if (gridRow != null) {
-                            GUiElements uiElement = customElementDAO.getUiElementByPk(gridRow.get("elementsPk").asLong());
-                            List<OperationTimeLapseData> operationTimeLapseList = customElementDAO.getOperationTimeLapseList(operationPkForOperationTimeLapse, uiElement.getGUiElementsPk());
-                            OperationTimeLapseData operationTimeLapseRecord = operationTimeLapseList.stream()
-                                    .filter(item -> item.getDataSegmentPk() == uiElement.getGUiElementsPk())
-                                    .findFirst().orElse(null);
-                            setValuesFromAttributesForTimeLepas(timeLapseDto, gridRow, uiElement);
-                            setValuesForTimeLepasFromOperationTimeLepas(timeLapseDto, operationTimeLapseRecord);
+                            populateTimeLapseGridRow(timeLapseDto, gridRow, operationPkForOperationTimeLapse);
                         }
+                        timeLapseDto.setShowFrameBool(false);
                         timeLapseEventTypeDtoList.add(timeLapseDto);
                     }
                 }
@@ -1357,10 +1413,10 @@ public class ReportService {
     private void setValuesFromAttributesForTimeLepas(TimeLapseEventTypeDTO timeLapseDto, JsonNode gridRow, GUiElements uiElement) {
         timeLapseDto.setSegmentName(uiElement.getLabel());
         timeLapseDto.setSegmentType(uiElement.getElementType());
-        timeLapseDto.setMaxDuration(gridRow.get("maxDuration") != null ? gridRow.get("maxDuration").textValue() : null);
-        timeLapseDto.setMinDuration(gridRow.get("minDuration") != null ? gridRow.get("minDuration").textValue() : null);
-        timeLapseDto.setWarnMinutes(gridRow.get("warnMinutes") != null ? gridRow.get("warnMinutes").textValue() : null);
-        timeLapseDto.setWarnPriorToFailure(gridRow.get("warnPriorToFailure") != null ? gridRow.get("warnPriorToFailure").textValue() : null);
+        timeLapseDto.setMaxDuration(gridRow.get("maxDuration") != null ? gridRow.get("maxDuration").asText() : null);
+        timeLapseDto.setMinDuration(gridRow.get("minDuration") != null ? gridRow.get("minDuration").asText() : null);
+        timeLapseDto.setWarnMinutes(gridRow.get("warnMinutes") != null ? gridRow.get("warnMinutes").asText() : null);
+        timeLapseDto.setWarnPriorToFailure(gridRow.get("warnPriorToFailure") != null ? gridRow.get("warnPriorToFailure").asText() : null);
     }
 
     private void setValuesForTimeLepasFromOperationTimeLepas(TimeLapseEventTypeDTO timeLapseDto, OperationTimeLapseData operationTimeLapseRecord) {
@@ -1371,5 +1427,117 @@ public class ReportService {
         timeLapseDto.setStepOrder(operationTimeLapseRecord != null ? String.valueOf(operationTimeLapseRecord.getStepOrder()) : "0");
         timeLapseDto.setSubStepOrder(operationTimeLapseRecord != null ? String.valueOf(operationTimeLapseRecord.getSubStepOrder()) : "0");
         timeLapseDto.setOperationCodeCollectionPk(operation != null ? operation.getOperationCode() : "");
+    }
+
+    private String getValueForSingleValueCustomElement(SnCustomData snCustomData, String elementType) {
+        if (isNull(snCustomData)) {
+            return "";
+        } else {
+            switch (elementType) {
+                case "number":
+                    return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().toString();
+                case "date":
+                case "datetime":
+                    return isNull(snCustomData.getDateValue()) ? "" : snCustomData.getDateValue().toString();
+                case "input":
+                case "dropdown":
+                case "checkbox":
+                case "radiogroup":
+                    return snCustomData.getTextValue();
+                default:
+                    return "";
+            }
+        }
+    }
+
+    public DataSegmentTypeReportDTO getFormattedCustomDataForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
+                                                                        String reportFrom, SnCustomData customData,
+                                                                        List <SnAssetCustomData> assetCustomData, SfeBatchRecords batchRecord,
+                                                                        TimeLapseOperationDataResponseDTO timeLapseOperationData) {
+        DataSegmentTypeReportDTO dataSegmentTypeReportDTO = new DataSegmentTypeReportDTO();
+
+        if (isOnlyLabelValueTypeDataSegment(element.getElementType())) {
+            prepareLabelValueTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+        } else if ("textarea".equals(element.getElementType()) || "attachmentbarWithTextarea".equals(element.getElementType())) {
+            prepareTextBoxAndAttachmentTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+        } else if ("checkbox".equals(element.getElementType()) || "sectionHeader".equals(element.getElementType())) {
+            prepareCheckboxAndSectionHeaderTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+        } else if ("recordAsset".equals(element.getElementType())) {
+            prepareRecordAssetTypeDataSegment(element, dataSegmentTypeReportDTO, assetCustomData); //Done
+        } else if ("spcDataEntry".equals(element.getElementType())) {
+            prepareSpcDataTypeDataSegment(element, dataSegmentTypeReportDTO, batchRecord);
+        } else if ("timeControlled".equals(element.getElementType())) {
+            prepareTimeControlledTypeDataSegment(element, dataSegmentTypeReportDTO, customData);  //Done
+        } else if ("radiogroup".equals(element.getElementType())) {
+            prepareRadioGroupTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+        } else if ("customDataCalculation".equals(element.getElementType())) {
+            preparecustomDataCalTypeDataSegment(element, dataSegmentTypeReportDTO, customData,
+                    isNull(batchRecord) ? null : batchRecord.getBatchNumber()); //Done
+        } else if ("timeLapseEvent".equals(element.getElementType())) {
+            if ("workOrderTravelerReport".equals(reportFrom)) {
+                List<TimeLapseEventTypeDTO> timeLapseEventTypeDtoList = new ArrayList<>();
+                TimeLapseEventTypeDTO timeLapseDto = new TimeLapseEventTypeDTO();
+                timeLapseDto.setShowFrameBool(true);
+                timeLapseEventTypeDtoList.add(timeLapseDto);
+                dataSegmentTypeReportDTO.setTimeLapseEventList(timeLapseEventTypeDtoList);
+            } else if ("shopData".equals(reportFrom)) {
+                prepareTimeLapseEventTypeDataSegmentForShopData(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse,
+                        timeLapseOperationData, customData);
+            } else {
+                prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse);
+            }
+        }
+        return dataSegmentTypeReportDTO;
+    }
+
+    private void prepareTimeLapseEventTypeDataSegmentForShopData(CustomElementDTO element,
+                                                                 DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
+                                                                 long operationPkForOperationTimeLapse,
+                                                                 TimeLapseOperationDataResponseDTO timeLapseOperationData,
+                                                                 SnCustomData customData) {
+        List<TimeLapseEventTypeDTO> timeLapseEventTypeDtoList = new ArrayList<>();
+        String attributes = element.getAttributes();
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            JsonNode attributesJson = mapper.readTree(attributes);
+            TimeLapseEventTypeDTO timeLapseDto = new TimeLapseEventTypeDTO();
+            timeLapseDto.setTimeLapseEventLabel(element.getLabel());
+            if (attributesJson != null && attributesJson.size() > 1) {
+                    JsonNode gridRow = attributesJson.get(1);
+                    if (gridRow != null) {
+                        populateTimeLapseGridRow(timeLapseDto, gridRow, operationPkForOperationTimeLapse);
+                    }
+                    if (!isNull(timeLapseOperationData)) {
+                        populateTimeLapseValuesFromSavedData(timeLapseDto, timeLapseOperationData);
+                    }
+                    timeLapseDto.setShowFrameBool(true);
+                    timeLapseDto.setEndTime(!isNull(customData) ? customData.getDateValue().toString() : null);
+                    timeLapseEventTypeDtoList.add(timeLapseDto);
+            }
+            dataSegmentTypeReportDTO.setTimeLapseEventList(timeLapseEventTypeDtoList);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+        }
+    }
+
+    private void populateTimeLapseValuesFromSavedData(TimeLapseEventTypeDTO timeLapseEvent, TimeLapseOperationDataResponseDTO timeLapseOperationData) {
+        TimeLapseOperationDataRowDTO dateTimeRow = timeLapseOperationData.getDateTimeRow();
+        timeLapseEvent.setCollectOperationCode(dateTimeRow.getSegmentName());
+        timeLapseEvent.setCollectSegmentName(dateTimeRow.getSegmentType());
+        timeLapseEvent.setCollectStepOrder(Long.toString(dateTimeRow.getStepOrder()));
+        timeLapseEvent.setCollectSubStepOrder(Long.toString(dateTimeRow.getSubStepOrder()));
+        timeLapseEvent.setOperationCodeCollectionPk(dateTimeRow.getOperationCode());
+        timeLapseEvent.setCompletionDate(!isNull(timeLapseOperationData.getCompletionDate()) ? timeLapseOperationData.getCompletionDate().toString() : "");
+        timeLapseEvent.setBatchNumber(timeLapseOperationData.getBatchNumber());
+    }
+
+    private void populateTimeLapseGridRow(TimeLapseEventTypeDTO timeLapseDto, JsonNode gridRow, long operationPkForOperationTimeLapse) {
+        GUiElements uiElement = customElementDAO.getUiElementByPk(gridRow.get("elementsPk").asLong());
+        List<OperationTimeLapseData> operationTimeLapseList = customElementDAO.getOperationTimeLapseList(operationPkForOperationTimeLapse, uiElement.getGUiElementsPk());
+        OperationTimeLapseData operationTimeLapseRecord = operationTimeLapseList.stream()
+                .filter(item -> item.getDataSegmentPk() == uiElement.getGUiElementsPk())
+                .findFirst().orElse(null);
+        setValuesFromAttributesForTimeLepas(timeLapseDto, gridRow, uiElement);
+        setValuesForTimeLepasFromOperationTimeLepas(timeLapseDto, operationTimeLapseRecord);
     }
 }
