@@ -2601,4 +2601,28 @@ public class CriteriaDAO extends BaseDAO{
         return null;
     }
 
+    public RiPgrpToCrit getRiPgrpToCritByquest(RiPgrpToCrit requestData)
+    {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPgrpToCrit> criteria = builder.createQuery(RiPgrpToCrit.class);
+        Root<RiPgrpToCrit> root = criteria.from(RiPgrpToCrit.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
+        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+            predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
+        }
+        if(!StringHelper.isNullorEmpty(requestData.getPartGroup())){
+            predicates.add(builder.equal(root.get("partGroup"), requestData.getPartGroup()));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiPgrpToCrit> critList = session.createQuery(criteria).getResultList();
+
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+
 }
