@@ -1,4 +1,4 @@
-// LINT_TAG F934CB687FF9B5413E22DCA4B81118D12750BF82F4E05C1CB518EE6A77210CC7
+// LINT_TAG C4CC874BA2DDD41E10956E63CAEC2A222101FE2F66E2665C14AD7DB4D343FCA3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -68,12 +69,16 @@ public class SnProcService {
     @Autowired
     UserInfo userInfo;
 
+    @Autowired
+    UserDAO userDAO;
+
     
     final static Logger logger = LogManager.getLogger(SnProcService.class);
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
     
     public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws SQLException, Exception {
+        aRequest.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
         SnProcResponseDTO responseDTO = snProcDAO.executeSnProc(aRequest, isInsertOutbound);
         return responseDTO;
     }
