@@ -1,4 +1,4 @@
-// LINT_TAG FF9831BAA9B2DE57BF9670CF56896BA3C3DC73DC83FF1FC5CDD2D78860755D77
+// LINT_TAG 47B926A38D20BD659D4F712BB34E84D9ED015F2FCDC45A5223F41CBB85ACF5EF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -16,15 +16,6 @@ public class GOperationToSkill  extends DomainBase {
      private String businessUnit;
     private Long planNumber;
     private Long planRevision;
-    private Long GOperationHistPk;
-
-    public Long getGOperationHistPk() {
-        return GOperationHistPk;
-    }
-
-    public void setGOperationHistPk(Long GOperationHistPk) {
-        this.GOperationHistPk = GOperationHistPk;
-    }
 
     public GOperationToSkill() {
     }
