@@ -2654,7 +2654,16 @@ class IpInspectController extends ComponentController {
             this.newRec.startedBy = this.userData.loginId;
             this.newRec.inspBy = this.userData.loginId;
             this.newRec.businessUnit = this.userData.businessUnit;
-
+            if(this.userData.userParameters) {
+                for (let key of this.userData.userParameters.keys()) {
+                    this.newRec[key] = this.userData.userParameters[key];
+                }
+                if (this.newRec.workOrder) {
+                    this.workOrderModified = true;
+                    this.populateStepSubStep();
+                    this.getWorkOrderData();
+                }
+            }
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
