@@ -1,4 +1,4 @@
-// LINT_TAG 7026921EA34CBAE0C298FB806CE24838B2D9DC236C11BC1368A300CD7AE47B97
+// LINT_TAG 4322CAFC0F23206D895C6E5B8AC53A1C7663FD15D269B9527B50C405BAFB60BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7006,6 +7006,7 @@ class ShopFloorExecutionController extends ComponentController {
                             });
                             return;
                         }
+                        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                         let promise2 = this.getBatchInfo(groupManagementInfo);
                         if (!this.preventReload) {
                             let promise1;
@@ -7023,7 +7024,6 @@ class ShopFloorExecutionController extends ComponentController {
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
-                        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                         this.materialExpirSupOverrides = [];
                         // possible new batch recrods send batch update.
                         if (this.objectIsEmpty(groupManagementInfo)) {
