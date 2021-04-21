@@ -1,4 +1,4 @@
-// LINT_TAG 8054F150C759D472AB614A5BF8A4830AB4424AB4D6831B518359D21F03A2C5E2
+// LINT_TAG BCE604BA6F9FF7E37CFFAAE73F355CFF9AFAF58775DA9807FD5BC629F31B51A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private Long transHistMtsn;
     private Date opdatetime;
     private Date hostLastImportDate;
+    private String personnelId;
 
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList<>();
@@ -485,5 +486,13 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setHostLastImportDate(Date hostLastImportDate) {
         this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getPersonnelId() {
+        return personnelId;
+    }
+
+    public void setPersonnelId(String personnelId) {
+        this.personnelId = personnelId;
     }
 }

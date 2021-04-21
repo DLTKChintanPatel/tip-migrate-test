@@ -1,4 +1,4 @@
-// LINT_TAG 9A7E6DA7FF70BB781B98BBB49A3E4C1FB60935CFEBE58B56F6C4BD5F4756E58A
+// LINT_TAG B9BE2B1F0E615A32736A303EB3D9F6BF0E930260CF11CC4D24A9258E5CE67D68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1106,7 +1106,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if(stgBomUpper.getErrorCode() != EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED.getErrorCode()){
-                        if("expireDateNotMet".equals(errorMessage)) {
+                        if("expireDateNotMet".equals(errorMessage)){
                             errorMessage = null;
                             ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
                         } else {
@@ -1217,7 +1217,7 @@ public class InterfaceToTipQaDataService {
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
-            boolean setInactive = stgBomlower.getLlEffectEndDate() != null ? (stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) < 1 ? true : false) : false;
+            boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) < 1;
             if(setInactive){
                 stgBomlower.setTransType("D");
             }
@@ -1348,7 +1348,7 @@ public class InterfaceToTipQaDataService {
             stgBomlower.setLlPartRev(origStgLlPartRev);
             ErrorHandler.handleError(ErrorHandler.getStat(lowerBomResponse), errorMessage, stgBomlower);
             //TWJ-4417 Keeping record in staging table as active until date expired is met so we can remove it.
-            boolean expireDateNotMet = lowerBomResponse ? (stgBomlower.getLlEffectEndDate() != null ? stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) > 0 ? true : false : false ) : false;
+            boolean expireDateNotMet = lowerBomResponse && stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) > 0 ;
             stgBomlower.setrStatus(lowerBomResponse ? expireDateNotMet ? "A" : "C" : "E");
             try {
                 stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
@@ -6545,7 +6545,7 @@ public class InterfaceToTipQaDataService {
         if(!isNullorEmpty(dfltKeyValue)) {
             defaultReceiverData.put("dfltKeyValue", dfltKeyValue);
         }
-        if(itemMaster != null && "T".equals(riSetup.getUseItemMasterPartGroup())) {
+        if(itemMaster != null) {
             defaultReceiverData.put("partGroup", itemMaster.getPartGroup());
         }
 

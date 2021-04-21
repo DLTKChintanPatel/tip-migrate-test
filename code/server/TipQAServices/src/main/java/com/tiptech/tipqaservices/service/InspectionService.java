@@ -1,4 +1,4 @@
-// LINT_TAG 84FE5093CAAD1073B7DF8741C0D0AA9F9939933C4DDB30B6FBED1E9CDB4698C
+// LINT_TAG 4FC7DA3D039815132EC9F3CF9CB76086755F614B3D15E6B5C541B1B6F2B19D22
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -465,6 +466,9 @@ public class InspectionService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private UserDAO userDAO;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -2065,6 +2069,7 @@ public class InspectionService {
         gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
         gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
         gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
+        gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
         gHostTrans.setOpControlInspection( "T" );
         gHostTrans.setOpControlManufacturing( "F" );
         gHostTrans.setOpControlOsp( "F" );

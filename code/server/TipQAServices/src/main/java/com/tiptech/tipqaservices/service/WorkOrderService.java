@@ -1591,7 +1591,12 @@ public class WorkOrderService {
         routeRev = gWorkOrders.getRouteRev();
         orderQty = gWorkOrders.getOrderQty();
 
-        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(req.getOrderNum(), req.getBusinessUnit(), routeRev);
+        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = new ArrayList<>();
+        if (!isBeforeCompletingStepOrder) {
+            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationStepsWithoutFilteringAltOperation(req.getOrderNum(), req.getBusinessUnit(), routeRev);
+        } else {
+            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(req.getOrderNum(), req.getBusinessUnit(), routeRev);
+        }
 
         gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         if(isNull(gBusinessUnit)) {
@@ -1720,11 +1725,17 @@ public class WorkOrderService {
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
                 
-                if (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseRoutedQty()) && "A".equals(gWorkOrderOperationSteps.getRStatus()) && "A".equals(gWorkOrderOperationSteps.getOperationStatus())) {
+//                if (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseRoutedQty()) && "A".equals(gWorkOrderOperationSteps.getRStatus()) && "A".equals(gWorkOrderOperationSteps.getOperationStatus())) {
+//                    continue;
+//                }
+
+                //If operation step is not part of alternate group then ignore
+                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() == null) {
                     continue;
                 }
 
-                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() == null) {
+                //If operation step is part of alternate group then verify that alternate group is complete. If alternate group is complete then ignore current operation step
+                if ("Y".equals(gWorkOrderOperationSteps.getAltOperation()) && gWorkOrderOperationSteps.getAlternateGrp() != null && this.allSubStepsInAlternateGroupComplete(gWorkOrderOperationSteps, gWorkOrderOperationStepsList)) {
                     continue;
                 }
 
@@ -1772,6 +1783,33 @@ public class WorkOrderService {
         }
         logger.debug("WorkOrderCompleteResponse : " + response);
         return response;
+    }
+
+    //Need to verify that all steps of alternate group is complete (not just one)
+    private boolean allSubStepsInAlternateGroupComplete(GWorkOrderOperationSteps woOpStep, List<GWorkOrderOperationSteps> woOpStepRelList) {
+        Long alternateGroup = woOpStep.getAlternateGrp();
+        if(alternateGroup == null) {
+            return false;
+        }
+        boolean isComplete = false;
+        Map<Long, Boolean> stepByCompletionStatus = new HashMap<>();
+        for(GWorkOrderOperationSteps woOpStepResult : woOpStepRelList) {
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
+                if(stepByCompletionStatus.get(woOpStepResult.getStepOrder()) == null) {
+                    stepByCompletionStatus.put(woOpStepResult.getStepOrder(), true);
+                }
+            }
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && !"C".equals(woOpStepResult.getOperationStatus()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
+                stepByCompletionStatus.put(woOpStepResult.getStepOrder(), false);
+            }
+        }
+        for (Map.Entry<Long, Boolean> entry : stepByCompletionStatus.entrySet()) {
+            if(entry.getValue()) {
+                isComplete = true;
+                break;
+            }
+        }
+        return isComplete;
     }
 
     public WorkOrderOperationResponseDTO getWorkOrderOperationStepsRecord(GetGWorkOrderOperationStepsListRequestDTO request) throws Exception  {

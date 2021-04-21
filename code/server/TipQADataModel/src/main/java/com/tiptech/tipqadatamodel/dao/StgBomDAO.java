@@ -1,4 +1,4 @@
-// LINT_TAG C880D79EF5A01ECEF52FA0EA40180BDBA77A3C80A7BA059632B990E41A6B09C6
+// LINT_TAG A458BA9705B072776DE955E61E838ECF33B0E147E96EC1BD17DABE231AEB3C6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -414,7 +414,7 @@ public class StgBomDAO {
         if (stgBomLower != null) {
             llPartNumber = stgBomLower.getLlPartNumber();
             llOrder = stgBomLower.getLlOrder() == null ? null: stgBomLower.getLlOrder().toString();
-            llRefDesignator = stgBomLower.getLlRefDesignator();
+            llRefDesignator = stgBomLower.getLlRefDesignator() != null ? stgBomLower.getLlRefDesignator() : "N/A";
             llPartRev = stgBomLower.getLlPartRev();
         } else {
             llPartNumber = snBomLower.getLlPartNumber();
@@ -486,25 +486,5 @@ public class StgBomDAO {
             snBomLowerExt.setTraceByInventoryItemNumber("F");
         }
         return snBomLowerExt;
-    }
-
-    public boolean deleteObject(Object object) {
-        Transaction tx = null;
-        boolean success = true;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.delete(object);
-            tx.commit();
-            success = true;
-        } catch (Exception e) {
-            tx.rollback();
-            success = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return success;
     }
 }

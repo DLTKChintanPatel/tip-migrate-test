@@ -1,4 +1,4 @@
-// LINT_TAG 8AFB6DA427CA6B55ACD0179503B40EDC23F66CADF939471AA78417BD785D8C63
+// LINT_TAG 79A437A4CE0789D92A2708CC9C3A407541A0538FD23612FB50F5A0B62A2A93C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1885,6 +1885,7 @@ public class SnProcDAO extends BaseDAO {
             gHostTrans.setStepOrderSub(aRequest.getStepOrderSub());
             gHostTrans.setPartNumber(aRequest.getPartNumber());
             gHostTrans.setPartRevision(aRequest.getPartRevision());
+            gHostTrans.setPersonnelId(aRequest.getPersonnelId());
             gHostTrans.setHostOrganization(woHostOrg);
             gHostTrans.setOpControlInspection("T");
             gHostTrans.setOpControlManufacturing("F");

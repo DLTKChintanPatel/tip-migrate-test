@@ -1,4 +1,4 @@
-// LINT_TAG F223946902557AA36AA45F91E69615C401D1B25C117DC35CDBA7CE09720D1A67
+// LINT_TAG 6FEE4B92AB350A3CA1B8B0F28D362772FAAC7C25DED5F5BFFD9834FBCC077241
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -50,6 +50,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -329,7 +330,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 return false;
             }
 
-            List<GHostTrans> manufacturingRecordsList = gHostTransDAO.getGHostTransListForManufacturingOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
+            List<String> moduleCodeListForMFGOut = Arrays.asList(new String[]{"SFE", "WO"});
+            List<GHostTrans> manufacturingRecordsList = gHostTransDAO
+                    .getGHostTransListForManufacturingOutbound(agentInfo.getBusinessUnit(),
+                            deltekOptions.companyID, moduleCodeListForMFGOut);
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + manufacturingRecordsList.size() + " records.", logs);
 
