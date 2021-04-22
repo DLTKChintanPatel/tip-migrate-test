@@ -1,4 +1,4 @@
-// LINT_TAG 180B155080A02F35296C10374A1943AAC4EA7557C7BD6826D0C8B809AFB9BDB9
+// LINT_TAG CD9BD9FEC7A48073BB4D3AD502E3BE9B2A0B87B677716870EF8D0E0B423D25B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -652,6 +652,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     self.checkSkillValidation(params);
                 }
                 this.loadInspectionData();
+            } else {
+                e.component.selectRows(keys, false);
             }
             if (!this.loading && this.firstLoad && this.domain && this.domain.riSetup && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                 e.component.columnOption('faiComplete', 'visible', (this.domain.riSetup.activateFirstArticle == 'T') && (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F') ? true : false);
@@ -888,7 +890,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
 
         gridConfig.onCellClick = (e) => {
-            e.component.selectRowsByIndexes(e.rowIndex);
+            if (e.rowIndex >= 0) {
+                e.component.selectRowsByIndexes(e.rowIndex);
+            }
             // if(!this.loading && !this.loadingFirstArticle) {
             //     let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
             //     let selectedRowsData = e.component.getSelectedRowsData();
