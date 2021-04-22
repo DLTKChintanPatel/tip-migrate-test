@@ -1,4 +1,4 @@
-// LINT_TAG 1B8F8A595CA912B18D34416F512CB2DCA25DE87C1A5BA64A7B869DF10A60B1A9
+// LINT_TAG 36F6DA564E2324AF20F66931D39B3377075A4573D68D5A19D6400820E42E9EDD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -254,7 +254,8 @@ class SnParamsController extends ComponentController {
                 "inventoryItemNumberValidate": "O",
                 "enableLowerTraceConfEmail":   "F",
                 "notifyTemplate":              null,
-                "businessUnit":                this.userData.businessUnit
+                "businessUnit":                this.userData.businessUnit,
+                "includeWoTravelerInGenealogy": "F"
             };
             this.dataChanged();
             if (this.$state.current.name == "app.snparams.snparamshistlist") {
