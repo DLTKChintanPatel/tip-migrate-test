@@ -147,7 +147,7 @@ class IpInspectController extends ComponentController {
                 this.parentScope.createIPInspect();
                 this.domain.ignoreUrl = true;
             }
-        } else if (!this.objectIsEmpty(this.userData.userParameters)) {
+        } else if (this.parentScope && !this.objectIsEmpty(this.userData.userParameters)) {
             this.parentScope.createIPInspect();
         }
     }
@@ -2656,10 +2656,11 @@ class IpInspectController extends ComponentController {
             this.newRec.startedBy = this.userData.loginId;
             this.newRec.inspBy = this.userData.loginId;
             this.newRec.businessUnit = this.userData.businessUnit;
-            if(this.userData.userParameters) {
-                for (let key of this.userData.userParameters.keys()) {
+            if(!this.objectIsEmpty(this.userData.userParameters)) {
+                for (let key in this.userData.userParameters) {
                     this.newRec[key] = this.userData.userParameters[key];
                 }
+                this.userData.userParameters = {};
                 if (this.newRec.workOrder) {
                     this.workOrderModified = true;
                     this.populateStepSubStep();
