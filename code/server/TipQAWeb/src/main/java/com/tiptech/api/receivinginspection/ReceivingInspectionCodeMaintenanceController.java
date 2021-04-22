@@ -93,7 +93,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         RiCommonCritListResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getRiCommonCriteriaQueryResult(aRequest);
+                response = riCodeMaintenanceService.getRiCommonCriteriaQueryResultByRequest(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

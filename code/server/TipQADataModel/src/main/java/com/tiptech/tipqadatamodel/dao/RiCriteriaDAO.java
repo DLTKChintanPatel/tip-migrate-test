@@ -379,7 +379,7 @@ public class RiCriteriaDAO extends BaseDAO{
 
             sql.append("SELECT RIC.*,RMT.MEMO_TEXT \n");
             sql.append("FROM RI_CRITERIA RIC \n");
-            sql.append("INNER JOIN RI_MEMO_TEXT RMT ON RMT.MTSN =RIC.INST_MTSN \n");
+            sql.append("LEFT JOIN RI_MEMO_TEXT RMT ON RMT.MTSN =RIC.INST_MTSN AND RMT.BUSINESS_UNIT =RIC.BUSINESS_UNIT   \n");
             sql.append("WHERE RIC.CRIT_REV = (SELECT MAX(RICIN.CRIT_REV) FROM RI_CRITERIA RICIN WHERE RICIN.CRIT_SN = RIC.CRIT_SN AND RICIN.BUSINESS_UNIT = RIC.BUSINESS_UNIT) \n");
 
             if (!isNullorEmpty(critCode)) {

@@ -321,6 +321,19 @@ public class ReceivingInspectionCodeMaintenanceService {
                 request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
+
+    public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResultByRequest(RiCommonCritQueryRequestDTO request) {
+        RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
+        List<String> businessUnitList;
+        if(request.isIncludeChildBu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        response.setRiCommCritList(riCommCritDAO.getRiCommonCriteriaListAndMemoText(request.getCritCode(), request.getCritDesc(), request.getClassification(), request.getRevisedDateFrom(), request.getRevisedDateTo(),
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
+        return response;
+    }
     
     public CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
         CriteriaDetailDropDownInfoResponseDTO response = new CriteriaDetailDropDownInfoResponseDTO();
