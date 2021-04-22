@@ -1,4 +1,4 @@
-// LINT_TAG 9DC4320C906792CEA547E21C30F3DB867CE4AF6A8FBEE459807817FAD6F3BF8
+// LINT_TAG 2925E7FC1C8CBBDF5EC82823272BAC5F15F31122284465FAA33ADE5CEFB7AACF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8611,6 +8611,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.newData.rowId = angular.copy(e.oldData.id);
                     this.tcDetailService.rowUpdating(e, this);
                     this.traceabilityEdited = true;
+                    this.performSnUpperLevelRevValidation();
                 }
                 // } else {
                 //     if ( !e.oldData.isInserted ) {
@@ -8837,6 +8838,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     clickApplyChanges(fromTransactMaterial) {
+        let snUpperLevelRevisionMismatch = false;
+        for (let row of this.tcLowerLevelList) {
+            if (this.snUpperLevelMap.has(row.llUlsn) && this.snUpperLevelMap.get(row.llUlsn) != row.ulRev) {
+                snUpperLevelRevisionMismatch = true;
+                break;
+            }
+        }
+        if (snUpperLevelRevisionMismatch) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
         for (let row of this.tcLowerLevelList) {
             row.validateSerialNumber = row.traceBySerialNumber == 'T';
         }
@@ -13596,6 +13609,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         angular.element("#recordTraceabilityModal").modal("show");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
+        this.snUpperLevelMap = new Map();
     }
 
     okRecordTraceability() {
@@ -17743,6 +17757,25 @@ class ShopFloorExecutionController extends ComponentController {
         this.timeout(() => {
             this.clearTraceability(this.currentLowerRecord);
         }, 0);
+    }
+
+    performSnUpperLevelRevValidation() {
+        let params = {
+            "ulsn":         this.currentLowerRecord.llUlsn,
+            "businessUnit": this.currentLowerRecord.businessUnit
+        };
+        if (!this.snUpperLevelMap.has(this.currentLowerRecord.llUlsn)) {
+            this.tcDetailService.getTraceableConfig(params).then(data => {
+                if (data.mesasge) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.snUpperLevelMap.set(data.snUpperLevel.ulsn, data.snUpperLevel.ulRev);
+                    if (this.currentLowerRecord.ulRev != data.snUpperLevel.ulRev) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
     }
 }
 

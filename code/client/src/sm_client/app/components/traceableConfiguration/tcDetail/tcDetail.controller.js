@@ -1,4 +1,4 @@
-// LINT_TAG B04FF0DE59F86A62C8B40DA89C7F0302D81577B8E127D94839CE1B215DC5B8A4
+// LINT_TAG 1814F4AA74B44616C73028F049EF05550EC822E6660F659F09C321BD8848D7D2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1390,6 +1390,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.newData.data = angular.copy(e.newData);
                 this.newData.rowId = angular.copy(e.oldData.id);
                 this.domain.isRowUpdated = true;
+                this.performSnUpperLevelRevValidation();
                 // thisScope.e = e;
                 this.tcDetailService.rowUpdating(e, this);
                 // } else {
@@ -1998,46 +1999,53 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickSave ( snUpperLevel, sfeTcDetailFrom ) {
-        return this.saveGridChanges().then(() => {
-            // return this.clickApplyChanges().then(() => {
-            snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
-            snUpperLevel.businessUnit = this.userData.businessUnit;
-            //console.log( 'clickSave' );
-            return this.$q((resolve, reject) => {
-                this.dataService.updateSnUpperLevel( snUpperLevel ).then( data =>{
-                    let message = data.data.message;
-                    if (message) {
-                        if (message.includes("YES_NO")) {
-                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                .then(response => {
-                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        this.errorMessageKeyValue = message;
-                                        this.softWarningClickYes3(true);
-                                    }
+        this.validateSnUpperLevelRevision().then(passed => {
+            if (!passed) {
+                this.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.latestSnUpperLevel = null;
+                return this.saveGridChanges().then(() => {
+                    // return this.clickApplyChanges().then(() => {
+                    snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
+                    snUpperLevel.businessUnit = this.userData.businessUnit;
+                    //console.log( 'clickSave' );
+                    return this.$q((resolve, reject) => {
+                        this.dataService.updateSnUpperLevel( snUpperLevel ).then( data =>{
+                            let message = data.data.message;
+                            if (message) {
+                                if (message.includes("YES_NO")) {
+                                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                        .then(response => {
+                                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                this.errorMessageKeyValue = message;
+                                                this.softWarningClickYes3(true);
+                                            }
+                                        });
+                                } else {
+                                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                }
+                            } else {
+                                this.isUpperLevelCommentsChange = true;
+                                this.continueWithoutSaving = true;
+                                // sfeTcDetailFrom.$pristine = true;
+                                this.snUpperLevel = data.data.snUpperLevel;
+                                this.upperLevelComments = data.data.upperLevelComments;
+                                this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
+                                this.domain.tcSelectedRow.deviceApproved = data.data.snUpperLevel.deviceApproved;
+                                this.uidUpperEnabled = data.data.snUpperLevel.ulSerialNumber ? true : false;
+                                //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
+                                this.isTcDetailFromChange = false;
+                                this.updateRows().then(() => {
+                                    this.haveChangesBeenMade = false;
+                                    resolve([]);
                                 });
-                        } else {
-                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                    } else {
-                        this.isUpperLevelCommentsChange = true;
-                        this.continueWithoutSaving = true;
-                        // sfeTcDetailFrom.$pristine = true;
-                        this.snUpperLevel = data.data.snUpperLevel;
-                        this.upperLevelComments = data.data.upperLevelComments;
-                        this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
-                        this.domain.tcSelectedRow.deviceApproved = data.data.snUpperLevel.deviceApproved;
-                        this.uidUpperEnabled = data.data.snUpperLevel.ulSerialNumber ? true : false;
-                        //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
-                        this.isTcDetailFromChange = false;
-                        this.updateRows().then(() => {
-                            this.haveChangesBeenMade = false;
-                            resolve([]);
+                                angular.element('#tcModifyKeyDataModal').modal('hide');
+                            }
                         });
-                        angular.element('#tcModifyKeyDataModal').modal('hide');
-                    }
+                    });
+                    // });
                 });
-            });
-            // });
+            }
         });
     }
 
@@ -2675,6 +2683,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
         this.defaultAllSelectedEdit = false;
         this.domain.isRowUpdated = false;
+        this.latestSnUpperLevel = null;
     }
 
     confirmRow () {
@@ -2692,6 +2701,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.rowConfirmationChanged = true;
             this.showUnconfirmRow = this.allowShowConfirmRow;
             this.showConfirmRow = false;
+            this.performSnUpperLevelRevValidation();
         }, () => {
         } );
     }
@@ -2708,6 +2718,7 @@ class TcDetailController extends TraceableConfigurationController {
             }
         }
         this.rowConfirmationChanged = true;
+        this.performSnUpperLevelRevValidation();
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
     }
@@ -3218,10 +3229,17 @@ class TcDetailController extends TraceableConfigurationController {
     clickApplyChanges () {
         // 40219 - remove sub step order validation and allow null.
         // if (this.validateStepOrderSub()) {
-        for (let row of this.tcLowerLevelList) {
-            row.validateSerialNumber = row.traceBySerialNumber == 'T';
-        }
-        return this.validateRowChanges();
+        this.validateSnUpperLevelRevision().then(passed => {
+            if (passed) {
+                this.latestSnUpperLevel = null;
+                for (let row of this.tcLowerLevelList) {
+                    row.validateSerialNumber = row.traceBySerialNumber == 'T';
+                }
+                return this.validateRowChanges();
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
         // }
     }
 
@@ -3688,6 +3706,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.enableApplyChanges = true;
                 this.lowerLevelReceiverNumEditingStart = true;
                 this.receiverFindFromLowerLevelGrid = false;
+                this.performSnUpperLevelRevValidation();
                 this.evaluateReceiver();
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulReceiverNumber = selectedRow.receiverNum;
@@ -3733,6 +3752,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.enableApplyChanges = true;
                 this.lowerLevelWorkOrderEditingStart = true;
                 this.woFindFromLowerLevelGrid = false;
+                this.performSnUpperLevelRevValidation();
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.workOrder = selectedRow.workOrder;
                 this.newTcRecord.ulPartNumber = selectedRow.partNumber;
@@ -4453,6 +4473,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     dataModified() {
         this.isTcDetailFromChange = true;
+        this.performSnUpperLevelRevValidation();
         this.lockIfUnlocked();
     }
 
@@ -4841,6 +4862,36 @@ class TcDetailController extends TraceableConfigurationController {
         record.isDateCodePnCombAccepted = false;
         record.isDateCodeAccepted = false;
         record.isPnSnCombAccepted = false;
+    }
+
+    performSnUpperLevelRevValidation() {
+        if (!this.latestSnUpperLevel || this.latestSnUpperLevel.ulsn != this.snUpperLevel.ulsn) {
+            this.validateSnUpperLevelRevision().then(passed => {
+                if (!passed) {
+                    this.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
+    }
+
+    validateSnUpperLevelRevision() {
+        let params = {
+            "ulsn":         this.snUpperLevel.ulsn,
+            "businessUnit": this.snUpperLevel.businessUnit
+        };
+        if (!this.latestSnUpperLevel || this.latestSnUpperLevel.ulsn != this.snUpperLevel.ulsn) {
+            return this.tcDetailService.getTraceableConfig(params).then(data => {
+                if (data.mesasge) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    this.latestSnUpperLevel = data.snUpperLevel;
+                    return this.snUpperLevel.ulRev == this.latestSnUpperLevel.ulRev;
+                }
+            });
+        } else {
+            return Promise.resolve(this.snUpperLevel.ulRev == this.latestSnUpperLevel.ulRev);
+        }
     }
 }
 
