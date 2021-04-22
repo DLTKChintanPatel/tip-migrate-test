@@ -1,4 +1,4 @@
-// LINT_TAG 2925E7FC1C8CBBDF5EC82823272BAC5F15F31122284465FAA33ADE5CEFB7AACF
+// LINT_TAG 5292B6B0E80BCF959E6AF447DC519B195EF2C3CD474A0856B3EA7A6FCFC5F3E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5414,6 +5414,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
             this.tempWitnessedList = angular.copy(this.witnessSerialNumbers);
             this.tempNonWitnessedList = angular.copy(this.nonWitnessSerialNumbers);
+
+            if (this.nonWitnessSerialNumbers.length == 1 && this.witnessSerialNumbers.length == 0) {
+                this.witnessSerialNumbers.push(this.nonWitnessSerialNumbers[0]);
+                this.nonWitnessSerialNumbers = [];
+            }
 
             angular.element("#witnessSerialModal").modal("show");
         }
