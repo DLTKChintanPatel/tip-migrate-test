@@ -254,7 +254,7 @@ class TransferController extends ComponentController {
                 }
             }
             
-            if(this.userData.menuAccessMap.IPfrmIpInspect4 && this.objectIsEmpty(this.userData.userParameters)) {
+            if(this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters)) {
                 this.$state.go(state, {}, { "inherit": false });
                 return;
             }
