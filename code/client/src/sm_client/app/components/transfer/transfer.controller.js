@@ -253,6 +253,12 @@ class TransferController extends ComponentController {
                     }
                 }
             }
+            
+            if(this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters)) {
+                this.$state.go("app.ipinspect.ipinspectlist", {}, { "inherit": false });
+                return;
+            }
+
             //This is for redirecting to CA identification from other app
             if (this.userData.menuAccessMap.CAfrmCaProcess1 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
