@@ -4482,7 +4482,13 @@ public class NonconformanceService {
             if(!"T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                 siteCode = gBusinessUnit.getDefaultSiteCode();
             }
-            RiMaster riMaster = riMasterDAO.getRiMasterForSkipLot( partNumber,  supplier,  partRevision,  siteCode,  partFamily, ncRec.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode());
+            String buForRiMaster;
+            if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
+                buForRiMaster = gBusinessUnit.getParentBu();
+            } else {
+                buForRiMaster = gBusinessUnit.getBusinessUnit();
+            }
+            RiMaster riMaster = riMasterDAO.getRiMasterForSkipLot( partNumber,  supplier,  partRevision,  siteCode,  partFamily, buForRiMaster, gBusinessUnit.getActivateSupplierBySiteCode());
             if(!isNull(riMaster)){
                 String loginId = !fromInterface ? userInfo.getLoginId() : EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
                 if("WCA".equals(ncRec.getNcStatus())){
