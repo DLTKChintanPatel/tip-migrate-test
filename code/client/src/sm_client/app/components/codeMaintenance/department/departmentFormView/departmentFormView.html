@@ -39,7 +39,7 @@
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}, text: vm.vari[0].ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN}" 
-            ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN, 'Allow_Dept_Num_To_Be_Available, Allow_Department_Number_To_Be_Available')" ></div>
+            ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN, 'Allow_Dept_Num_To_Be_Available', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:4')" ></div>
         </div>
     </div>
     <div class="row">
@@ -47,14 +47,14 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:4')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:5')" >
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:5')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:6')" >
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 56D6DB88ED39EBBF0A42B3B31751C3AB18EF5BDA0FB13B1D01E9EA074DB7501
+// LINT_TAG 615D42296E01F1B66AB8E241900204300129CDF1E40C5AFC84DD11B9C5B5E2DC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -933,6 +933,13 @@ class IpInspectResultController extends IpInspectController {
 
     completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation) {
         $log.info("completionsClick openQuantity: ", this.quantities.openQuantity);
+        if (this.inspectionData.ipTypeObj.preventCompleteWoNc == "T") {
+            this.getAvailableNcCriteria();
+            if (this.failedCriteria.length > 0) {
+                this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
         if (this.quantities.openQuantity < 1) {
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {

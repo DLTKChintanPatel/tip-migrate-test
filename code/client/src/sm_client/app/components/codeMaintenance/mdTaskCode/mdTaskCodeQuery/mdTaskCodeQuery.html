@@ -29,7 +29,7 @@
     <div class="row">
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="header" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.header" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header')"></div>&nbsp;
+                <div id="header" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.header" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')"></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].HEADER}}">{{vm.vari[0].HEADER}}</label>
             </div>
         </div>
@@ -37,7 +37,7 @@
     <div class="row">
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="riskAssesmentRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.riskAssesmentRequired" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_REQUIRED, 'Risk_Assessment_Required')"></div>&nbsp;
+                <div id="riskAssesmentRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.riskAssesmentRequired" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_REQUIRED, 'Risk_Assessment_Required', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')"></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}">{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}</label>
             </div>
         </div>
@@ -47,13 +47,13 @@
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDM"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')"></div>&nbsp;
+                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')"></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
         </div>
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="appliesToApqViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAPQ" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')"></div>&nbsp;
+                <div id="appliesToApqViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAPQ" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')"></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
             </div>
         </div>
@@ -67,12 +67,12 @@
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType" value="P"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
                                 <label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.exportType" value="T"
-                                ng-focus="vm.helpModalListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:8')">
                                 <label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
                             </div>
                         </div>

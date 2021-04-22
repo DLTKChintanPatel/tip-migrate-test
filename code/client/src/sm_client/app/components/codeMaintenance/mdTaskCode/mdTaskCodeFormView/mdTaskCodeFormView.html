@@ -50,7 +50,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="header" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly"}}' ng-model="vm.record.header" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header')"></div>&nbsp;
+                        <div id="header" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly"}}' ng-model="vm.record.header" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:5')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].HEADER}}">{{vm.vari[0].HEADER}}</label>
                     </div>
                 </div>
@@ -58,7 +58,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="riskAssesmentRequired" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ"}}' ng-model="vm.record.riskAssesmentRequired" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_REQUIRED, 'Risk_Assessment_Required')"></div>&nbsp;
+                        <div id="riskAssesmentRequired" dx-check-box='{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.domain.isScreenReadOnly || !vm.record.appliesToAPQ"}}' ng-model="vm.record.riskAssesmentRequired" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_REQUIRED, 'Risk_Assessment_Required', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:6')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}">{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}</label>
                     </div>
                 </div>
@@ -68,13 +68,13 @@
                 <div class="col-md-4 col-sm-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <div id="appliesToDmViewer" dx-check-box="{value: undifined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM"
-                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:5')" ></div>&nbsp;
+                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')" ></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToApqViewer" dx-check-box="{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToAPQ" ng-change="vm.appliesToAPQChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:6')" ></div>&nbsp;
+                        <div id="appliesToApqViewer" dx-check-box="{value: false, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToAPQ" ng-change="vm.appliesToAPQChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')" ></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
                     </div>
                 </div>
@@ -88,12 +88,12 @@
                                 <div class="row" id="radioset">
                                     <div class="col-md-6 col-sm-6">
                                         <input type="radio" id="radio1" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.disableTaskCompletion()" 
-                                            value="P" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')">
+                                            value="P" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:9')">
                                         <label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <input type="radio" id="radio2" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.disableTaskCompletion()"
-                                            value="T" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')">
+                                            value="T" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:10')">
                                         <label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
                                     </div>
                                 </div>
@@ -115,7 +115,7 @@
     </div>
 
     <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" >
-            <label ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:9')" >{{TASK_INSTRUCTIONS}}</label>
+            <label ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:11')" >{{TASK_INSTRUCTIONS}}</label>
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_INSTRUCTIONS}}">{{vm.vari[0].TASK_INSTRUCTIONS}}</label>
