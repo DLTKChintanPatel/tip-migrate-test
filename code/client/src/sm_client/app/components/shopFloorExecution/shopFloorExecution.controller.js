@@ -1,4 +1,4 @@
-// LINT_TAG 1499D37A6FE362F88DF5F103FFD0F18E7450193D67922D29D1A439C4D502A9AE
+// LINT_TAG 553AD90748FF1A8CCF6ED924996863CE219CA9EC9B5A59B5E840029CC90B8D6A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17653,14 +17653,14 @@ class ShopFloorExecutionController extends ComponentController {
             //     this.findFormLoaded.riTraceSelect = true;
             // }
             this.timeout(() => {
-                openRiTraceSelect(this, this.currentLowerRecord.receiverNumber, 'beginningSn', this.currentLowerRecord.llSerialNumber);
+                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'beginningSn', this.currentLowerRecord.llSerialNumber);
             }, 0);
         } else if (this.currentLowerRecord.traceByLotCode == 'T' && this.currentLowerRecord.lotCode) {
             // if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
             //     this.findFormLoaded.riTraceSelect = true;
             // }
             this.timeout(() => {
-                openRiTraceSelect(this, this.currentLowerRecord.receiverNumber, 'lotCode', this.currentLowerRecord.lotCode);
+                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'lotCode', this.currentLowerRecord.lotCode);
             }, 0);
         } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
             this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
