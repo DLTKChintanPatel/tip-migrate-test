@@ -196,7 +196,7 @@ public class DatabaseConnection {
         boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
         try {
             if(isMsSQL) {
-                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
+                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
             } else {
                 sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
             }
