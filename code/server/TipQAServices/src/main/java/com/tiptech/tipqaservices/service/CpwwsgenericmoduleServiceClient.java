@@ -1,4 +1,4 @@
-// LINT_TAG E3D7249A3D5823BA0339BA374E2285DC7C7F6C94F11E48C45478D3AB4D16C36B
+// LINT_TAG 697025980CB998D72A9C81BF372A21C81A826A5F3331F863D183B9B3419D15F5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -216,7 +216,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
     private String processXMLStringForDocumentOfManufacturingInsert(GHostTrans manufacturingRecord) throws SQLException {
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-                    + "<tipqapcmcomp xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmcomp\">"
+                    + "<tipqapcmcomp xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmcomp\""
+                    + " xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">"
                     + "   <PCMSFR_MOROUTLNCOMPL_HDR tranType=\"INSERT\">"
                     + "      <MO_ID>%MO_ID_VAL%</MO_ID>"
                     + "      <OP_ID>%OP_ID_VAL%</OP_ID>"
@@ -226,9 +227,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                     + "      <TRANS_DT>%TRANS_DT_VAL%</TRANS_DT>"
                     + "      <COMPLETION_DT>%COMPLETION_DT_VAL%</COMPLETION_DT>"
                     + "      <COMPL_QTY>%COMPL_QTY_VAL%</COMPL_QTY>"
-                    + "      <PCMSFR_MAINHDR tranType=\"UPDATE\">"
-                    + "         <EMPL_ID>%EMPL_ID_VALUE%</EMPL_ID>"
-                    + "      </PCMSFR_MAINHDR>"
+                    + "      <MATL_HNDLR_EMPL_ID>%MATL_HNDLR_EMPL_ID_VALUE%</MATL_HNDLR_EMPL_ID>"
                     + "   </PCMSFR_MOROUTLNCOMPL_HDR>"
                     + "</tipqapcmcomp>";
 
@@ -263,7 +262,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         }
 
         xml = xml.replaceAll("%COMPL_QTY_VAL%", hostQtyAccepted == null ? "0" : String.valueOf(hostQtyAccepted));
-        xml = xml.replaceAll("%EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
+        xml = xml.replaceAll("%MATL_HNDLR_EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
         return xml;
     }
     

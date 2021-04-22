@@ -1327,6 +1327,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
+                if(critRelRecord.getRiPgrpToCritPk() == 0) {
+                    critRelRecord = criteriaDAO.getRiPgrpToCritByquest(critRelRecord);
+                }
                 List<RiPgrpToCrit> existingCriteria = criteriaDAO.getRiPartGroupToCritList(critRelRecord.getPartGroup(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
                 if(!request.getPartGrpToCommCritList().get(i).isIsDeleting()
                         && ((request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )

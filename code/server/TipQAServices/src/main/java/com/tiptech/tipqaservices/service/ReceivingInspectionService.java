@@ -2602,7 +2602,7 @@ public class ReceivingInspectionService {
                 if(StringUtils.isEmpty(riRecord.getCommRefNum()) || "T".equals(riSetup.getUseItemMasterCommRefNum())) {
                     riRecord.setCommRefNum(itemMaster.getCommRefNum());
                 }
-                if(StringUtils.isEmpty(riRecord.getPartGroup()) || "T".equals(riSetup.getUseItemMasterPartFamily())) {
+                if(StringUtils.isEmpty(riRecord.getPartGroup()) || "T".equals(riSetup.getUseItemMasterPartGroup())) {
                     riRecord.setPartGroup(itemMaster.getPartGroup());
                 }
                 if(StringUtils.isEmpty(riRecord.getPartFamily()) || "T".equals(riSetup.getUseItemMasterPartFamily())) {

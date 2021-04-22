@@ -1,6 +1,7 @@
 // LINT_TAG A59CBFBF987249D830ECBC38040FD4E145CE53D9D9597B36AB1A9947A186089E
 package com.tiptech.tipqaweb.config;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.opensaml.saml2.metadata.provider.MetadataProviderException;
@@ -23,7 +24,11 @@ public class CustomSamlEntryPoint extends SAMLEntryPoint {
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authenticationException) throws IOException, ServletException {
         //read your request parameter
         logger.info("inside commence");
-        setRelayState(request.getParameter("moduleId"));
+        if(!StringHelper.isNullorEmpty(request.getParameter("relayState"))) {
+            setRelayState(request.getParameter("relayState"));
+        } else {
+            setRelayState(request.getParameter("moduleId"));
+        }
         super.commence(request, response, authenticationException);
     }
 
