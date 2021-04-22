@@ -10337,3 +10337,4 @@ RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST = A Receiver Number cannot be entered at 
 A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY =  A linked Nonconformance is required for this inspection as one or more criteria have a fail quantity
 PRIMARY_KEY_PK = Primary Key (pk)
 CONFIG_HAS_BEEN_UPDATED_WARN = Configuration has been updated by another user. Please close and re-open to obtain the latest revision.
+INCLUDE_WO_TRAVELER_IN_GENEALOGY = Include Work Order Traveler Reports when generating the Genealogy Package

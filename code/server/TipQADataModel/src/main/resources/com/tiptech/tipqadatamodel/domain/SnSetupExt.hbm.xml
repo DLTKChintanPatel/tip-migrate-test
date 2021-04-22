@@ -47,6 +47,9 @@
         <property name="notifyTemplate" type="string">
             <column length="100" name="NOTIFY_TEMPLATE"/>
         </property>
+        <property name="includeWoTravelerInGenealogy" type="string">
+            <column length="1" name="INCLUDE_TRAVELER_IN_GENEALOGY" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>

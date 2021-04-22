@@ -1,4 +1,4 @@
-// LINT_TAG 7A48639EA8893AC1DD6DC0263F8261A39DE7AE9CA7BFB92B79AAFDEE8358D915
+// LINT_TAG 44268096020478F8F03D7A8549CFD6D830A892492DC5EF1908DAE1B35175F3BF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListRec;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -185,6 +186,7 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -321,6 +323,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private SnSetupDAO snSetupDAO;
+
+    @Autowired
+    private WorkOrderService workOrderService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -3704,6 +3709,12 @@ public class TraceableConfigurationListService {
                 ReportResponseDTO csvReport = traceableConfigurationCsvGenerate(topLevelFolderPath, request, printableList);
                 writePdf(topLevelFolderPath + File.separator + pdfReport.getFilename(), pdfReport.getAttachment());
                 writeCsv(topLevelFolderPath + File.separator + csvReport.getFilename(), csvReport.getAttachment());
+
+                SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
+                if("T".equals(snSetup.getIncludeWoTravelerInGenealogy())){
+                    includeWoTravelerReportInGenealogyForHeader(request.getSelectedIndenturedRecord(), topLevelFolderPath);
+                }
+
                 populateSubFoldersWithReport(printableList, request);
                 File topLevelDir = new File(topLevelTempFolderPath);
                 deleteEmptyDirectorys(topLevelDir);
@@ -3757,6 +3768,7 @@ public class TraceableConfigurationListService {
         Map<Long, ReportResponseDTO> ncReportMap = new HashMap<>();
         Map<Long, ReportResponseDTO> riReportMap = new HashMap<>();
         Map<Long, ReportResponseDTO> ipReportMap = new HashMap<>();
+        Map<String, ReportResponseDTO> travelerReportMap = new HashMap<>();
         Map<Long, List<AttachmentRequestDTO> > ncAttachmentMap = new HashMap<>();
         Map<Long, List<AttachmentRequestDTO> > riAttachmentMap = new HashMap<>();
         Map<Long, List<AttachmentRequestDTO> > ipAttachmentMap = new HashMap<>();
@@ -3859,8 +3871,66 @@ public class TraceableConfigurationListService {
                         }
                     }
                 }
+
+                SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
+                if("T".equals(snSetup.getIncludeWoTravelerInGenealogy())){
+                    includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, partNumber, serialNumber, lotCode);
+                }
             }
         }
+    }
+
+    private void includeWoTravelerReportInGenealogyForHeader(TraceableIndenturedTreeView viewIndentureTopRow
+            , String topLevelPath) throws Exception {
+        Pair<TraceableIndenturedTreeView, String> printableItem = new Pair<>(viewIndentureTopRow, topLevelPath);
+        Map<String, ReportResponseDTO> travelerReportMap = new HashMap<>();
+        includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, viewIndentureTopRow.getPartNumber(),
+                viewIndentureTopRow.getSerialNumber(), viewIndentureTopRow.getLotCode());
+    }
+
+    private void includeWoTravelerReportInGenealogy(Map<String, ReportResponseDTO> travelerReportMap,
+                                                    Pair<TraceableIndenturedTreeView, String> printableItem,
+                                                    String partNumber, String serialNumber, String lotCode) throws Exception {
+        String workOrder = getWorkOrderForTravelerReport(printableItem.getLeft().getWorkOrder(),
+                lotCode, serialNumber, partNumber, printableItem.getLeft().getBusinessUnit());
+
+        WorkOrderQueryRequestDTO travelerReportRequest = new WorkOrderQueryRequestDTO();
+        travelerReportRequest.setWorkOrder(workOrder);
+        travelerReportRequest.setBusinessUnit(printableItem.getLeft().getBusinessUnit());
+
+        String filePath = printableItem.getRight()  + File.separator + workOrder + "_" + "Traveler report";
+
+        if(travelerReportMap.containsKey(workOrder)){
+            writePdf(filePath + ".pdf", travelerReportMap.get(workOrder).getAttachment());
+        }else if(!isNullorEmpty(workOrder)){
+            ReportResponseDTO response = workOrderService.checkForPrintableTravellerReports(travelerReportRequest);
+            if(isNullorEmpty(response.getMessage())){
+                response = workOrderService.generateWorkOrderTravelerReport(travelerReportRequest);
+                writePdf(filePath + ".pdf", response.getAttachment());
+                travelerReportMap.put(workOrder, response);
+            }
+        }
+    }
+
+    private String getWorkOrderForTravelerReport(String workOrder, String lotCode, String serialNum,
+                                                 String partNumber, String businessUnit){
+        if(isNullorEmpty(workOrder) && !isNullorEmpty(lotCode)){
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(businessUnit);
+            List<GWorkOrders> workOrderList = workOrderDAO.getWorkOrders(Arrays.asList(new String[]{lotCode}),
+                    "A", businessUnitList);
+            if(!isNull(workOrderList) && !workOrderList.isEmpty()){
+                workOrder = workOrderList.get(0).getWorkOrder();
+            }
+        }
+
+        if(isNullorEmpty(workOrder)){
+            GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(serialNum, partNumber, businessUnit);
+            if(!isNull(gSerialAssign)){
+                workOrder = gSerialAssign.getWorkOrder();
+            }
+        }
+
+        return workOrder;
     }
 
     public LowerLevelListResponseDTO getAllLowerLevelListByPN(GetTcBomRecordsRequestDTO req) {
@@ -4027,7 +4097,8 @@ public class TraceableConfigurationListService {
         return reportService.removeSpecialCharacters(folderName);
     }
 
-    private boolean createDirectories(String currentPath, TraceableIndenturedTreeView currentItem, List<Pair<TraceableIndenturedTreeView, String>> printableItemsList, List<TraceableIndenturedTreeView> treeList, Map<String, Integer>  duplicateFolderCount) throws Throwable {
+    private boolean createDirectories(String currentPath, TraceableIndenturedTreeView currentItem, List<Pair<TraceableIndenturedTreeView,
+            String>> printableItemsList, List<TraceableIndenturedTreeView> treeList, Map<String, Integer>  duplicateFolderCount) {
         File file = new File(currentPath);
         if (!file.mkdirs()){
             return false;
