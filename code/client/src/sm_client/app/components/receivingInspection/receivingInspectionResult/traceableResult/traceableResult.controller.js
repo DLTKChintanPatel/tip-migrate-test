@@ -1,4 +1,4 @@
-// LINT_TAG 8BAF971B34C18B9CC51B4E108E87BAC79D5C60CD772D00D5912B1EE23239973B
+// LINT_TAG C76684AD8646AF664DB24EE69C5DE7B8B1B85B1A067A21E894CB244A68FE13AF
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -174,7 +174,7 @@ class TraceableResultController extends RIResultController {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let enableTraceFields = this.enableTraceFieldsToEdit();
         dataGrid.beginUpdate();
-        let columns = [ 'beginningSn', 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'shelfLifeExpire' ];
+        let columns = [ 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'shelfLifeExpire' ];
         for (let column of columns) {
             dataGrid.columnOption(column, 'allowEditing', enableTraceFields);
             dataGrid.columnOption(column, 'cssClass', enableTraceFields ? '' : 'readonly');
@@ -295,18 +295,6 @@ class TraceableResultController extends RIResultController {
         gridConfig.onEditorPreparing = (e) => {
             if (!e.row || e.row.rowType != 'data') {
                 return;
-            }
-            if ( e.dataField == "beginningSn" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    for (let data of self.domain.RITraceableResultData) {
-                        if (data.beginningSn == args.value) {
-                            return;
-                        }
-                    }
-                    e.row.data.beginningSn = args.value;
-                    self.valueChanged();
-                };
             }
             if ( e.dataField == "heatCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
@@ -542,16 +530,16 @@ class TraceableResultController extends RIResultController {
             "bindValue":         "dateInsp",
             "ngChangeEventName": "valueChanged",
         }, {
-            "id":                "acceptanceLocation",
-            "elementType":       "searchableinput",
-            "displayLabelID":    "ACCEPTANCE_LOCATION",
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly,
+            "id":                  "acceptanceLocation",
+            "elementType":         "searchableinput",
+            "displayLabelID":      "ACCEPTANCE_LOCATION",
+            "isVisible":           true,
+            "isReadOnly":          this.fieldReadOnly,
             "isLookupIconVisible": true,
-            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
-            "bindValue":         "locationAccept",
-            "ngChangeEventName": "valueChanged",
-            "ngClickEventName":  "openLocationCodeFindForm",
+            "dataSourceName":      "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":           "locationAccept",
+            "ngChangeEventName":   "valueChanged",
+            "ngClickEventName":    "openLocationCodeFindForm",
         },
         ];
     }

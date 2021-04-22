@@ -98,7 +98,7 @@
                                     <label>{{vm.vari[0].ESCALATION_LEVEL_LIMIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" validate-number min="0" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.escLevelLimitBlurred()" ng-model="vm.domain.currentBuRecord.escLevelLimit" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION_LEVEL_LIMIT, 'Escalation_Level_Limit')"/>
+                                    <input type="text" validate-number min="0" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.escLevelLimitBlurred()" ng-model="vm.domain.currentBuRecord.escLevelLimit" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION_LEVEL_LIMIT, 'Escalation_Level_Limit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:7')"/>
                                 </div>
                             </div>
                         </div>
@@ -111,7 +111,7 @@
                                 </div>
                                 <div class="col-md-4 col-sm-6 has-feedback">
                                     <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.escLimitExcContact" ng-blur="vm.dataModified()"/><span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('ESC_LIMIT_EXC_CONTACT')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                        class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION_LIMIT_EXCEEDED_CONTACTS, 'Escalation_Limit_Exceeded_Contacts')"><i class="fa fa-ellipsis-v"></i></span>
+                                        class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION_LIMIT_EXCEEDED_CONTACTS, 'Escalation_Limit_Exceeded_Contacts', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:8')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -125,7 +125,7 @@
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.controlInspectionsAtMbu" ng-true-value="'T'"
                                 ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.currentBuType != 'MASTER'" ng-change="vm.controlInspectionsAtMbuModified()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL, 'Master_Business_Unit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:7')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL, 'Master_Business_Unit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:9')">
                         </div>
                     </div>
                     <div class="row">
@@ -135,7 +135,7 @@
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateArchiveData" ng-true-value="'T'"
                                 ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.currentBuRecord.activatePurgeData = 'F';vm.dataModified()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_DATA_ARCHIVING, 'Master_Business_Unit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:8')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_DATA_ARCHIVING, 'Master_Business_Unit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:10')" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.currentBuRecord.activateArchiveData != 'F'">
@@ -144,7 +144,7 @@
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.activatePurgeData" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateArchiveData == 'F'"
-                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_DATA_PURGING, 'Enable_Data_Purging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:9')" >
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_DATA_PURGING, 'Enable_Data_Purging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:11')" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.currentBuRecord.activatePurgeData == 'T'">
@@ -154,7 +154,7 @@
                         </div>
                         <div class="col-md-3 col-sm-5 has-feedback">
                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activatePurgeData == 'F'" ng-model="vm.domain.currentBuRecord.approvalGroup"
-                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GRP_ALLOW_PURGING, 'Approval_Group_Allow_Purging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:10')"/>
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GRP_ALLOW_PURGING, 'Approval_Group_Allow_Purging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:12')"/>
                             <span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('APPROVAL_FIND_FORM')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -165,7 +165,7 @@
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowMassUpdateItemMaster" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SYNC_ITEM_MASTER_PG_IC_DN, 'Allow_Synchronization_Item_Master_s', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:11')" >
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SYNC_ITEM_MASTER_PG_IC_DN, 'Allow_Synchronization_Item_Master_s', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:13')" >
                         </div>
                     </div>
                 </div>
@@ -184,22 +184,22 @@
                                 <div class="col-md-2 col-sm-6">
                                     <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">{{vm.vari[0].AM_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateAmAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].AM_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:12')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].AM_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:14')" >
                                 </div>
                                 <div class="col-md-2 col-sm-6">
                                     <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">{{vm.vari[0].CA_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateCaAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CA_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:13')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CA_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:15')" >
                                 </div>
                                 <div class="col-md-2 col-sm-6">
                                     <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">{{vm.vari[0].CH_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateChAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CH_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:14')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CH_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:16')" >
                                 </div>
                                 <div class="col-md-2 col-sm-6">
                                     <label ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateNcAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].NC_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:15')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].NC_, 'Increase_level_of_process_screen', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:17')" >
                                 </div>
                             </fieldset>
                         </div>
@@ -213,13 +213,13 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label style="width: 200px;">{{vm.vari[0].MEDICAL_DEVICE_MFG}}</label>
-                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="MED" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].MEDICAL_DEVICE_MFG, 'Complaint_Handling_Version_GB', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:16')" >
+                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="MED" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].MEDICAL_DEVICE_MFG, 'Complaint_Handling_Version_GB', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:18')" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label style="width: 200px;">{{vm.vari[0].STANDARD_COMPLAINT_HANDLING}}</label>
-                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="STD" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_COMPLAINT_HANDLING, 'Complaint_Handling_Version_GB', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:17')" >
+                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="STD" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_COMPLAINT_HANDLING, 'Complaint_Handling_Version_GB', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:19')" >
                                     </div>
                                 </div>
                             </fieldset>
@@ -244,7 +244,7 @@
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
                                                         ng-model="vm.domain.currentBuRecord.insertTagStart" maxlength="4" ng-change="vm.dataModified()" 
-                                                        ng-focus="vm.helpModalListener(vm.vari[0].STARTING_INSERT_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:18')" />
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].STARTING_INSERT_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:20')" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -254,7 +254,7 @@
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
                                                         ng-model="vm.domain.currentBuRecord.insertTagEnd" maxlength="4" ng-change="vm.dataModified()" 
-                                                        ng-focus="vm.helpModalListener(vm.vari[0].ENDING_INSERT_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:19')" />
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].ENDING_INSERT_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:21')" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -264,7 +264,7 @@
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
                                                         ng-model="vm.domain.currentBuRecord.updateTagStart" maxlength="4" ng-change="vm.dataModified()" 
-                                                        ng-focus="vm.helpModalListener(vm.vari[0].STARTING_UPDATE_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:20')" />
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].STARTING_UPDATE_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:22')" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -274,7 +274,7 @@
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
                                                         ng-model="vm.domain.currentBuRecord.updateTagEnd" maxlength="4" ng-change="vm.dataModified()" 
-                                                        ng-focus="vm.helpModalListener(vm.vari[0].ENDING_UPDATE_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:21')" />
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].ENDING_UPDATE_TAG, 'Mass_NC_CA_Comments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:23')" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -284,7 +284,7 @@
                                                 <div class="col-md-7 col-sm-2">
                                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowSearchComments" ng-true-value="'T'"
                                                         ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_COMMENT_SEARCH, 'Allow_Comment_Search', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:22')" >
+                                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_COMMENT_SEARCH, 'Allow_Comment_Search', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:24')" >
                                                 </div>
                                             </div>
                                         </div>
@@ -311,7 +311,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentInsert" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_INSERTING_ATTACHMENTS, 'Allow_Inserting_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:23')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_INSERTING_ATTACHMENTS, 'Allow_Inserting_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:25')" >
                                 </div>
                             </div>
                             <div class="row">
@@ -320,7 +320,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentLink" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LINKING_ATTACHMENTS, 'Allow_Linking_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:24')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LINKING_ATTACHMENTS, 'Allow_Linking_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:26')" >
                                 </div>
                             </div>
                             <div class="row">
@@ -329,7 +329,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentDoc" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LINKING_DM_DOCUMENTS, 'Allow_Linking_DM_Documents', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:25')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LINKING_DM_DOCUMENTS, 'Allow_Linking_DM_Documents', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:27')" >
                                 </div>
                             </div>
                             <div class="row">
@@ -338,7 +338,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowSearchAttachments" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ATTACHMENT_FOR_NC_CA_ORACLE, 'Allow_Attachment_Search_NC_CA', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:26')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ATTACHMENT_FOR_NC_CA_ORACLE, 'Allow_Attachment_Search_NC_CA', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:28')" >
                                 </div>
                             </div>
                         </div>
@@ -353,7 +353,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentRemove" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_REMOVING_ATTACHMENTS, 'Allow_Removing_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:27')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_REMOVING_ATTACHMENTS, 'Allow_Removing_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:29')" >
                                 </div>
                             </div>
                             <div class="row">
@@ -362,7 +362,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentWeb" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_WEB_LINKING_ATTACHMENTS, 'Allow_Web_Linking_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:28')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_WEB_LINKING_ATTACHMENTS, 'Allow_Web_Linking_Attachments', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:30')" >
                                 </div>
                             </div>
                             <!-- <div class="row">
@@ -380,7 +380,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentObtainTemplate" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ABILITY_TO_OBTAIN_DM_TEMPLATES, 'Allow_ability_to_Obtain_DM_Templates', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:29')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ABILITY_TO_OBTAIN_DM_TEMPLATES, 'Allow_ability_to_Obtain_DM_Templates', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:31')" >
                                 </div>
                             </div>
                             <div class="row">
@@ -389,7 +389,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.proprietaryAttachments" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"  ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_USER_CONFIRM_ATTACHMENT_CONSIDERED_PROP_EXPORT_RESTRICTED, 'Prompt_user_if_Attachment', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:30')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"  ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_USER_CONFIRM_ATTACHMENT_CONSIDERED_PROP_EXPORT_RESTRICTED, 'Prompt_user_if_Attachment', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:32')" >
                                 </div>
                             </div>
                             <div class="row">
@@ -398,7 +398,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowAttachLinkTemplate" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ABILITY_LINK_DM_TEMPLATES_SPEC_MAINTENANCE, 'Allow_ability_to_Link_DM_Templates', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:31')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ABILITY_LINK_DM_TEMPLATES_SPEC_MAINTENANCE, 'Allow_ability_to_Link_DM_Templates', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:33')" >
                                 </div>
                             </div>
                         </div>
@@ -421,7 +421,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateTmPm" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PERSONNEL_MASTER_FOR_LOGIN_ID_SETUP, 'Activate_Personnel_Master')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PERSONNEL_MASTER_FOR_LOGIN_ID_SETUP, 'Activate_Personnel_Master', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:34')" >
                                 </div>
                             </div>
                         </div>
@@ -441,7 +441,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateTimeCharging" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.timeChargingModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_TIME_CHARGING_DATA_COLLECTION, 'Activate_Time_Labor_Charging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:32')" >
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.timeChargingModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_TIME_CHARGING_DATA_COLLECTION, 'Activate_Time_Labor_Charging', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:35')" >
                                 </div>
                             </div>
                         </div>
@@ -456,7 +456,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowMultiTime" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateTimeCharging != 'T'" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_MULTI_TIME, 'ALLOW_MULTI_TIME', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:33')" >
+                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateTimeCharging != 'T'" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_MULTI_TIME, 'ALLOW_MULTI_TIME', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:36')" >
                                 </div>
                             </div>
                         </div>
@@ -471,7 +471,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateWoGroupProcessing" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_WORK_ORDER_GROUP_PROCESSING, 'Activate_Work_Order_Group_Processing')">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_WORK_ORDER_GROUP_PROCESSING, 'Activate_Work_Order_Group_Processing', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:37')">
                                 </div>
                             </div>
                         </div>
@@ -486,7 +486,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateOpWitness" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_OPERATION_WITNESS, 'Activate_Operation_Witness')">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_OPERATION_WITNESS, 'Activate_Operation_Witness', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:38')">
                                 </div>
                             </div>
                         </div>

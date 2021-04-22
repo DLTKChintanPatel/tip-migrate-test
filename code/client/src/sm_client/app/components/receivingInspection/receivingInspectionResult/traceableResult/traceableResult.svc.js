@@ -1,4 +1,4 @@
-// LINT_TAG 764DE04B38E7CBACCCE3F51673E74ADB2CCD3805A9E5C10393BC479182084F54
+// LINT_TAG 948A988D16637E6FB5780556321EDB97A29C0134D64AE890C242A8ABDCCF91
 'use strict';
 
 class TraceableResultService {
@@ -26,7 +26,7 @@ class TraceableResultService {
         {
             "alignment":    'center',
             "dataField":    'beginningSn',
-            "allowEditing": flag,
+            "allowEditing": false,
             "caption":      lang.SERIAL_NUMBER
         },
         {
