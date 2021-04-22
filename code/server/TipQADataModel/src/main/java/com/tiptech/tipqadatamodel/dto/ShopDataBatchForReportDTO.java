@@ -1,11 +1,11 @@
-// LINT_TAG F0B799230E41BCD07E8E5B21BA7ED660867C5355A67591E84E9E27F273A0CEAB
+// LINT_TAG 1C1D5E81D9501992E80A438545FCD7EA8F209BF4BED5E0A20C19CC27CF635C15
 package com.tiptech.tipqadatamodel.dto;
 
 
 import java.util.List;
 
 public class ShopDataBatchForReportDTO {
-    String batchNumber;
+    private String batchNumber;
     private List<DataSegmentTypeReportDTO> dataSegmentTypesDTO;
 
     public String getBatchNumber() {

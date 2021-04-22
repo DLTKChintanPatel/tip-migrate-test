@@ -165,36 +165,36 @@
 				<reportElement stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="0" y="17" width="748" height="55" isRemoveLineWhenBlank="true" uuid="0a847a50-85b1-443e-b699-12fe43409d09">
 					<printWhenExpression><![CDATA[$F{showFrameBool}]]></printWhenExpression>
 				</reportElement>
-				<textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="1" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="4a14714b-c433-4530-b5bb-8146e99e8ad1">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textFieldExpression><![CDATA[$F{collectOperationCode}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="120" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="3f7261a5-3764-4a06-bb4a-4c8e6dda594a">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textFieldExpression><![CDATA[$F{collectStepOrder}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="239" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="bbe24df7-ce3f-43d2-b843-905a9467b197">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textFieldExpression><![CDATA[$F{collectSubStepOrder}]]></textFieldExpression>
 				</textField>
-				<textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="360" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="c2d0db30-6233-410c-9e1a-23dea67fe368">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textFieldExpression><![CDATA[$F{collectSegmentName}]]></textFieldExpression>
 				</textField>
-				<textField>
-					<reportElement mode="Opaque" x="491" y="15" width="120" height="15" backcolor="#B3B1B1" uuid="b659573b-e962-4051-bcc5-f68146937c78"/>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="480" y="15" width="140" height="15" backcolor="#B3B1B1" uuid="b659573b-e962-4051-bcc5-f68146937c78"/>
 					<textFieldExpression><![CDATA[$F{completionDate}]]></textFieldExpression>
 				</textField>
-				<textField>
-					<reportElement mode="Opaque" x="119" y="36" width="100" height="15" backcolor="#B8B6B6" uuid="1b5341f8-de22-4c59-a9ef-6efd9e00a3c7">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="119" y="36" width="151" height="15" backcolor="#B8B6B6" uuid="1b5341f8-de22-4c59-a9ef-6efd9e00a3c7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textFieldExpression><![CDATA[$F{endTime}]]></textFieldExpression>
@@ -218,7 +218,7 @@
 					<text><![CDATA[Segment Name]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="491" y="0" width="120" height="15" uuid="2cf9a2df-9bad-4e85-b350-cb4ac645f6c3">
+					<reportElement x="480" y="0" width="140" height="15" uuid="2cf9a2df-9bad-4e85-b350-cb4ac645f6c3">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<text><![CDATA[Completion Date/Time]]></text>
@@ -231,7 +231,7 @@
 					<reportElement x="640" y="0" width="100" height="15" uuid="eb953977-763f-4313-8019-fbbd05c8d1fc"/>
 					<text><![CDATA[Batch Number]]></text>
 				</staticText>
-				<textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement mode="Opaque" x="640" y="15" width="99" height="15" backcolor="#B3B1B1" uuid="b33342c4-060a-4c7e-8682-06f327b79b53">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>

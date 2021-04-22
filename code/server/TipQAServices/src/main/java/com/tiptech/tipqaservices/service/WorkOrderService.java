@@ -1,4 +1,4 @@
-// LINT_TAG 72EDAA5559B3EA09B88B0C45E3EDD5322DC5F88E67CF628505F255AD359DAE42
+// LINT_TAG C77258951F6AB42C827D035B3E6DAFDF04A02627EA0B8C19D274E0E9BD7482A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2441,7 +2441,6 @@ public class WorkOrderService {
 
         GWorkOrderOperationSteps operationStep = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
 
-
         if (!isNull(operationStep)) {
             GOperation operation = operationDAO.getOperationCodeForStep(operationStep.getOperationCode(), businessUnitList,
                     operationStep.getPlanNumber(), operationStep.getPlanRevision(), operationStep.getOpcodeRevision());
@@ -2459,34 +2458,25 @@ public class WorkOrderService {
                     elementIdList = customElementList.getElements().stream().map(CustomElementDTO::getElementId).collect(Collectors.toList());
                 }
 
-                LoadLayoutRequestDTO layoutRequest = new LoadLayoutRequestDTO();
-                layoutRequest.setTypeRev(operationStep.getOpcodeRevision());
-                layoutRequest.setTypeCode(operationStep.getOperationCode());
-                layoutRequest.setScreenName("operationCustomDataCapture");
-                layoutRequest.setBusinessUnit(businessUnit);
-                layoutRequest.setLoginId(userInfo.getLoginId());
+                LoadLayoutRequestDTO layoutRequest = new LoadLayoutRequestDTO(userInfo.getLoginId(), "operationCustomDataCapture",
+                        operationStep.getOperationCode(), operationStep.getOpcodeRevision(), businessUnit);
                 LoadLayoutResponseDTO layout = uiLayoutService.loadUILayout(layoutRequest);
                 String layoutObject = !isNull(layout) ? layout.getLayoutObject() : "";
 
-                CustomElementGetSaveDataRequestDTO custElementDataGetRequest = new CustomElementGetSaveDataRequestDTO();
-                custElementDataGetRequest.setModuleSn(minStepSn);
-                custElementDataGetRequest.setElementId(elementIdList);
-                custElementDataGetRequest.setBusinessUnit(businessUnit);
+                CustomElementGetSaveDataRequestDTO custElementDataGetRequest = new CustomElementGetSaveDataRequestDTO(elementIdList,
+                        minStepSn, businessUnit);
                 CustomElementGetSaveDataResponseDTO customElementDataList = customDataCaptureService.getSnCustomElementsDataAll(custElementDataGetRequest);
 
                 CustomElementDTO timeLapseElement = elementInCustomElementList(customElementList.getElements(), "timeLapseEvent");
 
                 TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList = null;
                 if (!isNull(timeLapseElement)) {
-                    TimeLapseOperationDataRequestDTO timeLapseDataRequest = new TimeLapseOperationDataRequestDTO();
-                    timeLapseDataRequest.setBusinessUnit(businessUnit);
-                    timeLapseDataRequest.setgOperationPk(operation.getGOperationPk());
-                    timeLapseDataRequest.setgUiElementPk(timeLapseElement.getGUiElementsPk());
-                    timeLapseDataRequest.setOpCodeRevision(operationStep.getOpcodeRevision());
-                    timeLapseDataRequest.setWorkOrder(operationStep.getWorkOrder());
-                    timeLapseDataRequest.setSnsn(minStepSn);
+                    TimeLapseOperationDataRequestDTO timeLapseDataRequest = new TimeLapseOperationDataRequestDTO(operation.getGOperationPk(),
+                            timeLapseElement.getGUiElementsPk(), operationStep.getWorkOrder(), operationStep.getOpcodeRevision(),
+                            minStepSn, "shopData", businessUnit);
                     timeLapseDataList = shopFloorService.getTimeLapseOperationDataForAllBatches(timeLapseDataRequest, false);
                 }
+
                 return prepareShopDataSegmentsForReport(customElementList, customElementDataList, batchRecords, timeLapseDataList,
                         operation.getGOperationPk(), layoutObject);
             }

@@ -1,4 +1,4 @@
-// LINT_TAG AD2F74CF4493BC03869318EC36D22DDC9DB86BC4150D2D1CA6A16673AEC4DFA
+// LINT_TAG 3B4ED6C13C55119420481D3DBB1A519C8104AB6E2365E216E38E5547E124CAB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1156,11 +1156,7 @@ public class ReportService {
 
             if (!isNull(customData) && customData.getAttachmentGrp() > 0L) {
                 try {
-                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
-                    attachmentRequest.setAttachmentGrp(customData.getAttachmentGrp());
-                    attachmentRequest.setBusinessUnit(customData.getBusinessUnit());
-                    attachmentRequest.setrStatus("A");
-                    attachmentRequest.setModuleType("SN");
+                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO("SN", "A", customData.getAttachmentGrp(), customData.getBusinessUnit());
                     List<AttachmentResponseDTO> attachmentResponseList = attachmentsDAO.getAttachmentList(attachmentRequest);
                     if (!isNull(attachmentResponseList) && !attachmentResponseList.isEmpty()) {
                         List<String> fileNames = new ArrayList<>();
@@ -1343,11 +1339,8 @@ public class ReportService {
         String attributes = "";
         if (!isNull(customData) && !StringHelper.isNullorEmpty(batchNumber)) {
             try {
-                GetCustomDataCalcRunTimeDataForSnRequestDTO customDataCalcDataRequest = new GetCustomDataCalcRunTimeDataForSnRequestDTO();
-                customDataCalcDataRequest.setSnsn(customData.getSnsn());
-                customDataCalcDataRequest.setBusinessUnit(customData.getBusinessUnit());
-                customDataCalcDataRequest.setElementId(element.getElementId());
-                customDataCalcDataRequest.setBatchNumber(batchNumber);
+                GetCustomDataCalcRunTimeDataForSnRequestDTO customDataCalcDataRequest = new GetCustomDataCalcRunTimeDataForSnRequestDTO(customData.getSnsn(),
+                        element.getElementId(), batchNumber, customData.getBusinessUnit());
                 GetCustomDataCalcRunTimeDataForSnResponseDTO customDataCalcDataRequestResponse = customDataCaptureService.getCustomDataCalcRunTimeDataForSn(customDataCalcDataRequest);
                 attributes = customDataCalcDataRequestResponse.getCustomData().getCustomDataCalc();
             } catch (Exception ex) {
@@ -1457,22 +1450,22 @@ public class ReportService {
         DataSegmentTypeReportDTO dataSegmentTypeReportDTO = new DataSegmentTypeReportDTO();
 
         if (isOnlyLabelValueTypeDataSegment(element.getElementType())) {
-            prepareLabelValueTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+            prepareLabelValueTypeDataSegment(element, dataSegmentTypeReportDTO, customData);
         } else if ("textarea".equals(element.getElementType()) || "attachmentbarWithTextarea".equals(element.getElementType())) {
-            prepareTextBoxAndAttachmentTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+            prepareTextBoxAndAttachmentTypeDataSegment(element, dataSegmentTypeReportDTO, customData);
         } else if ("checkbox".equals(element.getElementType()) || "sectionHeader".equals(element.getElementType())) {
-            prepareCheckboxAndSectionHeaderTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+            prepareCheckboxAndSectionHeaderTypeDataSegment(element, dataSegmentTypeReportDTO, customData);
         } else if ("recordAsset".equals(element.getElementType())) {
-            prepareRecordAssetTypeDataSegment(element, dataSegmentTypeReportDTO, assetCustomData); //Done
+            prepareRecordAssetTypeDataSegment(element, dataSegmentTypeReportDTO, assetCustomData);
         } else if ("spcDataEntry".equals(element.getElementType())) {
             prepareSpcDataTypeDataSegment(element, dataSegmentTypeReportDTO, batchRecord);
         } else if ("timeControlled".equals(element.getElementType())) {
-            prepareTimeControlledTypeDataSegment(element, dataSegmentTypeReportDTO, customData);  //Done
+            prepareTimeControlledTypeDataSegment(element, dataSegmentTypeReportDTO, customData);
         } else if ("radiogroup".equals(element.getElementType())) {
-            prepareRadioGroupTypeDataSegment(element, dataSegmentTypeReportDTO, customData); //Done
+            prepareRadioGroupTypeDataSegment(element, dataSegmentTypeReportDTO, customData);
         } else if ("customDataCalculation".equals(element.getElementType())) {
             preparecustomDataCalTypeDataSegment(element, dataSegmentTypeReportDTO, customData,
-                    isNull(batchRecord) ? null : batchRecord.getBatchNumber()); //Done
+                    isNull(batchRecord) ? null : batchRecord.getBatchNumber());
         } else if ("timeLapseEvent".equals(element.getElementType())) {
             if ("workOrderTravelerReport".equals(reportFrom)) {
                 List<TimeLapseEventTypeDTO> timeLapseEventTypeDtoList = new ArrayList<>();
