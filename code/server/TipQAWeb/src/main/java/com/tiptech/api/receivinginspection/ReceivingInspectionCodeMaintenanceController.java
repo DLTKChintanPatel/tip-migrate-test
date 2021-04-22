@@ -59,7 +59,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         RiSpecCritListResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getRiSpecificCriteriaQueryResult(aRequest);
+                response = riCodeMaintenanceService.getRiSpecificCriteriaQueryResultByRequest(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
