@@ -1,4 +1,4 @@
-// LINT_TAG 2925E7FC1C8CBBDF5EC82823272BAC5F15F31122284465FAA33ADE5CEFB7AACF
+// LINT_TAG 1499D37A6FE362F88DF5F103FFD0F18E7450193D67922D29D1A439C4D502A9AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4808,11 +4808,11 @@ class ShopFloorExecutionController extends ComponentController {
                 nextOp = this.domain.opGridResults[nextIdx];
             }
         }
-        if (nextOp) {
-            this.domain.opResIndex = nextIdx >= this.domain.opGridResults.length ? -1 : nextIdx;
-            this.setCurrentOperation(nextOp, this);
-            this.changeSelectedOpRow(nextOp);
-        }
+        //When no other step is remaining, select the last row
+        this.domain.opResIndex = nextIdx >= this.domain.opGridResults.length ? this.domain.opGridResults.length - 1 : nextIdx;
+        nextOp = this.domain.opGridResults[this.domain.opResIndex];
+        this.setCurrentOperation(nextOp, this);
+        this.changeSelectedOpRow(nextOp);
     }
 
     clickYes() {
