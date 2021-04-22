@@ -65,6 +65,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private List<InterfaceProfileToBuDTO> interfaceProfileListForCurrentBU;
     private String primarySecurityGroup;
     private boolean samlUser;
+    private Map<String, String> userParameters;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -442,6 +443,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setSamlUser(boolean samlUser) {
         this.samlUser = samlUser;
+    }
+
+    public Map<String, String> getUserParameters() {
+        return userParameters;
+    }
+
+    public void setUserParameters(Map<String, String> userParameters) {
+        this.userParameters = userParameters;
     }
 
     @Override

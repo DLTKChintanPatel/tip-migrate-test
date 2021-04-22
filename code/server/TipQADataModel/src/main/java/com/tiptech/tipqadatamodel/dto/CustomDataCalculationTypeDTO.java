@@ -1,4 +1,4 @@
-// LINT_TAG 32FBC1BB0F05FDC7665F881EE6D7166EF7FF156AB2E7F3F46EB8D8A34F36B7F5
+// LINT_TAG D7F19CD5A852746E9766542AD8196DE71CD1D9375B92374346E683F7D01F8C2B
 package com.tiptech.tipqadatamodel.dto;
 
 public class CustomDataCalculationTypeDTO extends DataSegmentTypeCommonDTO{
@@ -11,6 +11,7 @@ public class CustomDataCalculationTypeDTO extends DataSegmentTypeCommonDTO{
 	private String deviceId;
 	private String toleranceMin;
 	private String formula;
+	private String measure;
 
     public String getIdentifier() {
         return identifier;
@@ -82,5 +83,13 @@ public class CustomDataCalculationTypeDTO extends DataSegmentTypeCommonDTO{
 
     public void setFormula(String formula) {
         this.formula = formula;
+    }
+
+    public String getMeasure() {
+        return measure;
+    }
+
+    public void setMeasure(String measure) {
+        this.measure = measure;
     }
 }

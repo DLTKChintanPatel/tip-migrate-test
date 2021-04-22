@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
@@ -64,7 +65,9 @@ import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
@@ -289,6 +292,7 @@ public class LoginController {
         boolean addTipInfoToAuth = false; 
         String applicationId = null;
         boolean samlAuthEnabled = false;
+        String userParams = null;
         try {
             Object credentialObj = authentication.getCredentials();
             SAMLCredential credential = (SAMLCredential)credentialObj;
@@ -307,9 +311,13 @@ public class LoginController {
                 requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
                 applicationId = credential.getAttributeAsString("moduleId");
             } else {
-                //saml/login?moduleId=SFE
-                requestDTO.setModuleId(credential.getRelayState().toUpperCase());
-                applicationId = credential.getRelayState().toUpperCase();
+                if("SFE".equalsIgnoreCase(credential.getRelayState())) {
+                    userParams = credential.getRelayState();
+                } else {
+                    //saml/login?moduleId=SFE
+                    requestDTO.setModuleId(credential.getRelayState().toUpperCase());
+                    applicationId = credential.getRelayState().toUpperCase();
+                }
             }
             addTipInfoToAuth = true;
         } catch(Exception e){
@@ -337,6 +345,21 @@ public class LoginController {
             }
             if(samlAuthEnabled) {
                 response.setSamlUser(true);
+            }
+
+            System.out.println("userParams: " + userParams);
+            if(!StringHelper.isNullorEmpty(userParams)) {
+                Map<String, String> userParamsResp = new HashMap<>();
+                String[] userParamTokens = userParams.split("%3F");
+                for (String token : userParamTokens) {
+                    if(token.contains("%3D")) {
+                        String[] keyValue = token.split("%3D");
+                        if (keyValue.length > 1) {
+                            userParamsResp.put(keyValue[0], keyValue[1]);
+                        }
+                    }
+                }
+                response.setUserParameters(userParamsResp);
             }
 
             if (addTipInfoToAuth) {

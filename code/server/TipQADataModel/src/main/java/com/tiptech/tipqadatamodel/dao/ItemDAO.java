@@ -1,4 +1,4 @@
-// LINT_TAG F6B94D001161926414FCE6A422BE007F32590495C4C4269D22D277847631CA13
+// LINT_TAG 33B15B63A5EAFA7C3C1A511531CDE756E6E11B5BB01059B3A152D5C9C99E657C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1501,7 +1501,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, GBusinessUnit buObject, String workOrder) {
+    public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, GBusinessUnit buObject, String workOrder, String receiverNumber) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT r.risn  \n");
         sb.append("FROM ri_record r LEFT JOIN ri_transact rsm  \n");
@@ -1509,8 +1509,10 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND r.business_unit = rsm.business_unit  \n");
         sb.append("WHERE r.business_unit = :businessUnit  \n");
         
-        sb.append("AND r.part_number = :pn  \n");  
-        if ( StringUtils.isNotEmpty( sn ) ) {
+        sb.append("AND r.part_number = :pn  \n");
+        if(StringUtils.isNotEmpty(receiverNumber)) {
+            sb.append("AND r.receiver_num = :receiverNumber ");
+        } else if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND rsm.beginning_sn = :sn  \n");  
         } else {
             if (buObject != null && StringUtils.isNotEmpty(buObject.getReceiverAsLotCode()) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty(lotCode)) {
@@ -1532,8 +1534,10 @@ public class ItemDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
-        query.setParameter("pn", pn); 
-        if ( StringUtils.isNotEmpty( sn ) ) {
+        query.setParameter("pn", pn);
+        if(StringUtils.isNotEmpty(receiverNumber)) {
+            query.setParameter("receiverNumber", receiverNumber);
+        } else if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
         } else {
             if (buObject != null && StringUtils.isNotEmpty(buObject.getReceiverAsLotCode()) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty(lotCode)) {
@@ -3866,7 +3870,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<RiRecord> getRiRecordsForTraceeableConfigurationReport(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<RiRecord> getRiRecordsForTraceeableConfigurationReport(String receiverNumber, String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT r.RISN, r.RECEIVER_NUM, r.PART_NUMBER  \n");
         sb.append("FROM ri_record r, ri_transact rsm  \n");
@@ -3874,36 +3878,43 @@ public class ItemDAO extends BaseDAO {
         sb.append("AND r.business_unit = rsm.business_unit  \n");
         sb.append("AND r.receiver_num = rsm.receiver_num  \n");
         
-        sb.append("AND r.part_number = :pn  \n");  
-        if ( StringUtils.isNotEmpty( sn ) ) {
-          sb.append("AND rsm.beginning_sn = :sn  \n");  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          sb.append("AND rsm.lot_code = :lotCode  \n");  
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          sb.append("AND rsm.heat_code = :heatCode  \n");  
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          sb.append("AND rsm.date_code = :dateCode  \n");  
+        sb.append("AND r.part_number = :pn  \n");
+        if(!isNullorEmpty(receiverNumber)) {
+            sb.append(" AND r.receiver_num = :receiverNum ");
+        } else {
+            if (StringUtils.isNotEmpty(sn)) {
+                sb.append("AND rsm.beginning_sn = :sn  \n");
+            }
+            if (StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND rsm.lot_code = :lotCode  \n");
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                sb.append("AND rsm.heat_code = :heatCode  \n");
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                sb.append("AND rsm.date_code = :dateCode  \n");
+            }
         }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
-        
-        query.setParameter("pn", pn); 
-        if ( StringUtils.isNotEmpty( sn ) ) {
-          query.setParameter("sn", sn);  
-        }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          query.setParameter("lotCode", lotCode);   
-        } 
-        if ( StringUtils.isNotEmpty( heatCode ) ) {
-          query.setParameter("heatCode", heatCode);   
-        }
-        if ( StringUtils.isNotEmpty( dateCode ) ) {
-          query.setParameter("dateCode", dateCode);   
+        query.setParameter("pn", pn);
+        if(!isNullorEmpty(receiverNumber)) {
+            query.setParameter("receiverNum", receiverNumber);
+        } else {
+            if (StringUtils.isNotEmpty(sn)) {
+                query.setParameter("sn", sn);
+            }
+            if (StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode);
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                query.setParameter("heatCode", heatCode);
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                query.setParameter("dateCode", dateCode);
+            }
         }
         List <Object[]> resultList = query.getResultList();
         

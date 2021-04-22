@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.4641000000000006"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="27"/>
+	<import value="net.sf.jasperreports.engine.JREmptyDataSource"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="Dataset1" uuid="848036c8-3cea-49da-a01f-3a869ad1f14c">
@@ -43,6 +44,7 @@
 	<field name="transactionSequencesList" class="java.util.ArrayList"/>
 	<field name="stepOrderSub" class="java.lang.Long"/>
 	<field name="specInstructionList" class="java.util.ArrayList"/>
+	<field name="shopDataBatchList" class="java.util.ArrayList"/>
 	<title>
 		<band height="206" splitType="Stretch">
 			<staticText>
@@ -202,7 +204,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="254" y="-1" width="245" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
@@ -311,7 +313,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Step Order . Sub"]]></textFieldExpression>
 			</textField>
@@ -321,7 +323,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Description"]]></textFieldExpression>
 			</textField>
@@ -331,7 +333,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Operation Code"]]></textFieldExpression>
 			</textField>
@@ -341,7 +343,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 			</textField>
@@ -354,14 +356,14 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Signoff"]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="90">
+		<band height="119">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
 				<reportElement x="5" y="0" width="95" height="19" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74"/>
@@ -410,6 +412,17 @@
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{specInstructionList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["workOrderTravelerSpecificInstructionSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement style="BoldFont" positionType="Float" stretchType="ElementGroupHeight" x="0" y="94" width="752" height="20" isRemoveLineWhenBlank="true" uuid="cc6b74b3-2dce-4c12-9cce-0bdba3c0c260">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{shopDataBatchList} != null && $F{shopDataBatchList}.size() > 0]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="shopDataBatchList">
+					<subreportParameterExpression><![CDATA[$F{shopDataBatchList}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA["workOrderTravelerShopDataSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
