@@ -1,4 +1,4 @@
-// LINT_TAG 2E77661EE2249EA0375DC0FA52A5FB309C9EFB33CD68A021D124790AD2AE25F1
+// LINT_TAG 421ECA51FF184044A8DB6E7DF859DD3810D55C6A4C1779C7F560F687E43149CF
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -108,10 +108,16 @@ class traceableElementTransactionsListController extends traceableElementTransac
                         "store":    this.transGridData,
                         "paginate": false
                     } );
+                    this.clearDomainSelectedRow();
                     this.transDataGridResults = this.transGridData;
                     this.domain.transDataGridResults = this.transDataGridResults;
                 }
             } );
+    }
+
+    clearDomainSelectedRow() {
+        this.domain.currentRecordIndex = 0;
+        this.domain.selectedGridRow = null;
     }
 
     listGetGridConfig ( self ) {

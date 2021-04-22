@@ -1,4 +1,4 @@
-// LINT_TAG 9E442428A259E882C84ECDFE3815395BD187B7C420AE74B42F8A0B086367B059
+// LINT_TAG B3FF54E41783553795D76B09836524E0DA52F35F808DDEAA95AC371932582864
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -612,7 +612,10 @@ class NcListController extends NonconformanceController {
                     self.setGridOptions();
                     self.domain.setNcList(self.ncListGridData);
                     self.domain.currentRecordIndex = 0;
+                    self.domain.setSelectedListRow(null);
+                    self.ncRowData = null;
                     self.firstLoad = true;
+                    self.domain.setNcData({});
                     self.repaintGrid = false;
                     if (self.ncListGridData && self.ncListGridData.length == 1 && params.previewQuery != true) {
                         self.autoSelectFirst = true;
