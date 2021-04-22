@@ -554,7 +554,22 @@ public class ReceivingInspectionCodeMaintenanceService {
 //            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        }
         response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
-            request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
+        return response;
+    }
+
+    //API Call
+    public RiSpecCritListResponseDTO getRiSpecificCriteriaQueryResultByRequest(RiSpecCritQueryRequestDTO request) {
+        RiSpecCritListResponseDTO response = new RiSpecCritListResponseDTO();
+        List<String> businessUnitList;
+        businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        if(request.isIncludeChildBU()) {
+//            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        } else {
+//            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        }
+        response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaListAndMemoText(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
     
