@@ -1,4 +1,4 @@
-// LINT_TAG FD849727AD01838C09E30C9DFB20ADC1DCD6E5F066FBA65A3C4F6C9DBCE0A61D
+// LINT_TAG E8FEB5B248347C92AD616A692634B65BCFC42275F21E1E9B5C9BC5CB44392C0B
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -49,6 +49,12 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
         $scope.$on( 'RECORD_CHANGED', function (event, arg) {
             self.loadData();
+        } );
+
+        $scope.$on( 'OPERATION_CHANGED', ( ) => {
+            if (this.domain.isShopFloorTransaction) {
+                this.$state.go('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist');
+            }
         } );
 
         this.commentsAttachSettings = {

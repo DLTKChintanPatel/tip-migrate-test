@@ -1,4 +1,4 @@
-// LINT_TAG 4322CAFC0F23206D895C6E5B8AC53A1C7663FD15D269B9527B50C405BAFB60BE
+// LINT_TAG 1499D37A6FE362F88DF5F103FFD0F18E7450193D67922D29D1A439C4D502A9AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4808,11 +4808,11 @@ class ShopFloorExecutionController extends ComponentController {
                 nextOp = this.domain.opGridResults[nextIdx];
             }
         }
-        if (nextOp) {
-            this.domain.opResIndex = nextIdx >= this.domain.opGridResults.length ? -1 : nextIdx;
-            this.setCurrentOperation(nextOp, this);
-            this.changeSelectedOpRow(nextOp);
-        }
+        //When no other step is remaining, select the last row
+        this.domain.opResIndex = nextIdx >= this.domain.opGridResults.length ? this.domain.opGridResults.length - 1 : nextIdx;
+        nextOp = this.domain.opGridResults[this.domain.opResIndex];
+        this.setCurrentOperation(nextOp, this);
+        this.changeSelectedOpRow(nextOp);
     }
 
     clickYes() {
@@ -8611,6 +8611,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.newData.rowId = angular.copy(e.oldData.id);
                     this.tcDetailService.rowUpdating(e, this);
                     this.traceabilityEdited = true;
+                    this.performSnUpperLevelRevValidation();
                 }
                 // } else {
                 //     if ( !e.oldData.isInserted ) {
@@ -8837,6 +8838,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     clickApplyChanges(fromTransactMaterial) {
+        let snUpperLevelRevisionMismatch = false;
+        for (let row of this.tcLowerLevelList) {
+            if (this.snUpperLevelMap.has(row.llUlsn) && this.snUpperLevelMap.get(row.llUlsn) != row.ulRev) {
+                snUpperLevelRevisionMismatch = true;
+                break;
+            }
+        }
+        if (snUpperLevelRevisionMismatch) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
         for (let row of this.tcLowerLevelList) {
             row.validateSerialNumber = row.traceBySerialNumber == 'T';
         }
@@ -9297,51 +9310,24 @@ class ShopFloorExecutionController extends ComponentController {
         return travelerReportGridConfig;
     }
 
-    processTravelerReport() {
-        // if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
-        //     let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
-        //     this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-        //         angular.element('#travelerReportModal').modal('hide');
-        //     });
-        //     return;
-        // }
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
-    }
-
     cancelTravelerReport() {
         angular.element('#travelerReportModal').modal('hide');
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "workOrderTravelerReport";
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+    processTravelerReport () {
+        var params = this.prepParamsForReport();
+        this.dataService.downloadTravellerReport(params).then(result => {
+            let contentDispositionHeader = result.headers('Content-Disposition');
+            let fileName = this.extractReportFileNameFromHeader(contentDispositionHeader);
+            let file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#travelerReportModal').modal('hide');
+        });
     }
 
     prepParamsForReport () {
@@ -13623,6 +13609,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         angular.element("#recordTraceabilityModal").modal("show");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
+        this.snUpperLevelMap = new Map();
     }
 
     okRecordTraceability() {
@@ -17770,6 +17757,25 @@ class ShopFloorExecutionController extends ComponentController {
         this.timeout(() => {
             this.clearTraceability(this.currentLowerRecord);
         }, 0);
+    }
+
+    performSnUpperLevelRevValidation() {
+        let params = {
+            "ulsn":         this.currentLowerRecord.llUlsn,
+            "businessUnit": this.currentLowerRecord.businessUnit
+        };
+        if (!this.snUpperLevelMap.has(this.currentLowerRecord.llUlsn)) {
+            this.tcDetailService.getTraceableConfig(params).then(data => {
+                if (data.mesasge) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.snUpperLevelMap.set(data.snUpperLevel.ulsn, data.snUpperLevel.ulRev);
+                    if (this.currentLowerRecord.ulRev != data.snUpperLevel.ulRev) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage("CONFIG_HAS_BEEN_UPDATED_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
     }
 }
 
