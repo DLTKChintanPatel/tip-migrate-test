@@ -1,4 +1,4 @@
-// LINT_TAG 85245ADD7969BA43D67A1EB58A4BD67965B75D4D3287BCF2360C71C9117FA432
+// LINT_TAG 9223B2981D4B1711568B7488CA8B79EDBD8B2AC00B46E60D67ABAEA4ACF2F3F5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -227,7 +227,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                     + "      <TRANS_DT>%TRANS_DT_VAL%</TRANS_DT>"
                     + "      <COMPLETION_DT>%COMPLETION_DT_VAL%</COMPLETION_DT>"
                     + "      <COMPL_QTY>%COMPL_QTY_VAL%</COMPL_QTY>"
-                    + "      <MATL_HNDLR_EMPL_ID>%MATL_HNDLR_EMPL_ID_VALUE%</MATL_HNDLR_EMPL_ID>"
+                    + "      <PCMSFR_MAINHDR tranType=\"UPDATE\">"
+                    + "         <EMPL_ID>%EMPL_ID_VALUE%</EMPL_ID>"
+                    + "      </PCMSFR_MAINHDR>"
                     + "   </PCMSFR_MOROUTLNCOMPL_HDR>"
                     + "</tipqapcmcomp>";
 
@@ -262,7 +264,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         }
 
         xml = xml.replaceAll("%COMPL_QTY_VAL%", hostQtyAccepted == null ? "0" : String.valueOf(hostQtyAccepted));
-        xml = xml.replaceAll("%MATL_HNDLR_EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
+        xml = xml.replaceAll("%EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
         return xml;
     }
     
