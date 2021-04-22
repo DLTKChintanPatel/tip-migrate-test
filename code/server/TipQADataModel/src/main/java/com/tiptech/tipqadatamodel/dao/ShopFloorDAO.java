@@ -2351,7 +2351,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(planRevision != null){
             sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         }
-        if(changeEventNum != null){
+        if(changeEventNum != null && changeEventNum >= 0){
             sql.append("        AND A.CHANGE_EVENT_NUM = :changeEventNum");
         }
 
@@ -2366,7 +2366,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(planRevision != null){
             query.setParameter("planRevision", planRevision);
         }
-        if(changeEventNum != null){
+        if(changeEventNum != null && changeEventNum >= 0){
             query.setParameter("changeEventNum", changeEventNum);
         }
         

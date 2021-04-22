@@ -311,7 +311,7 @@ public class LoginController {
                 requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
                 applicationId = credential.getAttributeAsString("moduleId");
             } else {
-                if("SFE".equalsIgnoreCase(credential.getRelayState())) {
+                if(!"SFE".equalsIgnoreCase(credential.getRelayState())) {
                     userParams = credential.getRelayState();
                 } else {
                     //saml/login?moduleId=SFE

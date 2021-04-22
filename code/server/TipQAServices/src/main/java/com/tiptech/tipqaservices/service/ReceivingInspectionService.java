@@ -8341,10 +8341,16 @@ public class ReceivingInspectionService {
                 }
 
                 if(incompleteProcessList != null && !incompleteProcessList.isEmpty()) {
+                    String buForRiMaster;
+                    if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
+                        buForRiMaster = gBusinessUnit.getParentBu();
+                    } else {
+                        buForRiMaster = gBusinessUnit.getBusinessUnit();
+                    }
                     for (String receiverNumber : incompleteProcessList) {
                         if("T".equals(riSetup.getSkipactive())) {
                             RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), 0, receiverNumber);
-                            RiMaster riMaster = getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+                            RiMaster riMaster = getRiMaster(riRecord, riSetup, buForRiMaster, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
 
                             //Check for FAI
                             boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
@@ -8354,7 +8360,7 @@ public class ReceivingInspectionService {
                             if(isFaiRequired) {
                                 continue;
                             }
-                            this.processSkipLotReceiverAutomation(receiverNumber, riRecord, riMaster, automatedReceivers, notAutomatedReceivers, gBusinessUnit, false);
+                            this.processSkipLotReceiverAutomation(receiverNumber, riRecord, riMaster, automatedReceivers, notAutomatedReceivers, gBusinessUnit, buForRiMaster, false);
 
 //                            if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
 //                                Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
@@ -8894,7 +8900,7 @@ public class ReceivingInspectionService {
     }
 
     public void processSkipLotReceiverAutomation(String receiverNumber, RiRecord riRecord, RiMaster riMaster, Map<String, String> automatedReceivers,
-                                                 Map<String, String> notAutomatedReceivers, GBusinessUnit gBusinessUnit, boolean isFromInterface) throws Throwable {
+                                                 Map<String, String> notAutomatedReceivers, GBusinessUnit gBusinessUnit, String buForRiMaster, boolean isFromInterface) throws Throwable {
         List<String> buList = getBusinessUnitList(gBusinessUnit);
         boolean newRiMaster = false;
         if(riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster == null && !isNullorEmpty(riRecord.getPartGroup())
@@ -8907,7 +8913,7 @@ public class ReceivingInspectionService {
                 riMaster.setForceFOnNextR("F");
                 riMaster.setRStatus("A");
                 riMaster.setPartNumber(riRecord.getPartNumber());
-                riMaster.setBusinessUnit(riRecord.getBusinessUnit());
+                riMaster.setBusinessUnit(buForRiMaster);
                 riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : "N/A");
                 riMaster.setPartFamily(!isNull(riRecord.getPartFamily()) ? riRecord.getPartFamily() : "N/A");
                 riMaster.setManufacturer(!isNull(riRecord.getManufacturer()) ? riRecord.getManufacturer() : "N/A");
@@ -9087,10 +9093,16 @@ public class ReceivingInspectionService {
                                                List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface) throws Throwable {
         Map<String, String> automatedReceivers = new HashMap<>();
         Map<String, String> notAutomatedReceivers = new HashMap<>();
+        String buForRiMaster;
+        if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
+            buForRiMaster = gBusinessUnit.getParentBu();
+        } else {
+            buForRiMaster = gBusinessUnit.getBusinessUnit();
+        }
         if("T".equals(riSetup.getSkipactive())) {
             RiRecord riRecord = receivingDAO.getRiRecord(gBusinessUnit.getBusinessUnit(), 0, receiverNum);
             RiMaster riMaster = getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
-            this.processSkipLotReceiverAutomation(receiverNum, riRecord, riMaster, automatedReceivers, notAutomatedReceivers, gBusinessUnit, isFromInterface);
+            this.processSkipLotReceiverAutomation(receiverNum, riRecord, riMaster, automatedReceivers, notAutomatedReceivers, gBusinessUnit, buForRiMaster, isFromInterface);
         }
         if(!automatedReceivers.isEmpty()) {
             return true;
