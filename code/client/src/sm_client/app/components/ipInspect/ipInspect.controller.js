@@ -147,6 +147,8 @@ class IpInspectController extends ComponentController {
                 this.parentScope.createIPInspect();
                 this.domain.ignoreUrl = true;
             }
+        } else if (!this.objectIsEmpty(this.userData.userParameters)) {
+            this.parentScope.createIPInspect();
         }
     }
 
