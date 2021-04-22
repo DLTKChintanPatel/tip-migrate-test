@@ -1,4 +1,4 @@
-// LINT_TAG F47B109AB1C801F2C715B94EDFA65B58623D56C3574A591D28E0932F23DEC9A4
+// LINT_TAG EE55B71ABF41957AF810942E5425CE9532F3B4DDB0DB029082AA58E87057D176
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1764,7 +1764,7 @@ public class TraceableConfigurationListService {
             responseChart.setRiCount(0);
         }
 
-        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), req.getUlTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, null));
+        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), req.getUlTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, req.getInventoryItemNumber()));
         responseChart.setChildren(chartChildren);
 
         response.setTraceableIndenturedTreeView(responseTree);
