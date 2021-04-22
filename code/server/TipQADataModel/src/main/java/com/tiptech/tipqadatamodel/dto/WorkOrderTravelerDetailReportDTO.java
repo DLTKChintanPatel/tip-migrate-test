@@ -1,4 +1,4 @@
-// LINT_TAG D56C4953364F163108F1972727D1C239AC98AD0A944C78A944C3BAADE15C6079
+// LINT_TAG 95C74DEBDFC9A1222B67F0C826E2AF6A9EACDB3B7E661F0E1B6347026F5CD84F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ public class WorkOrderTravelerDetailReportDTO {
     private Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial;
     private Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial;
     private List<SnSpecInstructionsDTO> specInstructionList;
+    private List<ShopDataBatchForReportDTO> shopDataBatchList;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
         this.stepOrder = ((BigDecimal) element[0]).longValue();
@@ -162,5 +163,13 @@ public class WorkOrderTravelerDetailReportDTO {
 
     public void setSpecInstructionList(List<SnSpecInstructionsDTO> specInstructionList) {
         this.specInstructionList = specInstructionList;
+    }
+
+    public List<ShopDataBatchForReportDTO> getShopDataBatchList() {
+        return shopDataBatchList;
+    }
+
+    public void setShopDataBatchList(List<ShopDataBatchForReportDTO> shopDataBatchList) {
+        this.shopDataBatchList = shopDataBatchList;
     }
 }

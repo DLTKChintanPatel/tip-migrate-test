@@ -1,4 +1,4 @@
-// LINT_TAG 4F4D5E6A3D0EB5DCD252F81FCD098086D78E4DB21DB5FE20D41CE7174A61D1F9
+// LINT_TAG B4B95E4A3DCE94A2AFD29192E50947DAF148F3515F85BD21AD3DFB6CED496C64
 package com.tiptech.tipqadatamodel.dto;
 
 public class TimeLapseEventTypeDTO extends DataSegmentTypeCommonDTO {
@@ -14,6 +14,13 @@ public class TimeLapseEventTypeDTO extends DataSegmentTypeCommonDTO {
 	private String timeLapseEventLabel;
 	private String subStepOrder;
 	private boolean showFrameBool;
+    private String collectOperationCode;
+    private String collectStepOrder;
+    private String collectSubStepOrder;
+    private String collectSegmentName;
+    private String completionDate;
+    private String batchNumber;
+    private String endTime;
 
     public String getStepOrder() {
         return stepOrder;
@@ -109,5 +116,61 @@ public class TimeLapseEventTypeDTO extends DataSegmentTypeCommonDTO {
 
     public void setShowFrameBool(boolean showFrameBool) {
         this.showFrameBool = showFrameBool;
+    }
+
+    public String getCollectOperationCode() {
+        return collectOperationCode;
+    }
+
+    public void setCollectOperationCode(String collectOperationCode) {
+        this.collectOperationCode = collectOperationCode;
+    }
+
+    public String getCollectStepOrder() {
+        return collectStepOrder;
+    }
+
+    public void setCollectStepOrder(String collectStepOrder) {
+        this.collectStepOrder = collectStepOrder;
+    }
+
+    public String getCollectSubStepOrder() {
+        return collectSubStepOrder;
+    }
+
+    public void setCollectSubStepOrder(String collectSubStepOrder) {
+        this.collectSubStepOrder = collectSubStepOrder;
+    }
+
+    public String getCollectSegmentName() {
+        return collectSegmentName;
+    }
+
+    public void setCollectSegmentName(String collectSegmentName) {
+        this.collectSegmentName = collectSegmentName;
+    }
+
+    public String getCompletionDate() {
+        return completionDate;
+    }
+
+    public void setCompletionDate(String completionDate) {
+        this.completionDate = completionDate;
+    }
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
+    public String getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(String endTime) {
+        this.endTime = endTime;
     }
 }

@@ -37,10 +37,10 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="20" splitType="Stretch">
+		<band height="30" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="110" y="0" width="600" height="20" uuid="892c5253-222c-4bf8-838b-e2c1263d8339">
+				<reportElement x="110" y="4" width="600" height="20" uuid="892c5253-222c-4bf8-838b-e2c1263d8339">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -54,7 +54,7 @@
 				<textFieldExpression><![CDATA[$F{fieldValue}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement x="0" y="0" width="100" height="19" uuid="c01950eb-1176-4f50-806e-b7e42ae4542e">
+				<reportElement x="0" y="5" width="100" height="19" uuid="c01950eb-1176-4f50-806e-b7e42ae4542e">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement>
@@ -63,7 +63,7 @@
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
 			<image onErrorType="Blank">
-				<reportElement x="686" y="1" width="20" height="18" uuid="88fae909-9cb9-425b-b98c-f9e51d20e1a8"/>
+				<reportElement x="686" y="4" width="20" height="18" uuid="88fae909-9cb9-425b-b98c-f9e51d20e1a8"/>
 				<imageExpression><![CDATA[$F{fieldType}.equals( "datetime" ) ? "/image/datetime.png" : ($F{fieldType}.equals( "date" ) ? "/image/date.png" : "")]]></imageExpression>
 			</image>
 		</band>
