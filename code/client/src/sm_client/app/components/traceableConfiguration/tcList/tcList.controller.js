@@ -1,4 +1,4 @@
-// LINT_TAG D5B5EBA3D532A263C15F4052EB404CBB88ABF11EAE2544E02DDC2EFE226778D6
+// LINT_TAG F2218B305329C1DF2D871248B30E35CF693BD7ADDF164882C53F5F2DB7D762CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -742,7 +742,7 @@ class TcListController extends TraceableConfigurationController {
     }
 
     disableMassCompletion() {
-        return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length <= 1
+        return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
             || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
             || this.isDisabledFromSFE());
     }
