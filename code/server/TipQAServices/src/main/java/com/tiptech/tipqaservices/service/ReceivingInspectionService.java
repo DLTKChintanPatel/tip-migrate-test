@@ -9101,7 +9101,7 @@ public class ReceivingInspectionService {
         }
         if("T".equals(riSetup.getSkipactive())) {
             RiRecord riRecord = receivingDAO.getRiRecord(gBusinessUnit.getBusinessUnit(), 0, receiverNum);
-            RiMaster riMaster = getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+            RiMaster riMaster = getRiMaster(riRecord, riSetup, buForRiMaster, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
             this.processSkipLotReceiverAutomation(receiverNum, riRecord, riMaster, automatedReceivers, notAutomatedReceivers, gBusinessUnit, buForRiMaster, isFromInterface);
         }
         if(!automatedReceivers.isEmpty()) {
@@ -9404,7 +9404,13 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
         boolean skippable = false;
         if("T".equals(riSetup.getSkipactive())) {
-            RiMaster riMaster = getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+            String buForRiMaster;
+            if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
+                buForRiMaster = gBusinessUnit.getParentBu();
+            } else {
+                buForRiMaster = gBusinessUnit.getBusinessUnit();
+            }
+            RiMaster riMaster = getRiMaster(riRecord, riSetup, buForRiMaster, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
             if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot())
                     && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
                 Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;

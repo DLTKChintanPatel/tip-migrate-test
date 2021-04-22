@@ -98,7 +98,7 @@ public class SnSpecInstDAO extends BaseDAO {
         query.setParameter("operationCode", operationCode);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("stepOrderSub", stepOrderSub);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
 
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
 
@@ -277,7 +277,7 @@ public class SnSpecInstDAO extends BaseDAO {
         query.addEntity(SnSpecInstructions.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
         return snSpecInstructionsList;
     }
@@ -361,7 +361,7 @@ public class SnSpecInstDAO extends BaseDAO {
         query.addEntity(SnSpecInstructions.class);
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         if (additionalParams != null) {
             if (!StringHelper.isNullorEmpty(additionalParams.getOperationCode())) {
                 query.setParameter("operationCode", additionalParams.getOperationCode());

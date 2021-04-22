@@ -311,12 +311,14 @@ public class LoginController {
                 requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
                 applicationId = credential.getAttributeAsString("moduleId");
             } else {
-                if("SFE".equalsIgnoreCase(credential.getRelayState())) {
+                if(!"SFE".equalsIgnoreCase(credential.getRelayState())) {
                     userParams = credential.getRelayState();
+                    System.out.println("userParams2: " + userParams);
                 } else {
                     //saml/login?moduleId=SFE
                     requestDTO.setModuleId(credential.getRelayState().toUpperCase());
                     applicationId = credential.getRelayState().toUpperCase();
+                    System.out.println("userParams3: " + userParams);
                 }
             }
             addTipInfoToAuth = true;
@@ -350,10 +352,10 @@ public class LoginController {
             System.out.println("userParams: " + userParams);
             if(!StringHelper.isNullorEmpty(userParams)) {
                 Map<String, String> userParamsResp = new HashMap<>();
-                String[] userParamTokens = userParams.split("%3F");
+                String[] userParamTokens = userParams.split("\\?");
                 for (String token : userParamTokens) {
-                    if(token.contains("%3D")) {
-                        String[] keyValue = token.split("%3D");
+                    if(token.contains("=")) {
+                        String[] keyValue = token.split("=");
                         if (keyValue.length > 1) {
                             userParamsResp.put(keyValue[0], keyValue[1]);
                         }
