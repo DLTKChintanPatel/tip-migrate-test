@@ -34,7 +34,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         if (!isNullorEmpty(routeRevAlias)) {
             sb.append("AND B.ROUTE_REV <= ").append(routeRevAlias).append("\n");
         }
-        if (!isNullorEmpty(changeEventAlias)) {
+        if (!isNullorEmpty(changeEventAlias) && (Integer.parseInt(changeEventAlias) >= 0)) {
             sb.append("AND B.CHANGE_EVENT_NUM <= ").append(changeEventAlias).append("\n");
         }
         sb.append("GROUP BY B.GROUP_ID ");
