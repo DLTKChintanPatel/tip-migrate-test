@@ -1,4 +1,4 @@
-// LINT_TAG 44268096020478F8F03D7A8549CFD6D830A892492DC5EF1908DAE1B35175F3BF
+// LINT_TAG F47B109AB1C801F2C715B94EDFA65B58623D56C3574A591D28E0932F23DEC9A4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1572,20 +1572,24 @@ public class TraceableConfigurationListService {
             boolean isNcOpen = false;
             boolean isIpOpen = false;
             boolean isRiOpen = false;
-            if(StringUtils.isNotEmpty(lowerList1.getLlPartNumber()) || StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode()) || StringUtils.isNotEmpty(lowerList1.getHeatCode()) || StringUtils.isNotEmpty(lowerList1.getDateCode())) {
+            if(StringUtils.isNotEmpty(lowerList1.getLlPartNumber()) || StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode())
+                    || StringUtils.isNotEmpty(lowerList1.getHeatCode()) || StringUtils.isNotEmpty(lowerList1.getDateCode()) || StringUtils.isNotEmpty(lowerList1.getReceiverNumber())) {
                 //temp till further requirments 
                 List<Long> ipList = new ArrayList<>();
                 List<IpRecMinimalInfoObj> ipRecList = new ArrayList<>();
                 List<Long> riList = new ArrayList<>();
                 List<RiRecMinimalInfoObj> riRecList = new ArrayList<>();
                 List<Long> tiList = new ArrayList<>();
-                if(!isNullorEmpty(lowerList1.getLlPartNumber()) && (!isNullorEmpty(lowerList1.getLlSerialNumber()) || !isNullorEmpty(lowerList1.getLotCode()) || !isNullorEmpty(lowerList1.getHeatCode()) || !isNullorEmpty(lowerList1.getDateCode()))) {
+                boolean isTraceabilityAvailable = !isNullorEmpty(lowerList1.getLlPartNumber()) && (!isNullorEmpty(lowerList1.getLlSerialNumber()) || !isNullorEmpty(lowerList1.getLotCode()) || !isNullorEmpty(lowerList1.getHeatCode()) || !isNullorEmpty(lowerList1.getDateCode()));
+                if(isTraceabilityAvailable) {
                     ncList = nonconformanceDAO.getNcList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                     ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                     ipRecList = itemDAO.getIpBasicInfoList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
-                    riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder());
                     riRecList = itemDAO.getRiBasicInfoList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                     tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
+                }
+                if(isTraceabilityAvailable || !isNullorEmpty(lowerList1.getReceiverNumber())) {
+                    riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder(), lowerList1.getReceiverNumber());
                 }
                 tempChart.setNcCount(ncList.size());
                 tempChart.setClassName("default");
@@ -1685,10 +1689,10 @@ public class TraceableConfigurationListService {
         boolean isNcOpen = false;
         boolean isIpOpen = false;
         boolean isRiOpen = false;
-        if(!isNullorEmpty(req.getUlPartNumber()) && (!isNullorEmpty(req.getUlSerialNumber()) || !isNullorEmpty(req.getUlLotCode()) || !isNullorEmpty(req.getUlHeatCode()) || !isNullorEmpty(req.getUlDateCode()))) {
+        boolean isTraceabilityAvailable = !isNullorEmpty(req.getUlPartNumber()) && (!isNullorEmpty(req.getUlSerialNumber()) || !isNullorEmpty(req.getUlLotCode()) || !isNullorEmpty(req.getUlHeatCode()) || !isNullorEmpty(req.getUlDateCode()));
+        if(isTraceabilityAvailable) {
             //temp till further requirements 
             //List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
-
             responseChart.setClassName("default");
             List<Nonconform> ncList = nonconformanceDAO.getNcList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             responseChart.setNcCount(ncList.size());
@@ -1733,26 +1737,31 @@ public class TraceableConfigurationListService {
                     break;
                 }
             }
-            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder());
+            List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
+            responseChart.setTiCount(tiList.size());
+            responseChart.setTiList(tiList);
+        } else {
+            responseChart.setNcCount(0);
+            responseChart.setIpCount(0);
+            responseChart.setTiCount(0);
+        }
+
+        if(isTraceabilityAvailable || !isNullorEmpty(req.getUlReceiverNumber())) {
+            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder(), req.getUlReceiverNumber());
             responseChart.setRiCount(riList.size());
             responseChart.setRisnList(riList);
             List<RiRecMinimalInfoObj> riRecList = itemDAO.getRiBasicInfoList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             responseChart.setRiRecList(riRecList);
             for(RiRecMinimalInfoObj riInfo : riRecList){
                 if(!isRiOpen){
-                   isRiOpen = !"C".equals(riInfo.getRiStatus());
+                    isRiOpen = !"C".equals(riInfo.getRiStatus());
                 }
                 if(isRiOpen){
                     break;
                 }
             }
-            List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
-            responseChart.setTiCount(tiList.size());
-            responseChart.setTiList(tiList);
         } else {
-            responseChart.setIpCount(0);
             responseChart.setRiCount(0);
-            responseChart.setTiCount(0);
         }
 
         responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), req.getUlTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, null));
@@ -1871,10 +1880,11 @@ public class TraceableConfigurationListService {
         }
 
         if(req.getUlsn() == 0) {
-            if(StringUtils.isNotEmpty(req.getLlSerialNumber()) || StringUtils.isNotEmpty(req.getLotCode()) || StringUtils.isNotEmpty(req.getHeatCode()) || StringUtils.isNotEmpty(req.getDateCode()) || StringUtils.isNotEmpty(req.getWorkOrder())) {
+            boolean isTraceabilityAvailable = StringUtils.isNotEmpty(req.getLlSerialNumber()) || StringUtils.isNotEmpty(req.getLotCode()) || StringUtils.isNotEmpty(req.getHeatCode())
+                    || StringUtils.isNotEmpty(req.getDateCode()) || StringUtils.isNotEmpty(req.getWorkOrder());
+            if(isTraceabilityAvailable) {
                 List<Long> ncList = itemDAO.getNc(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
                 List<Long> ipList = itemDAO.getIp(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
-                List<Long> riList = itemDAO.getRi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder());
                 List<Long> tiList = itemDAO.getTi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
                 if(ncList.size() > 0) {
                     response.setNcList(nonconformanceDAO.getNonconformList(ncList, req.getBusinessUnit()));
@@ -1882,14 +1892,17 @@ public class TraceableConfigurationListService {
                 if(ipList.size() > 0) {
                     response.setIpList(inspectionDAO.getIPInspectList(businessUnits, ipList));
                 }
-                if(riList.size() > 0) {
-                    response.setRiList(riRecordDAO.getSiRecordByRisn(riList, businessUnits));
-                }
                 if(tiList.size() > 0) {
                     response.setTiList(testInspectListDAO.getTestInspectList(tiList, businessUnits));
                 }
 
                 response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(req.getLlSerialNumber(), req.getLlPartNumber(), req.getBusinessUnit()));
+            }
+            if(isTraceabilityAvailable || StringUtils.isNotEmpty(req.getReceiverNumber())) {
+                List<Long> riList = itemDAO.getRi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder(), req.getReceiverNumber());
+                if(riList.size() > 0) {
+                    response.setRiList(riRecordDAO.getSiRecordByRisn(riList, businessUnits));
+                }
             }
 
         } else {
@@ -1934,16 +1947,19 @@ public class TraceableConfigurationListService {
 
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerList1 : lowerList) {
-
-            if(StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode()) || StringUtils.isNotEmpty(lowerList1.getHeatCode()) || StringUtils.isNotEmpty(lowerList1.getDateCode()) || StringUtils.isNotEmpty(lowerList1.getWorkOrder())) {
+            boolean isTraceabilityAvailable = StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode()) || StringUtils.isNotEmpty(lowerList1.getHeatCode())
+                    || StringUtils.isNotEmpty(lowerList1.getDateCode()) || StringUtils.isNotEmpty(lowerList1.getWorkOrder());
+            if(isTraceabilityAvailable) {
                 List<Long> ncList = itemDAO.getNc(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 nc.addAll(ncList);
                 List<Long> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 ip.addAll(ipList);
-                List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder());
-                ri.addAll(riList);
                 List<Long> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 ti.addAll(tiList);
+            }
+            if(isTraceabilityAvailable || StringUtils.isNotEmpty(lowerList1.getReceiverNumber())) {
+                List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder(), lowerList1.getReceiverNumber());
+                ri.addAll(riList);
             }
 
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
@@ -1969,20 +1985,24 @@ public class TraceableConfigurationListService {
                 }
             }
         }
-        if(StringUtils.isNotEmpty(req.getUlSerialNumber()) || StringUtils.isNotEmpty(req.getUlLotCode()) || StringUtils.isNotEmpty(req.getUlHeatCode()) || StringUtils.isNotEmpty(req.getUlDateCode())) {
+
+        boolean isTraceabiltyAvailable = StringUtils.isNotEmpty(req.getUlSerialNumber()) || StringUtils.isNotEmpty(req.getUlLotCode()) || StringUtils.isNotEmpty(req.getUlHeatCode()) || StringUtils.isNotEmpty(req.getUlDateCode());
+        if( isTraceabiltyAvailable) {
             List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             nc.addAll(ncList);
             List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ip.addAll(ipList);
-            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder());
-            ri.addAll(riList);
             List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ti.addAll(tiList);
 
             response.setNcList(nc);
             response.setIpList(ip);
-            response.setRiList(ri);
             response.setTiList(ti);
+        }
+        if(isTraceabiltyAvailable || StringUtils.isNotEmpty(req.getUlReceiverNumber())) {
+            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder(), req.getUlReceiverNumber());
+            ri.addAll(riList);
+            response.setRiList(ri);
         }
 
         return response;
@@ -3779,99 +3799,98 @@ public class TraceableConfigurationListService {
                 String lotCode = printableItem.getLeft().getUlsn() == 0 ? printableItem.getLeft().getLotCode() : printableItem.getLeft().getUlLotCode();
                 String heatCode = printableItem.getLeft().getUlsn() == 0 ? printableItem.getLeft().getHeatCode() : printableItem.getLeft().getUlHeatCode();
                 String dateCode = printableItem.getLeft().getUlsn() == 0 ? printableItem.getLeft().getDateCode() : printableItem.getLeft().getUlDateCode();
+                String receiverNumber = printableItem.getLeft().getUlsn() == 0 ? printableItem.getLeft().getReceiverNumber() : printableItem.getLeft().getUlReceiverNumber();
                 String businessUnit = printableItem.getLeft().getBusinessUnit();
-                if(!isNullorEmpty(partNumber) && (!isNullorEmpty(serialNumber) || !isNullorEmpty(lotCode) || !isNullorEmpty(heatCode) || !isNullorEmpty(dateCode))) {
-                    if (request.isGenerateNC()) {
-                        List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
-                        for (Nonconform nc : ncList) {
-                            String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
-                            NcKeyDataDTO ncReq = new NcKeyDataDTO();
-                            ncReq.setNcsn(nc.getNcsn());
-                            ncReq.setNcType(nc.getNcType());
-                            ncReq.setBusinessUnit(request.getBusinessUnit());
-                            ncReq.setSerialNum(serialNumber);
-                            ncReq.setDateCode(dateCode);
-                            ncReq.setHeatCode(heatCode);
-                            ncReq.setLotCode(lotCode);
-                            if(nonconformanceReportService.skipNcReport(ncReq)){
-                                continue;
-                            }
-                            if(ncReportMap.containsKey(nc.getNcsn())) {
-                                ReportResponseDTO reportResponse = ncReportMap.get(nc.getNcsn());
-                                List<AttachmentRequestDTO> attachmentRequestList = ncAttachmentMap.get(nc.getNcsn());
-                                writePdf(filePath + ".pdf", reportResponse.getAttachment());
-                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
-                            } else {
-                                List<Long> attachmentList = new ArrayList<>();
-                                ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
-                                writePdf(filePath + ".pdf", response.getAttachment());
-                                List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
-                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
-                                ncReportMap.put(nc.getNcsn(), response);
-                                ncAttachmentMap.put(nc.getNcsn(), attachmentRequestList);
-                            }
+                boolean isTraceabilityAvailable = !isNullorEmpty(partNumber) && (!isNullorEmpty(serialNumber) || !isNullorEmpty(lotCode) || !isNullorEmpty(heatCode) || !isNullorEmpty(dateCode));
+                if (request.isGenerateNC() && isTraceabilityAvailable) {
+                    List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
+                    for (Nonconform nc : ncList) {
+                        String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
+                        NcKeyDataDTO ncReq = new NcKeyDataDTO();
+                        ncReq.setNcsn(nc.getNcsn());
+                        ncReq.setNcType(nc.getNcType());
+                        ncReq.setBusinessUnit(request.getBusinessUnit());
+                        ncReq.setSerialNum(serialNumber);
+                        ncReq.setDateCode(dateCode);
+                        ncReq.setHeatCode(heatCode);
+                        ncReq.setLotCode(lotCode);
+                        if(nonconformanceReportService.skipNcReport(ncReq)){
+                            continue;
                         }
+                        if(ncReportMap.containsKey(nc.getNcsn())) {
+                            ReportResponseDTO reportResponse = ncReportMap.get(nc.getNcsn());
+                            List<AttachmentRequestDTO> attachmentRequestList = ncAttachmentMap.get(nc.getNcsn());
+                            writePdf(filePath + ".pdf", reportResponse.getAttachment());
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                        } else {
+                            List<Long> attachmentList = new ArrayList<>();
+                            ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
+                            writePdf(filePath + ".pdf", response.getAttachment());
+                            List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                            ncReportMap.put(nc.getNcsn(), response);
+                            ncAttachmentMap.put(nc.getNcsn(), attachmentRequestList);
+                        }
+                    }
 
-                    }
-                    if (request.isGenerateRI()) {
-                        List<RiRecord> riList = itemDAO.getRiRecordsForTraceeableConfigurationReport(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
-                        for (RiRecord ri : riList) {
-                            String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + "RI" + "_" + ri.getReceiverNum();
-                            if(riReportMap.containsKey(ri.getRisn())) {
-                                ReportResponseDTO reportResponse = riReportMap.get(ri.getRisn());
-                                List<AttachmentRequestDTO> attachmentRequestList = riAttachmentMap.get(ri.getRisn());
-                                writePdf(filePath + ".pdf", reportResponse.getAttachment());
-                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
-                            } else {
-                                List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
-                                ReceivingInspectionRecordRequestDTO riReportRequest = new ReceivingInspectionRecordRequestDTO();
-                                String webAppContextPath = context.getRealPath("");
-                                String riCompiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
-                                riReportRequest.setBusinessUnit(request.getBusinessUnit());
-                                List risnList = new ArrayList<>();
-                                risnList.add(ri.getRisn());
-                                // The previous report had identification, result, purchase details and sql query sections
-                                // Stopping other sections from showing
-                                riReportRequest.setIncludeInspectionCriteria(true);
-                                riReportRequest.setIncludeImageOnHeader(false);
-                                riReportRequest.setIncludeToolNumbersList(false);
-                                riReportRequest.setPrintRelatedAttachments(false);
-                                riReportRequest.setIncludePurchasingDetail(true);
-                                riReportRequest.setShowSqlQueryOnReport(true);
-                                riReportRequest.setIncludeDetailedMeasurement(false);
-                                riReportRequest.setRisnList(risnList);
-                                riReportRequest.setReportOption("selectedCurRi");
-                                riReportRequest.setRisn(ri.getRisn());
-                                ReportResponseDTO response = receivingInspectionCodeMaintenanceService.fillRiReport(riCompiledReportFilePath, riReportRequest, attachmentList);
-                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentList);
-                                writePdf(filePath + ".pdf", response.getAttachment());
-                                riReportMap.put(ri.getRisn(), response);
-                                riAttachmentMap.put(ri.getRisn(), attachmentList);
-                            }
-                        }
-                    }
-                    if (request.isGenerateIP()) {
-                        List<Long> ipList = itemDAO.getIp(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
-                        for (Long ipsn : ipList) {
-                            String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + "IP" + "_" + ipsn;
-                            if (ipReportMap.containsKey(ipsn)) {
-                                ReportResponseDTO reportResponse = ipReportMap.get(ipsn);
-                                List<AttachmentRequestDTO> attachmentRequestList = ipAttachmentMap.get(ipsn);
-                                writePdf(filePath + ".pdf", reportResponse.getAttachment());
-                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
-                            } else {
-                                List<Long> attachmentList = new ArrayList<>();
-                                ReportResponseDTO response = inspectionService.generateRiReport(ipsn, printableItem.getLeft().getBusinessUnit(), attachmentList);
-                                writePdf(filePath + ".pdf", response.getAttachment());
-                                List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "IP");
-                                downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
-                                ipReportMap.put(ipsn, response);
-                                ipAttachmentMap.put(ipsn, attachmentRequestList);
-                            }
+                }
+                if (request.isGenerateRI() && (isTraceabilityAvailable  || !isNullorEmpty(receiverNumber))) {
+                    List<RiRecord> riList = itemDAO.getRiRecordsForTraceeableConfigurationReport(receiverNumber, partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
+                    for (RiRecord ri : riList) {
+                        String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + "RI" + "_" + ri.getReceiverNum();
+                        if(riReportMap.containsKey(ri.getRisn())) {
+                            ReportResponseDTO reportResponse = riReportMap.get(ri.getRisn());
+                            List<AttachmentRequestDTO> attachmentRequestList = riAttachmentMap.get(ri.getRisn());
+                            writePdf(filePath + ".pdf", reportResponse.getAttachment());
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                        } else {
+                            List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
+                            ReceivingInspectionRecordRequestDTO riReportRequest = new ReceivingInspectionRecordRequestDTO();
+                            String webAppContextPath = context.getRealPath("");
+                            String riCompiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
+                            riReportRequest.setBusinessUnit(request.getBusinessUnit());
+                            List risnList = new ArrayList<>();
+                            risnList.add(ri.getRisn());
+                            // The previous report had identification, result, purchase details and sql query sections
+                            // Stopping other sections from showing
+                            riReportRequest.setIncludeInspectionCriteria(true);
+                            riReportRequest.setIncludeImageOnHeader(false);
+                            riReportRequest.setIncludeToolNumbersList(false);
+                            riReportRequest.setPrintRelatedAttachments(false);
+                            riReportRequest.setIncludePurchasingDetail(true);
+                            riReportRequest.setShowSqlQueryOnReport(true);
+                            riReportRequest.setIncludeDetailedMeasurement(false);
+                            riReportRequest.setRisnList(risnList);
+                            riReportRequest.setReportOption("selectedCurRi");
+                            riReportRequest.setRisn(ri.getRisn());
+                            ReportResponseDTO response = receivingInspectionCodeMaintenanceService.fillRiReport(riCompiledReportFilePath, riReportRequest, attachmentList);
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentList);
+                            writePdf(filePath + ".pdf", response.getAttachment());
+                            riReportMap.put(ri.getRisn(), response);
+                            riAttachmentMap.put(ri.getRisn(), attachmentList);
                         }
                     }
                 }
-
+                if (request.isGenerateIP() && isTraceabilityAvailable) {
+                    List<Long> ipList = itemDAO.getIp(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
+                    for (Long ipsn : ipList) {
+                        String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + "IP" + "_" + ipsn;
+                        if (ipReportMap.containsKey(ipsn)) {
+                            ReportResponseDTO reportResponse = ipReportMap.get(ipsn);
+                            List<AttachmentRequestDTO> attachmentRequestList = ipAttachmentMap.get(ipsn);
+                            writePdf(filePath + ".pdf", reportResponse.getAttachment());
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                        } else {
+                            List<Long> attachmentList = new ArrayList<>();
+                            ReportResponseDTO response = inspectionService.generateRiReport(ipsn, printableItem.getLeft().getBusinessUnit(), attachmentList);
+                            writePdf(filePath + ".pdf", response.getAttachment());
+                            List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "IP");
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
+                            ipReportMap.put(ipsn, response);
+                            ipAttachmentMap.put(ipsn, attachmentRequestList);
+                        }
+                    }
+                }
                 SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
                 if("T".equals(snSetup.getIncludeWoTravelerInGenealogy())){
                     includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, partNumber, serialNumber, lotCode);
