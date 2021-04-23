@@ -1,4 +1,4 @@
-// LINT_TAG 42C873CF601891938CA51630543439485ECA0355747C8BEB94EAA639BAB481FF
+// LINT_TAG 6010CF26C45471EDD4995F4E0BD9EC5F88281D51E420E5A1C919C72371E41B25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13381,15 +13381,26 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    getAllowedAssetNumberOrFamilyForRecordAsset(element) {
+        let allowedAssetNumberOrFamily = [];
+        let curElementInAssetGroupGrid = element.recordAssetGroupsGrid.find(item => item.groupNo == element.groupNo);
+        let groupName = this.isNullOrUndefined(curElementInAssetGroupGrid) ? null : curElementInAssetGroupGrid.groupName;
+        let subElementsWithSameGroupName = element.recordAssetGroupsGrid.filter(item => item.groupName == groupName);
+        subElementsWithSameGroupName.forEach(item => {
+            allowedAssetNumberOrFamily.push(item.assetValue);
+        });
+        return allowedAssetNumberOrFamily;
+    }
+
     getParamsForAssetNumberValidation(element) {
+        let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
         let params = {
             'elementId':                  element.elementId,
             'subElementId':               element.id,
             'assetInputType':             element.assetInputType,
             'assetNumber':                element.dataSource[element.bindValue],
             'businessUnit':               this.userData.businessUnit,
-            'allowedAssetNumberOrFamily': this.groupToRequiredAssetValMap && this.groupToRequiredAssetValMap[element.groupNo]
-                ? this.groupToRequiredAssetValMap[element.groupNo] : null
+            'allowedAssetNumberOrFamily': allowedAssetNumberOrFamily
         };
         return params;
     }
