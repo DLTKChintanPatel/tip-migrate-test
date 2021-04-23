@@ -675,7 +675,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MODULE_NUMBER"
+                "helpdoc_key":             "MODEL_NUMBER"
             },
             {
                 "id":                      "lotNumber",

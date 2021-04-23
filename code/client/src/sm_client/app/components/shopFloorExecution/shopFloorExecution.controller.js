@@ -1531,7 +1531,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "planNumber":             selectedWorkOrderData.planNumber,
                 "planRevision":           selectedWorkOrderData.planRevision,
                 "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
-                "changeEventNumber":      selectedWorkOrderData.changeEventNum - 1
+                "changeEventNumber":      ((selectedWorkOrderData.changeEventNum && selectedWorkOrderData.changeEventNum > 0) ? (selectedWorkOrderData.changeEventNum - 1) : 0)
             };
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
