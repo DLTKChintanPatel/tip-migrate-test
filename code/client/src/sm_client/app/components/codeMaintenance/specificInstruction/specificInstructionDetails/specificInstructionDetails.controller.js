@@ -1,4 +1,4 @@
-// LINT_TAG 560189C762637D5F850C51B32002D30759EE8DFF02976B7168F0770FE34259DC
+// LINT_TAG 8F18382B04973F01D6100195706180625EA4979A42B94B570D0FB9BBD92CFED
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -295,6 +295,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.isCreatingNewSpecificInstruction = true;
         this.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
+        this.originalRStatus = 'A';
 
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
