@@ -1,4 +1,4 @@
-// LINT_TAG 1814F4AA74B44616C73028F049EF05550EC822E6660F659F09C321BD8848D7D2
+// LINT_TAG 4D80A117E089FFF88956D14355C03A0726CC9B042EA41AAAD34F5363C81EC9A3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1543,6 +1543,13 @@ class TcDetailController extends TraceableConfigurationController {
             this.$timeout(() => {
                 openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'beginningSn', this.currentLowerRecord.llSerialNumber);
             }, 0);
+        } else if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber) {
+            if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
+                this.findFormLoaded.riTraceSelect = true;
+            }
+            this.$timeout(() => {
+                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'inventoryItemNumber', this.currentLowerRecord.inventoryItemNumber);
+            }, 0);
         } else if (this.currentLowerRecord.traceByLotCode == 'T' && this.currentLowerRecord.lotCode) {
             if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
                 this.findFormLoaded.riTraceSelect = true;
@@ -1568,7 +1575,8 @@ class TcDetailController extends TraceableConfigurationController {
                     });
                 }
             } else {
-                if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
+                if ((this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber)
+                        || (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber)) {
                     if (row) {
                         this.setTraceableFields(row);
                     }
@@ -1625,7 +1633,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.currentLowerRecord.traceCode = row.traceCode;
         this.currentLowerRecord.inventoryItemNumber = row.inventoryItemNumber;
         this.currentLowerRecord.container = row.container;
-        this.currentLowerRecord.shelfLifeExpiration = row.shelfLifeExpiration;
+        this.currentLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
         this.currentLowerRecord.shelfLifeWipExpiration = null;
         this.haveChangesBeenMade = true;
         this.currentLowerRecord.isModified = true;
