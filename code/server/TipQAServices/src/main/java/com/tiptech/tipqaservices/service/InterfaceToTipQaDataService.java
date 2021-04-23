@@ -1,4 +1,4 @@
-// LINT_TAG B9BE2B1F0E615A32736A303EB3D9F6BF0E930260CF11CC4D24A9258E5CE67D68
+// LINT_TAG B19C4D0F2FFEB83207A2063CC99D4580A9E8793CA63AA4DCC8C7FA9E13D2E32D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3154,6 +3154,11 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                GOperation operation = stgOperationDAO.getGOperationWithMBU(stgWoOpStep.getOperationCode(),
+                        businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                if (!isNull(operation)) {
+                    gWoOpSteps.setGOperationHistPk(operation.getGOperationHistPk());
+                }
             } else {
                 String[] defaultProperties = {"RStatus"};
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
@@ -4195,7 +4200,7 @@ public class InterfaceToTipQaDataService {
                                 lotQty = lotQty.subtract(BigDecimal.ONE);
                             }
                         }
-                        if (hasCreatedTraceableConfig && lotQty.compareTo(BigDecimal.ZERO) > 0) {
+                        if (hasCreatedTraceableConfig && lotQty.compareTo(BigDecimal.ZERO) > 0 && (isNewWorkOrder || !isNullorEmpty(transTmp.getSerialnum()))) {
                             hasCreatedTraceableConfig = createTraceableConfigurationFromSubAgentWoProcessSn(transTmp, partRev, lotQty, agentInfo, logId, logs, null);
                         }
 
@@ -5266,12 +5271,50 @@ public class InterfaceToTipQaDataService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Routing");
+
+            // Operations
+            processSubAgentOperations(businessUnit, agentInfo, logId, logs);
+
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
             long currentRouteCodePk = -1L;
             if(stgRoutingList != null) {
                 agentRecordProcessCount = stgRoutingList.size();
             }
             SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
+
+            Map<String, List<StgRouting>> routingMap = new HashMap<>();
+
+            for(StgRouting stgRouting : stgRoutingList) {
+                if(routingMap.containsKey(stgRouting.getRouteCode())) {
+                    List<StgRouting> stgRoutingList1 = routingMap.get(stgRouting.getRouteCode());
+                    stgRoutingList1.add(stgRouting);
+                } else {
+                    List<StgRouting> stgRoutingList1 = new ArrayList<>();
+                    stgRoutingList1.add(stgRouting);
+                    routingMap.put(stgRouting.getRouteCode(), stgRoutingList1);
+                }
+            }
+
+            stgRoutingList = new ArrayList<>();
+
+            for(Map.Entry<String, List<StgRouting>> stgRoutingEntry : routingMap.entrySet()) {
+                boolean add = true;
+                for(StgRouting stgRouting : stgRoutingEntry.getValue()) {
+                    GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
+                            businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                    if(isNull(gOperation) || gOperation.getGOperationPk() == 0L) {
+                        add = false;
+                        break;
+                    }
+                }
+                if(add) {
+                    stgRoutingList.addAll(stgRoutingEntry.getValue());
+                } else {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Skipping route record (" + stgRoutingEntry.getKey() + ") due to missing Operation(s) ");
+                }
+            }
+
             for (StgRouting stgRouting : stgRoutingList) {
                 String errorMessage = null;
                 processRC = true;
@@ -5307,6 +5350,14 @@ public class InterfaceToTipQaDataService {
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
+                    if ("D".equals(stgRouting.getTransType()) && !newRecord && "ROUTE".equals(
+                            stgRouting.getTypeRecord())) {
+                        processRO = false;
+                    } else if ("D".equals(stgRouting.getTransType()) && "OPER".equals(stgRouting.getTypeRecord())) {
+                        // Delete RO -> Insert to RC
+                        processRC = false;
+                    }
+
                     if ("A".equals(stgRouting.getTransType()) && "ROUTE".equals(stgRouting.getTypeRecord())) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Routing record: " + stgRouting.getOperationCode() + " Skip for Type Record 'ROUTE' ");
@@ -5335,7 +5386,7 @@ public class InterfaceToTipQaDataService {
                                 gRouting.setPlanApprovalStatus("APPROVED");
                                 gRouting.setRouteRev(1L);
                                 gRouting.setWorkOrder("N/A");
-                            } else if(currentRouteCodePk != gRouting.getGRouteCodePk()){
+                            } else if (currentRouteCodePk != gRouting.getGRouteCodePk()) {
 
                                 prevRouteRevision = gRouting.getRouteRev();
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
@@ -5373,6 +5424,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if (processRO) {
+
                         for (GRouteOperationSteps op : gRouteOperationStepsList) {
                             if (shouldUpdateRouteOpStep(newRecord, stgRouting, op, agentInfo)) {
                                 continue;
@@ -5390,14 +5442,16 @@ public class InterfaceToTipQaDataService {
                                 op.setOpControlOsp(gOperation.getOpControlOsp());
                                 op.setPlanNumber(0L);
                                 op.setPlanRevision(0L);
-                            } else {
-                                op.setLaunchExternalType("N");
-                                op.setOpcodeRevision(1L);
-                                op.setReworkStep("F");
-                                op.setOpControlInspection("F");
-                                op.setOpControlManufacturing("F");
-                                op.setOpControlOsp("F");
+                                op.setGOperationHistPk(gOperation.getGOperationHistPk());
                             }
+//                                else {
+//                                    op.setLaunchExternalType("N");
+//                                    op.setOpcodeRevision(1L);
+//                                    op.setReworkStep("F");
+//                                    op.setOpControlInspection("F");
+//                                    op.setOpControlManufacturing("F");
+//                                    op.setOpControlOsp("F");
+//                                }
 
                             if (op.getGRouteOperationStepsPk() < 1L) {
                                 op.setOperationCode(stgRouting.getOperationCode());
@@ -5411,7 +5465,7 @@ public class InterfaceToTipQaDataService {
 
                             } else {
                                 op.setRouteRev(gRouting.getRouteRev());
-                                if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())){
+                                if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())) {
                                     op.setOperationCode(stgRouting.getOperationCode());
                                     op.setFromHost("T");
                                 }
@@ -5437,6 +5491,7 @@ public class InterfaceToTipQaDataService {
                             }
                         }
                     }
+
                     if (deleteRO) {
                         Boolean saveResult = true;
 
@@ -5493,9 +5548,6 @@ public class InterfaceToTipQaDataService {
                     }
                 }
             }
-
-            // Operations
-            processSubAgentOperations(businessUnit, agentInfo, logId, logs);
 
             response = true;
         } catch (Exception e) {
@@ -5607,6 +5659,7 @@ public class InterfaceToTipQaDataService {
                         List<String> ignorePropertiesForExtList = new ArrayList<>();
                         ignorePropertiesForExtList.add("GOperationPk");
                         ignorePropertiesForExtList.add("revision");
+                        ignorePropertiesForExtList.add("GOperationHistPk");
                         String[] ignorePropertiesForExt = ignorePropertiesForExtList.toArray(new String[0]);
                         copyProperties(gOperationExt, gOperation, ignorePropertiesForExt);
                     }

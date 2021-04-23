@@ -1,4 +1,4 @@
-// LINT_TAG B265637EB2D7D0D62D8DA598BD7551B9D5F4E3AFA1097FDEA9F880AAE2D77CEE
+// LINT_TAG 4E5EAEA718F0AD4EE7C8A9B035C3C768DEC83C4268F258EDD8172BADFA4A4F5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,12 +16,6 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -34,6 +28,12 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
 @Repository(value = "StgWorkOrderOperationStepsDAO")
 @Transactional
@@ -121,6 +121,7 @@ public class StgWorkOrderOperationStepsDAO {
             response.setHostOrganization(hostOrganization);
             response.setHostItemid(hostItemid);
         }
+
         return response;
     }
     

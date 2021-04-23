@@ -1,4 +1,4 @@
-// LINT_TAG 831B9FD1CB2FE038CBD3D3488BC28BCECEAC140D4210C1275E896F7DF29D02C2
+// LINT_TAG 1C2A559D69D1197A76395F78518CDEB929D9F089911818FC26A69BA43EB9CDE7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
@@ -350,7 +349,7 @@ public class LoginController {
             }
 
             System.out.println("userParams: " + userParams);
-            if(!StringHelper.isNullorEmpty(userParams)) {
+            if(!isNullorEmpty(userParams)) {
                 Map<String, String> userParamsResp = new HashMap<>();
                 String[] userParamTokens = userParams.split("\\?");
                 for (String token : userParamTokens) {

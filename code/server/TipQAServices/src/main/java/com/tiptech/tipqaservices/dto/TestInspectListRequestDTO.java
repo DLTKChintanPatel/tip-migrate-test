@@ -1,4 +1,4 @@
-// LINT_TAG 95D971D38793643346F1BA5D72F0E631CCC65D52E3C15466F38E971088C2D049
+// LINT_TAG E4A1AD92D85E33DACA2A2AC7315E0B65A310B37BB3DC5EB89B226EDC78DBD196
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -24,6 +24,7 @@ public class TestInspectListRequestDTO {
     private Long gOperationPk;
     private String operationStatus;
     private BigDecimal qtyMfg;
+    private Long GOperationHistPk;
 
     public Long getgOperationPk() {
         return gOperationPk;
@@ -143,6 +144,14 @@ public class TestInspectListRequestDTO {
 
     public void setQtyMfg(BigDecimal qtyMfg) {
         this.qtyMfg = qtyMfg;
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 
     public boolean validate() throws Exception {

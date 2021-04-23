@@ -1,4 +1,4 @@
-// LINT_TAG D526075E2EFE20FC656721EFD3A3863BAA534C8495C3EC38EB9E6CD3680C8FFF
+// LINT_TAG E1741D5E7A520D814A604945418D30AC2BFF9AA7DA0B98E7AC5BFD0CA1AA05CC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1162,17 +1162,29 @@ public class UserService {
             List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkill(req.getBusinessUnit(), "SN", req.getStepSn(), req.getLoginid());
             hasSkill = !skillOverrides.isEmpty();
             if(!hasSkill) {
+                Long planNumber = req.getPlanNumber();
+                Long planRevision = req.getPlanRevision();
+                if (!isNull(req.getGOperationHistPk()) && operationDAO.isOperationCommonByHist(req.getGOperationHistPk())) {
+                    planNumber = 0L;
+                    planRevision = 0L;
+                }
                 List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(
                         req.getOperationCode(), req.getBusinessUnit(), req.getLoginid(),
-                        req.getPlanNumber(), req.getPlanRevision());
+                        planNumber, planRevision);
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
         }
-        
-        GOperation operationRecord = operationDAO.getOperationByRev(businessUnitList, req.getgOperationPk(), req.getOperationCodeRevision());
-        if(operationRecord == null) {
-            operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
-                req.getOperationCodeRevision());
+
+
+        GOperation operationRecord;
+        if (!isNull(req.getGOperationHistPk())) {
+            operationRecord = operationDAO.getOperationByHist(req.getGOperationHistPk());
+        } else {
+            operationRecord = operationDAO.getOperationByRev(businessUnitList, req.getgOperationPk(), req.getOperationCodeRevision());
+            if (operationRecord == null) {
+                operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
+                        req.getOperationCodeRevision());
+            }
         }
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);

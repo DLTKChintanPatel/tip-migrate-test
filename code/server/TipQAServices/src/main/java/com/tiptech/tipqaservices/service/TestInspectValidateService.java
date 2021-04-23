@@ -1,4 +1,4 @@
-// LINT_TAG B68B92D969DD6DFE2F70FC68AC77D963346E41DD6EB7799FCEE3C19CB57A423E
+// LINT_TAG A939A83E92D82D610D2EFD79AB9842400E79751D88A36EE3590706084B07F7B3
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -191,9 +191,14 @@ public class TestInspectValidateService {
         }
 
         if(isSuccessful) {
-            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
-            if(gOperation == null) { // then common operation
-                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            GOperation gOperation;
+            if (!isNull(requestDTO.getGOperationHistPk())) {
+                gOperation = operationDAO.getOperation(requestDTO.getGOperationHistPk());
+            } else {
+                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
+                if (gOperation == null) { // then common operation
+                    gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+                }
             }
             if(("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
                 message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). \n");
@@ -214,10 +219,11 @@ public class TestInspectValidateService {
 
         if(isSuccessful) {
             GItemMaster itemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
-            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
-            if(gOperation == null) { // then common operation
-                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
-            }
+            GOperation gOperation = operationDAO.getOperation(requestDTO.getGOperationHistPk());
+//            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
+//            if(gOperation == null) { // then common operation
+//                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+//            }
             //check it's a Non serialized and the param is on
             if("F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())) {
                 GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());

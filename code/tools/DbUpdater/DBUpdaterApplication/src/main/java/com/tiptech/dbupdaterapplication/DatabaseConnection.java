@@ -1,4 +1,4 @@
-// LINT_TAG E2755E495ACB0809ED9B88723246C095862219CE792F035D5B04CD0483AC9469
+// LINT_TAG 779EA9A14301945D5FCC1C20ED7278731401D76B80CD2331AA0BA66BC8EE7102
 package com.tiptech.dbupdaterapplication;
 
 import org.hibernate.SessionFactory;
@@ -19,7 +19,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Arrays;
-import java.util.List;
 import java.util.Objects;
 import java.util.Properties;
 

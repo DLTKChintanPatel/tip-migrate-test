@@ -1,4 +1,4 @@
-// LINT_TAG A861AC3FC4016C389C82729A7295AB560D20CA986ADEEA74431BA0D0892995B2
+// LINT_TAG 43AAF54B8E5C17E304843F8EAEC9632D2C36A44F852582E719B23D53707D6F1A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -591,7 +591,8 @@ public class ManufacturingPlanService {
 
             boolean continueCloneOperation = true;
 
-            GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
+            GOperation origOperation = operationDAO.getOperationByHist(step.getGOperationHistPk());
+//            GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
             if(newRouteStepSet.contains(step.getStepOrder() + "#" + step.getStepOrderSub() + "#" + step.getOperationCode())) {
                 cloneSpecInstForCurrentOpStep(step, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteNumber(), 0, 0);
 
@@ -763,7 +764,8 @@ public class ManufacturingPlanService {
 
             boolean continueCloneOperation = true;
 
-            GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
+            GOperation origOperation = operationDAO.getOperationByHist(step.getGOperationHistPk());
+//            GOperation origOperation = operationDAO.getOperationCodeForStep(step.getOperationCode(), businessUnitList, step.getPlanNumber(), step.getPlanRevision(), step.getOpcodeRevision());
             logger.error("TEMP : origOperation retrieved from DB is : "+origOperation);
             cloneSpecInstForCurrentOpStep(step, plan, origOperation, instructionList, instuctionRelList, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), 0, 0);
 
@@ -913,7 +915,8 @@ public class ManufacturingPlanService {
         Iterator iter = addsteps.iterator();
         while (iter.hasNext()) {
             GRouteOperationSteps addstep = (GRouteOperationSteps) iter.next();
-            GOperation addOperationRecord = operationCodeService.getPlanSpecificOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
+            GOperation addOperationRecord = operationDAO.getOperationByHist(addstep.getGOperationHistPk());
+//            GOperation addOperationRecord = operationCodeService.getPlanSpecificOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
 //            if ( addOperationRecord == null || "T".equals(addOperationRecord.getCommonOperation())) {
 //                iter.remove();
 //            }
@@ -947,7 +950,7 @@ public class ManufacturingPlanService {
                 inst.setDateModified(now);
                 snSpecInstDAO.saveOrUpdateSnSpecInstruction(inst);
             }
-            
+
             GOperation opRec = operationDAO.getOperation(delStep.getOperationCode(), delStep.getPlanNumber(), delStep.getPlanRevision(), businessUnitList);
             if (opRec != null) {
                 opRec.setRStatus("I");
@@ -990,8 +993,9 @@ public class ManufacturingPlanService {
             if ( addPlan == null ) {
                 addPlan = manufacturingPlanDAO.getManufacturingPlan(addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList, null);
             }
-            
-            GOperation oldOperationRecord = operationDAO.getOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
+
+            GOperation oldOperationRecord = operationDAO.getOperationByHist(addstep.getGOperationHistPk());
+//            GOperation oldOperationRecord = operationDAO.getOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
             
             oldOperationList.add(oldOperationRecord);
             
@@ -1003,7 +1007,8 @@ public class ManufacturingPlanService {
             reqc.setgRouteCode(routeCode);
             reqc.setRouteStep(addstep);
 
-            GOperation origOperation = operationDAO.getOperationCodeForStep(addstep.getOperationCode(), businessUnitList, addstep.getPlanNumber(), addstep.getPlanRevision(), addstep.getOpcodeRevision());
+            GOperation origOperation = operationDAO.getOperationByHist(addstep.getGOperationHistPk());
+//            GOperation origOperation = operationDAO.getOperationCodeForStep(addstep.getOperationCode(), businessUnitList, addstep.getPlanNumber(), addstep.getPlanRevision(), addstep.getOpcodeRevision());
             long stepOrder = 0;
             long stepOrderSub = 0;
 
@@ -1666,7 +1671,7 @@ public class ManufacturingPlanService {
                                 .collect(Collectors.toList()).size() > 0) {
                             continue;
                         }
-                        GOperation gOp = operationDAO.getOperation(step.getOperationCode(), step.getPlanNumber(), step.getPlanRevision(), businessUnitList);
+                        GOperation gOp = operationDAO.getOrigOperationByHist(step.getGOperationHistPk());
                         if (gOp != null &&
                                 !"T".equals(gOp.getCommonOperation())
                                 && !Objects.equals(gOp.getPlanNumber(), manufacturingPlanToCancel.getPlanNumber())
@@ -3694,7 +3699,7 @@ public class ManufacturingPlanService {
         for (GOperation operation: operationCodes) {
             GOperationExt gOperatoinExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation);
             MfgOperationCodeForReportDTO operationCodeForReport = new MfgOperationCodeForReportDTO();
-            BeanUtils.copyProperties(operation, operationCodeForReport);
+            BeanUtils.copyProperties(operation, operationCodeForReport, new String[]{ "GOperationHistPk" });
             BeanUtils.copyProperties(gOperatoinExt, operationCodeForReport);
             
             GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getRevision(), "SN");

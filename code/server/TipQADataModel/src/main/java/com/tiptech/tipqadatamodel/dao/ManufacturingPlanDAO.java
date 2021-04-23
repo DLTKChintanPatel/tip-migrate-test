@@ -1,4 +1,4 @@
-// LINT_TAG 9B0FC6496408D6DFAF6DE48ACC86C3956D97F24DE517C2EE145A429AED762A8F
+// LINT_TAG DF8F2EAC36E3F336546ADE211E53C15900216D241147FB1C4E3ECFC1DC15C8BE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -552,7 +552,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             for(GOperation operation : operationCodes) {
                 session.saveOrUpdate(operation);
                 GOperationExt ext = new GOperationExt();
-                BeanUtils.copyProperties(operation, ext);
+                BeanUtils.copyProperties(operation, ext, new String[]{ "GOperationHistPk" });
                 
                 operation = getOperationByPlanNumber(session, operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), operation.getBusinessUnit());
                 
@@ -562,7 +562,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 ext.setRevision(operation.getRevision());
                 
                 GOperationHist hist = new GOperationHist();
-                BeanUtils.copyProperties(operation, hist);
+                BeanUtils.copyProperties(operation, hist, new String[]{ "GOperationHistPk" });
                 
                 session.save(ext);
                 session.save(hist);
@@ -959,8 +959,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     operation.setWhoModified(whoModified);
                     operation.setDateModified(now);
 
-                    BeanUtils.copyProperties(operation, ext);
-                    BeanUtils.copyProperties(operation, hist);
+                    BeanUtils.copyProperties(operation, ext, new String[]{ "GOperationHistPk" });
+                    BeanUtils.copyProperties(operation, hist, new String[]{ "GOperationHistPk" });
 
                     session.saveOrUpdate(operation);
                     operation = operationDAO.getGOperationByPlanNumber(
@@ -1365,8 +1365,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gOperation.setRevision(rivision + 1);
             GOperationExt ext = new GOperationExt();
             GOperationHist hist = new GOperationHist();
-            BeanUtils.copyProperties(gOperation, ext);
-            BeanUtils.copyProperties(gOperation, hist);
+            BeanUtils.copyProperties(gOperation, ext, new String[]{ "GOperationHistPk" });
+            BeanUtils.copyProperties(gOperation, hist, new String[]{ "GOperationHistPk" });
             session.saveOrUpdate(gOperation);
             response = querySingle(session, GOperation.class, conditions);
             ext.setGOperationPk(response.getGOperationPk());
@@ -1408,8 +1408,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 gOperation.setRevision(revision + 1);
                 GOperationExt ext = new GOperationExt();
                 GOperationHist hist = new GOperationHist();
-                BeanUtils.copyProperties(gOperation, ext);
-                BeanUtils.copyProperties(gOperation, hist);
+                BeanUtils.copyProperties(gOperation, ext, new String[]{ "GOperationHistPk" });
+                BeanUtils.copyProperties(gOperation, hist, new String[]{ "GOperationHistPk" });
                 session.saveOrUpdate(gOperation);
                 ext.setGOperationPk(gOperation.getGOperationPk());
                 hist.setGOperationPk(gOperation.getGOperationPk());
