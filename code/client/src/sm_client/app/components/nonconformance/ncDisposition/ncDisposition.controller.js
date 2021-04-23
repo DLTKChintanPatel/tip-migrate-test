@@ -1,4 +1,4 @@
-// LINT_TAG BCFF66F1298D29EAA88890C1514405D4A66C1A6BAB94BA82D3CEF35CBBE03CA7
+// LINT_TAG 41DDDD45F19A6206F403047C96DD4A0249E25FCDA6761B09A5BEE0C9FC17999C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1764,6 +1764,7 @@ class ncDispositionController extends NonconformanceController {
                         super.saveAndCleanup(params, cleanup);
                         resolve([]);
                     } else {
+                        this.domain.dispositionNeedsToBeSaved = false;
                         this.domain.savedOvrWriteTaskPlan = overWriteTaskPlan;
                         let tempLineD = currentLineD;
                         tempLineD.ndate = this.dateToFrmtDate(tempLineD.ndate);
