@@ -1,4 +1,4 @@
-// LINT_TAG F2218B305329C1DF2D871248B30E35CF693BD7ADDF164882C53F5F2DB7D762CF
+// LINT_TAG 844D63B8198AE308755B6FD19AB51A7F7284593FCC91A8F3350FB0D0B98673A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -233,6 +233,8 @@ class TcListController extends TraceableConfigurationController {
             } else {
                 e.component.selectRows(self.domain.allSelectedListRows, false);
             }
+
+            self.domain.allSelectedListRows = e.component.getSelectedRowsData();
 
             if (self.mapSource) {
                 self.mapSource.filter(filter ? filter : null);
