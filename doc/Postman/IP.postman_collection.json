@@ -691,6 +691,43 @@
 					"response": []
 				}
 			]
+		},
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/ri/specificCriteriaQuery",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/ri/specificCriteriaQuery",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"ri",
+						"specificCriteriaQuery"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
