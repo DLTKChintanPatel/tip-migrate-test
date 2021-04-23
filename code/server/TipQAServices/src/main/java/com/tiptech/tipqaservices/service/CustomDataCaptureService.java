@@ -1,4 +1,4 @@
-// LINT_TAG B0C29CA0437A15A67941887C8C8BF7A943757158308D458912043F24057F19B1
+// LINT_TAG 2A2F06AD66E1B1E8AB9E357567DB5CAF05C03AE879E3A62A480D3A27DEB7BDC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -515,14 +515,18 @@ public class CustomDataCaptureService {
         if(StringUtils.isNotEmpty(opId)) {
             List<QChoice> cList = queryDAO.getOperationChoices(session, opId);
             LOGGER.debug("The list of operation choices retrieved is : "+ cList.toString());
-            Set<String> choiceVals = cList.stream().map(QChoice::getqValue).collect(Collectors.toSet());
+            List<String> choiceVals = new ArrayList<>();
+            for(QChoice choiceDto : cList) {
+                //remove inconsistent leading or trailing whitespaces(causing constraint violation in db)
+                choiceVals.add(choiceDto.getqValue().trim());
+            }
             List<ChoicePairDTO> options = getOptionList(elem);
             short order = 0;
             if(!cList.isEmpty()) {
                 order = cList.get(cList.size() - 1).getqOrder();
             } 
             for(ChoicePairDTO dto : options) {
-                if(choiceVals.contains(dto.getValue())) {
+                if(choiceVals.contains(dto.getValue().trim())) {
                     continue;
                 }
                 QChoice newChoice = new QChoice();

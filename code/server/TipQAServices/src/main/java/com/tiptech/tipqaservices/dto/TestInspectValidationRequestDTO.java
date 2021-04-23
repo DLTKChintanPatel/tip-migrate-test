@@ -1,4 +1,4 @@
-// LINT_TAG CDF5805C129E470E481134AB524E29B660BD31D855BE80C63928E2A5CA236B10
+// LINT_TAG 189A986956797D660D8DF832AE85411744482D1196FA9E9AA4AE7FF88CCA971A
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -29,6 +29,7 @@ public class TestInspectValidationRequestDTO {
     
     private Long planNumber;
     private Long planRevision;
+    private Long GOperationHistPk;
 
     public List<String> getSelectedSerials() {
         return selectedSerials;
@@ -188,6 +189,14 @@ public class TestInspectValidationRequestDTO {
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 
     public boolean validate() throws Exception {

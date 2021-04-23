@@ -1,3 +1,4 @@
+// LINT_TAG 9BEC0ED29A826B15E6ABF18BA9CD15004ACBFE24AEC66922A7571185123A030B
 package com.tiptech.api.receivinginspection;
 
 import com.tiptech.api.nonconformance.NonconformanceController;

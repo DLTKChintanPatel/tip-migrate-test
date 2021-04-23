@@ -1,4 +1,4 @@
-// LINT_TAG EE18BDB82B1B48204214677FE274ECE26600FAB1BD68F1BA3038BCE07F4D5B3C
+// LINT_TAG 94A61F6E3EC301A98E6169B08AF023B637F81334EAC41075B4B1DA2073F92561
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,30 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.RiCriteria;
-import com.tiptech.tipqadatamodel.domain.RiMemoText;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
-import java.awt.print.Book;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Join;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.maven.model.Organization;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -39,11 +21,22 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.hibernate.criterion.Subqueries;
-import org.hibernate.query.NativeQuery;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -117,7 +110,7 @@ public class RiCommCritDAO {
                 }
             }
             
-//            if (!StringHelper.isNullorEmpty(rStatus)) {
+//            if (!isNullorEmpty(rStatus)) {
 //                predicates.add(builder.equal(root.get("RStatus"), rStatus));
 //            }
             
@@ -154,7 +147,6 @@ public class RiCommCritDAO {
     //Method for API Call to get RI Common Criteria List and Memo Text
     public List<RiCommCrit> getRiCommonCriteriaListAndMemoText(String critCode, String critDesc, String classification, Date revisedDateFrom, Date revisedDateTo,
                                                     String revisedBy, String skillLevel, String accountability, List<String> businessUnitList, String machineDataDeviceId){
-        List<RiCommCrit> responseList = null;
         ArrayList<RiCommCrit> response = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -214,7 +206,7 @@ public class RiCommCritDAO {
                 }
             }
 
-//            if (!StringHelper.isNullorEmpty(rStatus)) {
+//            if (!isNullorEmpty(rStatus)) {
 //                predicates.add(builder.equal(root.get("RStatus"), rStatus));
 //            }
 
@@ -332,26 +324,26 @@ public class RiCommCritDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
         predicates.add(builder.in(root.get("RStatus")).value("A"));
 
-        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+        if(!isNullorEmpty(requestData.getCritCode())){
             predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getDefectLocation())){
+        if(!isNullorEmpty(requestData.getDefectLocation())){
             predicates.add(builder.equal(root.get("defectLocation"), requestData.getDefectLocation()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getReferenceLocation())){
+        if(!isNullorEmpty(requestData.getReferenceLocation())){
             predicates.add(builder.equal(root.get("referenceLocation"), requestData.getReferenceLocation()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getClassification())){
+        if(!isNullorEmpty(requestData.getClassification())){
             predicates.add(builder.equal(root.get("classification"), requestData.getClassification()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getSkillLevel())){
+        if(!isNullorEmpty(requestData.getSkillLevel())){
             predicates.add(builder.equal(root.get("skillLevel"), requestData.getSkillLevel()));
         }
-        if(!StringHelper.isNullorEmpty(requestData.getAccountability())){
+        if(!isNullorEmpty(requestData.getAccountability())){
             predicates.add(builder.equal(root.get("accountability"), requestData.getAccountability()));
         }
 

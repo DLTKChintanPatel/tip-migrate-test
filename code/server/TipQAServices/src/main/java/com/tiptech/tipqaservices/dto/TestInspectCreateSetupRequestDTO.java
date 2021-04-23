@@ -1,3 +1,4 @@
+// LINT_TAG D5A3EBFE1245710A96FE4CCB1DF724ACFC10B90CD050A6BA1190B4CEE43F10F4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -10,6 +11,7 @@ public class TestInspectCreateSetupRequestDTO extends BaseDTO{
     private Long stepOrder;
     private Long subStepOrder;
     private String loginId;
+    private Long GOperationHistPk;
 
     /**
      * @return the businessUnit
@@ -101,8 +103,16 @@ public class TestInspectCreateSetupRequestDTO extends BaseDTO{
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
-    }    
-    
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
+    }
+
     @Override
 		public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

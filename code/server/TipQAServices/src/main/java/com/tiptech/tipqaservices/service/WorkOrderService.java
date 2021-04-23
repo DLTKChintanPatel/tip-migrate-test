@@ -1,4 +1,4 @@
-// LINT_TAG C77258951F6AB42C827D035B3E6DAFDF04A02627EA0B8C19D274E0E9BD7482A2
+// LINT_TAG 984EE6F2DB7FFC1DCC1CDC747094DF6CAC1B6192852A52B8FBEE4DBA3C5366E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -303,8 +303,8 @@ public class WorkOrderService {
     @Autowired
     private ShopFloorDAO shopFloorDAO;
 
-    @Autowired
-    private OperationCodeService operationCodeService;
+//    @Autowired
+//    private OperationCodeService operationCodeService;
 
     @Autowired
     private UtilService utilService;
@@ -556,7 +556,12 @@ public class WorkOrderService {
             response.getRequiredToolsList().addAll(operationDAO.getOpCriteriaReqToolList(item.getOperationCode(), item.getOpcodeRevision(), item.getBusinessUnit()));
 
             if (!isNullorEmpty(item.getOperationCode())) {
-                GOperation operationCode = operationDAO.getOperationCodeForStep(item.getOperationCode(), businessUnitList, item.getPlanNumber(), item.getPlanRevision(), item.getOpcodeRevision());
+                GOperation operationCode = null;
+                if (!isNull(item.getGOperationHistPk())) {
+                    operationCode = operationDAO.getOperationByHist(item.getGOperationHistPk());
+                } else {
+                    operationCode = operationDAO.getOperationCodeForStep(item.getOperationCode(), businessUnitList, item.getPlanNumber(), item.getPlanRevision(), item.getOpcodeRevision());
+                }
                 if (!isNull(operationCode)) {
                     item.setCommonOperation(operationCode.getCommonOperation());
                     item.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
@@ -1137,7 +1142,8 @@ public class WorkOrderService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(woOpStep.getBusinessUnit());
         //This method looks for plan specific op instance, if not found, return (0,0) instance
-        GOperation operation = operationCodeService.getPlanSpecificOperation(woOpStep.getOperationCode(), woOpStep.getPlanNumber(), woOpStep.getPlanRevision(), businessUnitList);
+        GOperation operation = operationDAO.getOperationByHist(woOpStep.getGOperationHistPk());
+//        GOperation operation = operationCodeService.getPlanSpecificOperation(woOpStep.getOperationCode(), woOpStep.getPlanNumber(), woOpStep.getPlanRevision(), businessUnitList);
         if(operation != null) {
             woOpStep.setPlanNumber(operation.getPlanNumber());
             woOpStep.setPlanRevision(operation.getPlanRevision());

@@ -1,4 +1,4 @@
-// LINT_TAG 6E0FEFE00CDF9F6346C8D416BEB8D94998C27F9441BF6C231C8E043F5E0F4966
+// LINT_TAG C5172A6D040A8425853BBC83EA3347CD143FB732F50D7BEBC653B8B8D405DB96
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -35,6 +35,7 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
     private String isWas;
     private boolean deleted;
     private String preventIfPriorIncomplete;
+    private Long GOperationHistPk;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -73,6 +74,8 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
         this.alternate = (String) element[i++];
         this.preventIfPriorIncomplete = (String) element[i++];
         this.alternateGrp = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.GOperationHistPk = element[i] == null ? null : ((Number) element[i]).longValue();
     }
 
     public Long getStepOrder() {
@@ -297,6 +300,14 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
 
     public void setAlternateGrp(Long alternateGrp) {
         this.alternateGrp = alternateGrp;
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 
     public int compareTo(GRouteOperationStepsDetailsDTO comparingObject) {

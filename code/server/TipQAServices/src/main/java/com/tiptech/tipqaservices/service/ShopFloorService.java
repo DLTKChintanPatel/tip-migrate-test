@@ -1,4 +1,4 @@
-// LINT_TAG 74B420C611881BA7B322026CD1501DA542CBFD35B10FE75E8304C32E7F500A8
+// LINT_TAG 6100E4E4778F73F4D5E3D8D6B2E19CC84C2009774040C01CE6D9591E220E11BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3268,7 +3268,7 @@ public class ShopFloorService {
                 stepComplete = false;
                 scrapQty += op.getQtyScrap().longValue();
             } else if (!op.getOperationStatus().equals("C") && op.getLaunchExternalType().equals("P")) {
-                BeanUtils.copyProperties(op, parentOperationObject);
+                BeanUtils.copyProperties(op, parentOperationObject, new String[]{ "GOperationHistPk" });
                 parentOperation = true;
             } else {
                 scrapQty += op.getQtyScrap().longValue();
@@ -3881,7 +3881,7 @@ public class ShopFloorService {
                 }
                 if(!serialNumberList.isEmpty()){
                     WoOpStepResultDTO tempObj = woOpStepRelList.get(i);
-                    GOperation gOpCode = operationDAO.getOperation(tempObj.getOperationCode(), tempObj.getPlanNumber(), tempObj.getPlanRevision(), businessUnitList);
+                    GOperation gOpCode = operationDAO.getOperationByHist(tempObj.getGOperationHistPk());
                     OperationCodeFailedDTO operationCodeFailedRec = new OperationCodeFailedDTO();
                     operationCodeFailedRec.setOperationCode(woOpStepRelList.get(i).getOperationCode());
                     operationCodeFailedRec.setOperationCodeDesc((gOpCode != null) ? gOpCode.getOperationDesc(): null);
@@ -3967,10 +3967,9 @@ public class ShopFloorService {
         boolean isComplete = false;
         Map<Long, Boolean> stepByCompletionStatus = new HashMap<>();
         for(WorkOrderOperationsResponseDTO woOpStepResult : woOpStepRelList) {
-            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
-                if(stepByCompletionStatus.get(woOpStepResult.getStepOrder()) == null) {
-                    stepByCompletionStatus.put(woOpStepResult.getStepOrder(), true);
-                }
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()
+                    && stepByCompletionStatus.get(woOpStepResult.getStepOrder()) == null) {
+                stepByCompletionStatus.put(woOpStepResult.getStepOrder(), true);
             }
             if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && !"C".equals(woOpStepResult.getOperationStatus()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
                 stepByCompletionStatus.put(woOpStepResult.getStepOrder(), false);

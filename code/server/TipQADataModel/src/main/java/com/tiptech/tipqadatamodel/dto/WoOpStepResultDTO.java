@@ -1,4 +1,4 @@
-// LINT_TAG 1C49086DB9AEFE15AA582A1FF8897239A178D2D7E44AFC43887055A0F4EE0DCF
+// LINT_TAG A0F1D75A42620F4E26BB5E2F3AAB892F64C651F2E4EB35EF6D408116F65F5862
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,7 @@ public class WoOpStepResultDTO {
     private String preventIfPriorIncomplete;
     private String commonOperation;
     private String cloneAssociatedSpecInst;
-
+    private Long GOperationHistPk;
 
     public WoOpStepResultDTO () {
         super();
@@ -131,6 +131,7 @@ public class WoOpStepResultDTO {
         this.alternateGrp = element[44] == null ? null : ((BigDecimal) element[44]).longValue();
         this.operationDesc = (String) element[45];
         this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[46]) : "F");
+        this.GOperationHistPk = element[47] == null ? null : ((BigDecimal) element[47]).longValue();
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -523,6 +524,14 @@ public class WoOpStepResultDTO {
 
     public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
         this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 
     @Override

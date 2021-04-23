@@ -1,4 +1,4 @@
-// LINT_TAG D68563E789EFE0D4D17B05F8DA00D2BA7000745CF9438F0F5B249A4ED962B930
+// LINT_TAG 12B8D0C23172C7FD60FF2EFF4CA3F183A73DFF4773C26EC6BE74215442A69056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,7 @@ public class WorkOrderOperationsResponseDTO {
     private String commonOperation;
     private String cloneAssociatedSpecInst;
     private long changeEventNum;
+    private Long GOperationHistPk;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -157,6 +158,7 @@ public class WorkOrderOperationsResponseDTO {
         this.allowGroupOpCompletion = (String) element[57];
         this.alternateGrp = (element[58] != null) ? ( (BigDecimal) element[58]).longValue() : null;
         this.changeEventNum = ( element[59] != null ) ? ( (BigDecimal) element[59] ).longValue() : 0;
+        this.GOperationHistPk = ( element[60] == null ) ? null : ((BigDecimal) element[60]).longValue();
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -694,5 +696,13 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setChangeEventNum(long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 }

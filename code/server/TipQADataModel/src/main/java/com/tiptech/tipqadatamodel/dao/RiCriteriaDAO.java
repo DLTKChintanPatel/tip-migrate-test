@@ -1,7 +1,6 @@
-// LINT_TAG A878B1E0800AC4E508B6AA18195AD7D4D35A28F1B56EF9319EBA6DBD9F4A43C6
+// LINT_TAG C1216B7D9A870A195F2F0453762E50D90D2F28D9A6B203C2EC393EBD67E85EAF
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -10,7 +9,6 @@ import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -107,27 +105,27 @@ public class RiCriteriaDAO extends BaseDAO{
         predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
         predicates.add(builder.in(root.get("RStatus")).value("A"));
 
-        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+        if(!isNullorEmpty(requestData.getCritCode())){
             predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getPartNumber())){
+        if(!isNullorEmpty(requestData.getPartNumber())){
             predicates.add(builder.equal(root.get("partNumber"), requestData.getPartNumber()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getPartRevision())){
+        if(!isNullorEmpty(requestData.getPartRevision())){
             predicates.add(builder.equal(root.get("partRevision"), requestData.getPartRevision()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getSupplier())){
+        if(!isNullorEmpty(requestData.getSupplier())){
             predicates.add(builder.equal(root.get("supplier"), requestData.getSupplier()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getSiteCode())){
+        if(!isNullorEmpty(requestData.getSiteCode())){
             predicates.add(builder.equal(root.get("siteCode"), requestData.getSiteCode()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getManufacturer())){
+        if(!isNullorEmpty(requestData.getManufacturer())){
             predicates.add(builder.equal(root.get("manufacturer"), requestData.getManufacturer()));
         }
 
@@ -135,11 +133,11 @@ public class RiCriteriaDAO extends BaseDAO{
             predicates.add(builder.equal(root.get("poLine"), requestData.getPoLine()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getPoNumber())){
+        if(!isNullorEmpty(requestData.getPoNumber())){
             predicates.add(builder.equal(root.get("poNumber"), requestData.getPoNumber()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getCustomerNumber())){
+        if(!isNullorEmpty(requestData.getCustomerNumber())){
             predicates.add(builder.equal(root.get("customerNumber"), requestData.getCustomerNumber()));
         }
 
@@ -370,7 +368,6 @@ public class RiCriteriaDAO extends BaseDAO{
     // TODO this is NativeSQL version, need to get CriteriaBuilder approach to work, see following commented out method
     public List<RiCriteria> getRiSpecificCriteriaListAndMemoText(String critCode, Date revisedDateFrom, Date revisedDateTo, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String poNumber, Long poLine, String customer, String rStatus,
                                                       String revisedBy, String skillLevel, String accountability, List<String> businessUnitList, String machineDataDeviceId) {
-        List<RiCriteria> responseList = null;
         ArrayList<RiCriteria> response = null;
         try {
             Session session = sessionFactory.getCurrentSession();
