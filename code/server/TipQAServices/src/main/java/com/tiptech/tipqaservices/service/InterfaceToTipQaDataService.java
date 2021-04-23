@@ -1,4 +1,4 @@
-// LINT_TAG B19C4D0F2FFEB83207A2063CC99D4580A9E8793CA63AA4DCC8C7FA9E13D2E32D
+// LINT_TAG A15DE2A596B7F4406DF1E29B353D2630AE496AF4DABA85A91835141374BBAD2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5350,14 +5350,6 @@ public class InterfaceToTipQaDataService {
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
-                    if ("D".equals(stgRouting.getTransType()) && !newRecord && "ROUTE".equals(
-                            stgRouting.getTypeRecord())) {
-                        processRO = false;
-                    } else if ("D".equals(stgRouting.getTransType()) && "OPER".equals(stgRouting.getTypeRecord())) {
-                        // Delete RO -> Insert to RC
-                        processRC = false;
-                    }
-
                     if ("A".equals(stgRouting.getTransType()) && "ROUTE".equals(stgRouting.getTypeRecord())) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Routing record: " + stgRouting.getOperationCode() + " Skip for Type Record 'ROUTE' ");
@@ -5444,14 +5436,6 @@ public class InterfaceToTipQaDataService {
                                 op.setPlanRevision(0L);
                                 op.setGOperationHistPk(gOperation.getGOperationHistPk());
                             }
-//                                else {
-//                                    op.setLaunchExternalType("N");
-//                                    op.setOpcodeRevision(1L);
-//                                    op.setReworkStep("F");
-//                                    op.setOpControlInspection("F");
-//                                    op.setOpControlManufacturing("F");
-//                                    op.setOpControlOsp("F");
-//                                }
 
                             if (op.getGRouteOperationStepsPk() < 1L) {
                                 op.setOperationCode(stgRouting.getOperationCode());

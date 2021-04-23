@@ -1,4 +1,4 @@
-// LINT_TAG E1741D5E7A520D814A604945418D30AC2BFF9AA7DA0B98E7AC5BFD0CA1AA05CC
+// LINT_TAG 4E9955EDF15E03D2F99F756CF0CE68820D6C3B1E618D72F59AB28BEE3A6970F4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1164,9 +1164,12 @@ public class UserService {
             if(!hasSkill) {
                 Long planNumber = req.getPlanNumber();
                 Long planRevision = req.getPlanRevision();
-                if (!isNull(req.getGOperationHistPk()) && operationDAO.isOperationCommonByHist(req.getGOperationHistPk())) {
-                    planNumber = 0L;
-                    planRevision = 0L;
+                if (!isNull(req.getGOperationHistPk())) {
+                    GOperation op = operationDAO.getOperationByHist(req.getGOperationHistPk());
+                    if (!isNull(op)) {
+                        planNumber = op.getPlanNumber();
+                        planRevision = op.getPlanRevision();
+                    }
                 }
                 List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(
                         req.getOperationCode(), req.getBusinessUnit(), req.getLoginid(),
