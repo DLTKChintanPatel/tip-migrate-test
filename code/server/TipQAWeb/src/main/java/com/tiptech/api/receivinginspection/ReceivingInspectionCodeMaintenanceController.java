@@ -1,9 +1,11 @@
 package com.tiptech.api.receivinginspection;
 
 import com.tiptech.api.nonconformance.NonconformanceController;
+import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCommodityToCritSaveOrUpdateRequestDTO;
@@ -71,6 +73,8 @@ public class ReceivingInspectionCodeMaintenanceController {
         return response;
     }
 
+
+
     @RequestMapping(value = "/api/ri/saveDeleteRiCommonCriteria", method = RequestMethod.PUT)
     public @ResponseBody
     SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request)throws Throwable{
@@ -106,6 +110,8 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
 
 
+
+
     @RequestMapping(value = "/api/ri/commonCriteriaQuery", method = RequestMethod.PUT)
     public @ResponseBody
     RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(@RequestBody RiCommonCritQueryRequestDTO aRequest) {
@@ -134,6 +140,23 @@ public class ReceivingInspectionCodeMaintenanceController {
             response = new RiSetupResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "api/ri/getRiClauseToCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetRiClauseToCommonCritListResponseDTO getProcessToCommonCritRelationList(@RequestBody GetRiClauseToCommonCritListRequestDTO request) {
+        GetRiClauseToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.getRiClauseToCommonCritRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiClauseToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
         }
         return response;
     }
@@ -168,6 +191,23 @@ public class ReceivingInspectionCodeMaintenanceController {
             response = new GetRiCommodityToCommonCritListResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "api/ri/getRiPartGrpToCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetRiPartGrpToCommonCritListResponseDTO getRiPartGrpToCommonCritRelList(@RequestBody GetRiPartGrpToCommonCritListRequestDTO request) {
+        GetRiPartGrpToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.getRiPartGrpToCommonCritRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiPartGrpToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
         }
         return response;
     }

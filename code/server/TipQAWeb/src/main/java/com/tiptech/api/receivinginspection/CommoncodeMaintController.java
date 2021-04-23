@@ -25,37 +25,5 @@ public class CommoncodeMaintController {
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
 
-    @RequestMapping(value = "/api/cm/listClauseCodes", method = RequestMethod.PUT)
-    public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
-        ClauseCodeListResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.listClauseCodes(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new ClauseCodeListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-
-    @RequestMapping(value = "/api/cm/listPartGroups", method = RequestMethod.PUT)
-    public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {
-        PartGroupListResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.listPartGroups(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new PartGroupListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 
 }
