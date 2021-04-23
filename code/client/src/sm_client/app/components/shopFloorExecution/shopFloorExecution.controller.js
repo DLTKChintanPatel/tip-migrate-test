@@ -1,4 +1,4 @@
-// LINT_TAG 6010CF26C45471EDD4995F4E0BD9EC5F88281D51E420E5A1C919C72371E41B25
+// LINT_TAG 64C3973393A76E46B0E0106BED9A75D0A8E28BAFEAA9AB84B115B19A7F9E984B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5891,7 +5891,7 @@ class ShopFloorExecutionController extends ComponentController {
                                             label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                                         }
                                         elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
-                                        elem.id = this.customDataCaptureView[i].id + "-" + i;
+                                        elem.id = this.customDataCaptureView[i].id + "-" + j;
                                         elem.ngBlurEventName = 'assetNumberLostFocus';
                                         elem.ngfocusEventName = 'assetNumberGotFocus';
                                         elem.maxlength = 32;
