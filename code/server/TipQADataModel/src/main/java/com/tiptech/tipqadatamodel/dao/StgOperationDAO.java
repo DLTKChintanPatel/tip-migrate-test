@@ -1,4 +1,4 @@
-// LINT_TAG B3AA91586EFA194CB3D6F1C64C9357B5AA296898B3175E3C1600C7E553A0BE9B
+// LINT_TAG DE5B67C2553518CA7B1167B10A5E29CCDC28AC078B02996FA47BE5D1118C70BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +7,13 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -27,6 +24,12 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "StgOperationDAO")
 @Transactional
@@ -64,16 +67,34 @@ public class StgOperationDAO {
 //        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
 //        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
         GOperation operation = (GOperation) cr.uniqueResult();
-        
-        if (Objects.isNull(operation)) {
-            operation = new GOperation();
-            operation.setOperationCode(operationCode);
-//            operation.setRoutingSequenceId(routingSequenceId);
-//            routing.setRouteNumber(routeNumber);
-//            operation.setRouteRev(1);  // new route
-            operation.setBusinessUnit(businessUnitList.get(0));
-            operation.setRStatus("A");
+
+        if (!isNull(operation)) {
+            cr = session.createCriteria(GOperationHist.class);
+            cr.add(Restrictions.eq("GOperationPk", operation.getGOperationPk()));
+            List<GOperationHist> operationHistList = cr.list();
+            GOperationHist operationHist = null;
+            if (!operationHistList.isEmpty()) {
+                operationHist = operationHistList.get(0);
+                for (GOperationHist current : operationHistList) {
+                    if (current.getRevision() > operationHist.getRevision()) {
+                        operationHist = current;
+                    }
+                }
+            }
+            if (!isNull(operationHist)) {
+                operation.setGOperationHistPk(operationHist.getGOperationHistPk());
+            }
         }
+
+//        if (Objects.isNull(operation)) {
+//            operation = new GOperation();
+//            operation.setOperationCode(operationCode);
+////            operation.setRoutingSequenceId(routingSequenceId);
+////            routing.setRouteNumber(routeNumber);
+////            operation.setRouteRev(1);  // new route
+//            operation.setBusinessUnit(businessUnitList.get(0));
+//            operation.setRStatus("A");
+//        }
         return operation;
     }
     public GOperation getGOperation(String operationCode, String businessUnit){
@@ -93,7 +114,7 @@ public class StgOperationDAO {
 //        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
         GOperation operation = (GOperation) cr.uniqueResult();
         
-        if (Objects.isNull(operation)) {
+        if (isNull(operation)) {
             operation = new GOperation();
             operation.setOperationCode(operationCode);
 //            operation.setRoutingSequenceId(routingSequenceId);

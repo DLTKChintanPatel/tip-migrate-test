@@ -1,4 +1,4 @@
-// LINT_TAG ABB45E42AF4EDD73396E6BD38D478EE32091F77930D0E82E2CF15015487A41A3
+// LINT_TAG 2F317AA3DAF626EA4B2504E3975E4CB8DCBA45A5F5ADF069C2BA7EFDB16AF1EB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -233,7 +233,9 @@ public class TestInspectService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
 
         responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
-        if(responseDTO.getgWorkOrders() != null) {
+        if (!isNull(requestDTO.getGOperationHistPk())) {
+            responseDTO.setOperation(operationDAO.getOperationByHist(requestDTO.getGOperationHistPk()));
+        } else if(responseDTO.getgWorkOrders() != null) {
             responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(),responseDTO.getgWorkOrders().getPlanNumber(), responseDTO.getgWorkOrders().getPlanRevision(),  businessUnits));
         } else {
             responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(),  businessUnits));
@@ -297,10 +299,19 @@ public class TestInspectService {
     public TestInspectDefectCodeResponseDTO getDefectCodeList(TestInspectDefectCodeListRequestDTO request) {
         TestInspectDefectCodeResponseDTO responseDTO = new TestInspectDefectCodeResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GDefectCodes> defectCodesList = defectCodesDAO.getDefectCodesSN(request.getSnSetup(),
-                request.getOperationCode(), request.getMasterBusinessUnit());
-        responseDTO.setDefectCodesList(defectCodesList);
-        responseDTO.setgOperation(operationDAO.getOperation(request.getOperationCode(), businessUnits));
+
+        if (!isNull(request.getGOperationHistPk())) {
+            responseDTO.setgOperation(operationDAO.getOperationByHist(request.getGOperationHistPk()));
+        } else {
+            responseDTO.setgOperation(operationDAO.getOperation(request.getOperationCode(), businessUnits));
+        }
+
+        if(responseDTO.getgOperation() != null) {
+            responseDTO.setDefectCodesList(defectCodesDAO.getDefectCodesSN(request.getSnSetup(), request.getOperationCode(),
+                    responseDTO.getgOperation().getPlanNumber(), responseDTO.getgOperation().getPlanRevision(), request.getMasterBusinessUnit()));
+        } else {
+            responseDTO.setDefectCodesList(defectCodesDAO.getDefectCodesSN(request.getSnSetup(), request.getOperationCode(), request.getMasterBusinessUnit()));
+        }
 
         return responseDTO;
     }

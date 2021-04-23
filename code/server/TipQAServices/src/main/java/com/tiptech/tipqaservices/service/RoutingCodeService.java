@@ -1,4 +1,4 @@
-// LINT_TAG 2DFC04D0C50E1FD29FC0BAB6795A892879E10319D0EFC3A83DAEE48D5891F86A
+// LINT_TAG 424AF6F1665C430A38B8704B39AEE0006D78BE1E1D3E4594E647AA99FD1E3621
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,13 +122,14 @@ public class RoutingCodeService {
                    }
                }
                if(!StringHelper.isNullorEmpty(opstep.getOperationCode())){
-                   GOperation op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
-                   if(isNull(op) || op.getGOperationPk() == 0) {
-                       op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, 0L, 0L, opstep.getOpcodeRevision());
-                       if(isNull(op) || op.getCommonOperation() == null || "F".equals(op.getCommonOperation())) {
-                           op = null;
-                       }
-                   }
+                   GOperation op = operationDAO.getOperationByHist(opstep.getGOperationHistPk());
+//                   GOperation op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+//                   if(isNull(op) || op.getGOperationPk() == 0) {
+//                       op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, 0L, 0L, opstep.getOpcodeRevision());
+//                       if(isNull(op) || op.getCommonOperation() == null || "F".equals(op.getCommonOperation())) {
+//                           op = null;
+//                       }
+//                   }
                    if(!isNull(op)){
                        opstep.setOperationDesc(op.getOperationDesc());
                        opstep.setCommonOperation(op.getCommonOperation());
@@ -420,7 +421,8 @@ public class RoutingCodeService {
                    routeCodeObj.getPlanNumber(), routeCodeObj.getPlanRevision(), routeCodeObj.getMrpRouteRev(), routeCodeObj.getAlternate()));
            for(GRouteOperationSteps opstep : gOperationSteps){
                if(!StringHelper.isNullorEmpty(opstep.getOperationCode())){
-                   GOperation op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+                   GOperation op = operationDAO.getOperationByHist(opstep.getGOperationHistPk());
+//                   GOperation op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
                    if(!isNull(op)){
                        opstep.setOperationDesc(op.getOperationDesc());
                    }

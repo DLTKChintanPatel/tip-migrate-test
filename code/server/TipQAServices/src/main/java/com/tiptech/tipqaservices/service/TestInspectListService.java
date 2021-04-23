@@ -1,9 +1,10 @@
-// LINT_TAG EF4247A7537012CABF6E7396FC0F8A5187E5EF5911D2D65861F6F2EA4A374102
+// LINT_TAG 6DF1A9CD294A3237B615D209A4D463ADD4F19981750EF11552BACEE8131A6808
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -13,15 +14,16 @@ import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import java.util.List;
-import java.util.stream.Collectors;
-
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "TestInspectListService")
 @Scope("singleton")
@@ -44,7 +46,10 @@ public class TestInspectListService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
+    @Autowired
+    private OperationDAO operationDAO;
+
     final static Logger logger = LogManager.getLogger(TestInspectListService.class);
     
     public TestInspectListResponseDTO getTestInspectListRecords(TestInspectListRequestDTO req) throws Exception{
@@ -77,7 +82,13 @@ public class TestInspectListService {
         
     public boolean doesUserHaveSkillLevel(TestInspectListRequestDTO req) {
         boolean userHasSkills = true;
-        List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+        Long planNumber = req.getPlanNumber();
+        Long planRevision = req.getPlanRevision();
+        if (!isNull(req.getGOperationHistPk()) && operationDAO.isOperationCommonByHist(req.getGOperationHistPk())) {
+            planNumber = 0L;
+            planRevision = 0L;
+        }
+        List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), planNumber, planRevision, req.getBusinessUnit(), req.getMasterBusinessUnit());
         if (gOperationToSkillList != null && !gOperationToSkillList.isEmpty()) {
             List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(req.getLoginid(), req.getBusinessUnit());
             int numberOfOperationToSkillRecords = gOperationToSkillList.size();

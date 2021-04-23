@@ -1,4 +1,4 @@
-// LINT_TAG 7050D9193A0FEBF86417CD97FF7B20AAEF3B90C26941803CB112C02A6160E1F2
+// LINT_TAG 8E1B7A0E5B6510A311CF38387BB7E68A200FF96B2A52ECB117FE5338A55BF1EF
 package com.tiptech.tipqaservices.dto;
 
 
@@ -10,6 +10,7 @@ public class TestInspectDefectCodeListRequestDTO extends BaseDTO {
     private String businessUnit;
     private String operationCode;
     private String masterBusinessUnit;
+    private Long GOperationHistPk;
 
     public SnSetupDTO getSnSetup() {
         return snSetup;
@@ -41,6 +42,14 @@ public class TestInspectDefectCodeListRequestDTO extends BaseDTO {
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 
     @Override

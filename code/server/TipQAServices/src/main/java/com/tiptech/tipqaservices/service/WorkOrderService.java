@@ -1,4 +1,4 @@
-// LINT_TAG C5BB9E1B1142A3C3832FF74724CC0E9BC19D3F3C5DE9ACFC893AA9984FF49EA4
+// LINT_TAG DB30215F246FF2A1F8409E1C146F262CD97DB4674CC438CBCF295E85E233C308
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -290,8 +290,8 @@ public class WorkOrderService {
     @Autowired
     private ShopFloorDAO shopFloorDAO;
 
-    @Autowired
-    private OperationCodeService operationCodeService;
+//    @Autowired
+//    private OperationCodeService operationCodeService;
 
     @Autowired
     private UtilService utilService;
@@ -308,7 +308,7 @@ public class WorkOrderService {
     @Autowired
     private TraceableConfigurationListService traceableConfigurationListService;
 
-    private static final String TRUE_FLAG = "T";
+//    private static final String TRUE_FLAG = "T";
 
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
 
@@ -540,7 +540,12 @@ public class WorkOrderService {
             response.getRequiredToolsList().addAll(operationDAO.getOpCriteriaReqToolList(item.getOperationCode(), item.getOpcodeRevision(), item.getBusinessUnit()));
 
             if (!isNullorEmpty(item.getOperationCode())) {
-                GOperation operationCode = operationDAO.getOperationCodeForStep(item.getOperationCode(), businessUnitList, item.getPlanNumber(), item.getPlanRevision(), item.getOpcodeRevision());
+                GOperation operationCode = null;
+                if (!isNull(item.getGOperationHistPk())) {
+                    operationCode = operationDAO.getOperationByHist(item.getGOperationHistPk());
+                } else {
+                    operationCode = operationDAO.getOperationCodeForStep(item.getOperationCode(), businessUnitList, item.getPlanNumber(), item.getPlanRevision(), item.getOpcodeRevision());
+                }
                 if (!isNull(operationCode)) {
                     item.setCommonOperation(operationCode.getCommonOperation());
                     item.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
@@ -1121,7 +1126,8 @@ public class WorkOrderService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(woOpStep.getBusinessUnit());
         //This method looks for plan specific op instance, if not found, return (0,0) instance
-        GOperation operation = operationCodeService.getPlanSpecificOperation(woOpStep.getOperationCode(), woOpStep.getPlanNumber(), woOpStep.getPlanRevision(), businessUnitList);
+        GOperation operation = operationDAO.getOperationByHist(woOpStep.getGOperationHistPk());
+//        GOperation operation = operationCodeService.getPlanSpecificOperation(woOpStep.getOperationCode(), woOpStep.getPlanNumber(), woOpStep.getPlanRevision(), businessUnitList);
         if(operation != null) {
             woOpStep.setPlanNumber(operation.getPlanNumber());
             woOpStep.setPlanRevision(operation.getPlanRevision());
@@ -1794,10 +1800,9 @@ public class WorkOrderService {
         boolean isComplete = false;
         Map<Long, Boolean> stepByCompletionStatus = new HashMap<>();
         for(GWorkOrderOperationSteps woOpStepResult : woOpStepRelList) {
-            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
-                if(stepByCompletionStatus.get(woOpStepResult.getStepOrder()) == null) {
-                    stepByCompletionStatus.put(woOpStepResult.getStepOrder(), true);
-                }
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()
+                    && stepByCompletionStatus.get(woOpStepResult.getStepOrder()) == null) {
+                stepByCompletionStatus.put(woOpStepResult.getStepOrder(), true);
             }
             if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && !"C".equals(woOpStepResult.getOperationStatus()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
                 stepByCompletionStatus.put(woOpStepResult.getStepOrder(), false);
