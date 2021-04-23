@@ -1,4 +1,4 @@
-// LINT_TAG 1FB7BB79A5F03ED58090D2A918719AD5B392D32C676864CCC9D9598CD66B5D82
+// LINT_TAG B19C4D0F2FFEB83207A2063CC99D4580A9E8793CA63AA4DCC8C7FA9E13D2E32D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4200,7 +4200,7 @@ public class InterfaceToTipQaDataService {
                                 lotQty = lotQty.subtract(BigDecimal.ONE);
                             }
                         }
-                        if (hasCreatedTraceableConfig && lotQty.compareTo(BigDecimal.ZERO) > 0) {
+                        if (hasCreatedTraceableConfig && lotQty.compareTo(BigDecimal.ZERO) > 0 && (isNewWorkOrder || !isNullorEmpty(transTmp.getSerialnum()))) {
                             hasCreatedTraceableConfig = createTraceableConfigurationFromSubAgentWoProcessSn(transTmp, partRev, lotQty, agentInfo, logId, logs, null);
                         }
 
