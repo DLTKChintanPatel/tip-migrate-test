@@ -41,21 +41,6 @@ public class CommoncodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/api/cm/listCommodityCodes", method = RequestMethod.PUT)
-    public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
-        CommCodeListResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.listCommodityCodes(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new CommCodeListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 
     @RequestMapping(value = "/api/cm/listPartGroups", method = RequestMethod.PUT)
     public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {

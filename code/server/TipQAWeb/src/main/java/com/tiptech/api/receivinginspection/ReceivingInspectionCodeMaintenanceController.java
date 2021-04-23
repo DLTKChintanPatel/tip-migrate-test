@@ -2,6 +2,7 @@ package com.tiptech.api.receivinginspection;
 
 import com.tiptech.api.nonconformance.NonconformanceController;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
@@ -86,6 +87,24 @@ public class ReceivingInspectionCodeMaintenanceController {
         }
         return response;
     }
+
+    @RequestMapping(value = "api/ri/getRiCommodityToCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(@RequestBody GetRiCommodityToCommonCritListRequestDTO request) {
+        GetRiCommodityToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.getRiCommodityToCommonCritRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiCommodityToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
+        }
+        return response;
+    }
+
 
     @RequestMapping(value = "/api/ri/commonCriteriaQuery", method = RequestMethod.PUT)
     public @ResponseBody
