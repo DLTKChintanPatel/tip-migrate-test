@@ -1,4 +1,4 @@
-// LINT_TAG 984EE6F2DB7FFC1DCC1CDC747094DF6CAC1B6192852A52B8FBEE4DBA3C5366E4
+// LINT_TAG 5BE666D132BA143BA4A618792CD0631824E0A24165D7F468F07F2CE4224FA49F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2181,8 +2181,16 @@ public class WorkOrderService {
         boolean response = false;
         Long maxStep = TipUtils.nullSafeMax(ncRecord.getStepOrder(),
                 TipUtils.nullSafeMax(ncRecord.getHoldStepOrder(), ncRecord.getReworkStepOrder()));
-        Long maxStepOrderSub = TipUtils.nullSafeMax(ncRecord.getStepOrderSub(),
-                TipUtils.nullSafeMax(ncRecord.getHoldStepOrderSub(), ncRecord.getReworkStepOrderSub()));
+        Long maxStepOrderSub = 0L;
+        if (maxStep.equals(ncRecord.getStepOrder())) {
+            maxStepOrderSub = TipUtils.nullSafeMax(maxStepOrderSub, ncRecord.getStepOrderSub());
+        }
+        if (maxStep.equals(ncRecord.getHoldStepOrder())) {
+            maxStepOrderSub = TipUtils.nullSafeMax(maxStepOrderSub, ncRecord.getHoldStepOrderSub());
+        }
+        if (maxStep.equals(ncRecord.getReworkStepOrder())) {
+            maxStepOrderSub = TipUtils.nullSafeMax(maxStepOrderSub, ncRecord.getReworkStepOrderSub());
+        }
         if (maxStep != null && maxStepOrderSub != null && maxStep.equals(item.getStepOrder()) && maxStepOrderSub.equals(item.getStepOrderSub())){
             response = true;
         }
