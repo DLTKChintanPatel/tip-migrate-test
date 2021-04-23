@@ -1,4 +1,4 @@
-// LINT_TAG EA2B9530E677E56A535C01022984F02779B7E5DBB1A65DE974640BA6A3091E05
+// LINT_TAG 3ACE2DA42109D332F6336038A8464C2F0BB585A8A72D8CD20FF1C9CDBFC39AB3
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -42,6 +42,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
+        this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
 
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
@@ -348,6 +349,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.spcDataEntryListConfig = this.getSpcDataEntryGridConfig(element);
                     element.spcDataEntryCanEdit = this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
                 }
+                if (element.elementType === 'number') {
+                    element.ngBlurEvent = this.numberToleranceValidation;
+                }
                 if (element.elementType === 'timeLapseEvent') {
                     this.getMinStepSn().then(minStepSn => {
                         var dataFetchParams = {
@@ -517,9 +521,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
                     let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}">
+                    <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     if (isNaN(fillElements[n].id)) {
                         html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
+                        <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     }
                     let element = document.getElementById(fillElements[n].id);
@@ -1356,6 +1362,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             }
                             case 'number': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                this.customDataCaptureInstView[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView[j], this.customElementInstData);
                                 break;
                             }
                             case 'date':
@@ -1372,6 +1379,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 if (dataFromDb[i].startTime) {
                                     this.loadAssociatedMaterialAllocationRecords(dataFromDb[i].elementId);
                                 }
+                                this.customDataCaptureInstView[j].drawRedBackGround = !this.timeControlledToleranceValidate(this.customDataCaptureInstView[j], this.customElementInstData);
                                 break;
                             }
                             case 'timeLapseEvent': {
@@ -2372,7 +2380,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     getSpcDataEntryGridConfig(element) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.instructionService.getSpcDataEntryGridColumns(this.vari[0]);
+        gridConfig.columns = this.instructionService.getSpcDataEntryGridColumns(this.vari[0], element);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'

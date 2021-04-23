@@ -1,4 +1,4 @@
-// LINT_TAG 64C3973393A76E46B0E0106BED9A75D0A8E28BAFEAA9AB84B115B19A7F9E984B
+// LINT_TAG 2D745584EF631851AE028BB9C3361CB603859464DF2016E7AD1BF6E59BA53405
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3925,46 +3925,60 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
 
-        if (this.customDataCaptureView) {
-            this.failedValidationList = [];
-            let promiseList = [];
+        this.failedValidationList = [];
+        let promiseList = [];
+        if (this.customDataCaptureView && this.customDataCaptureView.length > 0) {
             for (let i = 0 ; i < this.customDataCaptureView.length; i++) {
                 batches.forEach(batchRecord => {
                     let customElementDataFromDb = this.customElementsDataFromDb;
                     let customElement = this.customDataCaptureView[i];
                     this.updateView(customElementDataFromDb, null, batchRecord, true, groupManagementInfo);
-                    let validated = true;
-                    let promise = null;
-                    switch (customElement.elementType) {
-                        case 'number':
-                            validated = this.numberFieldToleranceValidate(customElement, this.customElementData);
-                            break;
-                        case 'timeControlled':
-                            validated = this.timeControlledToleranceValidate(customElement, this.customElementData);
-                            break;
-                        case 'customDataCalculation':
-                            promise = this.customDataToleranceValidation(customElement, snTransHistSn, groupManagementInfo, batchRecord);
-                            promiseList.push(promise);
-                            break;
-                        case 'spcDataEntry':
-                            promise = this.spcDataEntryToleranceValidation(customElement, customElementDataFromDb, batchRecord);
-                            promiseList.push(promise);
-                            break;
-                        case 'timeLapseEvent':
-                            validated = this.timeLapseToleranceValidation(customElement, this.customElementData);
-                            break;
-                        default:
-                            break;
-                    }
-                    if (!validated) {
-                        this.failedValidationList.push({ customElement, batchRecord });
-                    }
+                    this.validateTolerance(customElement, snTransHistSn, groupManagementInfo, batchRecord, customElementDataFromDb, promiseList);
                 });
             }
-            Promise.all(promiseList)
-                .then(()=>{
-                    this.showNextDataSegmentWarning();
+        }
+        if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
+            for (let i = 0 ; i < this.customDataCaptureInstView.length; i++) {
+                batches.forEach(batchRecord => {
+                    let customElementDataFromDb = this.customElementsDataFromDb;
+                    let customElement = this.customDataCaptureInstView[i];
+                    this.updateInstView(customElementDataFromDb, null, batchRecord);
+                    this.validateTolerance(customElement, snTransHistSn, groupManagementInfo, batchRecord, customElementDataFromDb, promiseList);
                 });
+            }
+        }
+        Promise.all(promiseList)
+            .then(()=>{
+                this.showNextDataSegmentWarning();
+            });
+    }
+
+    validateTolerance(customElement,  snTransHistSn, groupManagementInfo, batchRecord, customElementDataFromDb, promiseList) {
+        let validated = true;
+        let promise = null;
+        switch (customElement.elementType) {
+            case 'number':
+                validated = this.numberFieldToleranceValidate(customElement, this.customElementData);
+                break;
+            case 'timeControlled':
+                validated = this.timeControlledToleranceValidate(customElement, this.customElementData);
+                break;
+            case 'customDataCalculation':
+                promise = this.customDataToleranceValidation(customElement, snTransHistSn, groupManagementInfo, batchRecord);
+                promiseList.push(promise);
+                break;
+            case 'spcDataEntry':
+                promise = this.spcDataEntryToleranceValidation(customElement, customElementDataFromDb, batchRecord);
+                promiseList.push(promise);
+                break;
+            case 'timeLapseEvent':
+                validated = this.timeLapseToleranceValidation(customElement, this.customElementData);
+                break;
+            default:
+                break;
+        }
+        if (!validated) {
+            this.failedValidationList.push({ customElement, batchRecord });
         }
     }
 
@@ -6230,7 +6244,9 @@ class ShopFloorExecutionController extends ComponentController {
                             this.recordAssetSavedData = data.assetCustomData;
                         }
                         let batchRecord = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentSelectedBatch : groupManagementInfo;
-                        this.updateView(data.customElementsData, snTransHistSn, batchRecord, false, groupManagementInfo);
+                        if (this.customDataCaptureView && this.customDataCaptureView.length > 0) {
+                            this.updateView(data.customElementsData, snTransHistSn, batchRecord, false, groupManagementInfo);
+                        }
                         if (this.objectIsEmpty(groupManagementInfo)) {
                             return this.getSerialsToDisplayPieceLevelData(data.customElementsData, null, fromCompletion);
                         }
@@ -12991,9 +13007,19 @@ class ShopFloorExecutionController extends ComponentController {
             let serialNumberList = this.domain.currentSelectedTimeLapseBatchRecords.map(row => row.serialNumber);
             this.formBatchToSerialNumsRelation(serialNumberList);
             this.setCurrentBatchSerialNumbers();
-            this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecords[0].batchNumber;
-            this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecords[0].startDateTime);
-            this.domain.currentSelectedTimeLapseBatchRecords = [];
+            if (this.domain.currentSelectedTimeLapseBatchRecords && this.domain.currentSelectedTimeLapseBatchRecords.length > 0) {
+                //Need to save the copy for instruction batch records as the original time lapse selected batch
+                //row gets cleared after populating data to time lapse segment
+                if (this.customDataCaptureView && this.customDataCaptureView.length > 0) {
+                    this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecords[0].batchNumber;
+                    this.customDataCaptureView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecords[0].startDateTime);
+                    this.domain.currentSelectedTimeLapseBatchRecords = [];
+                } else {
+                    this.domain.copyOfSelectedTimeLapseBatchRec = angular.copy(this.domain.currentSelectedTimeLapseBatchRecords[0]);
+                    this.scope.$broadcast('BATCH_NUMBER_UPDATE');
+                }
+
+            }
             angular.element('#timeLapseSerializedBatchSelectPrompt').modal('hide');
         }
     }
@@ -15993,6 +16019,7 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                             case 'number': {
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                this.customDataCaptureInstView[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView[j], this.customElementData);
                                 break;
                             }
                             case 'date':
@@ -16009,6 +16036,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 if (dataFromDb[i].startTime) {
                                     this.loadAssociatedMaterialAllocationRecords(dataFromDb[i].elementId, groupManagementInfo);
                                 }
+                                this.customDataCaptureInstView[j].drawRedBackGround = !this.timeControlledToleranceValidate(this.customDataCaptureInstView[j], this.customElementData);
                                 break;
                             }
                             case 'timeLapseEvent': {
