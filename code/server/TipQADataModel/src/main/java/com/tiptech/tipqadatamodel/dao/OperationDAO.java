@@ -581,11 +581,24 @@ public class OperationDAO extends BaseDAO {
 
         for(GOperationExt operationExt : operationExts) {
             if(!isNull(operationExt.getGOperationPk())){
-                operationExtsMap.put(generateOperationMapKey(operationExt.getGOperationPk(), operationExt.getRevision()), operationExt);
+                operationExtsMap.put(generateOperationMapKey(operationExt.getOperationCode(), operationExt.getBusinessUnit(), operationExt.getPlanNumber(), operationExt.getPlanRevision(), operationExt.getRevision()), operationExt);
             }
         }
 
         for(GOperationHist operation : operations) {
+            if(operation.getGOperationPk() == null) {
+                List<QueryCondition> conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operation.getOperationCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", operation.getBusinessUnit()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", operation.getPlanNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", operation.getPlanRevision()));
+                GOperation gOp = querySingle(session, GOperation.class, conditions);
+                if(gOp == null) {
+                    continue;
+                } else {
+                    operation.setGOperationPk(gOp.getGOperationPk());
+                }
+            }
             if(areOperationExtensionParametersMissing(request)) {
                 GOperation op = new GOperation();
                 copyProperties(operation, op, new String[]{ "GOperationPk" });
@@ -594,12 +607,12 @@ public class OperationDAO extends BaseDAO {
                 }
                 filteredOperations.add(op);
             } else {
-                String operationMapKey = generateOperationMapKey(operation.getGOperationPk(), operation.getRevision());
+                String operationMapKey = generateOperationMapKey(operation.getOperationCode(), operation.getBusinessUnit(), operation.getPlanNumber(), operation.getPlanRevision(), operation.getRevision());
                 if(operationExtsMap.containsKey(operationMapKey)){
                     GOperationExt operationExt = operationExtsMap.get(operationMapKey);
                     GOperation op = new GOperation();
                     copyProperties(operation, op, new String[]{ "GOperationPk" });
-                    if (!isNull(operation)) {
+                    if(operation.getGOperationPk() != null) {
                         op.setGOperationPk(operation.getGOperationPk());
                     }
                     copyProperties(operationExt, op, new String[]{ "GOperationPk" });
