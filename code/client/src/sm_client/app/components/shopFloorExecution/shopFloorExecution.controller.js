@@ -1,4 +1,4 @@
-// LINT_TAG 2D745584EF631851AE028BB9C3361CB603859464DF2016E7AD1BF6E59BA53405
+// LINT_TAG B8689A91D24A93436CFE2070A025B6750D0C298AE17A44E93891C7B100812292
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13018,7 +13018,6 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.copyOfSelectedTimeLapseBatchRec = angular.copy(this.domain.currentSelectedTimeLapseBatchRecords[0]);
                     this.scope.$broadcast('BATCH_NUMBER_UPDATE');
                 }
-
             }
             angular.element('#timeLapseSerializedBatchSelectPrompt').modal('hide');
         }
@@ -17690,16 +17689,14 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.currentLowerRecord.receiverNumber && (this.currentLowerRecord.traceBySerialNumber == 'T' || this.currentLowerRecord.traceByLotCode == 'T')) {
             this.clearTraceability(this.currentLowerRecord);
         } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
-            // if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
-            //     this.findFormLoaded.riTraceSelect = true;
-            // }
             this.timeout(() => {
                 openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'beginningSn', this.currentLowerRecord.llSerialNumber);
             }, 0);
+        } else if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber) {
+            this.timeout(() => {
+                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'inventoryItemNumber', this.currentLowerRecord.inventoryItemNumber);
+            }, 0);
         } else if (this.currentLowerRecord.traceByLotCode == 'T' && this.currentLowerRecord.lotCode) {
-            // if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
-            //     this.findFormLoaded.riTraceSelect = true;
-            // }
             this.timeout(() => {
                 openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'lotCode', this.currentLowerRecord.lotCode);
             }, 0);
@@ -17721,7 +17718,8 @@ class ShopFloorExecutionController extends ComponentController {
                     });
                 }
             } else {
-                if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
+                if ((this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber)
+                        || (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber)) {
                     if (row) {
                         this.setTraceableFields(row);
                     }
@@ -17771,14 +17769,14 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.currentLowerRecord.traceBySerialNumber == 'T') {
             this.currentLowerRecord.lotCode = row.lotCode;
         } else if (this.currentLowerRecord.traceByLotCode == 'T') {
-            this.currentLowerRecord.llSerialNumber = row.llSerialNumber;
+            this.currentLowerRecord.llSerialNumber = row.beginningSn;
         }
         this.currentLowerRecord.dateCode = row.dateCode;
         this.currentLowerRecord.heatCode = row.heatCode;
         this.currentLowerRecord.traceCode = row.traceCode;
         this.currentLowerRecord.inventoryItemNumber = row.inventoryItemNumber;
         this.currentLowerRecord.container = row.container;
-        this.currentLowerRecord.shelfLifeExpiration = row.shelfLifeExpiration;
+        this.currentLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
         this.currentLowerRecord.shelfLifeWipExpiration = null;
         this.traceabilityEdited = true;
     }
