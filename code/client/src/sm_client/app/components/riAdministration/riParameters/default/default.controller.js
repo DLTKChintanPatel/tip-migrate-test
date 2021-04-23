@@ -42,7 +42,8 @@ class DefaultController extends RiParametersController {
         }));
         this.sampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
-            .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
+            .filter(level => (['F', '1916', 'Z14', '%'].indexOf(this.domain.currentSelectedRevision.sampMthdDflt) < 0) ||
+                (level.planCode == this.domain.currentSelectedRevision.sampMthdDflt))
             .map(level => {
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
@@ -74,7 +75,8 @@ class DefaultController extends RiParametersController {
     changeSampleMethod() {
         this.getAqlSampleListByPlanCode();
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
-            .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
+            .filter(level => (['F', '1916', 'Z14', '%'].indexOf(this.domain.currentSelectedRevision.sampMthdDflt) < 0) ||
+                (level.planCode == this.domain.currentSelectedRevision.sampMthdDflt))
             .map(level => {
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
