@@ -1,4 +1,4 @@
-// LINT_TAG 28FCEC926253A66ABC5F95E7461798E2C1D851516A64F40DC567897B38A92461
+// LINT_TAG 813A6FDD9C68DD2BBF2EA9CA2F952B8926D458DD682B4CC02BDA0C5C711AD767
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2139,7 +2139,6 @@ class NonconformanceController extends ComponentController {
                         }
                     });
                 } else {
-                    this.domain.dispositionNeedsToBeSaved = true;
                     this.processNcToNxtState();
                 }
             } else if (this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
@@ -3185,15 +3184,16 @@ class NonconformanceController extends ComponentController {
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData(ncLetter, ncLine) {
+    saveCustomElementsData(ncLetter, ncLine, updatingParentNc) {
         let dataToSave = this.createCustomElemenetDataDto();
+        let ncsn = updatingParentNc ? this.domain.ncRecordSaved.ncsn : this.ncRecord.ncsn;
         return this.$q((resolve, reject) => {
-            if (this.ncRecord.ncsn && this.domain.isCustomDataLoading != true) {
+            if (ncsn && this.domain.isCustomDataLoading != true) {
                 let params = {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
-                    "ncsn":               this.ncRecord.ncsn,
+                    "ncsn":               ncsn,
                     "screenName":         this.name,
                     "ncLetter":           ncLetter,
                     "ncLine":             ncLine

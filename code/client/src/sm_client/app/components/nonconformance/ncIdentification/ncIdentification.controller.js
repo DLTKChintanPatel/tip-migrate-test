@@ -1,4 +1,4 @@
-// LINT_TAG 227F3DFD94B9427C04E4583FE20A9D281795355B16886AA967B2D0A53E35829
+// LINT_TAG E8490DECFF12AFDC9ABB145FE8E7FD8F53267DFFFF59A52F8404D83C2607A0DE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -760,6 +760,56 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    updateMemosTextForLetterOfParentNc () {
+        if ( this.domain.ncLineItemSaved.isTextRevised == 'T' ) {
+            this.domain.setMemoText( this.domain.ncLineItemSaved.dispMtsn, this.domain.ncLineItemSaved.dispDescription );
+        }
+        if ( this.domain.ncLineItemSaved.isInvestTextRevised == 'T' ) {
+            this.domain.setMemoText( this.domain.ncLineItemSaved.investigationMtsn, this.domain.ncLineItemSaved.ncInvestigation );
+        }
+    }
+
+    onlySaveDispositionDataOfParentNc () {
+        return this.$q((resolve, reject) => {
+            let ncLineList = angular.copy(this.domain.ncDataSaved.nclinesD);
+            for (var i = 0; i < ncLineList.length; i++) {
+                ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+            }
+            let params = {
+                "ncLineDList":       ncLineList,
+                "ncsn":              this.domain.ncRecordSaved.ncsn,
+                "businessUnit":      this.userData.businessUnit,
+                "loginId":           this.userData.loginId,
+                "overWriteTaskPlan": this.domain.savedOvrWriteTaskPlan
+            };
+            let currentLineD = angular.copy(this.domain.ncLineItemSaved);
+            this.updateMemosTextForLetterOfParentNc();
+            this.ncIdentificationService.saveNcDisposition(params).then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                    resolve();
+                } else {
+                    let self = this;
+                    if (data.ncLineCls) {
+                        this.domain.ncDataSaved.nclinesCls = data.ncLineCls;
+                        this.domain.lineItemUpdated = true;
+                    }
+                    this.saveCustomElementsData(this.domain.ncLineItemSaved.ncLetter, this.domain.ncLineItemSaved.lineNumber, true).then(() => {
+                        resolve([]);
+                    });
+                }
+            });
+        });
+    }
+
     saveNcDataToDb(cleanup) {
         this.validateNcWorkFlowHoldStatus(this.ncRecord, this.serialMasterList).then(() => {
             if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || this.dataService.childNcCreating) {
@@ -876,33 +926,45 @@ class NcIdentificationController extends NonconformanceController {
                         super.saveAndCleanup(ncRecordParams, cleanup);
                     }
                 } else {
-                    this.ncIdentificationService.saveNcIdentification(ncRecordParams)
-                        .then(data => {
-                            $log.info('saveNcDataToDb Received: ', data);
-                            let message = data.message;
-                            if (message) {
-                                this.handleValidationErrors(message);
-                            } else {
-                                this.getNcRecordInfo(data).then(() => {
-                                    //Can not save cutom element data without NCSN
-                                    this.saveCustomElementsData().then(() => {
-                                        this.dataService.childNcCreating = false;
-                                        this.saveCustomDataFromOtherModule = false;
-                                        super.ncDataWasSaved();
-                                        if (this.domain.isShopFloorNc) {
-                                            this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
-                                        } else {
-                                            if (this.stateParams.isCreateFromOtherMod) {
-                                                this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
-                                            }
-                                        }
-                                    });
-                                });
-                            }
+                    if (this.domain.dispositionNeedsToBeSaved) {
+                        this.onlySaveDispositionDataOfParentNc().then(()=> {
+                            this.saveNcIdentificationData(ncRecordParams);
                         });
+                        this.domain.dispositionNeedsToBeSaved = false;
+                    } else {
+                        this.saveNcIdentificationData(ncRecordParams);
+                    }
                 }
             }
         });
+    }
+
+    saveNcIdentificationData(ncRecordParams) {
+        this.ncIdentificationService.saveNcIdentification(ncRecordParams)
+            .then(data => {
+                $log.info('saveNcDataToDb Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.getNcRecordInfo(data).then(() => {
+                        //Can not save cutom element data without NCSN
+                        this.saveCustomElementsData().then(() => {
+                            this.dataService.childNcCreating = false;
+                            this.saveCustomDataFromOtherModule = false;
+
+                            super.ncDataWasSaved();
+                            if (this.domain.isShopFloorNc) {
+                                this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
+                            } else {
+                                if (this.stateParams.isCreateFromOtherMod) {
+                                    this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
+                                }
+                            }
+                        });
+                    });
+                }
+            });
     }
 
     getNcRecordInfo(data) {

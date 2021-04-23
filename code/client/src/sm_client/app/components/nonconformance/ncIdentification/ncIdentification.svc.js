@@ -1,4 +1,4 @@
-// LINT_TAG 5DA1D6E3DEEA3A7D515DAC688D001C75A3FF8C902590C1CCD417930AB024B06
+// LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
 'use strict';
 
 class ncIdentificationService {
@@ -58,6 +58,10 @@ class ncIdentificationService {
             "typeSrClass":  typeSrClass ? typeSrClass : "",
         };
         return this.dataService.getNcTypeList( request ).then( result => result.data );
+    }
+
+    saveNcDisposition(request) {
+        return this.dataService.saveNcDisposition(request).then(result => result.data);
     }
 
     getAssociatedReceiversGridColumns ( lang, $scope, $compile ) {

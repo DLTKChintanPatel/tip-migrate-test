@@ -1,4 +1,4 @@
-// LINT_TAG FBE9681E9B5D05C2772F430672653FBE72DD7B1FC2C0F9FCB5DB020ECB899926
+// LINT_TAG 5D1B12ADCE3ACBA9155DF48943ED365BA69406055E7060F931C44E43B4C580E7
 'use strict';
 import $log from 'hlog';
 
@@ -75,7 +75,6 @@ class NonconformanceDomain {
         this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
         this.hasCanumber = false;
-        this.dispositionNeedsToBeSaved = false;
         this.childNcNotSaved = false;
         this.clearMemoText();
     }
