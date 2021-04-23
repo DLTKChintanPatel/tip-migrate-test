@@ -1,4 +1,4 @@
-// LINT_TAG 695848204037BC8FFC8B2949F38CF0D5A074E32D521FFCFFB8E3F267B3BFAB0A
+// LINT_TAG 42C873CF601891938CA51630543439485ECA0355747C8BEB94EAA639BAB481FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17665,7 +17665,7 @@ class ShopFloorExecutionController extends ComponentController {
                 openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'lotCode', this.currentLowerRecord.lotCode);
             }, 0);
         } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
-            this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.editReceiverNumber();
             });
         }
