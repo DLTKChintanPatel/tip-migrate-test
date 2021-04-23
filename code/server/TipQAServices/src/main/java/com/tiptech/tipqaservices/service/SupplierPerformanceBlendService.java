@@ -453,7 +453,7 @@ public class SupplierPerformanceBlendService {
         blendMonthSummary.setDeliverySummary(receivingDlvyRate.add(poLineDlvyRate));
 
         BigDecimal qualitativeAnalysisRate = ((blendMonthMatrix.getQualitativeAnalysisRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getQualitativeAnalysisRate());
-        BigDecimal qRiQual = ((blendMonthMatrix.getqRiQual() == null) ? BigDecimal.ZERO : blendMonthMatrix.getqRiQual());
+        BigDecimal qRiQual = ((blendMonthMatrix.getqRiQualRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getqRiQualRate());
         BigDecimal finalNcRate = ((blendMonthMatrix.getFinalNcRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getFinalNcRate());
         BigDecimal qCaRate = ((blendMonthMatrix.getqCaRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getqCaRate());
         BigDecimal dpmoRate = ((blendMonthMatrix.getDpmoRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getDpmoRate());
