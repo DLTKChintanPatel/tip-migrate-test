@@ -1,4 +1,4 @@
-// LINT_TAG E7EC618D8332E8CA77892038148141CB3AD896CC32CA041302D9689DBBF0F616
+// LINT_TAG 4FB0E449D266EC95DD0F0FD0234D500612823BBD15E012D70B8443B568112041
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -98,7 +98,7 @@ public class SnSpecInstDAO extends BaseDAO {
         query.setParameter("operationCode", operationCode);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("stepOrderSub", stepOrderSub);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
 
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
 
@@ -277,7 +277,7 @@ public class SnSpecInstDAO extends BaseDAO {
         query.addEntity(SnSpecInstructions.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
         return snSpecInstructionsList;
     }
@@ -361,7 +361,7 @@ public class SnSpecInstDAO extends BaseDAO {
         query.addEntity(SnSpecInstructions.class);
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         if (additionalParams != null) {
             if (!StringHelper.isNullorEmpty(additionalParams.getOperationCode())) {
                 query.setParameter("operationCode", additionalParams.getOperationCode());

@@ -1,4 +1,4 @@
-// LINT_TAG F97ECB2E8A5AA3059997289DDD55B1A7B789C14564B868A9739D0BC89E4B8BF6
+// LINT_TAG 8AFBEF0EEC20104B8B8A3A967F6A9B45FC58E61640240347DE28D35D777CF707
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -321,6 +321,19 @@ public class ReceivingInspectionCodeMaintenanceService {
                 request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
+
+    public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResultByRequest(RiCommonCritQueryRequestDTO request) {
+        RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
+        List<String> businessUnitList;
+        if(request.isIncludeChildBu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        response.setRiCommCritList(riCommCritDAO.getRiCommonCriteriaListAndMemoText(request.getCritCode(), request.getCritDesc(), request.getClassification(), request.getRevisedDateFrom(), request.getRevisedDateTo(),
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
+        return response;
+    }
     
     public CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
         CriteriaDetailDropDownInfoResponseDTO response = new CriteriaDetailDropDownInfoResponseDTO();
@@ -554,7 +567,22 @@ public class ReceivingInspectionCodeMaintenanceService {
 //            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        }
         response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
-            request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
+        return response;
+    }
+
+    //API Call
+    public RiSpecCritListResponseDTO getRiSpecificCriteriaQueryResultByRequest(RiSpecCritQueryRequestDTO request) {
+        RiSpecCritListResponseDTO response = new RiSpecCritListResponseDTO();
+        List<String> businessUnitList;
+        businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        if(request.isIncludeChildBU()) {
+//            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        } else {
+//            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        }
+        response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaListAndMemoText(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
     

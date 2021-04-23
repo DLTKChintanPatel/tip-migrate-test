@@ -1,4 +1,4 @@
-// LINT_TAG B47707098CDA8DA4D6648CE124D297ECBD1A7F10BB40A043A379F40C0D6C681F
+// LINT_TAG E32B5BF0656F61631A873F0E7B1CC05109168A836116D6CC723623CB06614F68
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4482,7 +4482,13 @@ public class NonconformanceService {
             if(!"T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                 siteCode = gBusinessUnit.getDefaultSiteCode();
             }
-            RiMaster riMaster = riMasterDAO.getRiMasterForSkipLot( partNumber,  supplier,  partRevision,  siteCode,  partFamily, ncRec.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode());
+            String buForRiMaster;
+            if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
+                buForRiMaster = gBusinessUnit.getParentBu();
+            } else {
+                buForRiMaster = gBusinessUnit.getBusinessUnit();
+            }
+            RiMaster riMaster = riMasterDAO.getRiMasterForSkipLot( partNumber,  supplier,  partRevision,  siteCode,  partFamily, buForRiMaster, gBusinessUnit.getActivateSupplierBySiteCode());
             if(!isNull(riMaster)){
                 String loginId = !fromInterface ? userInfo.getLoginId() : EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
                 if("WCA".equals(ncRec.getNcStatus())){

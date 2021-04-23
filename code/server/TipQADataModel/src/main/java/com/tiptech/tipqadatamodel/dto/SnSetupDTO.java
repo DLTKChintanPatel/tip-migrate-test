@@ -1,4 +1,4 @@
-// LINT_TAG 70856FC9F781C381B571CD716F1FE7DEFCDE8650CB6E6748F2807F7EEA621B14
+// LINT_TAG 3DAC97F5B91E75845C8C4EFD0725D0ADEAB0BA503CA234871D1A9C3030313612
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,6 +162,7 @@ public class SnSetupDTO {
     private String shelfLifeWipExpireValidate;
     private String enableLowerTraceConfEmail;
     private String notifyTemplate;
+    private String includeWoTravelerInGenealogy;
 
     // not in any table
     private String isActive = "F";
@@ -1313,6 +1314,14 @@ public class SnSetupDTO {
 
     public void setNotifyTemplate(String notifyTemplate) {
         this.notifyTemplate = notifyTemplate;
+    }
+
+    public String getIncludeWoTravelerInGenealogy() {
+        return includeWoTravelerInGenealogy;
+    }
+
+    public void setIncludeWoTravelerInGenealogy(String includeWoTravelerInGenealogy) {
+        this.includeWoTravelerInGenealogy = includeWoTravelerInGenealogy;
     }
 
     @Override

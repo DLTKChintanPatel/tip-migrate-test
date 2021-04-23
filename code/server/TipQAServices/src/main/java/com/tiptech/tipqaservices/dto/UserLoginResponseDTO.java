@@ -1,4 +1,4 @@
-// LINT_TAG 1F2BF6B33F1777DA4367A61FB2D897406247A1DDE1C6D8170D2231989ECE55FE
+// LINT_TAG 2B27EAE88A738596BDCAD83DC2097CBC7BEC864CA418FBA942AC1E1DCB0E3D2F
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GMotd;
@@ -65,6 +65,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private List<InterfaceProfileToBuDTO> interfaceProfileListForCurrentBU;
     private String primarySecurityGroup;
     private boolean samlUser;
+    private Map<String, String> userParameters;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -442,6 +443,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setSamlUser(boolean samlUser) {
         this.samlUser = samlUser;
+    }
+
+    public Map<String, String> getUserParameters() {
+        return userParameters;
+    }
+
+    public void setUserParameters(Map<String, String> userParameters) {
+        this.userParameters = userParameters;
     }
 
     @Override

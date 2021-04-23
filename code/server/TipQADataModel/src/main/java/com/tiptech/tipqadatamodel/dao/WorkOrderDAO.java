@@ -1,4 +1,4 @@
-// LINT_TAG 6120C33C9F6B91539DFDD4E44788240F70315705601BAE98CC5E8E3AF16C5780
+// LINT_TAG 297001DFA7931410D2DAF7D983ACCD93140430F5D103D6727CBB118AD767FBD8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -190,21 +190,12 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
 
-//        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
-//        sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
-//        sql.append(" where (WORK_ORDER = :WORK_ORDER)");
-//        sql.append(" and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', '')))");
-//        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
-//        sql.append(" and (CHANGE_EVENT_NUM = :CHANGE_EVENT_NUM)");
-//        sql.append(" group by GROUP_ID) ");
-//        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
-//        sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("CHANGE_EVENT_NUM", changeEventNum);
+        query.setParameter("CHANGE_EVENT_NUM", ((changeEventNum >= 0) ? changeEventNum : 0));
         List<GWorkOrderOperationSteps> responseList = query.list();
 
         return responseList;
@@ -223,7 +214,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("CHANGE_EVENT_NUM", changeEventNum);
+        query.setParameter("CHANGE_EVENT_NUM",  ((changeEventNum >= 0) ? changeEventNum : 0));
         List<GWorkOrderOperationSteps> responseList = query.list();
 
         return responseList;
@@ -247,7 +238,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("CHANGE_EVENT_NUM", changeEventNum);
+        query.setParameter("CHANGE_EVENT_NUM",  ((changeEventNum >= 0) ? changeEventNum : 0));
         List<GWorkOrderOperationSteps> responseList = query.list();
 
         return responseList;
@@ -1116,7 +1107,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
         query.setParameterList("filterGroupIds", filterGroupIds);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("changeEventNumber", changeEventNumber);
+        query.setParameter("changeEventNumber",  ((changeEventNumber >= 0) ? changeEventNumber : 0));
         query.setParameter("workOrder", workOrder);
         List<Object> results = query.list();
         List<Long> groupIds = new ArrayList<>();
@@ -1339,7 +1330,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("            AND BUSINESS_UNIT = :businessUnit \n");
         }
         sb.append("            AND ROUTE_REV <= :routeRev \n");
-        if(changeEventNumber != null) {
+        if(changeEventNumber != null && changeEventNumber > 0) {
             sb.append("            AND CHANGE_EVENT_NUM <= :changeEventNumber \n");
         }
         sb.append("            GROUP BY GROUP_ID) \n");
@@ -1383,7 +1374,7 @@ public class WorkOrderDAO extends BaseDAO {
         if(stepOrder != 0) {
             query.setParameter("stepOrder", stepOrder);
         }
-        if(changeEventNumber != null) {
+        if(changeEventNumber != null && changeEventNumber > 0) {
             query.setParameter("changeEventNumber", changeEventNumber);
         }
         
@@ -3342,7 +3333,7 @@ public class WorkOrderDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameterList("businessUnitList", businessUnit);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         query.setParameter("workOrder", workOrder);
         query.executeUpdate();
 
@@ -3357,7 +3348,7 @@ public class WorkOrderDAO extends BaseDAO {
         session = sessionFactory.getCurrentSession();
         query = session.createNativeQuery(sql);
         query.setParameterList("businessUnitList", businessUnit);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         query.setParameter("workOrder", workOrder);
         query.executeUpdate();
     }
@@ -3375,7 +3366,7 @@ public class WorkOrderDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameterList("businessUnitList", businessUnit);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         query.setParameter("workOrder", workOrder);
         query.executeUpdate();
     }
@@ -3583,7 +3574,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
 
         return query.list();
     }
@@ -3612,7 +3603,7 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("changeEventNum", changeEventNum);
+        query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
         List<Object[]> queryResult = query.list();
         List<WorkOrderOperationStepModifiedResponseDTO> modifiedOpInfoList = new ArrayList<>();
         for (Object[] item : queryResult) {

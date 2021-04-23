@@ -1,4 +1,4 @@
-// LINT_TAG 92E92112D8EA0C777036C9957CBA57BEDBD88474E9F01737193D5E163EAC9479
+// LINT_TAG CBFA95FD8344ADFCB2B348524BF40F8DB4FECAC767D86D86F6BA23183FE4FD7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2351,7 +2351,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(planRevision != null){
             sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         }
-        if(changeEventNum != null){
+        if(changeEventNum != null && changeEventNum >= 0){
             sql.append("        AND A.CHANGE_EVENT_NUM = :changeEventNum");
         }
 
@@ -2366,7 +2366,7 @@ public class ShopFloorDAO extends BaseDAO {
         if(planRevision != null){
             query.setParameter("planRevision", planRevision);
         }
-        if(changeEventNum != null){
+        if(changeEventNum != null && changeEventNum >= 0){
             query.setParameter("changeEventNum", changeEventNum);
         }
         

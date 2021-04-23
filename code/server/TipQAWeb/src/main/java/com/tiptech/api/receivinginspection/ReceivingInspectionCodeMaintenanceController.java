@@ -1,7 +1,9 @@
+// LINT_TAG 9BEC0ED29A826B15E6ABF18BA9CD15004ACBFE24AEC66922A7571185123A030B
 package com.tiptech.api.receivinginspection;
 
 import com.tiptech.api.nonconformance.NonconformanceController;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseToCritSaveOrUpdateRequestDTO;
@@ -59,7 +61,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         RiSpecCritListResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getRiSpecificCriteriaQueryResult(aRequest);
+                response = riCodeMaintenanceService.getRiSpecificCriteriaQueryResultByRequest(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -87,13 +89,31 @@ public class ReceivingInspectionCodeMaintenanceController {
         return response;
     }
 
+    @RequestMapping(value = "api/ri/getRiCommodityToCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(@RequestBody GetRiCommodityToCommonCritListRequestDTO request) {
+        GetRiCommodityToCommonCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riCodeMaintenanceService.getRiCommodityToCommonCritRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRiCommodityToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
+        }
+        return response;
+    }
+
+
     @RequestMapping(value = "/api/ri/commonCriteriaQuery", method = RequestMethod.PUT)
     public @ResponseBody
     RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(@RequestBody RiCommonCritQueryRequestDTO aRequest) {
         RiCommonCritListResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getRiCommonCriteriaQueryResult(aRequest);
+                response = riCodeMaintenanceService.getRiCommonCriteriaQueryResultByRequest(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

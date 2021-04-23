@@ -1,4 +1,4 @@
-// LINT_TAG E2F5FC3CE6C79DF9BE08B01041CF8CDC1E004575682BBCDF2C1D7B389546859C
+// LINT_TAG 598A60F09F3FA8C9612F6E880EFCFF301B81E9EDCDF28EC6F3FF736CFA43FBC7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -10,7 +10,21 @@ public class TimeLapseOperationDataRequestDTO extends BaseRequestDTO {
     private long opCodeRevision;
     private long snsn;
     private String screenName;
-    
+
+    public TimeLapseOperationDataRequestDTO() {
+    }
+
+    public TimeLapseOperationDataRequestDTO(long gOperationPk, long gUiElementPk, String workOrder, long opCodeRevision,
+                                            long snsn, String screenName, String businessUnit) {
+        this.gOperationPk = gOperationPk;
+        this.gUiElementPk = gUiElementPk;
+        this.workOrder = workOrder;
+        this.opCodeRevision = opCodeRevision;
+        this.snsn = snsn;
+        this.screenName = screenName;
+        this.setBusinessUnit(businessUnit);
+    }
+
     public long getOpCodeRevision() {
         return opCodeRevision;
     }

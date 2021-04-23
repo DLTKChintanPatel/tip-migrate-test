@@ -1,3 +1,4 @@
+// LINT_TAG E1288A969A1B536AF5DC7FB986511E59CD865F1541ECB1AC1DB1DE3DF4627E22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,17 @@ public class LoadLayoutRequestDTO {
     private String typeCode;
     private long typeRev;
     private String businessUnit;
+
+    public LoadLayoutRequestDTO() {
+    }
+
+    public LoadLayoutRequestDTO(String loginId, String screenName, String typeCode, long typeRev, String businessUnit) {
+        this.loginId = loginId;
+        this.screenName = screenName;
+        this.typeCode = typeCode;
+        this.typeRev = typeRev;
+        this.businessUnit = businessUnit;
+    }
 
     public String getLoginId() {
         return loginId;

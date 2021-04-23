@@ -1,15 +1,13 @@
+// LINT_TAG 8F3FA6D36A406BF597A3D70829E48953D8ED5A5807D0AEFFEF016AF66D21E321
 package com.tiptech.api.receivinginspection;
 
 import com.tiptech.api.nonconformance.NonconformanceController;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
-import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,21 +39,6 @@ public class CommoncodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/api/cm/listCommodityCodes", method = RequestMethod.PUT)
-    public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
-        CommCodeListResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.listCommodityCodes(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new CommCodeListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 
     @RequestMapping(value = "/api/cm/listPartGroups", method = RequestMethod.PUT)
     public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {

@@ -1,4 +1,4 @@
-// LINT_TAG 52B1545A0DEA693AB0C94770DE5292A11C29B450D674B62B4CA8D4D5BCFBCA60
+// LINT_TAG 21C615631C0D38CCE797D1C16C255E866D941541FB03FB005FFB1F668AD9024
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -22,6 +22,7 @@ public class SnSetupExt {
     private String shelfLifeWipExpireValidate;
     private String enableLowerTraceConfEmail;
     private String notifyTemplate;
+    private String includeWoTravelerInGenealogy;
     // one-to-one
     @JsonIgnore
     private SnSetup snSetup;
@@ -39,6 +40,7 @@ public class SnSetupExt {
         this.shelfLifeWipExpireValidate = "O";
         this.enableLowerTraceConfEmail = "F";
         this.notifyTemplate = "";
+        this.includeWoTravelerInGenealogy = "F";
     }
 
     public long getSnSetupPk() {
@@ -151,5 +153,13 @@ public class SnSetupExt {
 
     public void setNotifyTemplate(String notifyTemplate) {
         this.notifyTemplate = notifyTemplate;
-    }    
+    }
+
+    public String getIncludeWoTravelerInGenealogy() {
+        return includeWoTravelerInGenealogy;
+    }
+
+    public void setIncludeWoTravelerInGenealogy(String includeWoTravelerInGenealogy) {
+        this.includeWoTravelerInGenealogy = includeWoTravelerInGenealogy;
+    }
 }

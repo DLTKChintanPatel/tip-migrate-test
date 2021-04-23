@@ -1,4 +1,4 @@
-// LINT_TAG 831B9FD1CB2FE038CBD3D3488BC28BCECEAC140D4210C1275E896F7DF29D02C2
+// LINT_TAG 1C2A559D69D1197A76395F78518CDEB929D9F089911818FC26A69BA43EB9CDE7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -64,7 +64,9 @@ import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
@@ -289,6 +291,7 @@ public class LoginController {
         boolean addTipInfoToAuth = false; 
         String applicationId = null;
         boolean samlAuthEnabled = false;
+        String userParams = null;
         try {
             Object credentialObj = authentication.getCredentials();
             SAMLCredential credential = (SAMLCredential)credentialObj;
@@ -307,9 +310,15 @@ public class LoginController {
                 requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
                 applicationId = credential.getAttributeAsString("moduleId");
             } else {
-                //saml/login?moduleId=SFE
-                requestDTO.setModuleId(credential.getRelayState().toUpperCase());
-                applicationId = credential.getRelayState().toUpperCase();
+                if(!"SFE".equalsIgnoreCase(credential.getRelayState())) {
+                    userParams = credential.getRelayState();
+                    System.out.println("userParams2: " + userParams);
+                } else {
+                    //saml/login?moduleId=SFE
+                    requestDTO.setModuleId(credential.getRelayState().toUpperCase());
+                    applicationId = credential.getRelayState().toUpperCase();
+                    System.out.println("userParams3: " + userParams);
+                }
             }
             addTipInfoToAuth = true;
         } catch(Exception e){
@@ -337,6 +346,21 @@ public class LoginController {
             }
             if(samlAuthEnabled) {
                 response.setSamlUser(true);
+            }
+
+            System.out.println("userParams: " + userParams);
+            if(!isNullorEmpty(userParams)) {
+                Map<String, String> userParamsResp = new HashMap<>();
+                String[] userParamTokens = userParams.split("\\?");
+                for (String token : userParamTokens) {
+                    if(token.contains("=")) {
+                        String[] keyValue = token.split("=");
+                        if (keyValue.length > 1) {
+                            userParamsResp.put(keyValue[0], keyValue[1]);
+                        }
+                    }
+                }
+                response.setUserParameters(userParamsResp);
             }
 
             if (addTipInfoToAuth) {

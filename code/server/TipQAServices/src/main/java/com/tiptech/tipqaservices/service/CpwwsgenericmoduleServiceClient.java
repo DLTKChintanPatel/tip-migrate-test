@@ -1,4 +1,4 @@
-// LINT_TAG 697025980CB998D72A9C81BF372A21C81A826A5F3331F863D183B9B3419D15F5
+// LINT_TAG 5D8C4CCF1D97DEFD91153718B3B66471EE4F224D32050D02BAF7CB494385A0CC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -227,7 +227,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                     + "      <TRANS_DT>%TRANS_DT_VAL%</TRANS_DT>"
                     + "      <COMPLETION_DT>%COMPLETION_DT_VAL%</COMPLETION_DT>"
                     + "      <COMPL_QTY>%COMPL_QTY_VAL%</COMPL_QTY>"
-                    + "      <MATL_HNDLR_EMPL_ID>%MATL_HNDLR_EMPL_ID_VALUE%</MATL_HNDLR_EMPL_ID>"
+                    + "      <PCMSFR_MAINHDR tranType=\"UPDATE\">"
+                    + "         <EMPL_ID>%EMPL_ID_VALUE%</EMPL_ID>"
+                    + "      </PCMSFR_MAINHDR>"
                     + "   </PCMSFR_MOROUTLNCOMPL_HDR>"
                     + "</tipqapcmcomp>";
 
@@ -262,7 +264,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         }
 
         xml = xml.replaceAll("%COMPL_QTY_VAL%", hostQtyAccepted == null ? "0" : String.valueOf(hostQtyAccepted));
-        xml = xml.replaceAll("%MATL_HNDLR_EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
+        xml = xml.replaceAll("%EMPL_ID_VALUE%", personnelId == null ? "" : personnelId);
         return xml;
     }
     
@@ -301,9 +303,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 + "    <REJ_QTY>%QTY_SCRAP%</REJ_QTY>"
                 + "    <REJ_RSN_CD>%REASON_CD_SCRAP%</REJ_RSN_CD>"
                 + "    <S_MO_REJ_DISPN_CD>S</S_MO_REJ_DISPN_CD>"
-                + "    <COMPLETION_DT>%DATE_COMPLETED%</COMPLETION_DT>"
-                + "    <COMPLTD_QTY>%COMPL_QTY_VAL%</COMPLTD_QTY>"
-                + "    <INSP_EMPL_ID>%PERSONNEL_ID%</INSP_EMPL_ID>"
+                + "    <PCMSFR_MAINHDR tranType=\"UPDATE\">"
+                + "        <EMPL_ID>%PERSONNEL_ID%</EMPL_ID>"
+                + "    </PCMSFR_MAINHDR>"
                 + "</PCMSFR_MOROUTLNINSP_HDR>"
                 + "</tipqapcminsp>";
 
@@ -320,7 +322,6 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
         Date currentDate = dateUtils.getCurrentDBDate();
         String inspDate = sdf.format(currentDate);
-        String dateCompleted = sdf.format(operationInsp.getDateCompleted());
 
         xml = xml.replaceAll("%QA_ORDER_NUMBER%", qaOrderNumber);
         xml = xml.replaceAll("%OPERATION_CODE%", operationCode);
@@ -329,8 +330,6 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replaceAll("%STEP_ORDER_SUB%", subStepOrder == null ? "0" : String.valueOf(subStepOrder));
         xml = xml.replaceAll("%ORIG_LOT_QTY%", origLotQty == null ? "0" : String.valueOf(origLotQty));
         xml = xml.replaceAll("%QTY_ACCEPTED%", qtyAccepted.compareTo(BigDecimal.valueOf(0)) > 0 ? String.valueOf(qtyAccepted) : "0");
-        xml = xml.replaceAll("%DATE_COMPLETED%", dateCompleted);
-        xml = xml.replaceAll("%COMPL_QTY_VAL%", qtyAccepted.compareTo(BigDecimal.valueOf(0)) > 0 ? String.valueOf(qtyAccepted) : "0");
         xml = xml.replaceAll("%PERSONNEL_ID%", personnelId == null ? "" : personnelId);
 
         if (qtyScrap.compareTo(BigDecimal.valueOf(0)) > 0) {

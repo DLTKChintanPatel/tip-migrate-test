@@ -1,4 +1,4 @@
-// LINT_TAG A878B1E0800AC4E508B6AA18195AD7D4D35A28F1B56EF9319EBA6DBD9F4A43C6
+// LINT_TAG C1216B7D9A870A195F2F0453762E50D90D2F28D9A6B203C2EC393EBD67E85EAF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -32,6 +31,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -105,27 +105,27 @@ public class RiCriteriaDAO extends BaseDAO{
         predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
         predicates.add(builder.in(root.get("RStatus")).value("A"));
 
-        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
+        if(!isNullorEmpty(requestData.getCritCode())){
             predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getPartNumber())){
+        if(!isNullorEmpty(requestData.getPartNumber())){
             predicates.add(builder.equal(root.get("partNumber"), requestData.getPartNumber()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getPartRevision())){
+        if(!isNullorEmpty(requestData.getPartRevision())){
             predicates.add(builder.equal(root.get("partRevision"), requestData.getPartRevision()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getSupplier())){
+        if(!isNullorEmpty(requestData.getSupplier())){
             predicates.add(builder.equal(root.get("supplier"), requestData.getSupplier()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getSiteCode())){
+        if(!isNullorEmpty(requestData.getSiteCode())){
             predicates.add(builder.equal(root.get("siteCode"), requestData.getSiteCode()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getManufacturer())){
+        if(!isNullorEmpty(requestData.getManufacturer())){
             predicates.add(builder.equal(root.get("manufacturer"), requestData.getManufacturer()));
         }
 
@@ -133,11 +133,11 @@ public class RiCriteriaDAO extends BaseDAO{
             predicates.add(builder.equal(root.get("poLine"), requestData.getPoLine()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getPoNumber())){
+        if(!isNullorEmpty(requestData.getPoNumber())){
             predicates.add(builder.equal(root.get("poNumber"), requestData.getPoNumber()));
         }
 
-        if(!StringHelper.isNullorEmpty(requestData.getCustomerNumber())){
+        if(!isNullorEmpty(requestData.getCustomerNumber())){
             predicates.add(builder.equal(root.get("customerNumber"), requestData.getCustomerNumber()));
         }
 
@@ -363,158 +363,284 @@ public class RiCriteriaDAO extends BaseDAO{
         return responseList;
 
     }
-    
-//    public List<RiCriteria> getRiSpecificCriteriaList(String critCode, Date revisedDateFrom, Date revisedDateTo, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String poNumber, Long poLine, String customer, String rStatus,
-//            String revisedBy, String skillLevel, String accountability, List<String> businessUnitList, String machineDataDeviceId){
-//        List<RiCriteria> responseList = null;
-//        try {
-//            Session session = sessionFactory.getCurrentSession();
-//
-//            CriteriaBuilder builder = session.getCriteriaBuilder();
-//
-//            CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
-//            Root<RiCriteria> root = criteria.from(RiCriteria.class);
-//
-//            Subquery<Long> subquery = criteria.subquery(Long.class);
-//            Root<RiCriteria> subRoot = subquery.from(RiCriteria.class);
-//
-//            Join<RiCriteria, Long> critSn = subRoot.join(RiCriteria_.critSn);
-//            Join<RiCriteria, String> businessUnit = subRoot.join(RiCriteria_.businessUnit);
-//
-//            subquery = subquery.select(builder.max(subRoot.get(RiCriteria_.critRev)));
-//
-//            subquery = subquery.groupBy(subRoot.get(RiCriteria_.critSn));
-//
-//
-//            /** Build Predicate List Begins */
-//            final List<Predicate> predicates = new ArrayList<>();
-//
-//            predicates.add(builder.equal(root.get("critRev"), subquery));
-//
-//            if (!isNullorEmpty(critCode)) {
-//                if (critCode.contains("%") || critCode.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("critCode"), critCode));
-//                } else {
-//                    predicates.add(builder.equal(root.get("critCode"), critCode));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(partNumber)) {
-//                if (partNumber.contains("%") || partNumber.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("partNumber"), partNumber));
-//                } else {
-//                    predicates.add(builder.equal(root.get("partNumber"), partNumber));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(machineDataDeviceId)) {
-//                if (machineDataDeviceId.contains("%") || machineDataDeviceId.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("machineDataDeviceId"), machineDataDeviceId));
-//                } else {
-//                    predicates.add(builder.equal(root.get("machineDataDeviceId"), machineDataDeviceId));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(partRevision)) {
-//                if (partRevision.contains("%") || partRevision.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("partRevision"), partRevision));
-//                } else {
-//                    predicates.add(builder.equal(root.get("partRevision"), partRevision));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(supplier)) {
-//                if (supplier.contains("%") || supplier.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("supplier"), supplier));
-//                } else {
-//                    predicates.add(builder.equal(root.get("supplier"), supplier));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(siteCode)) {
-//                if (siteCode.contains("%") || siteCode.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("siteCode"), siteCode));
-//                } else {
-//                    predicates.add(builder.equal(root.get("siteCode"), siteCode));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(manufacturer)) {
-//                if (manufacturer.contains("%") || manufacturer.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("manufacturer"), manufacturer));
-//                } else {
-//                    predicates.add(builder.equal(root.get("manufacturer"), manufacturer));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(poNumber)) {
-//                if (poNumber.contains("%") || poNumber.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("poNumber"), poNumber));
-//                } else {
-//                    predicates.add(builder.equal(root.get("poNumber"), poNumber));
-//                }
-//            }
-//
-//            if (!isNull(poLine)) {
-//                predicates.add(builder.equal(root.get("poLine"), poLine));
-//            }
-//
-//
-//            if (!isNullorEmpty(revisedBy)) {
-//                if (revisedBy.contains("%") || revisedBy.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("whoModified"), revisedBy));
-//                } else {
-//                    predicates.add(builder.equal(root.get("whoModified"), revisedBy));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(skillLevel)) {
-//                if (skillLevel.contains("%") || skillLevel.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("skillLevel"), skillLevel));
-//                } else {
-//                    predicates.add(builder.equal(root.get("skillLevel"), skillLevel));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(customer)) {
-//                if (customer.contains("%") || customer.contains("_")) {
-//                    predicates.add(builder.like(root.<String>get("customerNumber"), customer));
-//                } else {
-//                    predicates.add(builder.equal(root.get("customerNumber"), customer));
-//                }
-//            }
-//
-//            if (!isNullorEmpty(rStatus)) {
-//                predicates.add(builder.equal(root.get("RStatus"), rStatus));
-//            }
-//
-//            if (businessUnitList != null && !businessUnitList.isEmpty()) {
-//                predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
-//            }
-//
-//            if(!isNullorEmpty((accountability))) {
-//                predicates.add(builder.equal(root.get("accountability"), accountability));
-//            }
-//
-//            if(revisedDateFrom != null) {
-//                predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("critDate"), revisedDateFrom));
-//            }
-//
-//            if(revisedDateTo != null){
-//                predicates.add(builder.lessThan(root.<Date>get("critDate"), DateUtils.truncate(dateUtils.addDay(revisedDateTo, 1))));
-//            }
-//            predicates.add(builder.notEqual(root.get("critCode"), "DFLT"));
-//            /** Build Predicate List Ends */
-//            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-//            responseList = session.createQuery(criteria).getResultList();
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//        }
-//
-//        return responseList;
-//
-//    }
-    
+
+    //Method for API Call to get RI Specific Criteria List and Memo Text
+    // TODO this is NativeSQL version, need to get CriteriaBuilder approach to work, see following commented out method
+    public List<RiCriteria> getRiSpecificCriteriaListAndMemoText(String critCode, Date revisedDateFrom, Date revisedDateTo, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String poNumber, Long poLine, String customer, String rStatus,
+                                                      String revisedBy, String skillLevel, String accountability, List<String> businessUnitList, String machineDataDeviceId) {
+        ArrayList<RiCriteria> response = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+
+            StringBuilder sql = new StringBuilder(2048);
+
+            sql.append("SELECT RIC.*,RMT.MEMO_TEXT \n");
+            sql.append("FROM RI_CRITERIA RIC \n");
+            sql.append("LEFT JOIN RI_MEMO_TEXT RMT ON RMT.MTSN =RIC.INST_MTSN AND RMT.BUSINESS_UNIT =RIC.BUSINESS_UNIT   \n");
+            sql.append("WHERE RIC.CRIT_REV = (SELECT MAX(RICIN.CRIT_REV) FROM RI_CRITERIA RICIN WHERE RICIN.CRIT_SN = RIC.CRIT_SN AND RICIN.BUSINESS_UNIT = RIC.BUSINESS_UNIT) \n");
+
+            if (!isNullorEmpty(critCode)) {
+                if (critCode.contains("%") || critCode.contains("_")) {
+                    sql.append("AND RIC.CRIT_CODE LIKE :critCode \n");
+                } else {
+                    sql.append("AND RIC.CRIT_CODE = :critCode \n");
+                }
+            }
+
+            if (!isNullorEmpty(partNumber)) {
+                if (partNumber.contains("%") || partNumber.contains("_")) {
+                    sql.append("AND RIC.PART_NUMBER LIKE :partNumber \n");
+                } else {
+                    sql.append("AND RIC.PART_NUMBER = :partNumber \n");
+                }
+            }
+
+            if (!isNullorEmpty(machineDataDeviceId)) {
+                if (machineDataDeviceId.contains("%") || machineDataDeviceId.contains("_")) {
+                    sql.append("AND RIC.MACHINE_DATA_DEVIDE_ID LIKE :machineDataDeviceId \n");
+                } else {
+                    sql.append("AND RIC.MACHINE_DATA_DEVIDE_ID = :machineDataDeviceId \n");
+                }
+            }
+
+            if (!isNullorEmpty(partRevision)) {
+                if (partRevision.contains("%") || partRevision.contains("_")) {
+                    sql.append("AND RIC.PART_REVISION LIKE :partRevision \n");
+                } else {
+                    sql.append("AND RIC.PART_REVISION = :partRevision \n");
+                }
+            }
+
+            if (!isNullorEmpty(supplier)) {
+                if (supplier.contains("%") || supplier.contains("_")) {
+                    sql.append("AND RIC.SUPPLIER LIKE :supplier \n");
+                } else {
+                    sql.append("AND RIC.SUPPLIER = :supplier \n");
+                }
+            }
+
+            if (!isNullorEmpty(siteCode)) {
+                if (siteCode.contains("%") || siteCode.contains("_")) {
+                    sql.append("AND RIC.SITE_CODE LIKE :siteCode \n");
+                } else {
+                    sql.append("AND RIC.SITE_CODE = :siteCode \n");
+                }
+            }
+
+            if (!isNullorEmpty(manufacturer)) {
+                if (manufacturer.contains("%") || manufacturer.contains("_")) {
+                    sql.append("AND RIC.MANUFACTURER LIKE :manufacturer \n");
+                } else {
+                    sql.append("AND RIC.MANUFACTURER = :manufacturer \n");
+                }
+            }
+
+            if (!isNullorEmpty(poNumber)) {
+                if (poNumber.contains("%") || poNumber.contains("_")) {
+                    sql.append("AND RIC.PO_NUMBER LIKE :poNumber \n");
+                } else {
+                    sql.append("AND RIC.PO_NUMBER = :poNumber \n");
+                }
+            }
+
+            if (!isNull(poLine)) {
+                sql.append("AND RIC.PO_LINE = :poLine \n");
+            }
+
+
+            if (!isNullorEmpty(revisedBy)) {
+                if (revisedBy.contains("%") || revisedBy.contains("_")) {
+                    sql.append("AND RIC.WHO_MODIFIED LIKE :revisedBy \n");
+                } else {
+                    sql.append("AND RIC.WHO_MODIFIED = :revisedBy \n");
+                }
+            }
+
+            if (!isNullorEmpty(skillLevel)) {
+                if (skillLevel.contains("%") || skillLevel.contains("_")) {
+                    sql.append("AND RIC.SKILL_LEVEL LIKE :skillLevel \n");
+                } else {
+                    sql.append("AND RIC.SKILL_LEVEL = :skillLevel \n");
+                }
+            }
+
+            if (!isNullorEmpty(customer)) {
+                if (customer.contains("%") || customer.contains("_")) {
+                    sql.append("AND RIC.CUSTOMER_NUMBER LIKE :customer \n");
+                } else {
+                    sql.append("AND RIC.CUSTOMER_NUMBER = :customer \n");
+                }
+            }
+
+            if (!isNullorEmpty(rStatus)) {
+                sql.append("AND RIC.R_STATUS = :rStatus \n");
+            }
+
+            if (businessUnitList != null && !businessUnitList.isEmpty()) {
+                sql.append("AND RIC.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+            }
+
+            if (!isNullorEmpty((accountability))) {
+                sql.append("AND RIC.ACCOUNTABILITY = :accountability \n");
+            }
+
+            if (revisedDateFrom != null) {
+                sql.append("AND RIC.CRIT_DATE >= :revisedDateFrom \n");
+            }
+
+            if (revisedDateTo != null) {
+                sql.append("AND RIC.CRIT_DATE < :revisedDateTo \n");
+            }
+
+            sql.append("AND RIC.CRIT_CODE <> 'DFLT' \n");
+            logger.debug(sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            //Add parameters in:
+            if (!isNullorEmpty(critCode)) {
+                query.setParameter("critCode", critCode);
+            }
+            if (!isNullorEmpty(partNumber)) {
+                query.setParameter("partNumber", partNumber);
+            }
+            if (!isNullorEmpty(machineDataDeviceId)) {
+                query.setParameter("machineDataDeviceId", machineDataDeviceId);
+            }
+            if (!isNullorEmpty(partRevision)) {
+                query.setParameter("partRevision", partRevision);
+            }
+            if (!isNullorEmpty(supplier)) {
+                query.setParameter("supplier", supplier);
+            }
+            if (!isNullorEmpty(siteCode)) {
+                query.setParameter("siteCode", siteCode);
+            }
+            if (!isNullorEmpty(manufacturer)) {
+                query.setParameter("manufacturer", manufacturer);
+            }
+            if (!isNullorEmpty(poNumber)) {
+                query.setParameter("poNumber", poNumber);
+            }
+            if (!isNull(poLine)) {
+                query.setParameter("poLine", poLine);
+            }
+            if (!isNullorEmpty(revisedBy)) {
+                query.setParameter("revisedBy", revisedBy);
+            }
+            if (!isNullorEmpty(skillLevel)) {
+                query.setParameter("skillLevel", skillLevel);
+            }
+            if (!isNullorEmpty(customer)) {
+                query.setParameter("customer", customer);
+            }
+            if (!isNullorEmpty(rStatus)) {
+                query.setParameter("rStatus", rStatus);
+            }
+            if (businessUnitList != null && !businessUnitList.isEmpty()) {
+                query.setParameterList("businessUnitList", businessUnitList);
+            }
+            if (!isNullorEmpty((accountability))) {
+                query.setParameter("accountability", accountability);
+            }
+            if (revisedDateFrom != null) {
+                query.setParameter("revisedDateFrom", revisedDateFrom);
+            }
+            if (revisedDateTo != null) {
+                query.setParameter("revisedDateTo", DateUtils.truncate(dateUtils.addDay(revisedDateTo, 1)));
+            }
+            //  responseList = query.list();
+            List<Object[]> qlist = query.list();
+
+            response = new ArrayList<>();
+            for (Object item[] : qlist) {
+                RiCriteria obj = new RiCriteria();
+                obj.setCritSn((item[0] != null) ? ((BigDecimal) item[0]).longValue() : null);
+                obj.setPartNumber((item[1] != null) ? ((String) item[1]) :null );
+                obj.setPartRevision((item[2] != null) ? ((String) item[2]) :null );
+                obj.setSupplier((item[3] != null) ? ((String) item[3]) :null );
+                obj.setManufacturer((item[4] != null) ? ((String) item[4]) :null );
+                obj.setPoNumber((item[5] != null) ? ((String) item[5]) :null );
+                obj.setPoLine((item[6] != null) ? ((BigDecimal) item[6]).longValue() : null);
+                obj.setCritCode((item[7] != null) ? ((String) item[7]) :null );
+                obj.setCritDesc((item[8] != null) ? ((String) item[8]) :null );
+                obj.setCritRev((item[9] != null) ? ((BigDecimal) item[9]).longValue() : null);
+                obj.setAql((item[10] != null) ? ((BigDecimal) item[10]) : null);
+                obj.setMeasurementReq((item[11] != null) ? ((String) item[11]) :null );
+                obj.setPlanCode((item[12] != null) ? ((String) item[12]) :null );
+                obj.setCritDate((item[13] != null) ? (Date) item[13] : null);
+                obj.setWhoModified((item[14] != null) ? ((String) item[14]) :null );
+                obj.setSampleSize((item[15] != null) ? ((BigDecimal) item[15]).longValue() : null);
+                obj.setSpecMin((item[16] != null) ? ((BigDecimal) item[16]) : null);
+                obj.setTarget((item[17] != null) ? ((BigDecimal) item[17]) : null);
+                obj.setSpecMax((item[18] != null) ? ((BigDecimal) item[18]) : null);
+                obj.setUnits2((item[19] != null) ? ((String) item[19]) :null );
+                obj.setFirstarticle((item[20] != null) ? ((String) item[20]) :null );
+                obj.setEngineering((item[21] != null) ? ((String) item[21]) :null );
+                obj.setLotByLot((item[22] != null) ? ((String) item[22]) :null );
+                obj.setPeriodicInsp((item[23] != null) ? ((String) item[23]) :null );
+                obj.setClassification((item[24] != null) ? ((String) item[24]) :null );
+                obj.setInspectionLevel((item[25] != null) ? ((String) item[25]) :null );
+                obj.setDisplayOrder((item[26] != null) ? ((BigDecimal) item[26]).longValue() : null);
+                obj.setSkillLevel((item[27] != null) ? ((String) item[27]) :null );
+                obj.setInstMtsn((item[28] != null) ? ((BigDecimal) item[28]).longValue() : null);
+                obj.setPercentQty((item[29] != null) ? ((BigDecimal) item[29]).longValue() : null);
+                obj.setAppliesToCertify((item[30] != null) ? ((String) item[30]) :null );
+                obj.setSourceInsp((item[31] != null) ? ((String) item[31]) :null );
+                obj.setRStatus((item[32] != null) ? ((String) item[32]) :null );
+                obj.setSpcCritSn((item[33] != null) ? ((BigDecimal) item[33]).longValue() : null);
+                obj.setAttachmentGrp((item[34] != null) ? ((BigDecimal) item[34]).longValue() : null);
+                obj.setBusinessUnit((item[35] != null) ? ((String) item[35]) :null );
+                obj.setPeriodType((item[36] != null) ? ((String) item[36]) :null );
+                obj.setFrequencyType((item[37] != null) ? ((String) item[37]) :null );
+                obj.setFrequency((item[38] != null) ? ((BigDecimal) item[38]).longValue() : null);
+                obj.setQuantityType((item[39] != null) ? ((String) item[39]) :null );
+                obj.setQuantity((item[40] != null) ? ((BigDecimal) item[40]) : null);
+                obj.setDateExpires((item[41] != null) ? (Date) item[41] : null);
+                obj.setDateNextLoad((item[42] != null) ? (Date) item[42] : null);
+                obj.setQuantityCount((item[43] != null) ? ((BigDecimal) item[43]) : null);
+                obj.setApprovedBy((item[44] != null) ? ((String) item[44]) :null );
+                obj.setDateApproved((item[45] != null) ? (Date) item[45] : null);
+                obj.setCritStatus((item[46] != null) ? ((String) item[46]) :null );
+                obj.setAccountability((item[47] != null) ? ((String) item[47]) :null );
+                obj.setReferenceLocation((item[48] != null) ? ((String) item[48]) :null );
+                obj.setAttachmentGrpTemplate((item[49] != null) ? ((BigDecimal) item[49]).longValue() : null);
+                obj.setNegativeTolerance((item[50] != null) ? ((BigDecimal) item[50]) : null);
+                obj.setBilateralTolerance((item[51] != null) ? ((BigDecimal) item[51]) : null);
+                obj.setPositiveTolerance((item[52] != null) ? ((BigDecimal) item[52]) : null);
+                obj.setMeasurementReq((item[53] != null) ? ((String) item[53]) :null );
+                obj.setToleranceType((item[54] != null) ? ((String) item[54]) :null );
+                obj.setPreloadQtyType((item[55] != null) ? ((String) item[55]) :null );
+                obj.setNumberRowsPerPiece((item[56] != null) ? ((BigDecimal) item[56]).longValue() : null);
+                obj.setAttachmentGrpViewable((item[57] != null) ? ((BigDecimal) item[57]).longValue() : null);
+                obj.setGdtPrimary((item[58] != null) ? ((String) item[58]) :null );
+                obj.setGdtDescription((item[59] != null) ? ((String) item[59]) :null );
+                obj.setToolNumbersRequired((item[60] != null) ? ((String) item[60]) :null );
+                obj.setMinimumNumberToolsRequired((item[61] != null) ? ((BigDecimal) item[61]).longValue() : null);
+                obj.setComponentPartNumber((item[62] != null) ? ((String) item[62]) :null );
+                obj.setAllowAttributeSpecs((item[63] != null) ? ((String) item[63]) :null );
+                obj.setHostMrpType((item[64] != null) ? ((String) item[64]) :null );
+                obj.setHostLastImportDate((item[65] != null) ? (Date) item[65] : null);
+                obj.setSiteCode((item[66] != null) ? ((String) item[66]) :null );
+                obj.setCustomerNumber((item[67] != null) ? ((String) item[67]) :null );
+                obj.setHostOrganization((item[68] != null) ? ((String) item[68]) :null );
+                obj.setDefectLocation((item[69] != null) ? ((String) item[69]) :null );
+                obj.setRiCriteriaPk((item[70] != null) ? ((BigDecimal) item[70]).longValue() : null);
+                obj.setMinimumDecimalPrecision((item[71] != null) ? ((BigDecimal) item[71]).longValue() : null);
+                obj.setInstText((item[76] != null) ? ((String) item[76]) :null );
+                obj.setMachineCapable((item[72] != null) ? ((String) item[72]) :null );
+                obj.setMachineDataRetrievalMethod((item[73] != null) ? ((String) item[73]) :null );
+                obj.setMachineDataDeviceId((item[74] != null) ? ((String) item[74]) :null );
+                obj.setMachineDataTestName((item[75] != null) ? ((String) item[75]) :null );
+                response.add(obj);
+            }
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+        return response;
+    }
+
+
     public List<RiCriteria> getRiSpecificCriteriaHistory(Long critSn, String critCode, String businessUnit){
         List<RiCriteria> responseList = null;
         try {
@@ -540,7 +666,6 @@ public class RiCriteriaDAO extends BaseDAO{
         }
 
         return responseList;
-
     }
     
     public RiCriteria getRiSpecCriteriaMaxRevRecord(String critCode, String businessUnit){

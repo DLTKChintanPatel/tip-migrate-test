@@ -1,4 +1,4 @@
-// LINT_TAG DB30215F246FF2A1F8409E1C146F262CD97DB4674CC438CBCF295E85E233C308
+// LINT_TAG 984EE6F2DB7FFC1DCC1CDC747094DF6CAC1B6192852A52B8FBEE4DBA3C5366E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -44,10 +45,13 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -55,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
@@ -70,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
@@ -121,11 +127,15 @@ import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
+import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
+import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityRequsetDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateOrSaveSfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -140,6 +150,9 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateWorkOrderHoldStepRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
@@ -307,6 +320,9 @@ public class WorkOrderService {
 
     @Autowired
     private TraceableConfigurationListService traceableConfigurationListService;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -1290,7 +1306,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
@@ -1300,7 +1316,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public List<JasperPrint> getPrintableReports(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws JRException, SQLException {
+    public List<JasperPrint> getPrintableReports(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws Exception {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = true;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1800,9 +1816,8 @@ public class WorkOrderService {
         boolean isComplete = false;
         Map<Long, Boolean> stepByCompletionStatus = new HashMap<>();
         for(GWorkOrderOperationSteps woOpStepResult : woOpStepRelList) {
-            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()
-                    && stepByCompletionStatus.get(woOpStepResult.getStepOrder()) == null) {
-                stepByCompletionStatus.put(woOpStepResult.getStepOrder(), true);
+            if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
+                stepByCompletionStatus.putIfAbsent(woOpStepResult.getStepOrder(), true);
             }
             if(alternateGroup.equals(woOpStepResult.getAlternateGrp()) && !"C".equals(woOpStepResult.getOperationStatus()) && woOpStep.getStepOrder() != woOpStepResult.getStepOrder()) {
                 stepByCompletionStatus.put(woOpStepResult.getStepOrder(), false);
@@ -1904,7 +1919,7 @@ public class WorkOrderService {
         return response;
     }
     
-    public ReportResponseDTO checkForPrintableTravellerReports(WorkOrderQueryRequestDTO request) throws JRException, SQLException {
+    public ReportResponseDTO checkForPrintableTravellerReports(WorkOrderQueryRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
@@ -2266,7 +2281,7 @@ public class WorkOrderService {
     }
 
     private List<WorkOrderTravelerDetailReportDTO> prepareWorkOrderTravelerDataForReport(List<WorkOrderTravelerDetailReportDTO> travelerList,
-                                                                                         String workOrder, String businessUnit, String serialNumber) throws SQLException {
+                                                                                         String workOrder, String businessUnit, String serialNumber) throws Exception {
         List<WorkOrderTravelerDetailReportDTO> resultList = new ArrayList<>();
         for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
@@ -2287,6 +2302,9 @@ public class WorkOrderService {
             }
             List<SnSpecInstructionsDTO> instructionList = getInstructionListForTravelerReport(detailReport, workOrder, businessUnit);
             detailReport.setSpecInstructionList(instructionList);
+
+            List<ShopDataBatchForReportDTO> shopDataBatchList = getShopDataBatchListForTravelerReport(detailReport, businessUnit);
+            detailReport.setShopDataBatchList(shopDataBatchList);
 
             resultList.add(detailReport);
         }
@@ -2420,5 +2438,119 @@ public class WorkOrderService {
             }
         }
         return lastWaitingStepIndex;
+    }
+
+    private List<ShopDataBatchForReportDTO> getShopDataBatchListForTravelerReport(WorkOrderTravelerDetailReportDTO detailReport,
+                                                                                  String businessUnit) throws Exception {
+        List<ShopDataBatchForReportDTO> shopDataBatchList = new ArrayList<>();
+        List <String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        GWorkOrderOperationSteps operationStep = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
+
+        if (!isNull(operationStep)) {
+            GOperation operation = operationDAO.getOperationCodeForStep(operationStep.getOperationCode(), businessUnitList,
+                    operationStep.getPlanNumber(), operationStep.getPlanRevision(), operationStep.getOpcodeRevision());
+            long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(),
+                    operationStep.getStepOrder(), operationStep.getStepOrderSub(), businessUnit);
+            List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnitList);
+
+            if (!isNull(operation) && !isNull(batchRecords) && !batchRecords.isEmpty()) {
+                CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(operation.getGOperationPk(),
+                        operationStep.getOpcodeRevision(), businessUnit, "SN", "shopData");
+                CustomElementGetResponseDTO customElementList = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
+
+                List<Long> elementIdList = new ArrayList<>();
+                if (!isNull(customElementList) && !isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty()) {
+                    elementIdList = customElementList.getElements().stream().map(CustomElementDTO::getElementId).collect(Collectors.toList());
+                }
+
+                LoadLayoutRequestDTO layoutRequest = new LoadLayoutRequestDTO(userInfo.getLoginId(), "operationCustomDataCapture",
+                        operationStep.getOperationCode(), operationStep.getOpcodeRevision(), businessUnit);
+                LoadLayoutResponseDTO layout = uiLayoutService.loadUILayout(layoutRequest);
+                String layoutObject = !isNull(layout) ? layout.getLayoutObject() : "";
+
+                CustomElementGetSaveDataRequestDTO custElementDataGetRequest = new CustomElementGetSaveDataRequestDTO(elementIdList,
+                        minStepSn, businessUnit);
+                CustomElementGetSaveDataResponseDTO customElementDataList = customDataCaptureService.getSnCustomElementsDataAll(custElementDataGetRequest);
+
+                CustomElementDTO timeLapseElement = elementInCustomElementList(customElementList.getElements(), "timeLapseEvent");
+
+                TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList = null;
+                if (!isNull(timeLapseElement)) {
+                    TimeLapseOperationDataRequestDTO timeLapseDataRequest = new TimeLapseOperationDataRequestDTO(operation.getGOperationPk(),
+                            timeLapseElement.getGUiElementsPk(), operationStep.getWorkOrder(), operationStep.getOpcodeRevision(),
+                            minStepSn, "shopData", businessUnit);
+                    timeLapseDataList = shopFloorService.getTimeLapseOperationDataForAllBatches(timeLapseDataRequest, false);
+                }
+
+                return prepareShopDataSegmentsForReport(customElementList, customElementDataList, batchRecords, timeLapseDataList,
+                        operation.getGOperationPk(), layoutObject);
+            }
+        }
+        return shopDataBatchList;
+    }
+
+    private List<ShopDataBatchForReportDTO> prepareShopDataSegmentsForReport(CustomElementGetResponseDTO customElementList,
+                                                                             CustomElementGetSaveDataResponseDTO customElementDataList,
+                                                                             List<SfeBatchRecords> batchRecords,
+                                                                             TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList,
+                                                                             long operationPkForTimeLapse, String layoutObj) {
+        List<ShopDataBatchForReportDTO> shopDataBatchList = new ArrayList<>();
+
+        for (SfeBatchRecords batchRecord : batchRecords) {
+            ShopDataBatchForReportDTO shopDataBatch = new ShopDataBatchForReportDTO();
+            shopDataBatch.setBatchNumber(batchRecord.getBatchNumber());
+            List<DataSegmentTypeReportDTO> dataSegmentTypesList = new ArrayList<>();
+            if (!isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty() && !isNullorEmpty(layoutObj)) {
+                ObjectMapper mapper = new ObjectMapper();
+                try {
+                    JsonNode layoutJson = mapper.readTree(layoutObj);
+                    JsonNode uiElementList = !isNull(layoutJson)  ? layoutJson.get("customDataCaptureView") : null;
+                    if (!isNull(uiElementList)) {
+                        for (int i = 0; i < uiElementList.size(); i++) {
+                            JsonNode uiElement = uiElementList.get(i);
+                            CustomElementDTO customElement = customElementList.getElements().stream()
+                                    .filter(elem -> elem.getElementId() == uiElement.get("id").asLong()).findFirst().orElse(null);
+                            if (!isNull(customElement)) {
+                                SnCustomData customData = null;
+                                if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
+                                    customData = customElementDataList.getCustomElementsData().stream().
+                                            filter(element -> element.getElementId() == customElement.getElementId()
+                                                    && batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
+                                }
+
+                                List <SnAssetCustomData> assetCustomData = new ArrayList<>();
+                                if ("recordAsset".equals(customElement.getElementType()) && !isNull(customData)
+                                        && !isNull(customElementDataList.getAssetCustomData()) && !customElementDataList.getAssetCustomData().isEmpty()) {
+                                    SnCustomData finalCustomData = customData;
+                                    assetCustomData = customElementDataList.getAssetCustomData().stream().
+                                            filter(element -> finalCustomData.getSnCustomDataPk() == element.getSnCustomDataPk()).collect(Collectors.toList());
+                                }
+
+                                TimeLapseOperationDataResponseDTO timeLapseOperationData = null;
+                                if ("timeLapseEvent".equals(customElement.getElementType()) && !isNull(timeLapseDataList)
+                                        && !isNull(timeLapseDataList.getTimeLapseOperationDataList()) && !timeLapseDataList.getTimeLapseOperationDataList().isEmpty()) {
+                                    timeLapseOperationData = timeLapseDataList.getTimeLapseOperationDataList().stream().
+                                            filter(element -> batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
+                                }
+                                dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
+                                        "shopData", customData, assetCustomData, batchRecord, timeLapseOperationData));
+                            }
+
+                        }
+                    }
+                } catch (Exception ex) {
+                    logger.error(ex.getMessage(), ex);
+                }
+            }
+            shopDataBatch.setDataSegmentTypesDTO(dataSegmentTypesList);
+            shopDataBatchList.add(shopDataBatch);
+        }
+
+        return shopDataBatchList;
+    }
+
+    private CustomElementDTO elementInCustomElementList(List<CustomElementDTO> elementList, String elementType) {
+        return elementList.stream().filter(element -> elementType.equals(element.getElementType())).findAny().orElse(null);
     }
 }

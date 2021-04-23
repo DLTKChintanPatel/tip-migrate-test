@@ -116,7 +116,7 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{timeLapseEventList} != null && $F{timeLapseEventList}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="0" width="752" height="30" isRemoveLineWhenBlank="true" uuid="f10a175d-fbcc-4f09-9898-c0dc7d4f87d2">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="752" height="30" isRemoveLineWhenBlank="true" uuid="f10a175d-fbcc-4f09-9898-c0dc7d4f87d2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{timeLapseEventList})]]></dataSourceExpression>
