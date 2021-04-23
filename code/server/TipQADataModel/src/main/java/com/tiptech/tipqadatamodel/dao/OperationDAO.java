@@ -134,7 +134,10 @@ public class OperationDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "revision", gOpHist.getRevision()));
             GOperationExt gOpExt = querySingle(session, GOperationExt.class, conditions);
             GOperation gOp = new GOperation();
-            copyProperties(gOpHist, gOp);
+            copyProperties(gOpHist, gOp, new String[]{ "GOperationPk" });
+            if(!isNull(gOpHist.getGOperationPk())) {
+                gOp.setGOperationPk(gOpHist.getGOperationPk());
+            }
             if (!isNull(gOpExt)) {
                 copyProperties(gOpExt, gOp);
             }
