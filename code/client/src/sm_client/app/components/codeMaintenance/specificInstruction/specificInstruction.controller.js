@@ -286,12 +286,22 @@ class SpecificInstructionController extends ComponentController {
 
     openOperationCodeDetails() {
         let state = null;
-        let stateParams = {
-            "accessType":    this.domain.accessType,
-            "operationCode": (this.domain.selectedStep ? this.domain.selectedStep.operationCode : null),
-            "planNumber":    lodash.get(this, "domain.selectedStep.planNumber", null),
-            "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null),
-        };
+        let stateParams = null;
+        if(this.domain.selectedStep && this.domain.selectedStep.operationCode) {
+            stateParams = {
+                "accessType":    this.domain.accessType,
+                "operationCode": (this.domain.selectedStep ? this.domain.selectedStep.operationCode : null),
+                "planNumber":    lodash.get(this, "domain.selectedStep.planNumber", null),
+                "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null),
+            };
+        } else {
+            stateParams = {
+                "accessType":    this.domain.accessType,
+                "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),
+                "planNumber":    lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planNumber", null),
+                "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
+            };
+        }
         if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
             state = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
         } else {
