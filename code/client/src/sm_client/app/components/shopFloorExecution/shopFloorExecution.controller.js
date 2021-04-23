@@ -1,4 +1,4 @@
-// LINT_TAG 553AD90748FF1A8CCF6ED924996863CE219CA9EC9B5A59B5E840029CC90B8D6A
+// LINT_TAG 695848204037BC8FFC8B2949F38CF0D5A074E32D521FFCFFB8E3F267B3BFAB0A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1756,7 +1756,8 @@ class ShopFloorExecutionController extends ComponentController {
             "planNumber":            lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":          lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             "operationStatus":       selectedRow.operationStatus,
-            "qtyMfg":                selectedRow.qtyMfg
+            "qtyMfg":                selectedRow.qtyMfg,
+            "goperationHistPk":      selectedRow.goperationHistPk
         };
         return self.shopFloorExecutionService.validateUserSkillLevelForOperation(params).then(data => {
             if (data.message) {
@@ -5513,6 +5514,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "stepSn":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                 "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
                 "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
+                "goperationHistPk":   this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
             };
             this.shopFloorExecutionService.validateUserSkillLevelForOperation().then(data => {
                 this.witnessSkillLevelList = [];

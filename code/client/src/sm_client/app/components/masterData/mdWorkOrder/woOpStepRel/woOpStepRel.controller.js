@@ -1,4 +1,4 @@
-// LINT_TAG AE18EFBE7BF6B81156F079D5852C50698DBE3AC97DD9DDE1FE701690865409F0
+// LINT_TAG CC453153A3DBEB1505C6CA4C88F9A505214B56FC27EA039BDEAFEC1F748C3D2
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -535,7 +535,7 @@ class WOOpStepRelController extends MasterDataController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -1029,6 +1029,7 @@ class WOOpStepRelController extends MasterDataController {
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
+            this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
@@ -1050,6 +1051,7 @@ class WOOpStepRelController extends MasterDataController {
                 row.launchExternalType = this.operationCodes[j].launchExternalType;
                 row.planNumber = this.operationCodes[j].planNumber;
                 row.planRevision = this.operationCodes[j].planRevision;
+                row.goperationHistPk = this.operationCodes[j].goperationHistPk;
             }
         }
     }

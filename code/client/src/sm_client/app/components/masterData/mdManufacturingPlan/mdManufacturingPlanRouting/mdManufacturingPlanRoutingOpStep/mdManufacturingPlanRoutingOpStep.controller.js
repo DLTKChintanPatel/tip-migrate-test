@@ -1,4 +1,4 @@
-// LINT_TAG 67DC7285AD9AAB3A7BA2A0D76C989830AAB12E4E7300519EB23DB42E9F1E436B
+// LINT_TAG BC5C68C8E4353184E6332C6C018BDA1F64CC5680177C83424A5264A69E62EAB5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -934,6 +934,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 this.gridKey.commonOperation = rows[0].commonOperation;
                 this.gridKey.planNumber = rows[0].planNumber;
                 this.gridKey.planRevision = rows[0].planRevision;
+                this.gridKey.goperationHistPk = rows[0].goperationHistPk;
                 this.opRecordedEdited = true;
                 this.domain.recordEdited = true;
             } else {

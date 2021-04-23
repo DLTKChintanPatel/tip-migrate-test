@@ -1,4 +1,4 @@
-// LINT_TAG FC6D64631780BCF53238BC7F459A53CFE558F4123CF3351FB9F82D08DA8821BF
+// LINT_TAG 93D4EC9BAD8F8D32CF0D3C67D494AEF63A0979D9972EB0CD2DD340DDF8340FBF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -228,7 +228,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "subStepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "businessUnit":       super.getUser().getUserData().businessUnit,
             "masterBusinessUnit": super.getUser().getUserData().masterBusinessUnit,
-            "loginId":            super.getUser().getUserData().loginId
+            "loginId":            super.getUser().getUserData().loginId,
+            "goperationHistPk":   this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
         };
         this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => {
             this.thenSetupData(data);
@@ -887,6 +888,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false,
             "planNumber":              lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
+            "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
         };
     }
     isNeedsFailChain() {

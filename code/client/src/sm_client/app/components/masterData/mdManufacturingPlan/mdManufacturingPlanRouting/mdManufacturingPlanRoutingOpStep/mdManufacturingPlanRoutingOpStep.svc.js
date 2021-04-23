@@ -1,4 +1,4 @@
-// LINT_TAG 5056BB16BBA8370622887BB26E8949C1671E120EC3502BD2488FA57618BB98DC
+// LINT_TAG 6136517AE036C7910BA1814642A2513123FF8092820316D33DD36A40D7265C18
 'use strict';
 
 class MdManufacturingPlanRoutingOpStepService {
@@ -208,6 +208,13 @@ class MdManufacturingPlanRoutingOpStepService {
             "dataField": 'alternateGrp',
             "caption":   lang.ALTERNATE_GROUP,
             "dataType":  'number'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'goperationHistPk',
+            "caption":      lang.PRIMARY_KEY_PK,
+            "allowEditing": false,
+            "dataType":     'number'
         },
         ];
         return columns;

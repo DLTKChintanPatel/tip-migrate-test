@@ -1,4 +1,4 @@
-// LINT_TAG E37E7AD7E41EDE0CC6B09E0285C02F64328E417BCCC74C464941964BF4F4B947
+// LINT_TAG E338ECF95FEFFC61BA6502DF0A3DDF58C95BEF408123553199E9E0453A12CFA8
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -291,7 +291,8 @@ class TetsInspectionCreateController extends TestInspectController {
                 'snSetup':            this.dataObject.snSetup,
                 'businessUnit':       this.userData.businessUnit,
                 'operationCode':      this.dataObject.operationCode,
-                'masterBusinessUnit': this.userData.masterBusinessUnit
+                'masterBusinessUnit': this.userData.masterBusinessUnit,
+                'goperationHistPk':   this.dataObject.goperationHistPk
             };
             this.dataService.getDefectCodeListByOperation(params).then(data => {
                 if (data.data.message) {
@@ -449,6 +450,7 @@ class TetsInspectionCreateController extends TestInspectController {
             "skipSupplierValidation": this.skipSupplierValidation ? this.skipSupplierValidation : false,
             "planNumber":             this.workOrder ? this.workOrder.planNumber : 0,
             "planRevision":           this.workOrder ? this.workOrder.planRevision : 0,
+            "goperationHistPk":       null
         };
     }
 

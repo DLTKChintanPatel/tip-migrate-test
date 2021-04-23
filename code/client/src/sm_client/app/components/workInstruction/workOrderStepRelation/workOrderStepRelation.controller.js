@@ -1,4 +1,4 @@
-// LINT_TAG 42C07D1DCCE91913BD183734EB985826FB57C347F58AE99C2667FD812AA98C01
+// LINT_TAG 79254F2E4F3E0042FC8C4FA05CED938F0DF72200A46A4D691260761AC590DA29
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -308,6 +308,13 @@ class WOOpStepRelController extends WorkInstructionController {
                 "dataField": 'alternateGrp',
                 "caption":   lang.ALTERNATE_GROUP,
                 "dataType":  'number'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'goperationHistPk',
+                "caption":      lang.PRIMARY_KEY_PK,
+                "allowEditing": false,
+                "dataType":     'number'
             },
         ];
         return columns;
@@ -1051,6 +1058,7 @@ class WOOpStepRelController extends WorkInstructionController {
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
+            this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
@@ -1688,7 +1696,14 @@ class WOOpStepRelController extends WorkInstructionController {
             "caption":      lang.ALTERNATE_GROUP,
             "dataType":     'number',
             "allowEditing": false
-        }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'goperationHistPk',
+            "caption":      lang.PRIMARY_KEY_PK,
+            "allowEditing": false,
+            "dataType":     'number'
+        },
         ];
         return columns;
     }
