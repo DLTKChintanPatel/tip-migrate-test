@@ -1,4 +1,4 @@
-// LINT_TAG EF9286CEB79813653DE3A82700B6591DBEE1B816F4FD42562DC8C7CC851B55EB
+// LINT_TAG 9D78B495B46FDC932D0AFDD17866999674B55705FD6AC6CDCCB19B303FDD7A08
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1349,14 +1349,6 @@ public class WorkOrderDAO extends BaseDAO {
         if(stepOrder != 0) {
             sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder \n");
         }
-        // Two types of operation can be added to step.
-        // First type: Operation having same plan number/revision
-        // Second type: Operation having no plan details and is common operation
-        sb.append(" AND ( \n ");
-        sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER " +
-                "AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
-        sb.append(" ) \n ");
         sb.append("ORDER BY STEP_ORDER ASC, STEP_ORDER_SUB ASC, STEP_SN DESC ");
         String sql = sb.toString();
 
