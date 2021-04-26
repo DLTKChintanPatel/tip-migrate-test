@@ -1,4 +1,4 @@
-// LINT_TAG A1CD576DF8F9155CC0549DF2583E814941F07EE10D862E6035A2B6EFA49205CD
+// LINT_TAG 6F3DA6A4C925A5930CE2CCBA577C2A6A2A2187864373F91EC979CBCDAA60A1D5
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -873,7 +873,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     customeElementDataInstUpdated() {
-        if (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther) {
+        const isNewBatchRecord = this.isNullOrEmpty(lodash.get(this, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+        if (!isNewBatchRecord && (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther)) {
             this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
                 if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
                     this.domain.customElementsUpdated = true;
