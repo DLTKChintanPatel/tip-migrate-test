@@ -1300,8 +1300,12 @@ public class CustomElementDAO extends BaseDAO {
         sb.append("     ON (SFE_BATCH_RECORDS.SFE_BATCH_RECORDS_PK = SFE_BATCH_TO_SERIAL_NUMS.SFE_BATCH_RECORDS_PK) \n");
         sb.append("     LEFT JOIN G_SERIAL_ASSIGN \n");
         sb.append("     ON (G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK = SFE_BATCH_TO_SERIAL_NUMS.G_SERIAL_ASSIGN_PK) \n");
+        sb.append("     LEFT JOIN G_UI_ELEMENTS  \n");
+        sb.append("     ON (G_UI_ELEMENTS.G_UI_ELEMENTS_PK = SN_CUSTOM_DATA.ELEMENT_ID)  \n");
         sb.append(" WHERE SFE_BATCH_RECORDS.SNSN = :snsn");
         sb.append("     AND SFE_BATCH_RECORDS.BUSINESS_UNIT = :businessUnit");
+        //dont want the element type of  timelapse just the start event time
+        sb.append("     AND G_UI_ELEMENTS.ELEMENT_TYPE = 'datetime'");
         if (isFromWarning) {
             sb.append("     AND SFE_BATCH_RECORDS.STATUS != 'C'");
         }

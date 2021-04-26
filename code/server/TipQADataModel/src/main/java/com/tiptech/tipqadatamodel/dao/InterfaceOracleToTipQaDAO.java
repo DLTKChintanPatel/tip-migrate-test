@@ -1403,6 +1403,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, List<AgentLogDTO> logs) throws Exception {
 
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
+        if (itemMaster == null) {
+            agentLog.addAgentLogDetails(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The PartNumber %s from Work Order Part not found in the Item Master",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()), logs);
+            return false;
+        }
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());

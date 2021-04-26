@@ -1,4 +1,4 @@
-// LINT_TAG 525E9C9AFF699C99D6712187F8AF810C33FADF80E8815C8CC2E8AD16867D17DC
+// LINT_TAG 9646EB2274F2EA549F1620C78A4C3525003A880B06D6A73992716CA94E28B4A1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -127,11 +127,17 @@ public class OperationDAO extends BaseDAO {
         GOperationHist gOpHist = querySingle(session, GOperationHist.class, conditions);
         if (!isNull(gOpHist)) {
             conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", gOpHist.getGOperationPk()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", gOpHist.getOperationCode()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", gOpHist.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", gOpHist.getPlanNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", gOpHist.getPlanRevision()));
             conditions.add(new QueryCondition(ConditionType.EQ, "revision", gOpHist.getRevision()));
             GOperationExt gOpExt = querySingle(session, GOperationExt.class, conditions);
             GOperation gOp = new GOperation();
-            copyProperties(gOpHist, gOp);
+            copyProperties(gOpHist, gOp, new String[]{ "GOperationPk" });
+            if(!isNull(gOpHist.getGOperationPk())) {
+                gOp.setGOperationPk(gOpHist.getGOperationPk());
+            }
             if (!isNull(gOpExt)) {
                 copyProperties(gOpExt, gOp);
             }
@@ -581,11 +587,24 @@ public class OperationDAO extends BaseDAO {
 
         for(GOperationExt operationExt : operationExts) {
             if(!isNull(operationExt.getGOperationPk())){
-                operationExtsMap.put(generateOperationMapKey(operationExt.getGOperationPk(), operationExt.getRevision()), operationExt);
+                operationExtsMap.put(generateOperationMapKey(operationExt.getOperationCode(), operationExt.getBusinessUnit(), operationExt.getPlanNumber(), operationExt.getPlanRevision(), operationExt.getRevision()), operationExt);
             }
         }
 
         for(GOperationHist operation : operations) {
+            if(operation.getGOperationPk() == null) {
+                List<QueryCondition> conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operation.getOperationCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", operation.getBusinessUnit()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", operation.getPlanNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", operation.getPlanRevision()));
+                GOperation gOp = querySingle(session, GOperation.class, conditions);
+                if(gOp == null) {
+                    continue;
+                } else {
+                    operation.setGOperationPk(gOp.getGOperationPk());
+                }
+            }
             if(areOperationExtensionParametersMissing(request)) {
                 GOperation op = new GOperation();
                 copyProperties(operation, op, new String[]{ "GOperationPk" });
@@ -594,12 +613,12 @@ public class OperationDAO extends BaseDAO {
                 }
                 filteredOperations.add(op);
             } else {
-                String operationMapKey = generateOperationMapKey(operation.getGOperationPk(), operation.getRevision());
+                String operationMapKey = generateOperationMapKey(operation.getOperationCode(), operation.getBusinessUnit(), operation.getPlanNumber(), operation.getPlanRevision(), operation.getRevision());
                 if(operationExtsMap.containsKey(operationMapKey)){
                     GOperationExt operationExt = operationExtsMap.get(operationMapKey);
                     GOperation op = new GOperation();
                     copyProperties(operation, op, new String[]{ "GOperationPk" });
-                    if (!isNull(operation)) {
+                    if(operation.getGOperationPk() != null) {
                         op.setGOperationPk(operation.getGOperationPk());
                     }
                     copyProperties(operationExt, op, new String[]{ "GOperationPk" });
@@ -1351,25 +1370,6 @@ public class OperationDAO extends BaseDAO {
         response.setOperationCodeList(operations);
         return response;
     }
-
-    public List<GOperationToSkill> getOperationToSkillList(Long GOperationHistPk) {
-        if (isNull(GOperationHistPk)) {
-            return new ArrayList<>();
-        }
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GOperationHistPk", GOperationHistPk));
-//        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-//        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-//        if(planNumber == null) {
-//            planNumber = 0L;
-//        }
-//        if(planRevision == null) {
-//            planRevision = 0L;
-//        }
-//        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
-//        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        return queryList(GOperationToSkill.class, conditions);
-    }
     
     public List<GOperationToSkill> getOperationToSkillList(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
@@ -1528,19 +1528,13 @@ public class OperationDAO extends BaseDAO {
             newOperation.setWhoModified(whoModified);
             newOperation.setDateModified(dateUtils.getCurrentDBDate());
             newOperation.setGOperationPk(0);
-            newOperation.setGOperationHistPk(sourceOperation.getGOperationHistPk());
             newOperation.setRStatus("A");
             if(captureList == null) {
                 captureList = new ArrayList<>();
             }
             if(cloneRelations == true) {
                 List<GOperationToSkill> skillList;
-                boolean isCommonOperation = isOperationCommonByHist(opStep.getGOperationHistPk());
-                if (isCommonOperation) {
-                    skillList = getOperationToSkillList(opStep.getOperationCode(), 0L, 0L, businessUnitList);
-                } else {
-                    skillList = getOperationToSkillList(opStep.getOperationCode(), opStep.getPlanNumber(),  opStep.getPlanRevision(), businessUnitList);
-                }
+                skillList = getOperationToSkillList(opStep.getOperationCode(), sourceOperation.getPlanNumber(), sourceOperation.getPlanRevision(), businessUnitList);
                 skillList.forEach(skill -> {
                     GOperationToSkill newSkill = getOperationToSkill(newOperation.getOperationCode(), planNumber, 
                             planRevision, skill.getBusinessUnit(), skill.getSkillLevel());
@@ -1555,11 +1549,7 @@ public class OperationDAO extends BaseDAO {
                     }
                 });
                 List<GOperationToSnDefect> defectList;
-                if (isCommonOperation) {
-                    defectList = getOperationToDefectList(opStep.getOperationCode(), 0L, 0L, businessUnitList);
-                } else {
-                    defectList = getOperationToDefectList(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList);
-                }
+                defectList = getOperationToDefectList(opStep.getOperationCode(), sourceOperation.getPlanNumber(), sourceOperation.getPlanRevision(), businessUnitList);
                 defectList.forEach(defect -> {
                     GOperationToSnDefect newDefect = getOperationToDefect(newOperation.getOperationCode(), planNumber, planRevision,
                             defect.getBusinessUnit(), defect.getDefectCode());
@@ -1781,10 +1771,6 @@ public class OperationDAO extends BaseDAO {
             operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision);
         }
         return operation;
-    }
-
-    private String generateOperationMapKey(long GOperationPk, long revision) {
-        return GOperationPk + "_" + revision;
     }
 
     private String generateOperationMapKey(String operationCode, String businessUnit, long planNumber, long planRevision, long revision) {

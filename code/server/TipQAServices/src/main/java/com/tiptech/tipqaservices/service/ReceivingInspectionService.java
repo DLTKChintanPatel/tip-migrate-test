@@ -9073,6 +9073,8 @@ public class ReceivingInspectionService {
             }
             if (matchedSourceInspections.size() > 0) {
                 RiRecord sourceInspection = matchedSourceInspections.get(0);
+                riRecord.setSrcsn(sourceInspection.getRisn());
+                riRecord.setSrcDateInserted(sourceInspection.getDateCreated());
                 //Close RI after all conditions are met for completion
                 receiverAutomated = completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface, false);
                 if(receiverAutomated) {

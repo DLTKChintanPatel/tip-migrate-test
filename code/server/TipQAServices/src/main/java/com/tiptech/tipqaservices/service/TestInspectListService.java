@@ -1,11 +1,12 @@
-// LINT_TAG 6DF1A9CD294A3237B615D209A4D463ADD4F19981750EF11552BACEE8131A6808
+// LINT_TAG 5F03C1EAB73F59F73C223E1F02A045AF76D6E98BB54E4E55DE0C32253AB7D3DC
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
@@ -84,9 +85,10 @@ public class TestInspectListService {
         boolean userHasSkills = true;
         Long planNumber = req.getPlanNumber();
         Long planRevision = req.getPlanRevision();
-        if (!isNull(req.getGOperationHistPk()) && operationDAO.isOperationCommonByHist(req.getGOperationHistPk())) {
-            planNumber = 0L;
-            planRevision = 0L;
+        if(!isNull(req.getGOperationHistPk())) {
+            GOperation op = operationDAO.getOperationByHist(req.getGOperationHistPk());
+            planNumber = op.getPlanNumber();
+            planRevision = op.getPlanRevision();
         }
         List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), planNumber, planRevision, req.getBusinessUnit(), req.getMasterBusinessUnit());
         if (gOperationToSkillList != null && !gOperationToSkillList.isEmpty()) {

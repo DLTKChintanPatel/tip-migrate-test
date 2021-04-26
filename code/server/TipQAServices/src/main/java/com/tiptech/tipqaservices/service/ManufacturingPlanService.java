@@ -1,4 +1,4 @@
-// LINT_TAG 43AAF54B8E5C17E304843F8EAEC9632D2C36A44F852582E719B23D53707D6F1A
+// LINT_TAG 750E0076357F2A9D0CCCD635AACCF8ACB405D1002315FA0D4ABB3B984BEA86EE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1641,6 +1641,7 @@ public class ManufacturingPlanService {
                     objectsToDelete.addAll(operationRecordsToDelete);
                     List<GOperationExt> operationExtRecordsToDelete = new ArrayList();
                     for(GOperation gOp : operationRecordsToDelete) {
+                        deleteOperationRelations(gOp, objectsToDelete, businessUnitList);
                         List<GOperationExt> gOpExtRecs = operationDAO.getAllOperationCodeExtensionRecordsForPlan(gOp);
                         if(gOpExtRecs != null && !gOpExtRecs.isEmpty()) {
                             operationExtRecordsToDelete.addAll(gOpExtRecs);
@@ -1661,32 +1662,6 @@ public class ManufacturingPlanService {
                         routeCodeToInactive.getAlternate());
                 
                 if(stepsToInactive != null) {
-                    for(GRouteOperationSteps step: stepsToInactive) {
-                        //Check Duplication
-                        if(operationToInactive.stream()
-                                .filter(item -> Objects.equals(item.getPlanNumber(), step.getPlanNumber())
-                                && Objects.equals(item.getPlanRevision(), step.getPlanRevision())
-                                && Objects.equals(item.getPlanNumber(), step.getPlanNumber())
-                                && Objects.equals(item.getOperationCode(), step.getOperationCode()))
-                                .collect(Collectors.toList()).size() > 0) {
-                            continue;
-                        }
-                        GOperation gOp = operationDAO.getOrigOperationByHist(step.getGOperationHistPk());
-                        if (gOp != null &&
-                                !"T".equals(gOp.getCommonOperation())
-                                && !Objects.equals(gOp.getPlanNumber(), manufacturingPlanToCancel.getPlanNumber())
-                                && !Objects.equals(gOp.getPlanRevision(), manufacturingPlanToCancel.getPlanRevision())) {
-                            gOp.setRevision(gOp.getRevision() + 1);
-                            gOp.setRStatus("I");
-                            gOp.setPlanNumber(0);
-                            gOp.setPlanRevision(0);
-                            gOp.setPlanApprovalStatus(null);
-                            gOp.setWhoModified(userInfo.getLoginId());
-                            gOp.setDateModified(dateUtils.getCurrentDBDate());
-                            operationToInactive.add(gOp);
-                            deleteOperationRelations(gOp, objectsToDelete, businessUnitList);
-                        }
-                    }
                     objectsToDelete.addAll(stepsToInactive);
                 }
 
