@@ -5651,14 +5651,19 @@ public class ShopFloorService {
         stepSpecificInfo.setMinStepSn(minStepSn);
 
         //Fetch Batch info
-        GetSfeBatchRecordsRequestDTO batchReq = new GetSfeBatchRecordsRequestDTO();
-        batchReq.setBusinessUnit(opStep.getBusinessUnit());
-        batchReq.setSnsn(minStepSn);
-        batchReq.setWorkOrderSerializable(serialResponse != null && serialResponse.isSerializedWorkOrder());
+//        GetSfeBatchRecordsRequestDTO batchReq = new GetSfeBatchRecordsRequestDTO();
+//        batchReq.setBusinessUnit(opStep.getBusinessUnit());
+//        batchReq.setSnsn(minStepSn);
+//        batchReq.setWorkOrderSerializable(serialResponse != null && serialResponse.isSerializedWorkOrder());
+//
+//        GetSfeBatchRecordsResponseDTO batchResponse = getSfeBatchRecords(batchReq);
+//        if(batchResponse != null) {
+//            stepSpecificInfo.setBatchRecods(batchResponse.getBatchRecods());
+//        }
 
-        GetSfeBatchRecordsResponseDTO batchResponse = getSfeBatchRecords(batchReq);
-        if(batchResponse != null) {
-            stepSpecificInfo.setBatchRecods(batchResponse.getBatchRecods());
+        if(stepSpecificInfo.getgSerialUnassigned() != null && !stepSpecificInfo.getgSerialUnassigned().isEmpty()) {
+            List<SfeWorkOrderGroups> existingGroupsForSerials = shopFloorDAO.getGroupListBySerials(stepSpecificInfo.getgSerialUnassigned(), opStep.getBusinessUnit());
+            stepSpecificInfo.setExistingGroupsForSerials(existingGroupsForSerials);
         }
 
         //Fetch all operation steps in the wo
