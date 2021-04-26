@@ -1,4 +1,4 @@
-// LINT_TAG 3ACE2DA42109D332F6336038A8464C2F0BB585A8A72D8CD20FF1C9CDBFC39AB3
+// LINT_TAG A1CD576DF8F9155CC0549DF2583E814941F07EE10D862E6035A2B6EFA49205CD
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -267,6 +267,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
+                element.drawRedBackGround = false;
                 element.embeddedHtml = true;
                 element.id = element.elementId;
                 element.isRequired = (element.isRequired === "T" || element.isRequired == true) ? true : false;
