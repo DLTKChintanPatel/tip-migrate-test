@@ -972,7 +972,21 @@ public class InspectionService {
         IPInspectionResponseDTO response = new IPInspectionResponseDTO();
         
         Date now = dateUtils.getCurrentDBDate();
-        
+
+        if(req.isAutoCreateIp()) {
+            //Only applicable for auto creation of IP from external system
+            //Need to open existing IP if there is one already
+            IpRecord ipRecord = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
+            if (ipRecord != null) {
+                IPInspectRecord ipRecResp = new IPInspectRecord();
+                BeanUtils.copyProperties(ipRecResp, ipRecord);
+                response.setIpRec(ipRecResp);
+                response.setAutoCreateIp(req.isAutoCreateIp());
+                response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
+                return response;
+            }
+        }
+
         if(!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNull(req.getSerialList()) && req.getSerialList().size() > 0){
             ipDuplicateDTO duplicateReinspection = duplicateReinspection( req );
             if ( duplicateReinspection.getDuplicateWarning() != null ) {

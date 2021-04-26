@@ -59,6 +59,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private Long faiIpsn;
 
     private List<IpCritRequiredTools> critRequiredTools;
+    private boolean autoCreateIp;
 
     public IPInspectionResponseDTO () {
         gOperationStatusList = new ArrayList<>();
@@ -261,5 +262,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setIpSkipLotRecord(IpSkipLot ipSkipLotRecord) {
         this.ipSkipLotRecord = ipSkipLotRecord;
+    }
+
+    public boolean isAutoCreateIp() {
+        return autoCreateIp;
+    }
+
+    public void setAutoCreateIp(boolean autoCreateIp) {
+        this.autoCreateIp = autoCreateIp;
     }
 }
