@@ -5674,7 +5674,9 @@ public class ShopFloorService {
         workOrderStepReq.setBusinessUnit(opStep.getBusinessUnit());
         workOrderStepReq.setPlanNumber(opStep.getPlanNumber());
         workOrderStepReq.setPlanRevision(opStep.getPlanRevision());
-        workOrderStepReq.setRouteRev(gWorkOrder.getRouteRev().longValue());
+        if(gWorkOrder.getRouteRev() != null) {
+            workOrderStepReq.setRouteRev(gWorkOrder.getRouteRev().longValue());
+        }
         workOrderStepReq.setAllowQueryLbu(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint());
         stepSpecificInfo.setWorkOrder(gWorkOrder);
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(workOrderStepReq, opStep.getBusinessUnit(), businessUnitList, "F");
