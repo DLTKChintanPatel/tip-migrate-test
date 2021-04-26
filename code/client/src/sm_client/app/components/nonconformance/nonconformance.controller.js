@@ -1,4 +1,4 @@
-// LINT_TAG 813A6FDD9C68DD2BBF2EA9CA2F952B8926D458DD682B4CC02BDA0C5C711AD767
+// LINT_TAG F911FF21BAD8C79125569C37B90CCA302834556BB235B141233490E8E3FFEB99
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -32,7 +32,10 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/dmparentdocument" || this.$state.previousState.url == "/assetrepairformview" ||  this.$state.previousState.url == "/traceableelementtransactionsformview") {
+        let validPrevUrl = [ "/sfetcmanageindenturenc",  "/sfetcmanageindentureconfig", "/nontraceableresult",
+            "/traceableresult", "/dmparentdocument", "/assetrepairformview",
+            "/traceableelementtransactionsformview" ];
+        if (validPrevUrl.includes(this.$state.previousState.url)) {
             this.savePreviousState();
         }
         $log.info("$state: ", $state);
