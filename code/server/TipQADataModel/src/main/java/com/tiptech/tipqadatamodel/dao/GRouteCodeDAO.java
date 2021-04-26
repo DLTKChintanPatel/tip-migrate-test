@@ -1,4 +1,4 @@
-// LINT_TAG 9810C53937261A94D9496E3EED394FDD3878BF1AE85FA97B98BDABCCA398BDDF
+// LINT_TAG 9A6868633F270B6A8FAAC06226F756B610B60E3FC442B17B6E7878CF1600DA8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1437,7 +1437,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if(!StringHelper.isNullorEmpty(req.getPlanApprovalStatus())) {
-            sql.append(" AND gmp.PLAN_APPROVAL_STATUS = :planApprovalStatus ");
+            sql.append(" AND rc.PLAN_APPROVAL_STATUS = :planApprovalStatus ");
         }
 
         sql.append(" ORDER BY rc.ROUTE_CODE ASC ");
