@@ -1,4 +1,4 @@
-// LINT_TAG 7C22BE449B487374899288DB3E111E4CC939AAD77D41193577E446196DA509B4
+// LINT_TAG D7C88F3FC8A68B625E71D3E08A276D1F34668B991E880B049E488E9370C38CC2
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -380,35 +380,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.specificInstructionGridData.slice(),
             "paginate": false
-        });
-    }
-
-    getSpectInstForPlanZero() {
-        if (this.isNullOrUndefined(this.specificInstructionGridData)) {
-            this.specificInstructionGridData = [];
-        }
-
-        let params = {
-            "operationCode": this.domain.selectedStep.operationCode,
-            "businessUnit":  this.userData.businessUnit,
-            "rStatus":       "A"
-        };
-
-        this.specificInstructionListService.getSpecificInstructionQueryResult(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.specificInstructionList && data.specificInstructionList.length > 0) {
-                    data.specificInstructionList.forEach(specInst => {
-                        if (specInst.planNumber == 0 && this.domain.snSetupObj && specInst.workOrder == this.domain.snSetupObj.substWorkOrder) {
-                            this.specificInstructionGridData.push(specInst);
-                        }
-                    });
-                }
-                if (this.domain.syncSpecificInstructionSelection) {
-                    this.selectSpecificInstBasedOnOperationStepGridRecord();
-                }
-            }
         });
     }
 
