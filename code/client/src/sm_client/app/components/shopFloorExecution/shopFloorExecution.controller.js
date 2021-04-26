@@ -1,4 +1,4 @@
-// LINT_TAG B8689A91D24A93436CFE2070A025B6750D0C298AE17A44E93891C7B100812292
+// LINT_TAG 24B6703CDB0C84EA2EBA16D14D492F7FDF00914C2959045966A52052A308EE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15514,6 +15514,7 @@ class ShopFloorExecutionController extends ComponentController {
         //this.setSpecificInstructions(instructionData);
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
+                element.drawRedBackGround = false;
                 element.embeddedHtml = true;
                 element.id = element.elementId;
                 element.isRequired = (element.isRequired === "T" || element.isRequired == true) ? true : false;
