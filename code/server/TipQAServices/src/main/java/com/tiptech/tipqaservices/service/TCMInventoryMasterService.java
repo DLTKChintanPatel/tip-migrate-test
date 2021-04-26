@@ -1128,7 +1128,9 @@ public class TCMInventoryMasterService {
                         traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(item);
                     }
                 }
-                if("F".equals(materialAllocation.getSuppressMatAllocToHost()) || materialAllocation.getSuppressMatAllocToHost()==null) {
+                if(gLotTransResponse != null &&
+                        (gLotTransResponse.getgLotTransactions() != null) && (
+                        "F".equals(materialAllocation.getSuppressMatAllocToHost()) || materialAllocation.getSuppressMatAllocToHost()==null)) {
                     GHostTrans gHostTrans = new GHostTrans();
                     gHostTrans.setModuleCode("TCM");
                     gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());
