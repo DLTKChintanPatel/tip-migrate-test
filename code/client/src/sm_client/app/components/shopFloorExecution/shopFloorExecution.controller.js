@@ -16602,18 +16602,10 @@ class ShopFloorExecutionController extends ComponentController {
 
         //Chcek if there are any open serials that are already not assigned to a group
         let availableSerials = angular.copy(stepSpecificCandidate.gSerialUnassigned);
-        if (stepSpecificCandidate.batchRecods && stepSpecificCandidate.batchRecods.length > 0) {
-            let assignedSerialPks = [];
-            stepSpecificCandidate.batchRecods.forEach(batchRecord => {
-                if (batchRecord.serialNumbersAssociatedToBatch && batchRecord.serialNumbersAssociatedToBatch.length > 0) {
-                    let serialPksInThisBatch = batchRecord.serialNumbersAssociatedToBatch.map(serialRelation => serialRelation.gSerialAssignPk);
-                    assignedSerialPks.push(...serialPksInThisBatch);
-                }
-            });
-            let assignedSerialsInBatch = stepSpecificCandidate.gSerialAssignList.filter(serialRecord => assignedSerialPks.includes(serialRecord.gserialAssignPk))
-                .map(gSerial => gSerial.serialnum);
-            availableSerials = stepSpecificCandidate.gSerialUnassigned.filter(serialNum => !assignedSerialsInBatch.includes(serialNum));
-            if (!availableSerials || availableSerials.length == 0) {
+        if (stepSpecificCandidate.existingGroupsForSerials && stepSpecificCandidate.existingGroupsForSerials.length > 0) {
+            let assignedSerialsInGroup = stepSpecificCandidate.existingGroupsForSerials.map(woGroup => woGroup.serialNum);
+            availableSerials = stepSpecificCandidate.gSerialUnassigned.filter(serialNum => !assignedSerialsInGroup.includes(serialNum));
+            if (!availableSerials || availableSerials.length == 0 || (stepSpecificCandidate.gSerialUnassigned.includes(serialEntered) && !availableSerials.includes(serialEntered))) {
                 this.showValidationMsgForSerialNumberField(this.getVariMessage("SERIAL_ALREADY_ASSIGNED_TO_GROUP"));
                 deferred.resolve(errorObj);
                 return deferred.promise;
