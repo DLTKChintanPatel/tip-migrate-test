@@ -1,4 +1,4 @@
-// LINT_TAG 24B6703CDB0C84EA2EBA16D14D492F7FDF00914C2959045966A52052A308EE8
+// LINT_TAG 724DB57AC3D2312DC04AED3E40AA5E3A039D17D1A2735B3FA3A54A3756941FE4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6052,7 +6052,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     customeElementDataUpdated() {
-        if (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther) {
+        const isNewBatchRecord = this.isNullOrEmpty(lodash.get(this, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+        if (!isNewBatchRecord && (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther)) {
             this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
                 if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
                     this.isCustomElementEdited = true;
