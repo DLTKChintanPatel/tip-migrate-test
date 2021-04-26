@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 
 import java.util.List;
 
@@ -14,8 +15,9 @@ public class OpCodeSpecificSerializedGroupCreateInfoDTO {
     private boolean serializedWorkOrder;
     private List<String> gSerialUnassigned;
     private List<String> gSerialSelectedList;
-    private List<SfeBatchRecordsDTO> batchRecods;
+    //private List<SfeBatchRecordsDTO> batchRecods;
     private GWorkOrders workOrder;
+    private List<SfeWorkOrderGroups> existingGroupsForSerials;
     private List<WorkOrderOperationsResponseDTO> allStepsInWo;
 
     public GWorkOrderOperationSteps getWorkOrderOperationStep() {
@@ -58,12 +60,20 @@ public class OpCodeSpecificSerializedGroupCreateInfoDTO {
         this.gSerialSelectedList = gSerialSelectedList;
     }
 
-    public List<SfeBatchRecordsDTO> getBatchRecods() {
-        return batchRecods;
+//    public List<SfeBatchRecordsDTO> getBatchRecods() {
+//        return batchRecods;
+//    }
+//
+//    public void setBatchRecods(List<SfeBatchRecordsDTO> batchRecods) {
+//        this.batchRecods = batchRecods;
+//    }
+
+    public List<SfeWorkOrderGroups> getExistingGroupsForSerials() {
+        return existingGroupsForSerials;
     }
 
-    public void setBatchRecods(List<SfeBatchRecordsDTO> batchRecods) {
-        this.batchRecods = batchRecods;
+    public void setExistingGroupsForSerials(List<SfeWorkOrderGroups> existingGroupsForSerials) {
+        this.existingGroupsForSerials = existingGroupsForSerials;
     }
 
     public GWorkOrders getWorkOrder() {

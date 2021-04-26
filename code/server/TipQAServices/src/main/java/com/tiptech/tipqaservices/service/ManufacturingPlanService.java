@@ -1,4 +1,4 @@
-// LINT_TAG 750E0076357F2A9D0CCCD635AACCF8ACB405D1002315FA0D4ABB3B984BEA86EE
+// LINT_TAG DE8AFFE3CED1BA1E71E1E38E8E4C65B56772BF13C4D1B8FEE25748EAA8DD9121
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -648,9 +648,13 @@ public class ManufacturingPlanService {
             }
         }
 
+        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
+
         for (GRouteOperationSteps step : opSteps) {
             step.setPlanNumber(req.getPlanNumber());
             step.setPlanRevision(req.getPlanRevision());
+            GOperation op = operationDAO.getOperation(step.getOperationCode(), step.getPlanNumber(), step.getPlanRevision(), businessUnitList);
+            step.setGOperationHistPk(op.getGOperationHistPk());
         }
 
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
@@ -660,7 +664,6 @@ public class ManufacturingPlanService {
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         
-        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
@@ -829,9 +832,20 @@ public class ManufacturingPlanService {
             }
         }
 
+        logger.error("TEMP : Before saveObjectListOfOperationWithCapture");
+        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
+        logger.error("TEMP : After saveObjectListOfOperationWithCapture");
+
+        saveObjectList = new ArrayList<>();
+        operationList = new ArrayList<>();
+        captureList = new ArrayList<>();
+        instructionList = new ArrayList<>();
+
         for (GRouteOperationSteps step : steps) {
             step.setPlanNumber(planNumber);
             step.setPlanRevision(planRevision);
+            GOperation op = operationDAO.getOperation(step.getOperationCode(), step.getPlanNumber(), step.getPlanRevision(), businessUnitList);
+            step.setGOperationHistPk(op.getGOperationHistPk());
         }
 
         routeCode.setPlanNumber(planNumber);
@@ -1251,6 +1265,18 @@ public class ManufacturingPlanService {
                     steps.add(step);
                 }
             }
+        }
+
+        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
+
+        saveObjectList = new ArrayList<>();
+        operationList = new ArrayList<>();
+        captureList = new ArrayList<>();
+        instructionList = new ArrayList<>();
+
+        for(GRouteOperationSteps step : steps) {
+            GOperation op = operationDAO.getOperation(step.getOperationCode(), step.getPlanNumber(), step.getPlanRevision(), businessUnitList);
+            step.setGOperationHistPk(op.getGOperationHistPk());
         }
         
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
