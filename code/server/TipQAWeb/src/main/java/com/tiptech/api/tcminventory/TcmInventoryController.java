@@ -6,13 +6,22 @@
  */
 package com.tiptech.api.tcminventory;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TransactMaterialRequestDTO;
+import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
+import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +43,12 @@ public class TcmInventoryController {
     
     @Autowired
     private TCMInventoryMasterService tcmInventoryMasterService;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
+
+    @Autowired
+    TraceableConfigurationListService traceableConfigurationListService;
 
     @Autowired
     private TemperatureControlledMaterialService temperatureControlledMaterialService;
@@ -83,20 +98,28 @@ public class TcmInventoryController {
         return response;
     }
 
-    @RequestMapping(value = "/api/tcm/saveOrUpdateInventory", method = RequestMethod.PUT)
-    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) {
-        TCMInventorySaveOrUpdateResponseDTO response = null;
+    @RequestMapping(value = "/api/tcm/transactMaterial", method = RequestMethod.PUT)
+    public BaseDTO transactMaterial(@RequestBody TransactMaterialRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+         TCMInventorySaveOrUpdateRequestDTO inventorySaveUpdate = req.getInventorySaveUpdate();
+         UpdateLotTransactionRecordRequestDTO updateLotTransaction = req.getUpdateLotTransaction();
+         TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevel = req.getUpdateLowerLevel();
+         OutboundRecordCreationNonTcmReqDTO outboundRecord = req.getOutboundRecord();
         try {
-            if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.saveOrUpdateInventory(req, true);
+            if(inventorySaveUpdate != null && inventorySaveUpdate.validate()  && updateLotTransaction != null && updateLotTransaction.validate() && updateLowerLevel != null && updateLowerLevel.validate() && outboundRecord != null && outboundRecord.validate()) {
+                tcmInventoryMasterService.saveOrUpdateInventory(inventorySaveUpdate, true);
+                shopFloorService.updateLotTransactionRecord(updateLotTransaction);
+                traceableConfigurationListService.updateLowerLevel(updateLowerLevel);
+                shopFloorService.outboundRecordCreationNonTcm(outboundRecord);
+                response.setMessage("Success");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         } catch (Throwable e) {
-            response = new TCMInventorySaveOrUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        System.out.println(req);
         return response;
     }
-
     
 }
