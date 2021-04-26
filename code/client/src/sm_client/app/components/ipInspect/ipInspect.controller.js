@@ -1657,7 +1657,7 @@ class IpInspectController extends ComponentController {
     saveNewIpRecord () {
         if ( this.localCreateValidate() ) {
             this.checkHistoryModal(this.newRec);
-            if ( this.displayIPInspectList || this.displayNCList ) {
+            if ( (this.displayIPInspectList || this.displayNCList) && !this.newRec.autoCreateIp) {
                 this.savingNewIpRecord = true;
                 this.openIpNcHistory(this);
             } else {
@@ -1689,6 +1689,8 @@ class IpInspectController extends ComponentController {
         this.domain.ipDto.processCodeList = processCodeList;
         this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true : false;
         this.domain.ipDto.isInitiating = this.isInitiating;
+        this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType.typeRev;//for auto creation
+        this.domain.ipDto.autoCreateIp = this.domain.ipDto.ipRec.autoCreateIp;//for auto creation
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
@@ -1696,7 +1698,11 @@ class IpInspectController extends ComponentController {
                 this.createIpRecord( this.domain.ipDto ).then( data =>{
                     $log.info( "saveNewIpRecord: ", data );
                     if ( data.message ) {
-                        if ( data.message == "DUPLICATE_WARNING" ) {
+                        if ( data.message == "EXISTING_IP_AVAILABLE_TO_OPEN" ) {
+                            //AutoCreation of IP from external system
+                            this.domain.ipSelectRow = data.ipRec;
+                            this.navigateToTab();
+                        } else if ( data.message == "DUPLICATE_WARNING" ) {
                             if ( data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
                                 this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
                                 angular.element( "#inspectionWarning" ).modal( "show" );
@@ -2599,15 +2605,30 @@ class IpInspectController extends ComponentController {
 
     getSerialNumbersData() {
         this.getSerialNums().then( () => {
-            if ( this.unassigned.length == 1 ) {
-                this.assigned.push( this.unassigned.pop() );
-                this.setTpTrans( "ipCreate" );
-                this.twoPaneDone();
-            }
-
-            if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
-                this.setTpTrans ( "ipCreate" );
-                // this.serialNum();
+            if ( !this.newRec.autoCreateIp ) {
+                if ( this.unassigned.length == 1 ) {
+                    this.assigned.push( this.unassigned.pop() );
+                    this.setTpTrans( "ipCreate" );
+                    this.twoPaneDone();
+                }
+    
+                if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
+                    this.setTpTrans ( "ipCreate" );
+                    // this.serialNum();
+                }
+            } else {
+                this.domain.ipDto.serialList = [];
+                if (this.unassigned && this.unassigned.length) {
+                    for ( let i = 0 ; i < this.unassigned.length ; i++ ) {
+                        let obj = {
+                            "serialNum": this.unassigned[i],
+                            "quantity":  1
+                        };
+                        this.domain.ipDto.serialList.push( obj );
+                    }
+                }
+                this.newRec.lotQty = this.unassigned.length;
+                this.checkSaveRecord();
             }
         } );
     }
@@ -2656,16 +2677,12 @@ class IpInspectController extends ComponentController {
             this.newRec.startedBy = this.userData.loginId;
             this.newRec.inspBy = this.userData.loginId;
             this.newRec.businessUnit = this.userData.businessUnit;
-            if(!this.objectIsEmpty(this.userData.userParameters)) {
+            if(!this.objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
                 for (let key in this.userData.userParameters) {
                     this.newRec[key] = this.userData.userParameters[key];
                 }
                 this.userData.userParameters = {};
-                if (this.newRec.workOrder) {
-                    this.workOrderModified = true;
-                    this.populateStepSubStep();
-                    this.getWorkOrderData();
-                }
+                this.newRec.autoCreateIp = true; //creation from external system
             }
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
@@ -2702,7 +2719,9 @@ class IpInspectController extends ComponentController {
     openCreateIpModalForStandaloneIP() {
         this.isInitiating = false;
         this.setDataForNewRecord();
-        this.loadHeaderAndLayout();
+        if(!this.newRec.autoCreateIp) {
+            this.loadHeaderAndLayout();
+        }
         this.getSerialNumbersData();
     }
 
