@@ -1,4 +1,4 @@
-// LINT_TAG 4800421D689300E5F9971C974C70BB57C6FD9BB01BAF14D943A7EB6C265AE8BE
+// LINT_TAG 969C8085C4A83287003BD1539E4DBD6D299A786D096E345182699BA8195A3F53
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -133,18 +133,6 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.partGroupToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedPartGroupRecord, false );
-    }
-
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            if (pgSize) {
-                let pageIndex = Math.floor( rowIndex / pgSize );
-                if ( pageIndex !== dataGrid.pageIndex() ) {
-                    dataGrid.pageIndex( pageIndex );
-                }
-            }
-        }
     }
 }
 
