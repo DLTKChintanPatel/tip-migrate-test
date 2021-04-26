@@ -1,4 +1,4 @@
-// LINT_TAG A15DE2A596B7F4406DF1E29B353D2630AE496AF4DABA85A91835141374BBAD2F
+// LINT_TAG 426D2EF127FA08703432031B6BA791A3A9DB51A8F4860AB17A9690B1DD7DDCB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4093,6 +4093,7 @@ public class InterfaceToTipQaDataService {
                 List<IntSnTransTmp> intSnPendingList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(
                         stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, rStatus);
                 for (IntSnTransTmp transTmp : intSnPendingList) {
+                    lotQty = BigDecimal.ONE;
                     if ("T".equals(transTmp.getCreateConfiguration())) {
                         Boolean hasCreatedTraceableConfig = false;
                         if (transTmp.getPartRev() == null || transTmp.getPartRev().isEmpty()) {
