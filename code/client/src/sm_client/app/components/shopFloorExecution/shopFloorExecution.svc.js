@@ -1,4 +1,4 @@
-// LINT_TAG 37C891BF55C277A9CE68D6C9E093F65A44F762C6A420B4A9ABECE28B8B7AEAE0
+// LINT_TAG 6390784BD08ED1357530C5199A85B8C67B1D84F240B81FF376F0C18650884AE5
 'use strict';
 import $log from 'hlog';
 
@@ -538,9 +538,7 @@ class ShopFloorExecutionService {
                 "caption":      lang.RECEIVER_NUMBER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.receiverNumber;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByReceiverNumber === 'T') {
+                    if (options.data.traceByReceiverNumber === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
                     }
                 }
