@@ -984,7 +984,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 angular.element('#warningMessYesNo').modal('show');
             } else if (validRtn.data.failedField) {
                 this.handleComponentDetailsValidation(validRtn);
-            } else if (!validRtn.data.validated) {
+            } else if (!validRtn.data.validated && validRtn.data.message) {
                 this.warningMessage = validRtn.data.message.includes("YES_NO") ? this.vari[0][validRtn.data.message] : validRtn.data.message;
                 if (this.warningMessage.includes("?")) {
                     this.modalYesEvent = this.pre2DoTestInspectComplete;
