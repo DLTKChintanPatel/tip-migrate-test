@@ -9,7 +9,7 @@
     padding-right: 25%;
     left: 0;
     top: 0;
-    height: 30%; 
+    height: 50%; 
     width: 50%; 
     overflow: hidden;  
 }
@@ -41,8 +41,33 @@
 
 textarea {
     width: 95%; 
+    height: 90%;
   }
 
+  
+.list {
+    display: none;
+    position: absolute;
+    list-style: none;
+    background-color: #fff;
+    width: 150px;
+    padding: 0;
+  }
+  
+  .list li {
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  .list li a:hover, .list li:hover a{
+    text-decoration: none;
+    color: #fff;
+  }
+  
+  .list li:hover {
+    background-color: #333;
+    color: #fff;
+  }
 @font-face {
     font-family: 'verisurfgdt';
     src: url("./fonts/verisurf-webfont.woff2") format("woff2"), url("./fonts/verisurf-webfont.woff") format("woff");
