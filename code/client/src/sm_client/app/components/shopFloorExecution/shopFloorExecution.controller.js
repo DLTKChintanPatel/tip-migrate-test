@@ -1,4 +1,4 @@
-// LINT_TAG EE8F820F44AAD0C9467B945F34E6A779E11F90EAB79919F427981AB9AC5ED249
+// LINT_TAG 3737C7B41DAC1CC4A11151E11609DBD9DAF86E73E6EE6AFE9D84131C631138D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17679,6 +17679,7 @@ class ShopFloorExecutionController extends ComponentController {
             row.lotCode = null;
             row.llSerialNumber = null;
         }
+        row.isModified = true;
         this.traceabilityEdited = true;
     }
 
@@ -17778,6 +17779,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.currentLowerRecord.container = row.container;
         this.currentLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
         this.currentLowerRecord.shelfLifeWipExpiration = null;
+        this.currentLowerRecord.isModified = true;
         this.traceabilityEdited = true;
     }
 
