@@ -1,4 +1,4 @@
-// LINT_TAG 829DFBA90746AB092FEC68896CDA6900F20928C235A6505A19EF9A50A90EAC31
+// LINT_TAG DE24BA0EFECB62AB33860E4C77963CDDE722E13C8F5F2D2431A017796BD93F75
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -359,7 +359,9 @@ class DataSegmentFindFormController {
         this.segmentType = "";
         this.appliesToOperation = true;
         this.setDefaultValues();
-        this.dataCaptureLevel = "";
+        if (!this.fromEmbeded) {
+            this.dataCaptureLevel = "";
+        }
         this.dataSegmentRowData = {};
     }
 }
