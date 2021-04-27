@@ -1,4 +1,4 @@
-// LINT_TAG DE8AFFE3CED1BA1E71E1E38E8E4C65B56772BF13C4D1B8FEE25748EAA8DD9121
+// LINT_TAG 53301525EE6DA936EC3BEF2C8E54F2EC6E087F349C053C7CCC0B1AC6FCCAB9D8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4026,7 +4026,7 @@ public class ManufacturingPlanService {
             String specInstComment = getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit());
             List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(specInstComment);
             CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(specInstructions.getSnSpecInstructionsPk(),
-                    specInstructions.getSpecInstRev(), specInstructions.getBusinessUnit(), "SN", "specificInstructions");
+                    specInstructions.getSpecInstRev(), specInstructions.getBusinessUnit(), "SNS", "specificInstructions");
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
             GOperation operationRecord = getOperationOfSpecificInstruction(specInstructions);
             long operationPkForOperationTimeLapse = 0;

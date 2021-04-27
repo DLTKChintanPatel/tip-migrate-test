@@ -1,4 +1,4 @@
-// LINT_TAG 828B9EF363C3F8D9EAC7CF569CD7F1310A4F5A587CFAA584756D8028E8CBDAA9
+// LINT_TAG B444EAE371025FE99B86C88651A984CB3DCADD5CEBA276861389BABCEAD28966
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 
+import java.awt.Image;
+import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -195,7 +197,32 @@ public class UtilService {
                 try {
                     BufferedImage image = getImageFromHtml(tag);
                     if (image != null) {
-                        memoTextForReportDTOList.add(new MemoTextForReportDTO(image));
+                        if((tag.contains("width") || tag.contains("height"))) {
+                            int imageWidth = 0;
+                            int imageHeight = 0;
+                            int widthIdx = tag.indexOf("width");
+                            int heightIdx = tag.indexOf("height");
+                            if(widthIdx != -1) {
+                                String widthTxt = tag.substring(widthIdx + 7);
+                                imageWidth = Math.round(Float.parseFloat(widthTxt.substring(0, widthTxt.indexOf("px"))));
+                            }
+                            if(heightIdx != -1) {
+                                String heightTxt = tag.substring(heightIdx + 8);
+                                imageHeight = Math.round(Float.parseFloat(heightTxt.substring(0, heightTxt.indexOf("px"))));
+                            }
+
+                            //Resize buffered image to match spc inst html img
+                            Image tmp = image.getScaledInstance(imageWidth != 0 ? imageWidth : image.getWidth(), imageHeight != 0 ? imageHeight : image.getHeight(), Image.SCALE_SMOOTH);
+                            BufferedImage resizedImage = new BufferedImage(imageWidth != 0 ? imageWidth : image.getWidth(), imageHeight != 0 ? imageHeight : image.getHeight(), BufferedImage.TYPE_INT_ARGB);
+
+                            Graphics2D g2d = resizedImage.createGraphics();
+                            g2d.drawImage(tmp, 0, 0, null);
+                            g2d.dispose();
+                            memoTextForReportDTOList.add(new MemoTextForReportDTO(resizedImage));
+
+                        } else {
+                            memoTextForReportDTOList.add(new MemoTextForReportDTO(image));
+                        }
                         startIndex = matcher.end();
                     }
                 } catch (Exception ex) {
