@@ -1,4 +1,4 @@
-// LINT_TAG 37CBF80F687158729D380E06754B68989C4F9B1D6786B0395D8CC9786FD6792C
+// LINT_TAG BF722749B98AD87A522CC28CA9AAFAB2328937351AF6524130ED3D271D051B6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -426,6 +426,14 @@ class IpInspectInspectController extends IpInspectController {
                 return;
             }
             if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !(e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
+                e.cancel = true;
+                return;
+            }
+            if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countResultRows(e.row.data.pk) == 1)) {
+                e.cancel = true;
+                return;
+            }
+            if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countResultRows(e.row.data.pk) == 1)) {
                 e.cancel = true;
                 return;
             }
@@ -2203,7 +2211,7 @@ class IpInspectInspectController extends IpInspectController {
                                     overrideNoEdit = true;
                                 }
                             }
-                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1)))
+                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countResultRows(e.row.data.pk) != 1 || e.row.data.sampleSize <= 1)))
                                 && !overrideNoEdit)) {
                                 e.component.editCell(index, e.dataField);
                             }

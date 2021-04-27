@@ -1,4 +1,4 @@
-// LINT_TAG CD9BD9FEC7A48073BB4D3AD502E3BE9B2A0B87B677716870EF8D0E0B423D25B2
+// LINT_TAG 963D10E65092E8C7C198C4887386F7D99340483A491AB4BDA469E99811FD99BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -677,6 +677,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 return;
             }
             if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                e.cancel = true;
+                return;
+            }
+            if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
                 e.cancel = true;
                 return;
             }
