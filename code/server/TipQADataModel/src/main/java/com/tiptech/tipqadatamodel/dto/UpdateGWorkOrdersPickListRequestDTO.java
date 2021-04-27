@@ -1,6 +1,5 @@
 // LINT_TAG 8674323C18E542FA4C679720426B21500FC2373B13F544D3A4E3470E13C29A8
 package com.tiptech.tipqadatamodel.dto;
-
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,6 +24,9 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
     private String warehouse;
     private String llComponentBomConfigId;
     private String serialnum;
+
+    public UpdateGWorkOrdersPickListRequestDTO() {
+    }
 
     public String getLlComponentBomConfigId() {
         return llComponentBomConfigId;
