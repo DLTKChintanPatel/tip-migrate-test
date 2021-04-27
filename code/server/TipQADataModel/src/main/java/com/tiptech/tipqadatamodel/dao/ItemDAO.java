@@ -1,4 +1,4 @@
-// LINT_TAG 2597979B60244C875F0904DECF62282570DAC6C6FF71C6904B20B25D6509EEFF
+// LINT_TAG AD14CBF33C640D0CB37887692E712170FFDDC2952463058BFE356766672A6603
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -105,7 +105,9 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, Boolean aIsSerialized, String ulLotCode) {
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber,
+                                        String traceBySerialNumber, String workOrder, String substWorkOrder,
+                                        Boolean aIsSerialized, String ulLotCode, String inventoryItemNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -134,6 +136,9 @@ public class ItemDAO extends BaseDAO {
                 cr.add(Restrictions.eq("ulLotCode", ulLotCode));
                 cr.addOrder(Order.asc("ulLotCode"));
             }
+        }
+        if (!isNullorEmpty(inventoryItemNumber)) {
+            cr.add(Restrictions.eq("inventoryItemNumber", inventoryItemNumber));
         }
         cr.addOrder(Order.asc("ulPartNumber"));
         SnUpperLevel snUpperLevel = null;
