@@ -2000,7 +2000,7 @@ class IpInspectController extends ComponentController {
         let list = [];
         for ( let key in this.lookUpCreateElementById ) {
             let item = this.lookUpCreateElementById[key];
-            if ( item.isRequired === true && !item.dataSource[item.bindValue] ) {
+            if ( item.isRequired === true && item.dataSource && !item.dataSource[item.bindValue] ) {
                 list.push(this.vari[0][item.displayLabelID]);
                 item.drawRedBorder = true;
             } else {
@@ -2721,6 +2721,10 @@ class IpInspectController extends ComponentController {
         this.setDataForNewRecord();
         if(!this.newRec.autoCreateIp) {
             this.loadHeaderAndLayout();
+        } else {
+            this.createUiFields();
+            let combinedArrayOfAllSection = [ this.createView ];
+            this.lookUpCreateElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );    
         }
         this.getSerialNumbersData();
     }
