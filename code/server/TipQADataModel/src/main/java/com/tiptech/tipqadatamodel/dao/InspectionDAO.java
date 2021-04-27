@@ -1433,6 +1433,25 @@ public class InspectionDAO extends BaseDAO {
         return openInspectionCount;
     }
 
+    public IpRecord getIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecord.class
+        );
+
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+
+        List<IpRecord> ipRecordList = cr.list();
+
+        if(!ipRecordList.isEmpty()) {
+            return ipRecordList.get(0);
+        } else {
+            return null;
+        }
+    }
+
     public IpRecord getOneIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecord.class

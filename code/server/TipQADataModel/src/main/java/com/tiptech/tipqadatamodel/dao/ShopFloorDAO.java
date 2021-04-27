@@ -2751,6 +2751,13 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SfeWorkOrderGroups.class, conditions);
     }
 
+    public List<SfeWorkOrderGroups> getGroupListBySerials(List<String> serials, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "serialNum", serials));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SfeWorkOrderGroups.class, conditions);
+    }
+
     public List<SfeWorkOrderGroups> getGroupListByGroupNumberAndBu(String groupNumber, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "groupNumber", groupNumber));

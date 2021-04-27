@@ -1,4 +1,4 @@
-// LINT_TAG B28B5D6B4276316105BB1B0CADCA2CFE34D5CD3B3F8BD3BE0C665A8E90173C96
+// LINT_TAG 15434DB4ECCA3D88FD00E2B4EADEFE5CE3F5AA4C103C4387D707C70FCAA42833
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -618,7 +618,9 @@ public class TraceableConfigurationListService {
         }
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder(), requestDTO.getIsSerialised(), requestDTO.getUlLotCode());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(),
+                requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(),
+                requestDTO.getSubstWorkOrder(), requestDTO.getIsSerialised(), requestDTO.getUlLotCode(), null);
 
         if(snUpperLevel == null) {
             return traceableConfigurationGetResponseDTO;
@@ -1885,7 +1887,7 @@ public class TraceableConfigurationListService {
             if(isTraceabilityAvailable) {
                 List<Long> ncList = itemDAO.getNc(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
                 List<Long> ipList = itemDAO.getIp(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
-                List<Long> tiList = itemDAO.getTi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
+                List<Long> tiList = itemDAO.getTiAllowingOpCodeMethodSOnly(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
                 if(ncList.size() > 0) {
                     response.setNcList(nonconformanceDAO.getNonconformList(ncList, req.getBusinessUnit()));
                 }
@@ -1954,16 +1956,15 @@ public class TraceableConfigurationListService {
                 nc.addAll(ncList);
                 List<Long> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 ip.addAll(ipList);
-                List<Long> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
+                List<Long> tiList = itemDAO.getTiAllowingOpCodeMethodSOnly(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 ti.addAll(tiList);
             }
             if(isTraceabilityAvailable || StringUtils.isNotEmpty(lowerList1.getReceiverNumber())) {
                 List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder(), lowerList1.getReceiverNumber());
                 ri.addAll(riList);
             }
-
-            boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
-            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
+            
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1);
             if(upperLevel != null) {
                 TraceableIndenturedListRec temp = new TraceableIndenturedListRec();
                 temp = getTraceableIndenturedRec(upperLevel);
@@ -1992,7 +1993,7 @@ public class TraceableConfigurationListService {
             nc.addAll(ncList);
             List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ip.addAll(ipList);
-            List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
+            List<Long> tiList = itemDAO.getTiAllowingOpCodeMethodSOnly(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ti.addAll(tiList);
 
             response.setNcList(nc);
@@ -2356,7 +2357,9 @@ public class TraceableConfigurationListService {
                 continue;
             }
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
-            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(),
+                        lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(),
+                        null, isSerialized, lowerList1.getLotCode(), lowerList1.getInventoryItemNumber());
             if(upperLevel != null && upperLevel.getIsConfigComplete().equals("F")) {
                 lowerLevelCompleted = false;
                 records.add(upperLevel.getUlPartNumber());
