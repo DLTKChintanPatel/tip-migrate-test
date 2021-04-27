@@ -326,10 +326,14 @@
             circle.on("mousedown", function (evt) {
                 if(evt.nativeEvent.button == 0) {
                     if (combineMode) {
-                        if (!bubblesToCombine.includes(id)) {
+                        let index = bubblesToCombine.findIndex(rec => rec == id);
+                        if (index == -1) {
                             bubblesToCombine.push(id);
+                            circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
+                        } else {
+                            bubblesToCombine.splice(index, 1);
+                            circle.graphics.clear().beginStroke("black").beginFill("#E50000").drawCircle(0, 0, 15);
                         }
-                        circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
                         stage.update();
                     } else {
                         modal.style.display = "block";
@@ -427,12 +431,12 @@
                 var pageNumber = 1;
                 pdf.getPage(pageNumber).then(function(page) {
                     console.log('Page loaded');
-                    // scale = 3000/page.getViewport().viewBox[3];
+                    scale = 3000/page.getViewport().viewBox[3];
 
-                    // if (scale < 2) {
-                    //     greyScaleParam = 200;
-                    //     whiteSpaceParam = 35;
-                    // }
+                    if (scale < 2) {
+                        greyScaleParam = 200;
+                        whiteSpaceParam = 35;
+                    }
                     
                     var viewport = page.getViewport({scale: scale});
 
@@ -601,6 +605,7 @@
                             existingSeg.x = newx;
                             existingSeg.y = newy;
                             merged = true;
+                            break;
                         }
                     }
                     if (!merged) {
@@ -611,16 +616,16 @@
             cropAndDetect(); 
         } 
 
-        function checkIfOverlap(existingSeg, seg) {
-            return checkPointInside(existingSeg, seg.x, seg.y) || 
-                checkPointInside(existingSeg, seg.x + seg.width, seg.y) ||
-                checkPointInside(existingSeg, seg.x, seg.y + seg.height) || 
-                checkPointInside(existingSeg, seg.x + seg.width, seg.y + seg.height);
+        function checkIfOverlap(seg1, seg2) {
+            return checkPointInside(seg1, seg2.x, seg2.y) || 
+                checkPointInside(seg1, seg2.x + seg2.width, seg2.y) ||
+                checkPointInside(seg1, seg2.x, seg2.y + seg2.height) || 
+                checkPointInside(seg1, seg2.x + seg2.width, seg2.y + seg2.height);
         }
 
-        function checkPointInside(existingSeg, px, py) {
-            if (existingSeg.x <= px && existingSeg.x + existingSeg.width >= px && 
-                existingSeg.y <= py && existingSeg.y + existingSeg.height >= py) {
+        function checkPointInside(seg1, px, py) {
+            if (seg1.x <= px && seg1.x + seg1.width >= px && 
+                seg1.y <= py && seg1.y + seg1.height >= py) {
                     return true;
                 }
             return false;
