@@ -1,4 +1,4 @@
-// LINT_TAG 724DB57AC3D2312DC04AED3E40AA5E3A039D17D1A2735B3FA3A54A3756941FE4
+// LINT_TAG 548598875B9F8195C688148E22BF7ED18D0799B3D00F3957AA9AFB89AEB1C0FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13288,7 +13288,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableSelectSerialButton(groupManagementInfo) {
-        return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+        return (this.domain.sfeViewOnly && this.domain.selectedWorkOrderData.workOrderStatus != 'CLS') || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther;
     }
 
     disableSaveDataCollection() {
