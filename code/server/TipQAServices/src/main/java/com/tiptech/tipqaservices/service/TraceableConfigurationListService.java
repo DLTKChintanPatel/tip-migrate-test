@@ -1,4 +1,4 @@
-// LINT_TAG D963E1FAD21A80B7F3A99C0F9E146A8AA568094209EB30399AAE97F00FC39E2B
+// LINT_TAG 15434DB4ECCA3D88FD00E2B4EADEFE5CE3F5AA4C103C4387D707C70FCAA42833
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -618,7 +618,9 @@ public class TraceableConfigurationListService {
         }
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder(), requestDTO.getIsSerialised(), requestDTO.getUlLotCode());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(),
+                requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(),
+                requestDTO.getSubstWorkOrder(), requestDTO.getIsSerialised(), requestDTO.getUlLotCode(), null);
 
         if(snUpperLevel == null) {
             return traceableConfigurationGetResponseDTO;
@@ -2355,7 +2357,9 @@ public class TraceableConfigurationListService {
                 continue;
             }
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
-            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(),
+                        lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(),
+                        null, isSerialized, lowerList1.getLotCode(), lowerList1.getInventoryItemNumber());
             if(upperLevel != null && upperLevel.getIsConfigComplete().equals("F")) {
                 lowerLevelCompleted = false;
                 records.add(upperLevel.getUlPartNumber());

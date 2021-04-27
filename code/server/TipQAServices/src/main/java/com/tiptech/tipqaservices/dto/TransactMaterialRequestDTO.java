@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 
 import java.math.BigDecimal;
@@ -24,27 +25,31 @@ public class TransactMaterialRequestDTO extends BaseRequestDTO {
     private UpdateLotTransactionRecordRequestDTO updateLotTransaction;
     private TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevel;
     private OutboundRecordCreationNonTcmReqDTO outboundRecord;
+    private UpdateGWorkOrdersPickListRequestDTO updateGWorkOrdersPickList;
 
     public TransactMaterialRequestDTO(){
 
     }
-    public TransactMaterialRequestDTO(TCMInventorySaveOrUpdateRequestDTO inventorySaveUpdate, TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevel, UpdateLotTransactionRecordRequestDTO updateLotTransaction, OutboundRecordCreationNonTcmReqDTO outboundRecord) {
+    public TransactMaterialRequestDTO(TCMInventorySaveOrUpdateRequestDTO inventorySaveUpdate, TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevel, UpdateGWorkOrdersPickListRequestDTO updateGWorkOrdersPickList, UpdateLotTransactionRecordRequestDTO updateLotTransaction, OutboundRecordCreationNonTcmReqDTO outboundRecord) {
         this.inventorySaveUpdate = inventorySaveUpdate;
-        this.updateLowerLevel = updateLowerLevel;
         this.updateLotTransaction = updateLotTransaction;
+        this.updateGWorkOrdersPickList = updateGWorkOrdersPickList;
+        this.updateLowerLevel = updateLowerLevel;
         this.outboundRecord = outboundRecord;
     }
 
     public TCMInventorySaveOrUpdateRequestDTO getInventorySaveUpdate() {
         return inventorySaveUpdate;
     }
-
+    public UpdateLotTransactionRecordRequestDTO getUpdateLotTransaction() {
+        return updateLotTransaction;
+    }
     public TraceableConfigurationUpdateLowerLevelRequestDTO getUpdateLowerLevel() {
         return updateLowerLevel;
     }
 
-    public UpdateLotTransactionRecordRequestDTO getUpdateLotTransaction() {
-        return updateLotTransaction;
+    public UpdateGWorkOrdersPickListRequestDTO getUpdateGWorkOrdersPickList() {
+        return updateGWorkOrdersPickList;
     }
 
     public OutboundRecordCreationNonTcmReqDTO getOutboundRecord() {
@@ -54,13 +59,16 @@ public class TransactMaterialRequestDTO extends BaseRequestDTO {
     public void setInventorySaveUpdate(TCMInventorySaveOrUpdateRequestDTO inventorySaveUpdate) {
         this.inventorySaveUpdate = inventorySaveUpdate;
     }
+    public void setUpdateLotTransaction(UpdateLotTransactionRecordRequestDTO updateLotTransaction) {
+        this.updateLotTransaction = updateLotTransaction;
+    }
+
+    public void setUpdateGWorkOrdersPickList(UpdateGWorkOrdersPickListRequestDTO updateGWorkOrdersPickList) {
+        this.updateGWorkOrdersPickList = updateGWorkOrdersPickList;
+    }
 
     public void setUpdateLowerLevel(TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevel) {
         this.updateLowerLevel = updateLowerLevel;
-    }
-
-    public void setUpdateLotTransaction(UpdateLotTransactionRecordRequestDTO updateLotTransaction) {
-        this.updateLotTransaction = updateLotTransaction;
     }
 
     public void setOutboundRecord(OutboundRecordCreationNonTcmReqDTO outboundRecord) {

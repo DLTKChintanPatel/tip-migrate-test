@@ -1,4 +1,4 @@
-// LINT_TAG 424AF6F1665C430A38B8704B39AEE0006D78BE1E1D3E4594E647AA99FD1E3621
+// LINT_TAG 37083C84C2F19B53D533930D0BE388A085DE569D01C169C86E17A39B52AD3D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -434,7 +434,7 @@ public class RoutingCodeService {
        return response;
    }
    
-    public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList, boolean cloneRouteCode) throws SQLException {
+    public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList, List<GRouteOperationSteps> operationSteps, boolean cloneRouteCode) throws SQLException {
         Date now = dateUtils.getCurrentDBDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
@@ -474,7 +474,7 @@ public class RoutingCodeService {
             op.setAlternate(routeNew.getAlternate());
             op.setBusinessUnit(routeNew.getBusinessUnit());
             op.setGRouteOperationStepsPk(0);
-            saveObjectList.add(op);
+            operationSteps.add(op);
         }
         return routeNew;
     }

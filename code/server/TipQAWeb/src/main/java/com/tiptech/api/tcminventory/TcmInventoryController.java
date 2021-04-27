@@ -9,11 +9,14 @@ package com.tiptech.api.tcminventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
+import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
@@ -100,15 +103,17 @@ public class TcmInventoryController {
 
     @RequestMapping(value = "/api/tcm/transactMaterial", method = RequestMethod.PUT)
     public BaseDTO transactMaterial(@RequestBody TransactMaterialRequestDTO req) {
-        BaseDTO response = new BaseDTO();
+         BaseDTO response = new BaseDTO();
          TCMInventorySaveOrUpdateRequestDTO inventorySaveUpdate = req.getInventorySaveUpdate();
          UpdateLotTransactionRecordRequestDTO updateLotTransaction = req.getUpdateLotTransaction();
          TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevel = req.getUpdateLowerLevel();
          OutboundRecordCreationNonTcmReqDTO outboundRecord = req.getOutboundRecord();
+         UpdateGWorkOrdersPickListRequestDTO updateGWorkOrdersPickList = req.getUpdateGWorkOrdersPickList();
         try {
-            if(inventorySaveUpdate != null && inventorySaveUpdate.validate()  && updateLotTransaction != null && updateLotTransaction.validate() && updateLowerLevel != null && updateLowerLevel.validate() && outboundRecord != null && outboundRecord.validate()) {
+            if(inventorySaveUpdate != null && inventorySaveUpdate.validate()  && updateLotTransaction != null && updateLotTransaction.validate() && updateGWorkOrdersPickList != null && updateGWorkOrdersPickList.validate() && updateLowerLevel != null && updateLowerLevel.validate() && outboundRecord != null && outboundRecord.validate()) {
                 tcmInventoryMasterService.saveOrUpdateInventory(inventorySaveUpdate, true);
                 shopFloorService.updateLotTransactionRecord(updateLotTransaction);
+                shopFloorService.createOrUpdateGWorkOrdersPickList(updateGWorkOrdersPickList);
                 traceableConfigurationListService.updateLowerLevel(updateLowerLevel);
                 shopFloorService.outboundRecordCreationNonTcm(outboundRecord);
                 response.setMessage("Success");
@@ -119,6 +124,21 @@ public class TcmInventoryController {
             response.setMessage(e.getMessage());
         }
         System.out.println(req);
+        return response;
+    }
+
+    @RequestMapping(value = "api/tc/filter", method = RequestMethod.PUT)
+    public TcFilterResponseDTO traceableConfigurationFilter(@RequestBody TcFilterRequestDTO request) throws Exception {
+        TcFilterResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.filterTraceableConfiguration(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcFilterResponseDTO();
+            response.setMessage(e.getMessage());
+        }
         return response;
     }
     
