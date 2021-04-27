@@ -1,4 +1,4 @@
-// LINT_TAG 548598875B9F8195C688148E22BF7ED18D0799B3D00F3957AA9AFB89AEB1C0FC
+// LINT_TAG 545EB5D11F13574D710EF5090477B37E27C0BF13C0D5531E934CF55D1D5173E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3933,7 +3933,9 @@ class ShopFloorExecutionController extends ComponentController {
                     let customElementDataFromDb = this.customElementsDataFromDb;
                     let customElement = this.customDataCaptureView[i];
                     this.updateView(customElementDataFromDb, null, batchRecord, true, groupManagementInfo);
-                    this.validateTolerance(customElement, snTransHistSn, groupManagementInfo, batchRecord, customElementDataFromDb, promiseList);
+                    if (this.enableCustomDataCapture) {
+                        this.validateTolerance(customElement, snTransHistSn, groupManagementInfo, batchRecord, customElementDataFromDb, promiseList);
+                    }
                 });
             }
         }
@@ -6594,7 +6596,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             if (this.customDataCaptureView && this.customDataCaptureView.length > 0) {
                 for (let i = 0; i < this.customDataCaptureView.length; i++) {
-                    if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader') {
+                    if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader' && this.enableCustomDataCapture) {
                         batches.forEach(batchRecord => {
                             this.customElementData = {};
                             let customElementDataFromDb = this.customElementsDataFromDb;
@@ -6631,7 +6633,7 @@ class ShopFloorExecutionController extends ComponentController {
                         if (serialNumberList.length > 0) {
                             //Validation for serialized work order
                             this.pieceLevelElementsGridData.forEach((rowData) => {
-                                if (serialNumberList.includes(rowData.serialNum) && this.elementMap[elementId].isRequired && (this.isNullOrEmpty(rowData[elementId]) && rowData[elementId] != 0)) {
+                                if (serialNumberList.includes(rowData.serialNum) && this.elementMap[elementId].isRequired && (this.isNullOrEmpty(rowData[elementId]) && rowData[elementId] != 0) && this.enableCustomDataCapture) {
                                     this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + rowData.serialNum + " in batch" + batchRecord.batchNumber + ")");
                                     isValid = false;
                                 }
@@ -6639,7 +6641,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             //If qtyCompleting = 2, qtyCompleted = 4, then only validate the row data at position 4 and 5.
                             for (let i = qtyCompleted; i < (qtyCompleted + qtyCompleting); i++) {
-                                if (this.elementMap[elementId].isRequired && (this.isNullOrEmpty(this.pieceLevelElementsGridData[i][elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0)) {
+                                if (this.elementMap[elementId].isRequired && (this.isNullOrEmpty(this.pieceLevelElementsGridData[i][elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0) && this.enableCustomDataCapture) {
                                     this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + this.pieceLevelElementsGridData[i].serialNum + " in batch" + batchRecord.batchNumber + ")");
                                     isValid = false;
                                 }
