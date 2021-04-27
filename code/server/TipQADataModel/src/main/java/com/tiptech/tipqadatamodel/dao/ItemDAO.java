@@ -1,4 +1,4 @@
-// LINT_TAG 3B70363203FFDA2793FA7B10818D1BF9416C1EA96924CC50BC7E6365082DA267
+// LINT_TAG 2597979B60244C875F0904DECF62282570DAC6C6FF71C6904B20B25D6509EEFF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1614,6 +1614,68 @@ public class ItemDAO extends BaseDAO {
             riInfoList.add(new RiRecMinimalInfoObj(result1));
         }
         return riInfoList;
+    }
+
+    @Transactional
+    public List<Long> getTiAllowingOpCodeMethodSOnly(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, String workOrder) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT SN.SNSN  \n");
+        sb.append("FROM SN_TRANS_HIST SN  \n");
+        sb.append("JOIN G_OPERATION OP \n");
+        sb.append("ON SN.OPERATION = OP.OPERATION_CODE \n");
+        sb.append("AND SN.OPCODE_REVISION = OP.REVISION\n");
+        sb.append("AND SN.BUSINESS_UNIT = OP.BUSINESS_UNIT \n");
+        sb.append("WHERE SN.business_unit = :businessUnit  \n");
+
+        sb.append("AND SN.part_number = :pn  \n");
+        sb.append(" AND OP.LAUNCH_EXTERNAL_TYPE = :operationMethod \n");
+        if ( StringUtils.isNotEmpty( sn ) ) {
+            sb.append("AND SN.serialnum = :sn  \n");
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                sb.append("AND SN.lot_code = :lotCode  \n");
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                sb.append("AND SN.heat_code = :heatCode  \n");
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                sb.append("AND SN.date_code = :dateCode  \n");
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                sb.append("AND SN.work_order = :workOrder  \n");
+            }
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+
+        query.setParameter("pn", pn);
+        if ( StringUtils.isNotEmpty( sn ) ) {
+            query.setParameter("sn", sn);
+        } else {
+            if (StringUtils.isNotEmpty(lotCode)) {
+                query.setParameter("lotCode", lotCode);
+            }
+            if (StringUtils.isNotEmpty(heatCode)) {
+                query.setParameter("heatCode", heatCode);
+            }
+            if (StringUtils.isNotEmpty(dateCode)) {
+                query.setParameter("dateCode", dateCode);
+            }
+            if (StringUtils.isNotEmpty(workOrder)) {
+                query.setParameter("workOrder", workOrder);
+            }
+        }
+        query.setParameter("operationMethod", "S");
+
+        List<BigDecimal> resultTemp =  (query.getResultList());
+        List<Long> result = new ArrayList<>();
+        for(BigDecimal result1: resultTemp){
+            result.add((result1).longValue());
+        }
+
+        return result;
     }
 
     @Transactional
