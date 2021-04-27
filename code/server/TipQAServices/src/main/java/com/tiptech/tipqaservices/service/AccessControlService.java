@@ -1381,18 +1381,14 @@ public class AccessControlService {
                     AcGtAccess target = getListItem(accessTargetList, tidx);
                     
                     int relate = acComp.compare(source, target);
-                    
-                    if (relate < 0) {
-                        AcGtAccess newRec = new AcGtAccess();
-                        PropertyHelper.copyProperties(source, newRec, excluded);
-                        newRec.setSecurityGroup(req.getTargetGroup());
-                        newRec.setBusinessUnit(req.getTargetBusUnit());
-                        gtTypeDao.saveOrUpdateAcGtAccessOnly(session, newRec, userInfo.getLoginId());
-                        gtAccessList.add(newRec);
+
+                    if (relate <= 0) {
                         sidx++;
-                    } else if (relate == 0) {
-                        sidx++;
-                        tidx++;
+                        if(relate == 0) {
+                            tidx++;
+                        }
+                        gtAccessList.add(
+                                saveOrUpdateACGTAccess(session, source, relate == 0 ? target : null, userInfo.getLoginId(), req.getTargetGroup(), req.getTargetBusUnit()));
                     } else {
                         tidx++;
                     }
@@ -1457,6 +1453,19 @@ public class AccessControlService {
         }
         
         return response;
+    }
+
+    private AcGtAccess saveOrUpdateACGTAccess(
+            Session session, AcGtAccess source, AcGtAccess target, String loginId, String targetSecurityGroup, String targetBusinessUnit) {
+
+        String[] excluded = { "acGtAccessPk", "securityGroup", "businessUnit", "acGtsn" };
+        AcGtAccess updatedRec = target == null ? new AcGtAccess() : target;
+        PropertyHelper.copyProperties(source, updatedRec, excluded);
+        updatedRec.setSecurityGroup(targetSecurityGroup);
+        updatedRec.setBusinessUnit(targetBusinessUnit);
+        gtTypeDao.saveOrUpdateAcGtAccessOnly(session, updatedRec, loginId);
+
+        return updatedRec;
     }
     
     public AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(LoginIdRequestDTO request) {
