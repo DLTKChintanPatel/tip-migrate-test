@@ -1,4 +1,4 @@
-// LINT_TAG 6F3DA6A4C925A5930CE2CCBA577C2A6A2A2187864373F91EC979CBCDAA60A1D5
+// LINT_TAG 971A6B4402F633712BC21C1F91A3653B85CC7EBAB7FDC278514B9E0E971B333
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1588,11 +1588,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.dataSource[element.bindValue] = "";
             }
         }
-        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
-                this.domain.customElementsUpdated = true;
-            }
-        });
+        this.customeElementDataInstUpdated();
     }
 
     stopStampEvent(element) {
