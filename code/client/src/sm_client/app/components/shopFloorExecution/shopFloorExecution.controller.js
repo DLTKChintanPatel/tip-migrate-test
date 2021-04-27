@@ -1,4 +1,4 @@
-// LINT_TAG 545EB5D11F13574D710EF5090477B37E27C0BF13C0D5531E934CF55D1D5173E3
+// LINT_TAG EE8F820F44AAD0C9467B945F34E6A779E11F90EAB79919F427981AB9AC5ED249
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1983,11 +1983,12 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    validateSupervisor(scope = this) {
+    validateSupervisor(scope = this, validateSuperviseOverride) {
         if (scope.supervisorLoginId && scope.supervisorPassword) {
             let params = {
-                "loginId":  scope.supervisorLoginId,
-                "password": scope.supervisorPassword
+                "loginId":                   scope.supervisorLoginId,
+                "password":                  scope.supervisorPassword,
+                "validateSuperviseOverride": validateSuperviseOverride
             };
             scope.dataService.supervisorAuthenticate(params).then(data => {
                 if (scope.materialExpirSupOverrideFlag === true) {
@@ -1999,6 +2000,9 @@ class ShopFloorExecutionController extends ComponentController {
                         scope.errorMessageShow = true;
                     } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
                         scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                        scope.errorMessageShow = true;
+                    } else if (data.data.message === "USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE") {
+                        scope.authenticateWarningMessage = scope.vari[0].USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE;
                         scope.errorMessageShow = true;
                     } else if (data.data.message) {
                         scope.authenticateWarningMessage = data.data.message;
