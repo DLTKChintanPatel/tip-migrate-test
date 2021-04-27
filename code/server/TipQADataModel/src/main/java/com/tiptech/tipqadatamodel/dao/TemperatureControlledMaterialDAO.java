@@ -1,4 +1,4 @@
-// LINT_TAG 272344D949D9B11EC9460799009C0C50582A16843A57D102CDF188200B266EEB
+// LINT_TAG 8702B9B8D5BB82B4A7FDBE10FE18E6390C8739911E5F810D73A12FD66BFB1040
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -171,7 +171,11 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                G_ITEM_MASTER.PART_NUMBER, ");
         sql.append("                G_ITEM_MASTER.PART_DESC, ");
         sql.append("                G_WORK_ORDERS.PROJECT, ");
-        sql.append("                G_PROJECT_TASK.TASK_NAME, ");
+        if (validateMatlAllocProject) {
+            sql.append("            G_PROJECT_TASK.TASK_NAME, ");
+        } else {
+            sql.append("            NULL, ");
+        }
         sql.append("                SN_BOM_LOWER.LL_QUANTITY, ");
         sql.append("                SN_BOM_LOWER.LL_PN_REV, ");
         sql.append("                SN_BOM_LOWER.LL_COMPONENT_FIND_NUMBER, ");
