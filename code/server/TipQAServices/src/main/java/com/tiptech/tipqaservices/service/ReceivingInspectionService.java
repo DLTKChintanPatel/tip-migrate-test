@@ -8500,6 +8500,7 @@ public class ReceivingInspectionService {
         Session session = sessionFactory.getCurrentSession();
         RiSetup riSetup = riSetupDAO.getSiConfig(session, riRecord.getBusinessUnit());
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
         riRequest.setBusinessUnit(riRecord.getBusinessUnit());
         // updated what closes ri
         riRequest.setCompleteInspection(true);
@@ -8555,6 +8556,18 @@ public class ReceivingInspectionService {
             riRecord.setQtyRejected(BigDecimal.ZERO);
             riRecord.setQtyScrap(BigDecimal.ZERO);
             riRecord.setAutoReceiver("T");
+            if (!isNull(itemMaster)) {
+                if (!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
+                    riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
+                } else {
+                    if (!isNullorEmpty(riRecord.getWarehouse())) {
+                        List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), buList);
+                        if (warehouseList != null && warehouseList.size() > 0) {
+                            riRecord.setLocationAccept(warehouseList.get(0).getLocationAccept());
+                        }
+                    }
+                }
+            }
             Date now = dateUtils.getCurrentDBDate();
             riRecord.setDateCompleted(now);
             riRecord.setDateInsp(now);
