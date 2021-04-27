@@ -1,4 +1,4 @@
-// LINT_TAG 8F18382B04973F01D6100195706180625EA4979A42B94B570D0FB9BBD92CFED
+// LINT_TAG EA5AC14242DD71867282A01A974911BE9401CD34A1F08FAB2D8FF987D13713B8
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1679,21 +1679,27 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         ];
         return columns;
     }
-    getDataSegments() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-        };
 
-        return this.dataService.findCustomElement(params).then(data =>{
-            let dataSegmentListGridData = [];
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#specificInstructionDetailsWarningModal').modal('show');
-            } else {
-                dataSegmentListGridData = data.data.customElements;
-            }
-            return dataSegmentListGridData;
-        });
+    getDataSegments(gUiElementsPkList) {
+        if (gUiElementsPkList && gUiElementsPkList.length > 0) {
+            let params = {
+                "businessUnit":        this.userData.businessUnit,
+                "customElementPkList": gUiElementsPkList
+            };
+
+            return this.dataService.getCustomElementsByPkList(params).then(data =>{
+                let dataSegmentListGridData = [];
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#specificInstructionDetailsWarningModal').modal('show');
+                } else {
+                    dataSegmentListGridData = data.data.elements;
+                }
+                return dataSegmentListGridData;
+            });
+        } else {
+            return Promise.resolve([]);
+        }
     }
 
     getOperationCodes() {
@@ -1737,7 +1743,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.timeLapseEventListData = [];
         this.operationCodes = [];
 
-        this.getDataSegments().then( data => {
+        let gUiElementsPkList = [];
+        if (timeLapseEvent.attributes && timeLapseEvent.attributes.length > 0) {
+            gUiElementsPkList = timeLapseEvent.attributes.map(element => element.elementsPk);
+        }
+
+        this.getDataSegments(gUiElementsPkList).then( data => {
             //find segments by matching element Id
             for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
                 let element = timeLapseEvent.attributes[i];
