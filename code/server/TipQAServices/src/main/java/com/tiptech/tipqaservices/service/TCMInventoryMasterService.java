@@ -6,124 +6,13 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
-import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
-import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
-import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
-import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
-import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
-import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
-import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SnBomLowerDAO;
-import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
-import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
-import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
-import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
-import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GLockFile;
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
-import com.tiptech.tipqadatamodel.domain.ImSetup;
-import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.SrReceiver;
-import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
-import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
-import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
-import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
-import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialLabel;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
-import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcmInventoryWorkOrderDataDTO;
-import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
-import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
-import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
-import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
-import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
-import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
-import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetPnByTcmInventoryResponseDTO;
-import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideDTO;
-import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
-import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
-import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
-import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.TcmInventoryMassUpdateRespObj;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
-import com.tiptech.tipqaservices.dto.TransactMaterialRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.service.utils.TIPException;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -147,14 +36,7 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.StringJoiner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -493,7 +375,7 @@ public class TCMInventoryMasterService {
             long milli = invDate.getTime() - manDate.getTime();
             long dayDif = milli / 86400000;  //(1000 * 60 * 60 * 24)
             if (dayDif > warndays) {
-                throw new Exception("WARN_DAYS_PAST_MANUFACTURE_EXCEEDED");
+                throw new TIPException("WARN_DAYS_PAST_MANUFACTURE_EXCEEDED");
             }
         }
 
@@ -795,7 +677,7 @@ public class TCMInventoryMasterService {
         MaterialAllocationDTO matAlloc = tcmInventoryDAO.getMaterialAllocationByInventoryItemNumber(req.getTcmInventoryPk());
         
         if(matAlloc != null) {
-            throw new Exception("INVENTORY_RECORD_CAN_NOT_BE_DELETED_AS_ONE_OR_MORE_MATERIAL_ALLOCATION_EXIST");
+            throw new TIPException("INVENTORY_RECORD_CAN_NOT_BE_DELETED_AS_ONE_OR_MORE_MATERIAL_ALLOCATION_EXIST");
         }
         
         return tcmInventoryDAO.deleteOrReactivateInventory(req.getTcmInventoryPk());
@@ -820,30 +702,30 @@ public class TCMInventoryMasterService {
         if(!isNull(inventory.getLifeLimitExpDate())){
             Date currDate = dateUtils.getTruncateDBDate();
             if(currDate.after(inventory.getLifeLimitExpDate())){
-                throw new Exception("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE");
+                throw new TIPException("ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE");
             }
         }
         SnBomLower snBomLower = getSnBomLowerForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         if(snBomLower == null) {
-            throw new Exception("PART_NUMBER_NOT_FOUND_IN_WO_BOM");
+            throw new TIPException("PART_NUMBER_NOT_FOUND_IN_WO_BOM");
         }
         List<SnUpperLevelDTO> tcmConfigurationForWo = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), businessUnitList, request.getWorkOrder());
         SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         /*validate that the Upper Level Work Order has a related Traceable Configuration*/
         if (tcmConfigurationForWo == null || tcmConfigurationForWo.size() == 0) {
-            throw new Exception("NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER");
+            throw new TIPException("NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER");
         }
 
         /*Inventory Item Part Number doesn't exist on the Work Order Bill of Materials*/
         if (snLowerLevel == null) {
-            throw new Exception("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
+            throw new TIPException("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
         }
 
         ImSetup imSetup = getImSetup(request);
         if("T".equals(imSetup.getMatlAllocProjectValidate())){
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
             if (!"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
-                throw new Exception("MATERIAL_PROJECT_VALIDATION_FAILED");
+                throw new TIPException("MATERIAL_PROJECT_VALIDATION_FAILED");
             }
         }
 
@@ -870,7 +752,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
                 materialAllocation.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
                 if(gItemMasterExtRecord != null) {
-		    materialAllocation.setSuppressMatAllocToHost(gItemMasterExtRecord.getSuppressMatAllocToHost());
+		            materialAllocation.setSuppressMatAllocToHost(gItemMasterExtRecord.getSuppressMatAllocToHost());
                     materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
                 } else {
                     materialAllocation.setRemainingCoolerMinutes(null);
@@ -879,15 +761,15 @@ public class TCMInventoryMasterService {
             } else {
                 if(!isNull(tCMInventoryStatus)){
                     if(!tCMInventoryStatus.getStatus().equals("OUT")){
-                        throw new Exception("PLEASE_ENTER_OUT_STATUS_INVENTORY");
+                        throw new TIPException("PLEASE_ENTER_OUT_STATUS_INVENTORY");
                     }
                     else if("T".equals(tCMInventoryStatus.getAlwTransAllocLabWorkOnly()) && "F".equals(tcmPwadmin.getAllowTransAllocLabWork())){
-                        throw new Exception("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
+                        throw new TIPException("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
                     }
                 }
             }
         } else {
-            throw new Exception("PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY");
+            throw new TIPException("PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY");
         }
 
         return response;
@@ -938,7 +820,7 @@ public class TCMInventoryMasterService {
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
             SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
             if(allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0) {
-                throw new Exception("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
+                throw new TIPException("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
 
             if(allocationStatus.getTransactionType().equals("P")) {
@@ -952,9 +834,9 @@ public class TCMInventoryMasterService {
                         sb.append(", and you are transacting ");
                         sb.append(transactionQuantity);
                         sb.append(". Do you wish to continue?");
-                        throw new Exception(sb.toString());
+                        throw new TIPException(sb.toString());
                     } else if("P".equals(tcmOverConsumptionVld) && !continueClicked) {
-                        throw new Exception("SHOW_OVER_CONSUMPTION_AUTHORIZATION");
+                        throw new TIPException("SHOW_OVER_CONSUMPTION_AUTHORIZATION");
                     }
 
                 }
@@ -964,7 +846,7 @@ public class TCMInventoryMasterService {
                         new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())
                 );
                 if (!gLotTransResponse.isValid()) {
-                    throw new Exception("MATERIAL_HAS_NO_INVENTORY_AVAILABLE_OR_NOT_ALLOCATED_TO_A_PROJECT_ASSOCIATED_TO_WO");
+                    throw new TIPException("MATERIAL_HAS_NO_INVENTORY_AVAILABLE_OR_NOT_ALLOCATED_TO_A_PROJECT_ASSOCIATED_TO_WO");
                 }
             }
         }
@@ -1202,7 +1084,7 @@ public class TCMInventoryMasterService {
         if(request.getImMaterialAllocationPk() != 0) {
             ImMaterialAllocation materialAllocation = tcmInventoryDAO.getMaterialAllocationByPk(request.getImMaterialAllocationPk());
             if(materialAllocation == null) {
-                throw new Exception("RECORD_NOT_FOUND");
+                throw new TIPException("RECORD_NOT_FOUND");
             }
             tcmInventoryDAO.deleteObject(materialAllocation);
         } else if(!StringHelper.isNullorEmpty(request.getWorkOrder())) {
@@ -1244,7 +1126,7 @@ public class TCMInventoryMasterService {
         List<Object> saveObjectList = new ArrayList<>();
         ResultAndMessage validationResult = validationService.validateLoginidBum(request.getRequalificationRecord().getRequalifiedBy(), request.getBusinessUnit(), validationType);
         if(!validationResult.isSuccessful) {
-            throw new Exception("INVALID_LOGIN_ID");
+            throw new TIPException("INVALID_LOGIN_ID");
         }
         TcmInventory inventory = tcmInventoryDAO.getTCMInventory(request.getRequalificationRecord().getTcmInventoryPk());
         if(request.getCheckUncured() != null && request.getCheckUncured()) {
@@ -1318,7 +1200,7 @@ public class TCMInventoryMasterService {
             tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
             response.setCureConfirm(false);
         } else {
-            throw new Exception("INVENTORY_NOT_FOUND");
+            throw new TIPException("INVENTORY_NOT_FOUND");
         }
         return response;
     }

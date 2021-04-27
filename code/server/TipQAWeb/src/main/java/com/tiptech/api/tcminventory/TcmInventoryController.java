@@ -6,33 +6,18 @@
  */
 package com.tiptech.api.tcminventory;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
-import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
-import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
-import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
-import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
-import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
-import com.tiptech.tipqaservices.dto.TransactMaterialRequestDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
+import com.tiptech.tipqaservices.service.utils.TIPException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  *
@@ -65,7 +50,9 @@ public class TcmInventoryController {
             }
         } catch (Exception e) {
             response = new TCMInventorySaveOrUpdateResponseDTO();
-            logger.error(e.getMessage(), e);
+            if (!(e instanceof TIPException)) {
+                logger.error(e.getMessage(), e);
+            }
             response.setMessage(e.getMessage());
         }
         return response;
@@ -80,7 +67,9 @@ public class TcmInventoryController {
             }
         } catch (Exception e) {
             response = new TcmTransactionSnListResponseDTO();
-            logger.error(e.getMessage(), e);
+            if (!(e instanceof TIPException)) {
+                logger.error(e.getMessage(), e);
+            }
             response.setMessage(e.getMessage());
         }
         return response;
@@ -95,7 +84,9 @@ public class TcmInventoryController {
             }
         } catch (Exception e) {
             response = new TcmTransactionSnListResponseDTO();
-            logger.error(e.getMessage(), e);
+            if (!(e instanceof TIPException)) {
+                logger.error(e.getMessage(), e);
+            }
             response.setMessage(e.getMessage());
         }
         return response;
@@ -120,10 +111,11 @@ public class TcmInventoryController {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         } catch (Throwable e) {
-            logger.error(e.getMessage(), e);
+            if (!(e instanceof TIPException)) {
+                logger.error(e.getMessage(), e);
+            }
             response.setMessage(e.getMessage());
         }
-        System.out.println(req);
         return response;
     }
 
@@ -135,7 +127,9 @@ public class TcmInventoryController {
                 response = traceableConfigurationListService.filterTraceableConfiguration(request);
             }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+            if (!(e instanceof TIPException)) {
+                logger.error(e.getMessage(), e);
+            }
             response = new TcFilterResponseDTO();
             response.setMessage(e.getMessage());
         }
