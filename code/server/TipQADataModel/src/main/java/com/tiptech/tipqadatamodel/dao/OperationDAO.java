@@ -1,4 +1,4 @@
-// LINT_TAG 9646EB2274F2EA549F1620C78A4C3525003A880B06D6A73992716CA94E28B4A1
+// LINT_TAG C4A92D4C9F471E67543B483ED524CCBC9F660C00306C4CF194A3D999498FFE19
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -137,9 +137,15 @@ public class OperationDAO extends BaseDAO {
             copyProperties(gOpHist, gOp, new String[]{ "GOperationPk" });
             if(!isNull(gOpHist.getGOperationPk())) {
                 gOp.setGOperationPk(gOpHist.getGOperationPk());
+            } else {
+                GOperation op = querySingle(session, GOperation.class, conditions);
+                gOp.setGOperationPk(op.getGOperationPk());
             }
             if (!isNull(gOpExt)) {
                 copyProperties(gOpExt, gOp);
+            }
+            if(StringHelper.isNullorEmpty(gOp.getCommonOperation())) {
+                gOp.setCommonOperation("T");
             }
             return gOp;
         } else {
@@ -1181,6 +1187,7 @@ public class OperationDAO extends BaseDAO {
 
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
+            operationRecord.setGOperationHistPk(gOperationHist.getGOperationHistPk());
             if(requiredToolList != null && requiredToolList.size() > 0) {
                 for(OpCritRequiredTools item : requiredToolList){
                     item.setOperationCode(operationRecord.getOperationCode());
@@ -1500,10 +1507,13 @@ public class OperationDAO extends BaseDAO {
             if(cloneCommon && "T".equals(gOperationByPlanCheck.getCommonOperation())) {
                 gOperationByPlanCheck.setCommonOperation("F");
             }
-            gOperationByPlanCheck.setRStatus("A");
-            gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
-            gOperationByPlanCheck.setWhoModified(whoModified);
-            gOperationByPlanCheck.setDateModified(dateUtils.getCurrentDBDate());
+            if ("I".equals(gOperationByPlanCheck.getRStatus())) {
+                gOperationByPlanCheck.setRStatus("A");
+                gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
+                gOperationByPlanCheck.setWhoModified(whoModified);
+                gOperationByPlanCheck.setDateModified(dateUtils.getCurrentDBDate());
+                gOperationByPlanCheck.setGOperationHistPk(0L); // we do not know the histPk, as we are updating
+            }
             return gOperationByPlanCheck;
         }
 
@@ -1519,7 +1529,8 @@ public class OperationDAO extends BaseDAO {
         // If the operation is already added to the planNumber(comes as parameter in this funciton), then we donot need to add this operation to plan (it will violates unique constraint)
         if(sourceOperation.getOperationCode() != null 
                 && (cloneCommon == true || !"T".equals(sourceOperation.getCommonOperation()))) {
-            GOperation newOperation = sourceOperation;
+            GOperation newOperation = new GOperation();
+            copyProperties(sourceOperation, newOperation);
             newOperation.setCommonOperation("F");
             newOperation.setRevision(1);
             newOperation.setPlanNumber(planNumber);
@@ -1528,6 +1539,7 @@ public class OperationDAO extends BaseDAO {
             newOperation.setWhoModified(whoModified);
             newOperation.setDateModified(dateUtils.getCurrentDBDate());
             newOperation.setGOperationPk(0);
+            newOperation.setGOperationHistPk(0L); // we do not know the histPk, as we are creating
             newOperation.setRStatus("A");
             if(captureList == null) {
                 captureList = new ArrayList<>();
@@ -1584,11 +1596,12 @@ public class OperationDAO extends BaseDAO {
         return getOperationByHist(opStep.getGOperationHistPk());
     }
     
-    public boolean saveObjectListOfOperationWithCapture(List<Object> saveObjectList, List<GOperation> operationList, List<List<GUiCustomRecords> > captureList) {
-        return saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, null);
+    public boolean saveObjectListOfOperationWithCapture(List<Object> saveObjectList, List<GOperation> operationList, List<List<GUiCustomRecords> > captureList,
+                                                        List<GRouteOperationSteps> operationStepsToSave, Map<String, GOperation> updatedOperationByStep) {
+        return saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, null, operationStepsToSave, updatedOperationByStep);
     }
     public boolean saveObjectListOfOperationWithCapture(List<Object> saveObjectList, List<GOperation> operationList, List<List<GUiCustomRecords> > captureList,
-            List<SnSpecInstructions> instructions) {
+            List<SnSpecInstructions> instructions, List<GRouteOperationSteps> operationStepsToSave, Map<String, GOperation> updatedOperationByStep) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -1626,6 +1639,7 @@ public class OperationDAO extends BaseDAO {
                 
                 session.save(ext);
                 session.save(hist);
+                gOp.setGOperationHistPk(hist.getGOperationHistPk());
                 // process of clone data capture has been changed.
 //                if(captureList != null){
 //                    List<GUiCustomRecords> customRecords = captureList.get(i);
@@ -1636,6 +1650,16 @@ public class OperationDAO extends BaseDAO {
 //                        }
 //                    }
 //                }
+            }
+            if(operationStepsToSave != null && updatedOperationByStep != null) {
+                for (GRouteOperationSteps step : operationStepsToSave) {
+                    String stepKey = step.getStepOrder() + "#" + step.getStepOrderSub() + "#" + step.getOperationCode();
+                    GOperation operation = updatedOperationByStep.get(stepKey);
+                    if (operation != null) {
+                        step.setGOperationHistPk(operation.getGOperationHistPk());
+                    }
+                    session.saveOrUpdate(step);
+                }
             }
             if(instructions != null && !instructions.isEmpty()) {
                 for(SnSpecInstructions instruction: instructions) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6100E4E4778F73F4D5E3D8D6B2E19CC84C2009774040C01CE6D9591E220E11BE
+// LINT_TAG 45E32871B6A145AD2BC93F0B5956D6A71DC6C8324B78F28820E06F37B5814603
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1283,6 +1283,7 @@ public class ShopFloorService {
 
         GOperation operationCode = null;
         if(req.getOpcodeRevision()!=null) {
+            // TODO: should get from operationHistPk of step
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }
 
@@ -3595,6 +3596,9 @@ public class ShopFloorService {
 
     public RouteCodeTemplateListUpdateDTO updateRouteCodeTemplateList(RouteCodeTemplateListUpdateDTO request) throws SQLException{
         RouteCodeTemplateListUpdateDTO response = new RouteCodeTemplateListUpdateDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+        GOperation operation = operationDAO.getOperation(request.getOperationRecord().getOperationCode(), request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), buList);
+
         for(RouteCodeTemplateResponseDTO record : request.getRouteCodeTemplateList()){
             FindFormRouteCodeRequestDTO routeCodeRequest = new FindFormRouteCodeRequestDTO();
             routeCodeRequest.setRouteCode(record.getRouteCode());
@@ -3662,6 +3666,7 @@ public class ShopFloorService {
                     gRouteOperationStepsNew.setReworkStep(request.getOperationRecord().getReworkStep());
                     gRouteOperationStepsNew.setLaunchExternalType(request.getOperationRecord().getLaunchExternalType());
                     gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+                    gRouteOperationStepsNew.setGOperationHistPk(operation.getGOperationHistPk());
                 }
                 /*logger.debug("Old route operation steps is : "+gRouteOperationStepsOld);
                 logger.debug("NEW route operation steps is : "+gRouteOperationStepsNew);*/
@@ -4138,6 +4143,7 @@ public class ShopFloorService {
         GOperation operationCode = null;
 
         if(req.getOpcodeRevision() != null) {
+            // should fetch for operaitonHistPk of step
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }
 

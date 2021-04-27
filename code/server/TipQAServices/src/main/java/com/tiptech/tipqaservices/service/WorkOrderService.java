@@ -1,4 +1,4 @@
-// LINT_TAG 5BE666D132BA143BA4A618792CD0631824E0A24165D7F468F07F2CE4224FA49F
+// LINT_TAG F132493C5773B96B7B8475E915BE64D8BB62AA7D27E6F6B1C1BE4FA84F57CB73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1267,7 +1267,12 @@ public class WorkOrderService {
         if (WoOpStepRelList != null && WoOpStepRelList.size() > 0) {
             for (WoOpStepResultDTO opstep : WoOpStepRelList) {
                 if (!isNullorEmpty(opstep.getOperationCode())) {
-                    GOperation operationCode = operationDAO.getOperationCodeForStep(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+                    GOperation operationCode;
+                    if(opstep.getGOperationHistPk() != null) {
+                        operationCode = operationDAO.getOperationByHist(opstep.getGOperationHistPk());
+                    } else {
+                        operationCode = operationDAO.getOperationCodeForStep(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+                    }
                     if (!isNull(operationCode)) {
                         opstep.setCommonOperation(operationCode.getCommonOperation());
                         opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
@@ -2244,7 +2249,12 @@ public class WorkOrderService {
 
             // finding the existing specific instruction for cloning those to new changes
             if(isOperationCodeUpdated){
-                GOperation operation = operationDAO.getOperationCodeForStep(woOpStepResult.getOperationCode(), businessUnits, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), woOpStepResult.getOpcodeRevision());
+                GOperation operation;
+                if(woOpStepResult.getGOperationHistPk() == null || woOpStepResult.getGOperationHistPk() == 0) {
+                    operation = operationDAO.getOperationCodeForStep(woOpStepResult.getOperationCode(), businessUnits, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), woOpStepResult.getOpcodeRevision());
+                } else {
+                    operation = operationDAO.getOperationByHist(woOpStepResult.getGOperationHistPk());
+                }
                 instructionList = manufacturingPlanService.getSpecificInstructionsByOperationForCopy(operation, businessUnits, woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub());
             } else if(stepOrder != 0 && stepOrderSub != 0){
                 WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), stepOrder, stepOrderSub, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
@@ -2456,8 +2466,13 @@ public class WorkOrderService {
         GWorkOrderOperationSteps operationStep = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
 
         if (!isNull(operationStep)) {
-            GOperation operation = operationDAO.getOperationCodeForStep(operationStep.getOperationCode(), businessUnitList,
-                    operationStep.getPlanNumber(), operationStep.getPlanRevision(), operationStep.getOpcodeRevision());
+            GOperation operation;
+            if(operationStep.getGOperationHistPk() != null) {
+                operation = operationDAO.getOperationByHist(operationStep.getGOperationHistPk());
+            } else {
+                operation = operationDAO.getOperationCodeForStep(operationStep.getOperationCode(), businessUnitList,
+                        operationStep.getPlanNumber(), operationStep.getPlanRevision(), operationStep.getOpcodeRevision());
+            }
             long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(),
                     operationStep.getStepOrder(), operationStep.getStepOrderSub(), businessUnit);
             List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnitList);
