@@ -13,6 +13,8 @@
         <button id="resetButton" onclick="reset()">Reset</button>
         <button id="saveButton" onclick="save()" style="visibility: hidden;">Save</button>
         <button id="restoreButton" onclick="restore()" style="visibility: hidden;">Restore</button>
+        <button id="autoScan" onclick="autoscan()">Auto Scan</button>
+        <button id="manualScan" onclick="manualScanToggle()">Manual Scan: Start</button>
     </div>
     <div>
         <canvas id="demoCanvas"></canvas>
@@ -78,19 +80,17 @@
         var fileName = "";
         var currentBalloon = -1;
         var detectionParams = {};
+        var originalParams = {};
         var recDiv = document.getElementById("recDiv");
         var autoScans = [];
         var combineMode = false;
         var bubblesToCombine = [];
         var greyScaleParam = 100;
         var whiteSpaceParam = 20;
+        var manualMode = false;  
+        var autoScanOngoing = false;      
 
         const listElement = document.getElementById("list");
-
-        // const onClickOutside = (event) => {
-        //     listElement.style.display = "none";
-        //     document.removeEventListener("click", onClickOutside);
-        // };
 
         listElement.addEventListener("contextmenu", (event) => {
             event.stopPropagation();
@@ -114,21 +114,15 @@
 
         closeButtons.forEach(button => {
             button.onclick = function() {
-                if (Object.keys(detectionParams).length > 0) {
-                    detectModal.style.display = "none";
-                    removeRectangle(detectionParams.rectangle);
-                    detectionParams = {};
-                } else {
-                    modal.style.display = "none";
-                    var modalText = document.getElementById("modalText");
-                    if(modalText) {
-                        if (modalText.value != balloons[currentBalloon].value) {
-                            balloons[currentBalloon].rectText.text = modalText.value;
-                            balloons[currentBalloon].value = modalText.value;
-                        }
+                modal.style.display = "none";
+                var modalText = document.getElementById("modalText");
+                if(modalText) {
+                    if (modalText.value != balloons[currentBalloon].value) {
+                        balloons[currentBalloon].rectText.text = modalText.value;
+                        balloons[currentBalloon].value = modalText.value;
                     }
-                    stage.update();
-                } 
+                }
+                stage.update();
             }
         });
 
@@ -154,35 +148,42 @@
                     if (listElement.style.display != "none") {
                         listElement.style.display = "none";
                     }
-                    x = event.stageX;
-                    y = event.stageY;
-                    rectangle = new createjs.Shape();
-                    stage.addChild(rectangle);
-                    rectangle.graphics.beginStroke("black").setStrokeStyle(2);
-                    rectangle.alpha = .05;
-                    rectangle.graphics.beginFill('#EBBB39');
-                    selectCommand = rectangle.graphics.
-                        drawRect(x-1, y-1, 0+1, 0+1).command;
-                    stage.addChild(rectangle);
-                    stage.update();
+                    
+                    if (manualMode) {
+                        x = event.stageX;
+                        y = event.stageY;
+                        rectangle = new createjs.Shape();
+                        stage.addChild(rectangle);
+                        rectangle.graphics.beginStroke("black").setStrokeStyle(2);
+                        rectangle.alpha = .05;
+                        rectangle.graphics.beginFill('#EBBB39');
+                        selectCommand = rectangle.graphics.
+                            drawRect(x-1, y-1, 0+1, 0+1).command;
+                        stage.addChild(rectangle);
+                        stage.update();
+                    }
                 });
 
                 bitmap.addEventListener('pressmove',function (event){
-                    //console.log(event);
-                    width = event.stageX - x;
-                    height = event.stageY - y;
-                    selectCommand.h = height;
-                    selectCommand.w  = width;
-                    stage.update();
+                    if (manualMode) {
+                        //console.log(event);
+                        width = event.stageX - x;
+                        height = event.stageY - y;
+                        selectCommand.h = height;
+                        selectCommand.w  = width;
+                        stage.update();
+                    }
                 });
 
                 bitmap.on('pressup',function(event){
-                    if (Math.abs(width) > 5 || Math.abs(height) > 5) {
-                        cropAndDetect(x, y, height, width, rectangle, selectCommand);
-                        width = 0;
-                        height = 0;
-                    } else {
-                        removeRectangle(rectangle);
+                    if (manualMode) {
+                        if (Math.abs(width) > 5 || Math.abs(height) > 5) {
+                            cropAndDetect(x, y, height, width, rectangle, selectCommand);
+                            width = 0;
+                            height = 0;
+                        } else {
+                            removeRectangle(rectangle);
+                        }
                     }
                 });
                 stage.update();
@@ -196,7 +197,7 @@
                     putSavedBalloons();
                 }
 
-                autoscan();
+                // autoscan();
             }
         }
 
@@ -278,6 +279,7 @@
             let rectText = prepareText(text, detectionParams.x + detectionParams.width/2, 
                                 detectionParams.y + detectionParams.height/2, '#000000', 'bottom');
             let newRectangle = new createjs.Shape();
+            removeRectangle(detectionParams.rectangle);
             newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
             newRectangle.alpha = .1;
             newRectangle.graphics.beginFill('#EBBB39');
@@ -287,7 +289,7 @@
             let container = new createjs.Container();
             container.addChild(newRectangle, rectText);
             stage.addChild(newRectangle);
-            createBalloon(text, detectionParams.x - 15, detectionParams.y - 15, detectionParams.width, newRectangle, rectText, detectionParams);
+            createBalloon(text, detectionParams.x - 15, detectionParams.y - 15, newRectangle, rectText);
         }
 
         function removeRectangle(rectangle) {
@@ -295,7 +297,7 @@
             stage.update();
         }
 
-        function createBalloon(textVal, bx, by, w, rectangle, rectText, detectionParams) {
+        function createBalloon(textVal, bx, by, rectangle, rectText) {
             var circle = new createjs.Shape();
             circle.graphics.beginStroke("black").beginFill("#E50000").drawCircle(0, 0, 15);
             circle.aplha = .2;
@@ -318,10 +320,12 @@
                 'text':     text,
                 'rectangle': rectangle,
                 'rectText': rectText,
-                'detectionParams': detectionParams
+                'detectionParams': detectionParams,
+                'originalParams': originalParams
                 });
             stage.addChild(container);
             stage.update();
+            detectionParams = {};
             let id = balloons.length - 1;
             circle.on("mousedown", function (evt) {
                 if(evt.nativeEvent.button == 0) {
@@ -363,7 +367,14 @@
                 currentBalloon = id;
             });
             if (autoScans.length > 0)  {
-                cropAndDetect();
+                if (!autoScanOngoing) {
+                    autoScans = [];
+                } else {
+                    cropAndDetect(); 
+                }
+            } else if (autoScanOngoing) {
+                autoScanOngoing = false;
+                document.getElementById("autoScan").innerText = "Auto Scan";
             }
         }
 
@@ -441,10 +452,10 @@
                     var viewport = page.getViewport({scale: scale});
 
                     // Prepare canvas using PDF page dimensions
-                    var canvas = document.getElementById('original');
-                    var context = canvas.getContext('2d');
-                    canvas.height = viewport.height;
-                    canvas.width = viewport.width;
+                    var original = document.getElementById('original');
+                    var context = original.getContext('2d');
+                    original.height = viewport.height;
+                    original.width = viewport.width;
 
                     // Render PDF page into canvas context
                     var renderContext = {
@@ -564,9 +575,16 @@
 
         // Load Road image 
         function autoscan() {
-            let originalCanvas = document.getElementById('original');
-            // imageRoad.load("test_images/1676806_REV_C.jpg", imageRoadLoaded); 
-            imageRoad.load(originalCanvas.toDataURL('image/png'), imageRoadLoaded); 
+            if (autoScanOngoing) {
+                autoScanOngoing = false;
+                document.getElementById("autoScan").innerText = "Auto Scan";
+            } else {
+                autoScanOngoing = true;
+                document.getElementById("autoScan").innerText = "Stop Scan";
+                let originalCanvas = document.getElementById('original');
+                // imageRoad.load("test_images/1676806_REV_C.jpg", imageRoadLoaded); 
+                imageRoad.load(originalCanvas.toDataURL('image/png'), imageRoadLoaded); 
+            }
         }
 
         // Find Text regions in the road image 
@@ -708,6 +726,18 @@
                 }
             }
             return text;
+        }
+
+        function manualScanToggle() {
+            if (manualMode) {
+                manualMode = false;
+                document.getElementById("manualScan").innerText = "Manual Scan: Start";
+                // instance.resume(); 
+            } else {
+                manualMode = true;
+                document.getElementById("manualScan").innerText = "Manual Scan: End";
+                // instance.pause(); 
+            }
         }
 
       </script>
