@@ -6,7 +6,9 @@
  */
 package com.tiptech.api.tcminventory;
 
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.ShopFloorService;
@@ -18,6 +20,10 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.time.format.DateTimeFormatter;
+import java.time.LocalDateTime;
+
+import java.util.Date;
 
 /**
  *
@@ -40,7 +46,7 @@ public class TcmInventoryController {
 
     @Autowired
     private TemperatureControlledMaterialService temperatureControlledMaterialService;
-    
+
     @RequestMapping(value = "/api/tcm/createInventoryRecord", method = RequestMethod.PUT)
     public @ResponseBody TCMInventorySaveOrUpdateResponseDTO createInventoryRecord(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
         TCMInventorySaveOrUpdateResponseDTO response = null;
@@ -92,30 +98,17 @@ public class TcmInventoryController {
         return response;
     }
 
-    @RequestMapping(value = "/api/tcm/transactMaterial", method = RequestMethod.PUT)
-    public BaseDTO transactMaterial(@RequestBody TransactMaterialRequestDTO req) {
-         BaseDTO response = new BaseDTO();
-         TCMInventorySaveOrUpdateRequestDTO inventorySaveUpdate = req.getInventorySaveUpdate();
-         UpdateLotTransactionRecordRequestDTO updateLotTransaction = req.getUpdateLotTransaction();
-         TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevel = req.getUpdateLowerLevel();
-         OutboundRecordCreationNonTcmReqDTO outboundRecord = req.getOutboundRecord();
-         UpdateGWorkOrdersPickListRequestDTO updateGWorkOrdersPickList = req.getUpdateGWorkOrdersPickList();
+    @RequestMapping(value = "/api/tcm/transactOrReturnMaterial", method = RequestMethod.PUT)
+    public BaseDTO transactOrReturnMaterial(@RequestBody TransactOrReturnMaterialRequestDTO req) {
+        BaseDTO response = new BaseDTO();
         try {
-            if(inventorySaveUpdate != null && inventorySaveUpdate.validate()  && updateLotTransaction != null && updateLotTransaction.validate() && updateGWorkOrdersPickList != null && updateGWorkOrdersPickList.validate() && updateLowerLevel != null && updateLowerLevel.validate() && outboundRecord != null && outboundRecord.validate()) {
-                tcmInventoryMasterService.saveOrUpdateInventory(inventorySaveUpdate, true);
-                shopFloorService.updateLotTransactionRecord(updateLotTransaction);
-                shopFloorService.createOrUpdateGWorkOrdersPickList(updateGWorkOrdersPickList);
-                traceableConfigurationListService.updateLowerLevel(updateLowerLevel);
-                shopFloorService.outboundRecordCreationNonTcm(outboundRecord);
-                response.setMessage("Success");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
+            response = traceableConfigurationListService.transactOrReturnMaterial(req);
+
         } catch (Throwable e) {
-            if (!(e instanceof TIPException)) {
-                logger.error(e.getMessage(), e);
-            }
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        System.out.println(req);
         return response;
     }
 

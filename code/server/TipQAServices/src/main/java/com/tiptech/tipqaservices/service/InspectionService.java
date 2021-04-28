@@ -1011,8 +1011,10 @@ public class InspectionService {
         }
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( reqRec.getBusinessUnit() );
         GWorkOrders gWorkOrders = null;
-        if(!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNull(req.isIsFromSfe()) && (req.isIsFromSfe() == true)){
+        if(!isNullorEmpty(req.getIpRec().getWorkOrder())) {
             gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), reqRec.getBusinessUnit() );
+        }
+        if(gWorkOrders != null && !isNull(req.isIsFromSfe()) && (req.isIsFromSfe() == true)){
             List<WorkOrderOperationStepDTO> opStepList = workOrderDAO.getWorkOrderOperationsList( reqRec.getWorkOrder(), gWorkOrders.getRouteRev(), buList );
 
             WorkOrderOperationStepDTO selectedWorkOrderOperationStep = opStepList.stream()
@@ -1037,6 +1039,10 @@ public class InspectionService {
                 response.setMessage( "PREVIOUS_STEPS_MUST_COMPLETE" );
                 return response;
             }
+        }
+
+        if(gWorkOrders != null && reqRec != null && (reqRec.getLotQty() == null || BigDecimal.ZERO.equals(reqRec.getLotQty()))) {
+            reqRec.setLotQty(gWorkOrders.getOrderQty());
         }
 
         IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );

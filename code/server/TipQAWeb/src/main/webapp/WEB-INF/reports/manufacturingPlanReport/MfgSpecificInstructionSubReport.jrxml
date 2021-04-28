@@ -32,10 +32,10 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="38">
+		<band height="40">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="38" uuid="e0934ace-1eba-429f-ab04-aaae49511d5f">
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="40" uuid="e0934ace-1eba-429f-ab04-aaae49511d5f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -127,7 +127,7 @@
 				</textField>
 			</frame>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="15" width="748" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="11c2910b-797d-467b-9df2-a3f38a335b13">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="18" width="748" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="11c2910b-797d-467b-9df2-a3f38a335b13">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>

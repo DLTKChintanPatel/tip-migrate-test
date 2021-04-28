@@ -139,6 +139,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
+import com.tiptech.tipqaservices.dto.TransactOrReturnMaterialRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDrillDownOperationsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
@@ -323,6 +324,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private SnSetupDAO snSetupDAO;
+
+    @Autowired
+    private TCMInventoryMasterService tcmInventoryMasterService;
 
     @Autowired
     private WorkOrderService workOrderService;
@@ -4447,4 +4451,19 @@ public class TraceableConfigurationListService {
         response.setTcDetailListForUpperLevel(tcDetailListForUpperLevel);
         return response;
     }
+
+    public BaseDTO transactOrReturnMaterial(TransactOrReturnMaterialRequestDTO requestDTO) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        Date CurrentDate = dateUtils.getCurrentDBDate();
+        try {
+            tcmInventoryMasterService.createAndGetInventoryItem(requestDTO.getUpperLevelWorkOrder(),requestDTO.getLowerLevelPartNumber(), requestDTO.getUpperLevelLotCode(), requestDTO.getBusinessUnit(),CurrentDate);
+            response.setMessage("Success");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        catch(Exception e){
+            logger.error("Email sending failed due to " + e.getCause().getMessage());
+        }
+        return response;
+    }
+
 }

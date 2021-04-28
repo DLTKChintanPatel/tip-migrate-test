@@ -10338,3 +10338,4 @@ A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_
 PRIMARY_KEY_PK = Primary Key (pk)
 CONFIG_HAS_BEEN_UPDATED_WARN = Configuration has been updated by another user. Please close and re-open to obtain the latest revision.
 INCLUDE_WO_TRAVELER_IN_GENEALOGY = Include Work Order Traveler Reports when generating the Genealogy Package
+USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE = The User ID entered is not allowed to perform Supervisor Override
