@@ -1,4 +1,4 @@
-// LINT_TAG CB746EB09157444070DF00E6A2B3BA3F3948923F7DF23D5796403C0689D9B267
+// LINT_TAG A284041D6BA5D585B8005E40810A8E24BFE7706F0C87B8535285F17EA3238E0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1283,7 +1283,9 @@ public class ShopFloorService {
         req.setWorkOrder(reqWorkOrder); // returning the original reference
 
         GOperation operationCode = null;
-        if(req.getOpcodeRevision()!=null) {
+        if(req.getGOperationHistPk() != null && req.getGOperationHistPk() != 0) {
+            operationCode = operationDAO.getOperationByHist(req.getGOperationHistPk());
+        } else if(req.getOpcodeRevision()!=null) {
             // TODO: should get from operationHistPk of step
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }
@@ -4148,7 +4150,9 @@ public class ShopFloorService {
 
         GOperation operationCode = null;
 
-        if(req.getOpcodeRevision() != null) {
+       if (req.getGOperationHistPk() != null && req.getGOperationHistPk() != 0) {
+           operationCode = operationDAO.getOperationByHist(req.getGOperationHistPk());
+       } else if (req.getOpcodeRevision() != null) {
             // should fetch for operaitonHistPk of step
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }

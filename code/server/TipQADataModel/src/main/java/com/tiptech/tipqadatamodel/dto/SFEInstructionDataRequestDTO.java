@@ -1,4 +1,4 @@
-// LINT_TAG FFC567F507EB14CDB3D0A7AACBC43A9A21B282F0A69978DFDA460BE5FB6632CD
+// LINT_TAG 5436265D8A8A73883340B7EE5F2CF197223A171D3A16C497198DBA056B6EE227
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long opcodeRevision;
     private Long changeEventNumber;
     private boolean checkChangeEventNumber;
+    private Long GOperationHistPk;
 
     public SFEInstructionDataRequestDTO() {
         super();
@@ -240,5 +241,13 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
 
     public void setCheckChangeEventNumber(boolean checkChangeEventNumber) {
         this.checkChangeEventNumber = checkChangeEventNumber;
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 }

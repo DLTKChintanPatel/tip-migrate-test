@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2021-04-12T14:31:59 -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.3310000000000004"/>
@@ -123,15 +122,17 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="21" width="572" height="17" isRemoveLineWhenBlank="true" uuid="b15efa3f-82b4-4002-aabb-c3d09af232e3">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="21" width="554" height="24" isRemoveLineWhenBlank="true" uuid="b15efa3f-82b4-4002-aabb-c3d09af232e3">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($P{addPageHeader}))]]></printWhenExpression>
 				</reportElement>
-				<textElement textAlignment="Center" markup="html"/>
+				<textElement textAlignment="Center" markup="html">
+					<font size="10"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{pageHeaderText}]]></textFieldExpression>
 			</textField>
 			<frame>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="38" width="554" height="54" backcolor="#A1A1A1" uuid="b47d4b4f-feb4-454e-a2b0-06f0bebe3541">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="45" width="554" height="54" backcolor="#A1A1A1" uuid="b47d4b4f-feb4-454e-a2b0-06f0bebe3541">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} != 1)]]></printWhenExpression>
 				</reportElement>
 				<box>
@@ -1284,7 +1285,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Inspector Remarks"]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToBandHeight" x="20" y="30" width="494" height="18" uuid="5c6fc3b1-53b3-4699-9a54-7c566e296aa8"/>
 				<box padding="4">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1307,12 +1308,14 @@
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="55" splitType="Stretch">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" mode="Opaque" x="138" y="14" width="300" height="17" isRemoveLineWhenBlank="true" uuid="7a5009ad-85c1-4230-8710-ff1ee5d978eb">
+		<band height="56" splitType="Stretch">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" mode="Opaque" x="138" y="14" width="300" height="36" isRemoveLineWhenBlank="true" uuid="7a5009ad-85c1-4230-8710-ff1ee5d978eb">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($P{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
-				<textElement textAlignment="Center" markup="html"/>
+				<textElement textAlignment="Center" markup="html">
+					<font size="10"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{pageFooterText}]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -1356,7 +1359,7 @@
 				</textElement>
 				<text><![CDATA[Query]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField textAdjust="StretchHeight">
 				<reportElement stretchType="RelativeToBandHeight" x="18" y="47" width="517" height="20" isPrintWhenDetailOverflows="true" uuid="cc79d464-9e47-48c2-b434-c3b37db43f2c"/>
 				<textElement textAlignment="Center">
 					<font size="10"/>
