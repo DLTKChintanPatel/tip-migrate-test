@@ -8535,7 +8535,7 @@ public class ReceivingInspectionService {
         tdto.setRisn(riRecord.getRisn());
         tdto.setBusinessUnit(riRecord.getBusinessUnit());
         tdto.setTransactList(tlist);
-        RITransactListResponseDTO res = saveRiTransactList(session, tdto);
+        RITransactListResponseDTO res = saveRiTransactList(session, tdto, isFromInterface);
         if (StringUtils.isNotEmpty(res.getMessage()) && "T".equals(autoProcessSkipTraceable)) {
             //response.setMessage(res.getMessage());
             String message = null;
