@@ -1,4 +1,4 @@
-// LINT_TAG 62DCE364F712E6568DFE38D07581E6FB69721EB8EF1AD0A711E9C9C00215A3B6
+// LINT_TAG E7B48D3F56C561C49827D740A9B3BA8C4827A98CD2DC604D889D022A93BFA75C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ public class SupervisorAuthenticateRequestDTO {
     private String password;
     private String businessUnit;
     private String approvalGroup;
+    private boolean validateSuperviseOverride;
 
     public String getLoginId() {
         return loginId;
@@ -46,5 +47,13 @@ public class SupervisorAuthenticateRequestDTO {
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    public boolean getValidateSuperviseOverride() {
+        return validateSuperviseOverride;
+    }
+
+    public void setValidateSuperviseOverride(boolean validateSuperviseOverride) {
+        this.validateSuperviseOverride = validateSuperviseOverride;
     }
 }
