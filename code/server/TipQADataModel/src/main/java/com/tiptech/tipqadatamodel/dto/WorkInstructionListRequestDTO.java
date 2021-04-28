@@ -1,4 +1,4 @@
-// LINT_TAG 615AF8B8B0268AE478E02C89AE691A09FB67F8EC63D50C9DD2CE1857599C2E66
+// LINT_TAG E2AAE18938BB6220AA73EE79B68F1045302CF3A9DD4D723D6E9A9242540601D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
     private Long planRevision;
     private Long opcodeRevision;
     private boolean manageByRoute = false;
+    private Long GOperationHistPk;
 
     public WorkInstructionListRequestDTO() {}
 
@@ -145,5 +146,13 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
 
     public void setOpcodeRevision(Long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
+    }
+
+    public Long getGOperationHistPk() {
+        return GOperationHistPk;
+    }
+
+    public void setGOperationHistPk(Long GOperationHistPk) {
+        this.GOperationHistPk = GOperationHistPk;
     }
 }

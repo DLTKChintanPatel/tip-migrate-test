@@ -1,4 +1,4 @@
-// LINT_TAG A4505E180070589907C103194781FE386908F8228EBF9B252F96AB4DD9A591AF
+// LINT_TAG AFE67DB8EA1688C797ECA9D8294C6D52ADF9E12CCCEDE066CB10BF5ABF31CE85
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -87,37 +87,6 @@ public class OperationDAO extends BaseDAO {
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
         return gOp;
-    }
-
-    public GOperation getOrigOperationByHist(Long GOperationHistPk) {
-        Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GOperationHistPk", GOperationHistPk));
-        GOperationHist gOpHist = querySingle(session, GOperationHist.class, conditions);
-        if (!isNull(gOpHist)) {
-            conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", gOpHist.getGOperationPk()));
-            conditions.add(new QueryCondition(ConditionType.EQ, "revision", gOpHist.getRevision()));
-            GOperationExt gOpExt = querySingle(session, GOperationExt.class, conditions);
-            List<String> businessUnitList = new ArrayList<String>();
-            businessUnitList.add(gOpHist.getBusinessUnit());
-            GOperation gOp;
-            if (!isNull(gOpExt)) {
-                if("T".equals(gOpExt.getCommonOperation())) {
-                    gOp = this.getOperation(gOpHist.getOperationCode(), 0L, 0L, businessUnitList);
-                } else {
-                    gOp =this.getOperation(gOpHist.getOperationCode(), gOpHist.getPlanNumber(), gOpHist.getPlanRevision(), businessUnitList);
-                }
-            } else {
-                gOp = this.getOperation(gOpHist.getOperationCode(), gOpHist.getPlanNumber(), gOpHist.getPlanRevision(), businessUnitList);
-            }
-            if (!isNull(gOp) && isNull(gOpExt)) {
-                copyProperties(gOpExt, gOp, new String[]{"GOperationPk"});
-            }
-            return gOp;
-        } else {
-            return null;
-        }
     }
 
     public GOperation getOperationByHist(Long GOperationHistPk) {
@@ -1262,7 +1231,7 @@ public class OperationDAO extends BaseDAO {
                 gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
                 gOperationByPlanCheck.setWhoModified(whoModified);
                 gOperationByPlanCheck.setDateModified(dateUtils.getCurrentDBDate());
-                gOperationByPlanCheck.setGOperationHistPk(0L); // we do not know the histPk, as we are updating
+                gOperationByPlanCheck.setGOperationHistPk(null); // we do not know the histPk, as we are updating
             }
             return gOperationByPlanCheck;
         }
@@ -1289,7 +1258,7 @@ public class OperationDAO extends BaseDAO {
             newOperation.setWhoModified(whoModified);
             newOperation.setDateModified(dateUtils.getCurrentDBDate());
             newOperation.setGOperationPk(0);
-            newOperation.setGOperationHistPk(0L); // we do not know the histPk, as we are creating
+            newOperation.setGOperationHistPk(null); // we do not know the histPk, as we are creating
             newOperation.setRStatus("A");
             if(captureList == null) {
                 captureList = new ArrayList<>();
@@ -1558,7 +1527,6 @@ public class OperationDAO extends BaseDAO {
     }
 
     public String getGOperationSelectFields(String nameSpace){
-        StringBuilder sb = new StringBuilder();
         List<String> columnNames = new ArrayList<>(Arrays.asList("OPERATION_CODE", "OPERATION_DESC", "PASS_FAIL",
                 "WARN_OF_OPEN_NC", "ALLOW_PRO_W_OPENNC", "ALLOW_MODS_BY_USR", "OPERATION_OFFSET", "OPERATION_ORDER",
                 "R_STATUS", "DEFECT_POPUP_SN", "APPLIES_TO_IP", "APPLIES_TO_ROUTING", "APPLIES_TO_NC", "APPLIES_TO_SPC",

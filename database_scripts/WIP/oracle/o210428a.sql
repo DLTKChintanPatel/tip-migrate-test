@@ -6,6 +6,7 @@
    versions: 10.0.0.16
       issue: TWJ-4675
        desc: reset the GOperationHistPk column for G_ROUTE_OPERATION_STEPS and G_WORK_ORDER_OPERATION_STEPS
+            Also fixing operation and operation Hist table when revision does not match or zero
 */
 
 set serveroutput on;
@@ -19,7 +20,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 --   PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
-  filename := 'o210427a';
+  filename := 'o210428a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -32,7 +33,51 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+      UPDATE G_OPERATION SET REVISION = 1 WHERE REVISION = 0;
 
+      COMMIT;
+
+      -- Case (No such data in our database though): In operation table there exists a corrupted operationHist Record which has revision greated than the real operatin record,
+      -- as a result updating current record will one day throw constraint violation.
+
+      UPDATE OPERATION_TABLE
+      SET OPERATION_TABLE.REVISION = MAX_HIST_TABLE.REVISION + 1
+      FROM G_OPERATION OPERATION_TABLE
+        LEFT JOIN G_OPERATION_HIST OPERATION_HIST
+        ON OPERATION_TABLE.OPERATION_CODE = OPERATION_HIST.OPERATION_CODE
+          AND OPERATION_TABLE.BUSINESS_UNIT = OPERATION_HIST.BUSINESS_UNIT
+          AND OPERATION_TABLE.PLAN_NUMBER = OPERATION_HIST.PLAN_NUMBER
+          AND OPERATION_TABLE.PLAN_REVISION = OPERATION_HIST.PLAN_REVISION
+          AND OPERATION_TABLE.REVISION = OPERATION_HIST.REVISION
+        INNER JOIN (
+          SELECT MAX(REVISION) REVISION, OPERATION_CODE, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION
+          FROM G_OPERATION_HIST
+          GROUP BY OPERATION_CODE, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION
+        ) MAX_HIST_TABLE
+        ON OPERATION_TABLE.OPERATION_CODE = MAX_HIST_TABLE.OPERATION_CODE
+          AND OPERATION_TABLE.BUSINESS_UNIT = MAX_HIST_TABLE.BUSINESS_UNIT
+          AND OPERATION_TABLE.PLAN_NUMBER = MAX_HIST_TABLE.PLAN_NUMBER
+          AND OPERATION_TABLE.PLAN_REVISION = MAX_HIST_TABLE.PLAN_REVISION
+      WHERE OPERATION_HIST.G_OPERATION_HIST_PK IS NULL
+        AND OPERATION_TABLE.REVISION < MAX_HIST_TABLE.REVISION;
+
+      COMMIT;
+
+      -- Create Hist record for operation records which donot have any hist record for its' latest revision
+
+      INSERT INTO G_OPERATION_HIST
+      SELECT OPERATION_TABLE.*
+      FROM G_OPERATION OPERATION_TABLE
+        LEFT JOIN G_OPERATION_HIST OPERATION_HIST
+        ON OPERATION_TABLE.OPERATION_CODE = OPERATION_HIST.OPERATION_CODE
+          AND OPERATION_TABLE.BUSINESS_UNIT = OPERATION_HIST.BUSINESS_UNIT
+          AND OPERATION_TABLE.PLAN_NUMBER = OPERATION_HIST.PLAN_NUMBER
+          AND OPERATION_TABLE.PLAN_REVISION = OPERATION_HIST.PLAN_REVISION
+          AND OPERATION_TABLE.REVISION = OPERATION_HIST.REVISION
+      WHERE OPERATION_HIST.G_OPERATION_HIST_PK IS NULL;
+
+      COMMIT;
+      
       UPDATE G_ROUTE_OPERATION_STEPS SET G_OPERATION_HIST_PK = NULL;
 
       COMMIT;
@@ -128,6 +173,89 @@ BEGIN
          AND G_OPERATION_HIST.PLAN_REVISION = 0
          AND G_OPERATION_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT
          AND ROWNUM = 1);
+
+      COMMIT;
+
+      -- If still Route/work order Operation steps' histPk is null then either the operation does not exist in the database (no fix required)
+      -- or the OPCODE_REVISION might be wrong, so fixing the OPCODE_REVISION and populating operationHistPk
+
+      UPDATE SA
+      SET SA.OPCODE_REVISION = opHist.REVISION, SA.G_OPERATION_HIST_PK = opHist.G_OPERATION_HIST_PK
+      FROM G_ROUTE_OPERATION_STEPS SA
+        INNER JOIN G_OPERATION op
+        ON op.OPERATION_CODE = SA.OPERATION_CODE
+          AND op.BUSINESS_UNIT = SA.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = SA.PLAN_NUMBER
+          AND op.PLAN_REVISION = SA.PLAN_REVISION
+        INNER JOIN G_OPERATION_HIST opHist
+        ON op.OPERATION_CODE = opHist.OPERATION_CODE
+          AND op.BUSINESS_UNIT = opHist.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = opHist.PLAN_NUMBER
+          AND op.PLAN_REVISION = opHist.PLAN_REVISION
+          AND op.REVISION  = opHist.REVISION
+      WHERE
+        SA.G_OPERATION_HIST_PK IS NULL
+        AND opHist.G_OPERATION_HIST_PK IS NOT NULL;
+      
+      COMMIT;
+
+      UPDATE SA
+      SET SA.OPCODE_REVISION = opHist.REVISION, SA.G_OPERATION_HIST_PK = opHist.G_OPERATION_HIST_PK
+      FROM G_ROUTE_OPERATION_STEPS SA
+        INNER JOIN G_OPERATION op
+        ON op.OPERATION_CODE = SA.OPERATION_CODE
+          AND op.BUSINESS_UNIT = SA.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = 0
+          AND op.PLAN_REVISION = 0
+        INNER JOIN G_OPERATION_HIST opHist
+        ON op.OPERATION_CODE = opHist.OPERATION_CODE
+          AND op.BUSINESS_UNIT = opHist.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = opHist.PLAN_NUMBER
+          AND op.PLAN_REVISION = opHist.PLAN_REVISION
+          AND op.REVISION  = opHist.REVISION
+      WHERE
+        SA.G_OPERATION_HIST_PK IS NULL
+        AND opHist.G_OPERATION_HIST_PK IS NOT NULL;
+      
+      COMMIT;
+
+      UPDATE SA
+      SET SA.OPCODE_REVISION = opHist.REVISION, SA.G_OPERATION_HIST_PK = opHist.G_OPERATION_HIST_PK
+      FROM G_WORK_ORDER_OPERATION_STEPS SA
+        INNER JOIN G_OPERATION op
+        ON op.OPERATION_CODE = SA.OPERATION_CODE
+          AND op.BUSINESS_UNIT = SA.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = SA.PLAN_NUMBER
+          AND op.PLAN_REVISION = SA.PLAN_REVISION
+        INNER JOIN G_OPERATION_HIST opHist
+        ON op.OPERATION_CODE = opHist.OPERATION_CODE
+          AND op.BUSINESS_UNIT = opHist.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = opHist.PLAN_NUMBER
+          AND op.PLAN_REVISION = opHist.PLAN_REVISION
+          AND op.REVISION  = opHist.REVISION
+      WHERE
+        SA.G_OPERATION_HIST_PK IS NULL
+        AND opHist.G_OPERATION_HIST_PK IS NOT NULL;
+      
+      COMMIT;
+
+      UPDATE SA
+      SET SA.OPCODE_REVISION = opHist.REVISION, SA.G_OPERATION_HIST_PK = opHist.G_OPERATION_HIST_PK
+      FROM G_WORK_ORDER_OPERATION_STEPS SA
+        INNER JOIN G_OPERATION op
+        ON op.OPERATION_CODE = SA.OPERATION_CODE
+          AND op.BUSINESS_UNIT = SA.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = 0
+          AND op.PLAN_REVISION = 0
+        INNER JOIN G_OPERATION_HIST opHist
+        ON op.OPERATION_CODE = opHist.OPERATION_CODE
+          AND op.BUSINESS_UNIT = opHist.BUSINESS_UNIT
+          AND op.PLAN_NUMBER = opHist.PLAN_NUMBER
+          AND op.PLAN_REVISION = opHist.PLAN_REVISION
+          AND op.REVISION  = opHist.REVISION
+      WHERE
+        SA.G_OPERATION_HIST_PK IS NULL
+        AND opHist.G_OPERATION_HIST_PK IS NOT NULL;
 
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
