@@ -1863,7 +1863,7 @@ public class OperationDAO extends BaseDAO {
             opCode.setReworkStep((String) queryResult[36]);
             opCode.setUseForFaiProcessing((String) queryResult[37]);
             opCode.setPlanNumber(( queryResult[38] != null ) ? ( (BigDecimal) queryResult[38] ).longValue() : null);
-            opCode.setRevision(( queryResult[39] != null ) ? ( (BigDecimal) queryResult[39] ).longValue() : null);
+            opCode.setPlanRevision(( queryResult[39] != null ) ? ( (BigDecimal) queryResult[39] ).longValue() : null);
 
             //G_OPERATION_HIST fields
             opCode.setGOperationHistPk(( queryResult[40] != null ) ? ( (BigDecimal) queryResult[40] ).longValue() : null);
