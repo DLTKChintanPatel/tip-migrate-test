@@ -4,6 +4,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script>
     <script src="tesseract.min.js"></script>
     <script src="https://www.marvinj.org/releases/marvinj-1.0.js"></script>
+    <script src='https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js'></script>
   </head>
   <link rel="stylesheet" href="style.css">
   <body>
@@ -15,13 +16,19 @@
         <button id="restoreButton" onclick="restore()" style="visibility: hidden;">Restore</button>
         <button id="autoScan" onclick="autoscan()">Auto Scan</button>
         <button id="manualScan" onclick="manualScanToggle()">Manual Scan: Start</button>
+        <!-- <button id="panZoom" onclick="zoomPanToggle()">Stop Zoom/Pan Mode</button> -->
     </div>
-    <div>
-        <canvas id="demoCanvas"></canvas>
+    <!-- <div class="zoom"> -->
+    <div class="fixed-footer-button" style="visibility: hidden;">
+        <canvas id="cornerPan" height="180px" width="280px"></canvas>
+    </div>
+    <!-- <div style="max-height:90vh;max-width:100vw;overflow: scroll;"> -->
+    <div style="overflow: hidden;">
+        <canvas class="pan" id="demoCanvas"  style="overflow: hidden;"></canvas>
         <ul class="list" id="list">
             <li id="mergeLabel" onclick="changeCombineMode()">Merge</li>
             <li onclick="removeBaloon()">Delete</li>
-          </ul>
+        </ul>
     </div>
     <br>
     <div>
@@ -63,10 +70,47 @@
     
     
     <script>   
+        // const zoomElement = document.querySelector(".zoom");
+        // let zoom = 1;
+        // const ZOOM_SPEED = 0.1;
+
+        // document.addEventListener("wheel", function (e) {
+        //     if (e.deltaY > 0) {
+        //         zoomElement.style.transform = `scale(${(zoom -= ZOOM_SPEED)})`; 
+        //     } else {
+        //         zoomElement.style.transform = `scale(${(zoom += ZOOM_SPEED)})`;
+        //     }
+        // });
+        const zoomElement = document.querySelector(".pan");
+        var instance = panzoom(zoomElement, {
+            bounds: true,
+            boundsPadding: 0.1,
+            maxZoom: 1,
+            minZoom: 0.1,
+            initialX: 0,
+            initialY: 0,
+            initialZoom: 0.5,
+            zoomDoubleClickSpeed: 1,
+            zoomSpeed: 0.050,
+            beforeMouseDown: function(e) {
+                if (bubbleRightClicked) {
+                    bubbleRightClicked = false;
+                    listElement.style.display = "block";
+                    listElement.style.top = (e.layerY + 50) + "px";
+                    listElement.style.left = (e.layerX + 10) + "px";
+                }
+                let ignore = manualMode || combineMode || bubbleClicked;
+                bubbleClicked = false;
+                return ignore;
+                // return true;
+            }
+        });
 
         var update = true;
         var stage;
         var canvas = document.getElementById("demoCanvas");
+        // canvas.height = 800;
+        // canvas.width = 1300;
         var scale = 2.5;
         var font = '17px "verisurfgdt"';
         var imgHeight;
@@ -88,17 +132,28 @@
         var greyScaleParam = 100;
         var whiteSpaceParam = 20;
         var manualMode = false;  
-        var autoScanOngoing = false;      
+        var autoScanOngoing = false;    
+        var startX = 0;
+        var startY = 0;
+        var zoomScale = 1;    
+        var bubbleRightClicked = false;
+        var bubbleClicked = false;
+        var transform = {};
 
         const listElement = document.getElementById("list");
+
+        // const onClickOutside = (event) => {
+        //     listElement.style.display = "none";
+        //     document.removeEventListener("click", onClickOutside);
+        // };
 
         listElement.addEventListener("contextmenu", (event) => {
             event.stopPropagation();
             event.preventDefault()
         });
 
-        listElement.addEventListener("mouseup", (event) => {
-            event.stopPropagation();
+        listElement.addEventListener("mousedown", (event) => {
+            bubbleClicked = true;
         });
 
         const worker = Tesseract.createWorker({
@@ -140,62 +195,66 @@
             diagram.onload = function(){
                 stage = new createjs.Stage("demoCanvas");
                 var bitmap = new createjs.Bitmap(originalCanvas);
+                // bitmap.sourceRect = new createjs.Rectangle( 0, 0, 1300, 800 );
                 stage.addChild(bitmap);
                 var selectBox, x, y, width, height, selectCommand;
                 var rectangle;
 
-                bitmap.on('mousedown',function(event){
-                    if (listElement.style.display != "none") {
-                        listElement.style.display = "none";
-                    }
-                    
-                    if (manualMode) {
+                const mousedownFunc = function(event){
+                    if(event.nativeEvent.button == 0) {
+                        if (listElement.style.display != "none") {
+                            listElement.style.display = "none";
+                        }
                         x = event.stageX;
                         y = event.stageY;
-                        rectangle = new createjs.Shape();
-                        stage.addChild(rectangle);
-                        rectangle.graphics.beginStroke("black").setStrokeStyle(2);
-                        rectangle.alpha = .05;
-                        rectangle.graphics.beginFill('#EBBB39');
-                        selectCommand = rectangle.graphics.
-                            drawRect(x-1, y-1, 0+1, 0+1).command;
-                        stage.addChild(rectangle);
-                        stage.update();
+                        if (manualMode) {
+                            rectangle = new createjs.Shape();
+                            stage.addChild(rectangle);
+                            rectangle.graphics.beginStroke("black").setStrokeStyle(2);
+                            rectangle.alpha = .05;
+                            rectangle.graphics.beginFill('#EBBB39');
+                            selectCommand = rectangle.graphics.
+                                drawRect(x-1, y-1, 0+1, 0+1).command;
+                            stage.addChild(rectangle);
+                            stage.update();
+                        } 
                     }
-                });
+                }
 
-                bitmap.addEventListener('pressmove',function (event){
+                bitmap.addEventListener('mousedown', mousedownFunc);
+
+                const pressMoveFunc = function (event){
+                    //console.log(event);
+                    width = event.stageX - x;
+                    height = event.stageY - y;
                     if (manualMode) {
-                        //console.log(event);
-                        width = event.stageX - x;
-                        height = event.stageY - y;
                         selectCommand.h = height;
                         selectCommand.w  = width;
                         stage.update();
                     }
-                });
+                }
 
-                bitmap.on('pressup',function(event){
+                bitmap.addEventListener('pressmove',pressMoveFunc);
+
+                stage.on('pressup',function(event){
                     if (manualMode) {
                         if (Math.abs(width) > 5 || Math.abs(height) > 5) {
                             cropAndDetect(x, y, height, width, rectangle, selectCommand);
-                            width = 0;
-                            height = 0;
                         } else {
                             removeRectangle(rectangle);
                         }
-                    }
+                    } 
+                    width = 0;
+                    height = 0;
                 });
                 stage.update();
 
                 var instruction = document.getElementById("instruction");
-                instruction.innerHTML = "Select area by dragging the mouse." 
-                                         + " If the area contains any text it will be recognized and a balloon will be created." 
-                                         + " Press left click on the balloon to show info, right click to remove."; 
+                instruction.innerHTML = ""; 
 
-                if (balloons.length > 0) {
-                    putSavedBalloons();
-                }
+                // if (balloons.length > 0) {
+                //     putSavedBalloons(0, 0, 1);
+                // }
 
                 // autoscan();
             }
@@ -228,6 +287,27 @@
                 "rectangle": rectangle,
                 "selectCommand": selectCommand
             }   
+            // if (autoScanOngoing) {
+            //     originalParams = detectionParams;
+            //     detectionParams = {
+            //         "x": (x - startX)*zoomScale,
+            //         "y": (y - startY)*zoomScale,
+            //         "height": height*zoomScale,
+            //         "width": width*zoomScale,
+            //         "rectangle": rectangle,
+            //         "selectCommand": selectCommand
+            //     } 
+            // } else {
+            //     originalParams = {
+            //         "x": (x + startX)/zoomScale,
+            //         "y": (y + startY)/zoomScale,
+            //         "height": height/zoomScale,
+            //         "width": width/zoomScale,
+            //         "rectangle": rectangle,
+            //         "selectCommand": selectCommand
+            //     }
+            // }
+            
             recDiv.style.display = "none";
             // detectModal.style.display = "block";
             detect();
@@ -320,14 +400,14 @@
                 'text':     text,
                 'rectangle': rectangle,
                 'rectText': rectText,
-                'detectionParams': detectionParams,
-                'originalParams': originalParams
+                'detectionParams': detectionParams
                 });
             stage.addChild(container);
             stage.update();
             detectionParams = {};
             let id = balloons.length - 1;
-            circle.on("mousedown", function (evt) {
+            container.on("mousedown", function (evt) {
+                bubbleClicked = true;
                 if(evt.nativeEvent.button == 0) {
                     if (combineMode) {
                         let index = bubblesToCombine.findIndex(rec => rec == id);
@@ -347,13 +427,17 @@
                     }
                 } else {
                     currentBalloon = id;
-                    event.stopPropagation();
+                    bubbleRightClicked = true;
+                    // event.stopPropagation();
                     // document.addEventListener("click", onClickOutside);
-                    const x = evt.rawX;
-                    const y = evt.rawY + 50;
-                    listElement.style.display = "block";
-                    listElement.style.top = y + "px";
-                    listElement.style.left = x + "px";
+                    // if (!instance.isPaused()) {
+                    //     transform = instance.getTransform();
+                    // }
+                    // const x = (evt.rawX + 20 - transform.x)*transform.scale;
+                    // const y = (evt.rawY + 80 - transform.y)*transform.scale;
+                    // listElement.style.top = y + "px";
+                    // listElement.style.left = x + "px";
+                    // listElement.style.display = "block";
                     // if (balloons.length > 0) {
                     //     removeBaloon(id);
                     // }
@@ -463,12 +547,15 @@
                     viewport: viewport
                     };
                     var renderTask = page.render(renderContext);
-                    
-                
 
                     renderTask.promise.then(function () {
                         console.log('Page rendered');
                         //preparing easel canvus when pdf render complete
+                    
+                        let panCanvas = document.getElementById('cornerPan');
+                        let panContext = panCanvas.getContext('2d');
+                        panContext.drawImage(original, 0, 0, original.width,    original.height,     
+                                                0, 0, panCanvas.width, panCanvas.height);
                         prepareEaselCanvas();
                     });
                 });
@@ -510,13 +597,22 @@
             }
         }
 
-        function putSavedBalloons() {
-            balloons.forEach(balloon => {
-                stage.addChild(balloon.rectangle);
-                stage.addChild(balloon.container);
-            });
-            stage.update();
-        }
+        // function putSavedBalloons(balloons, transX, transY, scaleFactor) {
+        //     for (let i = 0; i < balloons.length; i++) {
+        //         let balloon = balloons[i];
+        //         originalParams = balloon.originalParams;
+        //         detectionParams = {
+        //             "x": (balloon.originalParams.x - transX)*scaleFactor,
+        //             "y": (balloon.originalParams.y - transY)*scaleFactor,
+        //             "height": balloon.originalParams.height*scaleFactor,
+        //             "width": balloon.originalParams.width*scaleFactor,
+        //             "rectangle": null,
+        //             "selectCommand": null
+        //         } 
+        //         // removeBaloon(i);
+        //         postDetection(balloon.value);
+        //     }
+        // }
 
         function prepareText(textData, bx, by, color, baseline) {
             textHandler = function (text) {
@@ -532,7 +628,7 @@
             return text;
         }
     
-        function reset() {
+        function reset(onlyStage) {
             update = true;
             stage.clear();
             savedBlob = {};
@@ -540,18 +636,20 @@
             balloonCnt = 0;
             fileName = "";
             currentBalloon = -1;
-            let canvas = document.getElementById("demoCanvas");
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            canvas = document.getElementById("cropped");
-            const ctx2 = canvas.getContext('2d');
-            ctx2.clearRect(0, 0, canvas.width, canvas.height);
-            canvas = document.getElementById("original");
-            const ctx3 = canvas.getContext('2d');
-            ctx3.clearRect(0, 0, canvas.width, canvas.height);
-            document.getElementById("fileInput").value = "";
-            var instruction = document.getElementById("instruction");
-            instruction.innerHTML = "Choose a pdf file."; 
+            if (!onlyStage) {
+                let canvas = document.getElementById("demoCanvas");
+                const ctx1 = canvas.getContext('2d');
+                ctx1.clearRect(0, 0, canvas.width, canvas.height);
+                canvas = document.getElementById("cropped");
+                const ctx2 = canvas.getContext('2d');
+                ctx2.clearRect(0, 0, canvas.width, canvas.height);
+                canvas = document.getElementById("original");
+                const ctx3 = canvas.getContext('2d');
+                ctx3.clearRect(0, 0, canvas.width, canvas.height);
+                document.getElementById("fileInput").value = "";
+                var instruction = document.getElementById("instruction");
+                instruction.innerHTML = "Choose a pdf file."; 
+            }
         }
 
         function rotate(degrees) {
@@ -695,6 +793,14 @@
                 "rectangle": null,
                 "selectCommand": null
             }  
+            // originalParams = {
+            //     "x": (combinedX + startX)/zoomScale,
+            //     "y": (combinedY + startY)/zoomScale,
+            //     "height": combinedHeight/zoomScale,
+            //     "width": combinedWidth/zoomScale,
+            //     "rectangle": null,
+            //     "selectCommand": null
+            // } 
             bubblesToCombine = [];
             postDetection(combinedText)
         }
@@ -736,6 +842,19 @@
             } else {
                 manualMode = true;
                 document.getElementById("manualScan").innerText = "Manual Scan: End";
+                // instance.pause(); 
+            }
+        }
+
+        function zoomPanToggle() {
+            if (instance.isPaused()) {
+                instance.resume()
+                document.getElementById("panZoom").innerText = "Stop Zoom/Pan Mode";
+                // instance.resume(); 
+            } else {
+                transform = instance.getTransform();
+                instance.pause()
+                document.getElementById("panZoom").innerText = "Start Zoom/Pan Mode";
                 // instance.pause(); 
             }
         }

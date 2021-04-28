@@ -68,6 +68,15 @@ textarea {
     background-color: #333;
     color: #fff;
   }
+
+  .fixed-footer-button {
+    margin: 10px 0 20px 0;
+    position: fixed;
+    bottom: 3%;
+    right: 3%;
+    z-index: 100; 
+  }
+
 @font-face {
     font-family: 'verisurfgdt';
     src: url("./fonts/verisurf-webfont.woff2") format("woff2"), url("./fonts/verisurf-webfont.woff") format("woff");
