@@ -1,4 +1,4 @@
-// LINT_TAG F6A84A035FF23F6A897B5CDD9142458CA5132E8352F47CC46032AB9E3E9553A8
+// LINT_TAG 1F3F4CD32CE4DB0E83CB02AB8CFCB691217292F778F7A4E2971C9FD163A93D1E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1418,11 +1418,14 @@ class NcTaskPlanController extends NonconformanceController {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
-                if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn > 0 ) {
+                let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                if ((!super.getGoingToState().includes("app.nonconformance")
+                        || super.getGoingToState().includes("app.nonconformance.nclist"))
+                    && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                 }
@@ -1436,6 +1439,7 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                 doLogout = false;
                 break;
+            }
             case "tip:download":
                 if ( this.dispoTaskInsAttachSettings.viewingDoc || this.resultsAttachSettings.viewingDoc ) {
                     this.dispoTaskInsAttachSettings.viewingDoc = false;

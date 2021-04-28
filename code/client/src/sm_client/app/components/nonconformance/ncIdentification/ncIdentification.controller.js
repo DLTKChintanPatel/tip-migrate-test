@@ -1,4 +1,4 @@
-// LINT_TAG E8490DECFF12AFDC9ABB145FE8E7FD8F53267DFFFF59A52F8404D83C2607A0DE
+// LINT_TAG 7CFC76239D569DF4A9A5A14AD94995BFC48C194CB6030B744418349EA0565682
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5087,7 +5087,7 @@ class NcIdentificationController extends NonconformanceController {
         var doLogout = true;
         if (this.ncRecord) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange": {
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || this.dataService.childNcCreating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
@@ -5112,7 +5112,10 @@ class NcIdentificationController extends NonconformanceController {
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
-                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                    if ((!super.getGoingToState().includes("app.nonconformance")
+                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
@@ -5123,6 +5126,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
+                }
                 case "tip:download":
                     doLogout = false;
                     break;

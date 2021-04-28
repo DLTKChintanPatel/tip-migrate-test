@@ -1,4 +1,4 @@
-// LINT_TAG 3DC5F5388AD31D26DF7569BBE15B81AF495677A614654477FBFFA645CA81542D
+// LINT_TAG 25AEACCCE1151BD267C4991B791C29EC7304552117CB6537F70D20A9EEE9870F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1355,7 +1355,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         var doLogout = true;
         if ( this.ncRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange": {
                     if (event) {
                         //warn user if data is not saved
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
@@ -1370,7 +1370,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
-                    if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                    if ((!super.getGoingToState().includes("app.nonconformance")
+                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
@@ -1383,6 +1386,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
+                }
                 case "tip:download":
                     if ( this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc ) {
                         this.causeAttachSettings.viewingDoc = false;

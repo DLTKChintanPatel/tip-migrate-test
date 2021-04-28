@@ -1,4 +1,4 @@
-// LINT_TAG 41DDDD45F19A6206F403047C96DD4A0249E25FCDA6761B09A5BEE0C9FC17999C
+// LINT_TAG 56C9CE0857957ECD9DCF930908E61F6423C4219DF422FB71D7A497554498514D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4965,7 +4965,10 @@ class ncDispositionController extends NonconformanceController {
                         this.saveAndUnlock(false);
                     } else {
                         // this.saveData(false, false);
-                        if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
+                        let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                        if ((!super.getGoingToState().includes("app.nonconformance")
+                                || super.getGoingToState().includes("app.nonconformance.nclist"))
+                            && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
                             this.domain.previousState = null;

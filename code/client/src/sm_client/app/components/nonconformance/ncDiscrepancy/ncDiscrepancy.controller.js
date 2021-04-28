@@ -1,4 +1,4 @@
-// LINT_TAG A64003C4782BFF18FEA2EBCFBFF8611C3C01F5307A608A17D77E2ABFDA82AABC
+// LINT_TAG 289499B9E7DFECF62ABFAD8759C0C34AD4482192DD69BCDE209B637F2942EE1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3460,7 +3460,7 @@ class ncDiscrepancyController extends NonconformanceController {
         var doLogout = true;
         if ( this.ncRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange": {
                     if (event) {
                         //warn user if data is not saved
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
@@ -3475,7 +3475,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
-                    if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                    if ((!super.getGoingToState().includes("app.nonconformance")
+                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
@@ -3488,6 +3491,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
+                }
                 case "tip:download":
                     if ( this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc || this.investigationAttachSettings.viewingDoc ) {
                         this.discrepancyAttachSettings.viewingDoc = false;

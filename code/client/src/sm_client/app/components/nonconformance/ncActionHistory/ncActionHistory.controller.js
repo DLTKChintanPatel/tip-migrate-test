@@ -1,4 +1,4 @@
-// LINT_TAG C887C2A25017A5CCE0D348FD5664B40F4DCD2ADF884A8535ED0815D765E3648F
+// LINT_TAG 5D5FBE4DE25838B8DA646453A5D42880F2D59434E21D86E839EC5C645824165
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -237,17 +237,21 @@ class NcActionHistoryController extends NonconformanceController {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
-                if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.ncsn ) {
+                let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                if ((!super.getGoingToState().includes("app.nonconformance" )
+                        || super.getGoingToState().includes("app.nonconformance.nclist"))
+                    && this.domain.selectedListRow && this.domain.selectedListRow.ncsn && !isFromSfeIp) {
                     super.unlockNc(this.domain.selectedListRow.ncsn, true);
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                 }
                 doLogout = false;
                 break;
+            }
             case "unloadHandler":
                 super.cleanup("unloadHandler");
                 break;

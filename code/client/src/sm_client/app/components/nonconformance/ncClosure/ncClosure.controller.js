@@ -1,4 +1,4 @@
-// LINT_TAG F505416CF2CC1D8A247384FA8B84AFFC511699078B92C9000058FAA9BF6A952E
+// LINT_TAG D78DCE6EF0F5F901F04ABE2D6B8D96A8D0DCC509E67F90D9866972871165A657
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -824,7 +824,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     clickLast () {
-        if(this.ncData && this.ncData.nclinesCls) {
+        if (this.ncData && this.ncData.nclinesCls) {
             this.setActiveRecord( this.ncData.nclinesCls.length - 1 );
         }
     }
@@ -1620,7 +1620,7 @@ class ncClosureController extends NonconformanceController {
         var doLogout = true;
         if ( this.ncRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange": {
                     if (event) {
                         //warn user if data is not saved
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
@@ -1635,7 +1635,10 @@ class ncClosureController extends NonconformanceController {
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
-                    if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                    if ((!super.getGoingToState().includes("app.nonconformance")
+                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
@@ -1648,6 +1651,7 @@ class ncClosureController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
+                }
                 case "tip:download":
                     if ( this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc ) {
                         this.clsAttachSettings.viewingDoc = false;
