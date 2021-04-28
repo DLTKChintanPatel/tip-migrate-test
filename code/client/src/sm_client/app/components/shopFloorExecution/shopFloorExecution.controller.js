@@ -1,4 +1,4 @@
-// LINT_TAG 49F59202AAA70C49692EF03D1FD929AB7CFAC3585F15D5CF11CBEC5A12EA4E95
+// LINT_TAG 2DB7696B15D85289CF0CE7B8108AAA58CDBC462F6118559924A240F6EA19ACA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5657,7 +5657,8 @@ class ShopFloorExecutionController extends ComponentController {
                 'planNumber':           currentGridRecordObj.planNumber ? currentGridRecordObj.planNumber : null,
                 'planRevision':         currentGridRecordObj.planRevision ? currentGridRecordObj.planRevision : null,
                 'isFromSFEInstruction': true,
-                'opcodeRevision':       operationStepObj.opcodeRevision
+                'opcodeRevision':       operationStepObj.opcodeRevision,
+                'goperationHistPk':     operationStepObj.goperationHistPk
             };
 
             return this.shopFloorExecutionService.getSFEInstructionData( request )
