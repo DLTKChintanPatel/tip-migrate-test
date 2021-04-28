@@ -1,4 +1,4 @@
-// LINT_TAG 3737C7B41DAC1CC4A11151E11609DBD9DAF86E73E6EE6AFE9D84131C631138D8
+// LINT_TAG 49F59202AAA70C49692EF03D1FD929AB7CFAC3585F15D5CF11CBEC5A12EA4E95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10605,14 +10605,22 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig['onRowUpdated'] = (e) => {
-            self.lockBatchRecord(self.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-                if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
-                    let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
-                    self.editCustomDataRow[id] = true;
-                    self.editedCustomDataCalcId = id;
-                    self.evaluateFormula(id);
-                }
-            });
+            const isNewBatchRecord = self.isNullOrEmpty(lodash.get(self, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+            if (!isNewBatchRecord && (self.domain.lockedBatchPk != self.domain.currentSelectedBatch.sfeBatchRecordsPk || self.domain.batchLockedByOther)) {
+                self.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                    if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
+                        let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                        self.editCustomDataRow[id] = true;
+                        self.editedCustomDataCalcId = id;
+                        self.evaluateFormula(id);
+                    }
+                });
+            } else {
+                let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                self.editCustomDataRow[id] = true;
+                self.editedCustomDataCalcId = id;
+                self.evaluateFormula(id);
+            }
         };
 
         // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

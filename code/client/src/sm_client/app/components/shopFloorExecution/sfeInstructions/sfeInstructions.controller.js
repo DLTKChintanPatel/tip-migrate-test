@@ -1,4 +1,4 @@
-// LINT_TAG 971A6B4402F633712BC21C1F91A3653B85CC7EBAB7FDC278514B9E0E971B333
+// LINT_TAG 6C9BEDFD1ABEC2E12B5B033713D6676E57B1445DB8A8546063637B09A0B6AC92
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1715,14 +1715,22 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         };
 
         gridConfig['onRowUpdated'] = (e) => {
-            self.lockBatchRecord(self.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-                if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
-                    let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
-                    self.editCustomDataRow[id] = true;
-                    self.editedCustomDataCalcId = id;
-                    self.evaluateFormula(id);
-                }
-            });
+            const isNewBatchRecord = self.isNullOrEmpty(lodash.get(self, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+            if (!isNewBatchRecord && (self.domain.lockedBatchPk != self.domain.currentSelectedBatch.sfeBatchRecordsPk || self.domain.batchLockedByOther)) {
+                self.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                    if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
+                        let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                        self.editCustomDataRow[id] = true;
+                        self.editedCustomDataCalcId = id;
+                        self.evaluateFormula(id);
+                    }
+                });
+            } else {
+                let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                self.editCustomDataRow[id] = true;
+                self.editedCustomDataCalcId = id;
+                self.evaluateFormula(id);
+            }
         };
 
         // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
