@@ -43,30 +43,33 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private String upperLevelWorkOrder;
     private String upperLevelLotCode;
     private String upperLevelQuantity;
+    private String rStatus;
 
-//    public TransactOrReturnMaterialRequestDTO(String businessUnit,String transactionType, String lowerLevelPartNumber,String lowerLevelQuantity,long lowerLevelStepOrder,long lowerLevelIssuedQuantity,String lowerLevelInventoryItemNumber,String lowerLevelLotCode,String lowerLevelSerialNumber,String container,boolean traceByInventoryItemNumber,boolean traceByLotCode,boolean traceBySerialNumber,String upperLevelInventoryItemNumber,String upperLevelSerialNumber,String upperLevelPartNumber,String upperLevelWorkOrder,String upperLevelLotCode,String upperLevelQuantity) {
-//        this.businessUnit = businessUnit;
-//        this.transactionType = transactionType;
-//        this.lowerLevelPartNumber = lowerLevelPartNumber;
-//        this.lowerLevelQuantity = lowerLevelQuantity;
-//        this.lowerLevelStepOrder = lowerLevelStepOrder;
-//        this.lowerLevelIssuedQuantity = lowerLevelIssuedQuantity;
-//        this.lowerLevelInventoryItemNumber =lowerLevelInventoryItemNumber;
-//        this.lowerLevelLotCode =lowerLevelLotCode;
-//        this.lowerLevelSerialNumber = lowerLevelSerialNumber;
-//        this.container = container;
-//        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
-//        this.traceByLotCode = traceByLotCode;
-//        this.traceBySerialNumber = traceBySerialNumber;
-//        this.upperLevelInventoryItemNumber = upperLevelInventoryItemNumber;
-//        this.upperLevelSerialNumber = upperLevelSerialNumber;
-//        this.upperLevelPartNumber = upperLevelPartNumber;
-//        this.upperLevelWorkOrder = upperLevelWorkOrder;
-//        this.upperLevelLotCode = upperLevelLotCode;
-//        this.upperLevelQuantity = upperLevelQuantity;
-//    }
+    public TransactOrReturnMaterialRequestDTO(String businessUnit,String transactionType, String lowerLevelPartNumber,BigDecimal lowerLevelQuantity,long lowerLevelStepOrder,BigDecimal lowerLevelIssuedQuantity,String lowerLevelInventoryItemNumber,String lowerLevelLotCode,String lowerLevelSerialNumber,String container,String traceByInventoryItemNumber,String traceByLotCode,String traceBySerialNumber,String upperLevelInventoryItemNumber,String upperLevelSerialNumber,String upperLevelPartNumber,String upperLevelWorkOrder,String upperLevelLotCode,String upperLevelQuantity,String rStatus) {
+        this.businessUnit = businessUnit;
+        this.transactionType = transactionType;
+        this.lowerLevelPartNumber = lowerLevelPartNumber;
+        this.lowerLevelQuantity = lowerLevelQuantity;
+        this.lowerLevelStepOrder = lowerLevelStepOrder;
+        this.lowerLevelIssuedQuantity = lowerLevelIssuedQuantity;
+        this.lowerLevelInventoryItemNumber =lowerLevelInventoryItemNumber;
+        this.lowerLevelLotCode =lowerLevelLotCode;
+        this.lowerLevelSerialNumber = lowerLevelSerialNumber;
+        this.container = container;
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+        this.traceByLotCode = traceByLotCode;
+        this.traceBySerialNumber = traceBySerialNumber;
+        this.upperLevelInventoryItemNumber = upperLevelInventoryItemNumber;
+        this.upperLevelSerialNumber = upperLevelSerialNumber;
+        this.upperLevelPartNumber = upperLevelPartNumber;
+        this.upperLevelWorkOrder = upperLevelWorkOrder;
+        this.upperLevelLotCode = upperLevelLotCode;
+        this.upperLevelQuantity = upperLevelQuantity;
+        this.rStatus = getrStatus();
+    }
 
-
+    public TransactOrReturnMaterialRequestDTO() {
+    }
     @Override
     public String getBusinessUnit() {
         return businessUnit;
@@ -75,9 +78,6 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     @Override
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-
-    public TransactOrReturnMaterialRequestDTO() {
     }
 
     public String getTransactionType() {
@@ -223,51 +223,5 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     public void setUpperLevelQuantity(String upperLevelQuantity) {
         this.upperLevelQuantity = upperLevelQuantity;
     }
-    //    public String getUpperLevelInventoryItemNumber() {
-//        return upperLevelInventoryItemNumber;
-//    }
-//
-//    public void setUpperLevelInventoryItemNumber(String upperLevelInventoryItemNumber) {
-//        this.upperLevelInventoryItemNumber = upperLevelInventoryItemNumber;
-//    }
-//
-//    public String getUpperLevelSerialNumber() {
-//        return upperLevelSerialNumber;
-//    }
-//
-//    public void setUpperLevelSerialNumber(String upperLevelSerialNumber) {
-//        this.upperLevelSerialNumber = upperLevelSerialNumber;
-//    }
-//
-//    public String getUpperLevelPartNumber() {
-//        return upperLevelPartNumber;
-//    }
-//
-//    public void setUpperLevelPartNumber(String upperLevelPartNumber) {
-//        this.upperLevelPartNumber = upperLevelPartNumber;
-//    }
-//
-//    public String getUpperLevelWorkOrder() {
-//        return upperLevelWorkOrder;
-//    }
-//
-//    public void setUpperLevelWorkOrder(String upperLevelWorkOrder) {
-//        this.upperLevelWorkOrder = upperLevelWorkOrder;
-//    }
-//
-//    public String getUpperLevelLotCode() {
-//        return upperLevelLotCode;
-//    }
-//
-//    public void setUpperLevelLotCode(String upperLevelLotCode) {
-//        this.upperLevelLotCode = upperLevelLotCode;
-//    }
-//
-//    public String getUpperLevelQuantity() {
-//        return upperLevelQuantity;
-//    }
-//
-//    public void setUpperLevelQuantity(String upperLevelQuantity) {
-//        this.upperLevelQuantity = upperLevelQuantity;
-//    }
+
 }
