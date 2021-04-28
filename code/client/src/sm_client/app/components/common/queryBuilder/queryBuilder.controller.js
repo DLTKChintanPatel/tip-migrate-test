@@ -1517,7 +1517,7 @@ class QueryBuilderController extends ComponentController {
 
         this.newQuery.qDefault = qdef;
         this.newQuery.details = crit;
-        if (this.qbContext.addCol.showTaskPlanningDetail.display) {
+        if (this.qbContext.addCol.showTaskPlanningDetail && this.qbContext.addCol.showTaskPlanningDetail.display) {
             this.newQuery.details.checkBoxes = {};
             this.newQuery.details.checkBoxes['showTaskPlanningDetail'] = this.qbContext.addCol.showTaskPlanningDetail.val;
         }
