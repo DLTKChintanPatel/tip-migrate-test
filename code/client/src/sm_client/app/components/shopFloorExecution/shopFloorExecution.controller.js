@@ -1,4 +1,4 @@
-// LINT_TAG 2DB7696B15D85289CF0CE7B8108AAA58CDBC462F6118559924A240F6EA19ACA
+// LINT_TAG 6C678F170416E1A3698FB7BDE7D3DD3F14BB202410A528CD91C22B607113760D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4111,7 +4111,7 @@ class ShopFloorExecutionController extends ComponentController {
             "businessUnit":    this.userData.businessUnit,
             "elementId":       customElement.id,
             "snTransHistSnsn": snTransHistSn,
-            "batchNumber":     this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.batchNumber : null
+            "batchNumber":     batchRecord.batchNumber
         };
         if (groupManagementInfo) {
             params.snsn = groupManagementInfo.minStepSn;
