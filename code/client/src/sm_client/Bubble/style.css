@@ -2,12 +2,10 @@
     /* The Modal (background) */
 .modal {
     display: none; 
-    position: fixed; 
+    position: absolute; 
     z-index: 1; 
     padding-top: 100px; 
-    padding-left: 25%;
-    padding-right: 25%;
-    left: 0;
+    left: 25%;
     top: 0;
     height: 50%; 
     width: 50%; 
