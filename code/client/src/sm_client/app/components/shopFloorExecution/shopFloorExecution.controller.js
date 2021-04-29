@@ -1,4 +1,4 @@
-// LINT_TAG 2DB7696B15D85289CF0CE7B8108AAA58CDBC462F6118559924A240F6EA19ACA
+// LINT_TAG DFA53A185D5E762A37D70852165027B773DD23F52936D28998ABBEE27BE00A67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2671,13 +2671,14 @@ class ShopFloorExecutionController extends ComponentController {
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
     }
 
-    getDataSegmentSupOverrideList(element) {
+    getDataSegmentSupOverrideList(element, isInstructionScreen) {
         let params = {
             'batchPk':         this.domain.currentSelectedBatch.sfeBatchRecordsPk,
             'businessUnit':    this.userData.businessUnit,
             'elementId':       element.elementId,
             'elementRevision': element.revision
         };
+        this.materialExpirViewOverrideGridData = [];
         this.shopFloorExecutionService.getDataSegmentOverrideList(params)
             .then(data => {
                 if (data.message) {
@@ -2685,7 +2686,11 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
                     this.materialExpirViewOverrideGridData = data.dataSegmentSupOverrideList || [];
-                    angular.element('#materialExpirViewOverrideModal').modal('show');
+                    if (isInstructionScreen) {
+                        angular.element('#dataSegmentSupOverrideModal').modal('show');
+                    } else {
+                        angular.element('#materialExpirViewOverrideModal').modal('show');
+                    }
                 }
             });
     }
@@ -2745,8 +2750,12 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
-            this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
+            if ( e.selectedRowsData &&  e.selectedRowsData.length > 0) {
+                this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
+                this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
+            } else {
+                this.viewOverrideAttachSettings.attachmentGrp = 0;
+            }
         };
 
         return gridConfig;
@@ -4111,7 +4120,7 @@ class ShopFloorExecutionController extends ComponentController {
             "businessUnit":    this.userData.businessUnit,
             "elementId":       customElement.id,
             "snTransHistSnsn": snTransHistSn,
-            "batchNumber":     this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.batchNumber : null
+            "batchNumber":     batchRecord.batchNumber
         };
         if (groupManagementInfo) {
             params.snsn = groupManagementInfo.minStepSn;
@@ -10654,33 +10663,31 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveCustomDataChanges(customCalcElement, groupManagementInfo) {
-        this.showWarnForToleranceOutOfRange(customCalcElement).then(continueSaving => {
-            if (!continueSaving || !this.doBatchValidation(groupManagementInfo)) {
-                return;
-            }
+        if (!this.doBatchValidation(groupManagementInfo)) {
+            return;
+        }
 
-            if (!this.objectIsEmpty(groupManagementInfo)) {
-                let params = {
-                    "snsn":         groupManagementInfo.minStepSn,
-                    "businessUnit": this.userData.businessUnit,
-                    "elementId":    customCalcElement.id,
-                    "batchNumber":  groupManagementInfo.batchNumber
-                };
-                this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
-                    if (data.data.message) {
-                        let msg = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.data.customData) {
-                            groupManagementInfo.snCustomDataCalc = data.data.customData;
-                        }
-                        this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
+        if (!this.objectIsEmpty(groupManagementInfo)) {
+            let params = {
+                "snsn":         groupManagementInfo.minStepSn,
+                "businessUnit": this.userData.businessUnit,
+                "elementId":    customCalcElement.id,
+                "batchNumber":  groupManagementInfo.batchNumber
+            };
+            this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
+                if (data.data.message) {
+                    let msg = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.customData) {
+                        groupManagementInfo.snCustomDataCalc = data.data.customData;
                     }
-                });
-            } else {
-                this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
-            }
-        });
+                    this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
+                }
+            });
+        } else {
+            this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
+        }
     }
 
     saveCustomDataToDb(customCalcElement, groupManagementInfo) {

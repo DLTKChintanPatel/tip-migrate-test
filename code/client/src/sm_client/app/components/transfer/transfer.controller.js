@@ -253,8 +253,8 @@ class TransferController extends ComponentController {
                     }
                 }
             }
-            
-            if(this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters)) {
+
+            if (this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters)) {
                 this.$state.go("app.ipinspect.ipinspectlist", {}, { "inherit": false });
                 return;
             }
@@ -648,7 +648,7 @@ class TransferController extends ComponentController {
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 }
                 this.$timeout(() => {
-                    this.clearDmLocalStorage;
+                    this.clearDmLocalStorage();
                 }, 300);
             }
         });
