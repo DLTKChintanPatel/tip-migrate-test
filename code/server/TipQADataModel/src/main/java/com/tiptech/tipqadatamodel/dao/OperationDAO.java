@@ -111,7 +111,7 @@ public class OperationDAO extends BaseDAO {
                 gOp.setGOperationPk(op.getGOperationPk());
             }
             if (!isNull(gOpExt)) {
-                copyProperties(gOpExt, gOp);
+                copyProperties(gOpExt, gOp, new String[]{ "GOperationPk" });
             }
             if(StringHelper.isNullorEmpty(gOp.getCommonOperation())) {
                 gOp.setCommonOperation("T");
