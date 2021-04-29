@@ -1,4 +1,4 @@
-// LINT_TAG 236CE3B24D5865166B82D152BCA1D6FECE1B8DAB629753B2E33FB4C257B973C5
+// LINT_TAG 39A86F24CF33065B6BBF8C258C63CD752FFAFF8046883703AEBD1E9EDDA1640
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,7 +90,6 @@ import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
-import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
@@ -232,7 +231,6 @@ import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.GtTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
-import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.LabelCheckOutToolNum;
 import com.tiptech.tipqadatamodel.domain.LabelGtCal;
 import com.tiptech.tipqadatamodel.domain.LabelIpInsp;
@@ -611,7 +609,6 @@ import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
 import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
-import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
@@ -641,7 +638,6 @@ import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.collections.map.MultiKeyMap;
@@ -910,9 +906,6 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtVendUseDAO gtVendUseDAO;
-
-    @Autowired
-    private IpTypeDAO ipTypeDAO;
 
     @Autowired
     private ItemDAO itemDAO;
@@ -4167,21 +4160,6 @@ public class CommonCodeMaintService {
             opStatusList.add("");
         }
         response.setStatusCodeList(opStatusList);
-        return response;
-    }
-
-    public ValudateIpTypeResponseDTO validateIpTypeExist(IpTypeBaseRequestDTO request) throws Exception {
-        ValudateIpTypeResponseDTO response = new ValudateIpTypeResponseDTO();
-        IpType ipTypeRecord = ipTypeDAO.getIpTypeRecord(request.getTypeCode(), request.getBusinessUnit());
-        if(!isNull(ipTypeRecord)) {
-            response.setMessage("ACTIVE_IP_TYPE_EXISTS");
-        } else {
-            List<IpType> ipTypeListInactive = ipTypeDAO.getIpTypeRecordHistory(request.getTypeCode(), request.getBusinessUnit());
-            if(!isNull(ipTypeListInactive) && !ipTypeListInactive.isEmpty()) {
-                response.setIpTypeRecord(ipTypeListInactive.get(0));
-                response.setMessage("INACTIVE_IP_TYPE_EXISTS");
-            }
-        }
         return response;
     }
 
