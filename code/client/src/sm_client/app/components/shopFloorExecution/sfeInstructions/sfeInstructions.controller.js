@@ -1,4 +1,4 @@
-// LINT_TAG 6C9BEDFD1ABEC2E12B5B033713D6676E57B1445DB8A8546063637B09A0B6AC92
+// LINT_TAG BA732D126AFD7E16765CB3A614CBC5A71357159C37CCC42D78D03F1C418B561F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -39,7 +39,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
         this.domain.customElementsUpdated = false;
-
+        this.dataSegmentSupOverrideViewOverrideGridContainer = this.enums.DATA_SEGMENT_SUP_OVERRIDE_GRID_CONTAINER;
+        this.dataSegmentSupOverrideGridGenericName = this.enums.DATA_SEGMENT_SUP_OVERRIDE_GENERIC_NAME;
         this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
@@ -522,11 +523,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
                     let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}">
-                    <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
+                    <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     if (isNaN(fillElements[n].id)) {
                         html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
-                        <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
+                        <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     }
                     let element = document.getElementById(fillElements[n].id);

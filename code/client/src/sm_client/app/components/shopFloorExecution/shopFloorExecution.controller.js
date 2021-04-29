@@ -1,4 +1,4 @@
-// LINT_TAG 6C678F170416E1A3698FB7BDE7D3DD3F14BB202410A528CD91C22B607113760D
+// LINT_TAG DFA53A185D5E762A37D70852165027B773DD23F52936D28998ABBEE27BE00A67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2671,13 +2671,14 @@ class ShopFloorExecutionController extends ComponentController {
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
     }
 
-    getDataSegmentSupOverrideList(element) {
+    getDataSegmentSupOverrideList(element, isInstructionScreen) {
         let params = {
             'batchPk':         this.domain.currentSelectedBatch.sfeBatchRecordsPk,
             'businessUnit':    this.userData.businessUnit,
             'elementId':       element.elementId,
             'elementRevision': element.revision
         };
+        this.materialExpirViewOverrideGridData = [];
         this.shopFloorExecutionService.getDataSegmentOverrideList(params)
             .then(data => {
                 if (data.message) {
@@ -2685,7 +2686,11 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
                     this.materialExpirViewOverrideGridData = data.dataSegmentSupOverrideList || [];
-                    angular.element('#materialExpirViewOverrideModal').modal('show');
+                    if (isInstructionScreen) {
+                        angular.element('#dataSegmentSupOverrideModal').modal('show');
+                    } else {
+                        angular.element('#materialExpirViewOverrideModal').modal('show');
+                    }
                 }
             });
     }
@@ -2745,8 +2750,12 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
-            this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
+            if ( e.selectedRowsData &&  e.selectedRowsData.length > 0) {
+                this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
+                this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
+            } else {
+                this.viewOverrideAttachSettings.attachmentGrp = 0;
+            }
         };
 
         return gridConfig;
