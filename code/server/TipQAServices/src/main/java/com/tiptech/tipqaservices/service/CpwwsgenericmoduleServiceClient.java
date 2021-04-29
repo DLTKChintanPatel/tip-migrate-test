@@ -1,4 +1,4 @@
-// LINT_TAG 5D8C4CCF1D97DEFD91153718B3B66471EE4F224D32050D02BAF7CB494385A0CC
+// LINT_TAG 8F3ABE507F195BD8D90D3C98FDB71502CA77F8267EC714C400ED793C456FAFC7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -215,8 +215,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     }
 
     private String processXMLStringForDocumentOfManufacturingInsert(GHostTrans manufacturingRecord) throws SQLException {
-        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-                    + "<tipqapcmcomp xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmcomp\""
+        String xml = "<tipqapcmcomp2 xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmcomp2\""
                     + " xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">"
                     + "   <PCMSFR_MOROUTLNCOMPL_HDR tranType=\"INSERT\">"
                     + "      <MO_ID>%MO_ID_VAL%</MO_ID>"
@@ -227,11 +226,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                     + "      <TRANS_DT>%TRANS_DT_VAL%</TRANS_DT>"
                     + "      <COMPLETION_DT>%COMPLETION_DT_VAL%</COMPLETION_DT>"
                     + "      <COMPL_QTY>%COMPL_QTY_VAL%</COMPL_QTY>"
-                    + "      <PCMSFR_MAINHDR tranType=\"UPDATE\">"
-                    + "         <EMPL_ID>%EMPL_ID_VALUE%</EMPL_ID>"
-                    + "      </PCMSFR_MAINHDR>"
+                    + "    <MATL_HNDLR_EMPL_ID>%EMPL_ID_VALUE%</MATL_HNDLR_EMPL_ID>"
                     + "   </PCMSFR_MOROUTLNCOMPL_HDR>"
-                    + "</tipqapcmcomp>";
+                    + "</tipqapcmcomp2>";
 
         String qaOrderNumber = manufacturingRecord.getQaOrderNumber();
         String operationCode = manufacturingRecord.getOperationCode();
