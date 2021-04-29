@@ -1,12 +1,12 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: ab
+    mods by: tab
        date: 04/29/2021
    versions: 10.0.0.16
       issue: TWJ-4675
-       desc: reset the GOperationHistPk column for G_ROUTE_OPERATION_STEPS and G_WORK_ORDER_OPERATION_STEPS
-             Also fixing operation and operation Hist table when revision does not match or zero
+       desc: Resolve case where G_OPERATION_HIST record has a REVISION greater
+	         than the corresponding G_OPERATION recod.
 */
 
 DECLARE @filename varchar(10)
