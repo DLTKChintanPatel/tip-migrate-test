@@ -1,4 +1,4 @@
-// LINT_TAG 5D8C4CCF1D97DEFD91153718B3B66471EE4F224D32050D02BAF7CB494385A0CC
+// LINT_TAG 1A228115E0804EA27F44BA83C8893899E77FD7CAC2973FE5F3EC1EE72DD580E4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -289,8 +289,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     }
 
     private String processXMLStringForDocumentOfOperationInspectionInsert(GHostTrans operationInsp) throws SQLException {
-        String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-                + "<tipqapcminsp xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcminsp\">"
+        String xml = "<tipqapcminsp2 xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcminsp2\">"
                 + "<PCMSFR_MOROUTLNINSP_HDR tranType=\"INSERT\">"
                 + "    <MO_ID>%QA_ORDER_NUMBER%</MO_ID>"
                 + "    <OP_ID>%OPERATION_CODE%</OP_ID>"
@@ -303,11 +302,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 + "    <REJ_QTY>%QTY_SCRAP%</REJ_QTY>"
                 + "    <REJ_RSN_CD>%REASON_CD_SCRAP%</REJ_RSN_CD>"
                 + "    <S_MO_REJ_DISPN_CD>S</S_MO_REJ_DISPN_CD>"
-                + "    <PCMSFR_MAINHDR tranType=\"UPDATE\">"
-                + "        <EMPL_ID>%PERSONNEL_ID%</EMPL_ID>"
-                + "    </PCMSFR_MAINHDR>"
+                + "    <INSP_EMPL_ID>%PERSONNEL_ID%</INSP_EMPL_ID>"
                 + "</PCMSFR_MOROUTLNINSP_HDR>"
-                + "</tipqapcminsp>";
+                + "</tipqapcminsp2>";
 
         String qaOrderNumber = operationInsp.getQaOrderNumber();
         String operationCode = operationInsp.getOperationCode();
