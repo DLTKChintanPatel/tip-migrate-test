@@ -1,4 +1,4 @@
-// LINT_TAG 516BEBCD8143A67E8EBF9D15C725BD73546645169FF17C751180E4EBF3D4A77A
+// LINT_TAG 492F68861BD2A5CFEDF8E74BA5FC69B1F61C1CC3796BA0117296606B0136CF7A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -455,9 +455,6 @@ public class ManufacturingPlanService {
                 for (GRouteOperationSteps opstep : opSteps) {
                     if (!isNullorEmpty(opstep.getOperationCode())) {
                         GOperation operationCode = operationDAO.getOperationByHist(opstep.getGOperationHistPk());
-                        if(operationCode == null) {
-                            continue;
-                        }
                         if (!isNull(operationCode)) {
                             opstep.setCommonOperation(operationCode.getCommonOperation());
                             opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
