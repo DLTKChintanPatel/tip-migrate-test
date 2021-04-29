@@ -1,4 +1,4 @@
-// LINT_TAG 862F0BA92B0092329D6101536CA616E0F0AF3E53F0913042CFBE2DE0C299001D
+// LINT_TAG A45428D30CC26464FA1796B30D00314FF28528BE3E466E5E2DC5BAE3271B17FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8869,6 +8869,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.receiverNumber = "";
+            this.clearTraceability(selectedRowData, true);
         }
     }
 
@@ -11670,6 +11671,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             lowerRecord.issuedQuantity = issuedQuantity - this.transactMaterialPartQuantity;
             if (lowerRecord.issuedQuantity === 0) {
+                this.handleLotCodeChange(lowerRecord, null);
                 lowerRecord.lotCode = null;
                 lowerRecord.llSerialNumber = null;
                 lowerRecord.inventoryItemNumber = null;

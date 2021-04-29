@@ -1,4 +1,4 @@
-// LINT_TAG 5728B9F45E5589BB648D4FC93B1E0EE1128950E9ECBA0E4B7F32BA2484CD6B2
+// LINT_TAG 3D9ACE477AB6F3C42475425CB438D04F55376363830D674098C115D6604F6AED
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3183,6 +3183,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.receiverNumber = "";
+            this.clearTraceability(selectedRowData, true);
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
             selectedRowData.llSerialNumber = "";
