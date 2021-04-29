@@ -1314,13 +1314,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sqlQuery.setParameter("businessUnit", record.getBusinessUnit());
             sqlQuery.setParameter("receiverNum", record.getQaOrderNumber());
             sqlQuery.setParameter("hostOrderNumber", record.getHostOrderNumber());
-            List<Object[]> queryResult = sqlQuery.list();
+            List<Object> queryResult = sqlQuery.list();
             if (queryResult.size() > 0) {
-                Object[] result = queryResult.get(0);
-                if (result != null && result.length > 0) {
-                    response = ((String) result[0]);
-                }
-
+                response = (queryResult.get(0) != null) ? ((String) queryResult.get(0)) : null;
             }
             tx.commit();
         } catch (Exception e) {
