@@ -1,5 +1,5 @@
 
-// LINT_TAG F54CFA77B692823174CB3D09A806865D67CCFB2D8A45DABCD027F083ADFE6947
+// LINT_TAG 68D781B868EA06846B62790F2869B86DB319895A8C264F1716508886286DC84D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5325,10 +5325,6 @@ class DataService {
 
     getOperationStatusList(params) {
         return this.doPut('cm/getOperationStatusList', params);
-    }
-
-    validateIpTypeExist(params) {
-        return this.doPut('cm/validateIpTypeExist', params);
     }
 
     getBinLocationList(params) {
