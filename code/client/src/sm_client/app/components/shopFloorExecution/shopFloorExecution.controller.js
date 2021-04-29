@@ -10654,33 +10654,31 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveCustomDataChanges(customCalcElement, groupManagementInfo) {
-        this.showWarnForToleranceOutOfRange(customCalcElement).then(continueSaving => {
-            if (!continueSaving || !this.doBatchValidation(groupManagementInfo)) {
-                return;
-            }
+        if (!this.doBatchValidation(groupManagementInfo)) {
+            return;
+        }
 
-            if (!this.objectIsEmpty(groupManagementInfo)) {
-                let params = {
-                    "snsn":         groupManagementInfo.minStepSn,
-                    "businessUnit": this.userData.businessUnit,
-                    "elementId":    customCalcElement.id,
-                    "batchNumber":  groupManagementInfo.batchNumber
-                };
-                this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
-                    if (data.data.message) {
-                        let msg = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.data.customData) {
-                            groupManagementInfo.snCustomDataCalc = data.data.customData;
-                        }
-                        this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
+        if (!this.objectIsEmpty(groupManagementInfo)) {
+            let params = {
+                "snsn":         groupManagementInfo.minStepSn,
+                "businessUnit": this.userData.businessUnit,
+                "elementId":    customCalcElement.id,
+                "batchNumber":  groupManagementInfo.batchNumber
+            };
+            this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
+                if (data.data.message) {
+                    let msg = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.customData) {
+                        groupManagementInfo.snCustomDataCalc = data.data.customData;
                     }
-                });
-            } else {
-                this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
-            }
-        });
+                    this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
+                }
+            });
+        } else {
+            this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
+        }
     }
 
     saveCustomDataToDb(customCalcElement, groupManagementInfo) {

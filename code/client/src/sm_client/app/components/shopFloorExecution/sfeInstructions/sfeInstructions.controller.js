@@ -1048,6 +1048,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 return;
             }
         }
+
+        if (this.editedCustomDataCalcId != null && this.editCustomDataRow[this.editedCustomDataCalcId]) {
+            let customCalcElement = this.customDataCaptureInstView.find(x => x.id == this.editedCustomDataCalcId);
+            this.saveCustomDataChanges(customCalcElement);
+            return;
+        }
+
         if (!failed) {
             this.validateAllRecordAssetNumberElementData(this.customDataCaptureInstView).done(() => {
                 this.saveCustomInstElementsData(dataToSave);
@@ -2063,23 +2070,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     saveCustomDataChanges(customCalcElement) {
-        let index = 0;
-        for (; index < this.customDataCalcGridData[customCalcElement.id].length ; index++) {
-            let row = this.customDataCalcGridData[customCalcElement.id][index];
-            if (row.measure && row.toleranceMin && row.toleranceMax) {
-                if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
-                    let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
-                    this.warningMessage = message.replace("%1%", customCalcElement.label);
-                    angular.element('#sfeInstWarningMess').modal('show');
-                    return;
-                }
-            }
-        }
-
         if (!this.doBatchValidation()) {
             return;
         }
-
         this.saveCustomDataToDb(customCalcElement);
     }
 
