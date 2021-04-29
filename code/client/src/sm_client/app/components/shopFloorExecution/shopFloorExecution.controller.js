@@ -1,4 +1,4 @@
-// LINT_TAG DFA53A185D5E762A37D70852165027B773DD23F52936D28998ABBEE27BE00A67
+// LINT_TAG 862F0BA92B0092329D6101536CA616E0F0AF3E53F0913042CFBE2DE0C299001D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8952,7 +8952,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.serializeDateBeforeUpdatingLowerLevel(upperLevels[0].lowerConfigurationList);
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     upperLevels.splice(0, 1);
                     this.actuallyUpdateRows(upperLevels);
@@ -17656,21 +17656,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     handleLotCodeChange (row, newValue) {
-        if (row.traceByLotCode == 'T' && row.lotCode != newValue) {
+        if (row.traceByLotCode == 'T' && row.lotCode != newValue && (this.userData.businessUnitObj.usePickListCreateConfig == 'T' || this.userData.businessUnitObj.materialTransaction == 'T')) {
             this.timeout(() => {
                 this.clearTraceability(row);
             }, 0);
         }
-        // if (row.traceByLotCode == 'T') {
-        //     if (row.lotCode != newValue && this.userData.businessUnitObj.materialTransaction != 'T') {
-        //         this.clearTraceability(row);
-        //     } else if (!newValue) {
-        //         this.clearTraceability(row);
-        //     }
-        // }
     }
 
-    clearTraceability (row) {
+    clearTraceability (row, forReceiverNumber = false) {
         row.receiverNumber = null;
         row.dateCode = null;
         row.heatCode = null;
@@ -17691,7 +17684,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (row.traceBySerialNumber == 'F') {
                 row.llSerialNumber = null;
             }
-        } else {
+        } else if (forReceiverNumber) {
             row.lotCode = null;
             row.llSerialNumber = null;
         }
@@ -17704,7 +17697,7 @@ class ShopFloorExecutionController extends ComponentController {
             return;
         }
         if (!this.currentLowerRecord.receiverNumber && (this.currentLowerRecord.traceBySerialNumber == 'T' || this.currentLowerRecord.traceByLotCode == 'T')) {
-            this.clearTraceability(this.currentLowerRecord);
+            this.clearTraceability(this.currentLowerRecord, true);
         } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
             this.timeout(() => {
                 openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'beginningSn', this.currentLowerRecord.llSerialNumber);
@@ -17730,7 +17723,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (row) {
                     this.setTraceableFields(row);
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.editReceiverNumber();
                     });
                 }
@@ -17749,7 +17742,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 (this.currentLowerRecord.inventoryItemNumber != row.inventoryItemNumber) ||
                                 (this.currentLowerRecord.container != row.container) ||
                                 (this.currentLowerRecord.shelfLifeExpiration != row.shelfLifeExpiration)) {
-                            promise = this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            promise = this.domain.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                                 return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
                             });
                         }
@@ -17759,7 +17752,7 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                         });
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                                 this.editReceiverNumber();
                             }
@@ -17812,7 +17805,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     riTraceSelectGridClickCancel () {
         this.timeout(() => {
-            this.clearTraceability(this.currentLowerRecord);
+            this.clearTraceability(this.currentLowerRecord, true);
         }, 0);
     }
 

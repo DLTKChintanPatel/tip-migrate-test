@@ -1,4 +1,4 @@
-// LINT_TAG 4D80A117E089FFF88956D14355C03A0726CC9B042EA41AAAD34F5363C81EC9A3
+// LINT_TAG 5728B9F45E5589BB648D4FC93B1E0EE1128950E9ECBA0E4B7F32BA2484CD6B2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1486,21 +1486,14 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     handleLotCodeChange (row, newValue) {
-        if (row.traceByLotCode == 'T' && row.lotCode != newValue) {
+        if (row.traceByLotCode == 'T' && row.lotCode != newValue && (this.userData.businessUnitObj.usePickListCreateConfig == 'T' || this.userData.businessUnitObj.materialTransaction == 'T')) {
             this.$timeout(() => {
                 this.clearTraceability(row);
             }, 0);
         }
-        // if (row.traceByLotCode == 'T') {
-        //     if (row.lotCode != newValue && this.userData.businessUnitObj.materialTransaction != 'T') {
-        //         this.clearTraceability(row);
-        //     } else if (!newValue) {
-        //         this.clearTraceability(row);
-        //     }
-        // }
     }
 
-    clearTraceability (row) {
+    clearTraceability (row, forReceiverNumber = false) {
         row.receiverNumber = null;
         row.dateCode = null;
         row.heatCode = null;
@@ -1521,7 +1514,7 @@ class TcDetailController extends TraceableConfigurationController {
             if (row.traceBySerialNumber == 'F') {
                 row.llSerialNumber = null;
             }
-        } else {
+        } else if (forReceiverNumber) {
             row.lotCode = null;
             row.llSerialNumber = null;
         }
@@ -1535,7 +1528,7 @@ class TcDetailController extends TraceableConfigurationController {
             return;
         }
         if (!this.currentLowerRecord.receiverNumber && (this.currentLowerRecord.traceBySerialNumber == 'T' || this.currentLowerRecord.traceByLotCode == 'T')) {
-            this.clearTraceability(this.currentLowerRecord);
+            this.clearTraceability(this.currentLowerRecord, true);
         } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
             if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
                 this.findFormLoaded.riTraceSelect = true;
@@ -1653,7 +1646,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     riTraceSelectGridClickCancel () {
         this.$timeout(() => {
-            this.clearTraceability(this.currentLowerRecord);
+            this.clearTraceability(this.currentLowerRecord, true);
         }, 0);
     }
 
