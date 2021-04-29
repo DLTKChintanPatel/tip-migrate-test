@@ -1,4 +1,4 @@
-// LINT_TAG F86C08869C75F092B0373B2ACA60F43033D07FF8D3D23AC1136BB12A84D3536A
+// LINT_TAG AE76C46C2BFE809364EB792BDE6E626CE8BB2524B0225A04A13ACBF5618FA4C0
 /**
  * Base controller class
  */
@@ -2512,7 +2512,11 @@ class ComponentController {
             "validApprovalGroup": validApprovalGroup
         };
         this.dataService.validatePermissionToDelete(validateDeleteParams).then(data => {
-            if (reqCritApproval != 'T' || data.data.isValid === true) {
+            if (data.data.message) {
+                let warningMessage = data.data.message;
+                self.messageDialogBoxService
+                    .show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (reqCritApproval != 'T' || data.data.isValid === true) {
                 let warningMessage = self.vari[0].DELETE_RECORD_CONFIRM;
                 self.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
