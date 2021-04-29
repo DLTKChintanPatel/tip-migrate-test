@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
@@ -139,6 +141,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
+import com.tiptech.tipqaservices.dto.TransactOrReturnMaterialRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDrillDownOperationsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
@@ -325,7 +328,13 @@ public class TraceableConfigurationListService {
     private SnSetupDAO snSetupDAO;
 
     @Autowired
+    private TCMInventoryMasterService tcmInventoryMasterService;
+
+    @Autowired
     private WorkOrderService workOrderService;
+
+    @Autowired
+    private TCMAllocationStatusDAO tCMAllocationStatusDAO;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -4447,4 +4456,38 @@ public class TraceableConfigurationListService {
         response.setTcDetailListForUpperLevel(tcDetailListForUpperLevel);
         return response;
     }
+
+    public BaseDTO transactOrReturnMaterial(TransactOrReturnMaterialRequestDTO requestDTO) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        BigDecimal issuedQty = new BigDecimal(45);
+        Date CurrentDate = dateUtils.getCurrentDBDate();
+        issuedQty = requestDTO.getLowerLevelIssuedQuantity();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        try {
+           if(requestDTO.getLowerLevelIssuedQuantity() != null) {
+               requestDTO.setLowerLevelIssuedQuantity(tCMAllocationStatusDAO.getToFixedOrIntegerValue(issuedQty));
+           }
+            List<TCMAllocationStatus> tcmAllocationStatusList = tCMAllocationStatusDAO.getAllocRecords(businessUnitList, requestDTO.getrStatus());
+            if(tcmAllocationStatusList.isEmpty()){
+                //Allocation status is a required. Its a fail-safe check to prevent database level exception
+                throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
+            } else {
+                 for(TCMAllocationStatus tcmAllocationStatus: tcmAllocationStatusList) {
+                     if (!requestDTO.getTransactionType().equals(tcmAllocationStatus)) {
+                        throw new Exception("ALLOCATION_STATUS_NOT_FOUND");
+                      }
+                 }
+            }
+            tcmInventoryMasterService.createAndGetInventoryItem(requestDTO.getUpperLevelWorkOrder(),requestDTO.getLowerLevelPartNumber(), requestDTO.getUpperLevelLotCode(), requestDTO.getBusinessUnit(),CurrentDate);
+            response.setMessage("Success");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        catch(Exception e){
+            logger.error("Email sending failed due to " + e.getCause().getMessage());
+        }
+        return response;
+    }
+
+
+
 }

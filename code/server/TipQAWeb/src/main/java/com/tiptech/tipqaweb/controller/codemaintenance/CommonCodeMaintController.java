@@ -1,4 +1,4 @@
-// LINT_TAG E725A60E24459194F567B1A76197518B576A152E1EC4B4780974B8202BA7AE13
+// LINT_TAG A95E6427B97BFF51FE382822152726246A5F43C5633C218F0AD706E45750F7FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -348,7 +348,6 @@ import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
-import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
@@ -376,7 +375,6 @@ import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import org.apache.commons.lang3.StringUtils;
@@ -3028,20 +3026,6 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/cm/validateIpTypeExist", method = RequestMethod.PUT)
-    public  ValudateIpTypeResponseDTO validateIpTypeRecordExist(@RequestBody IpTypeBaseRequestDTO request) {
-         ValudateIpTypeResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.validateIpTypeExist(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new  ValudateIpTypeResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
     @RequestMapping(value = "/cm/getCriteriaStatusList", method = RequestMethod.PUT)
     public CriteriaStatusListResponseDTO getCriteriaStatusList(@RequestBody CriteriaStatusListRequestDTO request) {
         CriteriaStatusListResponseDTO response = null;

@@ -4747,7 +4747,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                     String orgCode = orgIdCodeMap.get(hostOrganizationID);
-                    if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver && !isNull(wareHouse)) {
+                    if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver && !isNull(orgCode)) {
                         receiverNum = orgCode + "-" + receiverNum;
                     }
                     stgReceiver.setReceiverNum(receiverNum);

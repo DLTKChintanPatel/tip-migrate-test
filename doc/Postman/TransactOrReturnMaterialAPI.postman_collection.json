@@ -1,0 +1,46 @@
+{
+	"info": {
+		"_postman_id": "3fcc5cee-8b29-4830-a031-5e5b3083a06f",
+		"name": "TransactOrReturnMaterialAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "http://localhost:8080/TipQAWeb/api/tcm/transactOrReturnMaterial",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuanAiLCJleHAiOjE2NTE5ODYwMDB9.pYl9aJQPIHGpH4BK6sTnOWcDxaREx9ferFl_wXvvB4k",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"businessUnit\" : \"PRD\",\r\n    \"transactionType\" :\"WIP_ISSUE\",\r\n    \"lowerLevelPartNumber\" :\"MK-LOT\", \r\n    \"lowerLevelQuantity\":100,\r\n    \"lowerLevelStepOrder\":1,\r\n    \"lowerLevelIssuedQuantity\":2.5,\r\n    \"lowerLevelInventoryItemNumber\":\"M1-26418/1\",\r\n    \"lowerLevelLotCode\":\"M1-2641\",\r\n    \"lowerLevelSerialNumber\":\"7\",\r\n    \"container\":\"1\",\r\n    \"traceByInventoryItemNumber\": \"T\",\r\n    \"traceByLotCode\": \"T\",\r\n    \"traceBySerialNumber\": \"F\",\r\n    \"upperLevelInventoryItemNumber\":\"M1-26418/1\",\r\n    \"upperLevelSerialNumber\":null,\r\n    \"upperLevelPartNumber\":\"JMW_MATL\",\r\n    \"upperLevelWorkOrder\":\"402417\",\r\n    \"upperLevelLotCode\":\"M1-26418\",\r\n    \"upperLevelQuantity\":\"50\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/TipQAWeb/api/tcm/transactOrReturnMaterial",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"TipQAWeb",
+						"api",
+						"tcm",
+						"transactOrReturnMaterial"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

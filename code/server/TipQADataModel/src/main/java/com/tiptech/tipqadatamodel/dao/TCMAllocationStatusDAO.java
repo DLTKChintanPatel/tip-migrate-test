@@ -2,7 +2,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,5 +75,16 @@ public class TCMAllocationStatusDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "allocStatus", title));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(TCMAllocationStatus.class, conditions);
+    }
+
+    public BigDecimal getToFixedOrIntegerValue(BigDecimal issuedQty)
+    {
+        BigDecimal response = new BigDecimal(45);
+        if (issuedQty.scale() > 4) {
+            response = issuedQty.setScale(4, RoundingMode.HALF_UP);
+        } else {
+            response = issuedQty;
+        }
+        return response;
     }
 }

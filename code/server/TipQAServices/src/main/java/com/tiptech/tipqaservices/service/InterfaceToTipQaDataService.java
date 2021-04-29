@@ -6248,6 +6248,8 @@ public class InterfaceToTipQaDataService {
                     BigDecimal lotQty = (BigDecimal) lotQtyRecord;
                     BigDecimal qtyReturned = riPoDistribution.getQtyReturned();
                     BigDecimal newValue = qtyReturned == null ? lotQty : qtyReturned.add(lotQty);
+                    BigDecimal newOpenQty = riPoDistribution.getQtyOpen().add(lotQty);
+                    riPoDistribution.setQtyOpen(newOpenQty);
                     riPoDistribution.setQtyReturned(newValue);
                 }
                 try {

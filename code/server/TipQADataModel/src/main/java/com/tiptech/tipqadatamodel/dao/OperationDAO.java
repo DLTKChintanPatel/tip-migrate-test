@@ -1,4 +1,4 @@
-// LINT_TAG C4A92D4C9F471E67543B483ED524CCBC9F660C00306C4CF194A3D999498FFE19
+// LINT_TAG AFE67DB8EA1688C797ECA9D8294C6D52ADF9E12CCCEDE066CB10BF5ABF31CE85
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -26,7 +26,6 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -40,7 +39,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -87,37 +87,6 @@ public class OperationDAO extends BaseDAO {
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
         return gOp;
-    }
-
-    public GOperation getOrigOperationByHist(Long GOperationHistPk) {
-        Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GOperationHistPk", GOperationHistPk));
-        GOperationHist gOpHist = querySingle(session, GOperationHist.class, conditions);
-        if (!isNull(gOpHist)) {
-            conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "GOperationPk", gOpHist.getGOperationPk()));
-            conditions.add(new QueryCondition(ConditionType.EQ, "revision", gOpHist.getRevision()));
-            GOperationExt gOpExt = querySingle(session, GOperationExt.class, conditions);
-            List<String> businessUnitList = new ArrayList<String>();
-            businessUnitList.add(gOpHist.getBusinessUnit());
-            GOperation gOp;
-            if (!isNull(gOpExt)) {
-                if("T".equals(gOpExt.getCommonOperation())) {
-                    gOp = this.getOperation(gOpHist.getOperationCode(), 0L, 0L, businessUnitList);
-                } else {
-                    gOp =this.getOperation(gOpHist.getOperationCode(), gOpHist.getPlanNumber(), gOpHist.getPlanRevision(), businessUnitList);
-                }
-            } else {
-                gOp = this.getOperation(gOpHist.getOperationCode(), gOpHist.getPlanNumber(), gOpHist.getPlanRevision(), businessUnitList);
-            }
-            if (!isNull(gOp) && isNull(gOpExt)) {
-                copyProperties(gOpExt, gOp, new String[]{"GOperationPk"});
-            }
-            return gOp;
-        } else {
-            return null;
-        }
     }
 
     public GOperation getOperationByHist(Long GOperationHistPk) {
@@ -406,238 +375,13 @@ public class OperationDAO extends BaseDAO {
     }
 
     public List<GOperation> getOperationCodes(Session session, OperationCodeQueryRequestDTO request, List<String> businessUnitList){
-        
-        Criteria cr = session.createCriteria(GOperationHist.class);
-        
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        String sqlQuery = getOperationCodeQuerySql(request);
+        NativeQuery query = session.createNativeQuery(sqlQuery);
+        setParameterForOpCodeQuery(request, businessUnitList, query);
+        List<Object[]> rawOperationCodeWithExtList = query.list();
+        List<GOperation> operationCodeListWithExt = convertRawDataIntoOpCode(rawOperationCodeWithExtList);
 
-        if(request.getGOperationPk() != 0){
-            cr.add(Restrictions.eq("GOperationPk", request.getGOperationPk()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getOperationCode())){
-            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
-                cr.add(Restrictions.like("operationCode", request.getOperationCode()));
-            }
-            else{
-                cr.add(Restrictions.eq("operationCode", request.getOperationCode()));
-            }
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getOperationDesc())){
-            if(request.getOperationDesc().contains("%") || request.getOperationDesc().contains("_")){
-                cr.add(Restrictions.like("operationDesc", request.getOperationDesc()));
-            }
-            else{
-                cr.add(Restrictions.eq("operationDesc", request.getOperationDesc()));
-            }
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getrStatus())){
-            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getRouteCode())){
-            if(request.getRouteCode().contains("%") || request.getRouteCode().contains("_")){
-                cr.add(Restrictions.like("routeCode", request.getRouteCode()));
-            }
-            else{
-                cr.add(Restrictions.eq("routeCode", request.getRouteCode()));
-            }
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
-            if(request.getOpCodeList() != null && request.getOpCodeList().size() > 0){
-                cr.add(Restrictions.in("operationCode", request.getOpCodeList()));
-            }
-            else{
-                cr.add(Restrictions.eq("operationCode", ""));
-            }
-            
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getLaunchExternalType())){
-            cr.add(Restrictions.eq("launchExternalType", request.getLaunchExternalType()));
-        }
-        
-        
-        if(!StringHelper.isNullorEmpty(request.getOpControlFromHost())){
-            cr.add(Restrictions.eq("opControlFromHost", request.getOpControlFromHost()));
-        }
-
-        if(!StringHelper.isNullorEmpty(request.getOpControlInspection())){
-            cr.add(Restrictions.eq("opControlInspection", request.getOpControlInspection()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getOpControlManufacturing())){
-            cr.add(Restrictions.eq("opControlManufacturing", request.getOpControlManufacturing()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getOpControlOsp())){
-            cr.add(Restrictions.eq("opControlOsp", request.getOpControlOsp()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getReworkStep())){
-            cr.add(Restrictions.eq("reworkStep", request.getReworkStep()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getUseForFaiProcessing())){
-            cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
-        }
-
-        if(!StringHelper.isNullorEmpty(request.getUseAsDevhistRec())){
-            cr.add(Restrictions.eq("useAsDevhistRec", request.getUseAsDevhistRec()));
-        }
-        
-        if(request.getPlanNumber() != null) {
-            cr.add(Restrictions.eq("planNumber", request.getPlanNumber()));
-        }
-
-        if(request.getPlanRevision() != null) {
-            cr.add(Restrictions.eq("planRevision", request.getPlanRevision()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
-            cr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getAppliesToRouting())){
-            cr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
-        }
-        
-        if(!StringHelper.isNullorEmpty(request.getAppliesToNc())){
-            cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
-        }
-
-        if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
-            cr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
-        }
-
-//        Disjunction appliesToOr = Restrictions.disjunction();
-//        int cnt = 0;
-//          
-//        if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
-//            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
-//            cnt++;
-//        }
-//        
-//        if(!StringHelper.isNullorEmpty(request.getAppliesToRouting())){
-//            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
-//            cnt++;
-//        }
-//        
-//        if(!StringHelper.isNullorEmpty(request.getAppliesToNc())){
-//            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
-//            cnt++;
-//        }
-//        
-//        if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
-//            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
-//            cnt++;
-//        }
-//        
-//        if ( cnt > 0 ) {
-//            cr.add(appliesToOr);
-//        }
-        cr.addOrder(Order.asc("operationCode"));
-//
-//        if ("T".equals(request.getUseFactoryToOperation())) {
-//            DetachedCriteria detachedCr = DetachedCriteria.forClass(GFactoryOperationRel.class);
-//            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-//            detachedCr.add(Restrictions.eq("factoryCode", request.getFactory()));
-//            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("operationCode")));
-//            cr.add(Subqueries.propertyIn("operationCode", detachedCr));            
-//        }
-        
-        List<GOperationHist> operations = cr.list();
-
-        Map<String, GOperationHist> maxOperations = new HashMap<>();
-
-        for(GOperationHist op : operations) {
-            String key = op.getOperationCode() + ":" + op.getBusinessUnit() + ":" + op.getPlanNumber() + ":" + op.getPlanRevision();
-            if(maxOperations.containsKey(key)) {
-                if(op.getRevision() > maxOperations.get(key).getRevision()) {
-                    maxOperations.put(key, op);
-                }
-            } else {
-                maxOperations.put(key, op);
-            }
-        }
-
-        operations = new ArrayList<>(maxOperations.values());
-
-        cr = session.createCriteria(GOperationExt.class);
-
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-
-        if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
-            cr.add(Restrictions.eq("appliesToTc", request.getAppliesToTc()));
-        }
-
-        if(!StringHelper.isNullorEmpty(request.getAppliesToMfg())){
-            cr.add(Restrictions.eq("appliesToMfg", request.getAppliesToMfg()));
-        }
-
-        if(!StringHelper.isNullorEmpty(request.getApprovalGroup())){
-            if(request.getApprovalGroup().contains("%") || request.getApprovalGroup().contains("_")){
-                cr.add(Restrictions.like("approvalGroup", request.getApprovalGroup()));
-            }
-            else{
-                cr.add(Restrictions.eq("approvalGroup", request.getApprovalGroup()));
-            }
-        }
-
-        List<GOperationExt> operationExts = cr.list();
-        List<GOperation> filteredOperations = new ArrayList<>();
-        Map<String, GOperationExt> operationExtsMap = new HashMap<>();
-
-        for(GOperationExt operationExt : operationExts) {
-            if(!isNull(operationExt.getGOperationPk())){
-                operationExtsMap.put(generateOperationMapKey(operationExt.getOperationCode(), operationExt.getBusinessUnit(), operationExt.getPlanNumber(), operationExt.getPlanRevision(), operationExt.getRevision()), operationExt);
-            }
-        }
-
-        for(GOperationHist operation : operations) {
-            if(operation.getGOperationPk() == null) {
-                List<QueryCondition> conditions = new ArrayList<>();
-                conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operation.getOperationCode()));
-                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", operation.getBusinessUnit()));
-                conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", operation.getPlanNumber()));
-                conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", operation.getPlanRevision()));
-                GOperation gOp = querySingle(session, GOperation.class, conditions);
-                if(gOp == null) {
-                    continue;
-                } else {
-                    operation.setGOperationPk(gOp.getGOperationPk());
-                }
-            }
-            if(areOperationExtensionParametersMissing(request)) {
-                GOperation op = new GOperation();
-                copyProperties(operation, op, new String[]{ "GOperationPk" });
-                if (!isNull(operation)) {
-                    op.setGOperationPk(operation.getGOperationPk());
-                }
-                filteredOperations.add(op);
-            } else {
-                String operationMapKey = generateOperationMapKey(operation.getOperationCode(), operation.getBusinessUnit(), operation.getPlanNumber(), operation.getPlanRevision(), operation.getRevision());
-                if(operationExtsMap.containsKey(operationMapKey)){
-                    GOperationExt operationExt = operationExtsMap.get(operationMapKey);
-                    GOperation op = new GOperation();
-                    copyProperties(operation, op, new String[]{ "GOperationPk" });
-                    if(operation.getGOperationPk() != null) {
-                        op.setGOperationPk(operation.getGOperationPk());
-                    }
-                    copyProperties(operationExt, op, new String[]{ "GOperationPk" });
-                    filteredOperations.add(op);
-                }
-            }
-        }
-
-        return filteredOperations;
-    }
-
-    private Boolean areOperationExtensionParametersMissing(OperationCodeQueryRequestDTO request) {
-        return StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfg()) && StringHelper.isNullorEmpty(request.getApprovalGroup());
+        return operationCodeListWithExt;
     }
     
 //    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, long revision){
@@ -809,35 +553,10 @@ public class OperationDAO extends BaseDAO {
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(Session session, OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
         List<GOperation> operations = getOperationCodes(session, request, businessUnitList);
-        List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, null);
         List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null,
                 null, null, "A", businessUnitList);
-        Map<String, GOperationExt> operationExtsMap = new HashMap<>();
-
-        for(GOperationExt operationExt : extensions) {
-            if(operationExt.getRevision() != 0){
-                operationExtsMap.put(generateOperationMapKey(operationExt.getOperationCode(), operationExt.getBusinessUnit(),operationExt.getPlanNumber(), operationExt.getPlanRevision(), operationExt.getRevision()), operationExt);
-            }
-        }
 
         for(GOperation gOp : operations){
-            String operationMapKey = generateOperationMapKey(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
-            if(operationExtsMap.containsKey(operationMapKey)){
-                GOperationExt operationExt = operationExtsMap.get(operationMapKey);
-                //set extension parameters
-                gOp.setReqSfeWitness(operationExt.getReqSfeWitness());
-                gOp.setPlanApprovalStatus(operationExt.getPlanApprovalStatus());
-                gOp.setCommonOperation(operationExt.getCommonOperation());
-                gOp.setApprovalMtsn(operationExt.getApprovalMtsn());
-                gOp.setAttachGrpAppr(operationExt.getAttachGrpAppr());
-                gOp.setAllowProcessPreReleaseTcm(operationExt.getAllowProcessPreReleaseTcm());
-                gOp.setAllowGroupOpCompletion(operationExt.getAllowGroupOpCompletion());
-                gOp.setApprovalGroup(operationExt.getApprovalGroup());
-                gOp.setCloneAssociatedSpecInst(operationExt.getCloneAssociatedSpecInst());
-                gOp.setAppliesToTc(operationExt.getAppliesToTc());
-                gOp.setAppliesToMfg(operationExt.getAppliesToMfg());
-            }
-
             for(GManufacturingPlan plan : manufacturingPlans) {
                 if(gOp.getPlanNumber() != 0 && plan.getPlanNumber() == gOp.getPlanNumber()
                         && gOp.getPlanRevision() != 0 && plan.getPlanRevision() == gOp.getPlanRevision()) {
@@ -1512,7 +1231,7 @@ public class OperationDAO extends BaseDAO {
                 gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
                 gOperationByPlanCheck.setWhoModified(whoModified);
                 gOperationByPlanCheck.setDateModified(dateUtils.getCurrentDBDate());
-                gOperationByPlanCheck.setGOperationHistPk(0L); // we do not know the histPk, as we are updating
+                gOperationByPlanCheck.setGOperationHistPk(null); // we do not know the histPk, as we are updating
             }
             return gOperationByPlanCheck;
         }
@@ -1539,7 +1258,7 @@ public class OperationDAO extends BaseDAO {
             newOperation.setWhoModified(whoModified);
             newOperation.setDateModified(dateUtils.getCurrentDBDate());
             newOperation.setGOperationPk(0);
-            newOperation.setGOperationHistPk(0L); // we do not know the histPk, as we are creating
+            newOperation.setGOperationHistPk(null); // we do not know the histPk, as we are creating
             newOperation.setRStatus("A");
             if(captureList == null) {
                 captureList = new ArrayList<>();
@@ -1797,10 +1516,6 @@ public class OperationDAO extends BaseDAO {
         return operation;
     }
 
-    private String generateOperationMapKey(String operationCode, String businessUnit, long planNumber, long planRevision, long revision) {
-        return operationCode + "_" + businessUnit + "_" + planNumber + "_" + planRevision + "_" + revision;
-    }
-
     public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, long planNumber, long planRevision, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
@@ -1809,5 +1524,366 @@ public class OperationDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<GOperationHist> response = queryList(GOperationHist.class, conditions);
         return response;
+    }
+
+    public String getGOperationSelectFields(String nameSpace){
+        List<String> columnNames = new ArrayList<>(Arrays.asList("OPERATION_CODE", "OPERATION_DESC", "PASS_FAIL",
+                "WARN_OF_OPEN_NC", "ALLOW_PRO_W_OPENNC", "ALLOW_MODS_BY_USR", "OPERATION_OFFSET", "OPERATION_ORDER",
+                "R_STATUS", "DEFECT_POPUP_SN", "APPLIES_TO_IP", "APPLIES_TO_ROUTING", "APPLIES_TO_NC", "APPLIES_TO_SPC",
+                "BUSINESS_UNIT", "USE_AS_DEVHIST_REC", "PREVENT_IF_PRIOR_INCOMPLETE", "WHO_MODIFIED", "DATE_MODIFIED",
+                "SN_POPUP_TYPE", "ATTACHMENT_GRP_TEMPLATE", "ROUTE_CODE", "REQ_TOOL_USAGE", "MIN_TOOLS_REQUIRED",
+                "LIMIT_CONFIG_ACCESS", "HOST_MRP_TYPE", "HOST_ORGANIZATION", "HOST_LAST_IMPORT_DATE", "LAUNCH_EXTERNAL_TYPE",
+                "OP_CONTROL_FROM_HOST", "OP_CONTROL_INSPECTION", "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP",
+                "G_OPERATION_PK", "REVISION", "CUSTOM_POPUP_REVISION", "REWORK_STEP", "USE_FOR_FAI_PROCESSING",
+                "PLAN_NUMBER", "PLAN_REVISION"));
+        return convertColumnsToSelectQueryString(columnNames, nameSpace);
+    }
+
+    public String getGOperationExtSelectFields(String nameSpace){
+        List<String> columnNames = new ArrayList<>(Arrays.asList("REQ_SFE_WITNESS", "COMMON_OPERATION", "PLAN_APPROVAL_STATUS",
+                "APPROVAL_MTSN", "ATTACH_GRP_APPR", "OPERATION_EXT_ID", "ALLOW_PROCESS_PRERELEASE_TCM", "ALLOW_GROUP_OP_COMPLETION",
+                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP"));
+        return convertColumnsToSelectQueryString(columnNames, nameSpace);
+    }
+
+    private String convertColumnsToSelectQueryString(List<String> columnNameList, String nameSpace){
+        StringBuilder sb = new StringBuilder();
+        for(String columnName : columnNameList){
+            sb.append( (!StringHelper.isNullorEmpty(nameSpace) ? nameSpace + "." : "" ) + columnName + ", ");
+        }
+        sb.replace(sb.length() - 2, sb.length(),  " ");
+        return sb.toString();
+    }
+
+    public String getGOperationHistJoinWithGoperation(String opHistNameSpace, String opCodeNameSpace){
+        return createLeftJoinClause("G_OPERATION_HIST", opHistNameSpace, opCodeNameSpace
+                , new String[]{"BUSINESS_UNIT", "REVISION", "OPERATION_CODE", "PLAN_NUMBER", "PLAN_REVISION"});
+    }
+
+    public String getGOperationExtJoinWithGoperation(String opExtNameSpace, String opCodeNameSpace){
+        return createLeftJoinClause("G_OPERATION_EXT", opExtNameSpace, opCodeNameSpace
+                , new String[]{"G_OPERATION_PK", "REVISION"});
+    }
+
+    public String createLeftJoinClause(String joiningTable, String nameSpaceJoiningTable,
+                                       String nameSpaceToBeJoinedTable, String[] joinColumns){
+        StringBuilder sb = new StringBuilder();
+        sb.append("LEFT JOIN " +
+                joiningTable +
+                (!StringHelper.isNullorEmpty(nameSpaceJoiningTable) ? " " + nameSpaceJoiningTable : "" ) + " \n");
+        String joinClause = "";
+        String conjunction = "ON ";
+        for(int idx=0; idx<joinColumns.length; idx++){
+            joinClause = conjunction
+                    + (!StringHelper.isNullorEmpty(nameSpaceJoiningTable) ? nameSpaceJoiningTable + "." : "" ) + joinColumns[idx]
+                    + " = "
+                    + (!StringHelper.isNullorEmpty(nameSpaceToBeJoinedTable) ? nameSpaceToBeJoinedTable + "." : "" ) + joinColumns[idx]
+                    + " \n";
+            sb.append(joinClause);
+            conjunction = "AND ";
+        }
+        return sb.toString();
+    }
+
+    private String getOperationCodeQuerySql(OperationCodeQueryRequestDTO request){
+        StringBuilder sb = new StringBuilder();
+        sb.append(  "SELECT " +
+                    getGOperationSelectFields("gOp") +
+                    ", gOpHist.G_OPERATION_HIST_PK, " +
+                    getGOperationExtSelectFields("gOpExt") +
+                    "FROM G_OPERATION gOp \n" +
+                    getGOperationHistJoinWithGoperation("gOpHist", "gOp") +
+                    getGOperationExtJoinWithGoperation("gOpExt", "gOp") +
+                    "WHERE 1=1 ");
+
+        //G_Operation fields
+
+        sb.append(" AND gOp.BUSINESS_UNIT IN :businessUnit ");
+
+        if(request.getGOperationPk() != 0){
+            sb.append(" AND gOp.G_OPERATION_PK = :GOperationPk ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
+                sb.append(" AND gOp.OPERATION_CODE LIKE :operationCode ");
+            }
+            else{
+                sb.append(" AND gOp.OPERATION_CODE = :operationCode ");
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOperationDesc())){
+            if(request.getOperationDesc().contains("%") || request.getOperationDesc().contains("_")){
+                sb.append(" AND gOp.OPERATION_DESC LIKE :operationDesc ");
+            }
+            else{
+                sb.append(" AND gOp.OPERATION_DESC = :operationDesc ");
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getrStatus())){
+            sb.append(" AND gOp.R_STATUS = :RStatus ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getRouteCode())){
+            if(request.getRouteCode().contains("%") || request.getRouteCode().contains("_")){
+                sb.append(" AND gOp.ROUTE_CODE LIKE :routeCode ");
+            }
+            else{
+                sb.append(" AND gOp.ROUTE_CODE = :routeCode ");
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
+            sb.append(" AND gOp.OPERATION_CODE in :opCodeList ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getLaunchExternalType())){
+            sb.append(" AND gOp.LAUNCH_EXTERNAL_TYPE = :launchExternalType ");
+        }
+
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlFromHost())){
+            sb.append(" AND gOp.OP_CONTROL_FROM_HOST = :opControlFromHost ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlInspection())){
+            sb.append(" AND gOp.OP_CONTROL_INSPECTION = :opControlInspection ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlManufacturing())){
+            sb.append(" AND gOp.OP_CONTROL_MANUFACTURING = :opControlManufacturing ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlOsp())){
+            sb.append(" AND gOp.OP_CONTROL_OSP = :opControlOsp ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getReworkStep())){
+            sb.append(" AND gOp.REWORK_STEP = :reworkStep ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getUseForFaiProcessing())){
+            sb.append(" AND gOp.USE_FOR_FAI_PROCESSING = :useForFaiProcessing ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getUseAsDevhistRec())){
+            sb.append(" AND gOp.USE_AS_DEVHIST_REC = :useAsDevhistRec ");
+        }
+
+        if(request.getPlanNumber() != null) {
+            sb.append(" AND gOp.PLAN_NUMBER = :planNumber ");
+        }
+
+        if(request.getPlanRevision() != null) {
+            sb.append(" AND gOp.PLAN_REVISION = :planRevision ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
+            sb.append(" AND gOp.APPLIES_TO_IP = :appliesToIp ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToRouting())){
+            sb.append(" AND gOp.APPLIES_TO_ROUTING = :appliesToRouting ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToNc())){
+            sb.append(" AND gOp.APPLIES_TO_NC = :appliesToNc ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
+            sb.append(" AND gOp.APPLIES_TO_SPC = :appliesToSpc ");
+        }
+
+        //G_Operation_Ext fields
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
+            sb.append(" AND gOpExt.APPLIES_TO_TC = :appliesToTc ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToMfg())){
+            sb.append(" AND gOpExt.APPLIES_TO_MFG = :appliesToMfg ");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getApprovalGroup())){
+            if(request.getApprovalGroup().contains("%") || request.getApprovalGroup().contains("_")){
+                sb.append(" AND gOpExt.APPROVAL_GROUP LIKE :approvalGroup ");
+            }
+            else{
+                sb.append(" AND gOpExt.APPROVAL_GROUP = :approvalGroup ");
+            }
+        }
+
+        sb.append(" ORDER BY gOp.OPERATION_CODE ");
+
+        return sb.toString();
+    }
+
+    private void setParameterForOpCodeQuery(OperationCodeQueryRequestDTO request, List<String> businessUnitList, NativeQuery query) {
+        query.setParameterList("businessUnit", businessUnitList);
+
+        if(request.getGOperationPk() != 0){
+            query.setParameter("GOperationPk", request.getGOperationPk());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            query.setParameter("operationCode", request.getOperationCode());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOperationDesc())){
+            query.setParameter("operationDesc", request.getOperationDesc());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getrStatus())){
+            query.setParameter("RStatus", request.getrStatus());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getRouteCode())){
+            query.setParameter("routeCode", request.getRouteCode());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
+            query.setParameter("opCodeList", (request.getOpCodeList() != null && request.getOpCodeList().size() > 0) ?
+                    request.getOpCodeList(): "");
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getLaunchExternalType())){
+            query.setParameter("launchExternalType", request.getLaunchExternalType());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlFromHost())){
+            query.setParameter("opControlFromHost", request.getOpControlFromHost());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlInspection())){
+            query.setParameter("opControlInspection", request.getOpControlInspection());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlManufacturing())){
+            query.setParameter("opControlManufacturing", request.getOpControlManufacturing());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getOpControlOsp())){
+            query.setParameter("opControlOsp", request.getOpControlOsp());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getReworkStep())){
+            query.setParameter("reworkStep", request.getReworkStep());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getUseForFaiProcessing())){
+            query.setParameter("useForFaiProcessing", request.getUseForFaiProcessing());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getUseAsDevhistRec())){
+            query.setParameter("useAsDevhistRec", request.getUseAsDevhistRec());
+        }
+
+        if(request.getPlanNumber() != null) {
+            query.setParameter("planNumber", request.getPlanNumber());
+        }
+
+        if(request.getPlanRevision() != null) {
+            query.setParameter("planRevision", request.getPlanRevision());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
+            query.setParameter("appliesToIp", request.getAppliesToIp());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToRouting())){
+            query.setParameter("appliesToRouting", request.getAppliesToRouting());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToNc())){
+            query.setParameter("appliesToNc", request.getAppliesToNc());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
+            query.setParameter("appliesToSpc", request.getAppliesToSpc());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
+            query.setParameter("appliesToTc", request.getAppliesToTc());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToMfg())){
+            query.setParameter("appliesToMfg", request.getAppliesToMfg());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getApprovalGroup())){
+            query.setParameter("approvalGroup", request.getApprovalGroup());
+        }
+    }
+
+    public List<GOperation> convertRawDataIntoOpCode(List<Object[]> rawOperationCodeWithExtList){
+        List<GOperation> operationList = new ArrayList<>();
+
+        for(Object[] queryResult: rawOperationCodeWithExtList){
+            GOperation opCode = new GOperation();
+
+            //G_OPERATION field
+            opCode.setOperationCode((String) queryResult[0]);
+            opCode.setOperationDesc((String) queryResult[1]);
+            opCode.setPassFail((String) queryResult[2]);
+            opCode.setWarnOfOpenNc((String) queryResult[3]);
+            opCode.setAllowProWOpennc((String) queryResult[4]);
+            opCode.setAllowModsByUsr((String) queryResult[5]);
+            opCode.setOperationOffset(( queryResult[6] != null ) ? ( (BigDecimal) queryResult[6] ) : null);
+            opCode.setOperationOrder(( queryResult[7] != null ) ? ( (BigDecimal) queryResult[7] ).longValue() : null);
+            opCode.setRStatus((String) queryResult[8]);
+            opCode.setDefectPopupSn(( queryResult[9] != null ) ? ( (BigDecimal) queryResult[9] ).longValue() : 0L);
+            opCode.setAppliesToIp((String) queryResult[10]);
+            opCode.setAppliesToRouting((String) queryResult[11]);
+            opCode.setAppliesToNc((String) queryResult[12]);
+            opCode.setAppliesToSpc((String) queryResult[13]);
+            opCode.setBusinessUnit((String) queryResult[14]);
+            opCode.setUseAsDevhistRec((String) queryResult[15]);
+            opCode.setPreventIfPriorIncomplete((String) queryResult[16]);
+            opCode.setWhoModified((String) queryResult[17]);
+            opCode.setDateModified((Date) queryResult[18]);
+            opCode.setSnPopupType((String) queryResult[19]);
+            opCode.setAttachmentGrpTemplate(( queryResult[20] != null ) ? ( (BigDecimal) queryResult[20] ).longValue() : 0L);
+            opCode.setRouteCode((String) queryResult[21]);
+            opCode.setReqToolUsage((String) queryResult[22]);
+            opCode.setMinToolsRequired(( queryResult[23] != null ) ? ( (BigDecimal) queryResult[23] ).longValue() : null);
+            opCode.setLimitConfigAccess((String) queryResult[24]);
+            opCode.setHostMrpType((String) queryResult[25]);
+            opCode.setHostOrganization((String) queryResult[26]);
+            opCode.setHostLastImportDate((Date) queryResult[27]);
+            opCode.setLaunchExternalType((String) queryResult[28]);
+            opCode.setOpControlFromHost((String) queryResult[29]);
+            opCode.setOpControlInspection((String) queryResult[30]);
+            opCode.setOpControlManufacturing((String) queryResult[31]);
+            opCode.setOpControlOsp((String) queryResult[32]);
+            opCode.setGOperationPk(( queryResult[33] != null ) ? ( (BigDecimal) queryResult[33] ).longValue() : 0L);
+            opCode.setRevision(( queryResult[34] != null ) ? ( (BigDecimal) queryResult[34] ).longValue() : 0L);
+            opCode.setCustomPopupRevision(( queryResult[35] != null ) ? ( (BigDecimal) queryResult[35] ).longValue() : null);
+            opCode.setReworkStep((String) queryResult[36]);
+            opCode.setUseForFaiProcessing((String) queryResult[37]);
+            opCode.setPlanNumber(( queryResult[38] != null ) ? ( (BigDecimal) queryResult[38] ).longValue() : null);
+            opCode.setPlanRevision(( queryResult[39] != null ) ? ( (BigDecimal) queryResult[39] ).longValue() : null);
+
+            //G_OPERATION_HIST fields
+            opCode.setGOperationHistPk(( queryResult[40] != null ) ? ( (BigDecimal) queryResult[40] ).longValue() : null);
+
+            //G_OPERATION_EXT fields
+            opCode.setReqSfeWitness((String) queryResult[41]);
+            opCode.setCommonOperation((String) queryResult[42]);
+            opCode.setPlanApprovalStatus((String) queryResult[43]);
+            opCode.setApprovalMtsn(( queryResult[44] != null ) ? ( (BigDecimal) queryResult[44] ).longValue() : null);
+            opCode.setAttachGrpAppr(( queryResult[45] != null ) ? ( (BigDecimal) queryResult[45] ).longValue() : null);
+            opCode.setAllowProcessPreReleaseTcm((String) queryResult[47]);
+            opCode.setAllowGroupOpCompletion((String) queryResult[48]);
+            opCode.setAppliesToTc((String) queryResult[49]);
+            opCode.setAppliesToMfg((String) queryResult[50]);
+            opCode.setCloneAssociatedSpecInst((String) queryResult[51]);
+            opCode.setApprovalGroup((String) queryResult[52]);
+
+            operationList.add(opCode);
+        }
+
+        return operationList;
     }
 }

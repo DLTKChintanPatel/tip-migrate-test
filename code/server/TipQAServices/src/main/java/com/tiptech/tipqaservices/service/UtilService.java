@@ -1,4 +1,4 @@
-// LINT_TAG B444EAE371025FE99B86C88651A984CB3DCADD5CEBA276861389BABCEAD28966
+// LINT_TAG C94A49D7B129E284BFB277DFD7EE613D4A3CED2C1FA23619D53B8A5B60426A99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -277,11 +277,11 @@ public class UtilService {
     public BufferedImage getImageFromHtml(String htmlImageSource) throws IOException {
         BufferedImage image = null;
         String imageSrc = getImageSrcFromImageElement(htmlImageSource);
-        if(htmlImageSource.contains("http")) {
+        if(imageSrc.startsWith("http")) {
             String url = imageSrc.replace(" ", "%20");
             InputStream imageStream = new URL(url).openStream();
             image = ImageIO.read(imageStream);
-        } else if(htmlImageSource.contains("data:image")) {
+        } else if(imageSrc.startsWith("data:image")) {
             String imageData = imageSrc.split(",")[1];
             byte[] imageBytes = Base64.getDecoder().decode(imageData);
             InputStream imageStream = new ByteArrayInputStream(imageBytes);

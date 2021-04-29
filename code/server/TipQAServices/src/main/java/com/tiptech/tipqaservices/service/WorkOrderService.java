@@ -1,4 +1,4 @@
-// LINT_TAG F132493C5773B96B7B8475E915BE64D8BB62AA7D27E6F6B1C1BE4FA84F57CB73
+// LINT_TAG E182C60F3834BC2BE958D18B8A3F5F92B75770E7810A26DEDB6E45CAD9A9ED52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2258,6 +2258,9 @@ public class WorkOrderService {
                 instructionList = manufacturingPlanService.getSpecificInstructionsByOperationForCopy(operation, businessUnits, woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub());
             } else if(stepOrder != 0 && stepOrderSub != 0){
                 WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), stepOrder, stepOrderSub, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
+                if(woOpStepResult.getGOperationHistPk() != null && woOpStepResult.getGOperationHistPk() != 0) {
+                    instructionRequest.setGOperationHistPk(woOpStepResult.getGOperationHistPk());
+                }
                 WorkInstructionListResponseDTO responseDTO = shopFloorService.getWorkInstructionList(instructionRequest);
                 if (responseDTO != null) {
                     instructionList = responseDTO.getSpecInstructionList();
@@ -2357,6 +2360,7 @@ public class WorkOrderService {
         requestDTO.setRouteCode(workOrderRecord != null ? workOrderRecord.getTemplateRouteCodeUsed() : null);
         requestDTO.setRouteNumber(workOrderRecord != null ? workOrderRecord.getTemplateRouteNumberUsed() : null);
         requestDTO.setBusinessUnit(workOrderRecord != null ? workOrderRecord.getBusinessUnit() : null);
+        requestDTO.setGOperationHistPk(operationStepsRecord.getGOperationHistPk());
         requestDTO.setIsFromSFEInstruction(true);
         return requestDTO;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 502344F4E422552F84F9168F41A0143F853555EB31B5B385BF724F5B6E93F174
+// LINT_TAG 4325D03EEC86BB7FF687DF29619078A44FA84ABA517395E667B70EB9E6FFC87
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -113,7 +113,8 @@ public class ApprovalGroupController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "ac/getApprGrpRelationOverview", method = RequestMethod.PUT)
     public ApprGroupsOverviewResponseDTO getApprGroupsOverview(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsOverviewResponseDTO response = null;
         try {

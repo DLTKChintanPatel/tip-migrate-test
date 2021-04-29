@@ -1,4 +1,4 @@
-// LINT_TAG 45E32871B6A145AD2BC93F0B5956D6A71DC6C8324B78F28820E06F37B5814603
+// LINT_TAG A284041D6BA5D585B8005E40810A8E24BFE7706F0C87B8535285F17EA3238E0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
@@ -1282,7 +1283,9 @@ public class ShopFloorService {
         req.setWorkOrder(reqWorkOrder); // returning the original reference
 
         GOperation operationCode = null;
-        if(req.getOpcodeRevision()!=null) {
+        if(req.getGOperationHistPk() != null && req.getGOperationHistPk() != 0) {
+            operationCode = operationDAO.getOperationByHist(req.getGOperationHistPk());
+        } else if(req.getOpcodeRevision()!=null) {
             // TODO: should get from operationHistPk of step
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }
@@ -1509,15 +1512,20 @@ public class ShopFloorService {
 
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
-//        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-//        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
-        
-        // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
-//        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
-            response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
-//        } else {
-//            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
-//        }
+
+        if(req.getValidateSuperviseOverride()) {
+            List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+            AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
+
+            if ("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+                response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+            } else {
+                response.setMessage("USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE");
+            }
+        } else {
+            response.setLoginId(acIds.getLoginid());
+        }
+
         return;
     }
 
@@ -4142,7 +4150,9 @@ public class ShopFloorService {
 
         GOperation operationCode = null;
 
-        if(req.getOpcodeRevision() != null) {
+       if (req.getGOperationHistPk() != null && req.getGOperationHistPk() != 0) {
+           operationCode = operationDAO.getOperationByHist(req.getGOperationHistPk());
+       } else if (req.getOpcodeRevision() != null) {
             // should fetch for operaitonHistPk of step
             operationCode = operationDAO.getOperationCodeForStep(req.getOperationCode(), businessUnitList, req.getPlanNumber(), req.getPlanRevision(), req.getOpcodeRevision());
         }

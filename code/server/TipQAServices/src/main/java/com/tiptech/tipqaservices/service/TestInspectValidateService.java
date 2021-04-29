@@ -1,4 +1,4 @@
-// LINT_TAG A939A83E92D82D610D2EFD79AB9842400E79751D88A36EE3590706084B07F7B3
+// LINT_TAG 26DD624E8977DC9E73F1DF212759E15902AF304DE91808FE43656DDC93222F7C
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -193,7 +193,7 @@ public class TestInspectValidateService {
         if(isSuccessful) {
             GOperation gOperation;
             if (!isNull(requestDTO.getGOperationHistPk())) {
-                gOperation = operationDAO.getOperation(requestDTO.getGOperationHistPk());
+                gOperation = operationDAO.getOperationByHist(requestDTO.getGOperationHistPk());
             } else {
                 gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
                 if (gOperation == null) { // then common operation
@@ -219,11 +219,16 @@ public class TestInspectValidateService {
 
         if(isSuccessful) {
             GItemMaster itemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
-            GOperation gOperation = operationDAO.getOperation(requestDTO.getGOperationHistPk());
-//            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
-//            if(gOperation == null) { // then common operation
-//                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
-//            }
+            GOperation gOperation;
+            if (requestDTO.getGOperationHistPk() != null && requestDTO.getGOperationHistPk() != 0) {
+                gOperation = operationDAO.getOperationByHist(requestDTO.getGOperationHistPk());
+            } else {
+                // For safety, though it should not come here if data are not corrupted and request param pass the histPk
+                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
+                if(gOperation == null) { // then common operation
+                    gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+                }
+            }
             //check it's a Non serialized and the param is on
             if("F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())) {
                 GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
