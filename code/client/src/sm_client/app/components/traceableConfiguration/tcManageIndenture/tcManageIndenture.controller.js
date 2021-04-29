@@ -1,4 +1,4 @@
-// LINT_TAG D2CAE83B6B54253BC7DA3A4EA25C61B739E0D32279AE2457FB347F729DF3662E
+// LINT_TAG F632E6CBBA21AB0876D56417FA29C6B989CB6B74835A56469F39C057380DAA14
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -58,6 +58,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
             'nc': true,
             'ri': true,
         };
+
+        $scope.$on('OPERATION_CHANGED', function(event, arg) {
+            if (self.domain.isShopFloorTc) {
+                self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+            }
+        });
     }
 
     generateMap(nodeData) {
