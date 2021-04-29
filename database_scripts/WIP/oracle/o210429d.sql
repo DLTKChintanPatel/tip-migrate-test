@@ -35,6 +35,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
       UPDATE G_ROUTE_OPERATION_STEPS SET G_OPERATION_HIST_PK = NULL;
+	  
+	  UPDATE G_WORK_ORDER_OPERATION_STEPS SET G_OPERATION_HIST_PK = NULL;
 
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
