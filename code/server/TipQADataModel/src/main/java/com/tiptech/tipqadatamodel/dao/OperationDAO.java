@@ -1,4 +1,4 @@
-// LINT_TAG AFE67DB8EA1688C797ECA9D8294C6D52ADF9E12CCCEDE066CB10BF5ABF31CE85
+// LINT_TAG 92682F6C368971964634E614EACA429E14A0A55F4E53F011C5E0003431C98B3F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1862,8 +1862,8 @@ public class OperationDAO extends BaseDAO {
             opCode.setCustomPopupRevision(( queryResult[35] != null ) ? ( (BigDecimal) queryResult[35] ).longValue() : null);
             opCode.setReworkStep((String) queryResult[36]);
             opCode.setUseForFaiProcessing((String) queryResult[37]);
-            opCode.setPlanNumber(( queryResult[38] != null ) ? ( (BigDecimal) queryResult[38] ).longValue() : null);
-            opCode.setPlanRevision(( queryResult[39] != null ) ? ( (BigDecimal) queryResult[39] ).longValue() : null);
+            opCode.setPlanNumber(( queryResult[38] != null ) ? ( (BigDecimal) queryResult[38] ).longValue() : 0L);
+            opCode.setPlanRevision(( queryResult[39] != null ) ? ( (BigDecimal) queryResult[39] ).longValue() : 0L);
 
             //G_OPERATION_HIST fields
             opCode.setGOperationHistPk(( queryResult[40] != null ) ? ( (BigDecimal) queryResult[40] ).longValue() : null);
