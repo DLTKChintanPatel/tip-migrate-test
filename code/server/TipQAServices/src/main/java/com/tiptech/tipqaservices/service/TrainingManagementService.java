@@ -1189,11 +1189,7 @@ public class TrainingManagementService {
                 }
             });
         }
-        
-        if(!this.validateSkillLevelForPrereqSkills(tmPersonnelToSkillRelList, response, request.getBusinessUnit(), businessUnitList, request.getPisn())){
-            return response;
-        }
-        
+
         for(GSkillsToEmp gSkillsToEmp: tmPersonnelToSkillRelList){
             GSkillsToEmp gSkillsToEmpUpdate = null;
             GSkillsToEmp fetchedTmSkillsToEmp = null;
@@ -1223,6 +1219,12 @@ public class TrainingManagementService {
 
             if (!canSave) {
                 continue;
+            }
+
+            List<GSkillsToEmp> skilToValidate = new ArrayList<>();
+            skilToValidate.add(gSkillsToEmpUpdate);
+            if(!this.validateSkillLevelForPrereqSkills(skilToValidate, response, request.getBusinessUnit(), businessUnitList, request.getPisn())){
+                return response;
             }
 
             if (isNew) {
