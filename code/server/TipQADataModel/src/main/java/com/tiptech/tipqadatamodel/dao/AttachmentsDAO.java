@@ -1,4 +1,4 @@
-// LINT_TAG CB8128BDC3520C0ACD8A665870A754D7E2E1A0078D28B457066B5EBDFD637404
+// LINT_TAG 996723F98B42A7435CE20F44184933D70499CC6C4F29893682DA9B7A3584E0FC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1357,23 +1357,17 @@ public class AttachmentsDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(200);
 
+        sql.append("INSERT INTO ");
+        sql.append(critTableName);
+        sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
+        sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
+        sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
+        sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
+        sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
+
         if(!isNull(aRequest.getPage())) {
-            sql.append("INSERT INTO ");
-            sql.append(critTableName);
-            sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
-            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
-            sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
-            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
             sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, :PAGE)");
         } else {
-            sql.append("INSERT INTO ");
-            sql.append(critTableName);
-            sql.append(" (AT_SN, AT_REV, FILENAME, STORE_FILE, ATTACHMENT,  ");
-            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, PAGE) ");
-            sql.append(" values (:AT_SN, :AT_REV, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
-            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
             sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, NULL)");
         }
 

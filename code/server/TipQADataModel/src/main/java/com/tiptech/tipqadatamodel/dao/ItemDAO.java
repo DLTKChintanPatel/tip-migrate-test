@@ -1,4 +1,4 @@
-// LINT_TAG AD14CBF33C640D0CB37887692E712170FFDDC2952463058BFE356766672A6603
+// LINT_TAG 84174866D9522E4CACC99377CBDECCAFF13D2BC1993E5E6895CF167D6788ED5C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1826,6 +1826,90 @@ public class ItemDAO extends BaseDAO {
         
         SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
  
+        return snBomUpper;
+    }
+
+    @Transactional
+    public SnBomUpper getSnBomUpperLatestModified(String partNumber, String workOrder, String ulPartRev, List<String> businessUnits) {
+        StringBuilder sql = new StringBuilder(1000);
+        sql.append(" SELECT up.ULSN, up.UL_PART_NUMBER, up.DATE_MODIFIED, \n " +
+                " up.WHO_MODIFIED, up.R_STATUS, up.BOM_REVISION, \n " +
+                " up.BUSINESS_UNIT, up.ATTACHMENT_GRP, up.UL_BOM_MTSN, \n " +
+                " up.UL_PART_REV, up.WORK_ORDER, up.UL_REV, \n " +
+                " up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, \n " +
+                " up.UL_PART_PLANNER, up.SN_BOM_UPPER_PK, up.HOST_ORGANIZATION, \n " +
+                " up.ALTERNATE,  up.HOST_MRP_TYPE, up.HOST_LAST_IMPORT_DATE \n " +
+                " FROM SN_BOM_UPPER up \n " +
+                " WHERE 1 = 1 \n " +
+                " AND up.BOM_REVISION = (SELECT MAX(BOM_REVISION) FROM SN_BOM_UPPER up2 WHERE up2.ULSN = up.ULSN AND up2.BUSINESS_UNIT = up.BUSINESS_UNIT)" +
+                " AND up.BUSINESS_UNIT IN :businessUnits \n" +
+                " AND up.R_STATUS = 'A' \n ");
+        if (!isNullorEmpty(partNumber)) {
+            sql.append(" AND up.UL_PART_NUMBER = :partNumber \n");
+        }
+        if (!isNullorEmpty(ulPartRev)) {
+            sql.append(" AND up.UL_PART_REV = :ulPartRev \n");
+        }
+        if (!isNullorEmpty(workOrder)) {
+            sql.append(" AND up.WORK_ORDER = :workOrder \n");
+        }
+        sql.append(" ORDER BY up.BOM_REVISION DESC, up.DATE_MODIFIED DESC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        if (!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if (!isNullorEmpty(ulPartRev)) {
+            query.setParameter("ulPartRev", ulPartRev);
+        }
+        if (!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+
+        List<Object[]> resultList = query.list();
+        if (resultList.isEmpty()) {
+            return null;
+        }
+
+        SnBomUpper snBomUpper = populateSnBomUpperFromQueryResponseObject(resultList.get(0));
+        return snBomUpper;
+    }
+
+    private SnBomUpper populateSnBomUpperFromQueryResponseObject(Object[] queryResult) {
+        SnBomUpper snBomUpper = new SnBomUpper();
+        int index = 0;
+        snBomUpper.setUlsn(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : 0L);
+        index++;
+        snBomUpper.setUlPartNumber((String) queryResult[index++]);
+        snBomUpper.setDateModified(queryResult[index] != null ? (Date) queryResult[index] : null);
+        index++;
+        snBomUpper.setWhoModified((String) queryResult[index++]);
+        snBomUpper.setRStatus((String) queryResult[index++]);
+        snBomUpper.setBomRevision(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : 1L);
+        index++;
+        snBomUpper.setBusinessUnit((String) queryResult[index++]);
+        snBomUpper.setAttachmentGrp(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : 0L);
+        index++;
+        snBomUpper.setUlBomMtsn(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : 0L);
+        index++;
+        snBomUpper.setUlPartRev((String) queryResult[index++]);
+        snBomUpper.setWorkOrder((String) queryResult[index++]);
+        snBomUpper.setUlRev(queryResult[index] != null ? new BigDecimal(queryResult[index].toString()) : null);
+        index++;
+        snBomUpper.setBomConfigId(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : null);
+        index++;
+        snBomUpper.setLineReplaceableUnit((String) queryResult[index++]);
+        snBomUpper.setCustomerReportable((String) queryResult[index++]);
+        snBomUpper.setUlPartPlanner((String) queryResult[index++]);
+        snBomUpper.setSnBomUpperPk(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : 0L);
+        index++;
+        snBomUpper.setHostOrganization((String) queryResult[index++]);
+        snBomUpper.setAlternate((String) queryResult[index++]);
+        snBomUpper.setHostMrpType((String) queryResult[index++]);
+        snBomUpper.setHostLastImportDate(queryResult[index] != null ? (Date) queryResult[index] : null);
         return snBomUpper;
     }
         

@@ -1,4 +1,4 @@
-// LINT_TAG CE0AE6B8467AAD412757560C57E2430368BB348D521DB37D8DD3B35B725E5E50
+// LINT_TAG 2F39CF815322AFB136F2C9F7334FC8C8F8E2F56F4E59E8F1CC7D50FE721811F6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1501,7 +1501,7 @@ public class AdvProductQualityService extends BaseDAO {
         String processingStatus = "Green";
         for (ApqTaskPlanDTO taskPlan : taskPlanList) {
             GTaskCode taskCode = dmTaskCodeDAO.getDMTaskCode(Arrays.asList(taskPlan.getBusinessUnit()), taskPlan.getTaskCode(), "A");
-            if ("T".equals(taskCode.getAlwScheduleStatImpactApq())) {
+            if (!isNull(taskCode) && "T".equals(taskCode.getAlwScheduleStatImpactApq())) {
                 if ("Late".equals(taskPlan.getScheduleStatus())) {
                     processingStatus = "Red";
                 } else if ("Pending".equals(taskPlan.getScheduleStatus()) && !"Red".equals(processingStatus)) {

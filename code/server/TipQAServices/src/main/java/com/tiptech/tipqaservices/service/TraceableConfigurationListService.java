@@ -1,4 +1,4 @@
-// LINT_TAG 15434DB4ECCA3D88FD00E2B4EADEFE5CE3F5AA4C103C4387D707C70FCAA42833
+// LINT_TAG 7414F50FEFE1E8F2249E4C3B48538476170DDC5B2C14330322A8010C723D1D1E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -37,7 +37,6 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
@@ -2983,12 +2982,19 @@ public class TraceableConfigurationListService {
                 }
 
                 SnLowerLevel snLowerLevel = null;
+                SnLowerLevelExt snLowerLevelExt = null;
                 for(SnBomLower bomLower : bomLowerList) {
                     if(checkDateRange && this.isInvalidComponenetDateRange(woRelDate, woConfigEffDate, snSetup.getWoConfigEffDate(), bomLower)) { // DDD 3/1/2019 : Was not able to test as did have correct data. 
                         continue;                                                                                                                                 //If this function "isInvalidComponenetDateRange" fails contact ddd
                     }
                     snLowerLevel = new SnLowerLevel();
+                    snLowerLevelExt = new SnLowerLevelExt();
                     BeanUtils.copyProperties(snLowerLevel, bomLower);
+                    if(!isNull(bomLower.getSnBomLowerExt())) {
+                        BeanUtils.copyProperties(snLowerLevelExt, bomLower.getSnBomLowerExt());
+                    } else {
+                        snLowerLevelExt.setTraceByInventoryItemNumber("F");
+                    }
                     snLowerLevel.setLlsn(0);
                     snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                     snLowerLevel.setUlRev(snUpperLevel.getUlRev());
@@ -3001,6 +3007,9 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setQaConfirmed("F");
                     snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                     snLowerLevel.setWorkOrder(null);
+                    snLowerLevelExt.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
+                    snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
+                    snLowerLevelExt.setSnLowerLevel(snLowerLevel);
                     itemDAO.saveSnLowerLevel(snLowerLevel);
                 }
             }

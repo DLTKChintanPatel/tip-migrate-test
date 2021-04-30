@@ -38,7 +38,7 @@
 	<detail>
 		<band height="48" splitType="Stretch">
 			<textField textAdjust="ScaleFont">
-				<reportElement x="0" y="3" width="100" height="19" uuid="c01950eb-1176-4f50-806e-b7e42ae4542e"/>
+				<reportElement x="0" y="3" width="600" height="19" uuid="c01950eb-1176-4f50-806e-b7e42ae4542e"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>

@@ -7,6 +7,7 @@
    issue: TWJ-4937
    desc: Add INCLUDE_TRAVELER_IN_GENEALOGY column in SN_SETUP_EXT table as a genealogy report parameter
 */
+set serveroutput on;
 
 DECLARE
     filename varchar(10);

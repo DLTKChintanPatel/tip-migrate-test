@@ -1,4 +1,4 @@
-// LINT_TAG D445DB0976D20B8215C4959DB2A92E976936C4126452E6ADFE6C93A0A224FCA5
+// LINT_TAG 4A8FC01499E9BF5D34B28946D11B07E9D004DA750CE4EFF6F09DD6DEBCB58ADE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -775,19 +775,26 @@ public class CorrectiveActionService extends BaseDAO {
         //Filter those which doesn't have cause code
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
-            CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
+            //TWJ-4571 Now grabbing max type record not rev specific
+            CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
             if(isNullorEmpty(userInfo.getRestrictSupplier())) {
                 caRecords.add(caRecord);    //If internal user
-            } else if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
-                    !isNullorEmpty(userInfo.getRestrictSupplier())) {
-                if (hasSite) {
-                    caRecords.add(caRecord);
-                }
+            } else if(userInfo.getLoginId().equals(caRecord.getCaWhoResp()) &&  !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                caRecords.add(caRecord);
+            } else if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                caRecords.add(caRecord);
             } else {
                 List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
                 boolean hasCauseCode = false;
                 for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-                    hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
+                    //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
+                    //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
+                    if(!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
+                        GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
+                        if(!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))){
+                            hasCauseCode = true;
+                        }
+                    }
                 }
                 if (hasCauseCode && hasSite) {
                     caRecords.add(caRecord);
