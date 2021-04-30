@@ -1,4 +1,4 @@
-// LINT_TAG 3EEA7B4BF0B5A0ED0BE3A5861BB01EAE5443018C21E81ECE98A0EA2D69A41420
+// LINT_TAG 6DC85C2075D821523FBE702B2D3825DBBF837196ED88EE636B696E514906BFAF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1554,51 +1554,26 @@ class TcDetailController extends TraceableConfigurationController {
             this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.editReceiverNumber();
             });
+        } else {
+            if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
+                this.findFormLoaded.riTraceSelect = true;
+            }
+            this.$timeout(() => {
+                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber);
+            }, 0);
         }
     }
 
     riTraceSelectGridClickOK (row) {
         this.$timeout(() => {
-            if (this.userData.businessUnitObj.usePickListCreateConfig == 'T' || this.userData.businessUnitObj.materialTransaction == 'T') {
-                if (row) {
-                    this.setTraceableFields(row);
-                } else {
-                    this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.editReceiverNumber();
-                    });
-                }
+            if (row) {
+                this.setTraceableFields(row);
             } else {
-                if ((this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber)
-                        || (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber)) {
-                    if (row) {
-                        this.setTraceableFields(row);
+                this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.editReceiverNumber();
                     }
-                } else if (this.currentLowerRecord.traceByLotCode == 'T' && this.currentLowerRecord.lotCode) {
-                    if (row) {
-                        let promise = this.$q.resolve(true);
-                        if ((this.currentLowerRecord.dateCode != row.dateCode) ||
-                                (this.currentLowerRecord.heatCode != row.heatCode) ||
-                                (this.currentLowerRecord.traceCode != row.traceCode) ||
-                                (this.currentLowerRecord.inventoryItemNumber != row.inventoryItemNumber) ||
-                                (this.currentLowerRecord.container != row.container) ||
-                                (this.currentLowerRecord.shelfLifeExpiration != row.shelfLifeExpiration)) {
-                            promise = this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
-                            });
-                        }
-                        promise.then(choice => {
-                            if (choice) {
-                                this.setTraceableFields(row);
-                            }
-                        });
-                    } else {
-                        this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                                this.editReceiverNumber();
-                            }
-                        });
-                    }
-                }
+                });
             }
         }, 0);
     }
@@ -3185,7 +3160,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.receiverNumber = "";
-            this.clearTraceability(selectedRowData, true);
+            this.clearTraceability(selectedRowData, true); 
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
             selectedRowData.llSerialNumber = "";

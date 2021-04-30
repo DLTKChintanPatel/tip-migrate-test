@@ -1,4 +1,4 @@
-// LINT_TAG AC76573BB8A116D90B436394ABF94B102D7A14B3DA85D6D7DCDED36706D4E671
+// LINT_TAG 9725F1A38100A995455D124DBD68139F6D6DD507E78B24FCED41CF397640DD2F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -41,6 +41,7 @@ class RiTraceSelectController {
 
     open (partNumber, receiverNum, field, value) {
         this.receiverNum = receiverNum;
+        getGridInstance(this.riTraceListGridContainer).selectRows([], false);
         let params = {
             "receiverNumber": receiverNum,
             "businessUnit":   this.userData.businessUnit
@@ -52,7 +53,10 @@ class RiTraceSelectController {
                     "businessUnit": this.userData.businessUnit
                 };
                 this.dataService.getRiTransactList(params1).then(result => result.data).then(data => {
-                    let rows = data.riTransactList.filter(row => row[field] == value);
+                    let rows = data.riTransactList;
+                    if (field) {
+                        rows = rows.filter(row => row[field] == value);
+                    }
                     rows.forEach(row => {
                         if (row.inventoryItemNumber) {
                             row.container = row.inventoryItemNumber.split("/")[1];
@@ -63,7 +67,32 @@ class RiTraceSelectController {
                     if (rows.length == 1) {
                         parentScope.riTraceSelectGridClickOK(rows[0]);
                     } else if (rows.length == 0) {
-                        parentScope.riTraceSelectGridClickOK(null);
+                        if (this.userData.businessUnitObj.userPickListCreateConfig != 'T' && this.userData.businessUnitObj.materialTransaction != 'T') {
+                            rows = data.riTransactList;
+                            rows.forEach(row => {
+                                if (row.inventoryItemNumber) {
+                                    row.container = row.inventoryItemNumber.split("/")[1];
+                                } else {
+                                    row.container = null;
+                                }
+                            });
+                            if (rows.length == 0) {
+                                parentScope.riTraceSelectGridClickOK(null);
+                            } else {
+                                this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.riTraceListGridData.splice(0, this.riTraceListGridData.length, ...rows);
+                                        angular.element('#riTraceSelect').modal('show');
+                                    } else {
+                                        this.editReceiverNumber();
+                                    }
+                                });
+                            }
+                        } else {
+                            this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.editReceiverNumber();
+                            });
+                        }
                     } else {
                         this.riTraceListGridData.splice(0, this.riTraceListGridData.length, ...rows);
                         angular.element('#riTraceSelect').modal('show');
@@ -88,11 +117,6 @@ class RiTraceSelectController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.riTraceListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -192,12 +216,19 @@ class RiTraceSelectController {
         }
     }
 
+    editReceiverNumber() {
+        this.clearFields();
+        if (parentScope.editReceiverNumber) {
+            parentScope.editReceiverNumber();
+        }
+    }
+
     clearFields() {
         this.riTraceListGridData = [];
     }
 }
 
-export function openRiTraceSelect(pageScope, partNumber, receiverNum, field, value) {
+export function openRiTraceSelect(pageScope, partNumber, receiverNum, field = null, value = null) {
     parentScope = pageScope;
     controller.open(partNumber, receiverNum, field, value);
 }

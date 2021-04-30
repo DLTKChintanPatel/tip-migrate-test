@@ -1,4 +1,4 @@
-// LINT_TAG E2F1F997A319CA774A3F43D100B2313CDB044D07EA3F21910EFAFDC1652A7BC
+// LINT_TAG 22B42A2DBD9B3F69159295ACAA749083F94F2EABF927127FECE76814DE9B8A2A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3426,7 +3426,7 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info('onSelectionChanged', e);
             let selectedRow = e.selectedRowsData[0];
             this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-            if(selectedRow){
+            if (selectedRow) {
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
             }
@@ -17724,51 +17724,21 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.editReceiverNumber();
             });
+        } else {
+            this.$timeout(() => {
+                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber);
+            }, 0);
         }
     }
 
     riTraceSelectGridClickOK (row) {
         this.timeout(() => {
-            if (this.userData.businessUnitObj.usePickListCreateConfig == 'T' || this.userData.businessUnitObj.materialTransaction == 'T') {
-                if (row) {
-                    this.setTraceableFields(row);
-                } else {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.editReceiverNumber();
-                    });
-                }
+            if (row) {
+                this.setTraceableFields(row);
             } else {
-                if ((this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber)
-                        || (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber)) {
-                    if (row) {
-                        this.setTraceableFields(row);
-                    }
-                } else if (this.currentLowerRecord.traceByLotCode == 'T' && this.currentLowerRecord.lotCode) {
-                    if (row) {
-                        let promise = this.$q.resolve(true);
-                        if ((this.currentLowerRecord.dateCode != row.dateCode) ||
-                                (this.currentLowerRecord.heatCode != row.heatCode) ||
-                                (this.currentLowerRecord.traceCode != row.traceCode) ||
-                                (this.currentLowerRecord.inventoryItemNumber != row.inventoryItemNumber) ||
-                                (this.currentLowerRecord.container != row.container) ||
-                                (this.currentLowerRecord.shelfLifeExpiration != row.shelfLifeExpiration)) {
-                            promise = this.domain.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
-                            });
-                        }
-                        promise.then(choice => {
-                            if (choice) {
-                                this.setTraceableFields(row);
-                            }
-                        });
-                    } else {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                            if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                                this.editReceiverNumber();
-                            }
-                        });
-                    }
-                }
+                this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.editReceiverNumber();
+                });
             }
         }, 0);
     }
