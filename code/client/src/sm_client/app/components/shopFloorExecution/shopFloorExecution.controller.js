@@ -1,4 +1,4 @@
-// LINT_TAG A45428D30CC26464FA1796B30D00314FF28528BE3E466E5E2DC5BAE3271B17FB
+// LINT_TAG 10B1417ED7E90D99880D0CC58E178C793C77369697175C4AA07CA70FF5D7841E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17458,8 +17458,8 @@ class ShopFloorExecutionController extends ComponentController {
 
         if (latestStepOrder != -1 && currentQty > latestQty) {
             let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", currentQty);
-            warningMessage = warningMessage.replace("%2%", latestQty);
-            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.warningMessage = warningMessage.replace("%2%", latestQty);
+            angular.element('#sfeWarningMess').modal('show');
             return false;
         }
         return true;
