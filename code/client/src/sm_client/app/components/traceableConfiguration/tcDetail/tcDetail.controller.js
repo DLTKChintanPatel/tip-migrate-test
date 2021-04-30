@@ -1,4 +1,4 @@
-// LINT_TAG 3D9ACE477AB6F3C42475425CB438D04F55376363830D674098C115D6604F6AED
+// LINT_TAG 3EEA7B4BF0B5A0ED0BE3A5861BB01EAE5443018C21E81ECE98A0EA2D69A41420
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2398,7 +2398,8 @@ class TcDetailController extends TraceableConfigurationController {
             "lotCode":             selectedUpperLevel.ulLotCode,
             "traceCode":           selectedUpperLevel.ulTraceCode,
             "inventoryItemNumber": selectedUpperLevel.inventoryItemNumber,
-            "approved":            selectedUpperLevel.deviceApproved  != "T"
+            "approved":            selectedUpperLevel.deviceApproved  != "T",
+            "ulsn":                selectedUpperLevel.ulsn ? selectedUpperLevel.ulsn : 0
         };
         return this.dataService.getapproveDeviceApproval(param)
             .then(result => result.data)
@@ -2430,6 +2431,7 @@ class TcDetailController extends TraceableConfigurationController {
             "inventoryItemNumber": selectedUpperLevel.inventoryItemNumber,
             "checkException":      true,
             "isSerialised":        this.isSerialized, // the spelling is incorrect in the endpoint request dto too
+            "ulsn":                selectedUpperLevel.ulsn ? selectedUpperLevel.ulsn : 0
         };
         return this.dataService.getCheckDeviceApproval(param)
             .then(result => result.data)
