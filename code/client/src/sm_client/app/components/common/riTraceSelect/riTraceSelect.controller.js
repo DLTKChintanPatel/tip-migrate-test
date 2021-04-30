@@ -1,4 +1,4 @@
-// LINT_TAG 9725F1A38100A995455D124DBD68139F6D6DD507E78B24FCED41CF397640DD2F
+// LINT_TAG 46AF8E07324865B75FCF5C917CDD7C612F4112DBD21E0CB9D818D9618B1AFDFB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -79,17 +79,21 @@ class RiTraceSelectController {
                             if (rows.length == 0) {
                                 parentScope.riTraceSelectGridClickOK(null);
                             } else {
-                                this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                this.messageDialogBoxService.show(this.vari[0]['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'], this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        this.riTraceListGridData.splice(0, this.riTraceListGridData.length, ...rows);
-                                        angular.element('#riTraceSelect').modal('show');
+                                        if (rows.length == 1) {
+                                            parentScope.riTraceSelectGridClickOK(rows[0]);
+                                        } else {
+                                            this.riTraceListGridData.splice(0, this.riTraceListGridData.length, ...rows);
+                                            angular.element('#riTraceSelect').modal('show');
+                                        }
                                     } else {
                                         this.editReceiverNumber();
                                     }
                                 });
                             }
                         } else {
-                            this.messageDialogBoxService.show(this.getVariMessage('TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.messageDialogBoxService.show(this.vari[0]['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING'], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.editReceiverNumber();
                             });
                         }
