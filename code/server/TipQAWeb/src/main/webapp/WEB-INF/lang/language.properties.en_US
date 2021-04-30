@@ -230,7 +230,6 @@ HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING=Warning. The Operation Code is curr
 DIT_BIN_LOCATION=DIT Bin Location
 SUPPLIER_AUTHORIZING_DOCUMENT=Supplier Authorizing Document
 DUPLICATE_FIRST_RECEIPT=A duplicate IP First Article Inspection Record already exists in the database.
-CLOCK_OFF_WARNING_MSG=You are currently Clocked On to Operation (%1%). Do you wish to Clock Off?
 REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION=Require Criteria Status Field to be Filled Before Completing Inspection
 G_TYPE_MISSING_GAGE_MASTER_AGENT=G Type missing for Gage Asset Number
 SHOW_INCIDENT=Show Incident
@@ -10340,4 +10339,4 @@ USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE = The User ID entered is not allowed to per
 PLEASE_ENTER_A_WORK_ORDER_SERIAL_NUMBER_COMBINATION=Please enter a valid Work Order Serial Number Combination
 TC_REQUIRED_ASSOCIATED_FIELD = The Traceability Method being used requires the associated field to be populated.
 TC_REQUIRED_ASSOCIATED_FIELD_YES_NO = The Traceability Method being used requires the associated field to be populated. Do you wish to continue?
-
+CLOCK_OFF_WARNING_MSG=You are currently Clocked On to Operation (%1%, %2%, %3%). Do you wish to Clock Off?
