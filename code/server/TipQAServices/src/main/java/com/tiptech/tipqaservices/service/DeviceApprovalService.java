@@ -1,4 +1,4 @@
-// LINT_TAG 48D98EB3F26AEDE7B4F5EEE261A9E700ED7B62C5A839DC5418F53CDCB6BE4368
+// LINT_TAG 907C6A959460ACF664F97DB455E11D50933845978ED038A986B36F041E0D362D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -149,7 +149,12 @@ public class DeviceApprovalService {
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
         DeviceApprovalRequestDTO snUpperRequest = new DeviceApprovalRequestDTO();
         BeanUtils.copyProperties(snUpperRequest, aRequest);
-        SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false, snSetup);
+        SnUpperLevel oldSnUpperLevel = null;
+        if(aRequest.getUlsn() == 0) {
+            oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false, snSetup);
+        } else {
+            oldSnUpperLevel = itemDAO.getSnUpperLevel(aRequest.getBusinessUnit(), aRequest.getUlsn());
+        }
         String approvalStatus = ((aRequest.getApproved()) ? "T" : "F");
         String checkStatus = ((aRequest.getApproved()) ? "F" : "T");
         if(oldSnUpperLevel != null && "T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete())
@@ -208,7 +213,12 @@ public class DeviceApprovalService {
         }
         logger.log(Level.DEBUG, aRequest);
         snSetup = snSetupDAO.getSnSetup(aRequest.getBusinessUnit());
-        SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false, snSetup);
+        SnUpperLevel snUpperLevel = null;
+        if(aRequest.getUlsn() == 0) {
+            snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false, snSetup);
+        } else {
+            snUpperLevel = itemDAO.getSnUpperLevel(aRequest.getBusinessUnit(), aRequest.getUlsn());
+        }
         exceptionsFound = false;
         indentLevel = 1;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5D863807EC8D2279B0D967909ACA0E6AE9CA03C084BDE5995E72C8246198BC2C
+// LINT_TAG 6D36168BD226F89B299A86C7A43BD3071F4B4B8C31B459019D0B1DE2F2540A34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class ApproveDeviceApprovalRequestDTO extends BaseDTO {
     private String traceCode;
     private String inventoryItemNumber;
     private Boolean approved;
+    private long ulsn;
 
     public String getLoginId() {
         return loginId;
@@ -115,6 +116,14 @@ public class ApproveDeviceApprovalRequestDTO extends BaseDTO {
 
     public void setApproved(Boolean approved) {
         this.approved = approved;
+    }
+
+    public long getUlsn() {
+        return ulsn;
+    }
+
+    public void setUlsn(long ulsn) {
+        this.ulsn = ulsn;
     }
 
     @Override
