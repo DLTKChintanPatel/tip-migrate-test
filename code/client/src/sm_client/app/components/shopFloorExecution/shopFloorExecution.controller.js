@@ -1,4 +1,4 @@
-// LINT_TAG 22B42A2DBD9B3F69159295ACAA749083F94F2EABF927127FECE76814DE9B8A2A
+// LINT_TAG FFDC3517770773FD28DEABBD8E5EDEAC9615213E7882DB65BB0A0B2722F8A4A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17756,11 +17756,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setTraceableFields (row) {
-        if (this.currentLowerRecord.traceBySerialNumber == 'T') {
-            this.currentLowerRecord.lotCode = row.lotCode;
-        } else if (this.currentLowerRecord.traceByLotCode == 'T') {
-            this.currentLowerRecord.llSerialNumber = row.beginningSn;
-        }
+        this.currentLowerRecord.lotCode = row.lotCode;
+        this.currentLowerRecord.llSerialNumber = row.beginningSn;
         this.currentLowerRecord.dateCode = row.dateCode;
         this.currentLowerRecord.heatCode = row.heatCode;
         this.currentLowerRecord.traceCode = row.traceCode;

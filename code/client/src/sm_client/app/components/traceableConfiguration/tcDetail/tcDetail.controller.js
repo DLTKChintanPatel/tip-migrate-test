@@ -1,4 +1,4 @@
-// LINT_TAG 6DC85C2075D821523FBE702B2D3825DBBF837196ED88EE636B696E514906BFAF
+// LINT_TAG F19610F825339BA5C8A4A5C4EE16F0DD9C83AB92BE89B5465BAB50B4FF040351
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1591,11 +1591,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     setTraceableFields (row) {
-        if (this.currentLowerRecord.traceBySerialNumber == 'T') {
-            this.currentLowerRecord.lotCode = row.lotCode;
-        } else if (this.currentLowerRecord.traceByLotCode == 'T') {
-            this.currentLowerRecord.llSerialNumber = row.beginningSn;
-        }
+        this.currentLowerRecord.lotCode = row.lotCode;
+        this.currentLowerRecord.llSerialNumber = row.beginningSn;
         this.currentLowerRecord.dateCode = row.dateCode;
         this.currentLowerRecord.heatCode = row.heatCode;
         this.currentLowerRecord.traceCode = row.traceCode;
