@@ -1,4 +1,4 @@
-// LINT_TAG 5892B189FFEC8D9ADC3CA44E810AFCBBBEC3916343850C7023B1FF11242E0818
+// LINT_TAG 9CBF32F96CFB59A7DFCE836766242C35AC27E7194C534B1C0E3B046F7CCBA47A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -128,36 +128,36 @@ class TraceableConfigurationController extends ComponentController {
         return self.$q( ( resolve, reject ) => {
             if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
                 var traceByList = [];
-                list.forEach( function ( element ) {
+                list.forEach( ( element ) => {
                     if (!element.alterOperation) {
                         if ( element.llSupplyType == 'Bulk' ) {
                             return;
                         }
-                        if ( element.traceBySerialNumber == "T" && element.llSerialNumber == null ) {
+                        if ( element.traceBySerialNumber == "T" && self.isNullOrEmptyString(element.llSerialNumber) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SERIAL_NUMBER;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByLotCode == "T" && element.lotCode == null ) {
+                        if ( element.traceByLotCode == "T" && self.isNullOrEmptyString(element.lotCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_LOT_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByDateCode == "T" && element.dateCode == null ) {
+                        if ( element.traceByDateCode == "T" && self.isNullOrEmptyString(element.dateCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_DATE_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByReceiverNumber == "T" && element.receiverNumber == null ) {
+                        if ( element.traceByReceiverNumber == "T" && self.isNullOrEmptyString(element.receiverNumber) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_RECEIVER_NUMBER;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByHeatCode == "T" && element.heatCode == null ) {
+                        if ( element.traceByHeatCode == "T" && self.isNullOrEmptyString(element.heatCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_HEAT_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByTraceCode == "T" && element.traceCode == null ) {
+                        if ( element.traceByTraceCode == "T" && self.isNullOrEmptyString(element.traceCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_TRACE_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByWorkOrder == "T" && element.workOrder == null ) {
+                        if ( element.traceByWorkOrder == "T" && self.isNullOrEmptyString(element.workOrder) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_WORK_ORDER;
                             traceByList.push( traceby );
                         }
@@ -165,11 +165,11 @@ class TraceableConfigurationController extends ComponentController {
                         //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
                         //     traceByList.push(traceby);
                         // }
-                        if ( element.traceByShelfLife == "T" && element.lifeCycleDuration == null ) {
+                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.lifeCycleDuration) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByInventoryItemNumber == "T" && element.inventoryItemNumber == null ) {
+                        if ( element.traceByInventoryItemNumber == "T" && self.isNullOrEmptyString(element.inventoryItemNumber) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].INVENTORY_ITEM_NUMBER;
                             traceByList.push( traceby );
                         }
@@ -178,7 +178,7 @@ class TraceableConfigurationController extends ComponentController {
 
                 if ( traceByList.length > 0 ) {
                     if (!failSilent) {
-                        self.warningMessage = self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD;
+                        self.warningMessage = self.domain.snSetup.invokeTraceControl == "M" ?  self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD_YES_NO : self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD;
                         self.warningMessage += '\n\n';
                         for (let item of traceByList) {
                             self.warningMessage += '    - ' + item + '\n';

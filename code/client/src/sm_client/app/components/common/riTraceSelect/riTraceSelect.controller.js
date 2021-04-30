@@ -1,4 +1,4 @@
-// LINT_TAG FA3321141B5B22C8B0BB01C120E95808915E2030C8496C4157ECAB931094FA9D
+// LINT_TAG AC76573BB8A116D90B436394ABF94B102D7A14B3DA85D6D7DCDED36706D4E671
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -56,6 +56,8 @@ class RiTraceSelectController {
                     rows.forEach(row => {
                         if (row.inventoryItemNumber) {
                             row.container = row.inventoryItemNumber.split("/")[1];
+                        } else {
+                            row.container = null;
                         }
                     });
                     if (rows.length == 1) {

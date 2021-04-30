@@ -809,7 +809,7 @@ class IpInspectController extends ComponentController {
             }
 
             // Inspection Type
-            if ( self.myType.dfltNewInspType ) {
+            if ( self.myType.dfltNewInspType && !self.newRec.iptype) {
                 self.newRec.iptype = self.myType.dfltNewInspType;
             }
         }

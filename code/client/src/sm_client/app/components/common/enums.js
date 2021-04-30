@@ -1,5 +1,5 @@
 
-// LINT_TAG 182D9AB04C4343B66FCEFAB181E0BD09A4822452F52A42FF2FF40D1A943D6232
+// LINT_TAG 2FAD1EA0AAF77C718AF1DDF2D8F237112826778B5412DF70E4F75951C0B5B480
 'use strict';
 
 class Enums {
@@ -1153,6 +1153,8 @@ class Enums {
         this.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfePromptDataSegmentTcmTransactionInGenericName';
         this.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER = 'sfeMaterialExpirViewOverrideGridContainer';
         this.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME = 'sfeMaterialExpirViewOverrideGridGenericName';
+        this.DATA_SEGMENT_SUP_OVERRIDE_GENERIC_NAME = 'dataSegmentSupOverrideGenericName';
+        this.DATA_SEGMENT_SUP_OVERRIDE_GRID_CONTAINER = 'dataSegmentSupOverrideGridContainer';
         // Work Order Relation
         this.WORK_ORDER_RELATION_GRID_CONTAINER = "tcmWorkOrderGridContainer";
         this.WORK_ORDER_RELATION_GRID_GENERIC_NAME = "tcmWorkOrderGridListGenericName";

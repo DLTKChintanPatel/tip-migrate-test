@@ -1,9 +1,10 @@
-// LINT_TAG 5E4150CC8322F8FC02F49D06DA739517BD1028A93CAA0FA3F2FA0B1D33FD0F42
+// LINT_TAG B8EC77471E75A6F03CC067D0AE99040D6444BED4CA492C99F783E9AF47B7CEC6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SpecificInstructionApprovalsController extends SpecificInstructionController {
     constructor(specificInstructionApprovalsService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -47,9 +48,23 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
         }
     }
 
+    setPlanApprovalType(specInst) {
+        if (specInst && this.isFromMfgPlan) {
+            specInst.planningApprovalType = lodash.get(this, "mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType", null);
+        }
+    }
+
     refreshSpecInstData(newSnSpecInst) {
+        this.setPlanApprovalType(newSnSpecInst);
         angular.merge(this.domain.currentSelectedSpecificInstructionRecord, newSnSpecInst);
         this.domain.originalSpecificInstructionData = newSnSpecInst;
+        if (this.domain.specificInstructionGridData && newSnSpecInst) {
+            this.domain.specificInstructionGridData.forEach(instruction => {
+                if (instruction && instruction.specInstSn == newSnSpecInst.specInstSn && instruction.businessUnit == newSnSpecInst.businessUnit) {
+                    lodash.merge(instruction, newSnSpecInst);
+                }
+            });
+        }
         this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
     }
 }
