@@ -1,4 +1,4 @@
-// LINT_TAG 7B1DB38768C751F2E275AD099381B18102AD839AD0658950EF4B0F2A58BFA681
+// LINT_TAG E2F1F997A319CA774A3F43D100B2313CDB044D07EA3F21910EFAFDC1652A7BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3424,6 +3424,13 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            let selectedRow = e.selectedRowsData[0];
+            this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
+            if(selectedRow){
+                this.setCurrentOperation(selectedRow, this);
+                this.changeSelectedOpRow(selectedRow);
+            }
+            
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
         };
 
@@ -4794,7 +4801,9 @@ class ShopFloorExecutionController extends ComponentController {
                             this.getClockState().then(() => {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
                                     if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                                        this.domain.offClockOffWarn = true;
                                         this.clockOff().then(() => {
+                                            this.domain.offClockOffWarn = false;
                                             this.advanceOperation(groupManagementInfo);
                                             this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
                                         });
@@ -5344,12 +5353,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.witnessCommentAttachSettings.isViewOnly = false;
                     self.getWitnessTransQuantity();
                     self.doExtendChecks = false;
-                    runClockOn(self.witnessLoginId, self.domain, self).then(result => {
-                        if (result.clockedOn) {
-                            self.getClockState(self.witnessLoginId);
-                        }
-                        self.loadSnWitnessedList();
-                    });
+                    self.loadSnWitnessedList();
                 }
             });
         }
@@ -5375,7 +5379,6 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#witnessModal').modal("hide");
         this.nonWitnessSerialNumbers = [];
         this.witnessSerialNumbers = [];
-        this.clockOffWitness();
         this.witnessAuthenticated = false;
         this.witnessLoginId = "";
         this.witnessPassword = "";
@@ -5520,7 +5523,6 @@ class ShopFloorExecutionController extends ComponentController {
                 this.warningMessage = data.data.messsage;
                 this.openWarningModel();
             }
-            this.clockOffWitness();
 
             this.witnessLoginId = "";
             this.witnessPassword = "";

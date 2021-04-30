@@ -1,4 +1,4 @@
-// LINT_TAG A4B859464600646338CDCEDAA73B0E0110FBFD4C7639A2D150D64D1FADA5E975
+// LINT_TAG 6D9D237103CC3589CBB5EBE7460D341BAB061D7EB8EBCF5207615CA2AC772E69
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -207,6 +207,8 @@ class SfeTestInspectListController extends SfeTestInspectController {
             //Already clokcked on to other operation
             let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
             this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
+            this.warningMessage = this.warningMessage.replace( "%2%", this.domain.clockState.stepOrder );
+            this.warningMessage = this.warningMessage.replace( "%3%", this.domain.clockState.stepOrderSub );
             angular.element( "#tiAlreadyClockedOnModal" ).modal( "show" );
         } else if ( this.domain.clockState && this.domain.clockState.transactType == "I" && this.checkMatchStep() ) {
             //Already clokcked on to current operation

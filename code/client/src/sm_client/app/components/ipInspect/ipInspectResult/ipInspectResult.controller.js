@@ -1,4 +1,4 @@
-// LINT_TAG 615D42296E01F1B66AB8E241900204300129CDF1E40C5AFC84DD11B9C5B5E2DC
+// LINT_TAG ABB770772E58B122522CB41199CB679B3DD2AE2DD4D2985CDDE0A48770A9C7A6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1591,7 +1591,9 @@ class IpInspectResultController extends IpInspectController {
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
                     if (this.domain.locus == "SFE") {
+                        this.domain.externalDomain.offClockOffWarn = true;
                         runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                            this.domain.externalDomain.offClockOffWarn = false;
                             if ( result.clockedOff ) {
                                 this.getFinalClockState();
                             }
