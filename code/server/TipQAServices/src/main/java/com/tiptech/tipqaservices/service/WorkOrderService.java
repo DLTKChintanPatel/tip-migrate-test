@@ -1,4 +1,4 @@
-// LINT_TAG E182C60F3834BC2BE958D18B8A3F5F92B75770E7810A26DEDB6E45CAD9A9ED52
+// LINT_TAG 7740A734DED4BE6580D5347EE84C088FE57A8BCFE1F1918729D1B31AFBC23943
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1010,7 +1010,7 @@ public class WorkOrderService {
         TcBOMResponseDTO response = new TcBOMResponseDTO();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
         String defaultWo = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
-        SnBomUpper upper = itemDAO.getsnBomUpperLevel(workOrder.getPartNumber(), defaultWo, workOrder.getPartRevision(), buList);
+        SnBomUpper upper = itemDAO.getSnBomUpperLatestModified(workOrder.getPartNumber(), defaultWo, workOrder.getPartRevision(), buList);
 
         if (upper == null) {
             return response;
