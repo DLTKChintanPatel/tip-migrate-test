@@ -64,6 +64,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
@@ -655,7 +656,18 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.in( "businessUnit", buList ) );
         //can create reinspects so we only care about the most max fai
-        DetachedCriteria maxId = DetachedCriteria.forClass(IpFirstReceipt.class).setProjection( Projections.max("ipFirstReceiptPk") );
+        DetachedCriteria maxId = DetachedCriteria.forClass(IpFirstReceipt.class);
+        Projection proj = Projections.max("ipFirstReceiptPk");
+        maxId.add( Restrictions.eq( "partNumber", partNumber ) );
+        maxId.add( Restrictions.in( "businessUnit", buList ) );
+        if ( StringUtils.isNotEmpty( partRevision ) ) {
+            maxId.add( Restrictions.eq( "partRevision", partRevision ) );
+        }
+        if ( StringUtils.isNotEmpty( operationCode ) ) {
+            maxId.add( Restrictions.eq( "operationCode", operationCode ) );
+        }
+        maxId.setProjection(proj);
+
         cr.add( Property.forName("ipFirstReceiptPk").eq(maxId) ).list();
 
         if ( StringUtils.isNotEmpty( partRevision ) ) {
@@ -664,7 +676,7 @@ public class InspectionDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( operationCode ) ) {
             cr.add( Restrictions.eq( "operationCode", operationCode ) );
         }
-        List<IpFirstReceipt> list = (List<IpFirstReceipt>) cr.list();
+        List<IpFirstReceipt> list = cr.list();
         return list;
     }
 

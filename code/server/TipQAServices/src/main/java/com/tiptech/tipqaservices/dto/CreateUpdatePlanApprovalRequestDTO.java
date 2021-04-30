@@ -1,8 +1,9 @@
-// LINT_TAG E6A3820FD858BE9613A7D29D9DB0EC58109DFDDD32DF0DA08168EC3453A66685
+// LINT_TAG 58B89BDA8845FCE1E75E0D937A965A18D09F6D047D81ED34E9B7E064F931A5F0
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 
@@ -16,8 +17,9 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     private String planApprovalStatus;
     private String workOrder;
     private List<GWorkOrders> updatedChildWorkOrders;
+    private SnSpecInstructions snSpecInstructionsResponse;
     private List<WorkOrderOperationStepModifiedResponseDTO> stepsChangedUnderLatestChangeEvent;
-    
+
     public List<GPlanAppr> getApprovalList() {
         return approvalList;
     }
@@ -80,5 +82,13 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
 
     public void setStepsChangedUnderLatestChangeEvent(List<WorkOrderOperationStepModifiedResponseDTO> stepsChangedUnderLatestChangeEvent) {
         this.stepsChangedUnderLatestChangeEvent = stepsChangedUnderLatestChangeEvent;
+    }
+
+    public SnSpecInstructions getSnSpecInstructionsResponse() {
+        return snSpecInstructionsResponse;
+    }
+
+    public void setSnSpecInstructionsResponse(SnSpecInstructions snSpecInstructionsResponse) {
+        this.snSpecInstructionsResponse = snSpecInstructionsResponse;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 492F68861BD2A5CFEDF8E74BA5FC69B1F61C1CC3796BA0117296606B0136CF7A
+// LINT_TAG C95459020F023DF1AB2E27E76AA7BC1D886BE2AEAD89C7D9E4AFA17B1F42B7D8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2229,6 +2229,7 @@ public class ManufacturingPlanService {
             response.setApprovalList(items); // So that client can know the plan item is approved or not along with the revision
             if(items.stream().anyMatch(x -> "APPROVED".equals(x.getPlanApprovalStatus()))) {
                 response.setPlanApprovalStatus("APPROVED");
+                setFirstApprovedSpecificInstruction(response, items);
             }
 
             // Check if Work Order Item has been approved, if so then update child work orders
@@ -2245,6 +2246,15 @@ public class ManufacturingPlanService {
             }
         }
         return response;
+    }
+
+    private void setFirstApprovedSpecificInstruction(CreateUpdatePlanApprovalRequestDTO response, List<GPlanAppr> items) {
+        for(GPlanAppr item: items) {
+            if ("INSTRUCTIONS".equals(item.getPlanItem()) && "APPROVED".equals(item.getPlanApprovalStatus())) {
+                response.setSnSpecInstructionsResponse(snSpecInstDAO.getSpecificInstructionDetails(item.getSpecInstSn(), item.getBusinessUnit(), null));
+                break;
+            }
+        }
     }
 
     private void mergeAllWoOrdersForMFG(List<String> newList, List<String> oldList) {
