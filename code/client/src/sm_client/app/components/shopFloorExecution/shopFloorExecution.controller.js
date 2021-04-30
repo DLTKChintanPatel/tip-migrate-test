@@ -1,4 +1,4 @@
-// LINT_TAG 10B1417ED7E90D99880D0CC58E178C793C77369697175C4AA07CA70FF5D7841E
+// LINT_TAG 7B1DB38768C751F2E275AD099381B18102AD839AD0658950EF4B0F2A58BFA681
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16987,6 +16987,12 @@ class ShopFloorExecutionController extends ComponentController {
             }, 0);
         }
         return deferred.promise;
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.formLoaded.ncWorkFlowHoldStatus = false;
+        }, 0);
     }
 
     unconfirmLowerLevel(lowerLevel) {
