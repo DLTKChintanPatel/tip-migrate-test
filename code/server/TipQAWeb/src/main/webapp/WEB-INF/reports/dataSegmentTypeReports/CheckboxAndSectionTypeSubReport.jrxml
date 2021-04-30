@@ -43,12 +43,16 @@
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{checkboxTypeSegBool} == true]]></printWhenExpression>
 			<image>
-				<reportElement x="130" y="0" width="20" height="18" uuid="82856d7c-1e7e-48c9-8c3b-ee9f5a13a9a6"/>
+				<reportElement x="175" y="0" width="20" height="18" uuid="82856d7c-1e7e-48c9-8c3b-ee9f5a13a9a6">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<imageExpression><![CDATA[$F{checkboxCheckedBool} == true ? "/image/checkboxChecked.png" : "/image/checkboxUnchecked.png"]]></imageExpression>
 			</image>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="false">
-				<reportElement positionType="Float" x="0" y="0" width="120" height="18" isRemoveLineWhenBlank="true" uuid="9d871aa7-070b-4404-b897-c59ec6c6177b"/>
-				<textElement markup="none">
+				<reportElement positionType="Float" x="0" y="0" width="170" height="18" isRemoveLineWhenBlank="true" uuid="9d871aa7-070b-4404-b897-c59ec6c6177b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" markup="none">
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{checkboxLabel}]]></textFieldExpression>
@@ -57,7 +61,7 @@
 		<band height="40">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{sectionHeaderTypeSegBool} == true]]></printWhenExpression>
-			<textField>
+			<textField textAdjust="ScaleFont">
 				<reportElement x="0" y="10" width="752" height="30" uuid="78ef18e0-e001-41cf-8f29-1c79977b8cfb"/>
 				<textElement>
 					<font isBold="true"/>

@@ -40,9 +40,11 @@
 	<detail>
 		<band height="55" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="110" y="2" width="610" height="48" uuid="892c5253-222c-4bf8-838b-e2c1263d8339">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="200" y="2" width="530" height="48" uuid="892c5253-222c-4bf8-838b-e2c1263d8339">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="10" bottomPadding="0" rightPadding="0">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -53,8 +55,10 @@
 				<textElement verticalAlignment="Middle" markup="html"/>
 				<textFieldExpression><![CDATA[$F{textBoxValue}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="3" width="100" height="19" uuid="c01950eb-1176-4f50-806e-b7e42ae4542e"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="3" width="190" height="19" uuid="c01950eb-1176-4f50-806e-b7e42ae4542e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
@@ -64,7 +68,7 @@
 		<band height="40">
 			<printWhenExpression><![CDATA[$F{showAttachmentsBool} == true]]></printWhenExpression>
 			<staticText>
-				<reportElement mode="Opaque" x="8" y="0" width="712" height="16" backcolor="#A6A6A6" uuid="60086c5d-a81b-459d-9382-e9ef07b084e0"/>
+				<reportElement mode="Opaque" x="8" y="0" width="722" height="16" backcolor="#A6A6A6" uuid="60086c5d-a81b-459d-9382-e9ef07b084e0"/>
 				<text><![CDATA[Attachments:]]></text>
 			</staticText>
 			<subreport>
