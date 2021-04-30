@@ -43,9 +43,10 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private String upperLevelWorkOrder;
     private String upperLevelLotCode;
     private String upperLevelQuantity;
+    private String warehouse;
     private String rStatus;
 
-    public TransactOrReturnMaterialRequestDTO(String businessUnit,String transactionType, String lowerLevelPartNumber,BigDecimal lowerLevelQuantity,long lowerLevelStepOrder,BigDecimal lowerLevelIssuedQuantity,String lowerLevelInventoryItemNumber,String lowerLevelLotCode,String lowerLevelSerialNumber,String container,String traceByInventoryItemNumber,String traceByLotCode,String traceBySerialNumber,String upperLevelInventoryItemNumber,String upperLevelSerialNumber,String upperLevelPartNumber,String upperLevelWorkOrder,String upperLevelLotCode,String upperLevelQuantity,String rStatus) {
+    public TransactOrReturnMaterialRequestDTO(String businessUnit,String transactionType, String lowerLevelPartNumber,BigDecimal lowerLevelQuantity,long lowerLevelStepOrder,BigDecimal lowerLevelIssuedQuantity,String lowerLevelInventoryItemNumber,String lowerLevelLotCode,String lowerLevelSerialNumber,String container,String traceByInventoryItemNumber,String traceByLotCode,String traceBySerialNumber,String upperLevelInventoryItemNumber,String upperLevelSerialNumber,String upperLevelPartNumber,String upperLevelWorkOrder,String upperLevelLotCode,String upperLevelQuantity,String warehouse,String rStatus) {
         this.businessUnit = businessUnit;
         this.transactionType = transactionType;
         this.lowerLevelPartNumber = lowerLevelPartNumber;
@@ -65,7 +66,8 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.upperLevelWorkOrder = upperLevelWorkOrder;
         this.upperLevelLotCode = upperLevelLotCode;
         this.upperLevelQuantity = upperLevelQuantity;
-        this.rStatus = getrStatus();
+        this.warehouse = warehouse;
+        this.rStatus = rStatus;
     }
 
     public TransactOrReturnMaterialRequestDTO() {
@@ -224,4 +226,19 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.upperLevelQuantity = upperLevelQuantity;
     }
 
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
 }

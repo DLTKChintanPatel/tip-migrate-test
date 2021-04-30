@@ -79,7 +79,7 @@ public class TCMAllocationStatusDAO extends BaseDAO {
 
     public BigDecimal getToFixedOrIntegerValue(BigDecimal issuedQty)
     {
-        BigDecimal response = new BigDecimal(45);
+        BigDecimal response = new BigDecimal(0);
         if (issuedQty.scale() > 4) {
             response = issuedQty.setScale(4, RoundingMode.HALF_UP);
         } else {
