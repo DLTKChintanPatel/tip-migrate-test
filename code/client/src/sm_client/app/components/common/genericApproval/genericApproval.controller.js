@@ -1,4 +1,4 @@
-// LINT_TAG F9F4966812E5E8B0A7BACC0E01605CCADCB1C733289F4A4570EE500968F47AC5
+// LINT_TAG F00741B90E0F2040613F0B8698C2CF7935AF7514A7AE693D04FE34D1EEAC9CF2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -317,15 +317,7 @@ class GaApprovalsController extends ComponentController {
 
     reload (data) {
         this.loadGAApprovalsGrid();
-        if (this.parentVm.refreshWorkOrder) {
-            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
-        }
-        if (this.parentVm.refreshParentData) {
-            this.parentVm.refreshParentData();
-        }
-        if (this.parentVm.refreshSpecInstData) {
-            this.parentVm.refreshSpecInstData(data.snSpecInstructionsResponse);
-        }
+        this.notifyParentToUpdateData(data);
         if (data.gWorkOrderResponse) {
             if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {
                 this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(data.gWorkOrderResponse.dateModifiedRouting);
@@ -333,6 +325,18 @@ class GaApprovalsController extends ComponentController {
             if (data.gWorkOrderResponse.whoModifiedRouting && !this.fromMdWorkOrder) {
                 this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
             }
+        }
+    }
+
+    notifyParentToUpdateData(data) {
+        if (this.parentVm.refreshWorkOrder) {
+            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
+        }
+        if (this.parentVm.refreshParentData) {
+            this.parentVm.refreshParentData();
+        }
+        if (this.parentVm.refreshSpecInstData && data.snSpecInstructionsResponse) {
+            this.parentVm.refreshSpecInstData(data.snSpecInstructionsResponse);
         }
     }
 
@@ -515,12 +519,7 @@ class GaApprovalsController extends ComponentController {
                             }
                         });
                         if (approved) {
-                            if (this.parentVm.refreshWorkOrder) {
-                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
-                            }
-                            if (this.parentVm.refreshParentData) {
-                                this.parentVm.refreshParentData();
-                            }
+                            this.notifyParentToUpdateData(data);
                         }
                     }
                     this.loadGAApprovalsGrid();
