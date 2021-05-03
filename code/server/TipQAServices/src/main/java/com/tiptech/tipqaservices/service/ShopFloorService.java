@@ -1,4 +1,4 @@
-// LINT_TAG B205E6C7F9B6685A88FFBD5C3BA3188FCEDE6DBC7E6D18E327403167C9CF4C29
+// LINT_TAG C38A280D69565BAF09D033B1CEF770EE7453ECF47BAFE805694BED1B681D75BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3274,7 +3274,8 @@ public class ShopFloorService {
         UpdateWorkOrderOperationStepsRequestDTO parentOperationObject = new UpdateWorkOrderOperationStepsRequestDTO();
         long scrapQty = 0;
         for(WorkOrderOperationsResponseDTO op : operationList) {
-            if(!op.getOperationStatus().equals("C") && !op.getLaunchExternalType().equals("P")){
+            if(!op.getOperationStatus().equals("C") && !op.getLaunchExternalType().equals("P")
+                    && !("Y".equals(op.getAltOperation()) && (op.getAlternateGrp() == null || allSubStepsInAlternateGroupComplete(op, operationList)))){
                 stepComplete = false;
                 scrapQty += op.getQtyScrap().longValue();
             } else if (!op.getOperationStatus().equals("C") && op.getLaunchExternalType().equals("P")) {
@@ -3284,15 +3285,30 @@ public class ShopFloorService {
                 scrapQty += op.getQtyScrap().longValue();
             }
         }
-        if(parentOperation && request.getWorkOrderOperationStep().getStepOrderSub() == operationList.get(operationList.size()-1).getStepOrderSub()) {
-            parentOperationObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
-            parentOperationObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
-            if(stepComplete) {
-                parentOperationObject.setOperationStatus("C");
-            } else {
-                parentOperationObject.setOperationStatus("S");
+        if(parentOperation ) {
+            int idx = operationList.size() - 1;
+            WorkOrderOperationsResponseDTO lastToBeProcessedStep = operationList.get(idx);
+            boolean canProcessParentStep = true;
+            while(request.getWorkOrderOperationStep().getStepOrderSub() != lastToBeProcessedStep.getStepOrderSub()) {
+                if("C".equals(lastToBeProcessedStep.getOperationStatus()) || lastToBeProcessedStep.getLaunchExternalType().equals("P")
+                        || ("Y".equals(lastToBeProcessedStep.getAltOperation()) && (lastToBeProcessedStep.getAlternateGrp() == null || allSubStepsInAlternateGroupComplete(lastToBeProcessedStep, operationList)))) {
+                    idx -= 1;
+                    lastToBeProcessedStep = operationList.get(idx);
+                } else {
+                    canProcessParentStep = false;
+                    break;
+                }
             }
-            workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
+            if(canProcessParentStep) {
+                parentOperationObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
+                parentOperationObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
+                if(stepComplete) {
+                    parentOperationObject.setOperationStatus("C");
+                } else {
+                    parentOperationObject.setOperationStatus("S");
+                }
+                workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
+            }
         }
         if(operationList.size() == 1 || request.getWorkOrderOperationStep().getStepOrderSub() == operationList.get(operationList.size()-1).getStepOrderSub()) {
             lastSubStep = true;
