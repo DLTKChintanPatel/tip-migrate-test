@@ -1,5 +1,5 @@
 
-// LINT_TAG A104F7FD9D6E11B4F94E581466AA22A27D1B2A84C5048244095325CF0B588608
+// LINT_TAG 4F4F9191CFE2332CE9F6A8D4D980D6DCA3A204E6A36D361BC5CDDBA55E08FFEC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -628,7 +628,11 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
         clearObject.gtype = gtData.gtype;
         clearObject.stockRoom = gtData.stockRoom;
         clearObject.stockRoomList = gtData.stockRoomList;
-        clearObject.calStandard = gtData.calStandard ? true : false;
+        if (gtData.screenName == "specificCalibrationDetail") {
+            clearObject.calStandard = undefined;
+        } else {
+            clearObject.calStandard = gtData.calStandard ? true : false;
+        }
         childScope.gtDataReadOnly = gtData.readOnly;
         childScope.isForTransfer = gtData.isForTransfer ? true : false;
     }

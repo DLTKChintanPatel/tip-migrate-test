@@ -1,4 +1,4 @@
-// LINT_TAG 420CDBD720F24B97AF16E3E99FF8F98BB531B1376EAFDEB5261BC33231724151
+// LINT_TAG D87C4741B3EC24389559B22504FB288A168CB42155568D57621D5BADC369853B
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -198,8 +198,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                     "gtype":         this.userData.gtData.gtype,
                     "stockRoom":     this.userData.gtData.stockRoom,
                     "stockRoomList": this.userData.gtData.stockRoomList,
-                    "calStandard":   true,
-                    "readOnly":      true
+                    "readOnly":      true,
+                    "screenName":    "specificCalibrationDetail"
                 };
                 openAssetNumberFindForm(this, false, gtData, null);
             } else {
