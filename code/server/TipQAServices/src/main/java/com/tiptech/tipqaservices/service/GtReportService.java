@@ -1071,7 +1071,7 @@ public class GtReportService {
             gtResultRequestDTO.setGtsn(gtProcessItem.getGtsn());
             gtResultRequestDTO.setToolNum(request.getToolNum());
             gtResultRequestDTO.setBusinessUnit(request.getBusinessUnit());
-            gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO));
+            gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO, attachmentList));
             if ("P".equals(request.getCalType())) {
                 gtPmMaintenanceResultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(request.getBusinessUnit(), gtProcessItem.getToolNum(), gtProcessItem.getGtsn());
             }
@@ -1542,6 +1542,12 @@ public class GtReportService {
                 gtProcessReportTool.addMeasure(criteria);
                 gtProcessReportToolCriteriaList.add(gtProcessReportTool);
                 gtCalResultPkMap.put(critCode, gtProcessReportTool);
+            }
+            if(!isNull(criteria.getInstAttachmentGrp()) && criteria.getInstAttachmentGrp() > 0 && !isNull(attachmentList)) {
+                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                atReq.setAttachmentGrp(criteria.getInstAttachmentGrp());
+                atReq.setModuleType("GT");
+                attachmentList.add(atReq);
             }
             if(!isNull(criteria.getResultAttachmentGrp()) && criteria.getResultAttachmentGrp() > 0 && !isNull(attachmentList)) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
