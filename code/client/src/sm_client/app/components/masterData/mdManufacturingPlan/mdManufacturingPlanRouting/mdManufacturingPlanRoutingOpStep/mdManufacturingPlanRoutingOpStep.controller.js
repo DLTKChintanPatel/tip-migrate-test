@@ -45,7 +45,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
                 let dataGrid = getGridInstance( self.gridListContainer );
-                dataGrid.selectRows(self.selectedStep, false );
+                if(dataGrid) {
+                    dataGrid.selectRows(self.selectedStep, false );
+                }
             } else {
                 self.opStepListGridData = [];
                 self.domain.routingData.operationSteps = self.opStepListGridData;
