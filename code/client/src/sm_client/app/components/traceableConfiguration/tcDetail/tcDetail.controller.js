@@ -1,4 +1,4 @@
-// LINT_TAG F19610F825339BA5C8A4A5C4EE16F0DD9C83AB92BE89B5465BAB50B4FF040351
+// LINT_TAG A4AB862DD6228498AAB7EFCAD77EB91BA5B804A94382B3C7EC37C250BA127B63
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1587,7 +1587,9 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     isTraceabilityReadOnly (data) {
-        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) || (data.traceByLotCode == 'T' && data.lotCode)) && data.receiverNumber;
+        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
+                (data.traceByLotCode == 'T' && data.lotCode) ||
+                (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber;
     }
 
     setTraceableFields (row) {

@@ -1,4 +1,4 @@
-// LINT_TAG C22670621F302599320C31010EA5ED94E115B7E25FDB62A7DD835092134D7F0A
+// LINT_TAG 61908A8620E9A22619439A0A5A629DAF25190894291E7DFC86A3DCE1D8E0E63D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17752,7 +17752,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isTraceabilityReadOnly (data) {
-        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) || (data.traceByLotCode == 'T' && data.lotCode)) && data.receiverNumber;
+        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
+                (data.traceByLotCode == 'T' && data.lotCode) ||
+                (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber;
     }
 
     setTraceableFields (row) {
