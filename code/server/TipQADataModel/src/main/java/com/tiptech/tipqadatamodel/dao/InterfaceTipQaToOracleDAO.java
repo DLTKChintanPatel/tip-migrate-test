@@ -3035,7 +3035,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDisp.setDateModified(now);
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
             Long transactionOwner = getTransactionOwner(agentInfo);
-            boolean tableExists = isTableExists(agentInfo, session, logId, logs, "RCV_SERIALS_INTERFACE");
+            boolean tableExists = isRCVSerialsInterfaceExist(agentInfo, session, logId, logs);
 
             nextSequence =  getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
@@ -3094,7 +3094,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String traceFromHost = getRiRecordTraceFromHost(agentInfo, gHostTrans, orgId, sessionFactoryORA, logId, logs);
             String sendReceiverNumberAsLotCode = gBusinessUnit.getReceiverAsLotCode();
             Long transactionOwner = getTransactionOwner(agentInfo);
-            boolean tableExists = isTableExists(agentInfo, session, logId, logs, "RCV_LOTS_INTERFACE");
+            boolean tableExists = isRCVLotsInterfaceExist(agentInfo, session, logId, logs);
 
             if ("LOT".equals(traceFromHost) && "F".equals(sendReceiverNumberAsLotCode)) {
                 return response;
@@ -4238,18 +4238,35 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentInfo.getInterfaceOptions().qaToOracleOptions.transactionOwner: -1L;
     }
 
-    public boolean isTableExists(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs, String tableName) throws Exception {
+    public boolean isRCVLotsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         try {
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = :tableName");
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_LOTS_INTERFACE'");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            sqlQuery.setParameter("tableName" , tableName);
             List<Object[]> resultList = sqlQuery.list();
             if(resultList.size() != 0) {
                 return true;
             }
         } catch (Exception e) {
-            logger.error("InterfaceTipQaToOracleDAO.isTableExists Exception ", e);
+            logger.error("InterfaceTipQaToOracleDAO.isRCVLotsInterfaceExist Exception ", e);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+        }
+        return false;
+    }
+
+    public boolean isRCVSerialsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_SERIALS_INTERFACE'");
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
+            if(resultList.size() != 0) {
+                return true;
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceTipQaToOracleDAO.isRCVSerialsInterfaceExist Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
