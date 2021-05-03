@@ -1,4 +1,4 @@
-// LINT_TAG FFDC3517770773FD28DEABBD8E5EDEAC9615213E7882DB65BB0A0B2722F8A4A4
+// LINT_TAG 305C5669E3D619451CB3EAA65A90ADEA19399059937CDA5868457E73A5DFDBD3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1665,6 +1665,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
+        self.domain.eligibleForPerformingReverse = false;
         self.domain.setSfeInstructionData(null);
         self.domain.opChngEventBroadcastedFromOpSelChange = false;
         self.performValidationForSelectedRow(selectedRow, self).then(hasSkill => {
@@ -1765,6 +1766,7 @@ class ShopFloorExecutionController extends ComponentController {
                 self.openWarningModel();
             } else {
                 self.domain.disableReverseFunction = data.disableReverseButton;
+                self.domain.eligibleForPerformingReverse = data.eligibleForPerformingReverse;
                 self.domain.currentOperationInfo.operation = data.operationRecord;
                 self.domain.userHasSkill = true;
                 if ((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode) || data.hasSkills) {
@@ -3430,7 +3432,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
             }
-            
+
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
         };
 
@@ -17802,6 +17804,15 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             });
+        }
+    }
+
+    performReversedOperationStatusFromStarted() {
+        if (this.domain.eligibleForPerformingReverse) {
+            this.reverseOperationStatusFromStarted();
+        } else {
+            let message = this.getVariMessage("OPERATION_CANNOT_BE_REVERSED_AS_COMPLETIONS_RECORDED");
+            this.domain.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }
