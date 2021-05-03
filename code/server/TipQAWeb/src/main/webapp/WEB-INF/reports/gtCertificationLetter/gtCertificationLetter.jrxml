@@ -36,13 +36,14 @@
 	<parameter name="nextCalDate" class="java.util.Date"/>
 	<parameter name="commonRefNum" class="java.lang.String"/>
 	<parameter name="drawingNum" class="java.lang.String"/>
+	<parameter name="certReportMemoText" class="java.lang.String"/>
 	<parameter name="standToolData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="167">
+			<band height="238">
 				<textField>
 					<reportElement x="22" y="37" width="100" height="15" uuid="22e238c9-b4c0-4e6e-909c-9702f3b6ebe2">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
@@ -367,6 +368,28 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$P{nextCalDate}]]></textFieldExpression>
 				</textField>
+				<frame>
+					<reportElement x="0" y="170" width="554" height="48" uuid="170041a7-442c-4acd-a549-804e12beaac8"/>
+					<box>
+						<pen lineWidth="0.75"/>
+						<topPen lineWidth="0.75"/>
+						<leftPen lineWidth="0.75"/>
+						<bottomPen lineWidth="0.75"/>
+						<rightPen lineWidth="0.75"/>
+					</box>
+					<staticText>
+						<reportElement positionType="Float" mode="Opaque" x="10" y="1" width="114" height="17" backcolor="#CCCCCC" uuid="634f3731-d534-4f9b-b04c-d43f7b65632d"/>
+						<textElement verticalAlignment="Middle">
+							<font size="11" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Certification Report Memo]]></text>
+					</staticText>
+					<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+						<reportElement positionType="Float" x="10" y="21" width="537" height="20" isRemoveLineWhenBlank="true" uuid="f27b428b-63b4-41e1-ba9e-3eaaeff6de00"/>
+						<textElement markup="html"/>
+						<textFieldExpression><![CDATA[$P{certReportMemoText}]]></textFieldExpression>
+					</textField>
+				</frame>
 			</band>
 		</groupHeader>
 	</group>
