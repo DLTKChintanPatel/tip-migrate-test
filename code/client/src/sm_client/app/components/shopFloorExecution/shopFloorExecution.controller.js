@@ -1,4 +1,4 @@
-// LINT_TAG FFDC3517770773FD28DEABBD8E5EDEAC9615213E7882DB65BB0A0B2722F8A4A4
+// LINT_TAG C22670621F302599320C31010EA5ED94E115B7E25FDB62A7DD835092134D7F0A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3424,12 +3424,12 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            let selectedRow = e.selectedRowsData[0];
-            this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-            if (selectedRow) {
-                this.setCurrentOperation(selectedRow, this);
-                this.changeSelectedOpRow(selectedRow);
-            }
+            // let selectedRow = e.selectedRowsData[0];
+            // this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
+            // if (selectedRow) {
+            //     this.setCurrentOperation(selectedRow, this);
+            //     this.changeSelectedOpRow(selectedRow);
+            // }
             
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
         };
