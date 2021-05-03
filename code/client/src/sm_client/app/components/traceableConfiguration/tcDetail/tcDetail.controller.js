@@ -1,4 +1,4 @@
-// LINT_TAG A4AB862DD6228498AAB7EFCAD77EB91BA5B804A94382B3C7EC37C250BA127B63
+// LINT_TAG 2DBFB23B998C5751E04DF072BA8BBC2ED5CE7ADDDE71D2B9C30199395025B53F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1042,10 +1042,10 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         gridConfig.onEditingStart = (e) => {
-            if (e.column && e.column.dataField == 'llSerialNumber' && self.isLlSerialNumberReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField == 'lotCode' && self.isLotCodeReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'lotCode' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
             if (e.column && e.column.dataField == 'heatCode' && self.isTraceabilityReadOnly(e.data)) {
@@ -1176,7 +1176,7 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.llSerialNumber ? options.data.llSerialNumber : '');
                         // container.append('</span>');
-                        if (self.isLlSerialNumberReadOnly(options.data)) {
+                        if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         } else if (options.data.traceBySerialNumber != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
@@ -1187,7 +1187,7 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.lotCode ? options.data.lotCode : '');
                         // container.append('</span>');
-                        if (self.isLotCodeReadOnly(options.data)) {
+                        if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         } else if (options.data.traceByLotCode != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
@@ -1576,14 +1576,6 @@ class TcDetailController extends TraceableConfigurationController {
                 });
             }
         }, 0);
-    }
-
-    isLlSerialNumberReadOnly (data) {
-        return data.traceByLotCode == 'T' && data.lotCode && data.receiverNumber;
-    }
-
-    isLotCodeReadOnly (data) {
-        return data.traceBySerialNumber == 'T' && data.llSerialNumber && data.receiverNumber;
     }
 
     isTraceabilityReadOnly (data) {

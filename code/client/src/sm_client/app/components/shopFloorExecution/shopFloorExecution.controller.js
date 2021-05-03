@@ -1,4 +1,4 @@
-// LINT_TAG 61908A8620E9A22619439A0A5A629DAF25190894291E7DFC86A3DCE1D8E0E63D
+// LINT_TAG E11AD7A5C1BF52750D64EB8531B2DCF49A24E993DB9D5AD4660778FCE610932C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8458,10 +8458,10 @@ class ShopFloorExecutionController extends ComponentController {
             if (self.traceabilityEdited == true && !angular.equals(e.data, this.currentLowerRecord)) {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField == 'llSerialNumber' && self.isLlSerialNumberReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField == 'lotCode' && self.isLotCodeReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'lotCode' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
             if (e.column && e.column.dataField == 'heatCode' && self.isTraceabilityReadOnly(e.data)) {
@@ -17741,14 +17741,6 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             }
         }, 0);
-    }
-
-    isLlSerialNumberReadOnly (data) {
-        return data.traceByLotCode == 'T' && data.lotCode && data.receiverNumber;
-    }
-
-    isLotCodeReadOnly (data) {
-        return data.traceBySerialNumber == 'T' && data.llSerialNumber && data.receiverNumber;
     }
 
     isTraceabilityReadOnly (data) {
