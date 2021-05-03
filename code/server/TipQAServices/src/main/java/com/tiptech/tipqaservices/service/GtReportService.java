@@ -409,6 +409,11 @@ public class GtReportService {
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+        MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
+        certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
+        certReportMemoReq.setModuleType("GT");
+        certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
+        parameters.put("certReportMemoText", memoService.getMemoText(certReportMemoReq,  req.getBusinessUnit()));
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
             InputStream companyLogoStream = new ByteArrayInputStream(dearr);

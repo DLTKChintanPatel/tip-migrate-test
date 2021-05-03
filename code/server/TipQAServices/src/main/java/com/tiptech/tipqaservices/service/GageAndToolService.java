@@ -5194,8 +5194,10 @@ public class GageAndToolService {
     
      public GetCalRecordResponseDTO getCalRecord(GetCalRecordRequestDTO request) throws SQLException{
         GetCalRecordResponseDTO response = new GetCalRecordResponseDTO();
-        GtCalRecord calRec = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
-        response.setGtCalRecord(calRec);
+        if(request != null && request.getGtsn() != null && request.getBusinessUnit() != null) {
+            GtCalRecord calRec = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
+            response.setGtCalRecord(calRec);
+        }
         return response;
     }
 
