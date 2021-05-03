@@ -1887,7 +1887,7 @@ public class ItemDAO extends BaseDAO {
         snBomUpper.setDateModified(queryResult[index] != null ? (Date) queryResult[index] : null);
         index++;
         snBomUpper.setWhoModified((String) queryResult[index++]);
-        snBomUpper.setRStatus((String) queryResult[index++]);
+        snBomUpper.setRStatus(String.valueOf(queryResult[index++]));
         snBomUpper.setBomRevision(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : 1L);
         index++;
         snBomUpper.setBusinessUnit((String) queryResult[index++]);
