@@ -1,4 +1,4 @@
-// LINT_TAG 2DBFB23B998C5751E04DF072BA8BBC2ED5CE7ADDDE71D2B9C30199395025B53F
+// LINT_TAG 15F7A9A8F246408064AF8301DBD340C4832A612B8918C9BBC5ED630AE083E2B2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1524,10 +1524,14 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     evaluateReceiver () {
-        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F') {
+        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F'
+                && this.currentLowerRecord.traceByInventoryItemNumber == 'F') {
             return;
         }
-        if (!this.currentLowerRecord.receiverNumber && (this.currentLowerRecord.traceBySerialNumber == 'T' || this.currentLowerRecord.traceByLotCode == 'T')) {
+        if (!this.currentLowerRecord.receiverNumber &&
+                (this.currentLowerRecord.traceBySerialNumber == 'T' ||
+                 this.currentLowerRecord.traceByLotCode == 'T' ||
+                 this.currentLowerRecord.traceByInventoryItemNumber == 'T')) {
             this.clearTraceability(this.currentLowerRecord, true);
         } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
             if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {

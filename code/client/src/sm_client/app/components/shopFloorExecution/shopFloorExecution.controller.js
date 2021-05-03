@@ -1,4 +1,4 @@
-// LINT_TAG E11AD7A5C1BF52750D64EB8531B2DCF49A24E993DB9D5AD4660778FCE610932C
+// LINT_TAG 1BD26BD5EB0D56992EC57B4BB835A1BB3437D238446F1FAB0B2A37425FB05D24
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17703,10 +17703,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     evaluateReceiver () {
-        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F') {
+        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F'
+                && this.currentLowerRecord.traceByInventoryItemNumber == 'F') {
             return;
         }
-        if (!this.currentLowerRecord.receiverNumber && (this.currentLowerRecord.traceBySerialNumber == 'T' || this.currentLowerRecord.traceByLotCode == 'T')) {
+        if (!this.currentLowerRecord.receiverNumber &&
+                (this.currentLowerRecord.traceBySerialNumber == 'T' ||
+                 this.currentLowerRecord.traceByLotCode == 'T' ||
+                 this.currentLowerRecord.traceByInventoryItemNumber == 'T')) {
             this.clearTraceability(this.currentLowerRecord, true);
         } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
             this.timeout(() => {
