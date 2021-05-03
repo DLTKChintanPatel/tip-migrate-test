@@ -1,4 +1,4 @@
-// LINT_TAG A284041D6BA5D585B8005E40810A8E24BFE7706F0C87B8535285F17EA3238E0A
+// LINT_TAG B205E6C7F9B6685A88FFBD5C3BA3188FCEDE6DBC7E6D18E327403167C9CF4C29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1611,7 +1611,7 @@ public class ShopFloorService {
             sfeClockDAO.saveSfeClockRecord(newClock);
             response.setSuccess(true);
             UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
-            if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && "W".equals(stepRec.getOperationStatus()) ){
+            if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus()))){
                 stepRec.setOperationStatus("S");
                 isSuccessWoSteps = workOrderDAO.startOperationStep(stepRec, session);
                 if ( isSuccessWoSteps ) {
@@ -3181,22 +3181,23 @@ public class ShopFloorService {
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
         boolean lastSubStep = checkUpdateParentOperation(request);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false);
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F");
+
         boolean allOperationsComplete = true;
         boolean performMrbUpload = true;
         UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
-        for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
+        for(WorkOrderOperationsResponseDTO operation : operationList){
             if(!operation.getOperationStatus().equals("C")) {
                 if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
                     //consider it as complete
-                } else if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() != null && this.allSubStepsInAlternateGroupComplete(operation, operationList.getWorkOrderOperationsList())) {
+                } else if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() != null && this.allSubStepsInAlternateGroupComplete(operation, operationList)) {
                     //consider it as complete
                 } else {
                     allOperationsComplete = false;
                     //break;
                 }
             }
-            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()){
+            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && operation.getStepOrderSub() == request.getCurrentWoOperationStep().getStepOrderSub()){
                 //if(operation.getQtyMfg() == operation.getWorkOrderQty()){
                 if(operation.getQtyMfg().compareTo(operation.getWorkOrderQty()) == 0){
                     response.setIsStepComplete(true);
