@@ -65,6 +65,7 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     private BigDecimal pmIntervalFrequency;
     private String maintainedIntOrExt;
     private String crCommRefNum;
+    private String procedureCodeToDisplay;
     private Long gtPmSn;
     private String inspStatus;
 
@@ -367,5 +368,13 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
 
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
+    }
+
+    public String getProcedureCodeToDisplay() {
+        return procedureCodeToDisplay;
+    }
+
+    public void setProcedureCodeToDisplay(String procedureCodeToDisplay) {
+        this.procedureCodeToDisplay = procedureCodeToDisplay;
     }
 }
