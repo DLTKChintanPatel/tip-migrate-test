@@ -1,4 +1,4 @@
-// LINT_TAG F83EE9C86C50A60DC5604AE8372EBC67D3176CE1AEA16851CEB555EB63604DF8
+// LINT_TAG D8876829BF5A2C197B8C8B88305AAC392ED4D0B86E384030E64E7A71B0DFB
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -218,6 +218,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "firstDate",
+                "max":            "9999-12-31",
                 "helpdoc_key":    "DATE_FIRST_ARTICLE"
             },
             {
@@ -243,6 +244,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "reviewDate",
+                "max":            "9999-12-31",
                 "helpdoc_key":    "REVIEW_DATE"
             },
             {
@@ -537,6 +539,7 @@ class FaiQueryController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
                 "bindValue":      "dateCompleted",
+                "max":            "9999-12-31",
                 "helpdoc_key":    "DATE_COMPLETED"
             }
         ];
