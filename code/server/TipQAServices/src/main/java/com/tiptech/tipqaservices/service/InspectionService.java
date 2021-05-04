@@ -1601,7 +1601,7 @@ public class InspectionService {
             ipResult.setBlankInstMtsn( 0L );
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
-            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null) {
+            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null && commonCriteriaByProcessCode.get(ipResult.getCritCode()) != null) {
                 ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
                 ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
                 ipResult.setCustomerApproval(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getCustomerApproval());
