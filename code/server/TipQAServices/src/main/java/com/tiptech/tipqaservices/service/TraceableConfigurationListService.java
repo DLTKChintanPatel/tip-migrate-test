@@ -4655,7 +4655,7 @@ public class TraceableConfigurationListService {
                     sfeTransactMaterialReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
                     sfeTransactMaterialReq.setPartNumber(requestDTO.getLowerLevelPartNumber());
                     sfeTransactMaterialReq.setBusinessUnit(requestDTO.getBusinessUnit());
-                    sfeTransactMaterialReq.setSerialNum(Long.parseLong(requestDTO.getLowerLevelSerialNumber()));
+                   // sfeTransactMaterialReq.setSerialNum(requestDTO.getLowerLevelSerialNumber());
 
                     sfeTransactMaterialRes = shopFloorService.getLowerLevelTransactMaterialGridData(sfeTransactMaterialReq);
 
