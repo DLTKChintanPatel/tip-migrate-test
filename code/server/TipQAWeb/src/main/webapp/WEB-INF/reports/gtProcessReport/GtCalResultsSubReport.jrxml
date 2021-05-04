@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2021-02-11T16:23:14 -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.331000000000005"/>
@@ -29,8 +28,9 @@
 	<field name="calibrationCost" class="java.lang.Long"/>
 	<field name="toolStatus" class="java.lang.String"/>
 	<field name="locationCode" class="java.lang.String"/>
+	<field name="inspectorRemarksText" class="java.lang.String"/>
 	<columnHeader>
-		<band height="192" splitType="Stretch">
+		<band height="238" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="143" y="7" width="263" height="16" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c"/>
 				<textElement textAlignment="Center">
@@ -459,7 +459,7 @@
 				<textFieldExpression><![CDATA["Calibrated with Adjustments"]]></textFieldExpression>
 			</textField>
 			<frame>
-				<reportElement x="1" y="0" width="554" height="192" uuid="f3fd427b-a68c-4e7a-9838-be520c5179b5"/>
+				<reportElement x="1" y="0" width="554" height="183" uuid="f3fd427b-a68c-4e7a-9838-be520c5179b5"/>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
@@ -467,6 +467,28 @@
 					<bottomPen lineWidth="0.75"/>
 					<rightPen lineWidth="0.75"/>
 				</box>
+			</frame>
+			<frame>
+				<reportElement x="1" y="190" width="554" height="48" uuid="42108191-d819-4010-95c6-5a2ecc7600ad"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<staticText>
+					<reportElement positionType="Float" mode="Opaque" x="10" y="1" width="114" height="17" backcolor="#CCCCCC" uuid="37efe60c-7a6e-4273-a117-8221da3d3e07"/>
+					<textElement verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Inspector's Remarks]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="10" y="21" width="537" height="20" isRemoveLineWhenBlank="true" uuid="e5bae132-dce9-48a4-89e1-571017a4f135"/>
+					<textElement markup="html"/>
+					<textFieldExpression><![CDATA[$F{inspectorRemarksText}]]></textFieldExpression>
+				</textField>
 			</frame>
 		</band>
 	</columnHeader>

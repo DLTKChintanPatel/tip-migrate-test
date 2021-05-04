@@ -193,7 +193,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } 
     }
 
-    void insertIntoRCVTransactionsLotInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
+    void insertIntoRCVTransactionsLotInterface (Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp, Boolean insertLotNumber, Boolean insertLotExpirationDate, Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
 
         try {
             Date now = dateUtils.getDateTime();
@@ -201,12 +201,24 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder();
             sql.append(" INSERT INTO APPS.RCV_LOTS_INTERFACE");
             sql.append(" (");//
-            sql.append(" INTERFACE_TRANSACTION_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, LOT_NUM, QUANTITY, TRANSACTION_DATE, EXPIRATION_DATE, LAST_UPDATE_LOGIN "); //Mandatory Fields except Expiration Date & Last update Login
+            sql.append(" INTERFACE_TRANSACTION_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, QUANTITY, TRANSACTION_DATE, LAST_UPDATE_LOGIN "); //Mandatory Fields except Expiration Date & Last update Login
             /** Commenting out non mandatory fields below */
             //sql.append(" , ITEM_ID, LAST_UPDATE_LOGIN, PARENT_LOT_NUMBER, PRIMARY_QUANTITY, PROGRAM_APPLICATION_ID, PROGRAM_ID, PROGRAM_UPDATE_DATE, QC_GRADE, REASON_CODE, REQUEST_ID, SECONDARY_QUANTITY, SHIPMENT_LINE_ID, SUBLOT_NUM ");
+            if (insertLotExpirationDate) {
+                sql.append(" , EXPIRATION_DATE");
+            }
+            if (insertLotNumber) {
+                sql.append(" , LOT_NUM ");
+            }
             sql.append(" )");
             sql.append(" VALUES (");
-            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :lotNumber, :transactionQuantity, :transactionDate, :lotExpirationDate, :lastUpdateLogin");
+            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :transactionQuantity, :transactionDate, :lastUpdateLogin ");
+            if (insertLotExpirationDate) {
+                sql.append(" , :lotExpirationDate");
+            }
+            if (insertLotNumber) {
+                sql.append(" , :lotNumber ");
+            }
             sql.append(" )");
 
             SQLQuery query = sessionOra.createSQLQuery(sql.toString());
@@ -216,10 +228,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("lastUpdatedBy", transactionOwner);
             query.setParameter("creationDate", gHostTrans.getDateCompleted());
             query.setParameter("createdBy", transactionOwner);
-            query.setParameter("lotNumber",gHostTransDisp.getLotCode());
+            if (insertLotNumber) {
+                query.setParameter("lotNumber", gHostTransDisp.getLotCode());
+            }
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
             query.setParameter("transactionDate", gHostTrans.getDateCompleted());
-            query.setParameter("lotExpirationDate",gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
+            if (insertLotExpirationDate) {
+                query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
+            }
             query.setParameter("lastUpdateLogin", transactionOwner);
             query.executeUpdate();
 
@@ -272,7 +288,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }    
     }
 
-    void insertIntoRCVSerialNumbersInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx, long id, AgentInfoDTO agentInfo) throws Exception {
+    void insertIntoRCVSerialNumbersInterface (Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx, long id, AgentInfoDTO agentInfo) throws Exception {
 
         try {
             Date now = dateUtils.getDateTime();
@@ -3019,57 +3035,33 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDisp.setDateModified(now);
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
             Long transactionOwner = getTransactionOwner(agentInfo);
+            boolean tableExists = isRCVSerialsInterfaceExist(agentInfo, session, logId, logs);
 
             nextSequence =  getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
-            /*
-            sql.append(" INSERT INTO APPS.RCV_SERIALS_INTERFACE ");
-            sql.append(" (");
-            sql.append(" INTERFACE_TRANSACTION_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_DATE, FM_SERIAL_NUM, TO_SERIAL_NUM, LOT_NUM "); //Mandatory Fields except to serial num & Lot Num
-            //Commenting out non mandatory fields below
-            //sql.append(" , REQUEST_ID , PROGRAM_APPLICATION_ID, PROGRAM_ID, PROGRAM_UPDATE_DATE, VENDOR_SERIAL_NUM, VENDOR_LOT_NUM, ITEM_ID, ORGANIZATION_ID ");
-            sql.append(" )");
-            sql.append(" VALUES( ");
-            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :lastUpdateLogin, :transactionDate, :fmSerialNumber, :toSerialNumber, :lotNumber ");
-            sql.append(" ");
-            sql.append(" )");
-            sql.append(" ");
+            if(tableExists) {
+                insertIntoRCVSerialNumbersInterface(session, gHostTrans, gHostTransDisp, tx, nextSequence, agentInfo);
+            } else {
+                sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE ( ");
+                sql.append(" TRANSACTION_INTERFACE_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, ");
+                sql.append(" CREATED_BY, LAST_UPDATE_LOGIN, PRODUCT_CODE, PRODUCT_TRANSACTION_ID, ");
+                sql.append(" FM_SERIAL_NUMBER, TO_SERIAL_NUMBER )");
+                sql.append(" VALUES( ");
+                addSqlValue(sql, nextSequence, true);
+                sql.append(" SYSDATE, ");
+                addSqlValue(sql, transactionOwner, true);
+                sql.append(" SYSDATE, ");
+                addSqlValue(sql, transactionOwner, true);
+                addSqlValue(sql, transactionOwner, true);
+                sql.append(" 'RCV', ");
+                addSqlValue(sql, intefaceTransactionId, true);
+                addSqlValue(sql, gHostTransDisp.getSerialNum(), true);
+                addSqlValue(sql, gHostTransDisp.getSerialNum(), false);
+                sql.append(" )");
 
-            SQLQuery query = session.createSQLQuery(sql.toString());
-
-            query.setParameter("transactionInterfaceId",nextSequence);
-            query.setParameter("lastUpdateDate",now);
-            query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
-            query.setParameter("createdBy", transactionOwner);
-            query.setParameter("lastUpdateLogin", transactionOwner);
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
-            query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
-            query.setParameter("toSerialNumber",gHostTransDisp.getSerialNum());
-            query.setParameter("lotNumber",gHostTransDisp.getLotCode());
-            query.executeUpdate();
-*/
-            //Old code starts below
-            sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE ( ");
-            sql.append(" TRANSACTION_INTERFACE_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, ");
-            sql.append(" CREATED_BY, LAST_UPDATE_LOGIN, PRODUCT_CODE, PRODUCT_TRANSACTION_ID, ");
-            sql.append(" FM_SERIAL_NUMBER, TO_SERIAL_NUMBER )");
-            sql.append(" VALUES( ");
-            addSqlValue(sql, nextSequence, true);
-            sql.append(" SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
-            sql.append(" SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
-            addSqlValue(sql, transactionOwner, true);
-            sql.append(" 'RCV', ");
-            addSqlValue(sql, intefaceTransactionId, true);
-            addSqlValue(sql, gHostTransDisp.getSerialNum(), true);
-            addSqlValue(sql, gHostTransDisp.getSerialNum(), false);
-            sql.append(" )");
-
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            sqlQuery.executeUpdate();
-            //Old code ends
+                SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+                sqlQuery.executeUpdate();
+            }
 
             tx.commit();
 
@@ -3102,6 +3094,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String traceFromHost = getRiRecordTraceFromHost(agentInfo, gHostTrans, orgId, sessionFactoryORA, logId, logs);
             String sendReceiverNumberAsLotCode = gBusinessUnit.getReceiverAsLotCode();
             Long transactionOwner = getTransactionOwner(agentInfo);
+            boolean tableExists = isRCVLotsInterfaceExist(agentInfo, session, logId, logs);
 
             if ("LOT".equals(traceFromHost) && "F".equals(sendReceiverNumberAsLotCode)) {
                 return response;
@@ -3114,91 +3107,52 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx = session.beginTransaction();
 
             StringBuilder sql = new StringBuilder(1024);
-            /**
-            Date now = dateUtils.getDateTime();
-            sql.append(" INSERT INTO APPS.RCV_LOTS_INTERFACE");
-            sql.append(" (");
-            sql.append(" INTERFACE_TRANSACTION_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, QUANTITY, TRANSACTION_DATE, LAST_UPDATE_LOGIN "); //Mandatory Fields except Expiration Date & Last update Login
-            // Commenting out non mandatory fields below
-            //sql.append(" , ITEM_ID, LAST_UPDATE_LOGIN, PARENT_LOT_NUMBER, PRIMARY_QUANTITY, PROGRAM_APPLICATION_ID, PROGRAM_ID, PROGRAM_UPDATE_DATE, QC_GRADE, REASON_CODE, REQUEST_ID, SECONDARY_QUANTITY, SHIPMENT_LINE_ID, SUBLOT_NUM ");
-            if (insertLotExpirationDate) {
-                sql.append(" , EXPIRATION_DATE");
-            }
-            if (insertLotNumber) {
-                sql.append(" , LOT_NUM ");
-            }
-            sql.append(" )");
-            sql.append(" VALUES (");
-            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :transactionQuantity, :transactionDate, :lastUpdateLogin ");
-            if (insertLotExpirationDate) {
-                sql.append(" , :lotExpirationDate");
-            }
-            if (insertLotNumber) {
-                sql.append(" , :lotNumber ");
-            }
-            sql.append(" )");
-
-            SQLQuery query = session.createSQLQuery(sql.toString());
-
-            query.setParameter("transactionInterfaceId",nextSequence);
-            query.setParameter("lastUpdateDate",now);
-            query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate", gHostTrans.getDateCompleted());
-            query.setParameter("createdBy", transactionOwner);
-            if (insertLotNumber) {
-                query.setParameter("lotNumber", gHostTransDisp.getLotCode());
-            }
-            query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
-            if (insertLotExpirationDate) {
-                query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
-            }
-            query.setParameter("lastUpdateLogin", transactionOwner);
-            query.executeUpdate();
-            **/
-            //Old code starts below
-            sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE ( ");
-            sql.append(" TRANSACTION_INTERFACE_ID, SERIAL_TRANSACTION_TEMP_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, ");
-            sql.append(" CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_QUANTITY, PRIMARY_QUANTITY, ");
-            sql.append(" PRODUCT_CODE, PRODUCT_TRANSACTION_ID, PROCESS_FLAG, SUPPLIER_LOT_NUMBER ");
-
-            if (insertLotExpirationDate) {sql.append(" , LOT_EXPIRATION_DATE");}
-            if (insertLotNumber) {sql.append(" , LOT_NUMBER ");}
-            sql.append(" )");
-
-            sql.append(" VALUES ( ");
-
-            addSqlValue(sql, nextSequence, true);
-            if (notNull(gHostTransDisp.getLotCode()) && notNull(gHostTransDisp.getSerialNum())) {
-                addSqlValue(sql, transactionInterfaceId, true);
+            if(tableExists) {
+                insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, tx, nextSequence, agentInfo);
             } else {
-                addSqlValue(sql, null, true);
-            }
-            sql.append(" SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
-            sql.append(" SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
-            addSqlValue(sql, transactionOwner, true);
-            addSqlValue(sql, gHostTransDisp.getQuantity(), true);
-            addSqlValue(sql, gHostTransDisp.getQuantity(), true);
-            sql.append(" 'RCV', ");
-            addSqlValue(sql, interfaceTransactionId, true);
-            sql.append(" 'Y', ");
-            addSqlValue(sql, lotCode, false);
-            if (insertLotExpirationDate) {
-                sql.append(" , ");
-                addSqlValue(sql, gHostTransDisp.getShelfLifeExpire(), false);
-            }
-            if (insertLotNumber) {
-                sql.append(" , ");
+
+                sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE ( ");
+                sql.append(" TRANSACTION_INTERFACE_ID, SERIAL_TRANSACTION_TEMP_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, ");
+                sql.append(" CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_QUANTITY, PRIMARY_QUANTITY, ");
+                sql.append(" PRODUCT_CODE, PRODUCT_TRANSACTION_ID, PROCESS_FLAG, SUPPLIER_LOT_NUMBER ");
+
+                if (insertLotExpirationDate) {sql.append(" , LOT_EXPIRATION_DATE");}
+                if (insertLotNumber) {sql.append(" , LOT_NUMBER ");}
+                sql.append(" )");
+
+                sql.append(" VALUES ( ");
+
+                addSqlValue(sql, nextSequence, true);
+                if (notNull(gHostTransDisp.getLotCode()) && notNull(gHostTransDisp.getSerialNum())) {
+                    addSqlValue(sql, transactionInterfaceId, true);
+                } else {
+                    addSqlValue(sql, null, true);
+                }
+                sql.append(" SYSDATE, ");
+                addSqlValue(sql, transactionOwner, true);
+                sql.append(" SYSDATE, ");
+                addSqlValue(sql, transactionOwner, true);
+                addSqlValue(sql, transactionOwner, true);
+                addSqlValue(sql, gHostTransDisp.getQuantity(), true);
+                addSqlValue(sql, gHostTransDisp.getQuantity(), true);
+                sql.append(" 'RCV', ");
+                addSqlValue(sql, interfaceTransactionId, true);
+                sql.append(" 'Y', ");
                 addSqlValue(sql, lotCode, false);
+                if (insertLotExpirationDate) {
+                    sql.append(" , ");
+                    addSqlValue(sql, gHostTransDisp.getShelfLifeExpire(), false);
+                }
+                if (insertLotNumber) {
+                    sql.append(" , ");
+                    addSqlValue(sql, lotCode, false);
+                }
+
+                sql.append(" )");
+
+                SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+                sqlQuery.executeUpdate();
             }
-
-            sql.append(" )");
-
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            sqlQuery.executeUpdate();
-            //Old code ends
 
             response = true;
             tx.commit();
@@ -4282,5 +4236,41 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Long getTransactionOwner (AgentInfoDTO agentInfo) {
         return agentInfo.getInterfaceOptions().qaToOracleOptions.transactionOwner != null ?
                 agentInfo.getInterfaceOptions().qaToOracleOptions.transactionOwner: -1L;
+    }
+
+    public boolean isRCVLotsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_LOTS_INTERFACE'");
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
+            if(resultList.size() != 0) {
+                return true;
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceTipQaToOracleDAO.isRCVLotsInterfaceExist Exception ", e);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+        }
+        return false;
+    }
+
+    public boolean isRCVSerialsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_SERIALS_INTERFACE'");
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
+            if(resultList.size() != 0) {
+                return true;
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceTipQaToOracleDAO.isRCVSerialsInterfaceExist Exception ", e);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+        }
+        return false;
     }
 }

@@ -4145,6 +4145,11 @@ public class CommonCodeMaintService {
         List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req);
         for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
+            if ("P".equals(req.getRadioChoice())) {
+                item.setProcedureCodeToDisplay(item.getCrCommRefNum());
+            } else {
+                item.setProcedureCodeToDisplay(item.getCommRefNum());
+            }
         }
 
         response.setRecords(tlist);

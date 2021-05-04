@@ -37,9 +37,9 @@ public class GtCalRecordDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GtCalRecord.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("gtsn", gtsn));
-        logger.log(Level.INFO, "07. About to check GtCalRecord uniqueness");
+        logger.log(Level.DEBUG, "07. About to check GtCalRecord uniqueness");
         GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
-        logger.log(Level.INFO, "08. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
+        logger.log(Level.DEBUG, "08. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
         return gtMaster;
     }
     
@@ -50,9 +50,9 @@ public class GtCalRecordDAO extends BaseDAO{
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("calType", "P"));
         cr.add(Restrictions.isNull("completeDate"));
-        logger.log(Level.INFO, "09. About to check GtCalRecord uniqueness");
+        logger.log(Level.DEBUG, "09. About to check GtCalRecord uniqueness");
         GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
-        logger.log(Level.INFO, "10. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
+        logger.log(Level.DEBUG, "10. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
         return gtMaster;
     }
     

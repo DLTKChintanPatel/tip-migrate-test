@@ -1,4 +1,4 @@
-// LINT_TAG C95459020F023DF1AB2E27E76AA7BC1D886BE2AEAD89C7D9E4AFA17B1F42B7D8
+// LINT_TAG C0F166D1E7FC47DA62780D26B206FD735C5037213B94A9F6DFC5581B34AE6930
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1608,23 +1608,29 @@ public class ManufacturingPlanService {
             errorMessage = "ENTER_MRP_REVISION";
         }
 
-        if(isNullorEmpty(errorMessage)) {
-            ManufacturingPlanDTO mfgPlanDTO = 
-                    manufacturingPlanDAO.getActiveMfgPlanDTOByPartNumber (
+        if(isNullorEmpty(errorMessage) && "A".equals(manufacturingPlan.getrStatus())) { // TWJ-1511: Allow deletion of duplication records
+            List<GManufacturingPlan> plansWithSimilarHeader = manufacturingPlanDAO.getManufacturingPlans(
+                    null,
+                    null,
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
-                    manufacturingPlan.getAlternate(),
                     manufacturingPlan.getMrpRouteRev(),
-                    manufacturingPlan.getgManufacturingPlanPk(),
+                    manufacturingPlan.getAlternate(),
+                    "A",
                     businessUnitList);
-            if (mfgPlanDTO != null) {
-                if(manufacturingPlan.getgManufacturingPlanPk() == 0) {
+            boolean duplicatePlanExists = false;
+            for(GManufacturingPlan similarPlan: plansWithSimilarHeader) {
+                if(similarPlan.getPlanNumber() != manufacturingPlan.getPlanNumber()) {
+                    duplicatePlanExists = true;
+                     break;
+                }
+            }
+            if (duplicatePlanExists) {
+                if(request.isActivateOrInactivate()) {
+                    errorMessage = "CANNOT_REACTIVATE_MFG_PLAN";
+                } else {
                     errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
-                } else if(mfgPlanDTO.getPlanNumber() != manufacturingPlan.getPlanNumber()
-                        && request.isActivateOrInactivate() 
-                        && "A".equals(manufacturingPlan.getrStatus())) {
-                        errorMessage = "CANNOT_REACTIVATE_MFG_PLAN";
-                } 
+                }
             }
             
         }
@@ -1890,32 +1896,33 @@ public class ManufacturingPlanService {
         Set<String> opCodeSet = new HashSet<>();
         List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = new ArrayList<>();
         RoutingStepRelationResponseDTO resp = getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
+        if (resp != null) {
+            for (GRouteOperationSteps step : resp.getOperationSteps()) {
+                SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
+                        x.getOperationCode().equals(step.getOperationCode()) &&
+                                x.getStepOrder() == step.getStepOrder() &&
+                                x.getStepOrderSub() == step.getStepOrderSub()).
+                        findFirst().orElse(null);
 
-        for (GRouteOperationSteps step : resp.getOperationSteps()) {
-            SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
-                            x.getOperationCode().equals(step.getOperationCode()) &&
-                            x.getStepOrder() == step.getStepOrder() &&
-                            x.getStepOrderSub() == step.getStepOrderSub()).
-                    findFirst().orElse(null);
+                // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
+                if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst()) && !opCodeSet.contains(step.getOperationCode())) {
+                    List<SnSpecInstructions> snSpecList = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(step.getOperationCode(),
+                            null,
+                            null,
+                            0,
+                            0,
+                            null,
+                            null,
+                            null,
+                            null,
+                            businessUnitList,
+                            snSetup.getSubstWorkOrder());
 
-            // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
-            if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst()) && !opCodeSet.contains(step.getOperationCode())) {
-                List<SnSpecInstructions> snSpecList = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(step.getOperationCode(),
-                        null,
-                        null,
-                        0,
-                        0,
-                        null,
-                        null,
-                        null,
-                        null,
-                        businessUnitList,
-                        snSetup.getSubstWorkOrder());
-
-                if (snSpecList != null) {
-                    snSpecInstructionsListOfNonPlan.addAll(snSpecList);
+                    if (snSpecList != null) {
+                        snSpecInstructionsListOfNonPlan.addAll(snSpecList);
+                    }
+                    opCodeSet.add(step.getOperationCode());
                 }
-                opCodeSet.add(step.getOperationCode());
             }
         }
 
