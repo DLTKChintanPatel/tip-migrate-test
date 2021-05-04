@@ -1,4 +1,4 @@
-// LINT_TAG 6D1AF58D9453DD78C1DBB039E0C80638A3785F539E73910984FAB7C374701A5F
+// LINT_TAG 4E51770E364EAE2AAF2CC9752C182F70FAF9950AD37D64250B14B5A3B6F2B1E7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -308,6 +308,10 @@ class AppController extends ComponentController {
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
             self.updateAssetTypeStockRoom();
+        });
+
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.getUserFavorites();
         });
 
         $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {

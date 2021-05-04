@@ -1,4 +1,4 @@
-// LINT_TAG AE76C46C2BFE809364EB792BDE6E626CE8BB2524B0225A04A13ACBF5618FA4C0
+// LINT_TAG 260503E4094D6D579D0026FEAAB290070E1A19EEFCBD9DDC2D99ACF49D7FD4FC
 /**
  * Base controller class
  */
@@ -194,13 +194,13 @@ class ComponentController {
                         this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
                         this.dataService.getUser().getUserData().hasLangObj = true;
                         this.setLanguage();
+                        this.waitForLanguage($timeout, 1);
                     });
                     //this.dataService.setMRUToDataService(tempLData);
                 });
             } else {
                 this.setLanguage();
             }
-            this.waitForLanguage($timeout, 1);
         }
     }
 
