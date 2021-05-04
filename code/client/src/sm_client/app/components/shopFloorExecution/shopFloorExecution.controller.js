@@ -1,4 +1,4 @@
-// LINT_TAG 22A327F513DA21AE4D7E806CFC793E3370B8CC62FEFB9540D21D02F94E0CE322
+// LINT_TAG CEC3190BFA6E8B616418997D47B5F3CD22CC0B3CF9673AE45850254383F2F813
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17723,7 +17723,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.editReceiverNumber();
             });
         } else {
-            this.$timeout(() => {
+            this.timeout(() => {
                 openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber);
             }, 0);
         }
@@ -17763,13 +17763,15 @@ class ShopFloorExecutionController extends ComponentController {
 
     editReceiverNumber () {
         this.timeout(() => {
-            this.clearTraceability(this.currentLowerRecord);
-            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
-            let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
-            dataGrid.focus(cellElement);
-            dataGrid.editCell(rowIndex, "receiverNumber");
-        }, 100);
+            this.clearTraceability(this.currentLowerRecord, true);
+            this.timeout(() => {
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
+                let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
+                dataGrid.focus(cellElement);
+                dataGrid.editCell(rowIndex, "receiverNumber");
+            }, 250);
+        }, 0);
     }
 
     riTraceSelectGridClickCancel () {
