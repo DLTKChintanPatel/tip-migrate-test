@@ -4604,6 +4604,7 @@ public class TraceableConfigurationListService {
                 sfeTransactMaterialReq.setBusinessUnit(requestDTO.getBusinessUnit());
                 sfeTransactMaterialReq.setPartNumber(requestDTO.getLowerLevelPartNumber());
                 sfeTransactMaterialReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+                GLotTransactions transRec = new GLotTransactions();
 
                 //Getting Lower Level Records
                 lowerRecord = traceableConfigurationListService.filterTraceableConfiguration(req);
@@ -4650,12 +4651,27 @@ public class TraceableConfigurationListService {
                     if(isNull(requestDTO.getLowerLevelIssuedQuantity())) {
                         requestDTO.setLowerLevelIssuedQuantity(BigDecimal.ONE);
                     }
-                    //sfeTransactMaterialRes = shopFloorService.getLowerLevelTransactMaterialGridData(sfeTransactMaterialReq);
+
+                    sfeTransactMaterialReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+                    sfeTransactMaterialReq.setPartNumber(requestDTO.getLowerLevelPartNumber());
+                    sfeTransactMaterialReq.setBusinessUnit(requestDTO.getBusinessUnit());
+                    sfeTransactMaterialReq.setSerialNum(Long.parseLong(requestDTO.getLowerLevelSerialNumber()));
+
+                    sfeTransactMaterialRes = shopFloorService.getLowerLevelTransactMaterialGridData(sfeTransactMaterialReq);
 
                     //Making a call to CreateInventoryItem
                     tcmInventoryMasterService.createAndGetInventoryItem(requestDTO.getUpperLevelWorkOrder(), requestDTO.getLowerLevelPartNumber(), requestDTO.getUpperLevelLotCode(), requestDTO.getBusinessUnit(), CurrentDate);
 
                     //Call to Update Lot Transaction Record
+                    updateLotReq.setBusinessUnit(requestDTO.getBusinessUnit());
+                    updateLotReq.setSendEmailNotification(false);
+                    updateLotReq.setUpperLevelWorkOrderPartNumber(requestDTO.getUpperLevelPartNumber());
+                    updateLotReq.setTotalRequiredQuantity(requestDTO.getLowerLevelQuantity().longValue());
+                    updateLotReq.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
+                    updateLotReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+                    updateLotReq.setLowerLevelPartNumber(requestDTO.getLowerLevelPartNumber());
+                    updateLotReq.setTransactionRecord(transRec);
+
                     shopFloorService.updateLotTransactionRecord(updateLotReq);
 
                     //Call to updateGWorkOrdersPickList
