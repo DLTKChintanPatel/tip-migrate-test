@@ -245,14 +245,14 @@
                         <div class="col-sm-3">
                             <label>{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-6 has-feedback">
                             <div class="input-group add-on" style="width: 100%;">
                                 <input type="text" id="partNumberInputCC" list="partNumberMRUListCC" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:11')" />
                                 <datalist id="partNumberMRUListCC">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
-                                <span ng-click="vm.openCopyCriteriaPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="vm.openCopyCriteriaPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
@@ -348,14 +348,14 @@
                         <div class="col-sm-3">
                             <label>{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-6 has-feedback">
                             <div class="input-group add-on" style="width: 100%;">
                                 <input type="text" id="partNumberInputNH" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" ng-blur="vm.populateNewHeaderForPartNumber()"
                                 capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:17')" />
                                 <datalist id="partNumberMRUListNH">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
-                                <span ng-click="vm.openNewHeaderPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="vm.openNewHeaderPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
