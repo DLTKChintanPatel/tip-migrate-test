@@ -2831,7 +2831,7 @@ public class GageAndToolService {
         return response;
     }
     
-    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(GtProcCalibPmResultsRequestDTO request){
+    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(GtProcCalibPmResultsRequestDTO request, List<AttachmentRequestDTO> attachmentList){
         GtProcCalibResultsResponseDTO response = null;
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response =  gtMasterDAO.getGtCalibrationRecord(request.getBusinessUnit(), request.getGtsn(), request.getToolNum());
@@ -2840,7 +2840,17 @@ public class GageAndToolService {
             response.setNcNumber(ncRecord.getNcnumber());
             response.setNcStatus(ncRecord.getNcStatus());
         }
-        
+        if(response.getCalRecMtsn() != null && response.getCalRecMtsn() > 0) {
+            String inspectorRemarks = memoService.getMemoText(new MemoRequestDTO("GT", "A", response.getCalRecMtsn()), request.getBusinessUnit()).getText();
+            inspectorRemarks = StringHelper.filterMemoTextForPdf(inspectorRemarks);
+            response.setInspectorRemarksText(inspectorRemarks);
+        }
+        if(!isNull(response.getAttachmentGrp()) && response.getAttachmentGrp() > 0 && !isNull(attachmentList)) {
+            AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+            atReq.setAttachmentGrp(response.getAttachmentGrp());
+            atReq.setModuleType("GT");
+            attachmentList.add(atReq);
+        }
         GtMaster gtMaster =  gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
         List<GtStatus> assetStatusList = gtStatusDAO.getAssetStatusList(buList, "A", new ArrayList<>());
         response.setStatusList(assetStatusList);
@@ -5184,8 +5194,10 @@ public class GageAndToolService {
     
      public GetCalRecordResponseDTO getCalRecord(GetCalRecordRequestDTO request) throws SQLException{
         GetCalRecordResponseDTO response = new GetCalRecordResponseDTO();
-        GtCalRecord calRec = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
-        response.setGtCalRecord(calRec);
+        if(request != null && request.getGtsn() != null && request.getBusinessUnit() != null) {
+            GtCalRecord calRec = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
+            response.setGtCalRecord(calRec);
+        }
         return response;
     }
 

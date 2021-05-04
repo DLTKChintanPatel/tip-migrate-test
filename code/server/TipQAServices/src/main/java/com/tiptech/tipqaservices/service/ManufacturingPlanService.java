@@ -1890,32 +1890,33 @@ public class ManufacturingPlanService {
         Set<String> opCodeSet = new HashSet<>();
         List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = new ArrayList<>();
         RoutingStepRelationResponseDTO resp = getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
+        if (resp != null) {
+            for (GRouteOperationSteps step : resp.getOperationSteps()) {
+                SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
+                        x.getOperationCode().equals(step.getOperationCode()) &&
+                                x.getStepOrder() == step.getStepOrder() &&
+                                x.getStepOrderSub() == step.getStepOrderSub()).
+                        findFirst().orElse(null);
 
-        for (GRouteOperationSteps step : resp.getOperationSteps()) {
-            SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
-                            x.getOperationCode().equals(step.getOperationCode()) &&
-                            x.getStepOrder() == step.getStepOrder() &&
-                            x.getStepOrderSub() == step.getStepOrderSub()).
-                    findFirst().orElse(null);
+                // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
+                if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst()) && !opCodeSet.contains(step.getOperationCode())) {
+                    List<SnSpecInstructions> snSpecList = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(step.getOperationCode(),
+                            null,
+                            null,
+                            0,
+                            0,
+                            null,
+                            null,
+                            null,
+                            null,
+                            businessUnitList,
+                            snSetup.getSubstWorkOrder());
 
-            // Getting planNumber = 0 instructions for common operations whose cloning is disabled if no plan specific instruction exists
-            if (isNull(inst) && "T".equals(step.getCommonOperation()) && "F".equals(step.getCloneAssociatedSpecInst()) && !opCodeSet.contains(step.getOperationCode())) {
-                List<SnSpecInstructions> snSpecList = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(step.getOperationCode(),
-                        null,
-                        null,
-                        0,
-                        0,
-                        null,
-                        null,
-                        null,
-                        null,
-                        businessUnitList,
-                        snSetup.getSubstWorkOrder());
-
-                if (snSpecList != null) {
-                    snSpecInstructionsListOfNonPlan.addAll(snSpecList);
+                    if (snSpecList != null) {
+                        snSpecInstructionsListOfNonPlan.addAll(snSpecList);
+                    }
+                    opCodeSet.add(step.getOperationCode());
                 }
-                opCodeSet.add(step.getOperationCode());
             }
         }
 

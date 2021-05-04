@@ -495,7 +495,7 @@ public class GageAndToolController {
         GtProcCalibResultsResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = gageAndToolService.getGtCalibrationRecord(request);
+                response = gageAndToolService.getGtCalibrationRecord(request, null);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

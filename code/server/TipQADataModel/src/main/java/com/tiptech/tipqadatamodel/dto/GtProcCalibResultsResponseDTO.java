@@ -68,6 +68,8 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
     private boolean critResultDescValidFailed;
     private List<String> critResultDescFailedCriteriaList;
 
+    private String inspectorRemarksText;
+
     public GtProcCalibResultsResponseDTO() {
     }
     
@@ -357,6 +359,14 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
 
     public void setCritResultDescFailedCriteriaList(List<String> critResultDescFailedCriteriaList) {
         this.critResultDescFailedCriteriaList = critResultDescFailedCriteriaList;
+    }
+
+    public String getInspectorRemarksText() {
+        return inspectorRemarksText;
+    }
+
+    public void setInspectorRemarksText(String inspectorRemarksText) {
+        this.inspectorRemarksText = inspectorRemarksText;
     }
 
     @Override
