@@ -1,4 +1,4 @@
-// LINT_TAG 1BD26BD5EB0D56992EC57B4BB835A1BB3437D238446F1FAB0B2A37425FB05D24
+// LINT_TAG 22A327F513DA21AE4D7E806CFC793E3370B8CC62FEFB9540D21D02F94E0CE322
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2486,6 +2486,7 @@ class ShopFloorExecutionController extends ComponentController {
     performClockOn() {
         var self = this;
         this.doExtendChecks = true;
+        this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
             runClockOn(this.userData.loginId, this.domain, this).then(result => {
                 $log.info("performClockOn: ", result);
@@ -3424,13 +3425,6 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // let selectedRow = e.selectedRowsData[0];
-            // this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-            // if (selectedRow) {
-            //     this.setCurrentOperation(selectedRow, this);
-            //     this.changeSelectedOpRow(selectedRow);
-            // }
-            
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
         };
 
@@ -17800,6 +17794,17 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             });
+        }
+    }
+
+    selectCurrentOperation() {
+        let selectedOperationStepsn = ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+        if (selectedOperationStepsn) {
+            let alreadySelectedOperation = this.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
+            if (alreadySelectedOperation) {
+                this.domain.opResIndex = this.domain.opGridResults.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
+                this.setCurrentOperation(alreadySelectedOperation, this);
+            }
         }
     }
 }
