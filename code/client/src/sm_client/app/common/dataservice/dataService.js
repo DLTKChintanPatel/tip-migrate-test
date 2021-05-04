@@ -1,5 +1,5 @@
 
-// LINT_TAG 68D781B868EA06846B62790F2869B86DB319895A8C264F1716508886286DC84D
+// LINT_TAG 4B277B449EFA8AF6D9B9EF45D8425509EF4FBCA00C005D56B3D3D099D3A1B90A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9818,6 +9818,10 @@ class DataService {
 
     updateWorkOrderHoldStep(params) {
         return this.doPut('wo/updateWorkOrderHoldStep', params);
+    }
+
+    downloadMenuItemAccessReport(params) {
+        return this.doPut('ac/getMenuItemAccessReport', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
