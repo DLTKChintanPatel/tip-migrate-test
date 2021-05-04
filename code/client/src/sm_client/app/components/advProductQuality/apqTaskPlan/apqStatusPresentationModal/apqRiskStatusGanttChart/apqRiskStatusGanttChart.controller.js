@@ -1,4 +1,4 @@
-// LINT_TAG 3D37F4250BC59301E8C96ADEDDAA79159349CBFED82F71FB418610F2C390096B
+// LINT_TAG B92B21ED4FA3EDCE85C897BF5BD7DA3E738F3F0E7596FFA0D776F040067C6AC9
 'use strict';
 import $log from 'hlog';
 
@@ -207,17 +207,17 @@ class ApqRiskStatusGanttChartController {
             }
         });
         ganttChartConfig.allowSelection = false;
-        let gaunttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
+        let ganttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
         let parentIdxList = [];
         let taskIdx = 0;
-        gaunttTaskList.forEach(task => {
+        ganttTaskList.forEach(task => {
             if(task.parentId === 0){
                 parentIdxList.push(taskIdx);
             }
             taskIdx++;
         });
-        ganttChartConfig.tasks.dataSource = gaunttTaskList;
-        ganttChartConfig.dependencies.dataSource = this.getDependencyListForGantt(this.apqTaskList, this.childTaskListMap, gaunttTaskList);
+        ganttChartConfig.tasks.dataSource = ganttTaskList;
+        ganttChartConfig.dependencies.dataSource = this.getDependencyListForGantt(this.apqTaskList, this.childTaskListMap, ganttTaskList);
         ganttChartConfig.columns = [
             {
                 dataField: "title",
