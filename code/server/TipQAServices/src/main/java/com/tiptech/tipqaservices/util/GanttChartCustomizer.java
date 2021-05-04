@@ -1,4 +1,4 @@
-// LINT_TAG 69D73EB5AFB27DCF0CB5751C3707C4B4F5C677B1811C5A4B8D5B2CBF6D062017
+// LINT_TAG 5C89E7DF633C436BD845E4A961C904FA08368352D2269AF446219E0FCD880C13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,7 @@ public class GanttChartCustomizer implements JRChartCustomizer
 
         Map<String, String> seriesAndColorMap = getSeriesAndColorMap(
                 (List) reportProperties.getParameterValue("seriesNamesWithColors"));
-        Map<String, List<GanttChartDataDTO>> taskListMap = createTaskiListMapBasedOnColor(taskList, seriesAndColorMap);
+        Map<String, List<GanttChartDataDTO>> taskListMap = createTaskListMapBasedOnColor(taskList, seriesAndColorMap);
 
         for (int i = 0; i < data.getRowCount(); i++) {
             updateSeries(((TaskSeriesCollection) data).getSeries(data.getRowKey(i)), taskListMap.get(data.getRowKey(i)));
@@ -100,7 +100,7 @@ public class GanttChartCustomizer implements JRChartCustomizer
         return seriesAndColorMap;
     }
 
-    private Map<String, List<GanttChartDataDTO>> createTaskiListMapBasedOnColor(
+    private Map<String, List<GanttChartDataDTO>> createTaskListMapBasedOnColor(
             List<GanttChartDataDTO> taskList, Map<String, String> seriesAndColorMap){
         Map<String, List<GanttChartDataDTO>> taskListMap = new HashMap<>();
         if(!seriesAndColorMap.isEmpty()){
