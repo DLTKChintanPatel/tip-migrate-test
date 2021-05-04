@@ -170,7 +170,9 @@ class SnParamsHistListController extends SnParamsController {
                         self.domain.setSelectedListRow( self.snParamsRowData );
                         this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( self.snParamsRowData );
                         this.domain.selectedListRow =   this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                        this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
+                        if(this.domain.selectedListRow && this.domain.selectedListRow.revisionDate) {
+                            this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
+                        }
                         // self.updateHeaderInfo(self.ipGlobalRowData);
                         this.resetFlags();
                     } else if ( lastSelectedRow ) {

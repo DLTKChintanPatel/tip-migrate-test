@@ -1,4 +1,4 @@
-// LINT_TAG 6390784BD08ED1357530C5199A85B8C67B1D84F240B81FF376F0C18650884AE5
+// LINT_TAG 5BF32F19A5FD2544786E90B852A8405789923E983504AF27C7BC78E551323159
 'use strict';
 import $log from 'hlog';
 
@@ -446,7 +446,7 @@ class ShopFloorExecutionService {
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.llSerialNumber;
-                    if (self.isLlSerialNumberReadOnly(options.data)) {
+                    if (self.isTraceabilityReadOnly(options.data)) {
                         container.addClass('readonly');
                     } else if (options.data.traceBySerialNumber === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
@@ -461,7 +461,7 @@ class ShopFloorExecutionService {
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.lotCode;
-                    if (self.isLotCodeReadOnly(options.data)) {
+                    if (self.isTraceabilityReadOnly(options.data)) {
                         container.addClass('readonly');
                     } else if (options.data.traceByLotCode === 'T') {
                         container.addClass('tip-required-traceability-blue-background');

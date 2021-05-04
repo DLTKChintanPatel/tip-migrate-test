@@ -1,4 +1,4 @@
-// LINT_TAG F19610F825339BA5C8A4A5C4EE16F0DD9C83AB92BE89B5465BAB50B4FF040351
+// LINT_TAG 15F7A9A8F246408064AF8301DBD340C4832A612B8918C9BBC5ED630AE083E2B2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1042,10 +1042,10 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         gridConfig.onEditingStart = (e) => {
-            if (e.column && e.column.dataField == 'llSerialNumber' && self.isLlSerialNumberReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField == 'lotCode' && self.isLotCodeReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'lotCode' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
             if (e.column && e.column.dataField == 'heatCode' && self.isTraceabilityReadOnly(e.data)) {
@@ -1176,7 +1176,7 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.llSerialNumber ? options.data.llSerialNumber : '');
                         // container.append('</span>');
-                        if (self.isLlSerialNumberReadOnly(options.data)) {
+                        if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         } else if (options.data.traceBySerialNumber != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
@@ -1187,7 +1187,7 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.lotCode ? options.data.lotCode : '');
                         // container.append('</span>');
-                        if (self.isLotCodeReadOnly(options.data)) {
+                        if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
                         } else if (options.data.traceByLotCode != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
@@ -1524,10 +1524,14 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     evaluateReceiver () {
-        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F') {
+        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F'
+                && this.currentLowerRecord.traceByInventoryItemNumber == 'F') {
             return;
         }
-        if (!this.currentLowerRecord.receiverNumber && (this.currentLowerRecord.traceBySerialNumber == 'T' || this.currentLowerRecord.traceByLotCode == 'T')) {
+        if (!this.currentLowerRecord.receiverNumber &&
+                (this.currentLowerRecord.traceBySerialNumber == 'T' ||
+                 this.currentLowerRecord.traceByLotCode == 'T' ||
+                 this.currentLowerRecord.traceByInventoryItemNumber == 'T')) {
             this.clearTraceability(this.currentLowerRecord, true);
         } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
             if (!this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
@@ -1578,16 +1582,10 @@ class TcDetailController extends TraceableConfigurationController {
         }, 0);
     }
 
-    isLlSerialNumberReadOnly (data) {
-        return data.traceByLotCode == 'T' && data.lotCode && data.receiverNumber;
-    }
-
-    isLotCodeReadOnly (data) {
-        return data.traceBySerialNumber == 'T' && data.llSerialNumber && data.receiverNumber;
-    }
-
     isTraceabilityReadOnly (data) {
-        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) || (data.traceByLotCode == 'T' && data.lotCode)) && data.receiverNumber;
+        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
+                (data.traceByLotCode == 'T' && data.lotCode) ||
+                (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber;
     }
 
     setTraceableFields (row) {

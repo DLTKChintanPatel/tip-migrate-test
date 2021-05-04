@@ -46,7 +46,7 @@ class gtProcessListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'commRefNum',
+                "dataField": 'procedureCodeToDisplay',
                 "caption":   lang.PROCEDURE_CODE
             },
             {

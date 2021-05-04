@@ -22,7 +22,7 @@
                         <label style="float:right" >{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_NUMBER_WHEN_PART_NUMBER_IS_NOT_USED_OR_IS_NULL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_NUMBER_WHEN_PART_NUMBER_IS_NOT_USED_OR_IS_NULL, 'Substitute_Value_to_be_used_when', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:1')"/>
+                        <input type="text" maxlength="3" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_NUMBER_WHEN_PART_NUMBER_IS_NOT_USED_OR_IS_NULL, 'Substitute_Value_to_be_used_when', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:1')"/>
                     </div>
                 </div>
             </fieldset>
