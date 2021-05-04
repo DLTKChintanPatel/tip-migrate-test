@@ -1,4 +1,4 @@
-// LINT_TAG 42866687756D305F996AD894E062781E2E2C410DC5788020AF8561683F6902BA
+// LINT_TAG D6B5CEF581DDABEE0F3488115A73070A1F4C9C30A6867F02741518EC7002B14
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -195,30 +195,30 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            self.smRowData = e.data;
-            if (self.smRowData) {
-                if (gridDoubleClick(e)) {
-                    self.getSrSetupRecord(self.smRowData)
-                        .then(data => {
-                            self.domain.setSrSetup(data);
-                            self.navigateToGeneralTab(self.smRowData);
-                        });
-                } else {
-                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                    self.domain.setSmRecord(self.smRowData);
-                    this.smRecord = self.smRowData;
-                    self.domain.setCurrentSupplier(self.smRowData);
-                    self.domain.setSupplierSelected(true);
-                    self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
-                    $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
-                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-                    self.timeout(() => {
-                        self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
-                    }, 360);
+                self.smRowData = e.data;
+                if (self.smRowData) {
+                    if (gridDoubleClick(e)) {
+                        self.getSrSetupRecord(self.smRowData)
+                            .then(data => {
+                                self.domain.setSrSetup(data);
+                                self.navigateToGeneralTab(self.smRowData);
+                            });
+                    } else {
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                        self.domain.setSmRecord(self.smRowData);
+                        this.smRecord = self.smRowData;
+                        self.domain.setCurrentSupplier(self.smRowData);
+                        self.domain.setSupplierSelected(true);
+                        self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
+                        $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
+                        self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                        self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                        self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                        self.timeout(() => {
+                            self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
+                        }, 360);
+                    }
                 }
-            }
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -428,6 +428,7 @@ class SupplierQueryController extends SupplierMasterController {
         //query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
         $log.info("loadSupplierList: " + query);
         if ( query ) {
+            query.rStatus = this.addCol.active.val ? 'A' : 'I';
             this.domain.setQuery(query);
             var self = this;
             this.smListGridData = this.supplierQueryService.getSupplierListData(query)

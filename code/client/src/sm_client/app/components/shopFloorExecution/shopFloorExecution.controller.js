@@ -1,4 +1,4 @@
-// LINT_TAG FFDC3517770773FD28DEABBD8E5EDEAC9615213E7882DB65BB0A0B2722F8A4A4
+// LINT_TAG 1BD26BD5EB0D56992EC57B4BB835A1BB3437D238446F1FAB0B2A37425FB05D24
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3424,12 +3424,12 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            let selectedRow = e.selectedRowsData[0];
-            this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-            if (selectedRow) {
-                this.setCurrentOperation(selectedRow, this);
-                this.changeSelectedOpRow(selectedRow);
-            }
+            // let selectedRow = e.selectedRowsData[0];
+            // this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
+            // if (selectedRow) {
+            //     this.setCurrentOperation(selectedRow, this);
+            //     this.changeSelectedOpRow(selectedRow);
+            // }
             
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
         };
@@ -8458,10 +8458,10 @@ class ShopFloorExecutionController extends ComponentController {
             if (self.traceabilityEdited == true && !angular.equals(e.data, this.currentLowerRecord)) {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField == 'llSerialNumber' && self.isLlSerialNumberReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField == 'lotCode' && self.isLotCodeReadOnly(e.data)) {
+            if (e.column && e.column.dataField == 'lotCode' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
             if (e.column && e.column.dataField == 'heatCode' && self.isTraceabilityReadOnly(e.data)) {
@@ -17703,10 +17703,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     evaluateReceiver () {
-        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F') {
+        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F'
+                && this.currentLowerRecord.traceByInventoryItemNumber == 'F') {
             return;
         }
-        if (!this.currentLowerRecord.receiverNumber && (this.currentLowerRecord.traceBySerialNumber == 'T' || this.currentLowerRecord.traceByLotCode == 'T')) {
+        if (!this.currentLowerRecord.receiverNumber &&
+                (this.currentLowerRecord.traceBySerialNumber == 'T' ||
+                 this.currentLowerRecord.traceByLotCode == 'T' ||
+                 this.currentLowerRecord.traceByInventoryItemNumber == 'T')) {
             this.clearTraceability(this.currentLowerRecord, true);
         } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
             this.timeout(() => {
@@ -17743,16 +17747,10 @@ class ShopFloorExecutionController extends ComponentController {
         }, 0);
     }
 
-    isLlSerialNumberReadOnly (data) {
-        return data.traceByLotCode == 'T' && data.lotCode && data.receiverNumber;
-    }
-
-    isLotCodeReadOnly (data) {
-        return data.traceBySerialNumber == 'T' && data.llSerialNumber && data.receiverNumber;
-    }
-
     isTraceabilityReadOnly (data) {
-        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) || (data.traceByLotCode == 'T' && data.lotCode)) && data.receiverNumber;
+        return ((data.traceBySerialNumber == 'T' && data.llSerialNumber) ||
+                (data.traceByLotCode == 'T' && data.lotCode) ||
+                (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber;
     }
 
     setTraceableFields (row) {
