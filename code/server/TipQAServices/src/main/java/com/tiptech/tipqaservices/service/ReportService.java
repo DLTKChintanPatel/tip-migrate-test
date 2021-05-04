@@ -532,6 +532,7 @@ public class ReportService {
                     List<AttachmentRequestDTO> attachmentList = report.getAttachmentList();
                     String insideFolderName = responsePdf.getFilename().replace(".pdf","");
                     File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    System.out.println(insideFolder.getAbsolutePath());
                     if(createSubFolder == false || insideFolder.mkdir()) {
                         OutputStream pdfOutStream = new FileOutputStream(actualfolderPath +
                                     (createSubFolder ? (File.separator + insideFolderName) : "")
