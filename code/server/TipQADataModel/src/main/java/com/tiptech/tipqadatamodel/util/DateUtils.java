@@ -1,4 +1,4 @@
-// LINT_TAG B0A514E5CD4BBB20F3500C8C54A8FD53B5F172F9CE73801A28E3CAD96AFF9C
+// LINT_TAG A18FCE6D4891D3CB568A9D240800E3FA9C8EDB9BC69B77FBD86B6F04A723DEEE
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -18,6 +18,8 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -625,6 +627,18 @@ public class DateUtils {
             date = null;
         }
         return date;
+    }
+
+    public boolean isDateLessThanMaxDate(Date date) {
+        boolean lessThanMaxDate = false;
+        try {
+            SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+            Date maxDate = format.parse("9999-12-31");
+            lessThanMaxDate = date.before(maxDate);
+        } catch (Exception ex) {
+            Logger.getLogger(DateUtils.class.getName()).log(Level.SEVERE, ex.getMessage(), ex);
+        }
+        return lessThanMaxDate;
     }
 
 }
