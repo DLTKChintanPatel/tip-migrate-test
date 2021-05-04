@@ -65,7 +65,7 @@ Begin
 	set @menu_id = @menu_id + 1;
     set @menu_seq = @menu_seq + 1;
 	
-	set @process_menu_id = @menu_id;
+	set @reports_menu_id = @menu_id;
 	
 	select @cnt = count(1) from AC_MENU_WEB where MENU_ID = @menu_id;
     if @cnt < 1
@@ -85,7 +85,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @code_maint_menu_id, 'F', 'frmRiskTracking', 'RISK_TRACKING');
+        (@menu_id, 'RSK', @menu_seq, @reports_menu_id, 'F', 'frmRiskTracking', 'RISK_TRACKING');
     End;
 	
 
