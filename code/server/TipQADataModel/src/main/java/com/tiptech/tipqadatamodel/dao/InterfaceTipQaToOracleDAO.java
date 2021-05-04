@@ -226,13 +226,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate", gHostTrans.getDateCompleted());
+            query.setParameter("creationDate", gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             if (insertLotNumber) {
                 query.setParameter("lotNumber", gHostTransDisp.getLotCode());
             }
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
+            query.setParameter("transactionDate", gHostTrans.getDateModified());
             if (insertLotExpirationDate) {
                 query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             }
@@ -311,10 +311,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
+            query.setParameter("creationDate",gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             query.setParameter("lastUpdateLogin", transactionOwner);
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
+            query.setParameter("transactionDate", gHostTrans.getDateModified());
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
             query.executeUpdate();
