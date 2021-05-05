@@ -1,4 +1,4 @@
-// LINT_TAG 5E52F26105085C5C7B54E28D4DD23944C111AC2A425B71405CECEBBBBDB08CAA
+// LINT_TAG 2955D5AB849B1138E88302FA764CFE1A886A90F6B252A65EE38CB60DF532968E
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -34,7 +34,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         if (!isNullorEmpty(routeRevAlias)) {
             sb.append("AND B.ROUTE_REV <= ").append(routeRevAlias).append("\n");
         }
-        if (!isNullorEmpty(changeEventAlias) && (Integer.parseInt(changeEventAlias) >= 0)) {
+        if (!isNullorEmpty(changeEventAlias)) {
             sb.append("AND B.CHANGE_EVENT_NUM <= ").append(changeEventAlias).append("\n");
         }
         sb.append("GROUP BY B.GROUP_ID ");
