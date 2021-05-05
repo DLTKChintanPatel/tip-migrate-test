@@ -1,4 +1,4 @@
-// LINT_TAG 2913F09ACA8CE91F02665363029C68726D79E8194F1C7CEE5F3D80DFB5D9EA70
+// LINT_TAG A8D70665D572E69D4A07A1B73BEEF5A20C4B2B573FDF865678F0860A4DE55A67
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -411,9 +411,9 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
             fillElements = document.getElementsByClassName("customElement");
         } else {
-            let aduitTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
-            if (aduitTrialModalInstructionDiv) {
-                fillElements = aduitTrialModalInstructionDiv.getElementsByClassName("customElement");
+            let auditTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
+            if (auditTrialModalInstructionDiv) {
+                fillElements = auditTrialModalInstructionDiv.getElementsByClassName("customElement");
             }
         }
         return fillElements;
