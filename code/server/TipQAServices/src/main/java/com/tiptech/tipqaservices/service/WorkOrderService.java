@@ -1,4 +1,4 @@
-// LINT_TAG 7740A734DED4BE6580D5347EE84C088FE57A8BCFE1F1918729D1B31AFBC23943
+// LINT_TAG 21B81C575D172BF5DE40D33350E8672B3D86BAB96BC218FDA72F4FD8B1E28BAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2308,7 +2308,7 @@ public class WorkOrderService {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
                     businessUnit, detailReport.getStepOrder(), serialNumber);
             List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList = workOrderDAO.getWOTTransactionSequencesDetailReport(workOrder,
-                    businessUnit, detailReport.getStepOrder(), serialNumber);
+                    businessUnit, detailReport.getStepOrder(), detailReport.getStepOrderSub(), serialNumber);
             detailReport.setTransactionSequencesList(transactionSequencesList);
             detailReport.setProcesInspectionList(procesInspectionList);
 
