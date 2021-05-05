@@ -1,4 +1,4 @@
-// LINT_TAG CEC3190BFA6E8B616418997D47B5F3CD22CC0B3CF9673AE45850254383F2F813
+// LINT_TAG 9D1E76D4C298889425FDC146D2124AF74BDB192F316D3884FEC9AA569C6B87AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -404,15 +404,15 @@ class ShopFloorExecutionController extends ComponentController {
         $('#recordTraceabilityModal').find('.modal-dialog').draggable({ 'disabled': true });
     }
 
-    setApprovalStatusAndHoldStepInfo(data) {
+    setApprovalStatusAndHoldStepInfo(data, workOrderObj) {
         if (data.forApprStatus) {
-            this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
-            this.domain.selectedWorkOrderData.holdStepOrder = null;
-            this.domain.selectedWorkOrderData.holdStepOrderSub = null;
+            workOrderObj.planApprovalStatus = 'APPROVED';
+            workOrderObj.holdStepOrder = null;
+            workOrderObj.holdStepOrderSub = null;
         } else if (data.fromChangeEvent) {
-            this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
-            this.domain.selectedWorkOrderData.holdStepOrder = data.holdStepOrder;
-            this.domain.selectedWorkOrderData.holdStepOrderSub = data.holdStepOrderSub;
+            workOrderObj.planApprovalStatus = 'NEW';
+            workOrderObj.holdStepOrder = data.holdStepOrder;
+            workOrderObj.holdStepOrderSub = data.holdStepOrderSub;
         }
     }
 
@@ -423,7 +423,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.refreshOpGridOnHoldStepChanged = (data.forApprStatus && this.domain.selectedWorkOrderData.planApprovalStatus == 'NEW')
             || (data.fromChangeEvent && (this.domain.selectedWorkOrderData.holdStepOrder != data.holdStepOrder || this.domain.selectedWorkOrderData.holdStepOrderSub != data.holdStepOrderSub));
 
-            this.setApprovalStatusAndHoldStepInfo(data);
+            this.setApprovalStatusAndHoldStepInfo(data, this.domain.selectedWorkOrderData);
 
             if (data.changeEventNum) {
                 this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
@@ -435,7 +435,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.current.gridResults) {
             this.domain.current.gridResults.forEach(workOrderObj => {
                 if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
-                    this.setApprovalStatusAndHoldStepInfo(data);
+                    this.setApprovalStatusAndHoldStepInfo(data, workOrderObj);
                     if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
                         workOrderObj.routeRev = data.routingRev;
                     }
@@ -474,6 +474,24 @@ class ShopFloorExecutionController extends ComponentController {
         this.updateBatchLockStatus(0, true);
     }
 
+    generateChangeEventRelatedMessage(workOrder, holdStepOrder, holdStepOrderSub, forApprStatus, previousPlanApprovalStatus) {
+        let message = forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED
+            : (previousPlanApprovalStatus == 'APPROVED' && !this.isNullOrEmpty(holdStepOrder) && !this.isNullOrEmpty(holdStepOrderSub))
+                ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
+                : previousPlanApprovalStatus == 'NEW' ?  "" : this.vari[0].WORK_INST_IS_BEING_CHANGED;
+
+        let workOrderHoldStepInfoNeedToDisplay = message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"));
+
+        message = message.replace('%wo%', workOrder);
+        message = message.replace('%so%', holdStepOrder);
+        message = message.replace('%sso%', holdStepOrderSub);
+
+        return {
+            message,
+            workOrderHoldStepInfoNeedToDisplay
+        };
+    }
+
     onNotificationArrived(data, topic) {
         if (!this.objectIsEmpty(this.domain.currentSelectedBatch) && topic == this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit)) {
             if ( data.isLocked && data.lockedBy != this.userData.loginId) {
@@ -504,16 +522,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.processWOAfterNotification(data);
 
                 if (data.fromChangeEvent || data.forApprStatus) {
-                    let message = data.forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED
-                        : (previousPlanApprovalStatus == 'APPROVED' && !this.isNullOrEmpty(data.holdStepOrder) && !this.isNullOrEmpty(data.holdStepOrderSub))
-                            ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
-                            : previousPlanApprovalStatus == 'NEW' ?  "" : this.vari[0].WORK_INST_IS_BEING_CHANGED;
-
-                    let workOrderHoldStepInfoNeedToDisplay = message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"));
-
-                    message = message.replace('%wo%', data.workOrder);
-                    message = message.replace('%so%', data.holdStepOrder);
-                    message = message.replace('%sso%', data.holdStepOrderSub);
+                    let { message, workOrderHoldStepInfoNeedToDisplay } = this.generateChangeEventRelatedMessage(data.workOrder, data.holdStepOrder, data.holdStepOrderSub, data.forApprStatus, previousPlanApprovalStatus);
 
                     let rev = this.isNull(data.workOrderRevision) ? "" : data.workOrderRevision;
                     if (this.domain.refreshOpGridOnHoldStepChanged) {
@@ -1600,15 +1609,18 @@ class ShopFloorExecutionController extends ComponentController {
 
     processWorkOrderChangeEventInformationForWorkOrder(workOrderData, stepsThatAreChangedInApprovedChangeEvent, fromNotification) {
         this.populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent);
-        if (workOrderData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(workOrderData.holdStepOrder) && this.isNullOrEmpty(holdStepOrderSub)) {
+        if (workOrderData.planApprovalStatus != 'APPROVED') {
             if (fromNotification) {
                 this.refreshSfeOperationQuickGrid();
             } else {
-                let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
-                message = message.replace('%wo%', workOrderData.workOrder);
-                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.domain.sfeViewOnly = true;
-                    this.domain.disableWOButtons = true;
+                let { message, workOrderHoldStepInfoNeedToDisplay } = this.generateChangeEventRelatedMessage(workOrderData.workOrder, workOrderData.holdStepOrder, workOrderData.holdStepOrderSub, false, "APPROVED");
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
+                    "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay
+                }).then(() => {
+                    if (!workOrderHoldStepInfoNeedToDisplay) {
+                        this.domain.sfeViewOnly = true;
+                        this.domain.disableWOButtons = true;
+                    }
                 });
             }
         }
