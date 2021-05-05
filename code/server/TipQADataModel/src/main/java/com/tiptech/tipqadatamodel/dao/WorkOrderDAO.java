@@ -1,4 +1,4 @@
-// LINT_TAG E96F988CB8EC9622CB46B3376DEE0FDEBE993E1EDEE0AAF37C1D89B1E6EB20BD
+// LINT_TAG 7DF126EA07FDC6A829FD4A7F62DFC4B077A4A9CA003BABA5711780F57E35E17D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2846,13 +2846,14 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER, G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP, ");
         sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
         sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
-        sb.append(" ON ( G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK = G_OPERATION_HIST.G_OPERATION_HIST_PK \n ");
+        sb.append(" ON ( G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK = G_OPERATION_HIST.G_OPERATION_HIST_PK ) \n ");
         sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
         sb.append(" (  SELECT MAX (STEP_SN) \n ");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
@@ -2885,7 +2886,6 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
-        query.setParameterList("businessUnitList", businessUnitList);
         if (fromRoutingScreen == false) {
             query.setParameter("businessUnit", businessUnit);
             if (forChangeEventUpdate == false) {
@@ -2893,6 +2893,8 @@ public class WorkOrderDAO extends BaseDAO {
                 query.setParameter("operationCode", operationCode);
                 query.setParameter("stepOrderSub", stepOrderSub);
             }
+        } else {
+            query.setParameterList("businessUnitList", businessUnitList);
         }
         List<Object[]> queryResult = query.list();
 
