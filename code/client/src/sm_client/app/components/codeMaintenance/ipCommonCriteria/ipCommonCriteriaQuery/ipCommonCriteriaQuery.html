@@ -61,7 +61,7 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDate"
+                        <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDate" max="9999-12-31"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:6')"/>
                     </div>
                     <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
@@ -100,7 +100,7 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DATE_APPROVED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateApproved"
+                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateApproved" max="9999-12-31"
                                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:11')"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
@@ -115,7 +115,7 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DATE_COMPLETED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateCompleted"
+                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateCompleted" max="9999-12-31"
                                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:13')" />
                             </div>
                             <div class="col-sm-6 form-group has-feedback">

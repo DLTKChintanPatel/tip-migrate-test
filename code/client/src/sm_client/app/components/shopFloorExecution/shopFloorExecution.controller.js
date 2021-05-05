@@ -1,4 +1,4 @@
-// LINT_TAG 1BD26BD5EB0D56992EC57B4BB835A1BB3437D238446F1FAB0B2A37425FB05D24
+// LINT_TAG CEC3190BFA6E8B616418997D47B5F3CD22CC0B3CF9673AE45850254383F2F813
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2486,6 +2486,7 @@ class ShopFloorExecutionController extends ComponentController {
     performClockOn() {
         var self = this;
         this.doExtendChecks = true;
+        this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
             runClockOn(this.userData.loginId, this.domain, this).then(result => {
                 $log.info("performClockOn: ", result);
@@ -3424,13 +3425,6 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // let selectedRow = e.selectedRowsData[0];
-            // this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-            // if (selectedRow) {
-            //     this.setCurrentOperation(selectedRow, this);
-            //     this.changeSelectedOpRow(selectedRow);
-            // }
-            
             this.disableOpStepHeaderButtons(self.domain.originalOperationGridData, e.selectedRowsData);
         };
 
@@ -17729,7 +17723,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.editReceiverNumber();
             });
         } else {
-            this.$timeout(() => {
+            this.timeout(() => {
                 openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber);
             }, 0);
         }
@@ -17769,13 +17763,15 @@ class ShopFloorExecutionController extends ComponentController {
 
     editReceiverNumber () {
         this.timeout(() => {
-            this.clearTraceability(this.currentLowerRecord);
-            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
-            let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
-            dataGrid.focus(cellElement);
-            dataGrid.editCell(rowIndex, "receiverNumber");
-        }, 100);
+            this.clearTraceability(this.currentLowerRecord, true);
+            this.timeout(() => {
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
+                let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
+                dataGrid.focus(cellElement);
+                dataGrid.editCell(rowIndex, "receiverNumber");
+            }, 250);
+        }, 0);
     }
 
     riTraceSelectGridClickCancel () {
@@ -17800,6 +17796,17 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             });
+        }
+    }
+
+    selectCurrentOperation() {
+        let selectedOperationStepsn = ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+        if (selectedOperationStepsn) {
+            let alreadySelectedOperation = this.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
+            if (alreadySelectedOperation) {
+                this.domain.opResIndex = this.domain.opGridResults.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
+                this.setCurrentOperation(alreadySelectedOperation, this);
+            }
         }
     }
 }

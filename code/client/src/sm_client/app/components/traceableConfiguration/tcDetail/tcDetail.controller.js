@@ -1,4 +1,4 @@
-// LINT_TAG 15F7A9A8F246408064AF8301DBD340C4832A612B8918C9BBC5ED630AE083E2B2
+// LINT_TAG 6287867595E91E03968DDD8073EE01F4DD8938C6B61A6DE850E27C3DE2D358AC
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1311,7 +1311,7 @@ class TcDetailController extends TraceableConfigurationController {
                         }
                         if (self.gridCanEdit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openReceiverFindModlaFromGrid()">`;
+                            template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openReceiverFindModlaFromGrid(${options.rowIndex})">`;
                             template += `</i>`;
                             container.append(self.$compile(template)(self.scope));
                         }
@@ -1322,7 +1322,8 @@ class TcDetailController extends TraceableConfigurationController {
                             .dxTextBox({
                                 "value":          options.data.receiverNumber,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.currentLowerRecord = options.data;
+                                    // options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.currentLowerRecord.receiverNumber = (e.value ? e.value.toUpperCase() : '');
                                     self.evaluateReceiver();
                                 },
@@ -1333,7 +1334,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if (self.gridCanEdit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openReceiverFindModlaFromGrid()">`;
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openReceiverFindModlaFromGrid(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
@@ -1605,13 +1606,15 @@ class TcDetailController extends TraceableConfigurationController {
 
     editReceiverNumber () {
         this.$timeout(() => {
-            this.clearTraceability(this.currentLowerRecord);
-            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
-            let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
-            dataGrid.focus(cellElement);
-            dataGrid.editCell(rowIndex, "receiverNumber");
-        }, 100);
+            this.clearTraceability(this.currentLowerRecord, true);
+            this.$timeout(() => {
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
+                let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
+                dataGrid.focus(cellElement);
+                dataGrid.editCell(rowIndex, "receiverNumber");
+            }, 250);
+        }, 0);
     }
 
     riTraceSelectGridClickCancel () {
@@ -3660,13 +3663,17 @@ class TcDetailController extends TraceableConfigurationController {
         }, 0);
     }
 
-    openReceiverFindModlaFromGrid() {
+    openReceiverFindModlaFromGrid(rowIndex) {
         this.receiverFindFromLowerLevelGrid = true;
         this.findFormLoaded.receiver = true;
-        angular.element("#receiverQuery").modal("show");
-        this.$timeout(() => {
-            openReceiverFindForm(this);
-        }, 0);
+        let row = getGridInstance(this.tcLowerLevelGridContainer).getVisibleRows()[rowIndex];
+        if (row) {
+            this.currentLowerRecord = row.data;
+            angular.element("#receiverQuery").modal("show");
+            this.$timeout(() => {
+                openReceiverFindForm(this);
+            }, 0);
+        }
     }
 
     receiverFindFormGridClickOK(selectedRow) {

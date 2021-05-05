@@ -1,4 +1,4 @@
-// LINT_TAG D865A1E8D3A918836497C8F42301208BA7BB559DC74954448E6263D800332153
+// LINT_TAG DAFDF048527E6E16364897C0B05FE5776BD8CCEB7E76A5C210A551FF73CAEA40
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -302,6 +302,9 @@ class DataSegmentDetailController extends DataSegmentController {
             this.previewElement = angular.copy(this.segmentRecord);
             this.previewElement.elementType = this.selectedElementType.id;
 
+            if (this.previewElement.elementType == 'radiogroup') {
+                this.prepareRadioOptionsForPreview();
+            }
             if (this.selectedElementType.id == "customDataCalculation") {
                 this.isCustomDataCalculation = true;
             } else {
@@ -357,13 +360,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 }
                 this.previewElement.subElements = subElements;
             }
-            /*
-                Badri 04/14 : Temporary solution to prevent the bad preview of radio group
-                till an engineer addresses it.
-            */
-            if ('radiogroup' != this.previewElement.elementType) {
-                this.customDataCaptureView.push(this.previewElement);
-            }
+            this.customDataCaptureView.push(this.previewElement);
             this.loadPieceLevelDataCaptureGrid();
         } else {
             this.customDataCaptureView = [];
@@ -374,13 +371,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.previewElement.isReadOnly = true;
             this.previewElement.isVisible = false;
             this.previewElement.canDelete = false;
-            /*
-                Badri 04/14 : Temporary solution to prevent the bad preview of radio group
-                till an engineer addresses it.
-            */
-            if ('radiogroup' != this.previewElement.elementType) {
-                this.customDataCaptureView.push(this.previewElement);
-            }
+            this.customDataCaptureView.push(this.previewElement);
             this.loadPieceLevelDataCaptureGrid();
         }
     }
@@ -2126,6 +2117,25 @@ class DataSegmentDetailController extends DataSegmentController {
     shouldValidateDataSegmentValue() {
         let needToValidateElements = [ 'customDataCalculation', 'number', 'spcDataEntry', 'timeControlled', 'timeLapseEvent' ];
         return needToValidateElements.includes(this.selectedElementType.id);
+    }
+
+    prepareRadioOptionsForPreview() {
+        if (this.domain.saveDataDisable && this.previewElement.attributes) {
+            let lData = JSON.parse(this.previewElement.attributes);
+            for (let key in lData) {
+                this.previewElement[key] = lData[key];
+            }
+        } else if (this.previewElement.radioGroupOptions && typeof this.previewElement.radioGroupOptions == "string") { //while creating or updating
+            this.previewElement.radioGroupOptions = this.previewElement.radioGroupOptions.split(",");
+        }
+        //checked default radio option
+        if (this.previewElement.defaultSelectedOption) {
+            let dataSource = {
+                "defaultSelectedOption": this.previewElement.defaultSelectedOption
+            };
+            this.previewElement.dataSource = dataSource;
+            this.previewElement.bindValue = "defaultSelectedOption";
+        }
     }
 }
 
