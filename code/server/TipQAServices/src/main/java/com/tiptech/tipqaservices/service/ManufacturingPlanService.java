@@ -1,4 +1,4 @@
-// LINT_TAG C0F166D1E7FC47DA62780D26B206FD735C5037213B94A9F6DFC5581B34AE6930
+// LINT_TAG 9AFD75D63567E8F78FA3F6FE15B9F79D7A7D835EDF3371CAFAEBAA7D837F83D6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4860,7 +4860,7 @@ public class ManufacturingPlanService {
     }
 
     private boolean canClonePlanZeroSpecificInstAssociatedWithOpCode(GOperation operation) {
-        return !isNull(operation) && "A".equals(operation.getRStatus()) && (!"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
+        return !isNull(operation) && "A".equals(operation.getRStatus()) && ((!"T".equals(operation.getCommonOperation()) && operation.getPlanNumber() == 0) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
     }
 
     private boolean ignoreInstructionWithPlanZeroForCopy(SnSpecInstructions instruction, SnSetupDTO snSetup) {
