@@ -10,7 +10,6 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-/* TODO: change file name */
 select @filename = 'm210505a'
 
 
