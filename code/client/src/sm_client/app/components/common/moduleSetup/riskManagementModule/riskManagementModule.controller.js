@@ -8,7 +8,7 @@ import lodash from "lodash";
 
 class RiskManagementModuleController {
     constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'advProductQualityModule';
+        this.name = 'riskManagementModule';
         this.dataService = dataService;
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
@@ -39,23 +39,23 @@ class RiskManagementModuleController {
     }
 
     processDataFromResponse(data) {
-        this.dataToConvert.forEach(x => data.apqPwadmin[x] = data.apqPwadmin[x] == "T");
+        this.dataToConvert.forEach(x => data.rskPwadmin[x] = data.rskPwadmin[x] == "T");
         return data;
     }
 
-    processRequestForSave(advProductQuality) {
-        this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
-        if (!advProductQuality.securityGroup) {
-            advProductQuality.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+    processRequestForSave(riskManagement) {
+        this.dataToConvert.forEach(x => riskManagement[x] = riskManagement[x] ? "T" : "F");
+        if (!riskManagement.securityGroup) {
+            riskManagement.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         }
-        if (!advProductQuality.businessUnit) {
-            advProductQuality.businessUnit = this.userData.businessUnit;
+        if (!riskManagement.businessUnit) {
+            riskManagement.businessUnit = this.userData.businessUnit;
         }
-        return advProductQuality;
+        return riskManagement;
     }
 
     initializeData() {
-        this.advProductQuality = {};
+        this.riskManagement = {};
         let params = {
             "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit":  this.userData.businessUnit,
@@ -65,38 +65,38 @@ class RiskManagementModuleController {
             let data = result.data;
             if (data) {
                 data = this.processDataFromResponse(data);
-                this.advProductQuality = data.apqPwadmin;
-                angular.element("#advProductQualityModule").modal("show");
+                this.riskManagement = data.rskPwadmin;
+                angular.element("#riskManagementModule").modal("show");
             }
         });
     }
 
     performUpdate() {
         let params = {
-            "apqPwadmin": this.processRequestForSave(lodash.cloneDeep(this.advProductQuality))
+            "rskPwadmin": this.processRequestForSave(lodash.cloneDeep(this.riskManagement))
         };
-        this.dataService.saveOrUpdateAdvProductQualityModule(params).then(result => {
+        this.dataService.saveOrUpdateRiskManagementModule(params).then(result => {
             let data = result.data;
-            if (data && data.apqPwadmin) {
-                angular.element('#advProductQualityModule').modal('hide');
+            if (data && data.rskPwadmin) {
+                angular.element('#riskManagementModule').modal('hide');
             }
         });
     }
 
     allowSubscribeAllLoginUpdated() {
-        if (this.vm && this.vm.advProductQuality) {
-            this.vm.advProductQuality.allowSubscribeOwnLogin = this.vm.advProductQuality.allowSubscribeAllLogin ? false : this.vm.advProductQuality.allowSubscribeOwnLogin;
+        if (this.vm && this.vm.riskManagement) {
+            this.vm.riskManagement.allowSubscribeOwnLogin = this.vm.riskManagement.allowSubscribeAllLogin ? false : this.vm.riskManagement.allowSubscribeOwnLogin;
         }
     }
 
     allowSubscribeOwnLoginUpdated() {
-        if (this.vm && this.vm.advProductQuality) {
-            this.vm.advProductQuality.allowSubscribeAllLogin = this.vm.advProductQuality.allowSubscribeOwnLogin ? false : this.vm.advProductQuality.allowSubscribeAllLogin;
+        if (this.vm && this.vm.riskManagement) {
+            this.vm.riskManagement.allowSubscribeAllLogin = this.vm.riskManagement.allowSubscribeOwnLogin ? false : this.vm.riskManagement.allowSubscribeAllLogin;
         }
     }
 }
 
-export function openAdvProductQualityModule(pageScope) {
+export function openRiskManagementModule(pageScope) {
     parentScope = pageScope;
     currentScope.initializeData();
 }

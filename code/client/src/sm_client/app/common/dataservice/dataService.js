@@ -4191,6 +4191,10 @@ class DataService {
         return this.doPut('sm/pwAdmin', params);
     }
 
+    getRskPwAdmin(params) {
+        return this.doPut('rsk/pwAdmin', params);
+    }
+
     //////////// End of PwAdmins
 
     getDmType(params) {

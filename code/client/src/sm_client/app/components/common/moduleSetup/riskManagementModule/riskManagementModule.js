@@ -8,6 +8,6 @@ import riskManagementModuleComponent from './riskManagementModule.component';
 let riskManagementModule = angular.module('riskManagementModule', [
     'ui.router', 'ui.bootstrap', 'ui.sortable'
 ])
-    .directive('riskmanagementymodule', riskManagementModuleComponent);
+    .directive('riskmanagementmodule', riskManagementModuleComponent);
 
 export default riskManagementModule;

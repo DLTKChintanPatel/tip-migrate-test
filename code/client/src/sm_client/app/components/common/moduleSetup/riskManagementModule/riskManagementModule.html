@@ -8,20 +8,20 @@
     font-weight: bold;
 }
 </style>
-<div class="modal" id="advProductQualityModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="riskManagementModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title text-center">{{vm.vari[0].ADVANCED_PRODUCT_QUALITY_SETUP}}</h3>
+                <h3 class="modal-title text-center">{{vm.vari[0].RISK_MANAGEMENT_SETUP}}</h3>
             </div>
             <div class="modal-body module-setup">
                 <fieldset>
-                    <legend>{{vm.vari[0].GENERAL_APQ_SETUP}}</legend>
+                    <legend>{{vm.vari[0].GENERAL_RSK_SETUP}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.modSpecificMotd"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.modSpecificMotd"></div>
                                     {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                                 </label>
                             </div>
@@ -29,8 +29,8 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowDocumentCreation"></div>
-                                    {{vm.vari[0].ALLOW_CREATION_OF_APQ_DOCUMENTS}}
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowDocumentCreation"></div>
+                                    {{vm.vari[0].ALLOW_CREATION_OF_RSK_DOCUMENTS}}
                                 </label>
                             </div>
                         </div>
@@ -43,7 +43,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.alwApprGroupAdd"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.alwApprGroupAdd"></div>
                                     {{vm.vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
                                 </label>
                             </div>
@@ -51,7 +51,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.apprOverride"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.apprOverride"></div>
                                     {{vm.vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
                                 </label>
                             </div>
@@ -65,7 +65,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.alwReassign"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.alwReassign"></div>
                                     {{vm.vari[0].ALLOW_REASSIGN}}
                                 </label>
                             </div>
@@ -73,7 +73,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.alwRvrsRvsOther"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.alwRvrsRvsOther"></div>
                                     {{vm.vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                                 </label>
                             </div>
@@ -81,7 +81,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.alwRvrsRvsCls"></div>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.alwRvrsRvsCls"></div>
                                     {{vm.vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                                 </label>
                             </div>
@@ -89,7 +89,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowReassignEmailCc"></div>
+                                    <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowReassignEmailCc"></div>
                                     {{vm.vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
                                 </label>
                             </div>
@@ -102,7 +102,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowProcNew"></div>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowProcNew"></div>
                                 {{vm.vari[0].ALLOW_PROCESS_FROM_NEW}}
                             </label>
                         </div>
@@ -110,7 +110,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowProcWcl"></div>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowProcWcl"></div>
                                 {{vm.vari[0].ALLOW_PROCESS_FROM_WCL}}
                             </label>
                         </div>
@@ -118,7 +118,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowProcWp"></div>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowProcWp"></div>
                                 {{vm.vari[0].ALLOW_PROCESS_FROM_WP}}
                             </label>
                         </div>
@@ -130,7 +130,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeOwnLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowSubscribeOwnLogin"></div>
+                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeOwnLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowSubscribeOwnLogin"></div>
                                 {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
@@ -138,7 +138,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeAllLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowSubscribeAllLogin"></div>
+                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeAllLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowSubscribeAllLogin"></div>
                                 {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
