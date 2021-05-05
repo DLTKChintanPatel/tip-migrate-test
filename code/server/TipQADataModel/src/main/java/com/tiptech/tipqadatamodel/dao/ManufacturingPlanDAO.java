@@ -1,4 +1,4 @@
-// LINT_TAG DF8F2EAC36E3F336546ADE211E53C15900216D241147FB1C4E3ECFC1DC15C8BE
+// LINT_TAG 11077D8625F085E8EAB4721A560CCDC3E7220E3684AB1CE7970FDFDFA272D98E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -276,9 +276,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         if(!isNullorEmpty(mrbRevision)) {
             if(mrbRevision.contains("%") || mrbRevision.contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "mrbRevision", mrbRevision));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "mrpRouteRev", mrbRevision));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "mrbRevision", mrbRevision));
+                conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrbRevision));
             }
         }
         if(!isNullorEmpty(alternate)) {

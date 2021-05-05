@@ -36,6 +36,8 @@ public class ReportResponseDTO extends BaseDTO{
     }
 
     public void setFilename(String filename) {
-        this.filename = filename;
+        this.filename = filename.replaceAll("\\\\", "_");
+        this.filename = this.filename.replaceAll("/", "_");
+        //this.filename = filename;
     }
 }

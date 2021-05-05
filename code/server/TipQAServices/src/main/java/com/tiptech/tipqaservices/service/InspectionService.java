@@ -1,4 +1,4 @@
-// LINT_TAG 4FC7DA3D039815132EC9F3CF9CB76086755F614B3D15E6B5C541B1B6F2B19D22
+// LINT_TAG 2BECF3C714DDB7A896CC7A6605B3A97F347D79EAC4DDA98A1600E746113F2F2E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1601,7 +1601,7 @@ public class InspectionService {
             ipResult.setBlankInstMtsn( 0L );
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
-            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null) {
+            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null && commonCriteriaByProcessCode.get(ipResult.getCritCode()) != null) {
                 ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
                 ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
                 ipResult.setCustomerApproval(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getCustomerApproval());
@@ -4197,13 +4197,16 @@ public class InspectionService {
             valcnt++;
             String key2 = prefix + valcnt;
             Date start = (Date) obj;
-            Date end = dateUtils.addDay( start, 1 );
-            String crit = col + " >= :" + key;            
+            String crit = col + " >= :" + key;
             criteria.add( crit );
             values.put( key, start );
-            crit = col + " < :" + key2;
-            criteria.add( crit );
-            values.put( key2, end );
+
+            if (dateUtils.isDateLessThanMaxDate(start)) {
+                Date end = dateUtils.addDay( start, 1 );
+                crit = col + " < :" + key2;
+                criteria.add( crit );
+                values.put( key2, end );
+            }
         }
         
         return valcnt;

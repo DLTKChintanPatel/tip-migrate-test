@@ -4106,7 +4106,11 @@ public class CommonCodeMaintService {
                     break;
             }
             if(req.getStrList() != null && !req.getStrList().isEmpty()) {
-                sb.append("AND (GT_PREVENT_MAINTENANCE.PM_TYPE IN ( ");
+                if("C".equals(req.getStatus())) {
+                    sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_TYPE IN ( ");
+                } else {
+                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_TYPE IN ( ");
+                }
                 sb.append(StringHelper.stringListToSQLString(req.getStrList()));
                 sb.append(" ) ) \n");
                 String join = "LEFT JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";

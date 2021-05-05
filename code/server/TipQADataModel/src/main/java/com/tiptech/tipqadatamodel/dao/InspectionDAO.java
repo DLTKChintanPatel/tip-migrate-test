@@ -4077,14 +4077,16 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<ProcessCodeIPCriteriaDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(128);
-        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category, p.customer_approval, p.special_process FROM  IP_COMM_CRIT  c , ip_process_to_crit x, g_process_codes p, ip_process_to_crit_ext x1  \n");
-        sql.append("WHERE (c.crit_code = x.crit_code)  \n");
-        sql.append(" AND (x.process_code in (:PROCESS_CODE)) " );
-        sql.append(" AND (x.process_code = p.process_code) " );
-        sql.append(" AND (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) AND x1.R_STATUS = 'A' ");
-        sql.append(" AND x.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
-        sql.append(" AND c.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
-        sql.append(" AND p.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
+        sql.append(" SELECT c.crit_code, x.process_code, p.process_spec, p.process_category, p.customer_approval, p.special_process FROM IP_COMM_CRIT  c ");
+        sql.append(" INNER JOIN ip_process_to_crit x ");
+        sql.append("    ON  (c.crit_code = x.crit_code) AND x.process_code in (:PROCESS_CODE) AND x.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
+        sql.append(" INNER JOIN g_process_codes p ");
+        sql.append("    ON (x.process_code = p.process_code) AND p.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
+        sql.append(" LEFT JOIN ip_process_to_crit_ext x1 ");
+        sql.append("    ON (x.IP_PROCESS_TO_CRIT_PK = x1.IP_PROCESS_TO_CRIT_PK) ");
+        sql.append(" WHERE ");
+        sql.append(" c.BUSINESS_UNIT in (:BUSINESS_UNITS) ");
+        sql.append(" AND x1.R_STATUS = 'A' or x1.R_STATUS IS NULL ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("PROCESS_CODE", processCodes);

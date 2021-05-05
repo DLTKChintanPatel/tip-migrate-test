@@ -1,4 +1,4 @@
-// LINT_TAG C95459020F023DF1AB2E27E76AA7BC1D886BE2AEAD89C7D9E4AFA17B1F42B7D8
+// LINT_TAG C0F166D1E7FC47DA62780D26B206FD735C5037213B94A9F6DFC5581B34AE6930
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1608,23 +1608,29 @@ public class ManufacturingPlanService {
             errorMessage = "ENTER_MRP_REVISION";
         }
 
-        if(isNullorEmpty(errorMessage)) {
-            ManufacturingPlanDTO mfgPlanDTO = 
-                    manufacturingPlanDAO.getActiveMfgPlanDTOByPartNumber (
+        if(isNullorEmpty(errorMessage) && "A".equals(manufacturingPlan.getrStatus())) { // TWJ-1511: Allow deletion of duplication records
+            List<GManufacturingPlan> plansWithSimilarHeader = manufacturingPlanDAO.getManufacturingPlans(
+                    null,
+                    null,
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
-                    manufacturingPlan.getAlternate(),
                     manufacturingPlan.getMrpRouteRev(),
-                    manufacturingPlan.getgManufacturingPlanPk(),
+                    manufacturingPlan.getAlternate(),
+                    "A",
                     businessUnitList);
-            if (mfgPlanDTO != null) {
-                if(manufacturingPlan.getgManufacturingPlanPk() == 0) {
+            boolean duplicatePlanExists = false;
+            for(GManufacturingPlan similarPlan: plansWithSimilarHeader) {
+                if(similarPlan.getPlanNumber() != manufacturingPlan.getPlanNumber()) {
+                    duplicatePlanExists = true;
+                     break;
+                }
+            }
+            if (duplicatePlanExists) {
+                if(request.isActivateOrInactivate()) {
+                    errorMessage = "CANNOT_REACTIVATE_MFG_PLAN";
+                } else {
                     errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
-                } else if(mfgPlanDTO.getPlanNumber() != manufacturingPlan.getPlanNumber()
-                        && request.isActivateOrInactivate() 
-                        && "A".equals(manufacturingPlan.getrStatus())) {
-                        errorMessage = "CANNOT_REACTIVATE_MFG_PLAN";
-                } 
+                }
             }
             
         }
