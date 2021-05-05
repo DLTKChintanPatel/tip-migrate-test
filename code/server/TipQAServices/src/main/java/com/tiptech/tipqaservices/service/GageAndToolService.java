@@ -3748,7 +3748,7 @@ public class GageAndToolService {
             if(crit.isIsNewCriteriaRow()){
                 GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(gtMaster.getBusinessUnit(), crit.getGtsn());
                 List<gtToolCriteriaSaveDTO> saveResponseDTO = new ArrayList<>();
-                if(("C").equals(crit.getCritType())) {
+                if(("I").equals(crit.getCritType())) {
                 //check if critType exists in process already and validate crit
                 GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(crit.getCritCode(), businessUnitList);
                 GtCalResult calResult = gtProcessDAO.getGtCalResult(gtMaster.getBusinessUnit(), crit.getGtsn(), crit.getCritCode());
@@ -3756,7 +3756,7 @@ public class GageAndToolService {
                     List<GtCriteriaDTO> newCritList = new ArrayList<>();
                     GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                     copyProperties( comCrit, gtCriteriaDTO );
-                        gtCriteriaDTO.setCritType("C");
+                        gtCriteriaDTO.setCritType("I");
                         gtCriteriaDTO.setCritCodeOrder(0L);
                     newCritList.add(gtCriteriaDTO);
                         saveResponseDTO = createGtToolCriteria(gtCalRecord, newCritList);

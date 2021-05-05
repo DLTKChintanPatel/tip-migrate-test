@@ -428,7 +428,7 @@ public class GtReportService {
             List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
             for(gtToolCriteriaDTO crit : resultList){
                 //get Common or Specific Criteria
-                if(("C").equals(crit.getCritType())){
+                if(("C").equals(crit.getCritType()) || ("I").equals(crit.getCritType())){
                     GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                     if(isNull(calHist)){
                         //If history doesn't have criteria then return the latest crit record from regular table
