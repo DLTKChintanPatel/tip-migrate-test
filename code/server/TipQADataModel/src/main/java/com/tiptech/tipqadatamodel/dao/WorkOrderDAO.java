@@ -1,4 +1,4 @@
-// LINT_TAG C54601F131E6C5558E0C3CC0F59ADC250A8903762168618FCBF9437D1DE1BB9B
+// LINT_TAG B2D0B8CF2BA154F8CC5A1B33A105D3FA48171AD94535F243D062662E34FDAD05
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2659,7 +2659,11 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrders;
     }
 
-    public List<WorkOrderTravelerTransactionSequencesDTO> getWOTTransactionSequencesDetailReport(String workOrder, String businessUnit, Long stepOrder, String serialNumber) {
+    public List<WorkOrderTravelerTransactionSequencesDTO> getWOTTransactionSequencesDetailReport(String workOrder,
+                                                                                                 String businessUnit,
+                                                                                                 Long stepOrder,
+                                                                                                 Long stepOrderSub,
+                                                                                                 String serialNumber) {
 
         StringBuilder sb = new StringBuilder(2048);
 
@@ -2671,6 +2675,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("LEFT JOIN NONCONFORM ON (SN_TRANS_HIST.NCNUMBER = NONCONFORM.NCNUMBER) AND (SN_TRANS_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
         sb.append("WHERE SN_TRANS_HIST.R_STATUS = 'A' \n");
         sb.append("AND SN_TRANS_HIST.STEP_ORDER= :stepOrder \n");
+        sb.append("AND SN_TRANS_HIST.STEP_ORDER_SUB= :stepOrderSub \n");
         sb.append("AND SN_TRANS_HIST.WORK_ORDER = :workOrder \n");
         sb.append("AND SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit \n");
 
@@ -2687,6 +2692,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
         if (!isNullorEmpty(serialNumber)) {
             query.setParameter("serialNumber", serialNumber);
         }

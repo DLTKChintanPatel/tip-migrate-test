@@ -10340,3 +10340,4 @@ PLEASE_ENTER_A_WORK_ORDER_SERIAL_NUMBER_COMBINATION=Please enter a valid Work Or
 TC_REQUIRED_ASSOCIATED_FIELD = The Traceability Method being used requires the associated field to be populated.
 TC_REQUIRED_ASSOCIATED_FIELD_YES_NO = The Traceability Method being used requires the associated field to be populated. Do you wish to continue?
 CLOCK_OFF_WARNING_MSG=You are currently Clocked On to Operation (%1%, %2%, %3%). Do you wish to Clock Off?
+MENU_ITEM_ACCESS_REPORT=Menu Item Access Report

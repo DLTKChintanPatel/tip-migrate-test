@@ -1,4 +1,4 @@
-// LINT_TAG 12E20A96CE0DC22CAB693C39B218870C7B7DD3F93B1B7D37B98E2D58A4C9B4B6
+// LINT_TAG 1150D48619E387C99B2D4BAE0D08410BBA4BD6F0102D2990C3B1329E5340F7BC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -36,7 +36,6 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -386,17 +385,7 @@ public class SecurityDAO extends BaseDAO {
 
     public List<AcMenuItemDTO> getMenuItemAccessList(String securityGroup, String businessUnit,
             String moduleType, Long acGtsn) {
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP, MA.BUSINESS_UNIT, MA.AC_GTSN, MNU.MODULE_SEQ ");
-        sb.append("FROM (SELECT * FROM AC_MENU_WEB WHERE MODULE_TYPE = :MODULE_TYPE) MNU ");
-        sb.append("LEFT JOIN (SELECT * FROM AC_MODULE_ACCESS ");
-        sb.append("WHERE SECURITY_GROUP = :SECURITYGROUP AND MODULE_TYPE = :MODULE_TYPE AND BUSINESS_UNIT = :BUSINESS_UNIT ");
-
-        if ("GT".equals(moduleType)) {
-            sb.append(" AND AC_GTSN = :AC_GTSN ");
-        }
-
-        sb.append(") MA ON MNU.MENU_ID = MA.MENU_ID ");
+        StringBuilder sb = getMenuItemAccessListSqlQuery(moduleType);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1502,5 +1491,21 @@ public class SecurityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(ApqPwadmin.class, conditions);
+    }
+
+    public StringBuilder getMenuItemAccessListSqlQuery(String moduleType) {
+            StringBuilder sb = new StringBuilder(2000);
+            sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP, MA.BUSINESS_UNIT, MA.AC_GTSN, MNU.MODULE_SEQ \n");
+            sb.append("FROM (SELECT * FROM AC_MENU_WEB WHERE MODULE_TYPE = :MODULE_TYPE) MNU \n");
+            sb.append("LEFT JOIN (SELECT * FROM AC_MODULE_ACCESS \n");
+            sb.append("WHERE SECURITY_GROUP = :SECURITYGROUP AND MODULE_TYPE = :MODULE_TYPE AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+
+            if ("GT".equals(moduleType)) {
+                sb.append(" AND AC_GTSN = :AC_GTSN ");
+            }
+
+            sb.append(") MA ON MNU.MENU_ID = MA.MENU_ID ");
+
+            return sb;
     }
 }
