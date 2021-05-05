@@ -465,7 +465,7 @@
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Oracle Java Runtime Environment (JRE) / OpenJDK 14 or 15. Please install the supported version.
+The application supports Oracle Java Runtime Environment (JRE) / OpenJDK 15 or higher. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -475,15 +475,15 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <validVersionList>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>15</maxVersion>
-                    <minVersion>14</minVersion>
+                    <maxVersion></maxVersion>
+                    <minVersion>15</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>openjdk</vendor>
                 </validVersion>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>15</maxVersion>
-                    <minVersion>14</minVersion>
+                    <maxVersion></maxVersion>
+                    <minVersion>15</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>sun</vendor>
                 </validVersion>
