@@ -1,4 +1,4 @@
-// LINT_TAG 9D1E76D4C298889425FDC146D2124AF74BDB192F316D3884FEC9AA569C6B87AF
+// LINT_TAG 13266492CF2339D6B7C9F7F375334FA063D48B15466C829AEA34E415F19DE9F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8458,7 +8458,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onEditingStart = (e) => {
             if (e.data.isConfigComplete === 'T') {
                 e.cancel = true;
-            } else if (e.column && e.column.dataField === "issuedQuantity" && e.data.suppressMatAllocToHost === "F") {
+            } else if (e.column && e.column.dataField === "issuedQuantity" && e.data.suppressMatAllocToHost === "F" && self.userData.businessUnitObj.materialTransaction == 'T') {
                 e.cancel = true;
             }
             if (self.traceabilityEdited == true && !angular.equals(e.data, this.currentLowerRecord)) {
@@ -8567,7 +8567,12 @@ class ShopFloorExecutionController extends ComponentController {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         e.row.data.receiverNumber = value;
-                        this.evaluateReceiver();
+                        this.evaluateReceiver(e.row.data);
+                    };
+                    e.editorOptions.onFocusOut = (args) => {
+                        if (this.lowerRecordReturned) {
+                            this.evaluateReceiver(e.row.data);
+                        }
                     };
                 } else if (e.dataField == 'softwareCscName') {
                     e.editorElement.addClass("uppercase");
@@ -17708,36 +17713,44 @@ class ShopFloorExecutionController extends ComponentController {
         this.traceabilityEdited = true;
     }
 
-    evaluateReceiver () {
-        if (this.currentLowerRecord.traceBySerialNumber == 'F' && this.currentLowerRecord.traceByLotCode == 'F'
-                && this.currentLowerRecord.traceByInventoryItemNumber == 'F') {
+    evaluateReceiver (lowerRecord) {
+        this.lowerRecordReturned = false;
+        this.evaluatedLowerRecord = lowerRecord;
+        if (this.evaluatedLowerRecord.traceBySerialNumber == 'F' && this.evaluatedLowerRecord.traceByLotCode == 'F'
+                && this.evaluatedLowerRecord.traceByInventoryItemNumber == 'F') {
             return;
         }
-        if (!this.currentLowerRecord.receiverNumber &&
-                (this.currentLowerRecord.traceBySerialNumber == 'T' ||
-                 this.currentLowerRecord.traceByLotCode == 'T' ||
-                 this.currentLowerRecord.traceByInventoryItemNumber == 'T')) {
-            this.clearTraceability(this.currentLowerRecord, true);
-        } else if (this.currentLowerRecord.traceBySerialNumber == 'T' && this.currentLowerRecord.llSerialNumber) {
-            this.timeout(() => {
-                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'beginningSn', this.currentLowerRecord.llSerialNumber);
-            }, 0);
-        } else if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber) {
-            this.timeout(() => {
-                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'inventoryItemNumber', this.currentLowerRecord.inventoryItemNumber);
-            }, 0);
-        } else if (this.currentLowerRecord.traceByLotCode == 'T' && this.currentLowerRecord.lotCode) {
-            this.timeout(() => {
-                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber, 'lotCode', this.currentLowerRecord.lotCode);
-            }, 0);
-        } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
-            this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.editReceiverNumber();
-            });
-        } else {
-            this.timeout(() => {
-                openRiTraceSelect(this, this.currentLowerRecord.llPartNumber, this.currentLowerRecord.receiverNumber);
-            }, 0);
+        if (!this.evaluatedLowerRecord.receiverNumber &&
+                (this.evaluatedLowerRecord.traceBySerialNumber == 'T' ||
+                 this.evaluatedLowerRecord.traceByLotCode == 'T' ||
+                 this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T')) {
+            this.clearTraceability(this.evaluatedLowerRecord, true);
+        } else if (this.evaluatedLowerRecord.receiverNumber) {
+            if (this.evaluatedLowerRecord.traceBySerialNumber == 'T' && this.evaluatedLowerRecord.llSerialNumber) {
+                this.timeout(() => {
+                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'beginningSn', this.evaluatedLowerRecord.llSerialNumber);
+                }, 0);
+            } else if (this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T' && this.evaluatedLowerRecord.inventoryItemNumber) {
+                this.timeout(() => {
+                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'inventoryItemNumber', this.evaluatedLowerRecord.inventoryItemNumber);
+                }, 0);
+            } else if (this.evaluatedLowerRecord.traceByLotCode == 'T' && this.evaluatedLowerRecord.lotCode) {
+                this.timeout(() => {
+                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'lotCode', this.evaluatedLowerRecord.lotCode);
+                }, 0);
+            } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
+                this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.editReceiverNumber();
+                });
+            } else if (this.userData.businessUnitObj.materialTransaction == 'T') {
+                this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_MATERIAL_TRANSACTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.editReceiverNumber();
+                });
+            } else {
+                this.timeout(() => {
+                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber);
+                }, 0);
+            }
         }
     }
 
@@ -17746,8 +17759,12 @@ class ShopFloorExecutionController extends ComponentController {
             if (row) {
                 this.setTraceableFields(row);
             } else {
-                this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.editReceiverNumber();
+                this.domain.messageDialogBoxService.show(this.getVariMessage('RECEIVER_IS_NOT_TRACEABLE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.editReceiverNumber();
+                    }
+                    this.evaluatedLowerRecord.isModified = true;
+                    this.traceabilityEdited = true;
                 });
             }
         }, 0);
@@ -17760,36 +17777,34 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setTraceableFields (row) {
-        this.currentLowerRecord.lotCode = row.lotCode;
-        this.currentLowerRecord.llSerialNumber = row.beginningSn;
-        this.currentLowerRecord.dateCode = row.dateCode;
-        this.currentLowerRecord.heatCode = row.heatCode;
-        this.currentLowerRecord.traceCode = row.traceCode;
-        this.currentLowerRecord.inventoryItemNumber = row.inventoryItemNumber;
-        this.currentLowerRecord.container = row.container;
-        this.currentLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
-        this.currentLowerRecord.shelfLifeWipExpiration = null;
-        this.currentLowerRecord.isModified = true;
+        this.evaluatedLowerRecord.lotCode = row.lotCode;
+        this.evaluatedLowerRecord.llSerialNumber = row.beginningSn;
+        this.evaluatedLowerRecord.dateCode = row.dateCode;
+        this.evaluatedLowerRecord.heatCode = row.heatCode;
+        this.evaluatedLowerRecord.traceCode = row.traceCode;
+        this.evaluatedLowerRecord.inventoryItemNumber = row.inventoryItemNumber;
+        this.evaluatedLowerRecord.container = row.container;
+        this.evaluatedLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
+        this.evaluatedLowerRecord.shelfLifeWipExpiration = null;
+        this.evaluatedLowerRecord.isModified = true;
         this.traceabilityEdited = true;
     }
 
-    editReceiverNumber () {
+    editReceiverNumber (lowerRecordReturned = true) {
+        this.lowerRecordReturned = lowerRecordReturned;
         this.timeout(() => {
-            this.clearTraceability(this.currentLowerRecord, true);
-            this.timeout(() => {
-                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-                let rowIndex = dataGrid.getRowIndexByKey(this.currentLowerRecord.id);
-                let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
-                dataGrid.focus(cellElement);
-                dataGrid.editCell(rowIndex, "receiverNumber");
-            }, 250);
-        }, 0);
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            let rowIndex = dataGrid.getRowIndexByKey(this.evaluatedLowerRecord.id);
+            let cellElement = dataGrid.getCellElement(rowIndex, "receiverNumber");
+            dataGrid.focus(cellElement);
+            dataGrid.editCell(rowIndex, "receiverNumber");
+        }, 250);
     }
 
     riTraceSelectGridClickCancel () {
-        this.timeout(() => {
-            this.clearTraceability(this.currentLowerRecord, true);
-        }, 0);
+        this.editReceiverNumber(false);
+        this.evaluatedLowerRecord.isModified = true;
+        this.traceabilityEdited = true;
     }
 
     performSnUpperLevelRevValidation() {
