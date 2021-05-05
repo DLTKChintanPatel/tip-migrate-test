@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.RskPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
@@ -1543,5 +1544,12 @@ public class SecurityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(FmePwadmin.class, conditions);
+    }
+
+    public RskPwadmin getRiskManagementModuleData(String securityGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(RskPwadmin.class, conditions);
     }
 }

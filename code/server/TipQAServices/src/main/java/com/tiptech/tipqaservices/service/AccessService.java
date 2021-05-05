@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
@@ -491,6 +492,12 @@ public class AccessService {
     public FmePwAdminResponseDTO getFailureModeEffectsModuleData(ModuleSetupRequestDTO request) {
         FmePwAdminResponseDTO response = new FmePwAdminResponseDTO();
         response.setFmePwadmin(securityDAO.getFailureModeEffectsModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public RskPwAdminResponseDTO getRiskManagementModuleData(ModuleSetupRequestDTO request) {
+        RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
+        response.setRskPwadmin(securityDAO.getRiskManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
         return response;
     }
 

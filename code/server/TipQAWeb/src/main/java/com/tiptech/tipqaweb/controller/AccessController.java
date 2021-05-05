@@ -217,6 +217,9 @@ public class AccessController {
                 case "FME":
                     response = accessService.getFailureModeEffectsModuleData(request);
                     break;
+                case "RSK":
+                    response = accessService.getRiskManagementModuleData(request);
+                    break;
                 default:
                     break;
             }
