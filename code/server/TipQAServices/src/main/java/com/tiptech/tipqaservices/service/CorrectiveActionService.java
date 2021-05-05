@@ -1330,6 +1330,14 @@ public class CorrectiveActionService extends BaseDAO {
                         caRecord.setLastEscLoginid("");
                         caRecord.setNextEscDate(null);
                     }
+                } else if ("WFL".equals(caRecord.getCaStatus()) && caRecord.getCaFlwActionDue() != null) {
+                    Integer escNotifyWFL = caType.getEscNotifyWfl();
+                    if (escNotifyWFL != null ) {
+                        caRecord.setNextEscDate(nextDateInRange.calculateNextDate(caRecord.getCaFlwActionDue(), escNotifyWFL, caRecord.getBusinessUnit()));
+                    } else {
+                        caRecord.setLastEscLoginid("");
+                        caRecord.setNextEscDate(null);
+                    }
                 }
 
 
@@ -2187,6 +2195,7 @@ public class CorrectiveActionService extends BaseDAO {
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
                 correctObj.setProcessDateAppr(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
+                //BB
                 if (calineCaCoByA.getActionDueDate() != null) {
                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
                 } else if (caTypeObj.getDfltFollowupDays() != null) {
@@ -2506,7 +2515,7 @@ public class CorrectiveActionService extends BaseDAO {
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
                 correctObj.setNextEscDate(null);
                 if (escNotifyWFL != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = ((correctObj.getCaFlwActionDue() == null) ? dateUtils.getCurrentDBDate() : correctObj.getCaFlwActionDue());
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, businessUnit));
                 }
             }
