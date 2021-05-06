@@ -1,4 +1,4 @@
-// LINT_TAG ABB770772E58B122522CB41199CB679B3DD2AE2DD4D2985CDDE0A48770A9C7A6
+// LINT_TAG C69E3133EF30BFF3B75300756584E870B56FE65D93DB05512D0CC2FC9C6134E4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2444,9 +2444,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     onclickCreateNC () {
-        if ( this.ncTypeListGridData.length > 0 ) {
+        if ( this.ncTypeListGridData.length > 0) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
-            this.selectedNcType = ncTypes[0];
+            if (ncTypes && ncTypes.length) {
+                this.selectedNcType = ncTypes[0];
+            }
         }
         $log.info( 'Create NC Onclick' );
         let selectedKeys = [];
@@ -2493,9 +2495,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
-        if ( this.ncTypeListGridData.length > 0 ) {
+        if ( this.ncTypeListGridData.length > 0) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
-            this.selectedNcType = ncTypes[0];
+            if (ncTypes && ncTypes.length) {
+                this.selectedNcType = ncTypes[0];
+            }
         }
         $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
