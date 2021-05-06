@@ -1,4 +1,4 @@
-// LINT_TAG 23EF7DC6D267F6C95AD5F31336C68C803E13FB10CDAED1C0BD19CDC11DBFB8E2
+// LINT_TAG 2F48368EF32B1EBDEACD5898A39FB1F940E321BCDD3923703BB26CF4326BB732
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import java.util.Comparator;
 import java.util.Date;
 
 @AllArgsConstructor
@@ -319,4 +320,14 @@ public class StgRouting extends StgMasterBase {
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
     }
+
+    public static Comparator<StgRouting> routingAgentRecordComparator = (stgRouting1, stgRouting2) ->
+            Comparator.comparing(StgRouting::getRouteCode)
+            .thenComparingLong(StgRouting::getRoutingSequenceId)
+            .thenComparingLong(StgRouting::getRouteNumber)
+            .thenComparing(StgRouting::getBusinessUnit)
+            .thenComparing(StgRouting::getMrpRouteRev, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(StgRouting::getAlternate, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .compare(stgRouting1, stgRouting2);
+
 }

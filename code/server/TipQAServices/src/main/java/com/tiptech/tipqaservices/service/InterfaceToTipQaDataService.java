@@ -1,4 +1,4 @@
-// LINT_TAG 452195C742C8ADD31925C446749441DE989A734EE05589CD05C85A3A8FC5F495
+// LINT_TAG 24E962410728DEB9F1887EB9FEE6E5CF12F7FA81665EECCB5C406EB6587E0F59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5315,6 +5315,8 @@ public class InterfaceToTipQaDataService {
                             "Skipping route record (" + stgRoutingEntry.getKey() + ") due to missing Operation(s) ");
                 }
             }
+
+            Collections.sort(stgRoutingList, StgRouting.routingAgentRecordComparator);
 
             for (StgRouting stgRouting : stgRoutingList) {
                 String errorMessage = null;
