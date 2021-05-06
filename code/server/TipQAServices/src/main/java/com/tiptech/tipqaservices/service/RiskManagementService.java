@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.RskPwadmin;
+import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
@@ -51,8 +52,11 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiskManagementModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveRiskManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -1442,6 +1446,14 @@ public class RiskManagementService extends BaseDAO {
         RskPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);;
         RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
         response.setRskPwadmin(apqPwAdmin);
+        return response;
+    }
+
+    public RiskManagementModuleResponseDTO saveOrUpdateRiskManagementModule(SaveRiskManagementModuleDTO saveRiskManagementModuleDTO) {
+        RiskManagementModuleResponseDTO response = new RiskManagementModuleResponseDTO();
+        if (securityDAO.saveOrUpdateRiskManagementModule(saveRiskManagementModuleDTO.getRskPwadmin())) {
+            response.setRskPwadmin(saveRiskManagementModuleDTO.getRskPwadmin());
+        }
         return response;
     }
 }

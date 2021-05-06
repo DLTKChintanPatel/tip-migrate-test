@@ -616,6 +616,30 @@ public class SecurityDAO extends BaseDAO {
         return isSuccess;
     }
 
+    public boolean saveOrUpdateRiskManagementModule(RskPwadmin rskPwAdmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.update(rskPwAdmin);
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+
     public NcPwadmin getNonConformanceModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcPwadmin.class);
