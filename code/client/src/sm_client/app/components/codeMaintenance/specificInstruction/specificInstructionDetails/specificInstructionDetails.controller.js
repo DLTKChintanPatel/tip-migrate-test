@@ -1,4 +1,4 @@
-// LINT_TAG EA5AC14242DD71867282A01A974911BE9401CD34A1F08FAB2D8FF987D13713B8
+// LINT_TAG 7C55126F363E96443DB255DD2BF626D71E808633CBA054D2B30766A95B662CE4
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1126,9 +1126,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
             fillElements = document.getElementsByClassName("customElement");
         } else {
-            let aduitTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
-            if (aduitTrialModalInstructionDiv) {
-                fillElements = aduitTrialModalInstructionDiv.getElementsByClassName("customElement");
+            let auditTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
+            if (auditTrialModalInstructionDiv) {
+                fillElements = auditTrialModalInstructionDiv.getElementsByClassName("customElement");
             }
         }
         return fillElements;

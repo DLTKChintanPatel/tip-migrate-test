@@ -1,4 +1,4 @@
-// LINT_TAG 93D2E4C958F4D79F8381C85CA06D1E6CFF2D0D3EB57B39A00EEB461C1A37DB82
+// LINT_TAG 8204458EAF62DF23AB933F640AC033239F2A5AE0001EEA94D223AE57EC0B4C90
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -7,6 +7,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash';
 class WorkInstructionSpecificInstructionsController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
@@ -197,7 +198,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
-            "moduleName": "SN",
+            "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -374,7 +375,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     updateHtml5ToSave() {
         let saveHtml = "";
         saveHtml = $('#summernote').summernote('code');
-        if (saveHtml == null || saveHtml == "") {
+        if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
         }
         var elements = document.getElementsByClassName("customElement");
