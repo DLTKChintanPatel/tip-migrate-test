@@ -4048,11 +4048,11 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPageMatch('RIfrmRIInspect2'),
+                                        "isVisible":  this.userCanViewPageMatch('RSKfrmRskProcess2500'),
                                         "name":       lang.RISK_MANAGEMENT,
                                         "url":        "app.riskmanagement.rsklist",
                                         "parentName": "app.riskmanagement",
-                                        "accessType": this.getMenuAccessMatch('RIfrmRIInspect2')
+                                        "accessType": this.getMenuAccessMatch('RSKfrmRskProcess2500')
                                     }
                                 ]
                             }
@@ -4064,11 +4064,11 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWOTravelerRpt858'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRiskTracking2502'),
                                         "name":       lang.RISK_TRACKING,
                                         "url":        "app.workordertraveller",
                                         "parentName": "app.workordertraveller",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858 ? this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRiskTracking2502 ? this.userData.menuAccessMap.RSKfrmRiskTracking2502.accessType : "N"
                                     }
                                 ]
                             }
@@ -4081,11 +4081,11 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmGOperation828'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskPotentialAreasOfImpact2505'),
                                         "name":       lang.POTENTIAL_AREAS_OF_IMPACT,
                                         "url":        "app.operationcode.operationcodequery",
                                         "parentName": "app.operationcode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGOperation828 ? this.userData.menuAccessMap.SFEfrmGOperation828.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact2505 ? this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact2505.accessType : "N"
                                     }
                                 ]
                             },
@@ -4093,18 +4093,18 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskEscalation2507'),
                                         "name":       lang.ESCALATION,
                                         "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "parentName": "app.ipcommoditytocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation2507 ? this.userData.menuAccessMap.RSKfrmRskEscalation2507.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommCrit827'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskVoid2507'),
                                         "name":       lang.VOID_RSK,
                                         "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
                                         "parentName": "app.ipcommoncriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommCrit827 ? this.userData.menuAccessMap.SFEfrmIpCommCrit827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid2507 ? this.userData.menuAccessMap.RSKfrmRskVoid2507.accessType : "N"
                                     }
                                 ]
                             },
@@ -4112,18 +4112,18 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType2510'),
                                         "name":       lang.RSK_PROCESS_REPORT_TYPE,
                                         "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "parentName": "app.ipcommoditytocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType2510 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType2510.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommCrit827'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskType2510'),
                                         "name":       lang.RSK_TYPE,
                                         "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
                                         "parentName": "app.ipcommoncriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommCrit827 ? this.userData.menuAccessMap.SFEfrmIpCommCrit827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskType2510 ? this.userData.menuAccessMap.RSKfrmRskType2510.accessType : "N"
                                     }
                                 ]
                             }

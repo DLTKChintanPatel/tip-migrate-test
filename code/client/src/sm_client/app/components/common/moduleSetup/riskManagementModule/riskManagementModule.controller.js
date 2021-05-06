@@ -34,7 +34,7 @@ class RiskManagementModuleController {
             "allowProcWcl",
             "allowSubscribeOwnLogin",
             "allowSubscribeAllLogin",
-            "allowReassignEmailCc"
+            "allowUserOverrideRsk"
         ];
     }
 

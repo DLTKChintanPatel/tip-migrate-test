@@ -60,7 +60,7 @@
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{vm.vari[0].CORRECTIVE_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
+                    <legend>{{vm.vari[0].RISK_MANAGEMENT_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
@@ -86,14 +86,14 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="row">
+                        <!-- <div class="row">
                             <div class="col-sm-6">
                                 <label>
                                     <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowReassignEmailCc"></div>
                                     {{vm.vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
                                 </label>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </fieldset>
 
@@ -110,6 +110,14 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowProcWp"></div>
+                                {{vm.vari[0].ALLOW_PROCESS_FROM_WP}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>
                                 <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowProcWcl"></div>
                                 {{vm.vari[0].ALLOW_PROCESS_FROM_WCL}}
                             </label>
@@ -118,8 +126,8 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.allowProcWp"></div>
-                                {{vm.vari[0].ALLOW_PROCESS_FROM_WP}}
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.riskManagement.alwUserToOverrideRiskTypeCa"></div>
+                                {{vm.vari[0].ALW_USER_TO_OVERRIDE_RSK_TYPE_CA}}
                             </label>
                         </div>
                     </div>
