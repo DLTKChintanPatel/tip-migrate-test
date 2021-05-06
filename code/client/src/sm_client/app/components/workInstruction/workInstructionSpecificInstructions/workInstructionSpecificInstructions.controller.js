@@ -1,4 +1,4 @@
-// LINT_TAG 93D2E4C958F4D79F8381C85CA06D1E6CFF2D0D3EB57B39A00EEB461C1A37DB82
+// LINT_TAG 6373BE965DE82AFF877C74AD4BC85DA64294C56869E87AF122BB15E92A2F57F8
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -7,6 +7,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash';
 class WorkInstructionSpecificInstructionsController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
@@ -374,7 +375,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     updateHtml5ToSave() {
         let saveHtml = "";
         saveHtml = $('#summernote').summernote('code');
-        if (saveHtml == null || saveHtml == "") {
+        if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
         }
         var elements = document.getElementsByClassName("customElement");

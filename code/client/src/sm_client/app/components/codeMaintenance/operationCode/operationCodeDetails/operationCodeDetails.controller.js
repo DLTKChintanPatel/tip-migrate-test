@@ -1,4 +1,4 @@
-// LINT_TAG DABD780D4AD6F625C771234DDD0897EBF3281ADB2E1A23D215A15D65C19AB7B5
+// LINT_TAG 12FC505E9A34ABA8A2CAED371E1AD12AAD904B286608862487B111839389FA13
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -520,6 +520,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.operationRecord.opControlInspection = "T";
             }
             this.operationRecord.allowGroupOpCompletion = "F";
+            this.operationRecord.opControlManufacturing = "F";
         } else {
             this.operationRecord.opControlManufacturing = "T";
             this.operationRecord.opControlInspection = "F";
