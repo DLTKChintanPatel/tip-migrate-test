@@ -336,7 +336,7 @@ public class SecurityDAO extends BaseDAO {
         if (modules == null || modules.isEmpty()) {
             modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
                     "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ"));
+                    "AC", "SPC", "TM","TCM", "APQ","RSK"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
