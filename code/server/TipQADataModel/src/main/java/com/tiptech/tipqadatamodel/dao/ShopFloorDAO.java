@@ -1,4 +1,4 @@
-// LINT_TAG CBFA95FD8344ADFCB2B348524BF40F8DB4FECAC767D86D86F6BA23183FE4FD7D
+// LINT_TAG EF8B1C02B45ABD6BDF0AE30CFA365DF1CFE386CA41BA1A5A9128D7D56C7B6B0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3122,7 +3122,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" AND (ssi.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB OR ssi.STEP_ORDER_SUB = 0 OR ssi.STEP_ORDER_SUB is NULL) \n");
         sql.append(" AND (ssi.PART_REVISION = G_WORK_ORDERS.PART_REVISION  OR ssi.PART_REVISION = 'N/A') \n");
         sql.append(" 	WHERE \n");
-        sql.append(" 		gucr.MODULE_NAME = 'SN' \n");
+        sql.append(" 		gucr.MODULE_NAME = 'SNS' \n");
         sql.append(" 		AND gucr.MODULE_FK = ssi.SN_SPEC_INSTRUCTIONS_PK \n");
         sql.append(" 		AND gucr.MODULE_REV <= ssi.SPEC_INST_REV \n");
         sql.append(" 		AND gucr.REVISION = ( \n");
@@ -3130,7 +3130,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 			MAX(REVISION) \n");
         sql.append(" 		FROM \n");
         sql.append(" 			G_UI_CUSTOM_RECORDS gucr2  \n");
-        sql.append(" 			WHERE gucr2.MODULE_NAME = 'SN' \n");
+        sql.append(" 			WHERE gucr2.MODULE_NAME = 'SNS' \n");
         sql.append(" 			AND gucr2.MODULE_FK = ssi.SN_SPEC_INSTRUCTIONS_PK \n");
         sql.append(" 			AND gucr2.MODULE_REV <= ssi.SPEC_INST_REV ) ))) \n");
         sql.append("  LEFT JOIN SN_ASSET_CUSTOM_DATA SN_ASSET_CUSTOM_DATA ON \n");
