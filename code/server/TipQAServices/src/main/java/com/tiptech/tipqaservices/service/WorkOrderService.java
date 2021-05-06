@@ -1,4 +1,4 @@
-// LINT_TAG 21B81C575D172BF5DE40D33350E8672B3D86BAB96BC218FDA72F4FD8B1E28BAC
+// LINT_TAG E861028699C27672BE0B7E0D1DBA9A1BE7D884CEDCD354D0D3D335B699C7157C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1418,7 +1418,7 @@ public class WorkOrderService {
                         MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
                         List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
                         CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
-                                instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
+                                instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SNS", "specificInstructions");
                         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
                         if (!isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty()) {
                             StringBuilder sb = new StringBuilder(1024);
