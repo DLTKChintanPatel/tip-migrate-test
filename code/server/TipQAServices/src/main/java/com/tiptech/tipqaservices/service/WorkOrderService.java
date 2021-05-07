@@ -1,4 +1,4 @@
-// LINT_TAG 80ECE51B4B44CD3D03FE5660CF11A810D7CF1A0BA37892CB221E145B2A383C7A
+// LINT_TAG 34E6A03EE9DFD77D346BED038B736DEC918AFF62C80CAB4697C64D341FAC79CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2262,12 +2262,18 @@ public class WorkOrderService {
             // finding the existing specific instruction for cloning those to new changes
             if(isOperationCodeUpdated){
                 boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
+                Date now = dateUtils.getCurrentDBDate();
                 SpecInstructionDataSegmentDTO specInstructionDataSegment = manufacturingPlanService.getSpecificInstructionsByOperationForCopy(
                         operation, businessUnits, woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), ignoreCloningSpecInst,
                         workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getMrpRouteRev(),
                         workOrderNew.getAlternate(), routeNumber,dataSegmentsOfPlanZeroInsts);
 
-                instructionList = specInstructionDataSegment.getSpecInstructionList();
+                // updating new instructions with work order data
+                for (SnSpecInstructions instruction : specInstructionDataSegment.getSpecInstructionList()) {
+                    SnSpecInstructions copiedSnSpecInstruction = manufacturingPlanService.getCopiedSnSpecInstruction(instruction, workOrderNew, "NEW", now, null);
+                    instructionList.add(copiedSnSpecInstruction);
+                }
+
                 hasDataSegment = specInstructionDataSegment.isHasDataSegment();
             } else if(stepOrder != 0 && stepOrderSub != 0){
                 WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), stepOrder, stepOrderSub, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
