@@ -1,4 +1,4 @@
-// LINT_TAG 8926B8277FD4EC26E2AD7624740D4B53D204C54F534C23226AE0BD7F4E8F522F
+// LINT_TAG C954BEE1F6D5DD88A857C23BDECDA46A6F6FFDE463DFC5275B20D52AAF66C56A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8654,7 +8654,7 @@ class ShopFloorExecutionController extends ComponentController {
                 let ok = true;
                 if (tempData.issuedQuantity != e.oldData.issuedQuantity) {
                     this.oldIssuedQuantity = this.currentLowerRecord.issuedQuantity;
-                    ok = this.transactMaterialModalClickTransactMain(tempData.issuedQuantity);
+                    ok = this.transactMaterialModalClickTransactMain(tempData.issuedQuantity, true);
                     if (ok !== true) {
                         e.newData.issuedQuantity = this.currentLowerRecord.issuedQuantity;
                     }
@@ -12253,8 +12253,8 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    transactMaterialModalClickTransactMain (issuedQuantity) {
-        if (issuedQuantity) {
+    transactMaterialModalClickTransactMain (issuedQuantity, hasIssuedQuantity = false) {
+        if (hasIssuedQuantity) {
             this.issuedQuantityValidation = true;
             this.currentSelectedTransactionModalRecord = null;
             this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(issuedQuantity, 4);
