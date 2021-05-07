@@ -10364,4 +10364,6 @@ RISK_MANAGEMENT_SETUP = Risk Management Setup
 ALLOW_CREATION_OF_RSK_DOCUMENTS=Allow Creation of RSK Documents
 RISK_MANAGEMENT_PRIVILEGE_AFTER_DATA_IS_PROCESSED=Risk Management Privilege After Data is Processed
 ALW_USER_TO_OVERRIDE_RSK_TYPE_CA = Allow user to override RSK Type CA Required Setting for the Associated Risk Impact Value
-s
+RSK_TYPE_RELATION =RSK Type Relation
+DUPLICATE_RSK_TYPE_REL_EXIST=A duplicate RSK Type Relation already exists. Please re-enter.
+ENTER_VALID_RSK_TYPE=Please enter valid RSK Type before continuing.
