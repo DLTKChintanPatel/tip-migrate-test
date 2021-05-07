@@ -1,4 +1,4 @@
-// LINT_TAG B18D49C1690CA89DB8EC2FE190D2550D204689F239FCA9C8F28637F881036C93
+// LINT_TAG D7012270F3CF69D1A5FDDAA1DD42F6A187A58216627B1B08FDF297ACBBFFB27C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1563,6 +1563,7 @@ public class TCMInventoryMasterService {
         TcmRequalificationRequestDTO requestDTO = prepareRequalificationRequestData(req);
         for(Long inventoryPk : inventoryPkList){
             requestDTO.getRequalificationRecord().setTcmInventoryPk(inventoryPk);
+            requestDTO.getRequalificationRecord().setTcmInventoryRequalificationPk(0L);
             requalifyInventory(requestDTO);
             TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
             TcmInventory inventory = tcmInventoryDAO.getTCMInventory(inventoryPk);
