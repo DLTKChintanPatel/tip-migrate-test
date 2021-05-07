@@ -1,4 +1,4 @@
-// LINT_TAG 1711E26DC748ED870780E627B8DC5D80CFFE8C39CA26ECE97047787C3953E2AD
+// LINT_TAG 2CAB70655EB92F461AC9934A3772345FC4418A9E23D076984E624931A66FA253
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -560,6 +560,13 @@ class BusinessUnitSetupController extends ComponentController {
                 this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
             }
         });
+    }
+
+    changeState(event) {
+        if (!this.domain.saveDataDisable) {
+            event.preventDefault();
+            this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 }
 

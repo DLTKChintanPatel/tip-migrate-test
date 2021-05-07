@@ -1,4 +1,4 @@
-// LINT_TAG 56FD71B760B3B2E522980744D912B4FA96CCBC14949A6841728C0DCE0B88EF9A
+// LINT_TAG F2915DBA6049FAC6F2C3F5F44E5B5F24065EB0DDC077D7C2CAA5BFCEDBFF0D56
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -32,6 +32,10 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.loadData();
         } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            self.changeState(event);
+        });
 
         this.loadData();
     }
