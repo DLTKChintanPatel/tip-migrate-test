@@ -4129,14 +4129,15 @@ public class TraceableConfigurationListService {
         String folderName = partNumber != null ? partNumber: "";
         String traceability = "";
         if("T".equals(treeItem.getTraceBySerialNumber())) {
-            traceability = serialNumber != null ? serialNumber : "";
-        } else if("T".equals(treeItem.getTraceByInventoryItemNumber())) {
-            traceability = inventoryNumber != null ? inventoryNumber : "";
-        } else if("T".equals(treeItem.getTraceByLotCode())) {
-            traceability = lotCode != null ? lotCode : "";
+            traceability += serialNumber != null ? ("-" + serialNumber) : "";
         }
-        if(!isNullorEmpty(folderName) && !isNullorEmpty(traceability)) {
-            folderName += "-";
+        if("T".equals(treeItem.getTraceByInventoryItemNumber())) {
+            traceability += inventoryNumber != null ? ("-" + inventoryNumber) : "";
+        }
+        if("F".equals(treeItem.getTraceBySerialNumber())
+                && "F".equals(treeItem.getTraceByInventoryItemNumber())
+                &&"T".equals(treeItem.getTraceByLotCode())) {
+            traceability += lotCode != null ? ("-" + lotCode) : "";
         }
         return reportService.removeSpecialCharacters(folderName + traceability);
     }
