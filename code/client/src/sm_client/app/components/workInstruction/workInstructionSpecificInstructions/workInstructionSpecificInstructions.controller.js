@@ -1,4 +1,4 @@
-// LINT_TAG 6373BE965DE82AFF877C74AD4BC85DA64294C56869E87AF122BB15E92A2F57F8
+// LINT_TAG 8204458EAF62DF23AB933F640AC033239F2A5AE0001EEA94D223AE57EC0B4C90
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -198,7 +198,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
-            "moduleName": "SN",
+            "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {

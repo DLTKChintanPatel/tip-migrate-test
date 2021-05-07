@@ -1,4 +1,4 @@
-// LINT_TAG 289499B9E7DFECF62ABFAD8759C0C34AD4482192DD69BCDE209B637F2942EE1
+// LINT_TAG BBFA468B0EADA99F44E4AACFE21FE95C195EC734FEC230F16CA8F30490E6C062
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -980,6 +980,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     currentNumber = this.getNumberFromLetter(this.domain.currentSelectedLetter);
                 }
                 this.ncLineItem = this.getNCLine( currentNumber );
+                if (this.objectIsEmpty(this.ncLineItem)) {
+                    currentNumber = 0;
+                    this.ncLineItem = this.getNCLine(currentNumber);
+                }
             }
             this.checkModifyNcline();
             // this.formatDate();
@@ -2010,9 +2014,10 @@ class ncDiscrepancyController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
+        // }
         // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         // }
@@ -2866,7 +2871,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
                 if ( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
-                } else {
+                } else if (this.ncLineItem) {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
             } );
