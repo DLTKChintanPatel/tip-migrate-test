@@ -3832,7 +3832,7 @@ public class CommonCodeMaintService {
         for(gtToolCriteriaDTO crit : critList){
             boolean useHistoryMtsn = true;
             //get Common or Specific Criteria
-            if(("C").equals(crit.getCritType())){
+            if(("C").equals(crit.getCritType()) || ("I").equals(crit.getCritType())){
                 GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 if(calHist == null) {
                     //If history doesn't have criteria then return the latest crit record from regular table

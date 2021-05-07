@@ -1,4 +1,4 @@
-// LINT_TAG 466C56A7E09BFB501B8AF5238D1D82D4D64E1235BD4D706A53A4D8C627668D24
+// LINT_TAG E861028699C27672BE0B7E0D1DBA9A1BE7D884CEDCD354D0D3D335B699C7157C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,70 +56,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
-import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
-import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
-import com.tiptech.tipqadatamodel.dto.GworkOrderOperationStepListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
-import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
-import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
-import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
-import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
-import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderAssociatedPlanResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
-import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
-import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -959,8 +896,9 @@ public class WorkOrderService {
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
 
+                        GItemMaster gItemMaster = itemDAO.getGItemMaster(workOrderNew.getPartNumber(), request.getBusinessUnit());
                         // cloning specific instructions
-                        cloneSpecificInstruction(workOrderNew, op, request, businessUnits);
+                        cloneSpecificInstruction(workOrderNew, op, gItemMaster.getRouteNumber(), request, businessUnits);
                     }
                 }
             }
@@ -1480,7 +1418,7 @@ public class WorkOrderService {
                         MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
                         List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
                         CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
-                                instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
+                                instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SNS", "specificInstructions");
                         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
                         if (!isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty()) {
                             StringBuilder sb = new StringBuilder(1024);
@@ -2223,7 +2161,7 @@ public class WorkOrderService {
         return response;
     }
 
-    private void cloneSpecificInstruction(GWorkOrders workOrderNew, WoOpStepResultTextDTO woOpStepResult, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) throws Throwable{
+    private void cloneSpecificInstruction(GWorkOrders workOrderNew, WoOpStepResultTextDTO woOpStepResult, Long routeNumber, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) throws Throwable{
         List<WoOpStepResultTextDTO> existingWoOperationStepsList = request.getInitWoOperationStepsList();
         List<SnSpecInstructions> instructionList = new ArrayList<>();
         long stepOrder = 0;
@@ -2250,12 +2188,23 @@ public class WorkOrderService {
             // finding the existing specific instruction for cloning those to new changes
             if(isOperationCodeUpdated){
                 GOperation operation;
+                Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
                 if(woOpStepResult.getGOperationHistPk() == null || woOpStepResult.getGOperationHistPk() == 0) {
                     operation = operationDAO.getOperationCodeForStep(woOpStepResult.getOperationCode(), businessUnits, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), woOpStepResult.getOpcodeRevision());
                 } else {
                     operation = operationDAO.getOperationByHist(woOpStepResult.getGOperationHistPk());
                 }
-                instructionList = manufacturingPlanService.getSpecificInstructionsByOperationForCopy(operation, businessUnits, woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub());
+                boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
+                /** SHOHAN TODO!!!
+                 * Based on what you said, i have moved the block to save specific instructions with data segment to inside the else block below.
+                 * But I have handled only the common operation logic. For the else block in getSpecificInstructionsByOperationForCopy, they still will not have the datasegments loaded.
+                 * You will have to tweak the code accordingly to ensure all the three conditions work.                 *
+                 */
+                instructionList = manufacturingPlanService.getSpecificInstructionsByOperationForCopy(
+                        operation, businessUnits, woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), ignoreCloningSpecInst,
+                        workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getMrpRouteRev(),
+                        workOrderNew.getAlternate(), routeNumber,dataSegmentsOfPlanZeroInsts);
+
             } else if(stepOrder != 0 && stepOrderSub != 0){
                 WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), stepOrder, stepOrderSub, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
                 if(woOpStepResult.getGOperationHistPk() != null && woOpStepResult.getGOperationHistPk() != 0) {
@@ -2265,12 +2214,15 @@ public class WorkOrderService {
                 if (responseDTO != null) {
                     instructionList = responseDTO.getSpecInstructionList();
                 }
-            }
-
-            if(instructionList != null && !instructionList.isEmpty()){
-                saveSpecificInstructionsWithDataSegment(workOrderNew, woOpStepResult, instructionList);
+                if(instructionList != null && !instructionList.isEmpty()){
+                    saveSpecificInstructionsWithDataSegment(workOrderNew, woOpStepResult, instructionList);
+                }
             }
         }
+    }
+
+    private boolean ignoreCloningSpecInstForThisOperation(GOperation operationCode) {
+        return !isNull(operationCode) && "A".equals(operationCode.getRStatus()) && "T".equals(operationCode.getCommonOperation()) && "F".equals(operationCode.getCloneAssociatedSpecInst());
     }
 
     private void saveSpecificInstructionsWithDataSegment(GWorkOrders workOrderNew , WoOpStepResultTextDTO woOpStepResult, List<SnSpecInstructions> instructionList)  throws Throwable {

@@ -1,4 +1,4 @@
-// LINT_TAG 2F317AA3DAF626EA4B2504E3975E4CB8DCBA45A5F5ADF069C2BA7EFDB16AF1EB
+// LINT_TAG 6B53825918644DE1D2006268DF1A1501860F289FDA513BE74F11BA14E1D87D3C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -1119,7 +1119,7 @@ public class TestInspectService {
             if(!isNullorEmpty(memResp.getMemoHtml())) {
                 snSpecTextHtml = snSpecTextHtml.concat(memResp.getMemoHtml());
             }
-            CustomElementGetResponseDTO customElementData =  customdataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(record.getSnSpecInstructionsPk(), record.getSpecInstRev(), record.getBusinessUnit(), "SN", "specificInstructions"));
+            CustomElementGetResponseDTO customElementData =  customdataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(record.getSnSpecInstructionsPk(), record.getSpecInstRev(), record.getBusinessUnit(), "SNS", "specificInstructions"));
             response.addElements(customElementData.getElements());
         }
         response.setSnSpecInstructionsList(snSpecInstructionsList);

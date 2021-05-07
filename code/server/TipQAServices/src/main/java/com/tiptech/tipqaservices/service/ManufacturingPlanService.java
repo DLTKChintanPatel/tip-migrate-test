@@ -1,146 +1,13 @@
-// LINT_TAG C0F166D1E7FC47DA62780D26B206FD735C5037213B94A9F6DFC5581B34AE6930
+// LINT_TAG 9AFD75D63567E8F78FA3F6FE15B9F79D7A7D835EDF3371CAFAEBAA7D837F83D6
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
-import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
-import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
-import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
-import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
-import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
-import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationExt;
-import com.tiptech.tipqadatamodel.domain.GOperationHist;
-import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
-import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
-import com.tiptech.tipqadatamodel.domain.GPlanAppr;
-import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
-import com.tiptech.tipqadatamodel.domain.GPlanningType;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
-import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
-import com.tiptech.tipqadatamodel.domain.GdProgramToLogin;
-import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
-import com.tiptech.tipqadatamodel.domain.OperationStepForFilter;
-import com.tiptech.tipqadatamodel.domain.SnGrpToAttach;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
-import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
-import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
-import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
-import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
-import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
-import com.tiptech.tipqadatamodel.dto.PageHeaderInfoMfgPlanReportDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
-import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
-import com.tiptech.tipqaservices.dto.CancelChangeEventRequestDTO;
-import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
-import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.CopyStepsToWorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.DeleteGdProgramToLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.DeleteGdProjectToLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
-import com.tiptech.tipqaservices.dto.GPlanApprListRequestDTO;
-import com.tiptech.tipqaservices.dto.GPlanApprListResponseDTO;
-import com.tiptech.tipqaservices.dto.GPlanningTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.GPlanningTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.GPlanningTypeResponseListDTO;
-import com.tiptech.tipqaservices.dto.GPlanningTypeUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.GdProgramToLoginListRequestDTO;
-import com.tiptech.tipqaservices.dto.GdProgramToLoginListResponseDTO;
-import com.tiptech.tipqaservices.dto.GdProjectToLoginListRequestDTO;
-import com.tiptech.tipqaservices.dto.GdProjectToLoginListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
-import com.tiptech.tipqaservices.dto.GetManufacturingPlanReportRequestDTO;
-import com.tiptech.tipqaservices.dto.GetRouteCodeByPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
-import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanListRequestDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanListResponseDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
-import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
-import com.tiptech.tipqaservices.dto.MfgOperationSkillDefectForReportDTO;
-import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
-import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
-import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
-import com.tiptech.tipqaservices.dto.SavePlanApprovalCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
-import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
-import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
+import com.tiptech.tipqaservices.dto.*;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -162,16 +29,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -285,6 +143,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private SpecInstructionService specInstructionService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -602,17 +463,27 @@ public class ManufacturingPlanService {
                 cloneSpecInstForCurrentOpStep(step, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteNumber(), 0, 0);
 
                 if (canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
-                    cloneSpecicInstForOpStepWithPlanZero(
-                            step,
-                            plan,
-                            origOperation,
+                    specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
+                            step.getOperationCode(),
+                            step.getStepOrder(),
+                            step.getStepOrderSub(),
+                            plan.getPartNumber(),
+                            plan.getPartRevision(),
+                            plan.getPlanNumber(),
+                            plan.getPlanRevision(),
+                            plan.getMrpRouteRev(),
+                            plan.getAlternate(),
+                            plan.getBusinessUnit(),
+                            //origOperation,
                             instructionList,
                             dataSegmentsOfPlanZeroInsts,
                             businessUnitList,
                             req.getRouteCode().getRouteCode(),
-                            req.getRouteCode().getRouteNumber(),
-                            step.getStepOrder(),
-                            step.getStepOrderSub());
+                            req.getRouteCode().getRouteNumber()
+//                            ,
+//                            step.getStepOrder(),
+//                            step.getStepOrderSub()
+                    );
                 }
             }
             if(!"T".equals(origOperation.getCommonOperation())) {
@@ -811,17 +682,27 @@ public class ManufacturingPlanService {
             }
 
             if (canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
-                cloneSpecicInstForOpStepWithPlanZero(
-                        step,
-                        plan,
-                        origOperation,
+                specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
+                        step.getOperationCode(),
+                        step.getStepOrder(),
+                        step.getStepOrderSub(),
+                        plan.getPartNumber(),
+                        plan.getPartRevision(),
+                        plan.getPlanNumber(),
+                        plan.getPlanRevision(),
+                        plan.getMrpRouteRev(),
+                        plan.getAlternate(),
+                        plan.getBusinessUnit(),
+                        //origOperation,
                         instructionList,
                         dataSegmentsOfPlanZeroInsts,
                         businessUnitList,
                         routeCode.getRouteCode(),
-                        routeCode.getRouteNumber(),
-                        step.getStepOrder(),
-                        step.getStepOrderSub());
+                        routeCode.getRouteNumber()
+//                        ,
+//                        step.getStepOrder(),
+//                        step.getStepOrderSub()
+                );
             }
 
             List<GUiCustomRecords> customRecords = new ArrayList<>();
@@ -1055,17 +936,27 @@ public class ManufacturingPlanService {
             cloneSpecInstForCurrentOpStep(addstep, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), stepOrder, stepOrderSub);
 
             if (canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
-                cloneSpecicInstForOpStepWithPlanZero(
-                        addstep,
-                        plan,
-                        origOperation,
+                specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
+                        addstep.getOperationCode(),
+                        addstep.getStepOrder(),
+                        addstep.getStepOrderSub(),
+                        plan.getPartNumber(),
+                        plan.getPartRevision(),
+                        plan.getPlanNumber(),
+                        plan.getPlanRevision(),
+                        plan.getMrpRouteRev(),
+                        plan.getAlternate(),
+                        plan.getBusinessUnit(),
+                       //origOperation,
                         instructionList,
                         dataSegmentsOfPlanZeroInsts,
                         businessUnitList,
                         routeCode.getRouteCode(),
-                        routeCode.getRouteNumber(),
-                        stepOrder,
-                        stepOrderSub);
+                        routeCode.getRouteNumber()
+//                        ,
+//                        stepOrder,
+//                        stepOrderSub
+                );
             }
 
             if (!instructionList.isEmpty()) {
@@ -4732,14 +4623,32 @@ public class ManufacturingPlanService {
      * @param stepOrderSub
      * @return List of SnSpecInstructions
      */
-    public List <SnSpecInstructions> getSpecificInstructionsByOperationForCopy(GOperation operation, List<String> businessUnits, Long stepOrder, Long stepOrderSub){
+    public List <SnSpecInstructions> getSpecificInstructionsByOperationForCopy(
+            GOperation operation,
+            List<String> businessUnits,
+            Long stepOrder,
+            Long stepOrderSub,
+            boolean ignoreCloningSpecInst,
+            String partNumber,
+            String partRevision,
+            String mrpRouteRev,
+            String alternate,
+            Long routeNumber,
+            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts) throws SQLException, IOException {
         List <SnSpecInstructions> instructions = new ArrayList<>();
-        boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
+
 
         if(operation != null){
             if("T".equals(operation.getCommonOperation())){
                 if(operation.getPlanNumber() == 0 && !ignoreCloningSpecInst){
-                    instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnits, operation.getOperationCode(), null,false,null, null, false, true);
+                    //instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnits, operation.getOperationCode(), null,false,null, null, false, true);
+
+                   specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(),
+                            stepOrder, stepOrderSub,
+                            partNumber, partRevision,
+                            operation.getPlanNumber(), operation.getPlanRevision(), mrpRouteRev, alternate, operation.getBusinessUnit(), instructions,
+                           dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber);
+
                 }
 
             } else{
@@ -4860,174 +4769,6 @@ public class ManufacturingPlanService {
     }
 
     private boolean canClonePlanZeroSpecificInstAssociatedWithOpCode(GOperation operation) {
-        return !isNull(operation) && "A".equals(operation.getRStatus()) && (!"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
-    }
-
-    private boolean ignoreInstructionWithPlanZeroForCopy(SnSpecInstructions instruction, SnSetupDTO snSetup) {
-        return  !isNullorEmpty(instruction.getRouteCode()) ||
-                (!isNull(instruction.getWorkOrder()) && !snSetup.getSubstWorkOrder().equals(instruction.getWorkOrder())) ||
-                (!isNull(instruction.getPartRevision()) && !snSetup.getSubstPartRev().equals(instruction.getPartRevision()));
-
-    }
-
-    private boolean allowInstructionWithPlanZeroForCopy(SnSpecInstructions instructions, String partNumber, Long stepOrder, Long stepOrderSub, SnSetupDTO snSetup) {
-        if (!isNullorEmpty(instructions.getPartNumber()) && !snSetup.getSubstPartNumber().equals(instructions.getPartNumber()) && !isNull(instructions.getStepOrder()) && !isNull(instructions.getStepOrderSub())) {
-            return instructions.getPartNumber().equals(partNumber) && instructions.getStepOrder() == stepOrder && instructions.getStepOrderSub() == stepOrderSub;
-        }
-        else if (!isNull(instructions.getStepOrder()) && !isNull(instructions.getStepOrderSub())) {
-            return instructions.getStepOrder() == stepOrder && instructions.getStepOrderSub() == stepOrderSub;
-        }
-        else if (!isNull(instructions.getStepOrder())) {
-            return instructions.getStepOrder() == stepOrder;
-        }
-        else {
-            return true;
-        }
-    }
-
-    private String getHtmlToRemove(Long id) {
-        return "<span id=\"" + id + "\" class=\"customElement\" contenteditable=\"false\" ng-model=\"input\"></span>";
-    }
-
-    private void copyInstructionAttachmentsSns(SnSpecInstructions instruction, List<Long> attachmentSns, List<Long> attachmentSnsViewableOnly) throws SQLException {
-        if (instruction.getAttachmentGrp() > 0) {
-            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO("SN", "A", instruction.getAttachmentGrp(), instruction.getBusinessUnit());
-            List<AttachmentResponseDTO> attachmentResponseDTOList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
-            for (AttachmentResponseDTO attach : attachmentResponseDTOList) {
-                attachmentSns.add(attach.getAtSn());
-            }
-        }
-        if (instruction.getAttachmentGrpViewable() > 0) {
-            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO("SN", "A", instruction.getAttachmentGrpViewable(), instruction.getBusinessUnit());
-            List<AttachmentResponseDTO> attachmentResponseDTOList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
-            for (AttachmentResponseDTO attach : attachmentResponseDTOList) {
-                attachmentSnsViewableOnly.add(attach.getAtSn());
-            }
-        }
-    }
-
-    private Long updateAttachmentGrpsOfInstruction(List<Long> snList, String businessUnit) {
-        if (snList.size() > 0) {
-            List<SnGrpToAttach> saveList = new ArrayList<>();
-            Long attachmentGrp = attachmentsDAO.getNextAttachmentGrp("SN_GRP_TO_ATTACH", businessUnit);
-            for (Long sn : snList) {
-                saveList.add(new SnGrpToAttach(0, attachmentGrp, sn, 0, "A", businessUnit));
-            }
-            manufacturingPlanDAO.saveOrUpdateObjects(saveList);
-            return attachmentGrp;
-        } else {
-            return 0L;
-        }
-    }
-
-    public void cloneSpecicInstForOpStepWithPlanZero(GRouteOperationSteps step,
-                                                     GManufacturingPlan toPlan,
-                                                     GOperation origOperation,
-                                                     List<SnSpecInstructions> instructionsList,
-                                                     Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
-                                                     List<String> businessUnitList,
-                                                     String routeCode,
-                                                     Long routeNumber,
-                                                     long stepOrder,
-                                                     long stepOrderSub) throws SQLException, IOException {
-
-
-        String memoTextConcatenated = "";
-        List<Long> attachmentSns  = new ArrayList<>();
-        List<Long> attachmentSnsViewableOnly  = new ArrayList<>();
-        Set<Long> dataSegmentAlreadyAdded = new HashSet<>();
-        List<ElementSpecificDataDTO> dataSegments = new ArrayList<>();
-        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
-
-        List<SnSpecInstructions> instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
-                step.getOperationCode(),
-                null,
-                null,
-                0,
-                0,
-                null,
-                null,
-                null,
-                null,
-                businessUnitList,
-                snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
-
-        for (SnSpecInstructions instruction : instructionsToBeCopied) {
-            if (ignoreInstructionWithPlanZeroForCopy(instruction, snSetup) || !allowInstructionWithPlanZeroForCopy(instruction, toPlan.getPartNumber(), step.getStepOrder(), step.getStepOrderSub(), snSetup)) {
-                continue;
-            }
-
-            copyInstructionAttachmentsSns(instruction, attachmentSns, attachmentSnsViewableOnly);
-
-            MemoRequestDTO memoRequestDTO = new MemoRequestDTO("SN", instruction.getRStatus(), instruction.getSpecInstMtsn(), instruction.getBusinessUnit());
-            MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, instruction.getBusinessUnit());
-            String currentInstMemoText = memoResponseDTO.getMemoHtml();
-
-            CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(
-                    instruction.getSnSpecInstructionsPk(),
-                    instruction.getSpecInstRev(),
-                    instruction.getBusinessUnit(),
-                    "SNS",
-                    "specificInstructions"));
-
-            for (CustomElementDTO element : allElements.getElements()) {
-                if (dataSegmentAlreadyAdded.contains(element.getElementId())) {
-                    String htmlToRemove = getHtmlToRemove(element.getElementId());
-                    currentInstMemoText = currentInstMemoText.replace(htmlToRemove, "");
-                } else {
-                    ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
-                    spec.setElementId(element.getElementId());
-                    spec.setIsRequired(element.getIsRequired());
-                    if ("recordAsset".equals(element.getElementType())) {
-                        List<GUiAssetSpecData> assetSpecData = customElementDao.getGUiAssetSpecDataByCustomRecPkAndElementId(
-                                allElements.getCustomRecordDetail().getGUiCustomRecordsPk(),
-                                element.getElementId(),
-                                "specificInstructions");
-                        spec.setRecordAssetGroupsGrid(assetSpecData);
-                    }
-                    dataSegments.add(spec);
-                    dataSegmentAlreadyAdded.add(element.getElementId());
-                }
-            }
-
-            if (!isNullorEmpty(currentInstMemoText)) {
-                if (memoTextConcatenated.length() > 0) {
-                    memoTextConcatenated += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
-                }
-                memoTextConcatenated += currentInstMemoText;
-            }
-        }
-
-        if (!isNullorEmpty(memoTextConcatenated)) {
-            SnSpecInstructions concatenatedInstruction = new SnSpecInstructions();
-            ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", toPlan.getBusinessUnit(), "SPEC_INST_SN");
-            concatenatedInstruction.setOperationCode(step.getOperationCode());
-            concatenatedInstruction.setSpecInstSn(zNextIdStepSN.getNextId());
-            concatenatedInstruction.setSpecInstRev(1);
-            concatenatedInstruction.setPlanNumber(toPlan.getPlanNumber());
-            concatenatedInstruction.setPlanRevision(toPlan.getPlanRevision());
-            concatenatedInstruction.setPlanApprovalStatus("NEW");
-            concatenatedInstruction.setRecordChanged("F");
-            concatenatedInstruction.setWhoModified(userInfo.getLoginId());
-            concatenatedInstruction.setDateModified(dateUtils.getCurrentDBDate());
-            concatenatedInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
-            concatenatedInstruction.setPartNumber(isNullorEmpty(toPlan.getPartNumber()) ? snSetup.getSubstPartNumber() : toPlan.getPartNumber());
-            concatenatedInstruction.setPartRevision(isNullorEmpty(toPlan.getPartRevision()) ? snSetup.getSubstPartRev() : toPlan.getPartRevision());
-            concatenatedInstruction.setMrpRouteRev(toPlan.getMrpRouteRev());
-            concatenatedInstruction.setAlternate(toPlan.getAlternate());
-            concatenatedInstruction.setStepOrder(step.getStepOrder());
-            concatenatedInstruction.setStepOrderSub(step.getStepOrderSub());
-            concatenatedInstruction.setRouteCode(routeCode);
-            concatenatedInstruction.setRouteNumber(routeNumber);
-            concatenatedInstruction.setRStatus("A");
-            concatenatedInstruction.setBusinessUnit(toPlan.getBusinessUnit());
-            concatenatedInstruction.setSpecInstMtsn(memoService.saveMemoHtml("SN", toPlan.getBusinessUnit(), memoTextConcatenated, null));
-            concatenatedInstruction.setAttachmentGrp(updateAttachmentGrpsOfInstruction(attachmentSns, toPlan.getBusinessUnit()));
-            concatenatedInstruction.setAttachmentGrpViewable(updateAttachmentGrpsOfInstruction(attachmentSnsViewableOnly, toPlan.getBusinessUnit()));
-            instructionsList.add(concatenatedInstruction);
-            if (dataSegments.size() > 0) {
-                dataSegmentsOfPlanZeroInsts.put(concatenatedInstruction.getSpecInstSn(), dataSegments);
-            }
-        }
+        return !isNull(operation) && "A".equals(operation.getRStatus()) && ((!"T".equals(operation.getCommonOperation()) && operation.getPlanNumber() == 0) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
     }
 }
