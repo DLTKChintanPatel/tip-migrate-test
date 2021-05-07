@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
@@ -444,4 +445,21 @@ public class SecurityGroupController {
         }
         return response;
     }
+
+    @RequestMapping( value = "securityGroup/rskTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody
+    SecGrpToRskTypeRelResponseDTO getSecToRskTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToRskTypeRelResponseDTO response = new SecGrpToRskTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToRskTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToRskTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+
 }
