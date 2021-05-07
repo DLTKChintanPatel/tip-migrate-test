@@ -258,6 +258,30 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
 
+    @Transactional
+    public SnUpperLevel getSnUpperLevelForApi( String workOrder, String partNumber, String serialNumber, String inventoryItemNumber, String lotCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!isNullorEmpty(serialNumber)) {
+            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+        }
+        if(!isNullorEmpty(lotCode)) {
+            cr.add(Restrictions.eq("ulLotCode", lotCode));
+        }
+        if(!isNullorEmpty(inventoryItemNumber)) {
+            cr.add(Restrictions.eq("inventoryItemNumber", inventoryItemNumber));
+        }
+        List<SnUpperLevel> snUpperLevel = cr.list();
+        if(snUpperLevel.isEmpty()) {
+            return null;
+        } else {
+            return snUpperLevel.get(0);
+        }
+    }
 
     @Transactional
     public List<SnUpperLevel> getSnUpperLevel( ConfigHistReportRequestDTO req) {
