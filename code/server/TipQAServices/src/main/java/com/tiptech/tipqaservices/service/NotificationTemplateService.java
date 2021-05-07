@@ -1,4 +1,4 @@
-// LINT_TAG 3E13D9B478D242DC9194D46F4A3FA9AA5C4B4B5B779C79E546ADC32B9D38D4E8
+// LINT_TAG 2B8F8A0CB0FFE052D1B38A792923C2636D650285130DB8B7C84C785F0151633E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1200,10 +1200,10 @@ public class NotificationTemplateService {
                         cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
                 sendEmailAndInsertLogEmail(emailMsg, today,
-                        getEmailErrorTextHeader(templateDescription, "Document Management", dmRecord.getDmTypeCode(),
-                                dmRecord.getWhoResp()),
-                        getEmailSuccessfulMessage(templateDescription, "Document Management", dmRecord.getDmTypeCode(),
-                                dmRecord.getWhoResp()), emailOptions);
+                        getEmailErrorTextHeader(templateDescription, "Document Management",
+                                String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                        getEmailSuccessfulMessage(templateDescription, "Document Management",
+                                String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()), emailOptions);
 
                 result = allFit && allFitCc;
             }
