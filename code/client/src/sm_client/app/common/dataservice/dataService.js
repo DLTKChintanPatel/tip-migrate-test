@@ -9861,6 +9861,10 @@ class DataService {
         return this.doPut('saveriskmanagementmoduledata', params);
     }
 
+    getSecGrpToRskTypeRelList(params) {
+        return this.doPut("securityGroup/rskTypeRel/list", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
