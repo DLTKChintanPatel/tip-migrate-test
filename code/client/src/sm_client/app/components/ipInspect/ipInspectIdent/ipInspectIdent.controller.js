@@ -1,4 +1,4 @@
-// LINT_TAG 1A9774ECF59806C7078F02AF7C1905B2C48A368CF44A850A081C13D7A65FD5CD
+// LINT_TAG DBDE38D9EC423C747B47E022188CC070FB814A908221818C19B3B55D18C15140
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1228,7 +1228,7 @@ class IpInspectIdentController extends IpInspectController {
             self.setElementState("commRefNum", "F", self.myType.commCodeValidate, "F");
             this.addDisableElementToAdminDrawer(self.myType.commCodeValidate, "commRefNum");
 
-            self.setElementState("partNumber", self.myType.editPn, self.myType.pnValidate, "F");
+            self.setElementState("partNumber", self.myType.editPn == 'T' ? 'F' : 'T', self.myType.pnValidate, "F");
             self.setElementState("partGroup", "F", self.myType.partgroupValidate, "F");
             self.setElementState("location", "F", self.myType.locationValidate, "F");
             self.setElementState("factoryCode", "F", self.myType.factoryValidate, "F");
@@ -1238,8 +1238,8 @@ class IpInspectIdentController extends IpInspectController {
             self.setElementState("workCenter", "F", self.myType.wcValidate, "F");
             self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F");
             self.setElementState("programCode", "F", self.myType.programValidate, "F");
-            self.setElementState("project", self.myType.editProject, self.myType.projectValidate, "F");
-            self.setElementState("contract", self.myType.editContract, "O", "F");
+            self.setElementState("project", self.myType.editProject == 'T' ? 'F' : 'T', self.myType.projectValidate, "F");
+            self.setElementState("contract", self.myType.editContract == 'T' ? 'F' : 'T', "O", "F");
             self.setElementState("dateInsp", self.myType.alwDtEntOnLot, "O", "F");
             self.setElementState("stepOrder", "F", "O", self.myType.requireStepOrder);
             self.setElementState("stepOrderSub", "F", "O", self.myType.requireStepOrderSub);
