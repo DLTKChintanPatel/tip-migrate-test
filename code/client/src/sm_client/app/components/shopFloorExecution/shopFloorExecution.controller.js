@@ -1,4 +1,4 @@
-// LINT_TAG C59F85800C1C8476F0E1D5591260734636F75467D74983581D9EAC45B3A1CD51
+// LINT_TAG 8926B8277FD4EC26E2AD7624740D4B53D204C54F534C23226AE0BD7F4E8F522F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8553,6 +8553,8 @@ class ShopFloorExecutionController extends ComponentController {
                         let value = args.value ? args.value.toUpperCase() : '';
                         this.handleLlSerialNumberChange(e.row.data, value);
                         e.row.data.llSerialNumber = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
                     };
                 } else if (e.dataField == 'lotCode') {
                     e.editorElement.addClass("uppercase");
@@ -8560,6 +8562,8 @@ class ShopFloorExecutionController extends ComponentController {
                         let value = args.value ? args.value.toUpperCase() : '';
                         this.handleLotCodeChange(e.row.data, value);
                         e.row.data.lotCode = value;
+                        e.row.data.isModified = true;
+                        this.traceabilityEdited = true;
                     };
                 } else if (e.dataField == 'dateCode') {
                     e.editorElement.addClass("uppercase");

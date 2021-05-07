@@ -1,4 +1,4 @@
-// LINT_TAG D78D7F88A5481039C312345B5CFB521C745C945F6FCD5238FC6C66A7CEF5235
+// LINT_TAG 957BF1F91256E449F035F7C370561951AD6EB07BAB75F8AF82E045BEC5E944CA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1030,12 +1030,18 @@ class TcDetailController extends TraceableConfigurationController {
                         this.handleLlSerialNumberChange(e.row.data, value);
                         e.row.data.llSerialNumber = value;
                         self.getWorkOrderForPNSN(e.row.data.llPartNumber, value, e.row.rowIndex);
+                        this.domain.isRowUpdated = true;
+                        e.row.data.isModified = true;
+                        this.lockIfUnlocked();
                     };
                 } else if (e.dataField == 'lotCode') {
                     e.editorOptions.onValueChanged = (args) => {
                         let value = args.value ? args.value.toUpperCase() : '';
                         this.handleLotCodeChange(e.row.data, value);
                         e.row.data.lotCode = value;
+                        this.domain.isRowUpdated = true;
+                        e.row.data.isModified = true;
+                        this.lockIfUnlocked();
                     };
                 }
             }
@@ -1523,7 +1529,7 @@ class TcDetailController extends TraceableConfigurationController {
             row.lotCode = null;
             row.llSerialNumber = null;
         }
-        this.haveChangesBeenMade = true;
+        this.domain.isRowUpdated = true;
         row.isModified = true;
         this.lockIfUnlocked();
     }
@@ -1590,7 +1596,7 @@ class TcDetailController extends TraceableConfigurationController {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.editReceiverNumber();
                     }
-                    this.haveChangesBeenMade = true;
+                    this.domain.isRowUpdated = true;
                     this.evaluatedLowerRecord.isModified = true;
                     this.lockIfUnlocked();
                 });
@@ -1614,7 +1620,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.evaluatedLowerRecord.container = row.container;
         this.evaluatedLowerRecord.shelfLifeExpiration = row.shelfLifeExpire;
         this.evaluatedLowerRecord.shelfLifeWipExpiration = null;
-        this.haveChangesBeenMade = true;
+        this.domain.isRowUpdated = true;
         this.evaluatedLowerRecord.isModified = true;
         this.lockIfUnlocked();
     }
@@ -1632,7 +1638,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     riTraceSelectGridClickCancel () {
         this.editReceiverNumber(false);
-        this.haveChangesBeenMade = true;
+        this.domain.isRowUpdated = true;
         this.evaluatedLowerRecord.isModified = true;
         this.lockIfUnlocked();
     }
