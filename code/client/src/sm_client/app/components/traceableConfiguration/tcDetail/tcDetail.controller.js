@@ -1,4 +1,4 @@
-// LINT_TAG 21D54B178DBA62DE4CF473835FD9F7053B1EA9EB73016BB98AE3E666FD91996C
+// LINT_TAG D78D7F88A5481039C312345B5CFB521C745C945F6FCD5238FC6C66A7CEF5235
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1862,14 +1862,20 @@ class TcDetailController extends TraceableConfigurationController {
                 "key":      "id"
             } );
             self.snUpperLevel = data.snUpperLevel;
-            if ( self.snUpperLevel.isConfigComplete == 'T' ) {
-                self.userCanEditLower = false;
-                this.configurationComplete = true;
-                this.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
-                // self.isScreenViewOnly = true;
-                self.gridCanEdit = self.userCanEditLower;
-            }
+
+            self.configurationComplete = self.snUpperLevel.isConfigComplete == 'T';
+            self.userCanEditLower = !self.configurationComplete;
+            self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
+            self.gridCanEdit = self.userCanEditLower;
+
             self.domain.snUpperLevel = self.snUpperLevel;
+
+            let index = this.domain.partList.findIndex(row => row.partNo == self.snUpperLevel.ulPartNumber
+                                                            && row.ulsn == self.snUpperLevel.ulsn);
+            if (index != -1) {
+                this.domain.partList[index].ulRev = self.snUpperLevel.ulRev;
+            }
+
             if (!self.tcLowerLevelGridConfig) {
                 self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
             } else {
