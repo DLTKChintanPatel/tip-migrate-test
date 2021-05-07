@@ -1,4 +1,4 @@
-// LINT_TAG 13266492CF2339D6B7C9F7F375334FA063D48B15466C829AEA34E415F19DE9F8
+// LINT_TAG C59F85800C1C8476F0E1D5591260734636F75467D74983581D9EAC45B3A1CD51
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8321,6 +8321,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {};
                 this.tcDetailService.updateTcDetailData(data.itemList, this);
+                for (let item of data.itemList) {
+                    this.snUpperLevelMap.set(item.snUpperLevel.ulsn, item.snUpperLevel.ulRev);
+                }
                 if (this.openingRecordTraceabilityModal) {
                     if (!this.isOperationalizedBom) {
                         this.showCurrentOperationSelected = false;
@@ -13664,6 +13667,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcMultipleWorkOrders = [];
         this.tcWorkOrderMap = new Map();
         this.tcWorkOrderMap.set(this.domain.selectedWorkOrderData.workOrder, this.domain.selectedWorkOrderData);
+        this.snUpperLevelMap = new Map();
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
@@ -13685,7 +13689,6 @@ class ShopFloorExecutionController extends ComponentController {
         }
         angular.element("#recordTraceabilityModal").modal("show");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
-        this.snUpperLevelMap = new Map();
     }
 
     okRecordTraceability() {

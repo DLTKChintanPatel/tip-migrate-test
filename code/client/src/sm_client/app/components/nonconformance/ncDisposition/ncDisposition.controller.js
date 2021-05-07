@@ -1,4 +1,4 @@
-// LINT_TAG 56C9CE0857957ECD9DCF930908E61F6423C4219DF422FB71D7A497554498514D
+// LINT_TAG 96C4BCD6696BCCE1CA6122227EA626F9E35F8D95F1D995C3B01C8B392E57F019
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2438,9 +2438,10 @@ class ncDispositionController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
+        // }
         // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         // }
