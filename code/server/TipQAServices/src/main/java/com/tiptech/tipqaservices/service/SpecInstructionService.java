@@ -1,12 +1,20 @@
-// LINT_TAG 9AFD75D63567E8F78FA3F6FE15B9F79D7A7D835EDF3371CAFAEBAA7D837F83D6
+// LINT_TAG E2C02A88719D10BB3C3B4B67425866894B7AB25A0DF77230A7D4577127BCF0AD
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.SnGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -14,14 +22,17 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -31,12 +42,6 @@ import static java.util.Objects.isNull;
 public class SpecInstructionService {
 
     final static Logger logger = LogManager.getLogger(SpecInstructionService.class);
-
-    @Autowired
-    private GdProgramToLoginDAO gdProgramToLoginDAO;
-    
-    @Autowired
-    private BusinessUnitService businessUnitService;
     
     @Autowired
     private UserInfo userInfo;
@@ -45,88 +50,19 @@ public class SpecInstructionService {
     private DateUtils dateUtils;
     
     @Autowired
-    private AccessControlDAO accessControlDAO;
-    
-    @Autowired
-    private GPlanningTypeDAO gPlanningTypeDAO;
-    
-    @Autowired
-    private ProjectDAO projectDAO;
-    
-    @Autowired
-    private GdProjectToLoginDAO gdProjectToLoginDAO;
-    
-    @Autowired
     private GRouteCodeDAO gRouteCodeDAO;
-    
-    @Autowired
-    private GRouteOperationStepsDAO gRouteOperationStepsDAO;
-    
-    @Autowired
-    private OperationDAO operationDAO;
-    
-    @Autowired
-    private RoutingCodeService routingCodeService;
     
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
     
     @Autowired
-    private QueryService queryService;
-    
-    @Autowired
     private MemoService memoService;
     
     @Autowired
-    private ItemDAO itemDAO;
-    
-    @Autowired
-    private ShopFloorDAO shopFloorDAO;
-    
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
-    
-    @Autowired
-    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
-    
-    @Autowired
-    private SnSpecInstDAO snSpecInstDAO;
-    
-    @Autowired
-    private OperationCodeService operationCodeService;
-    
-    @Autowired
     private CustomDataCaptureService customDataCaptureService;
-    
-    @Autowired
-    private ShopFloorService shopFloorService;
-    
-    @Autowired
-    private UserDAO userDAO;
-    
-    @Autowired
-    private SessionFactory sessionFactory;
-    
-    //@Autowired
-    //private ServletContext context;
-    
-    @Autowired
-    private ReportService reportService;
-    
-    @Autowired
-    private CustomElementDAO customElementDAO;
-
-    @Autowired
-    private WorkOrderService workOrderSerive;
 
     @Autowired
     private CustomElementDAO customElementDao;
-
-    @Autowired
-    private UtilService utilService;
-
-    @Autowired
-    private UtilDAO utilDAO;
 
     @Autowired
     private SnSetupDAO snSetUpDAO;
