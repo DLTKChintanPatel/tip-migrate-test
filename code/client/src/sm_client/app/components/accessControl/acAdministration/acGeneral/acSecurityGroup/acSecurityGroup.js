@@ -24,6 +24,7 @@ import acSecurityGroupGtTypeRel from './acSecurityGroupGtTypeRel/acSecurityGroup
 import itemMasterUiConfig from './itemMasterUiConfig/itemMasterUiConfig';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 import acSecurityGroupApqTypeRel from './acSecurityGroupApqTypeRel/acSecurityGroupApqTypeRel';
+import acSecurityGroupRskTypeRel from './acSecurityGroupRskTypeRel/acSecurityGroupRskTypeRel'
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     'ui.router',
@@ -43,7 +44,8 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     acSecurityGroupGtTypeRel.name,
     itemMasterUiConfig.name,
     messageDialogBox.name,
-    acSecurityGroupApqTypeRel.name
+    acSecurityGroupApqTypeRel.name,
+    acSecurityGroupRskTypeRel.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
