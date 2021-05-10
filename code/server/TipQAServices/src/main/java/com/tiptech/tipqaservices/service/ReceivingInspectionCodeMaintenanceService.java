@@ -356,11 +356,19 @@ public class ReceivingInspectionCodeMaintenanceService {
         long critSn = 0;
         RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
-            riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            if (requestData.getRiCommCritPk() > 0) {
+                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            } else {
+                riCriteria = riCommCritDAO.getRiCommonCriteriaByRequest(requestData);
+            }
             riCommCritDAO.deleteRiCommonCriteria(riCriteria);
         }
         else if(request.isIsUpdating()){
-            riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            if (requestData.getRiCommCritPk() > 0) {
+                riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
+            } else {
+                riCriteria = riCommCritDAO.getRiCommonCriteriaByRequest(requestData);
+            }
             if(!isNull(riCriteria)){
                 riCriteriaPk = riCriteria.getRiCommCritPk();
                 requestData.setCritRev(riCriteria.getCritRev()+1);
@@ -1204,7 +1212,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiClauseToCrit critRelRecord = new RiClauseToCrit();
                 copyProperties(request.getClauseToCommonCritList().get(i), critRelRecord);
-
+                if(critRelRecord.getRiClauseToCritPk() == 0) {
+                    critRelRecord = criteriaDAO.getRiCritRelRecByquest(critRelRecord);
+                }
                 List<RiClauseToCrit> existingCriteria = criteriaDAO.getRiClauseToCritList(critRelRecord.getClauseCode(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
 
                 if(!request.getClauseToCommonCritList().get(i).isIsDeleting()
@@ -1274,6 +1284,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiCommToCrit critRelRecord = new RiCommToCrit();
                 copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
+                if(critRelRecord.getRiCommToCritPk() == 0) {
+                    critRelRecord = criteriaDAO.getRiCommToCritByquest(critRelRecord);
+                }
                 List<RiCommToCrit> existingCriteria = criteriaDAO.getRiCommodityToCritList(critRelRecord.getCommRefNum(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
                 if(!request.getRiCommodityToCommList().get(i).isIsDeleting()
                         && ((request.getRiCommodityToCommList().get(i).isIsCreating() && existingCriteria.size() > 0 )
@@ -1342,6 +1355,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
+                if(critRelRecord.getRiPgrpToCritPk() == 0) {
+                    critRelRecord = criteriaDAO.getRiPgrpToCritByquest(critRelRecord);
+                }
                 List<RiPgrpToCrit> existingCriteria = criteriaDAO.getRiPartGroupToCritList(critRelRecord.getPartGroup(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
                 if(!request.getPartGrpToCommCritList().get(i).isIsDeleting()
                         && ((request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
