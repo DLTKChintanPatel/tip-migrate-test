@@ -6,12 +6,7 @@ import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
-import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -169,6 +164,13 @@ public class CriteriaService {
     public BaseDTO deleteIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         criteriaDAO.deleteIpCommodityToCommonCriteria(request);
+        return response;
+    }
+
+    public BaseDTO createOrUpdateIpCommonCriteria(CreateOrUpdateIPCommonDTO request) {
+        BaseDTO response = null;
+
+
         return response;
     }
 }
