@@ -15,7 +15,7 @@ let acSecurityGroupRskTypeRel = angular.module('acSecurityGroupRskTypeRel', [
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider
-            .state('app.accesscontrol.acsecuritygroup.acsecuritygroupfmetyperel', {
+            .state('app.accesscontrol.acsecuritygroup.acsecuritygrouprsktyperel', {
                 "url":      '/acsecuritygrouprsktyperel',
                 "template": '<acsecuritygrouprsktyperel></acsecuritygrouprsktyperel>'
             });
