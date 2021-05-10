@@ -1,10 +1,10 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row">   
+    <div class="row">
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:0')">    
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:0')">
             </div>
             <div>
                 <div class="equal-margin">
@@ -14,35 +14,35 @@
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
                     <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk || !vm.isAppliesToSelected() || vm.domain.viewOnly" ng-change="vm.segmentTypeChanged()" ng-focus="vm.helpModalListener(SEGMENT_TYPE, 'Segment_Type')" ></select>
-                </div>  
+                </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMinValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMinValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">
                 </div>
                 <!-- Don't know what is the use of group name field-->
                 <!-- <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.groupName" name="none" autocomplete="off">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.groupName" name="none" autocomplete="off">
                 </div> -->
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMaxValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMaxValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'input'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.maxlength" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-disabled="vm.domain.viewOnly">    
+                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.maxlength" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-disabled="vm.domain.viewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.defaultSelectedOption" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.defaultSelectedOption" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}({{vm.vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'dropdown'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.dropDownOptions" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.dropDownOptions" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id != 'timeControlled'">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number'">
@@ -52,22 +52,22 @@
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}">{{vm.vari[0].DURATION}}</label><span class="required">*</span>
                     <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.duration" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DURATION, 'Duration', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:1')" >    
+                    ng-focus="vm.helpModalListener(vm.vari[0].DURATION, 'Duration', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:1')" >
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label>{{vm.vari[0].MINIMUM_DURATION}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.minDuration" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
-                </div> 
+                </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label>{{vm.vari[0].MAXIMUM_DURATION}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.maxDuration" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">
-                </div> 
+                </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <input type="checkbox" ng-model="vm.segmentRecord.requireInventoryItems" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <input type="checkbox" ng-model="vm.segmentRecord.requireInventoryItems" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}">{{vm.vari[0].PROMPT_USER_TO_SELECT_INVENTORY_ITEMS}}</label>
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"> 
+                    <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}">{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}</label>
                 </div>
                 <fieldset class="scheduler-border">
@@ -137,6 +137,10 @@
                             <div id="appliesToAPQ" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAPQ" ng-focus="vm.helpModalListener('APQ', 'Applies_to')"></div>
                             <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                         </div>
+                        <div class="col-sm-3 col-md-3">
+                            <div id="appliesToRSK" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRSK" ng-focus="vm.helpModalListener('RSK', 'Applies_to')"></div>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
+                        </div>
                     </div>
                     <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                     <div class="row">
@@ -151,11 +155,11 @@
                 </fieldset>
             </div>
         </div>
-        <div class="col-md-4 col-sm-4">  
+        <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:11')" >    
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:11')" >
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -164,7 +168,7 @@
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
                         <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.revision" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:12')" >    
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:12')" >
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
                         <button class="btn btn-md btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="!vm.segmentRecord.guiElementsPk || vm.segmentRecord.guiElementsPk==0" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
@@ -178,7 +182,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="O" 
+                        <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="O"
                                 ng-disabled="!vm.canChangeDataCaptureLevel() || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" ng-focus="vm.helpModalListener(OPERATION, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:13')" />
                         <label>{{vm.vari[0].OPERATION}}</label>
                     </div>
@@ -209,12 +213,12 @@
                     <div class="col-sm-6" >
                         <label class="fixed-length">
                             <input type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataModified()"> {{ vm.vari[0].STATIC }}
-                        </label>                
+                        </label>
                     </div>
                     <div class="col-sm-6" >
                         <label class="fixed-length">
                             <input type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T' || vm.domain.viewOnly" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataModified()"> {{ vm.vari[0].POLLING }}
-                        </label>                
+                        </label>
                     </div>
                 </div>
                 <div>
@@ -259,7 +263,7 @@
                 <div class="col-sm-10"></div>
                 <div class="col-sm-2 pull-right">
                     <button class="btn" title="New" ng-disabled="vm.domain.viewOnly" ng-click="vm.addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly" ng-click="vm.deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>    
+                    <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly" ng-click="vm.deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
             </div>
             <div class="row" ng-hide="!vm.showRecordAssetGroupGrid">
@@ -294,17 +298,17 @@
                                     ng-disabled="vm.disableAddTimeLapseRow() || vm.domain.viewOnly">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
-                                <!-- <button class="btn" title="Delete"  
+                                <!-- <button class="btn" title="Delete"
                                     ng-click="vm.deleteTimeLapseEvent()"
                                     ng-disabled="!vm.canDeleteTimeLapseEvent()">
                                     <span class="glyphicon glyphicon-minus"></span>
                                 </button> -->
                             </div>
                             <div class='col-xs-12 margin-btn-rows'>
-                                <tipgrid 
-                                    gridcontainer= "vm.timeLapseEventListGridConainer" 
-                                    gridconfig= "vm.timeLapseEventListGridConfig" 
-                                    results= "vm.timeLapseEventListData" 
+                                <tipgrid
+                                    gridcontainer= "vm.timeLapseEventListGridConainer"
+                                    gridconfig= "vm.timeLapseEventListGridConfig"
+                                    results= "vm.timeLapseEventListData"
                                     gridcanedit= "true"
                                     stategenericname= "vm.timeLapseEventListGenericName"
                                     lang= "vm.vari[0]"
@@ -329,14 +333,14 @@
                                             <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
-                                            <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
+                                            <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>
                                         </div>
                                     </div>
 
                                     <div ng-show="vm.segmentRecord.requireInventoryItems == 'T'">
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-12">
-                                                <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
+                                                <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label>
                                                 <div class="row no-gutters has-feedback">
                                                     <div class="col-md-8">
                                                         <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
@@ -346,7 +350,7 @@
                                                             class="form-control"
                                                             ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                                                         <span
-                                                            ng-click="!vm.domain.viewOnly || vm.openInventoryItemNumberFindForm()" 
+                                                            ng-click="!vm.domain.viewOnly || vm.openInventoryItemNumberFindForm()"
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-ellipsis-v">
@@ -367,10 +371,10 @@
                                                             </i>
                                                         </span>
                                                     </div>
-                                                    
+
                                                     <div class="col-md-3">
                                                         <div class="pull-right">
-                                                            <button class="btn" title="New" ng-click="vm.addNew()"><i 
+                                                            <button class="btn" title="New" ng-click="vm.addNew()"><i
                                                                 class="glyphicon glyphicon-plus noMargin"></i>
                                                             </button>
                                                             <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
@@ -384,7 +388,7 @@
                                         </div>
                                         <div class="row margin-btn-rows">
                                             <div class='col-xs-12'>
-                                                <tipgrid 
+                                                <tipgrid
                                                     gridcontainer="vm.invItemNumberGridContainer"
                                                     gridconfig="vm.invItemNumberGridConfig"
                                                     results="vm.invItemNumberGridData"
@@ -430,10 +434,10 @@
                     </div>
                 </div>
                 <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'P'">
-                    <tipgrid 
+                    <tipgrid
                         gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
-                        gridconfig= "vm.pieceLevelElementsGridConfig" 
-                        results= "vm.pieceLevelElementsGridData" 
+                        gridconfig= "vm.pieceLevelElementsGridConfig"
+                        results= "vm.pieceLevelElementsGridData"
                         gridcanedit= "vm.pieceLevelElementsGridCanEdit"
                         lang= "vm.vari[0]"
                         pagescope= "vm">
@@ -533,10 +537,10 @@
                 {{vm.vari[0].AUDIT_TRAIL}}
             </div>
             <div class="modal-body">
-                <tipgrid 
-                    gridcontainer="vm.dataSegmentHistoryGridContainer" 
-                    gridconfig="vm.dataSegmentHistoryGridConfig" 
-                    results="vm.dataSegmentHistoryData" 
+                <tipgrid
+                    gridcontainer="vm.dataSegmentHistoryGridContainer"
+                    gridconfig="vm.dataSegmentHistoryGridConfig"
+                    results="vm.dataSegmentHistoryData"
                     stategenericname="vm.dataSegmentHistoryGenericName"
                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dataSegmentHistoryGridContainer]"
                     lang="vm.vari[0]"
@@ -544,7 +548,7 @@
                     savestate="vm.saveGridConfigOkClick"
                     deletestate="vm.onGridConfigDeleteClick"
                     pagescope="vm">
-                </tipgrid> 
+                </tipgrid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>

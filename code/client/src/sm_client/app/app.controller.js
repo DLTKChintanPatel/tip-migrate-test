@@ -1674,6 +1674,7 @@ class AppController extends ComponentController {
                 this.setSelectedFavoriteMenu(ldata.snMenu, this.favorite.snMenu);
                 this.setSelectedFavoriteMenu(ldata.spcMenu, this.favorite.spcMenu);
                 this.setSelectedFavoriteMenu(ldata.tmMenu, this.favorite.tmMenu);
+                this.setSelectedFavoriteMenu(ldata.rskMenu, this.favorite.rskMenu);
             } else {
                 this.getDefaultFavoriteMenu();
             }
@@ -6089,6 +6090,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "APQ")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToApq === "T");
                 this.openedModules.push("APQ");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
+                this.openedModules.push("RSK");
             } else {
                 modList = [];
             }

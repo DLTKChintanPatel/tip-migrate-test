@@ -172,7 +172,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false) &&
                 (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
-                (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false)) {
+                (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false)
+                (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false)) {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
             } else {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation'
@@ -228,6 +229,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToIP = ((this.domain.currentSelectedDataSegment.appliesToIP == true || this.domain.currentSelectedDataSegment.appliesToIP == 'T') ? true : false);
             this.segmentRecord.appliesToSR = ((this.domain.currentSelectedDataSegment.appliesToSR == true || this.domain.currentSelectedDataSegment.appliesToSR == 'T') ? true : false);
             this.segmentRecord.appliesToAPQ = ((this.domain.currentSelectedDataSegment.appliesToAPQ == true || this.domain.currentSelectedDataSegment.appliesToAPQ == 'T') ? true : false);
+            this.segmentRecord.appliesToRSK = ((this.domain.currentSelectedDataSegment.appliesToRSK == true || this.domain.currentSelectedDataSegment.appliesToRSK == 'T') ? true : false);
             this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
             this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
             if (this.segmentRecord.elementType == "customDataCalculation") {
@@ -408,6 +410,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.appliesToIP = false;
         this.segmentRecord.appliesToSR = false;
         this.segmentRecord.appliesToAPQ = false;
+        this.segmentRecord.appliesToRSK = false;
         this.segmentRecord.machineCapable = "F";
         this.segmentRecord.machineDataRetrievalMethod = "S";
         this.segmentRecord.dataCaptureLevel = "O";
@@ -442,6 +445,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToIP = false;
             this.segmentRecord.appliesToSR = false;
             this.segmentRecord.appliesToAPQ = false;
+            this.segmentRecord.appliesToRSK = false;
         }
         this.initializedAppliesTo = true;
     }
@@ -459,7 +463,8 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToRI != 'F' && this.segmentRecord.appliesToRI != false) ||
                  (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false) ||
                  (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
-                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false));
+                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
+                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false));
     }
 
     isNotAppliesToOperation () {
@@ -474,7 +479,8 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToRI != 'F' && this.segmentRecord.appliesToRI != false) ||
                  (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false) ||
                  (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
-                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false));
+                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false)||
+                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false));
     }
 
     dataModified() {
@@ -597,6 +603,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
             newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
             newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
+            newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
 
             //Prepare data to send to server-- start
             let params = angular.copy(newElement);
@@ -747,6 +754,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
         newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
+        newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
         newElement.machineCapable = this.segmentRecord.machineCapable;
         newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
@@ -929,6 +937,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
         newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
+        newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
@@ -1030,6 +1039,7 @@ class DataSegmentDetailController extends DataSegmentController {
                      this.segmentRecord.appliesToIP == true ||
                      this.segmentRecord.appliesToSR == true ||
                      this.segmentRecord.appliesToAPQ == true ||
+                     this.segmentRecord.appliesToRSK == true ||
                      this.selectedElementType.id == 'textarea' ||
                      this.selectedElementType.id == 'attachmentbarWithTextarea' ||
                      this.selectedElementType.id == 'timeControlled' ||
@@ -1101,6 +1111,7 @@ class DataSegmentDetailController extends DataSegmentController {
         || (this.segmentRecord.appliesToIP == true)
         || (this.segmentRecord.appliesToSR == true)
         || (this.segmentRecord.appliesToAPQ == true)
+        || (this.segmentRecord.appliesToRSK == true)
         || (this.segmentRecord.appliesToCH == true));
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
@@ -2006,13 +2017,13 @@ class DataSegmentDetailController extends DataSegmentController {
                         if (!self.domain.viewOnly) {
                             if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
                                 let template = "";
-                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm(${options.data.rowId})">`;
                                 template += `</i>`;
                                 cellElement.append(self.$compile(template)(self.scope));
                             } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
                                 let template = "";
-                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm(${options.data.rowId})">`;
                                 template += `</i>`;
                                 cellElement.append(self.$compile(template)(self.scope));
