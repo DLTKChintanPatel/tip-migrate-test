@@ -87,11 +87,11 @@ public class CriteriaController {
         return response;
     }*/
 
-    @RequestMapping(value = "/api/createOrUpdateIPCommon", method = RequestMethod.PUT)
-    public BaseDTO createOrUpdateIPCommonCriteria(@RequestBody CreateOrUpdateIPCommonDTO request){
+    @RequestMapping(value = "/api/updateIPCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO updateIPCommonCriteria(@RequestBody CreateOrUpdateIPCommonDTO request){
         BaseDTO response = null;
         try {
-            response = criteriaService.createOrUpdateIpCommonCriteria(request);
+            response = criteriaService.updateIPCommonCriteria(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

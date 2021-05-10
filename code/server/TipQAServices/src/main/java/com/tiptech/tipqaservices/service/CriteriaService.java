@@ -9,8 +9,10 @@ import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupRequestDTO;
@@ -27,6 +29,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "CriteriaService")
 @Scope("singleton")
@@ -49,6 +53,9 @@ public class CriteriaService {
 
     @Autowired
     private InspectionDAO inspectionDAO;
+
+    @Autowired
+    private MemoService memoService;
 
     @Autowired
     private MemosDAO memosDAO;
@@ -237,7 +244,7 @@ public class CriteriaService {
         return isValidValue;
     }
 
-    private void updateIpCommonCriteriaObjectWithRequest(CreateOrUpdateIPCommonDTO request, IpCommCrit ipCommonCriteria) {
+    private void updateAndSaveIpCommonCriteria(CreateOrUpdateIPCommonDTO request, IpCommCrit ipCommonCriteria) throws Exception {
         Date now = dateUtils.getCurrentDBDate();
         ipCommonCriteria.setAccountability(request.getAccountabilityType());
         ipCommonCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
@@ -271,9 +278,11 @@ public class CriteriaService {
         ipCommonCriteria.setToolNumbersRequired(request.getRequireAssetNumberEntry());
         ipCommonCriteria.setMinimumNumberToolsRequired(Long.valueOf(request.getMinimumNumberOfAssetsRequired()));
         ipCommonCriteria.setRequireRevision(request.getRequireRevision());
-
-
-
+        ipCommonCriteria.setPrvntIfPriorCritIncmp(request.getPrvntProcessingIfPriorCritAreIncomplete());
+        ipCommonCriteria.setMinimumDecimalPrecision(Long.valueOf(request.getMinimumDecimalPrecision()));
+        if(ipCommonCriteria.getCritCodeOrder() == null) {
+            ipCommonCriteria.setCritCodeOrder(0L);
+        }
         ipCommonCriteria.setInstMtsn(0L);
         if(!StringHelper.isNullorEmpty(request.getCriteriaInstruction())) {
             long mtsn = memosDAO.updateMemo("IP", request.getCriteriaInstruction(),
@@ -282,14 +291,49 @@ public class CriteriaService {
             ipCommonCriteria.setInstMtsn(mtsn);
         }
 
+        ipCommonCriteria.setReviewCommentsMtsn(0L);
+        if(!StringHelper.isNullorEmpty(request.getReviewApprovalComments())) {
+            long mtsn = memosDAO.updateMemo("IP", request.getReviewApprovalComments(),
+                    request.getBusinessUnit(),
+                    ipCommonCriteria.getReviewCommentsMtsn() == null ? 0 : ipCommonCriteria.getReviewCommentsMtsn());
+            ipCommonCriteria.setReviewCommentsMtsn(mtsn);
+        }
+
 
         ipCommonCriteria.setCritStatus("N");
+        ipCommonCriteria.setCompletedBy(null);
+        ipCommonCriteria.setDateCompleted(null);
         ipCommonCriteria.setApprovedBy(null);
         ipCommonCriteria.setDateApproved(null);
 
+        Long instMtsnForHist = memoService.copyMemoForHistRecord("IP", ipCommonCriteria.getBusinessUnit(), ipCommonCriteria.getInstMtsn() == null ? 0 : ipCommonCriteria.getInstMtsn());
+        Long reviewMtsnForHist = memoService.copyMemoForHistRecord("IP", ipCommonCriteria.getBusinessUnit(), ipCommonCriteria.getReviewCommentsMtsn() == null ? 0 : ipCommonCriteria.getReviewCommentsMtsn());
+
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
+        if ("F".equals(ipSetup.getReqCritApproval())) {
+            ipCommonCriteria.setDateApproved(now);
+            ipCommonCriteria.setCritStatus("A");
+            ipCommonCriteria.setApprovedBy("system");
+            ipCommonCriteria.setCompletedBy("system");
+            ipCommonCriteria.setDateCompleted(now);
+        } else if("T".equals(ipSetup.getReqNewCritReadyAppr())) {
+            ipCommonCriteria.setDateApproved(null);
+            ipCommonCriteria.setApprovedBy("");
+            ipCommonCriteria.setCritStatus("N");
+            ipCommonCriteria.setCompletedBy(null);
+            ipCommonCriteria.setDateCompleted(null);
+        } else {
+            ipCommonCriteria.setDateApproved(null);
+            ipCommonCriteria.setCritStatus("W");
+            ipCommonCriteria.setApprovedBy(null);
+            ipCommonCriteria.setCompletedBy("system");
+            ipCommonCriteria.setDateCompleted(now);
+        }
+
+        inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredAssetsList(), instMtsnForHist, reviewMtsnForHist);
     }
 
-    public BaseDTO createOrUpdateIpCommonCriteria(CreateOrUpdateIPCommonDTO request) throws Exception {
+    public BaseDTO updateIPCommonCriteria(CreateOrUpdateIPCommonDTO request) throws Exception {
         BaseDTO response = null;
 
         validateCommCritInput(request);
@@ -314,10 +358,11 @@ public class CriteriaService {
         if("I".equals(request.getrStatus())) {
             inspectionDAO.deleteIpCommonCriteria(ipCommonCriteria);
         } else {
-            updateIpCommonCriteriaObjectWithRequest(request, ipCommonCriteria);
+            updateAndSaveIpCommonCriteria(request, ipCommonCriteria);
         }
-
-
+        response = new BaseDTO();
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        response.setMessage("Criteria Update Request Successful");
         return response;
     }
 }

@@ -2,11 +2,13 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -48,7 +50,8 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
     private String criteriaInstruction;
     private String requireAssetNumberEntry = "F"; //Default is "F"
     private int minimumNumberOfAssetsRequired = 0; //Default is 0
-    private Map<String, String> assetNumberOrFamilyByAssetTypeMap = null;   //Default is NULL.
+    //private Map<String, String> assetNumberOrFamilyByAssetTypeMap = null;   //Default is NULL.
+    private List<IpCritRequiredTools> requiredAssetsList = null;
 
     /** B for Bi-Lateral, U for uni-lateral, X for unilateral max only, N for unilateral min only,
      *  M for unilateral min/max, T for target only, D for data-collection and C for custom.
@@ -267,12 +270,12 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
         this.minimumNumberOfAssetsRequired = minimumNumberOfAssetsRequired;
     }
 
-    public Map<String, String> getAssetNumberOrFamilyByAssetTypeMap() {
-        return assetNumberOrFamilyByAssetTypeMap;
+    public List<IpCritRequiredTools> getRequiredAssetsList() {
+        return requiredAssetsList;
     }
 
-    public void setAssetNumberOrFamilyByAssetTypeMap(Map<String, String> assetNumberOrFamilyByAssetTypeMap) {
-        this.assetNumberOrFamilyByAssetTypeMap = assetNumberOrFamilyByAssetTypeMap;
+    public void setRequiredAssetsList(List<IpCritRequiredTools> requiredAssetsList) {
+        this.requiredAssetsList = requiredAssetsList;
     }
 
     public String getToleranceControl() {
@@ -392,12 +395,12 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         CreateOrUpdateIPCommonDTO that = (CreateOrUpdateIPCommonDTO) o;
-        return minimumNumberOfAssetsRequired == that.minimumNumberOfAssetsRequired && minimumDecimalPrecision == that.minimumDecimalPrecision && criteriaCode.equals(that.criteriaCode) && getBusinessUnit().equals(that.getBusinessUnit()) && Objects.equals(getrStatus(), that.getrStatus()) && samplingQtyOrPercent.equals(that.samplingQtyOrPercent) && Objects.equals(criteriaDescription, that.criteriaDescription) && Objects.equals(referenceLocation, that.referenceLocation) && Objects.equals(classificationCode, that.classificationCode) && Objects.equals(skillLevel, that.skillLevel) && Objects.equals(defectLocation, that.defectLocation) && Objects.equals(accountabilityType, that.accountabilityType) && samplingMethod.equals(that.samplingMethod) && Objects.equals(aqlLevel, that.aqlLevel) && Objects.equals(inspectionLevel, that.inspectionLevel) && Objects.equals(requireRevision, that.requireRevision) && Objects.equals(prvntProcessingIfPriorCritAreIncomplete, that.prvntProcessingIfPriorCritAreIncomplete) && Objects.equals(appliesToFirstArticle, that.appliesToFirstArticle) && Objects.equals(appliesToStandardLot, that.appliesToStandardLot) && Objects.equals(appliesToRework, that.appliesToRework) && Objects.equals(appliesToEngineering, that.appliesToEngineering) && Objects.equals(measurementType, that.measurementType) && Objects.equals(measurementReq, that.measurementReq) && Objects.equals(showMeasurementLimits, that.showMeasurementLimits) && Objects.equals(preLoadQtyType, that.preLoadQtyType) && Objects.equals(criteriaInstruction, that.criteriaInstruction) && Objects.equals(requireAssetNumberEntry, that.requireAssetNumberEntry) && Objects.equals(assetNumberOrFamilyByAssetTypeMap, that.assetNumberOrFamilyByAssetTypeMap) && Objects.equals(toleranceControl, that.toleranceControl) && Objects.equals(minimumCharacteristic, that.minimumCharacteristic) && Objects.equals(negativeToleranceCharacteristic, that.negativeToleranceCharacteristic) && Objects.equals(targetCharacteristic, that.targetCharacteristic) && Objects.equals(bilateralToleranceCharacteristic, that.bilateralToleranceCharacteristic) && Objects.equals(maximumCharacteristic, that.maximumCharacteristic) && Objects.equals(positiveToleranceCharacteristic, that.positiveToleranceCharacteristic);
+        return minimumNumberOfAssetsRequired == that.minimumNumberOfAssetsRequired && minimumDecimalPrecision == that.minimumDecimalPrecision && criteriaCode.equals(that.criteriaCode) && getBusinessUnit().equals(that.getBusinessUnit()) && Objects.equals(getrStatus(), that.getrStatus()) && samplingQtyOrPercent.equals(that.samplingQtyOrPercent) && Objects.equals(criteriaDescription, that.criteriaDescription) && Objects.equals(referenceLocation, that.referenceLocation) && Objects.equals(classificationCode, that.classificationCode) && Objects.equals(skillLevel, that.skillLevel) && Objects.equals(defectLocation, that.defectLocation) && Objects.equals(accountabilityType, that.accountabilityType) && samplingMethod.equals(that.samplingMethod) && Objects.equals(aqlLevel, that.aqlLevel) && Objects.equals(inspectionLevel, that.inspectionLevel) && Objects.equals(requireRevision, that.requireRevision) && Objects.equals(prvntProcessingIfPriorCritAreIncomplete, that.prvntProcessingIfPriorCritAreIncomplete) && Objects.equals(appliesToFirstArticle, that.appliesToFirstArticle) && Objects.equals(appliesToStandardLot, that.appliesToStandardLot) && Objects.equals(appliesToRework, that.appliesToRework) && Objects.equals(appliesToEngineering, that.appliesToEngineering) && Objects.equals(measurementType, that.measurementType) && Objects.equals(measurementReq, that.measurementReq) && Objects.equals(showMeasurementLimits, that.showMeasurementLimits) && Objects.equals(preLoadQtyType, that.preLoadQtyType) && Objects.equals(criteriaInstruction, that.criteriaInstruction) && Objects.equals(requireAssetNumberEntry, that.requireAssetNumberEntry) && Objects.equals(requiredAssetsList, that.getRequiredAssetsList()) && Objects.equals(toleranceControl, that.toleranceControl) && Objects.equals(minimumCharacteristic, that.minimumCharacteristic) && Objects.equals(negativeToleranceCharacteristic, that.negativeToleranceCharacteristic) && Objects.equals(targetCharacteristic, that.targetCharacteristic) && Objects.equals(bilateralToleranceCharacteristic, that.bilateralToleranceCharacteristic) && Objects.equals(maximumCharacteristic, that.maximumCharacteristic) && Objects.equals(positiveToleranceCharacteristic, that.positiveToleranceCharacteristic);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(criteriaCode, getBusinessUnit(), getrStatus(), samplingQtyOrPercent, criteriaDescription, referenceLocation, classificationCode, skillLevel, defectLocation, accountabilityType, samplingMethod, aqlLevel, inspectionLevel, requireRevision, prvntProcessingIfPriorCritAreIncomplete, appliesToFirstArticle, appliesToStandardLot, appliesToRework, appliesToEngineering, measurementType, measurementReq, showMeasurementLimits, preLoadQtyType, criteriaInstruction, requireAssetNumberEntry, minimumNumberOfAssetsRequired, assetNumberOrFamilyByAssetTypeMap, toleranceControl, minimumDecimalPrecision, minimumCharacteristic, negativeToleranceCharacteristic, targetCharacteristic, bilateralToleranceCharacteristic, maximumCharacteristic, positiveToleranceCharacteristic);
+        return Objects.hash(criteriaCode, getBusinessUnit(), getrStatus(), samplingQtyOrPercent, criteriaDescription, referenceLocation, classificationCode, skillLevel, defectLocation, accountabilityType, samplingMethod, aqlLevel, inspectionLevel, requireRevision, prvntProcessingIfPriorCritAreIncomplete, appliesToFirstArticle, appliesToStandardLot, appliesToRework, appliesToEngineering, measurementType, measurementReq, showMeasurementLimits, preLoadQtyType, criteriaInstruction, requireAssetNumberEntry, minimumNumberOfAssetsRequired, requiredAssetsList, toleranceControl, minimumDecimalPrecision, minimumCharacteristic, negativeToleranceCharacteristic, targetCharacteristic, bilateralToleranceCharacteristic, maximumCharacteristic, positiveToleranceCharacteristic);
     }
 
     @Override
@@ -429,7 +432,7 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
                 ", criteriaInstruction='" + criteriaInstruction + '\'' +
                 ", requireAssetNumberEntry='" + requireAssetNumberEntry + '\'' +
                 ", minimumNumberOfAssetsRequired=" + minimumNumberOfAssetsRequired +
-                ", assetNumberOrFamilyByAssetTypeMap=" + assetNumberOrFamilyByAssetTypeMap +
+                ", requiredAssetsList=" + requiredAssetsList +
                 ", toleranceControl='" + toleranceControl + '\'' +
                 ", minimumDecimalPrecision=" + minimumDecimalPrecision +
                 ", minimumCharacteristic=" + minimumCharacteristic +
