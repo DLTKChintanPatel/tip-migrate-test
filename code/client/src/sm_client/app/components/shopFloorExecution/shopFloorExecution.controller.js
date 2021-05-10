@@ -1,4 +1,4 @@
-// LINT_TAG C954BEE1F6D5DD88A857C23BDECDA46A6F6FFDE463DFC5275B20D52AAF66C56A
+// LINT_TAG FB3F3AAF3041F384DA15F196537FB2E4625C6EDFBE97AF12955D3D200A6B3108
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -745,7 +745,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("subMenuDisableAll");
         let self = thisScope;
         self.disableSubMenu(self);
-        self.enableViewTime(self, false);
+        self.enableViewTime(self);
         self.enableSerialNumbers(self, false);
 
         thisScope.domain.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
@@ -753,7 +753,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     viewTimeEnable(thisScope) {
         let self = thisScope;
-        self.enableViewTime(self, true);
+        self.enableViewTime(self);
 
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
@@ -1736,7 +1736,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.enableClockOn(self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive);
             self.enableShopData(self, self.canInitiateOp && self.woIsActive);
             self.enableSerialNumbers(self, self.woIsActive);
-            self.enableViewTime(self, isNotAlt);
+            self.enableViewTime(self);
             switch ( selectedRow.launchExternalType ) {
                 case "S":
                 case "I":
@@ -1864,8 +1864,8 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.clockOnDisable = !isEnabled;
     }
 
-    enableViewTime(thisScope, isEnabled) {
-        thisScope.viewTimeDisabled = !isEnabled;
+    enableViewTime(thisScope) {
+        thisScope.viewTimeDisabled = !thisScope.domain.sfePwAdmin || thisScope.domain.sfePwAdmin.allowViewAllWorkOrderTime != "T";
     }
 
     openSkillLevelModal(data, thisScope, validFor, fromSfeList) {
@@ -13564,7 +13564,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.enableCompletion(this, false);
         this.enableClockOn(this, false);
         this.disableSubMenu(this);
-        this.enableViewTime(this, false);
+        this.enableViewTime(this);
         this.enableSerialNumbers(this, false);
         if (!this.checkShopDataInEditState()) {
             this.enableShopData(this, false);
