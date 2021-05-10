@@ -362,6 +362,9 @@ public class CustomDataCaptureService {
             case "FME":
                 table = "FME_CUSTOM_DATA";
                 break;
+            case "RSK":
+                table = "RSK_CUSTOM_DATA";
+                break;
             default:
                 table = "SN_CUSTOM_DATA";
                 break;

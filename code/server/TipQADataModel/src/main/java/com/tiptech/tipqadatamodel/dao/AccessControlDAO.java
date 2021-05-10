@@ -2147,6 +2147,9 @@ public class AccessControlDAO extends BaseDAO {
                     case "APQ":
                         topSN = motdLastRead.getLastApqMotdSn();
                         break;
+                    case "RSK":
+                       // topSN = motdLastRead.getLastRskMotdSn();
+                        break;
                     default:
                         break;
                 }
