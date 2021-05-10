@@ -4602,6 +4602,7 @@ public class TraceableConfigurationListService {
                         tcLowerLevel.setContainer(tcmInventory.getContainer());
                         tcLowerLevel.setShelfLifeExpiration(tcmInventory.getShelfLifeExpirationDate());
                         tcLowerLevel.setShelfLifeWipExpiration(tcmInventory.getShelfLifeWipExpirationDate());
+                        tcLowerLevel.setLotCode(tcmInventory.getLotCode());
                         lowerLevelRecordFound = true;
                         lowerLevelRecordToUpdate = tcLowerLevel;
                         break;
