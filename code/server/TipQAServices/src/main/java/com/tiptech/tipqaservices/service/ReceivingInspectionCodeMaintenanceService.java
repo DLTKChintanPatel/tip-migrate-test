@@ -322,18 +322,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
 
-    public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResultByRequest(RiCommonCritQueryRequestDTO request) {
-        RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
-        List<String> businessUnitList;
-        if(request.isIncludeChildBu()) {
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
-        response.setRiCommCritList(riCommCritDAO.getRiCommonCriteriaListAndMemoText(request.getCritCode(), request.getCritDesc(), request.getClassification(), request.getRevisedDateFrom(), request.getRevisedDateTo(),
-                request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
-        return response;
-    }
+
     
     public CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
         CriteriaDetailDropDownInfoResponseDTO response = new CriteriaDetailDropDownInfoResponseDTO();
@@ -1355,9 +1344,6 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
-                if(critRelRecord.getRiPgrpToCritPk() == 0) {
-                    critRelRecord = criteriaDAO.getRiPgrpToCritByquest(critRelRecord);
-                }
                 List<RiPgrpToCrit> existingCriteria = criteriaDAO.getRiPartGroupToCritList(critRelRecord.getPartGroup(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
                 if(!request.getPartGrpToCommCritList().get(i).isIsDeleting()
                         && ((request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )

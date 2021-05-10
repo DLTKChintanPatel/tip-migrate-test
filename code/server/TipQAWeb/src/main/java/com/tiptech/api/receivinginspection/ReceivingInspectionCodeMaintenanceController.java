@@ -106,22 +106,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
 
 
-    @RequestMapping(value = "/api/ri/commonCriteriaQuery", method = RequestMethod.PUT)
-    public @ResponseBody
-    RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(@RequestBody RiCommonCritQueryRequestDTO aRequest) {
-        RiCommonCritListResponseDTO response = null;
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getRiCommonCriteriaQueryResultByRequest(aRequest);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new RiCommonCritListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+
 
     @RequestMapping(value = "/api/ri/getRiSetup", method = RequestMethod.PUT)
     public RiSetupResponseDTO getRiSetup(@RequestBody BusinessUnitOnlyRequestDTO req) {
