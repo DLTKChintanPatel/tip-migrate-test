@@ -10367,3 +10367,7 @@ ALW_USER_TO_OVERRIDE_RSK_TYPE_CA = Allow user to override RSK Type CA Required S
 RSK_TYPE_RELATION =RSK Type Relation
 DUPLICATE_RSK_TYPE_REL_EXIST=A duplicate RSK Type Relation already exists. Please re-enter.
 ENTER_VALID_RSK_TYPE=Please enter valid RSK Type before continuing.
+PRIMARY_RSK_EMAIL_RECIPIENT=Primary RSK Email Recipient
+USE_FOR_RSK_ESCALATION=Use for RSK Escalation
+RSK_LOGIN_ID_RELATION=RSK Login ID Relation
+FIELD_ALSO_APPLIES_TO_RSK_TASK_PLANNING_ESCALATION=* \= Field also applies to RSK Task Planning Escalation
