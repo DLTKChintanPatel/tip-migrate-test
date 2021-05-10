@@ -23,7 +23,7 @@ public class CriteriaController {
     @Autowired
     private CriteriaService criteriaService;
 
-    @Autowired
+    /*@Autowired
     private PartGroupService partGroupService;
 
     @RequestMapping(value = "/api/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
@@ -84,9 +84,22 @@ public class CriteriaController {
         }
 
         return response;
+    }*/
+
+    @RequestMapping(value = "/api/createOrUpdateIPCommon", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateIPCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            //response = partGroupService.deletePartGroupToCommonCriteria( request );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
     }
-
-
 
 
 }

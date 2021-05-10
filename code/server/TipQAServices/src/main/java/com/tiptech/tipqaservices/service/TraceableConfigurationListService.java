@@ -4505,37 +4505,36 @@ public class TraceableConfigurationListService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         UpdateLotTransactionRecordRequestDTO updateLotReq = new UpdateLotTransactionRecordRequestDTO();
 
-        try {
             if (requestDTO.getBusinessUnit() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_BUSINESS_UNIT");
+                response.setMessage("Business Unit is required.");
                 return response;
             }
             if (requestDTO.getTransactionType() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_TRANSACTION_TYPE");
+                response.setMessage("Transaction type is required.");
                 return response;
             }
             if (requestDTO.getLowerLevelPartNumber() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_LOWER_LEVEL_PART_NUMBER");
+                response.setMessage("Lower level Part Number is required.");
                 return response;
             }
             if (requestDTO.getUpperLevelPartNumber() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_UPPER_LEVEL_PART_NUMBER");
+                response.setMessage("Upper level Part Number is required.");
                 return response;
             }
             if (requestDTO.getUpperLevelWorkOrder() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_UPPER_LEVEL_WORK_ORDER");
+                response.setMessage("Upper level Work Order is required.");
                 return response;
             }
             if (requestDTO.getLowerLevelIssuedQuantity() == null) {
-                response.setMessage("Enter valid Issued Quantity");
+                response.setMessage("Issued Quantity is required.");
                 return response;
             } else if (requestDTO.getLowerLevelIssuedQuantity() != null) {
                 //Set Issued Quantity Decimal places to 4
                 requestDTO.setLowerLevelIssuedQuantity(tCMAllocationStatusDAO.getToFixedOrIntegerValue(requestDTO.getLowerLevelIssuedQuantity()));
             }
             //Checking for allocation status in the db
-            TCMAllocationStatus allocationStatusObj = tCMAllocationStatusDAO.getAllocationStatus(requestDTO.getrStatus(), businessUnitList);
-            if (allocationStatusObj != null) {
+            TCMAllocationStatus allocationStatusObj = tCMAllocationStatusDAO.getAllocationStatus(requestDTO.getTransactionType(), businessUnitList);
+            if (allocationStatusObj == null) {
                 //Allocation status is a required. Its a fail-safe check to prevent database level exception
                 response.setMessage("Enter valid Allocation Status.");
                 return response;
@@ -4595,9 +4594,9 @@ public class TraceableConfigurationListService {
                 LowerLevelResponseDTO lowerLevelRecordToUpdate = null;
                 for(LowerLevelResponseDTO tcLowerLevel: lowerLevelConfigurations) {
                     if(tcLowerLevel.getLlPartNumber().equals(requestDTO.getLowerLevelPartNumber()) &&
-                        StringHelper.isNullorEmpty(tcLowerLevel.getLlSerialNumber()) || tcLowerLevel.getLlSerialNumber().equals(requestDTO.getLowerLevelSerialNumber()) &&
-                        tcLowerLevel.getStepOrder() == null || requestDTO.getLowerLevelStepOrder() != null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder()) &&
-                        tcLowerLevel.getLlRefDesignator() == null || requestDTO.getLowerLevelStepOrder() != null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder())) {
+                            (StringHelper.isNullorEmpty(tcLowerLevel.getLlSerialNumber()) || tcLowerLevel.getLlSerialNumber().equals(requestDTO.getLowerLevelSerialNumber())) &&
+                            (tcLowerLevel.getStepOrder() == null || requestDTO.getLowerLevelStepOrder() != null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder())) &&
+                            (tcLowerLevel.getLlRefDesignator() == null || requestDTO.getLowerLevelRefDesignator() != null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelRefDesignator()))) {
                         tcLowerLevel.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                         tcLowerLevel.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
                         tcLowerLevel.setContainer(tcmInventory.getContainer());
@@ -4693,26 +4692,27 @@ public class TraceableConfigurationListService {
                 shopFloorService.updateLotTransactionRecord(updateLotReq);
                 //----------------G_LOT_TRANSACTIONS update ends---------------//
 
-                //----------------G_HOST_TRANS update starts---------------//
-                OutboundRecordCreationNonTcmDTO gHostDto = new OutboundRecordCreationNonTcmDTO();
-                BeanUtils.copyProperties(gHostDto, gLotTransaction);
-                List<OutboundRecordCreationNonTcmDTO> transactionMaterialList = new ArrayList<>();
-                transactionMaterialList.add(gHostDto);
-                OutboundRecordCreationNonTcmReqDTO outboundCreateReq = new OutboundRecordCreationNonTcmReqDTO();
-                outboundCreateReq.setBusinessUnit(requestDTO.getBusinessUnit());
-                outboundCreateReq.setStepOrder(lowerLevelRecordToUpdate.getStepOrder());
-                outboundCreateReq.setTransactionMaterialList(transactionMaterialList);
-                outboundCreateReq.setTransactionQuantity(requestDTO.getLowerLevelIssuedQuantity());
-                outboundCreateReq.setTransactionType(allocationStatusObj.getTransactionType());
-                outboundCreateReq.setTransactionTypeId(allocationStatusObj.getHostTransactionTypeId());
-                shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
-                //----------------G_HOST_TRANS update ends---------------//
+                if(lowerLevelRecordToUpdate.getSuppressMatAllocToHost() == null || "F".equals(lowerLevelRecordToUpdate.getSuppressMatAllocToHost())) {
+                    //----------------G_HOST_TRANS update starts---------------//
+                    OutboundRecordCreationNonTcmDTO gHostDto = new OutboundRecordCreationNonTcmDTO();
+                    BeanUtils.copyProperties(gHostDto, gLotTransaction);
+                    List<OutboundRecordCreationNonTcmDTO> transactionMaterialList = new ArrayList<>();
+                    transactionMaterialList.add(gHostDto);
+                    OutboundRecordCreationNonTcmReqDTO outboundCreateReq = new OutboundRecordCreationNonTcmReqDTO();
+                    outboundCreateReq.setBusinessUnit(requestDTO.getBusinessUnit());
+                    outboundCreateReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+                    outboundCreateReq.setStepOrder(lowerLevelRecordToUpdate.getStepOrder());
+                    outboundCreateReq.setTransactionMaterialList(transactionMaterialList);
+                    outboundCreateReq.setTransactionQuantity(requestDTO.getLowerLevelIssuedQuantity());
+                    outboundCreateReq.setTransactionType(allocationStatusObj.getTransactionType());
+                    outboundCreateReq.setTransactionTypeId(allocationStatusObj.getHostTransactionTypeId());
+                    shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
+                    //----------------G_HOST_TRANS update ends---------------//
+                }
+
+                response.setMessage("Transaction has been completed.");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
-        } catch (Exception e) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage(e.getMessage());
-            return response;
-        }
         return response;
     }
 
