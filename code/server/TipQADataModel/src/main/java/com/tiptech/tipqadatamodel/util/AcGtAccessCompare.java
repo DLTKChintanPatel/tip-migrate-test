@@ -31,6 +31,10 @@ public class AcGtAccessCompare implements Comparator<AcGtAccess> {
             return temp;
         }
         temp = a.getStockRoom().compareTo(b.getStockRoom());
+        if(temp != 0) {
+            return temp;
+        }
+        temp = a.getAcGtsn().compareTo(b.getAcGtsn());
         return temp;
     }
 }
