@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 import java.util.Objects;
@@ -20,7 +21,7 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
     //private String businessUnit;
     //private String rStatus;     //I for Deletion, A - For Active
 
-    private String samplingQtyOrPercent;    //Optional for Deletes
+    private Long samplingQtyOrPercent;    //Optional for Deletes
     private String criteriaDescription;     //Optional
     private String referenceLocation;       //Optional
 
@@ -29,7 +30,7 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
     private String defectLocation;      //Needs validation if not null or empty
     private String accountabilityType;  //Needs validation if not null or empty
     private String samplingMethod;      //Needs validation and cannot be null
-    private String aqlLevel;        //Validate based on Sampling Method for not null or empty [Is a validation for correct value needed ???]
+    private BigDecimal aqlLevel;        //Validate based on Sampling Method for not null or empty [Is a validation for correct value needed ???]
     private String inspectionLevel; //Validate based on Sampling Method for not null or empty [Is a validation for correct value needed ???]
 
 
@@ -43,6 +44,7 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
     private String measurementReq = "F";    //Default is F due to attribute and should be "T" for Variable
     private String showMeasurementLimits = "F"; //Default is F and is applicable only when measurementReq is T
     private String preLoadQtyType = "1";        // 1 for One row/criteria, M for Min sample quantity & S for specific no of rows/piece
+    private int     specificRowsPerPiece;
     private String criteriaInstruction;
     private String requireAssetNumberEntry = "F"; //Default is "F"
     private int minimumNumberOfAssetsRequired = 0; //Default is 0
@@ -56,12 +58,12 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
      private String toleranceControl;
 
      private int minimumDecimalPrecision = 1;           //Can take a value between 1 and 6
-     private Double minimumCharacteristic;              //max="9999999.999999" min="-9999999.999999" Validate
-     private Double negativeToleranceCharacteristic;    //max="9999999.999999" min="-9999999.999999" Validate
-     private Double targetCharacteristic;               //max="9999999.999999" min="-9999999.999999" Validate
-     private Double bilateralToleranceCharacteristic;   //max="9999999.999999" min="-9999999.999999" Validate
-     private Double maximumCharacteristic;              //max="9999999.999999" min="-9999999.999999" Validate
-     private Double positiveToleranceCharacteristic;    //max="9999999.999999" min="-9999999.999999" Validate
+     private BigDecimal minimumCharacteristic;              //max="9999999.999999" min="-9999999.999999" Validate
+     private BigDecimal negativeToleranceCharacteristic;    //max="9999999.999999" min="-9999999.999999" Validate
+     private BigDecimal targetCharacteristic;               //max="9999999.999999" min="-9999999.999999" Validate
+     private BigDecimal bilateralToleranceCharacteristic;   //max="9999999.999999" min="-9999999.999999" Validate
+     private BigDecimal maximumCharacteristic;              //max="9999999.999999" min="-9999999.999999" Validate
+     private BigDecimal positiveToleranceCharacteristic;    //max="9999999.999999" min="-9999999.999999" Validate
 
     private String approvedBy;
     @JsonSerialize(using= JsonDateSerializer.class)
@@ -81,11 +83,11 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
         this.criteriaCode = criteriaCode;
     }
 
-    public String getSamplingQtyOrPercent() {
+    public Long getSamplingQtyOrPercent() {
         return samplingQtyOrPercent;
     }
 
-    public void setSamplingQtyOrPercent(String samplingQtyOrPercent) {
+    public void setSamplingQtyOrPercent(Long samplingQtyOrPercent) {
         this.samplingQtyOrPercent = samplingQtyOrPercent;
     }
 
@@ -145,11 +147,11 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
         this.samplingMethod = samplingMethod;
     }
 
-    public String getAqlLevel() {
+    public BigDecimal getAqlLevel() {
         return aqlLevel;
     }
 
-    public void setAqlLevel(String aqlLevel) {
+    public void setAqlLevel(BigDecimal aqlLevel) {
         this.aqlLevel = aqlLevel;
     }
 
@@ -289,51 +291,51 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 
-    public Double getMinimumCharacteristic() {
+    public BigDecimal getMinimumCharacteristic() {
         return minimumCharacteristic;
     }
 
-    public void setMinimumCharacteristic(Double minimumCharacteristic) {
+    public void setMinimumCharacteristic(BigDecimal minimumCharacteristic) {
         this.minimumCharacteristic = minimumCharacteristic;
     }
 
-    public Double getNegativeToleranceCharacteristic() {
+    public BigDecimal getNegativeToleranceCharacteristic() {
         return negativeToleranceCharacteristic;
     }
 
-    public void setNegativeToleranceCharacteristic(Double negativeToleranceCharacteristic) {
+    public void setNegativeToleranceCharacteristic(BigDecimal negativeToleranceCharacteristic) {
         this.negativeToleranceCharacteristic = negativeToleranceCharacteristic;
     }
 
-    public Double getTargetCharacteristic() {
+    public BigDecimal getTargetCharacteristic() {
         return targetCharacteristic;
     }
 
-    public void setTargetCharacteristic(Double targetCharacteristic) {
+    public void setTargetCharacteristic(BigDecimal targetCharacteristic) {
         this.targetCharacteristic = targetCharacteristic;
     }
 
-    public Double getBilateralToleranceCharacteristic() {
+    public BigDecimal getBilateralToleranceCharacteristic() {
         return bilateralToleranceCharacteristic;
     }
 
-    public void setBilateralToleranceCharacteristic(Double bilateralToleranceCharacteristic) {
+    public void setBilateralToleranceCharacteristic(BigDecimal bilateralToleranceCharacteristic) {
         this.bilateralToleranceCharacteristic = bilateralToleranceCharacteristic;
     }
 
-    public Double getMaximumCharacteristic() {
+    public BigDecimal getMaximumCharacteristic() {
         return maximumCharacteristic;
     }
 
-    public void setMaximumCharacteristic(Double maximumCharacteristic) {
+    public void setMaximumCharacteristic(BigDecimal maximumCharacteristic) {
         this.maximumCharacteristic = maximumCharacteristic;
     }
 
-    public Double getPositiveToleranceCharacteristic() {
+    public BigDecimal getPositiveToleranceCharacteristic() {
         return positiveToleranceCharacteristic;
     }
 
-    public void setPositiveToleranceCharacteristic(Double positiveToleranceCharacteristic) {
+    public void setPositiveToleranceCharacteristic(BigDecimal positiveToleranceCharacteristic) {
         this.positiveToleranceCharacteristic = positiveToleranceCharacteristic;
     }
 
@@ -375,6 +377,14 @@ public class CreateOrUpdateIPCommonDTO extends BaseRequestDTO {
 
     public void setReviewApprovalComments(String reviewApprovalComments) {
         this.reviewApprovalComments = reviewApprovalComments;
+    }
+
+    public int getSpecificRowsPerPiece() {
+        return specificRowsPerPiece;
+    }
+
+    public void setSpecificRowsPerPiece(int specificRowsPerPiece) {
+        this.specificRowsPerPiece = specificRowsPerPiece;
     }
 
     @Override
