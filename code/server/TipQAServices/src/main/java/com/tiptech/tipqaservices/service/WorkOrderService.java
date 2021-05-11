@@ -1,4 +1,4 @@
-// LINT_TAG 7A72037C3E8439266CB0FB98BD580CCF2052136F688104B55BA3A27D7B5A6D01
+// LINT_TAG F17CB8348673846647A07ED2BC6A54B15B82CA3F4D1F7A91635CDA76E477391D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
@@ -38,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -332,6 +334,9 @@ public class WorkOrderService {
 
     @Autowired
     private SpecInstructionService specInstructionService;
+
+    @Autowired
+    private CustomElementDAO customElementDao;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -2619,12 +2624,12 @@ public class WorkOrderService {
                                                                 GWorkOrders workOrder,
                                                                 GOperation origOperation,
                                                                 List<SnSpecInstructions> instructionsList,
-                                                                Map<Long,SnSpecInstructions> instructionRelList,
+                                                                Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
                                                                 List<String> businessUnitList,
                                                                 String routeCode,
                                                                 Long routeNumber,
                                                                 long stepOrder,
-                                                                long stepOrderSub) {
+                                                                long stepOrderSub) throws SQLException {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
@@ -2688,6 +2693,7 @@ public class WorkOrderService {
             cloneOnlyGenericInstructions = !cloneOnyInstructionsMatchedWithTargetPlan;
         }
         for(SnSpecInstructions instruction:instructions) {
+
             if (cloneOnlyGenericInstructions && manufacturingPlanService.isGenericSpecificInstruction(instruction)) {
                 continue;
             }
@@ -2701,9 +2707,30 @@ public class WorkOrderService {
             ZNextId zNextIdStepSN = workOrderDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
             SnSpecInstructions instCopy = new SnSpecInstructions();
             BeanUtils.copyProperties(instruction, instCopy);
-            if(instructionRelList != null) {
-                instructionRelList.put(zNextIdStepSN.getNextId(), instCopy);
+
+            List<ElementSpecificDataDTO> dataSegments = new ArrayList<>();
+
+            CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(
+                    instruction.getSnSpecInstructionsPk(),
+                    instruction.getSpecInstRev(),
+                    instruction.getBusinessUnit(),
+                    "SNS",
+                    "specificInstructions"));
+
+            for (CustomElementDTO element : allElements.getElements()) {
+                ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
+                spec.setElementId(element.getElementId());
+                spec.setIsRequired(element.getIsRequired());
+                if ("recordAsset".equals(element.getElementType())) {
+                    List<GUiAssetSpecData> assetSpecData = customElementDao.getGUiAssetSpecDataByCustomRecPkAndElementId(
+                            allElements.getCustomRecordDetail().getGUiCustomRecordsPk(),
+                            element.getElementId(),
+                            "specificInstructions");
+                    spec.setRecordAssetGroupsGrid(assetSpecData);
+                }
+                dataSegments.add(spec);
             }
+
             instruction.setOperationCode(step.getOperationCode());
             instruction.setSpecInstSn(zNextIdStepSN.getNextId());
             instruction.setSnSpecInstructionsPk(0);
@@ -2723,7 +2750,12 @@ public class WorkOrderService {
             instruction.setRouteCode(routeCode);
             instruction.setRouteNumber(routeNumber);
             instructionsList.add(instruction);
+
+            if (dataSegments.size() > 0) {
+                dataSegmentsOfPlanZeroInsts.put(instruction.getSpecInstSn(), dataSegments);
+            }
         }
+
     }
 
 
@@ -2746,10 +2778,9 @@ public class WorkOrderService {
 
                 specInstructionDataSegment.setHasDataSegment(true);
             }else {
-                Map<Long,SnSpecInstructions> instructionRelList = new HashMap<Long,SnSpecInstructions>();
                 GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(woOpStepResult, step);
-                cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, instructionRelList, businessUnits, operation.getRouteCode(), routeNumber,0,0);
+                cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber,0,0);
                 specInstructionDataSegment.setHasDataSegment(false);
             }
         }
@@ -2759,3 +2790,8 @@ public class WorkOrderService {
         return specInstructionDataSegment;
     }
 }
+
+//        1. common and plan 0 -> concat 0
+//        2. common and plan <> 0 -> nonzeor clone + concat 0
+//        3. not common and  plan 0 -> concat 0
+//        4. not common and  <> 0 -> nonzeor clone
