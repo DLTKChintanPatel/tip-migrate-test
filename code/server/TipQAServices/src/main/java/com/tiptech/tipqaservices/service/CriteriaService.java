@@ -2,10 +2,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CreateOrUpdateIPCommonDTO;
@@ -61,6 +58,15 @@ public class CriteriaService {
 
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private GClauseCodeDAO gClauseCodeDAO;
+
+    @Autowired
+    private GCommCodeDAO gCommCodeDAO;
+
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
 
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
@@ -399,139 +405,156 @@ public class CriteriaService {
         }
 
     }
-    private void processClauseToCommonRIRelations(RICriteriaRelationRequestDTO request) throws Exception {
+    private String processClauseToCommonRIRelations(RICriteriaRelationRequestDTO request) throws Exception {
+        StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
         Date now = dateUtils.getCurrentDBDate();
-        for (String criteriaCode : request.getCriteriaCodesList()) {
-            List<RiClauseToCrit> existingRiClauseToCritList =  criteriaDAO.getRiClauseToCritList(request.getClauseCode(),
-                    criteriaCode, request.getWarehouse(), buList);
-            /*** Deletion Handling Begins **/
-            if ("I".equals(request.getrStatus())) {
-                for(RiClauseToCrit clauseToCritRecToDelete : existingRiClauseToCritList) {
-                    criteriaDAO.deleteObject(clauseToCritRecToDelete);
-                    RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(buList, clauseToCritRecToDelete.getRiClauseToCritPk());
-                    if(clauseToCritExt != null) {
-                        criteriaDAO.deleteObject(clauseToCritExt);
-                    }
-                }
-                /*** Deletion Handling Ends **/
-                /*** Adding or Updating Handling Begins **/
-            } else if ("A".equals(request.getrStatus())) {
-                RiCommCrit commonCriteria = criteriaDAO.getRiCriteria(buList, criteriaCode);
-                if(commonCriteria == null) {
-                    throw new IllegalArgumentException("The common criteria code specified does not exist in the system. Problematic code :"+criteriaCode);
-                }
-                if(existingRiClauseToCritList == null || existingRiClauseToCritList.isEmpty()) {
-                    RiClauseToCrit relationRecord = new RiClauseToCrit();
-                    relationRecord.setBusinessUnit(request.getBusinessUnit());
-                    relationRecord.setClauseCode(request.getClauseCode().trim().toUpperCase());
-                    relationRecord.setCritCode(criteriaCode);
-                    relationRecord.setCritCodeOrder(request.getCritCodeOrder());
-                    relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
 
-                    criteriaDAO.saveOrUpdate(relationRecord);
-                    RiClauseToCritExt relationRecordExt = new RiClauseToCritExt();
-                    BeanUtils.copyProperties(relationRecord, relationRecordExt);
-                    relationRecordExt.setDateRevised(now);
-                    relationRecordExt.setRevisedBy("system");
-                    criteriaDAO.saveOrUpdate(relationRecordExt);
-                } else {
-                    for(RiClauseToCrit clauseToCritRecToUpdate : existingRiClauseToCritList) {
-                        clauseToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
-                        clauseToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
-                        criteriaDAO.saveOrUpdate(clauseToCritRecToUpdate);
-                        RiClauseToCritExt relationRecordExt = criteriaDAO.getRiClauseToCritExt(buList, clauseToCritRecToUpdate.getRiClauseToCritPk());
-                        if(relationRecordExt != null) {
-                            relationRecordExt.setDateRevised(now);
-                            relationRecordExt.setRevisedBy("system");
-                        } else {
-                            relationRecordExt = new RiClauseToCritExt();
-                            BeanUtils.copyProperties(clauseToCritRecToUpdate, relationRecordExt);
-                            relationRecordExt.setDateRevised(now);
-                            relationRecordExt.setRevisedBy("system");
-                            criteriaDAO.saveOrUpdate(relationRecordExt);
+        List<GClauseCode> clauseCodes = gClauseCodeDAO.getClauseCodes(buList, request.getClauseCode());
+        if(clauseCodes == null || clauseCodes.isEmpty()) {
+            messagesToTheCaller.append("The clause code specified does not exist in the system. Ignoring the erroneous code :" + request.getClauseCode());
+        } else {
+            for (String criteriaCode : request.getCriteriaCodesList()) {
+                List<RiClauseToCrit> existingRiClauseToCritList = criteriaDAO.getRiClauseToCritList(request.getClauseCode(),
+                        criteriaCode, request.getWarehouse(), buList);
+                /*** Deletion Handling Begins **/
+                if ("I".equals(request.getrStatus())) {
+                    for (RiClauseToCrit clauseToCritRecToDelete : existingRiClauseToCritList) {
+                        criteriaDAO.deleteObject(clauseToCritRecToDelete);
+                        RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(buList, clauseToCritRecToDelete.getRiClauseToCritPk());
+                        if (clauseToCritExt != null) {
+                            criteriaDAO.deleteObject(clauseToCritExt);
                         }
                     }
-                }
-                /*** Adding or Updating Handling Ends **/
-            } else {
-                throw new IllegalArgumentException("Invalid record status is being passed in the request");
-            }
-
-        }
-
-    }
-
-    private void processCommodityToCommonRIRelations(RICriteriaRelationRequestDTO request) throws Exception {
-
-        List<String> buList = new ArrayList<>();
-        buList.add(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentDBDate();
-        for (String criteriaCode : request.getCriteriaCodesList()) {
-            List<RiCommToCrit> existingRICommodityCodeToCritList =  criteriaDAO.getRiCommodityToCritList(request.getCommodityCode(),
-                    criteriaCode, request.getWarehouse(), buList);
-            /*** Deletion Handling Begins **/
-            if ("I".equals(request.getrStatus())) {
-                for(RiCommToCrit commodityCodeToCritRecToDelete : existingRICommodityCodeToCritList) {
-                    criteriaDAO.deleteObject(commodityCodeToCritRecToDelete);
-                    RiCommToCritExt commodityToCritExt = criteriaDAO.getRiCommToCritExt(buList, commodityCodeToCritRecToDelete.getRiCommToCritPk());
-                    if(commodityToCritExt != null) {
-                        criteriaDAO.deleteObject(commodityToCritExt);
+                    /*** Deletion Handling Ends **/
+                    /*** Adding or Updating Handling Begins **/
+                } else if ("A".equals(request.getrStatus())) {
+                    RiCommCrit commonCriteria = criteriaDAO.getRiCriteria(buList, criteriaCode);
+                    if (commonCriteria == null) {
+                        messagesToTheCaller.append("The common criteria code specified does not exist in the system. Ignoring the erroneous code :" + criteriaCode);
                     }
-                }
-                /*** Deletion Handling Ends **/
-                /*** Adding or Updating Handling Begins **/
-            } else if ("A".equals(request.getrStatus())) {
-                RiCommCrit commonCriteria = criteriaDAO.getRiCriteria(buList, criteriaCode);
-                if(commonCriteria == null) {
-                    throw new IllegalArgumentException("The common criteria code specified does not exist in the system. Problematic code :"+criteriaCode);
-                }
-                if(existingRICommodityCodeToCritList == null || existingRICommodityCodeToCritList.isEmpty()) {
-                    RiCommToCrit relationRecord = new RiCommToCrit();
-                    relationRecord.setBusinessUnit(request.getBusinessUnit());
-                    relationRecord.setCommRefNum(request.getCommodityCode().trim().toUpperCase());
-                    relationRecord.setCritCode(criteriaCode);
-                    relationRecord.setCritCodeOrder(request.getCritCodeOrder());
-                    relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
+                    if (existingRiClauseToCritList == null || existingRiClauseToCritList.isEmpty()) {
+                        RiClauseToCrit relationRecord = new RiClauseToCrit();
+                        relationRecord.setBusinessUnit(request.getBusinessUnit());
+                        relationRecord.setClauseCode(request.getClauseCode().trim().toUpperCase());
+                        relationRecord.setCritCode(criteriaCode);
+                        relationRecord.setCritCodeOrder(request.getCritCodeOrder());
+                        relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
 
-                    criteriaDAO.saveOrUpdate(relationRecord);
-                    RiCommToCritExt relationRecordExt = new RiCommToCritExt();
-                    BeanUtils.copyProperties(relationRecord, relationRecordExt);
-                    relationRecordExt.setDateRevised(now);
-                    relationRecordExt.setRevisedBy("system");
-                    criteriaDAO.saveOrUpdate(relationRecordExt);
-                } else {
-                    for(RiCommToCrit commodityToCritRecToUpdate : existingRICommodityCodeToCritList) {
-                        commodityToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
-                        commodityToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
-                        criteriaDAO.saveOrUpdate(commodityToCritRecToUpdate);
-                        RiCommToCritExt relationRecordExt = criteriaDAO.getRiCommToCritExt(buList, commodityToCritRecToUpdate.getRiCommToCritPk());
-                        if(relationRecordExt != null) {
-                            relationRecordExt.setDateRevised(now);
-                            relationRecordExt.setRevisedBy("system");
-                        } else {
-                            relationRecordExt = new RiCommToCritExt();
-                            BeanUtils.copyProperties(commodityToCritRecToUpdate, relationRecordExt);
-                            relationRecordExt.setDateRevised(now);
-                            relationRecordExt.setRevisedBy("system");
-                            criteriaDAO.saveOrUpdate(relationRecordExt);
+                        criteriaDAO.saveOrUpdate(relationRecord);
+                        RiClauseToCritExt relationRecordExt = new RiClauseToCritExt();
+                        BeanUtils.copyProperties(relationRecord, relationRecordExt);
+                        relationRecordExt.setDateRevised(now);
+                        relationRecordExt.setRevisedBy("system");
+                        criteriaDAO.saveOrUpdate(relationRecordExt);
+                    } else {
+                        for (RiClauseToCrit clauseToCritRecToUpdate : existingRiClauseToCritList) {
+                            clauseToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
+                            clauseToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
+                            criteriaDAO.saveOrUpdate(clauseToCritRecToUpdate);
+                            RiClauseToCritExt relationRecordExt = criteriaDAO.getRiClauseToCritExt(buList, clauseToCritRecToUpdate.getRiClauseToCritPk());
+                            if (relationRecordExt != null) {
+                                relationRecordExt.setDateRevised(now);
+                                relationRecordExt.setRevisedBy("system");
+                            } else {
+                                relationRecordExt = new RiClauseToCritExt();
+                                BeanUtils.copyProperties(clauseToCritRecToUpdate, relationRecordExt);
+                                relationRecordExt.setDateRevised(now);
+                                relationRecordExt.setRevisedBy("system");
+                                criteriaDAO.saveOrUpdate(relationRecordExt);
+                            }
                         }
                     }
+                    /*** Adding or Updating Handling Ends **/
+                } else {
+                    throw new IllegalArgumentException("Invalid record status is being passed in the request");
                 }
-                /*** Adding or Updating Handling Ends **/
-            } else {
-                throw new IllegalArgumentException("Invalid record status is being passed in the request");
             }
-
         }
+        return messagesToTheCaller.toString();
     }
 
-    private void processPartGroupToCommonRIRelations(RICriteriaRelationRequestDTO request) throws Exception {
-
+    private String processCommodityToCommonRIRelations(RICriteriaRelationRequestDTO request) throws Exception {
+        StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
         Date now = dateUtils.getCurrentDBDate();
+        List<GCommCode> commodityCodes = gCommCodeDAO.getCommodityCodes(request.getCommodityCode(), buList);
+        if(commodityCodes == null || commodityCodes.isEmpty()) {
+            messagesToTheCaller.append("The commodity code specified does not exist in the system. Ignoring the erroneous code :" + request.getCommodityCode());
+        } else {
+            for (String criteriaCode : request.getCriteriaCodesList()) {
+                List<RiCommToCrit> existingRICommodityCodeToCritList = criteriaDAO.getRiCommodityToCritList(request.getCommodityCode(),
+                        criteriaCode, request.getWarehouse(), buList);
+                /*** Deletion Handling Begins **/
+                if ("I".equals(request.getrStatus())) {
+                    for (RiCommToCrit commodityCodeToCritRecToDelete : existingRICommodityCodeToCritList) {
+                        criteriaDAO.deleteObject(commodityCodeToCritRecToDelete);
+                        RiCommToCritExt commodityToCritExt = criteriaDAO.getRiCommToCritExt(buList, commodityCodeToCritRecToDelete.getRiCommToCritPk());
+                        if (commodityToCritExt != null) {
+                            criteriaDAO.deleteObject(commodityToCritExt);
+                        }
+                    }
+                    /*** Deletion Handling Ends **/
+                    /*** Adding or Updating Handling Begins **/
+                } else if ("A".equals(request.getrStatus())) {
+                    RiCommCrit commonCriteria = criteriaDAO.getRiCriteria(buList, criteriaCode);
+                    if (commonCriteria == null) {
+                        //throw new IllegalArgumentException("The common criteria code specified does not exist in the system. Problematic code :"+criteriaCode);
+                        messagesToTheCaller.append("The common criteria code specified does not exist in the system. Ignoring the erroneous code :" + criteriaCode);
+                    }
+                    if (existingRICommodityCodeToCritList == null || existingRICommodityCodeToCritList.isEmpty()) {
+                        RiCommToCrit relationRecord = new RiCommToCrit();
+                        relationRecord.setBusinessUnit(request.getBusinessUnit());
+                        relationRecord.setCommRefNum(request.getCommodityCode().trim().toUpperCase());
+                        relationRecord.setCritCode(criteriaCode);
+                        relationRecord.setCritCodeOrder(request.getCritCodeOrder());
+                        relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
+
+                        criteriaDAO.saveOrUpdate(relationRecord);
+                        RiCommToCritExt relationRecordExt = new RiCommToCritExt();
+                        BeanUtils.copyProperties(relationRecord, relationRecordExt);
+                        relationRecordExt.setDateRevised(now);
+                        relationRecordExt.setRevisedBy("system");
+                        criteriaDAO.saveOrUpdate(relationRecordExt);
+                    } else {
+                        for (RiCommToCrit commodityToCritRecToUpdate : existingRICommodityCodeToCritList) {
+                            commodityToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
+                            commodityToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
+                            criteriaDAO.saveOrUpdate(commodityToCritRecToUpdate);
+                            RiCommToCritExt relationRecordExt = criteriaDAO.getRiCommToCritExt(buList, commodityToCritRecToUpdate.getRiCommToCritPk());
+                            if (relationRecordExt != null) {
+                                relationRecordExt.setDateRevised(now);
+                                relationRecordExt.setRevisedBy("system");
+                            } else {
+                                relationRecordExt = new RiCommToCritExt();
+                                BeanUtils.copyProperties(commodityToCritRecToUpdate, relationRecordExt);
+                                relationRecordExt.setDateRevised(now);
+                                relationRecordExt.setRevisedBy("system");
+                                criteriaDAO.saveOrUpdate(relationRecordExt);
+                            }
+                        }
+                    }
+                    /*** Adding or Updating Handling Ends **/
+                } else {
+                    throw new IllegalArgumentException("Invalid record status is being passed in the request");
+                }
+
+            }
+        }
+        return messagesToTheCaller.toString();
+    }
+
+    private String processPartGroupToCommonRIRelations(RICriteriaRelationRequestDTO request) throws Exception {
+        StringBuilder messagesToTheCaller = new StringBuilder();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        Date now = dateUtils.getCurrentDBDate();
+        GPartGroup partGroupObj = gPartGroupDAO.getPartGroup(request.getPartGroup(), buList);
+        if(partGroupObj == null) {
+            messagesToTheCaller.append("The part group specified does not exist in the system. Ignoring the erroneous part group :" + request.getPartGroup());
+        } else {
         for (String criteriaCode : request.getCriteriaCodesList()) {
             List<RiPgrpToCrit> existingRIPartGroupToCritList =  criteriaDAO.getRiPartGroupToCritList(request.getPartGroup(),
                     criteriaCode, request.getWarehouse(), buList);
@@ -549,7 +572,7 @@ public class CriteriaService {
             } else if ("A".equals(request.getrStatus())) {
                 RiCommCrit commonCriteria = criteriaDAO.getRiCriteria(buList, criteriaCode);
                 if(commonCriteria == null) {
-                    throw new IllegalArgumentException("The common criteria code specified does not exist in the system. Problematic code :"+criteriaCode);
+                    messagesToTheCaller.append("The common criteria code specified does not exist in the system. Ignoring the erroneous code :"+criteriaCode);
                 }
                 if(existingRIPartGroupToCritList == null || existingRIPartGroupToCritList.isEmpty()) {
                     RiPgrpToCrit relationRecord = new RiPgrpToCrit();
@@ -589,26 +612,26 @@ public class CriteriaService {
             }
 
         }
+        return messagesToTheCaller.toString();
     }
 
     public BaseDTO updateRICriteriaRelation(RICriteriaRelationRequestDTO request) throws Exception {
         BaseDTO response = null;
 
-        //request.setCriteriaCode(request.getCriteriaCode().trim().toUpperCase());
         validateRICriteriaRelationRequestInput(request);
-
+        StringBuilder processingMessagesToNotify = new StringBuilder();
         if(!StringHelper.isNullorEmpty(request.getClauseCode())) {
-            processClauseToCommonRIRelations(request);
+            processingMessagesToNotify.append(processClauseToCommonRIRelations(request));
         }
         if(!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-            processCommodityToCommonRIRelations(request);
+            processingMessagesToNotify.append(processCommodityToCommonRIRelations(request));
         }
         if(!StringHelper.isNullorEmpty(request.getPartGroup())) {
-            processPartGroupToCommonRIRelations(request);
+            processingMessagesToNotify.append(processPartGroupToCommonRIRelations(request));
         }
         response = new BaseDTO();
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        response.setMessage("RI Criteria Relation Update Request Successful");
+        response.setMessage("Finished processing the RI criteria relation update request.");
         return response;
     }
 }
