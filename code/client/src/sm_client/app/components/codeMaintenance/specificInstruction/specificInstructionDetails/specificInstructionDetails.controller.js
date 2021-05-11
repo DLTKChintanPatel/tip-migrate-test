@@ -1,4 +1,4 @@
-// LINT_TAG 7C55126F363E96443DB255DD2BF626D71E808633CBA054D2B30766A95B662CE4
+// LINT_TAG 50ECD97FA8268C9BF3DFD2C3DC295F9D908708CA6CB6C40F96FAA4402772495F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1032,6 +1032,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     loadElements () {
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
+        this.customDataCaptureView = [];
         let params = {
             "moduleFk":   this.specificInstructionRecord.snSpecInstructionsPk,
             "moduleRev":  this.specificInstructionRecord.specInstRev,
@@ -2217,17 +2218,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let toBeDeletedElem = this.customDataCaptureView.find(elem => elem.elementId === element.elementId);
-                    if (toBeDeletedElem) {
-                        this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(toBeDeletedElem), 1);
-                        let htmlElem = document.getElementById(toBeDeletedElem.id);
+                    let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
+                    toBeDeletedElems.forEach(elem => {
+                        this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
+                        let htmlElem = document.getElementById(elem.id);
                         htmlElem = angular.element(htmlElem);
                         htmlElem.remove();
-                    }
-                    let tempTimeLapseEvent = this.originalTimeLapseEvents.find(x => x.elementId === element.elementId);
-                    if ( tempTimeLapseEvent ) {
+                    });
+                    let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
+                    tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
                         this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
-                    }
+                    });
                     this.domain.dataModified();
                 }
             });
