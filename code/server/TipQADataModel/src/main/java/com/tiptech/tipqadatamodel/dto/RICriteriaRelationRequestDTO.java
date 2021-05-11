@@ -1,3 +1,4 @@
+// LINT_TAG F93BAE84AA00F4EBDF357D448EBE231E1F3342D3A2EBD289C4285BF5A5502D24
 package com.tiptech.tipqadatamodel.dto;
 
 public class RICriteriaRelationRequestDTO extends BaseRequestDTO {

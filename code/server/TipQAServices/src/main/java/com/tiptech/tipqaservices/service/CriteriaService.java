@@ -1,4 +1,4 @@
-// LINT_TAG 2B3F736A64A4D1DA6D8AF11CC09C2DFE05AA080B1F25EF49BB54C2E4FC2D6AB2
+// LINT_TAG BCF722B6A46A9082455DBE557DD7DD642C66C99C39B7AC5145F1E971AE93C13A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -10,7 +10,14 @@ import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CreateOrUpdateIPCommonDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RICriteriaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -20,17 +27,15 @@ import com.tiptech.tipqaservices.dto.CommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.util.CalculationHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import static java.util.Objects.isNull;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 @Service(value = "CriteriaService")
 @Scope("singleton")
