@@ -1,4 +1,4 @@
-// LINT_TAG F17CB8348673846647A07ED2BC6A54B15B82CA3F4D1F7A91635CDA76E477391D
+// LINT_TAG F0CEFD6E849140BAB2CEC0B1D94F43C7460123295C6611B66AE63F36E6344F46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,7 +82,6 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
-import com.tiptech.tipqadatamodel.dto.SpecInstructionDataSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
@@ -2244,63 +2243,55 @@ public class WorkOrderService {
         long stepOrder = 0;
         long stepOrderSub = 0;
         boolean isOperationCodeUpdated = false;
+        boolean isNewStep = true;
 
-        if(existingWoOperationStepsList != null && !existingWoOperationStepsList.isEmpty()){
+        if(existingWoOperationStepsList != null && !existingWoOperationStepsList.isEmpty()) {
             // finding any changed step order, step order sub or operation code
-            for(WoOpStepResultTextDTO initWoOpStep : existingWoOperationStepsList){
-                if(initWoOpStep.getGWorkOrderOperStepsPk() == woOpStepResult.getGWorkOrderOperStepsPk()){
-                    if((initWoOpStep.getStepOrder() != woOpStepResult.getStepOrder() || initWoOpStep.getStepOrderSub() != woOpStepResult.getStepOrderSub())){
+            for (WoOpStepResultTextDTO initWoOpStep : existingWoOperationStepsList) {
+                if (initWoOpStep.getGWorkOrderOperStepsPk() == woOpStepResult.getGWorkOrderOperStepsPk()) {
+                    isNewStep = false;
+                    if ((initWoOpStep.getStepOrder() != woOpStepResult.getStepOrder() || initWoOpStep.getStepOrderSub() != woOpStepResult.getStepOrderSub())) {
                         stepOrder = initWoOpStep.getStepOrder();
                         stepOrderSub = initWoOpStep.getStepOrderSub();
                     }
 
-                    if(initWoOpStep.getOperationCode() != null && !initWoOpStep.getOperationCode().equals(woOpStepResult.getOperationCode())){
+                    if (initWoOpStep.getOperationCode() != null && !initWoOpStep.getOperationCode().equals(woOpStepResult.getOperationCode())) {
                         isOperationCodeUpdated = true;
                     }
 
                     break;
                 }
             }
+        }
 
-            boolean hasDataSegment = false;
+        GOperation operation;
+        if(woOpStepResult.getGOperationHistPk() == null || woOpStepResult.getGOperationHistPk() == 0) {
+            operation = operationDAO.getOperationCodeForStep(woOpStepResult.getOperationCode(), businessUnits, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), woOpStepResult.getOpcodeRevision());
+        } else {
+            operation = operationDAO.getOperationByHist(woOpStepResult.getGOperationHistPk());
+        }
+
+        //updating operation code from setps or adding new steps
+        if (isNewStep || isOperationCodeUpdated){
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
-            GOperation operation;
-            if(woOpStepResult.getGOperationHistPk() == null || woOpStepResult.getGOperationHistPk() == 0) {
-                operation = operationDAO.getOperationCodeForStep(woOpStepResult.getOperationCode(), businessUnits, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), woOpStepResult.getOpcodeRevision());
-            } else {
-                operation = operationDAO.getOperationByHist(woOpStepResult.getGOperationHistPk());
+            instructionList = getSpecificInstructionsByOperationForCopy(workOrderNew, woOpStepResult, operation, businessUnits, routeNumber, dataSegmentsOfPlanZeroInsts, 0L, 0L);
+
+            if(instructionList != null && !instructionList.isEmpty()){
+                operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
+                manufacturingPlanService.updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, request.getBusinessUnit());
             }
-
-            // finding the existing specific instruction for cloning those to new changes
-            if(isOperationCodeUpdated){
-                SpecInstructionDataSegmentDTO specInstructionDataSegment = getSpecificInstructionsByOperationForCopy(workOrderNew, woOpStepResult, operation, businessUnits, routeNumber, dataSegmentsOfPlanZeroInsts);
-
-                // updating new instructions with work order data
-                Date now = dateUtils.getCurrentDBDate();
-                for (SnSpecInstructions instruction : specInstructionDataSegment.getSpecInstructionList()) {
-                    SnSpecInstructions copiedSnSpecInstruction = manufacturingPlanService.getCopiedSnSpecInstruction(instruction, workOrderNew, "NEW", now, null);
-                    instructionList.add(copiedSnSpecInstruction);
-                }
-
-                hasDataSegment = specInstructionDataSegment.isHasDataSegment();
-            } else if(stepOrder != 0 && stepOrderSub != 0){
-                WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), stepOrder, stepOrderSub, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
-                if(woOpStepResult.getGOperationHistPk() != null && woOpStepResult.getGOperationHistPk() != 0) {
-                    instructionRequest.setGOperationHistPk(woOpStepResult.getGOperationHistPk());
-                }
-                WorkInstructionListResponseDTO responseDTO = shopFloorService.getWorkInstructionList(instructionRequest);
-                if (responseDTO != null) {
-                    instructionList = responseDTO.getSpecInstructionList();
-                }
+        } else if(stepOrder != 0 && stepOrderSub != 0){
+            WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), stepOrder, stepOrderSub, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
+            if(woOpStepResult.getGOperationHistPk() != null && woOpStepResult.getGOperationHistPk() != 0) {
+                instructionRequest.setGOperationHistPk(woOpStepResult.getGOperationHistPk());
+            }
+            WorkInstructionListResponseDTO responseDTO = shopFloorService.getWorkInstructionList(instructionRequest);
+            if (responseDTO != null) {
+                instructionList = responseDTO.getSpecInstructionList();
             }
 
             if(instructionList != null && !instructionList.isEmpty()){
-                if(hasDataSegment){
-                    operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
-                    manufacturingPlanService.updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, request.getBusinessUnit());
-                }else {
-                    saveSpecificInstructionsWithDataSegment(workOrderNew, woOpStepResult, instructionList, operation.getRouteCode(), routeNumber);
-                }
+                saveSpecificInstructionsWithDataSegment(workOrderNew, woOpStepResult, instructionList, operation.getRouteCode(), routeNumber);
             }
         }
     }
@@ -2759,39 +2750,55 @@ public class WorkOrderService {
     }
 
 
-    public SpecInstructionDataSegmentDTO getSpecificInstructionsByOperationForCopy(
+    public List<SnSpecInstructions> getSpecificInstructionsByOperationForCopy(
             GWorkOrders workOrder,
             WoOpStepResultTextDTO woOpStepResult,
             GOperation operation,
             List<String> businessUnits,
             Long routeNumber,
-            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts) throws SQLException, IOException {
+            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
+            Long stepOrder,
+            Long subStepOrder) throws SQLException, IOException {
         List <SnSpecInstructions> instructions = new ArrayList<>();
-        SpecInstructionDataSegmentDTO specInstructionDataSegment = new SpecInstructionDataSegmentDTO();
         boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
 
         if(operation != null){
-            if(operation.getPlanNumber() == 0 && (!"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
+            GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
+            BeanUtils.copyProperties(woOpStepResult, step);
+            cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber,stepOrder,subStepOrder);
+
+            if((operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
                         workOrder.getPartRevision(), operation.getPlanNumber(), operation.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
                         instructions, dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber);
 
-                specInstructionDataSegment.setHasDataSegment(true);
-            }else {
-                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
-                BeanUtils.copyProperties(woOpStepResult, step);
-                cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber,0,0);
-                specInstructionDataSegment.setHasDataSegment(false);
             }
         }
 
-        specInstructionDataSegment.setSpecInstructionList(instructions);
+        List <SnSpecInstructions> instructionsList = new ArrayList<>();
+        Date now = dateUtils.getCurrentDBDate();
+        for(SnSpecInstructions instruction : instructions){
+            instructionsList.add(updateSpecificInstructionWithWoData(instruction, workOrder, "NEW", operation.getRouteCode(), routeNumber, now));
+        }
 
-        return specInstructionDataSegment;
+        return instructionsList;
+    }
+
+
+    private SnSpecInstructions updateSpecificInstructionWithWoData(SnSpecInstructions instruction, GWorkOrders workOrder, String planApprovalStatus, String routeCode, Long routeNumber, Date now){
+        instruction.setSnSpecInstructionsPk(0);
+        instruction.setSpecInstRev(1);
+        instruction.setRecordChanged("F");
+        instruction.setWorkOrder(workOrder.getWorkOrder());
+        instruction.setChangeEventNum(workOrder.getChangeEventNum());
+        instruction.setPartNumber(workOrder.getPartNumber());
+        instruction.setPartRevision(workOrder.getPartRevision());
+        instruction.setPlanApprovalStatus(planApprovalStatus);
+        instruction.setRouteCode(routeCode);
+        instruction.setRouteNumber(routeNumber);
+        instruction.setWhoModified(userInfo.getLoginId());
+        instruction.setDateModified(now);
+
+        return instruction;
     }
 }
-
-//        1. common and plan 0 -> concat 0
-//        2. common and plan <> 0 -> nonzeor clone + concat 0
-//        3. not common and  plan 0 -> concat 0
-//        4. not common and  <> 0 -> nonzeor clone
