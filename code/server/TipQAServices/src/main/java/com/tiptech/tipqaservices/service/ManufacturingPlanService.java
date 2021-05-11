@@ -1,4 +1,4 @@
-// LINT_TAG 7225EC1F05660A293567F48B63E438EA980ACAAF0A15748E241F8C0753B5D02
+// LINT_TAG 7B636ED4F56C079E71F532D4ED89B3206BCA2CCCF69744C63C4F9DBF2DC61F34
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4194,10 +4194,13 @@ public class ManufacturingPlanService {
                 }
             }
 
-            GOperation operation = operationDAO.getOperation(newStep.getOperationCode(),
-                    newStep.getPlanNumber(),
-                    newStep.getPlanRevision(),
-                    businessUnitList);
+            GOperation operation;
+
+            if (newStep.getGOperationHistPk() == null || newStep.getGOperationHistPk() == 0) {
+                operation = operationDAO.getOperation(newStep.getOperationCode(), newStep.getPlanNumber(), newStep.getPlanRevision(), businessUnitList);
+            } else {
+                operation = operationDAO.getOperationByHist(newStep.getGOperationHistPk());
+            }
 
             if(operation == null) {
                 // if not found then it is a common operation

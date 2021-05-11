@@ -1,4 +1,4 @@
-// LINT_TAG F0CEFD6E849140BAB2CEC0B1D94F43C7460123295C6611B66AE63F36E6344F46
+// LINT_TAG 12C8242A9A51D336599270A77C02C62BE02622CC7707D3C4B84615904B9AC46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2293,6 +2293,18 @@ public class WorkOrderService {
             if(instructionList != null && !instructionList.isEmpty()){
                 saveSpecificInstructionsWithDataSegment(workOrderNew, woOpStepResult, instructionList, operation.getRouteCode(), routeNumber);
             }
+        } else if ("I".equals(woOpStepResult.getRStatus())) {
+            WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
+            if(woOpStepResult.getGOperationHistPk() != null && woOpStepResult.getGOperationHistPk() != 0) {
+                instructionRequest.setGOperationHistPk(woOpStepResult.getGOperationHistPk());
+            }
+            WorkInstructionListResponseDTO responseDTO = shopFloorService.getWorkInstructionList(instructionRequest);
+            if (!isNull(responseDTO.getSpecInstructionList())) {
+                for (SnSpecInstructions inst : responseDTO.getSpecInstructionList()) {
+                    inst.setRStatus("I");
+                }
+                snSpecInstDAO.saveOrUpdateObjects(responseDTO.getSpecInstructionList());
+            }
         }
     }
 
@@ -2769,7 +2781,7 @@ public class WorkOrderService {
 
             if((operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
-                        workOrder.getPartRevision(), operation.getPlanNumber(), operation.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
+                        workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
                         instructions, dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber);
 
             }
