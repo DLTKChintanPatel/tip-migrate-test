@@ -68,6 +68,9 @@ public class CriteriaService {
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
 
+    @Autowired
+    private WarehouseDAO warehouseDAO;
+
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -396,6 +399,12 @@ public class CriteriaService {
         if(!StringHelper.isNullorEmpty(request.getPartGroup()) && request.getPartGroup().trim().length() > 20) {
             throw new Exception("Part Group must be less than or equal to 20 characters.");
         }
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(request.getWarehouse()) && warehouseDAO.warehouseExists(request.getWarehouse().trim(), buList)) {
+            throw new Exception("Warehouse value must be less than or equal to 8 characters.");
+        }
+
         if(!StringHelper.isNullorEmpty(request.getWarehouse()) && request.getWarehouse().trim().length() > 8) {
             throw new Exception("Warehouse value must be less than or equal to 8 characters.");
         }
