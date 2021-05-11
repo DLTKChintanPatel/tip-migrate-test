@@ -1014,7 +1014,7 @@ public class GtTypeDOA extends BaseDAO {
         query.executeUpdate();
         return true;
     }
-    
+
     public Boolean saveOrUpdateAcGtAccessOnly(Session session, AcGtAccess acGtAccess, String login) {
         ZNextId zNextId = null;
         if(acGtAccess.getAcGtsn() == null || acGtAccess.getAcGtsn() == 0) {

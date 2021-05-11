@@ -1438,7 +1438,14 @@ public class AccessControlService {
                         PropertyHelper.copyProperties(source, newRec, exclude);
                         newRec.setSecurityGroup(req.getTargetGroup());
                         newRec.setBusinessUnit(req.getTargetBusUnit());
-                        session.save(newRec);
+                        // need acgtsn if GT
+                        if("GT".equals(newRec.getModuleType())) {
+                            List<AcGtAccess> gtAccList = accessControlDAO.getAcGtAccessList(newRec.getSecurityGroup(), newRec.getBusinessUnit());
+                            if(gtAccList != null && gtAccList.size() > 0){
+                                newRec.setAcGtsn(gtAccList.get(0).getAcGtsn());
+                            }
+                        }
+                        session.saveOrUpdate(newRec);
                         sidx++;
                     } else if (relate == 0) {
                         target.setAccessType(source.getAccessType());

@@ -1,4 +1,4 @@
-// LINT_TAG C38A280D69565BAF09D033B1CEF770EE7453ECF47BAFE805694BED1B681D75BE
+// LINT_TAG 16712EA53FE3B614FA1D7711354C217040437512394AF8607BFB532DC002DBC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4152,6 +4152,7 @@ public class ShopFloorService {
        WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
         SFEInstructionDataRequestDTO instructionReq = new SFEInstructionDataRequestDTO();
         BeanUtils.copyProperties(req, instructionReq);
+        instructionReq.setSubStepOrder(req.getStepOrderSub());
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
        if(instructionList.isEmpty() || req.isManageByRoute()){
@@ -6164,6 +6165,8 @@ public class ShopFloorService {
                     handleTimeLapseEventTypeForDataSegmentExport(segmentRecord, stepSn);
                 } else if("spcDataEntry".equals(segmentRecord.getElementType())) {
                     handleSpcDataEntryTypeForDataSegmentExport(segmentRecord);
+                } else if ("textarea".equals(segmentRecord.getElementType()) || "attachmentbarWithTextarea".equals(segmentRecord.getElementType())) {
+                    handleTextAreaTypeForDataSegmentExport(segmentRecord);
                 }
             }
         }
@@ -6297,6 +6300,16 @@ public class ShopFloorService {
 
 
         return resultList;
+    }
+
+    private void handleTextAreaTypeForDataSegmentExport(DataSegmentExportDTO segmentRecord) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setMtsn(segmentRecord.getTextMtsn());
+        memoReq.setModuleType("SN");
+        memoReq.setrStatus("A");
+        memoReq.setBusinessUnit(segmentRecord.getBusinessUnit());
+        MemoResponseDTO memoRes = memoService.getMemoText(memoReq, segmentRecord.getBusinessUnit());
+        segmentRecord.setTextVal(memoRes.getMemoHtml());
     }
 }
 
