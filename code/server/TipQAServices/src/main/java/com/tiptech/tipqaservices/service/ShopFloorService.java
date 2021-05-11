@@ -1,4 +1,4 @@
-// LINT_TAG C38A280D69565BAF09D033B1CEF770EE7453ECF47BAFE805694BED1B681D75BE
+// LINT_TAG F1D24E418043C0B2D66DA2E8D112B5307DA1846C1DDFEBA18144D40B6F80E14A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4152,6 +4152,7 @@ public class ShopFloorService {
        WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
         SFEInstructionDataRequestDTO instructionReq = new SFEInstructionDataRequestDTO();
         BeanUtils.copyProperties(req, instructionReq);
+        instructionReq.setSubStepOrder(req.getStepOrderSub());
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
        if(instructionList.isEmpty() || req.isManageByRoute()){

@@ -1,4 +1,4 @@
-// LINT_TAG 75FABC10A71097D328C7BD5F6F0EAFDA3DCC0D49AA31EF27B08733DB6856D17E
+// LINT_TAG E30818DC449FD6F886D8619AFF1C6C6768F5D39B17DEBE8DE380D420875C240B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -416,7 +416,6 @@ public class GSerialAssignDAO extends BaseDAO {
 
     public List<String> checkForDuplicateSerials(Session session, List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        int ssize = serialNums.size();
         boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
         List<String> serialsWithQuote = new ArrayList<>();
         for (String serial : serialNums) {
@@ -964,7 +963,7 @@ public class GSerialAssignDAO extends BaseDAO {
         if(!isNullorEmpty(phantom) && "T".equals(phantom)){
             itemTypes.add("P");
         }
-        sql.append("SELECT \n");
+        sql.append("SELECT DISTINCT \n");
         getSnTransHistFields(sql);
         sql.append(",\n");
         sql.append( "         G_WORK_ORDERS.PROJECT,\n" +
