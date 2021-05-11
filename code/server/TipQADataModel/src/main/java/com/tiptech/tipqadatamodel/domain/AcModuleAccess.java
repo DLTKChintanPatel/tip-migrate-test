@@ -1,4 +1,4 @@
-// LINT_TAG 14D59F85EFBA24288D230D5F267C74EDF94DA61076972AA4F1050A32513EC8A2
+// LINT_TAG E7A756A8B6E5A9033096AA861834BC07F098615C7BE30F5AF1E7FC4358B61765
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -20,6 +20,10 @@ public class AcModuleAccess  extends DomainBase {
      private long acGtsn;
      private long menuId;
      private String businessUnit;
+
+     //nonDB
+     private String stockRoom;
+     private String gtype;
 
     public AcModuleAccess() {
     }
@@ -134,7 +138,21 @@ public class AcModuleAccess  extends DomainBase {
         return true;
     }
 
+    public String getStockRoom() {
+        return stockRoom;
+    }
 
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
 }
 
 
