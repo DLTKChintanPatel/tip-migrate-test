@@ -1,4 +1,4 @@
-// LINT_TAG 4A99510553AFAAA30A935AA55C1EA2437BE167FF7F930B18059A3172DB7617C2
+// LINT_TAG D0ED7FDF984EEEDD74B53D89BE9288B8B867E2C035098661255514E86AC55C2E
 /*
  */
 package com.tiptech.tipqadatamodel.util;
@@ -31,10 +31,6 @@ public class AcGtAccessCompare implements Comparator<AcGtAccess> {
             return temp;
         }
         temp = a.getStockRoom().compareTo(b.getStockRoom());
-        if(temp != 0) {
-            return temp;
-        }
-        temp = a.getAcGtsn().compareTo(b.getAcGtsn());
         return temp;
     }
 }
