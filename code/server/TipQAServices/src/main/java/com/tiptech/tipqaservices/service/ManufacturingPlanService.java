@@ -1,4 +1,4 @@
-// LINT_TAG 10E5025B9231161241C8492CE1539382EC899103FC76A2DE901B4767F8123CB2
+// LINT_TAG DC969ED0A7D0A853D9A373237614F9778A98054B1F0BE583D2F4B3F5D4C3699B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -67,8 +67,10 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SpecInstructionDataSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
@@ -4243,7 +4245,13 @@ public class ManufacturingPlanService {
             long stepOrder = 0;
             long stepOrderSub = 0;
 
-            GWorkOrders copyFromWorkOrder = workOrderDAO.getGWorkOrder(oldStep.getWorkOrder(), businessUnitList);
+
+            SpecInstructionDataSegmentDTO specInstructionDataSegment = new SpecInstructionDataSegmentDTO();
+            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+            GItemMaster gItemMaster = itemDAO.getGItemMaster(workOrder.getPartNumber(), workOrder.getBusinessUnit());
+            Long routeNumber = !isNull(gItemMaster) ? gItemMaster.getRouteNumber() : 0L;
+            WoOpStepResultTextDTO woOpStepResult = new WoOpStepResultTextDTO();
+            copyProperties(oldStep, woOpStepResult);
 
             if ("workOrder".equals(req.getCopyStepsFrom())) {
                 for(GWorkOrderOperationSteps initAddstep : req.getInitWoStepsToCopy()){
@@ -4253,8 +4261,10 @@ public class ManufacturingPlanService {
                         break;
                     }
                 }
-                cloneSpecInstWithDataSegmentIntoWorkOrder(oldStep, newStep, copyFromWorkOrder, workOrder, now, businessUnitList, stepOrder, stepOrderSub, true);
-            }else{
+
+                specInstructionDataSegment = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
+                        woOpStepResult, operation, businessUnitList, routeNumber, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
+            } else{
                 long gRouteOperationStepsPk = 0;
                 for(GRouteOperationSteps addstep : addsteps){
                     if(addstep.getStepOrder() == newStep.getStepOrder() && addstep.getStepOrderSub() == newStep.getStepOrderSub()){
@@ -4271,7 +4281,13 @@ public class ManufacturingPlanService {
                     }
                 }
 
-                cloneSpecInstWithDataSegmentIntoWorkOrder(oldStep, newStep, copyFromWorkOrder, workOrder, now, businessUnitList, stepOrder, stepOrderSub, false);
+                specInstructionDataSegment = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
+                        woOpStepResult, operation, businessUnitList, routeNumber, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
+            }
+
+            if (!isNull(specInstructionDataSegment.getSpecInstructionList()) && !specInstructionDataSegment.getSpecInstructionList().isEmpty()) {
+                shopFloorDAO.saveOrUpdateSpecificInstructionList(specInstructionDataSegment.getSpecInstructionList());
+                updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
             }
 
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
@@ -4851,3 +4867,4 @@ public class ManufacturingPlanService {
         return !isNull(operation) && "A".equals(operation.getRStatus()) && ((!"T".equals(operation.getCommonOperation()) && operation.getPlanNumber() == 0) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
     }
 }
+
