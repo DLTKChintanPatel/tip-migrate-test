@@ -2218,6 +2218,11 @@ public class AccessControlDAO extends BaseDAO {
 
         return response;
     }
+
+    public List<AcGtAccess> getAcGtAccessList(String secGroup, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcGtAccessList(session, secGroup, busUnit);
+    }
     
     public List<AcGtAccess> getAcGtAccessList(Session session, String secGroup, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
