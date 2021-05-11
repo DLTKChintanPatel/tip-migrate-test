@@ -1,4 +1,4 @@
-// LINT_TAG 6AF2A40CCE259920A14EB02DDD2A4EAD5FB35D2A36747111CE4C6E2C27584358
+// LINT_TAG 2487EF1E8570270DB97EDBC464166216CD783539ED1E62716FAA5D8949FE1FCF
 'use strict';
 
 class DataSegmentExportListService {
@@ -143,6 +143,7 @@ class DataSegmentExportListService {
             {
                 "alignment": 'center',
                 "dataField": 'datetimewithstampDate',
+                "dataType":  'datetime',
                 "caption":   lang.DATA_SEGMENT_DATE_TIME_VALUE
             },
             {

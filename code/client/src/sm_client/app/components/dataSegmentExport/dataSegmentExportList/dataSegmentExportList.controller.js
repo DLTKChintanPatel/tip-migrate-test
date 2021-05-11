@@ -1,4 +1,4 @@
-// LINT_TAG 5BB2D43CADB9E7C8F5C73D19B8E30EE2F4E3837EA73BE1DB72A5454B82DC9B97
+// LINT_TAG 988ED388A20CE3B56A174E82BA54B5A8E915CE5CDCB1579A37914915EFA9CAFC
 'use strict';
 import $log from 'hlog';
 import DataSegmentExportController from '../dataSegmentExport.controller';
@@ -99,25 +99,28 @@ class DataSegmentExportListController extends DataSegmentExportController {
 
     deriveDataSegmentSpecificFieldsFromSegmentListing(segmentListing) {
         if(segmentListing && segmentListing.length > 0) {
-            segmentListing.forEach(segmentRecord => {
-                segmentRecord.identifier = this.startingIdentifier;
-                this.startingIdentifier += 1;
-                if(segmentRecord.elementType == 'input' || segmentRecord.elementType == 'checkbox' || segmentRecord.elementType == 'dropdown' || segmentRecord.elementType == 'radiogroup') {
-                    this.populateSegmentSpecificField('Txt', segmentRecord, segmentRecord.textVal);
-                } else if(segmentRecord.elementType == 'number') {
-                    this.populateSegmentSpecificField('Num', segmentRecord, segmentRecord.numberVal);
-                } else if(segmentRecord.elementType == 'date' || segmentRecord.elementType == 'datetime' || segmentRecord.elementType == 'datetimewithstamp') {
-                    this.populateSegmentSpecificField('Date', segmentRecord, this.frmtDateToDate(segmentRecord.dateVal));
-                } else if(segmentRecord.elementType == 'recordAsset') {
-                    this.populateRecordAssetSpecificFields(segmentRecord);
-                } else if(segmentRecord.elementType == 'customDataCalculation') {
-                    this.handleCustomDataCalcSegmentType(segmentRecord);
-                } else if(segmentRecord.elementType == 'timeLapseEvent') {
-                    this.handleTimeLapseSegmentType(segmentRecord);
-                } else if(segmentRecord.elementType == 'spcDataEntry') {
-                    this.handleSpcDataSegmentType(segmentRecord);
+            for (let segmentRecord of segmentListing) {
+                if (this.isNullOrUndefined(segmentRecord.identifier)) {
+                    segmentRecord.identifier = this.startingIdentifier;
+                    this.startingIdentifier += 1;
+                    if(segmentRecord.elementType == 'input' || segmentRecord.elementType == 'checkbox' || segmentRecord.elementType == 'dropdown' 
+                        || segmentRecord.elementType == 'radiogroup' || segmentRecord.elementType == 'textarea' || segmentRecord.elementType == 'attachmentbarWithTextarea') {
+                        this.populateSegmentSpecificField('Txt', segmentRecord, segmentRecord.textVal);
+                    } else if(segmentRecord.elementType == 'number') {
+                        this.populateSegmentSpecificField('Num', segmentRecord, segmentRecord.numberVal);
+                    } else if(segmentRecord.elementType == 'date' || segmentRecord.elementType == 'datetime' || segmentRecord.elementType == 'datetimewithstamp') {
+                        this.populateSegmentSpecificField('Date', segmentRecord, this.frmtDateToDate(segmentRecord.dateVal));
+                    } else if(segmentRecord.elementType == 'recordAsset') {
+                        this.populateRecordAssetSpecificFields(segmentRecord);
+                    } else if(segmentRecord.elementType == 'customDataCalculation') {
+                        this.handleCustomDataCalcSegmentType(segmentRecord);
+                    } else if(segmentRecord.elementType == 'timeLapseEvent') {
+                        this.handleTimeLapseSegmentType(segmentRecord);
+                    } else if(segmentRecord.elementType == 'spcDataEntry') {
+                        this.handleSpcDataSegmentType(segmentRecord);
+                    }
                 }
-            })
+            }
         }
     }
 
@@ -215,7 +218,23 @@ class DataSegmentExportListController extends DataSegmentExportController {
     //Generic segments like textbox, number, date
     populateSegmentSpecificField(extension, segmentRecord, dataValue) {
         let dataField = segmentRecord.elementType + extension;
+        dataField = this.convertSpecificDataFieldsToGridField(dataField);
         segmentRecord[dataField] = dataValue;
+    }
+
+    convertSpecificDataFieldsToGridField(dataField) {
+        switch (dataField) {
+            case 'datetimeDate':
+                dataField = 'datetimewithstampDate';
+                break;
+            case 'textareaTxt':
+                dataField = 'inputTxt';
+                break;
+            case 'attachmentbarWithTextareaTxt':
+                dataField = 'inputTxt';
+                break;
+        }
+        return dataField;
     }
 
 }
