@@ -555,62 +555,63 @@ public class CriteriaService {
         if(partGroupObj == null) {
             messagesToTheCaller.append("The part group specified does not exist in the system. Ignoring the erroneous part group :" + request.getPartGroup());
         } else {
-        for (String criteriaCode : request.getCriteriaCodesList()) {
-            List<RiPgrpToCrit> existingRIPartGroupToCritList =  criteriaDAO.getRiPartGroupToCritList(request.getPartGroup(),
-                    criteriaCode, request.getWarehouse(), buList);
-            /*** Deletion Handling Begins **/
-            if ("I".equals(request.getrStatus())) {
-                for(RiPgrpToCrit partGroupToCritRecToDelete : existingRIPartGroupToCritList) {
-                    criteriaDAO.deleteObject(partGroupToCritRecToDelete);
-                    RiPgrpToCritExt riPgrpToCritExt = criteriaDAO.getRiPgrpToCritExt(buList, partGroupToCritRecToDelete.getRiPgrpToCritPk());
-                    if(riPgrpToCritExt != null) {
-                        criteriaDAO.deleteObject(riPgrpToCritExt);
-                    }
-                }
-                /*** Deletion Handling Ends **/
-                /*** Adding or Updating Handling Begins **/
-            } else if ("A".equals(request.getrStatus())) {
-                RiCommCrit commonCriteria = criteriaDAO.getRiCriteria(buList, criteriaCode);
-                if(commonCriteria == null) {
-                    messagesToTheCaller.append("The common criteria code specified does not exist in the system. Ignoring the erroneous code :"+criteriaCode);
-                }
-                if(existingRIPartGroupToCritList == null || existingRIPartGroupToCritList.isEmpty()) {
-                    RiPgrpToCrit relationRecord = new RiPgrpToCrit();
-                    relationRecord.setBusinessUnit(request.getBusinessUnit());
-                    relationRecord.setPartGroup(request.getPartGroup().trim().toUpperCase());
-                    relationRecord.setCritCode(criteriaCode);
-                    relationRecord.setCritCodeOrder(request.getCritCodeOrder());
-                    relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
-
-                    criteriaDAO.saveOrUpdate(relationRecord);
-                    RiPgrpToCritExt relationRecordExt = new RiPgrpToCritExt();
-                    BeanUtils.copyProperties(relationRecord, relationRecordExt);
-                    relationRecordExt.setDateRevised(now);
-                    relationRecordExt.setRevisedBy("system");
-                    criteriaDAO.saveOrUpdate(relationRecordExt);
-                } else {
-                    for(RiPgrpToCrit partGroupToCritRecToUpdate : existingRIPartGroupToCritList) {
-                        partGroupToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
-                        partGroupToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
-                        criteriaDAO.saveOrUpdate(partGroupToCritRecToUpdate);
-                        RiPgrpToCritExt relationRecordExt = criteriaDAO.getRiPgrpToCritExt(buList, partGroupToCritRecToUpdate.getRiPgrpToCritPk());
-                        if(relationRecordExt != null) {
-                            relationRecordExt.setDateRevised(now);
-                            relationRecordExt.setRevisedBy("system");
-                        } else {
-                            relationRecordExt = new RiPgrpToCritExt();
-                            BeanUtils.copyProperties(partGroupToCritRecToUpdate, relationRecordExt);
-                            relationRecordExt.setDateRevised(now);
-                            relationRecordExt.setRevisedBy("system");
-                            criteriaDAO.saveOrUpdate(relationRecordExt);
+            for (String criteriaCode : request.getCriteriaCodesList()) {
+                List<RiPgrpToCrit> existingRIPartGroupToCritList = criteriaDAO.getRiPartGroupToCritList(request.getPartGroup(),
+                        criteriaCode, request.getWarehouse(), buList);
+                /*** Deletion Handling Begins **/
+                if ("I".equals(request.getrStatus())) {
+                    for (RiPgrpToCrit partGroupToCritRecToDelete : existingRIPartGroupToCritList) {
+                        criteriaDAO.deleteObject(partGroupToCritRecToDelete);
+                        RiPgrpToCritExt riPgrpToCritExt = criteriaDAO.getRiPgrpToCritExt(buList, partGroupToCritRecToDelete.getRiPgrpToCritPk());
+                        if (riPgrpToCritExt != null) {
+                            criteriaDAO.deleteObject(riPgrpToCritExt);
                         }
                     }
-                }
-                /*** Adding or Updating Handling Ends **/
-            } else {
-                throw new IllegalArgumentException("Invalid record status is being passed in the request");
-            }
+                    /*** Deletion Handling Ends **/
+                    /*** Adding or Updating Handling Begins **/
+                } else if ("A".equals(request.getrStatus())) {
+                    RiCommCrit commonCriteria = criteriaDAO.getRiCriteria(buList, criteriaCode);
+                    if (commonCriteria == null) {
+                        messagesToTheCaller.append("The common criteria code specified does not exist in the system. Ignoring the erroneous code :" + criteriaCode);
+                    }
+                    if (existingRIPartGroupToCritList == null || existingRIPartGroupToCritList.isEmpty()) {
+                        RiPgrpToCrit relationRecord = new RiPgrpToCrit();
+                        relationRecord.setBusinessUnit(request.getBusinessUnit());
+                        relationRecord.setPartGroup(request.getPartGroup().trim().toUpperCase());
+                        relationRecord.setCritCode(criteriaCode);
+                        relationRecord.setCritCodeOrder(request.getCritCodeOrder());
+                        relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
 
+                        criteriaDAO.saveOrUpdate(relationRecord);
+                        RiPgrpToCritExt relationRecordExt = new RiPgrpToCritExt();
+                        BeanUtils.copyProperties(relationRecord, relationRecordExt);
+                        relationRecordExt.setDateRevised(now);
+                        relationRecordExt.setRevisedBy("system");
+                        criteriaDAO.saveOrUpdate(relationRecordExt);
+                    } else {
+                        for (RiPgrpToCrit partGroupToCritRecToUpdate : existingRIPartGroupToCritList) {
+                            partGroupToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
+                            partGroupToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
+                            criteriaDAO.saveOrUpdate(partGroupToCritRecToUpdate);
+                            RiPgrpToCritExt relationRecordExt = criteriaDAO.getRiPgrpToCritExt(buList, partGroupToCritRecToUpdate.getRiPgrpToCritPk());
+                            if (relationRecordExt != null) {
+                                relationRecordExt.setDateRevised(now);
+                                relationRecordExt.setRevisedBy("system");
+                            } else {
+                                relationRecordExt = new RiPgrpToCritExt();
+                                BeanUtils.copyProperties(partGroupToCritRecToUpdate, relationRecordExt);
+                                relationRecordExt.setDateRevised(now);
+                                relationRecordExt.setRevisedBy("system");
+                                criteriaDAO.saveOrUpdate(relationRecordExt);
+                            }
+                        }
+                    }
+                    /*** Adding or Updating Handling Ends **/
+                } else {
+                    throw new IllegalArgumentException("Invalid record status is being passed in the request");
+                }
+
+            }
         }
         return messagesToTheCaller.toString();
     }
