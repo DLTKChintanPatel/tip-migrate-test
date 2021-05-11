@@ -1,4 +1,4 @@
-// LINT_TAG EF8B1C02B45ABD6BDF0AE30CFA365DF1CFE386CA41BA1A5A9128D7D56C7B6B0E
+// LINT_TAG F462AEB3484ED48071CAA9993C5C9D21F1B70B65B45FCB1A0C344CD35ED7335
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3045,7 +3045,11 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" G_OPERATION.G_OPERATION_PK,\n");
         sql.append(" SN_CUSTOM_DATA.G_UI_ELEMENTS_FK,\n");
         sql.append(" SN_CUSTOM_DATA.SCREEN_NAME, \n"); //32
-        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION \n");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
+        sql.append(" SN_CUSTOM_DATA.START_TIME, \n");
+        sql.append(" SN_CUSTOM_DATA.END_TIME, \n");
+        sql.append(" SN_CUSTOM_DATA.ELAPSED_TIME \n"); //36
+
     }
 
     private void getFromListForDataSegmentExportQuery(StringBuilder sql) {
