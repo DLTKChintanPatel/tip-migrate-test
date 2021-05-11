@@ -28,6 +28,7 @@ let riskManagement = angular.module('app.riskmanagement', [
     messageDialogBox.name,
     tipAdminUIDrawer.name,
     tipqaUi.name,
+    rskType.name,
     //rskList.name,
    // rskIdentification.name,
     //rskClosure.name,
