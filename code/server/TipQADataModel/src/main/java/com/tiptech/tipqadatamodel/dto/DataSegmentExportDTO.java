@@ -1,4 +1,4 @@
-// LINT_TAG 2834A443FCBCA9B52420989ED62D55EFCE72AF840E1359693AF3CA78D365C5E0
+// LINT_TAG 52AE4A6AEAFF5C5B6CBA24F2DBCB9A3BFB567B0DFAA1C6569A743A0FDD7F46B2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -55,6 +55,13 @@ public class DataSegmentExportDTO {
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date timeLapseDateTimeRowCompletionDate;
     private String spcDataEntryText;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date startTime;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date endTime;
+    private Long elapsedTime;
 
     public DataSegmentExportDTO() {
 
@@ -117,6 +124,12 @@ public class DataSegmentExportDTO {
         i++;
         this.screenName = (String) element[i++];
         this.opCodeRevision = element[i] != null ? ((BigDecimal) element[i]).longValue() : 0L;
+        i++;
+        this.startTime = element[i] != null ? (Date) element[i] : null;
+        i++;
+        this.endTime = element[i] != null ? (Date) element[i] : null;
+        i++;
+        this.elapsedTime = element[i] != null ? ((BigDecimal) element[i]).longValue() : null;
     }
 
     public String getWorkOrder() {
@@ -418,5 +431,30 @@ public class DataSegmentExportDTO {
     public void setSpcDataEntryText(String spcDataEntryText) {
         this.spcDataEntryText = spcDataEntryText;
     }
+
+    public Date getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(Date startTime) {
+        this.startTime = startTime;
+    }
+
+    public Date getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(Date endTime) {
+        this.endTime = endTime;
+    }
+
+    public Long getElapsedTime() {
+        return elapsedTime;
+    }
+
+    public void setElapsedTime(Long elapsedTime) {
+        this.elapsedTime = elapsedTime;
+    }
+
 
 }

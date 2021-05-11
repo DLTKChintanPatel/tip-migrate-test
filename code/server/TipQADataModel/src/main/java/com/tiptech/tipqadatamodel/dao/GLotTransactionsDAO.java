@@ -331,11 +331,11 @@ public class GLotTransactionsDAO {
         }
 
         if(subinventory != null) {
-            cr.add(Restrictions.eq("subinventory", bin));
+            cr.add(Restrictions.eq("subinventory", subinventory));
         }
 
         if(locatorId != null) {
-            cr.add(Restrictions.eq("locatorId", bin));
+            cr.add(Restrictions.eq("locatorId", locatorId));
         }
 
         if(locator != null) {
@@ -367,7 +367,7 @@ public class GLotTransactionsDAO {
         cr.addOrder(Order.desc("gLotTransactionsPk"));
         cr.setMaxResults(1);
         List<GLotTransactions> gLotTransactionsList =  cr.list();
-        if(gLotTransactionsList == null) {
+        if(gLotTransactionsList.isEmpty()) {
             return null;
         } else {
             return gLotTransactionsList.get(0);

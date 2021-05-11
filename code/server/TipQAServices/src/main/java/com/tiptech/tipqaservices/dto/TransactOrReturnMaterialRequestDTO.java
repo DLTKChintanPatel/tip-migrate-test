@@ -35,11 +35,6 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private String lowerLevelLotCode;
     private String lowerLevelSerialNumber;
     private String lowerLevelRefDesignator;
-    private String container;
-
-//    private String traceByInventoryItemNumber;
-//    private String traceByLotCode;
-//    private String traceBySerialNumber;
 
     private String upperLevelInventoryItemNumber;
     private String upperLevelSerialNumber;
@@ -49,7 +44,6 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private String upperLevelQuantity;
 
     private String warehouse;
-    private String stockroom;
     private String row;
     private String bin;
     private Long projectId;
@@ -59,14 +53,7 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private Long locatorId;
     private String locator;
     private String planningGroup;
-
-    private String rStatus;
     private String transactedBy;
-    //--------Trace by inventory
-    //"Shelf Life Expiration Date"
-    //"Shelf Life WIP Expiration Date"
-    //"Date Container Opened"
-    //"Container Opened"
 
     @Override
     public String getBusinessUnit() {
@@ -150,14 +137,6 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.lowerLevelRefDesignator = lowerLevelRefDesignator;
     }
 
-    public String getContainer() {
-        return container;
-    }
-
-    public void setContainer(String container) {
-        this.container = container;
-    }
-
     public String getUpperLevelInventoryItemNumber() {
         return upperLevelInventoryItemNumber;
     }
@@ -212,14 +191,6 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
-    }
-
-    public String getStockroom() {
-        return stockroom;
-    }
-
-    public void setStockroom(String stockroom) {
-        this.stockroom = stockroom;
     }
 
     public String getRow() {
@@ -292,16 +263,6 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
 
     public void setPlanningGroup(String planningGroup) {
         this.planningGroup = planningGroup;
-    }
-
-    @Override
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    @Override
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
     }
 
     public String getTransactedBy() {
