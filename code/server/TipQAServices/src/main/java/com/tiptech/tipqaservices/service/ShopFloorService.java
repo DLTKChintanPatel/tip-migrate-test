@@ -1,4 +1,4 @@
-// LINT_TAG F1D24E418043C0B2D66DA2E8D112B5307DA1846C1DDFEBA18144D40B6F80E14A
+// LINT_TAG 16712EA53FE3B614FA1D7711354C217040437512394AF8607BFB532DC002DBC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6165,6 +6165,8 @@ public class ShopFloorService {
                     handleTimeLapseEventTypeForDataSegmentExport(segmentRecord, stepSn);
                 } else if("spcDataEntry".equals(segmentRecord.getElementType())) {
                     handleSpcDataEntryTypeForDataSegmentExport(segmentRecord);
+                } else if ("textarea".equals(segmentRecord.getElementType()) || "attachmentbarWithTextarea".equals(segmentRecord.getElementType())) {
+                    handleTextAreaTypeForDataSegmentExport(segmentRecord);
                 }
             }
         }
@@ -6298,6 +6300,16 @@ public class ShopFloorService {
 
 
         return resultList;
+    }
+
+    private void handleTextAreaTypeForDataSegmentExport(DataSegmentExportDTO segmentRecord) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setMtsn(segmentRecord.getTextMtsn());
+        memoReq.setModuleType("SN");
+        memoReq.setrStatus("A");
+        memoReq.setBusinessUnit(segmentRecord.getBusinessUnit());
+        MemoResponseDTO memoRes = memoService.getMemoText(memoReq, segmentRecord.getBusinessUnit());
+        segmentRecord.setTextVal(memoRes.getMemoHtml());
     }
 }
 
