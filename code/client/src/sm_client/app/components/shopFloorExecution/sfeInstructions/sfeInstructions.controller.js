@@ -1,4 +1,4 @@
-// LINT_TAG BA732D126AFD7E16765CB3A614CBC5A71357159C37CCC42D78D03F1C418B561F
+// LINT_TAG D121EC55725B4510B711BA2138F6362EBDCE592FB7F5C10B72A80E6E2CBC566E
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1056,6 +1056,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             return;
         }
 
+        failed = failed || !this.doBatchValidation();
         if (!failed) {
             this.validateAllRecordAssetNumberElementData(this.customDataCaptureInstView).done(() => {
                 this.saveCustomInstElementsData(dataToSave);

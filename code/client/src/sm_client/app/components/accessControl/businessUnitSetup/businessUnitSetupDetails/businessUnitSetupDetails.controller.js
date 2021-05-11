@@ -1,4 +1,4 @@
-// LINT_TAG 92889DEE2E9465F0A9E539A374201FFC24A349E4AB31B1812CCB0CBFE995A468
+// LINT_TAG B141F17FD403DD0386B848943F9ED67E1E2A24D3D31A99CDBE6DE845FEE0C01D
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -44,6 +44,10 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             self.homeScreenCommentsAttachSettings.attachmentGrp = 0;
             self.loadData();
         } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            self.changeState(event);
+        });
     }
 
     initAttachmentBars () {

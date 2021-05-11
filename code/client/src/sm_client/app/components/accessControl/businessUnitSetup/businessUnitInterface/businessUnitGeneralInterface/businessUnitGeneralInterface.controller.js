@@ -1,4 +1,4 @@
-// LINT_TAG 3465629BE6AC6F1367D1EC8A13E3B2CFEC0FD94C010B55C08B1E9F05E501F125
+// LINT_TAG 3B44D0E01C1B955DDDF93C73DA68C6513204B49D5065DDA6944A7D465D799045
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -24,9 +24,17 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         ) {
             this.getGSetup();
         }
+
+        let self = this;
+
         $scope.$on('RECORD_CHANGED', () => {
             this.activate();
         });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            self.changeState(event);
+        });
+
         this.activate();
     }
 
