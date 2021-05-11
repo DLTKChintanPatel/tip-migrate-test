@@ -233,7 +233,7 @@ public class CriteriaService {
 
     }
 
-    private static boolean validateToleranceCharacteristics(BigDecimal inputVal) {
+    private boolean validateToleranceCharacteristics(BigDecimal inputVal) {
         BigDecimal minimumValue = BigDecimal.valueOf(-9999999.999999);
         BigDecimal maximumValue = BigDecimal.valueOf(9999999.999999);
         boolean isValidValue=false;
@@ -363,6 +363,44 @@ public class CriteriaService {
         response = new BaseDTO();
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         response.setMessage("Criteria Update Request Successful");
+        return response;
+    }
+
+    private void validateRICriteriaRelationRequestInput(RICriteriaRelationRequestDTO request) throws Exception {
+
+        if(StringHelper.isNullorEmpty(request.getCriteriaCode()) || request.getCriteriaCode().length() > 20) {
+            throw new Exception("Criteria code input must be provided and must be less than or equal to 20 characters.");
+        }
+        if(!StringHelper.isNullorEmpty(request.getClauseCode()) && request.getClauseCode().trim().length() > 20) {
+            throw new Exception("Clause Code must be less than or equal to 20 characters.");
+        }
+        if(!StringHelper.isNullorEmpty(request.getCommodityCode()) && request.getCommodityCode().trim().length() > 81) {
+            throw new Exception("Commodity Code must be less than or equal to 81 characters.");
+        }
+        if(!StringHelper.isNullorEmpty(request.getPartGroup()) && request.getPartGroup().trim().length() > 20) {
+            throw new Exception("Part Group must be less than or equal to 20 characters.");
+        }
+        if(!StringHelper.isNullorEmpty(request.getWarehouse()) && request.getWarehouse().trim().length() > 8) {
+            throw new Exception("Warehouse value must be less than or equal to 8 characters.");
+        }
+        if(request.getCriteriaCode().contains("%")) {
+            throw new Exception("Criteria code input must not have invalid characters - %, ', ~.");
+        }
+        if(StringHelper.isNullorEmpty(request.getrStatus())) {
+            throw new Exception("Record Status must be provided. A - Create or update active record, I - delete request");
+        }
+
+    }
+
+    public BaseDTO updateRICriteriaRelation(RICriteriaRelationRequestDTO request) throws Exception {
+        BaseDTO response = null;
+
+        request.setCriteriaCode(request.getCriteriaCode().trim().toUpperCase());
+        validateRICriteriaRelationRequestInput(request);
+
+        response = new BaseDTO();
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        response.setMessage("RI Criteria Relation Update Request Successful");
         return response;
     }
 }
