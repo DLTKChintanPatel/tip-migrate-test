@@ -1,4 +1,4 @@
-// LINT_TAG 50ECD97FA8268C9BF3DFD2C3DC295F9D908708CA6CB6C40F96FAA4402772495F
+// LINT_TAG D7FF6196DCBE2E86B66F19B0A191969C66E4B30003436E982A881D16FF619233
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1407,7 +1407,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
             if (this.getElementIdFromID(fillElements[n].id) != 0 && fillElements[n].id == elementToView.id) {
-                allowAdd = false;
+                let correspondingElemInCustomArray = this.customDataCaptureView.find(elem => elem.elementId == elementToView.id);
+                if (correspondingElemInCustomArray) {
+                    allowAdd = false;
+                } else {
+                    let htmlElem = document.getElementById(elementToView.id);
+                    htmlElem = angular.element(htmlElem);
+                    htmlElem.remove();
+                }
             }
         }
         if (allowAdd) {
