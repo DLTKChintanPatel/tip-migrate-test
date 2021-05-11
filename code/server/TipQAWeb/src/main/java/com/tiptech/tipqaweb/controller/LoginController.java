@@ -349,7 +349,7 @@ public class LoginController {
             }
 
             System.out.println("userParams: " + userParams);
-            userParams = "true?workOrder=5.11.21.5?operationCode=ASGR?partNumber=UWA13357-001?stepOrder=10?stepOrderSub=1";
+
             if(!isNullorEmpty(userParams)) {
                 Map<String, String> userParamsResp = new HashMap<>();
                 String[] userParamTokens = userParams.split("\\?");
