@@ -100,10 +100,12 @@ public class CriteriaController {
     }
 
     @RequestMapping(value = "/api/updateRICriteriaRelation", method = RequestMethod.PUT)
-    public BaseDTO updateIPCommonCriteria(@RequestBody RICriteriaRelationRequestDTO request){
+    public BaseDTO updateRICriteriaRelation(@RequestBody RICriteriaRelationRequestDTO request){
         BaseDTO response = null;
         try {
-            response = criteriaService.updateRICriteriaRelation(request);
+            if(request.validate()) {
+                response = criteriaService.updateRICriteriaRelation(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

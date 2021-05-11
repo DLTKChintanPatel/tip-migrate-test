@@ -1,8 +1,10 @@
 // LINT_TAG F93BAE84AA00F4EBDF357D448EBE231E1F3342D3A2EBD289C4285BF5A5502D24
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 public class RICriteriaRelationRequestDTO extends BaseRequestDTO {
-    private String criteriaCode;
+    private List<String> criteriaCodesList;
     private String clauseCode;
     private String commodityCode;
     private String partGroup;
@@ -13,12 +15,12 @@ public class RICriteriaRelationRequestDTO extends BaseRequestDTO {
     //private String rStatus;     //I for Deletion, A - For Active
 
 
-    public String getCriteriaCode() {
-        return criteriaCode;
+    public List<String> getCriteriaCodesList() {
+        return criteriaCodesList;
     }
 
-    public void setCriteriaCode(String criteriaCode) {
-        this.criteriaCode = criteriaCode;
+    public void setCriteriaCodesList(List<String> criteriaCodesList) {
+        this.criteriaCodesList = criteriaCodesList;
     }
 
     public String getClauseCode() {
@@ -64,15 +66,15 @@ public class RICriteriaRelationRequestDTO extends BaseRequestDTO {
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate();
-        if (this.getCriteriaCode() == null || this.getBusinessUnit() == null || this.getrStatus() == null
+        if (this.getCriteriaCodesList() == null || this.getCriteriaCodesList().isEmpty() || this.getBusinessUnit() == null || this.getrStatus() == null
         || (this.getClauseCode() == null && this.getCommodityCode() == null && this.getPartGroup() == null)) {
             String message = "RI criteria relation request expects a value for the following : \nReceived the values :" +
-                        "\nCriteria Code : " + getCriteriaCode()
-                    +   "\nBusiness Unit : " + getBusinessUnit()
-                    +   "\nRecord Status : " + getrStatus()
-                    +   "\nBusiness Unit : " + getClauseCode()
-                    +   "\nBusiness Unit : " + getCommodityCode()
-                    +   "\nRecord Status : " + getPartGroup();
+                        "\nCriteria Code : " + getCriteriaCodesList()
+                    +   ", \nBusiness Unit : " + getBusinessUnit()
+                    +   ", \nRecord Status : " + getrStatus()
+                    +   ", \nClause Code : " + getClauseCode()
+                    +   ", \nCommodity Code : " + getCommodityCode()
+                    +   ", \nPart Group : " + getPartGroup();
             result = false;
             throw new IllegalArgumentException(message);
         } else {
