@@ -428,7 +428,7 @@ public class CriteriaService {
                     relationRecord.setClauseCode(request.getClauseCode().trim().toUpperCase());
                     relationRecord.setCritCode(criteriaCode);
                     relationRecord.setCritCodeOrder(request.getCritCodeOrder());
-                    relationRecord.setWarehouse(request.getWarehouse().trim().toUpperCase());
+                    relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
 
                     criteriaDAO.saveOrUpdate(relationRecord);
                     RiClauseToCritExt relationRecordExt = new RiClauseToCritExt();
@@ -439,7 +439,7 @@ public class CriteriaService {
                 } else {
                     for(RiClauseToCrit clauseToCritRecToUpdate : existingRiClauseToCritList) {
                         clauseToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
-                        clauseToCritRecToUpdate.setWarehouse(request.getWarehouse().trim().toUpperCase());
+                        clauseToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
                         criteriaDAO.saveOrUpdate(clauseToCritRecToUpdate);
                         RiClauseToCritExt relationRecordExt = criteriaDAO.getRiClauseToCritExt(buList, clauseToCritRecToUpdate.getRiClauseToCritPk());
                         if(relationRecordExt != null) {
@@ -493,7 +493,7 @@ public class CriteriaService {
                     relationRecord.setCommRefNum(request.getCommodityCode().trim().toUpperCase());
                     relationRecord.setCritCode(criteriaCode);
                     relationRecord.setCritCodeOrder(request.getCritCodeOrder());
-                    relationRecord.setWarehouse(request.getWarehouse().trim().toUpperCase());
+                    relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
 
                     criteriaDAO.saveOrUpdate(relationRecord);
                     RiCommToCritExt relationRecordExt = new RiCommToCritExt();
@@ -504,7 +504,7 @@ public class CriteriaService {
                 } else {
                     for(RiCommToCrit commodityToCritRecToUpdate : existingRICommodityCodeToCritList) {
                         commodityToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
-                        commodityToCritRecToUpdate.setWarehouse(request.getWarehouse().trim().toUpperCase());
+                        commodityToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
                         criteriaDAO.saveOrUpdate(commodityToCritRecToUpdate);
                         RiCommToCritExt relationRecordExt = criteriaDAO.getRiCommToCritExt(buList, commodityToCritRecToUpdate.getRiCommToCritPk());
                         if(relationRecordExt != null) {
@@ -557,7 +557,7 @@ public class CriteriaService {
                     relationRecord.setPartGroup(request.getPartGroup().trim().toUpperCase());
                     relationRecord.setCritCode(criteriaCode);
                     relationRecord.setCritCodeOrder(request.getCritCodeOrder());
-                    relationRecord.setWarehouse(request.getWarehouse().trim().toUpperCase());
+                    relationRecord.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
 
                     criteriaDAO.saveOrUpdate(relationRecord);
                     RiPgrpToCritExt relationRecordExt = new RiPgrpToCritExt();
@@ -568,7 +568,7 @@ public class CriteriaService {
                 } else {
                     for(RiPgrpToCrit partGroupToCritRecToUpdate : existingRIPartGroupToCritList) {
                         partGroupToCritRecToUpdate.setCritCodeOrder(request.getCritCodeOrder());
-                        partGroupToCritRecToUpdate.setWarehouse(request.getWarehouse().trim().toUpperCase());
+                        partGroupToCritRecToUpdate.setWarehouse(request.getWarehouse() != null ? request.getWarehouse().trim().toUpperCase() : null);
                         criteriaDAO.saveOrUpdate(partGroupToCritRecToUpdate);
                         RiPgrpToCritExt relationRecordExt = criteriaDAO.getRiPgrpToCritExt(buList, partGroupToCritRecToUpdate.getRiPgrpToCritPk());
                         if(relationRecordExt != null) {
