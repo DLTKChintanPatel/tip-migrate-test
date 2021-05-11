@@ -36,7 +36,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         context = this;
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK","SN", "SPC", "SM", "TM", "TCM" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK","SN", "SPC", "SM", "TM", "TCM","RSK"];
         this.selectedModule = this.module[0];
 
         this.getFavoriteTreeView = function (selectedModule) {
@@ -4067,8 +4067,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRiskTracking2502'),
                                         "name":       lang.RISK_TRACKING,
-                                        "url":        "app.workordertraveller",
-                                        "parentName": "app.workordertraveller",
+                                        "url":        "app.risktracking.risktracking",
+                                        "parentName": "app.risktracking",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRiskTracking2502 ? this.userData.menuAccessMap.RSKfrmRiskTracking2502.accessType : "N"
                                     }
                                 ]
@@ -4103,8 +4103,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskVoid2507'),
                                         "name":       lang.VOID_RSK,
-                                        "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
-                                        "parentName": "app.ipcommoncriteria",
+                                        "url":        "app.rskvoid.voidrsk",
+                                        "parentName": "app.rskvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid2507 ? this.userData.menuAccessMap.RSKfrmRskVoid2507.accessType : "N"
                                     }
                                 ]
@@ -4115,15 +4115,15 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType2510'),
                                         "name":       lang.RSK_PROCESS_REPORT_TYPE,
-                                        "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
-                                        "parentName": "app.ipcommoditytocommonrelation",
+                                        "url":        "app.rskprocessreporttype.rskprocessreporttype",
+                                        "parentName": "app.rskprocessreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType2510 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType2510.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskType2510'),
                                         "name":       lang.RSK_TYPE,
-                                        "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
-                                        "parentName": "app.ipcommoncriteria",
+                                        "url":        "app.rsktype.rsktypelist",
+                                        "parentName": "app.rsktype",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskType2510 ? this.userData.menuAccessMap.RSKfrmRskType2510.accessType : "N"
                                     }
                                 ]

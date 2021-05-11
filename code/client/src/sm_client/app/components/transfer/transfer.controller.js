@@ -75,12 +75,12 @@ class TransferController extends ComponentController {
 
         $scope.$on('tip:logout', (event) => {
             $log.info("transfer tip:logout");
-            this.removeOrAddListeners(false);            
+            this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
-            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")  
+            if(doLogout && window.localStorage.getItem('ssoapproverlogin')  ==  "true")
             {
                 this.samlUserLogout();
             }
@@ -385,6 +385,10 @@ class TransferController extends ComponentController {
             this.$state.go('app.inventorymaster.inventorymasterlist');
             return;
         }
+        if ( this.userData.licenseInfo.rsk && this.userData.moduleId != this.enums.MODULE_NAME.RSK && (this.userData.menuAccessMap.RSKfrmRskProcess2500) ) {
+            this.$state.go('app.riskmanagement.rsklist');
+            return;
+        }
         if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
             this.getSFELoadURL();
             if (!this.isNullOrEmpty(this.SFELoadURL)) {
@@ -471,19 +475,19 @@ class TransferController extends ComponentController {
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;                    
-                        //Process to Next state of NC Approval      
-                        this.ncProcess(true);                        
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        //Process to Next state of NC Approval
+                        this.ncProcess(true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
-                      
+
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     }
                     this.$timeout(() => {
                         this.clearLocalStorage();
-                    }, 300);                   
-                    
+                    }, 300);
+
                 }
             });
     }
@@ -523,7 +527,7 @@ class TransferController extends ComponentController {
                 }
             } );
         }
-    }   
+    }
 
     processToNextNcStatus () {
         let params = {
@@ -595,12 +599,12 @@ class TransferController extends ComponentController {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
                         angular.element('#warningMessNcAppr').modal('show');
-                    }               
+                    }
                    }
             } );
-        }   
-    
- 
+        }
+
+
     dmUpdateAppr() {
         let params = {
             "dmApprPk":       localStorage.getItem('dmApprPk'),
@@ -627,8 +631,8 @@ class TransferController extends ComponentController {
                 }
             } else {
                 if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;      
-                    this.dmProcess(true);           
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                    this.dmProcess(true);
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 } else {
                     this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -636,13 +640,13 @@ class TransferController extends ComponentController {
                 }
                 this.$timeout(() => {
                     this.clearDmLocalStorage
-                }, 300);    
-           
+                }, 300);
+
             }
         });
-    } 
+    }
 
-    dmProcess(canAutoProcess) {     
+    dmProcess(canAutoProcess) {
         if (canAutoProcess) {
             let params = {
                 'dmsn':         localStorage.getItem('moduleSn'),
@@ -655,10 +659,10 @@ class TransferController extends ComponentController {
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        $log.info('documentprocess return values', data);       
+                        $log.info('documentprocess return values', data);
                         this.$timeout(() => {
                             window.close();
-                        }, 300);            
+                        }, 300);
                     }
                 });
         }
@@ -694,8 +698,8 @@ class TransferController extends ComponentController {
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
-                         //Process to Next state of CA Approval      
-                         this.caProcess(null,true);  
+                         //Process to Next state of CA Approval
+                         this.caProcess(null,true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -742,7 +746,7 @@ class TransferController extends ComponentController {
                             this.processToWFL(reassignTo);
                         }
                     }
-                } ); 
+                } );
         }
     }
 
@@ -771,11 +775,11 @@ class TransferController extends ComponentController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 }
-            }           
-           
+            }
+
         } );
     }
-   
+
     chUpdateAppr() {
         let params = {
             "chsn":           localStorage.getItem('moduleSn'),
@@ -800,8 +804,8 @@ class TransferController extends ComponentController {
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED; 
-                        this.chProcess(true);                                               
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        this.chProcess(true);
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
@@ -810,7 +814,7 @@ class TransferController extends ComponentController {
 
                     this.$timeout(() => {
                         this.clearChLocalStorage();
-                    }, 300);  
+                    }, 300);
                 }
             } );
     }
@@ -868,7 +872,7 @@ class TransferController extends ComponentController {
                                 } else {
                                     this.chRecord.chWhoResp = result.approvalGroup;
                                     this.processToNextChStatus();
-                                   
+
                                 }
                             } );
                     }
@@ -900,7 +904,7 @@ class TransferController extends ComponentController {
                 }
             } );
     }
-   
+
     getCurruntRevision ( data ) {
         let revisions = [];
         console.log('size data: ', data);
@@ -973,8 +977,8 @@ class TransferController extends ComponentController {
                 }
             });
         }
-    } 
-    
+    }
+
     clearChLocalStorage() {
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('chType');
@@ -989,7 +993,7 @@ class TransferController extends ComponentController {
         window.localStorage.removeItem('isInsert');
         window.localStorage.removeItem('moduleName');
     }
-    
+
     clearNcLocalStorage() {
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
@@ -1023,15 +1027,15 @@ class TransferController extends ComponentController {
         window.localStorage.removeItem('dmApprPk');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('docRev');
-        window.localStorage.removeItem('approvedBy'); 
-        window.localStorage.removeItem('businessUnit'); 
-        window.localStorage.removeItem('presp'); 
-        window.localStorage.removeItem('asmntOrder'); 
-        window.localStorage.removeItem('approvalStatus'); 
-        window.localStorage.removeItem('isNew'); 
-        window.localStorage.removeItem('moduleName'); 
-        window.localStorage.removeItem('groupId'); 
-    } 
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('groupId');
+    }
 
     getSFELoadURL() {
         this.SFELoadURL = "";

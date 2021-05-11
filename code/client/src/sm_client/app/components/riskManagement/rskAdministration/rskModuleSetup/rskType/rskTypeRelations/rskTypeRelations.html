@@ -1,0 +1,70 @@
+<!-- Tabs -->
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelapprovalgroup" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].APPROVAL_GROUP}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelcategorycode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].CATEGORY_CODE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelcausecode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].CAUSE_CODE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:15em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelcorrectiveaction" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].CORRECTIVE_ACTION}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:15em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktypereldefectlocation" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].DEFECT_LOCATION}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelfactorycode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].FACTORY_CODE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelprocesscode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].PROCESS_CODE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].STANDARD_TEXT}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelstandardtext" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].STANDARD_TEXT}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:15em">
+                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktypereltaskplantemplate" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].TASK_PLAN_TEMPLATE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:15em">
+                    <a id="nav_sub_tab_report_type" ng-attr-title="{{vm.vari[0].REPORT_TYPE}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktyperelations.rsktyperelreporttype" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].REPORT_TYPE}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>

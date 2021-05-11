@@ -12,6 +12,7 @@ import riskManagementComponent from './riskManagement.component';
 import riskManagementDomain from './riskManagement.domain';
 import riskManagementService from './riskManagement.svc';
 import rskList from './rskList/rskList';
+import rskType from './rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskIdentification from './rskIdentification/rskIdentification';
 //import rskClosure from './rskClosure/rskClosure';
 //import rskProcessing from './rskProcessing/rskProcessing';

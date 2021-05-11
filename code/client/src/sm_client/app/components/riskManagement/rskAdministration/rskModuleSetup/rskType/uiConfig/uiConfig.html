@@ -1,0 +1,37 @@
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
+        <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktypeuiconfig.caidentification"
+                aria-controls="" role="tab">
+                {{vm.vari[0].IDENTIFICATION}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktypeuiconfig.cadiscrepancy"
+                aria-controls="" role="tab">
+                {{vm.vari[0].DISCREPANCY}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktypeuiconfig.cacausecorrectiveaction"
+                aria-controls="" role="tab">
+                {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
+            </a>
+        </li>
+        <li id="rskFollowUp" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].FOLLOW_UP}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktypeuiconfig.rskfollowup"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].FOLLOW_UP}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktypeuiconfig.rskclosure"
+                aria-controls="" role="tab">
+                {{vm.vari[0].CLOSURE}}
+            </a>
+        </li>
+    </ul>
+</div>
+<ui-view></ui-view>
+
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
