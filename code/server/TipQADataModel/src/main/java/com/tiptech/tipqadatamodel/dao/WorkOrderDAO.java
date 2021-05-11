@@ -1,4 +1,4 @@
-// LINT_TAG 7DF126EA07FDC6A829FD4A7F62DFC4B077A4A9CA003BABA5711780F57E35E17D
+// LINT_TAG 4C7CD7A22A7CB3E4B86951ABE26E25B14224BDABFC035C68AFC2F34557068E0C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1329,7 +1329,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("            AND BUSINESS_UNIT = :businessUnit \n");
         }
         sb.append("            AND ROUTE_REV <= :routeRev \n");
-        if(changeEventNumber != null && changeEventNumber > 0) {
+        if(changeEventNumber != null && changeEventNumber >= 0) {
             sb.append("            AND CHANGE_EVENT_NUM <= :changeEventNumber \n");
         }
         sb.append("            GROUP BY GROUP_ID) \n");
@@ -1364,7 +1364,7 @@ public class WorkOrderDAO extends BaseDAO {
         if(stepOrder != 0) {
             query.setParameter("stepOrder", stepOrder);
         }
-        if(changeEventNumber != null && changeEventNumber > 0) {
+        if(changeEventNumber != null && changeEventNumber >= 0) {
             query.setParameter("changeEventNumber", changeEventNumber);
         }
         
