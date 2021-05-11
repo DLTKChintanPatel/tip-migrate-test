@@ -1,4 +1,4 @@
-// LINT_TAG 957BF1F91256E449F035F7C370561951AD6EB07BAB75F8AF82E045BEC5E944CA
+// LINT_TAG B1BF8F9D8CD56AD3F6BC88EE2721827DC9503FD62FF401D127782BDE19087DA0
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1182,10 +1182,10 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.llSerialNumber ? options.data.llSerialNumber : '');
                         // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        } else if (options.data.traceBySerialNumber != 'F') {
+                        if (options.data.traceBySerialNumber != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
+                        } else if (self.isTraceabilityReadOnly(options.data)) {
+                            container.addClass('readonly');
                         }
                     };
                 } else if (col.dataField == 'lotCode') {
@@ -1193,10 +1193,10 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.lotCode ? options.data.lotCode : '');
                         // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        } else if (options.data.traceByLotCode != 'F') {
+                        if (options.data.traceByLotCode != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
+                        } else if (self.isTraceabilityReadOnly(options.data)) {
+                            container.addClass('readonly');
                         }
                     };
                 } else if (col.dataField == 'heatCode') {
@@ -1204,10 +1204,10 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.heatCode ? options.data.heatCode : '');
                         // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        } else if (options.data.traceByHeatCode != 'F') {
+                        if (options.data.traceByHeatCode != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
+                        } else if (self.isTraceabilityReadOnly(options.data)) {
+                            container.addClass('readonly');
                         }
                     };
                 } else if (col.dataField == 'dateCode') {
@@ -1215,10 +1215,10 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.dateCode ? options.data.dateCode : '');
                         // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        } else if (options.data.traceByDateCode != 'F') {
+                        if (options.data.traceByDateCode != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
+                        } else if (self.isTraceabilityReadOnly(options.data)) {
+                            container.addClass('readonly');
                         }
                     };
                 } else if (col.dataField == 'traceCode') {
@@ -1226,10 +1226,10 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.traceCode ? options.data.traceCode : '');
                         // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        } else if (options.data.traceByTraceCode != 'F') {
+                        if (options.data.traceByTraceCode != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
+                        } else if (self.isTraceabilityReadOnly(options.data)) {
+                            container.addClass('readonly');
                         }
                     };
                 } else if (col.dataField == 'inventoryItemNumber') {
@@ -1237,10 +1237,10 @@ class TcDetailController extends TraceableConfigurationController {
                         // container.append('<span style="color: white">');
                         container.append(options.data.inventoryItemNumber ? options.data.inventoryItemNumber : '');
                         // container.append('</span>');
-                        if (self.isTraceabilityReadOnly(options.data)) {
-                            container.addClass('readonly');
-                        } else if (options.data.traceByInventoryItemNumber != 'F') {
+                        if (options.data.traceByInventoryItemNumber != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
+                        } else if (self.isTraceabilityReadOnly(options.data)) {
+                            container.addClass('readonly');
                         }
                     };
                 } else if (col.dataField == 'container') {
