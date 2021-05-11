@@ -1,4 +1,4 @@
-// LINT_TAG FB3F3AAF3041F384DA15F196537FB2E4625C6EDFBE97AF12955D3D200A6B3108
+// LINT_TAG FE6A0151278A09F695B655E54FFCD83A1D28F5BF8E371348C2DEB15B0834E58B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8651,23 +8651,30 @@ class ShopFloorExecutionController extends ComponentController {
                 //         }
                 //     }
                 // }
-                let ok = true;
                 if (tempData.issuedQuantity != e.oldData.issuedQuantity) {
                     this.oldIssuedQuantity = this.currentLowerRecord.issuedQuantity;
-                    ok = this.transactMaterialModalClickTransactMain(tempData.issuedQuantity, true);
-                    if (ok !== true) {
-                        e.newData.issuedQuantity = this.currentLowerRecord.issuedQuantity;
-                    }
+                    this.timeout(() => {
+                        if ((this.oldIssuedQuantity == 0 || this.oldIssuedQuantity == null) && tempData.issuedQuantity == null) {
+                            this.currentLowerRecord.issuedQuantity = null;
+                            this.updateTotalIssuedQuantities();
+                        } else if ((this.oldIssuedQuantity == 0 || this.oldIssuedQuantity == null) && tempData.issuedQuantity == 0) {
+                            this.currentLowerRecord.issuedQuantity = 0;
+                            this.updateTotalIssuedQuantities();
+                        } else {
+                            this.makeIssuedQuantityNull = tempData.issuedQuantity == null;
+                            this.currentLowerRecord.issuedQuantity = this.oldIssuedQuantity;
+                            this.transactMaterialModalClickTransactMain(tempData.issuedQuantity == null ? -this.oldIssuedQuantity : tempData.issuedQuantity - this.oldIssuedQuantity, true);
+                        }
+                    }, 0);
                 }
 
                 // if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
-                if (ok) {
-                    this.newData.data = angular.copy(e.newData);
-                    this.newData.rowId = angular.copy(e.oldData.id);
-                    this.tcDetailService.rowUpdating(e, this);
-                    this.traceabilityEdited = true;
-                    this.performSnUpperLevelRevValidation();
-                }
+                // if (ok) {
+                this.newData.data = angular.copy(e.newData);
+                this.newData.rowId = angular.copy(e.oldData.id);
+                this.tcDetailService.rowUpdating(e, this);
+                this.traceabilityEdited = true;
+                this.performSnUpperLevelRevValidation();
                 // } else {
                 //     if ( !e.oldData.isInserted ) {
                 //         e.oldData.isModified = true;
@@ -11232,6 +11239,31 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    setDefaultForNewAlloc () {
+        this.lowerLevelTransactionTypeList.forEach(element => {
+            if (element.defaultForNewAlloc === 'T') {
+                this.lowerLevelTransactionType = element.allocStatus;
+            }
+        });
+    }
+
+    setNegativeAlloc () {
+        let found = false;
+        this.lowerLevelTransactionTypeList.forEach(element => {
+            if (!found && element.allocStatus === 'WIP NEGATIVE ISSUE' && element.transactionType == 'N') {
+                this.lowerLevelTransactionType = element.allocStatus;
+                found = true;
+            }
+        });
+        if (!found) {
+            this.lowerLevelTransactionTypeList.forEach(element => {
+                if (element.transactionType === 'N') {
+                    this.lowerLevelTransactionType = element.allocStatus;
+                }
+            });
+        }
+    }
+
     getLowerLevelTransactionMaterialGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -11433,7 +11465,7 @@ class ShopFloorExecutionController extends ComponentController {
     getTotalIssuedQuantityForLl (lowerRecord) {
         let qty = 0;
         for (let row of this.getSimilarLowerRecords(lowerRecord)) {
-            qty += row.issuedQuantity;
+            qty += row.issuedQuantity ? row.issuedQuantity : 0;
         }
         return qty;
     }
@@ -11660,11 +11692,23 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    getNextLowerLevelId () {
+        let id = 1;
+        this.tcLowerLevelList.forEach(item => {
+            if (item.id) {
+                if (item.id >= id) {
+                    id = item.id + 1;
+                }
+            }
+        });
+        return id;
+    }
+
     actuallyCalculateTransaction(lowerRecord, forIssuedQuantity, applyRowChanges) {
         let indexToSelect = this.tcLowerLevelList.indexOf(lowerRecord);
-        if (forIssuedQuantity) {
-            lowerRecord.issuedQuantity = this.oldIssuedQuantity;
-        }
+        // if (forIssuedQuantity) {
+        //     lowerRecord.issuedQuantity = this.oldIssuedQuantity;
+        // }
         let issuedQuantity = lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0;
 
         let findBlankRowMatchingLowerLevel = () => this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
@@ -11689,8 +11733,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.transactMaterialPartQuantity = Number(this.transactMaterialPartQuantity.toFixed(4));
 
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
-            lowerRecord.issuedQuantity = issuedQuantity - this.transactMaterialPartQuantity;
-            if (lowerRecord.issuedQuantity === 0) {
+            lowerRecord.issuedQuantity = this.makeIssuedQuantityNull ? null : issuedQuantity - this.transactMaterialPartQuantity;
+            if (lowerRecord.issuedQuantity === 0 || lowerRecord.issuedQuantity === null) {
                 this.handleLotCodeChange(lowerRecord, null);
                 lowerRecord.lotCode = null;
                 lowerRecord.llSerialNumber = null;
@@ -11716,6 +11760,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
+                newRecord.id = this.getNextLowerLevelId();
                 this.unconfirmLowerLevel(newRecord);
                 this.tcLowerLevelList.push(newRecord);
             }
@@ -11787,7 +11832,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
-                newRecord.id = this.tcLowerLevelList.length;
+                newRecord.id = this.getNextLowerLevelId();
                 // deleteBlankRowIfExists();
                 this.unconfirmLowerLevel(newRecord);
                 this.tcLowerLevelList.push(newRecord);
@@ -11806,6 +11851,7 @@ class ShopFloorExecutionController extends ComponentController {
                 // newRecord.heatCode = "";
                 // newRecord.traceCode = "";
                 // newRecord.container = "";
+                newRecord.id = this.getNextLowerLevelId();
                 newRecord.issuedQuantity = this.transactMaterialPartQuantity;
                 this.updateLowerRecordTransactionRelatedField(newRecord, false);
                 this.tcLowerLevelList.push(newRecord);
@@ -11830,8 +11876,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.createTransactOutBoundRecord(lowerRecord);
                 }
             } else {
-                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-                dataGrid.selectRowsByIndexes(indexToSelect, false);
+                // let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                // dataGrid.selectRowsByIndexes(indexToSelect, false);
             }
         }
         this.updateTotalIssuedQuantities();
@@ -11882,8 +11928,12 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.isNullOrEmptyString(this.lowerLevelTransactionType)) {
             this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_TRANSACTION_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.applyTraceability(this.currentSelectedTransactionModalRecord);
-            this.transactMaterialModalClickTransactMain();
+            if (!this.transactMaterialModalTransactionQuantity || this.transactMaterialModalTransactionQuantity == 0) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_TRANSACTION_QUANTITY'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.applyTraceability(this.currentSelectedTransactionModalRecord);
+                this.transactMaterialModalClickTransactMain();
+            }
         }
     }
 
@@ -12257,16 +12307,17 @@ class ShopFloorExecutionController extends ComponentController {
         if (hasIssuedQuantity) {
             this.issuedQuantityValidation = true;
             this.currentSelectedTransactionModalRecord = null;
+            if (issuedQuantity < 0) {
+                this.setNegativeAlloc();
+                issuedQuantity = -issuedQuantity;
+            } else {
+                this.setDefaultForNewAlloc();
+            }
             this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(issuedQuantity, 4);
         } else {
             this.issuedQuantityValidation = false;
         }
         this.sendTransactionEmailNotification = false;
-        if (!this.transactMaterialModalTransactionQuantity || this.transactMaterialModalTransactionQuantity == 0) {
-            let message = this.vari[0].PLEASE_ENTER_A_TRANSACTION_QUANTITY;
-            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
-        }
         this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
             return row.allocStatus === this.lowerLevelTransactionType;
         });
@@ -12278,8 +12329,8 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
                 let rowIssuedQuantity = row.issuedQuantity ? row.issuedQuantity : 0;
-                if (this.transactMaterialPartQuantity > rowIssuedQuantity) {
-                    let message = this.vari[0].CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED;
+                if (this.transactMaterialPartQuantity > row.issuedQuantity) {
+                    let message = this.getVariMessage('CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED');
                     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -12482,7 +12533,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     saveRecordTraceabilityGridChanges() {
         for (let item of this.tcLowerLevelList) {
-            if ((!this.isNullOrEmpty(item.lotCode) || !this.isNullOrEmpty(item.inventoryItemNumber)) && item.issuedQuantity == null) {
+            if ((!this.isNullOrEmpty(item.lotCode) || !this.isNullOrEmpty(item.inventoryItemNumber)) && (item.issuedQuantity == null || item.issuedQuantity == 0)) {
                 this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_ISSUED_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     let grid = getGridInstance(this.tcLowerLevelGridContainer);
                     let rowIndex = grid.getRowIndexByKey(item.id);
