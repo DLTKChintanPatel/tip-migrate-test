@@ -56,6 +56,8 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CreateOrUpdateRICommonDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
@@ -2476,6 +2478,197 @@ public class ReceivingInspectionCodeMaintenanceService {
         riMaster.setBusinessUnit(businessUnit);
 
         return riMaster;
+    }
+
+    private void validateCommCritInput(CreateOrUpdateRICommonDTO request) throws Exception {
+
+        if(StringHelper.isNullorEmpty(request.getCriteriaCode())) {
+            throw new Exception("Criteria code input must be provided.");
+        }
+        if(request.getCriteriaCode().contains("%")) {
+            throw new Exception("Criteria code input must not have invalid characters - %, ', ~.");
+        }
+        if(StringHelper.isNullorEmpty(request.getBusinessUnit())) {
+            throw new Exception("Business Unit input must be provided.");
+        }
+        if(StringHelper.isNullorEmpty(request.getrStatus())) {
+            throw new Exception("Record Status must be provided. A - Create or update active record, I - delete request");
+        }
+        if(!"I".equals(request.getrStatus())) {
+            if(StringHelper.isNullorEmpty(request.getSamplingMethod())) {
+                throw new Exception("Sampling Method must be provided");
+            }
+            if(request.getSamplingQtyOrPercent() == null && (!request.getrStatus().equals("I"))) {
+                throw new Exception("Sampling quantity or Percent value must be provided.");
+            }
+            if(request.getAqlLevel() == null && (!request.getSamplingMethod().equals("%"))) {
+                throw new Exception("AQL level must be specified for the given sampling method.");
+            }
+            if(StringHelper.isNullorEmpty(request.getInspectionLevel()) && (!request.getSamplingMethod().equals("%"))) {
+                throw new Exception("Inspection level must be specified for the given sampling method.");
+            }
+            int minDecimalPrecision = request.getMinimumDecimalPrecision();
+            if(minDecimalPrecision < 1 || minDecimalPrecision > 6) {
+                throw new Exception("Minimum decimal precision value must be between 1 and 6.");
+            }
+            if(request.getMinimumCharacteristic() != null && (!validateToleranceCharacteristics(request.getMinimumCharacteristic()))) {
+                throw new Exception("Minimum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getNegativeToleranceCharacteristic() != null && (!validateToleranceCharacteristics(request.getNegativeToleranceCharacteristic()))) {
+                throw new Exception("Negative Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getTargetCharacteristic() != null && (!validateToleranceCharacteristics(request.getTargetCharacteristic()))) {
+                throw new Exception("Target characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getBilateralToleranceCharacteristic() != null && (!validateToleranceCharacteristics(request.getBilateralToleranceCharacteristic()))) {
+                throw new Exception("Bilateral tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getMaximumCharacteristic() != null && (!validateToleranceCharacteristics(request.getMaximumCharacteristic()))) {
+                throw new Exception("Maximum characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+            if(request.getPositiveToleranceCharacteristic() != null && (!validateToleranceCharacteristics(request.getPositiveToleranceCharacteristic()))) {
+                throw new Exception("Positive Tolerance characteristic must have a value between -9999999.999999 & 9999999.999999.");
+            }
+        }
+    }
+
+    private static boolean validateToleranceCharacteristics(BigDecimal inputVal) {
+        BigDecimal minimumValue = BigDecimal.valueOf(-9999999.999999);
+        BigDecimal maximumValue = BigDecimal.valueOf(9999999.999999);
+        boolean isValidValue=false;
+        if(inputVal != null) {
+            isValidValue = (inputVal.compareTo(minimumValue) >= 0 &&
+                    inputVal.compareTo(maximumValue) <= 0);
+        }
+        return isValidValue;
+    }
+
+    private void updateAndSaveRiCommonCriteria(CreateOrUpdateRICommonDTO request, RiCommCrit commonCriteria) throws Exception {
+        Date now = dateUtils.getCurrentDBDate();
+        commonCriteria.setAccountability(request.getAccountabilityType());
+        commonCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
+        commonCriteria.setAql(request.getAqlLevel());
+        commonCriteria.setCritRev(commonCriteria.getCritRev() + 1);
+        commonCriteria.setCritDesc(request.getCriteriaDescription());
+        commonCriteria.setMeasurementReq(request.getMeasurementReq());
+        commonCriteria.setCritDate(now);  //Date revised
+        commonCriteria.setWhoModified("system");
+        commonCriteria.setSpecMin(request.getMinimumCharacteristic());
+        commonCriteria.setSpecMax(request.getMaximumCharacteristic());
+        commonCriteria.setTarget(request.getTargetCharacteristic());
+        commonCriteria.setPositiveTolerance(request.getPositiveToleranceCharacteristic());
+        commonCriteria.setNegativeTolerance(request.getNegativeToleranceCharacteristic());
+        commonCriteria.setBilateralTolerance(request.getBilateralToleranceCharacteristic());
+        commonCriteria.setPlanCode(request.getSamplingMethod());
+        commonCriteria.setFirstarticle(request.getAppliesToFirstArticle());
+        commonCriteria.setPeriodicInsp(request.getPeriodicInsp());
+        commonCriteria.setAppliesToCertify(request.getAppliesToCertify());
+        commonCriteria.setSourceInsp(request.getSourceInsp());
+        commonCriteria.setMachineCapable("F");
+        commonCriteria.setMachineDataRetrievalMethod("S");
+        commonCriteria.setLotByLot(request.getAppliesToStandardLot());
+        commonCriteria.setClassification(request.getClassificationCode());
+        commonCriteria.setInspectionLevel(request.getInspectionLevel());
+        commonCriteria.setPercentQty(request.getSamplingQtyOrPercent());
+        commonCriteria.setSkillLevel(request.getSkillLevel());
+        commonCriteria.setEngineering(request.getAppliesToEngineering());
+        //commonCriteria.setRework(request.getAppliesToRework());
+        commonCriteria.setDefectLocation(request.getDefectLocation());
+        commonCriteria.setReferenceLocation(request.getReferenceLocation());
+        commonCriteria.setMeasurementType(request.getMeasurementType());
+        commonCriteria.setToleranceType(request.getToleranceControl());
+        commonCriteria.setPreloadQtyType(request.getPreLoadQtyType());
+        commonCriteria.setNumberRowsPerPiece(Long.valueOf(request.getSpecificRowsPerPiece()));
+        commonCriteria.setToolNumbersRequired(request.getRequireAssetNumberEntry());
+        commonCriteria.setMinimumNumberToolsRequired(Long.valueOf(request.getMinimumNumberOfAssetsRequired()));
+//        commonCriteria.setRequireRevision(request.getRequireRevision());
+//        commonCriteria.setPrvntIfPriorCritIncmp(request.getPrvntProcessingIfPriorCritAreIncomplete());
+        commonCriteria.setMinimumDecimalPrecision(Long.valueOf(request.getMinimumDecimalPrecision()));
+//        if(commonCriteria.getCritCodeOrder() == null) {
+//            commonCriteria.setCritCodeOrder(0L);
+//        }
+        commonCriteria.setInstMtsn(0L);
+        if(!StringHelper.isNullorEmpty(request.getCriteriaInstruction())) {
+            long mtsn = memosDAO.updateMemo("RI", request.getCriteriaInstruction(),
+                    request.getBusinessUnit(),
+                    commonCriteria.getInstMtsn() == null ? 0 : commonCriteria.getInstMtsn());
+            commonCriteria.setInstMtsn(mtsn);
+        }
+
+//        commonCriteria.setReviewCommentsMtsn(0L);
+//        if(!StringHelper.isNullorEmpty(request.getReviewApprovalComments())) {
+//            long mtsn = memosDAO.updateMemo("IP", request.getReviewApprovalComments(),
+//                    request.getBusinessUnit(),
+//                    commonCriteria.getReviewCommentsMtsn() == null ? 0 : commonCriteria.getReviewCommentsMtsn());
+//            commonCriteria.setReviewCommentsMtsn(mtsn);
+//        }
+
+
+        commonCriteria.setCritStatus("N");
+//        commonCriteria.setCompletedBy(null);
+//        commonCriteria.setDateCompleted(null);
+        commonCriteria.setApprovedBy(null);
+        commonCriteria.setDateApproved(null);
+
+        Long instMtsnForHist = memoService.copyMemoForHistRecord("RI", commonCriteria.getBusinessUnit(), commonCriteria.getInstMtsn() == null ? 0 : commonCriteria.getInstMtsn());
+        //Long reviewMtsnForHist = memoService.copyMemoForHistRecord("IP", commonCriteria.getBusinessUnit(), commonCriteria.getReviewCommentsMtsn() == null ? 0 : commonCriteria.getReviewCommentsMtsn());
+
+        RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
+        if ("F".equals(riSetup.getReqCritApproval())) {
+            commonCriteria.setDateApproved(now);
+            commonCriteria.setCritStatus("A");
+            commonCriteria.setApprovedBy("system");
+//            commonCriteria.setCompletedBy("system");
+//            commonCriteria.setDateCompleted(now);
+        } else {
+            commonCriteria.setDateApproved(null);
+            commonCriteria.setCritStatus("W");
+            commonCriteria.setApprovedBy(null);
+//            commonCriteria.setCompletedBy("system");
+//            commonCriteria.setDateCompleted(now);
+        }
+        if(commonCriteria.getRiCommCritPk() == 0){
+            riCommCritDAO.saveRiCommonCriteriaAndHist(commonCriteria, true, request.getRequiredAssetsList(), instMtsnForHist);
+        } else {
+            riCommCritDAO.saveRiCommonCriteriaAndHist(commonCriteria, false, request.getRequiredAssetsList(), instMtsnForHist);
+        }
+    }
+
+    public BaseDTO updateRICommonCriteria(CreateOrUpdateRICommonDTO request) throws Exception {
+        BaseDTO response = null;
+
+        validateCommCritInput(request);
+        request.setCriteriaCode(request.getCriteriaCode().trim().toUpperCase());
+
+        List<String> businessUnitList =  new ArrayList<>(1);
+        businessUnitList.add(request.getBusinessUnit());
+
+
+        RiCommCrit commonCriteria = riCommCritDAO.getRiCommonCriteria(request.getCriteriaCode(), businessUnitList);
+        if(commonCriteria == null) {
+            RiCommCritHist commonCriteriaHist = riCommCritDAO.getRiCommonCriteriaHistRecord(request.getCriteriaCode(), request.getBusinessUnit());
+            if(commonCriteriaHist != null){
+                throw new IllegalStateException("Inactive criteria already exists for the business unit.");
+            }
+            commonCriteria = new RiCommCrit();
+            commonCriteria.setCritCode(request.getCriteriaCode());
+            commonCriteria.setBusinessUnit(request.getBusinessUnit());
+            commonCriteria.setCritRev(0L);
+        }
+//        else if (commCriteriaList.size() == 1) {
+//            commonCriteria = commCriteriaList.get(0);
+//        } else {
+//            throw new IllegalStateException("Bad data in the database. The criteria already exists for the business unit multiple times.");
+//        }
+        if("I".equals(request.getrStatus())) {
+            riCommCritDAO.deleteRiCommonCriteria(commonCriteria);
+        } else {
+            updateAndSaveRiCommonCriteria(request, commonCriteria);
+        }
+        response = new BaseDTO();
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        response.setMessage("Criteria Update Request Successful");
+        return response;
     }
 
 }

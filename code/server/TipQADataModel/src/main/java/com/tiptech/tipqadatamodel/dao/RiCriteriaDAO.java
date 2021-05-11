@@ -2,6 +2,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -987,7 +989,7 @@ public class RiCriteriaDAO extends BaseDAO{
         }
         return null;
     }
-    
+
     public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String critCode, Long risn, List<String> businessUnits, String loginId) throws SQLException {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT RI_RESULT.SKILL_LEVEL, \n" +

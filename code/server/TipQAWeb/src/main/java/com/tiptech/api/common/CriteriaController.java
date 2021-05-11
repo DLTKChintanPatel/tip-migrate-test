@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.ApplicationHealthService;
 import com.tiptech.tipqaservices.service.CriteriaService;
 import com.tiptech.tipqaservices.service.PartGroupService;
+import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,9 @@ public class CriteriaController {
 
     @Autowired
     private CriteriaService criteriaService;
+
+    @Autowired
+    private ReceivingInspectionCodeMaintenanceService riCodeMaintenanceService;
 
     /*@Autowired
     private PartGroupService partGroupService;
@@ -96,6 +100,20 @@ public class CriteriaController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
+        return response;
+    }
+
+    @RequestMapping(value = "/api/updateRICommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO updateRICommonCriteria(@RequestBody CreateOrUpdateRICommonDTO request){
+        BaseDTO response = null;
+        try {
+            response = riCodeMaintenanceService.updateRICommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 
