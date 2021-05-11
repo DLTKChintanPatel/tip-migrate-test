@@ -347,7 +347,7 @@ public class GLotTransactionsDAO {
         }
 
         if(projectId != null && taskId != null) {
-            cr.add(Restrictions.or(Restrictions.eq("projectId", bin),
+            cr.add(Restrictions.or(Restrictions.eq("projectId", projectId),
                     Restrictions.eq("taskId", taskId)));
         }
         else if(projectId == null && taskId == null) {
@@ -357,7 +357,7 @@ public class GLotTransactionsDAO {
 
         else if(projectId == null) {
             cr.add(Restrictions.or(Restrictions.isNull("projectId"),
-                    Restrictions.eq("taskId", projectId)));
+                    Restrictions.eq("taskId", taskId)));
         }
         else {
             cr.add(Restrictions.or(Restrictions.eq("projectId", projectId),
