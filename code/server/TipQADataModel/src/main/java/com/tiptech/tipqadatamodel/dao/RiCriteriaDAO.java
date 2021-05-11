@@ -1,6 +1,7 @@
-// LINT_TAG C1216B7D9A870A195F2F0453762E50D90D2F28D9A6B203C2EC393EBD67E85EAF
+// LINT_TAG A878B1E0800AC4E508B6AA18195AD7D4D35A28F1B56EF9319EBA6DBD9F4A43C6
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -105,27 +107,27 @@ public class RiCriteriaDAO extends BaseDAO{
         predicates.add(builder.in(root.get("businessUnit")).value(requestData.getBusinessUnit()));
         predicates.add(builder.in(root.get("RStatus")).value("A"));
 
-        if(!isNullorEmpty(requestData.getCritCode())){
+        if(!StringHelper.isNullorEmpty(requestData.getCritCode())){
             predicates.add(builder.equal(root.get("critCode"), requestData.getCritCode()));
         }
 
-        if(!isNullorEmpty(requestData.getPartNumber())){
+        if(!StringHelper.isNullorEmpty(requestData.getPartNumber())){
             predicates.add(builder.equal(root.get("partNumber"), requestData.getPartNumber()));
         }
 
-        if(!isNullorEmpty(requestData.getPartRevision())){
+        if(!StringHelper.isNullorEmpty(requestData.getPartRevision())){
             predicates.add(builder.equal(root.get("partRevision"), requestData.getPartRevision()));
         }
 
-        if(!isNullorEmpty(requestData.getSupplier())){
+        if(!StringHelper.isNullorEmpty(requestData.getSupplier())){
             predicates.add(builder.equal(root.get("supplier"), requestData.getSupplier()));
         }
 
-        if(!isNullorEmpty(requestData.getSiteCode())){
+        if(!StringHelper.isNullorEmpty(requestData.getSiteCode())){
             predicates.add(builder.equal(root.get("siteCode"), requestData.getSiteCode()));
         }
 
-        if(!isNullorEmpty(requestData.getManufacturer())){
+        if(!StringHelper.isNullorEmpty(requestData.getManufacturer())){
             predicates.add(builder.equal(root.get("manufacturer"), requestData.getManufacturer()));
         }
 
@@ -133,11 +135,11 @@ public class RiCriteriaDAO extends BaseDAO{
             predicates.add(builder.equal(root.get("poLine"), requestData.getPoLine()));
         }
 
-        if(!isNullorEmpty(requestData.getPoNumber())){
+        if(!StringHelper.isNullorEmpty(requestData.getPoNumber())){
             predicates.add(builder.equal(root.get("poNumber"), requestData.getPoNumber()));
         }
 
-        if(!isNullorEmpty(requestData.getCustomerNumber())){
+        if(!StringHelper.isNullorEmpty(requestData.getCustomerNumber())){
             predicates.add(builder.equal(root.get("customerNumber"), requestData.getCustomerNumber()));
         }
 
@@ -368,6 +370,7 @@ public class RiCriteriaDAO extends BaseDAO{
     // TODO this is NativeSQL version, need to get CriteriaBuilder approach to work, see following commented out method
     public List<RiCriteria> getRiSpecificCriteriaListAndMemoText(String critCode, Date revisedDateFrom, Date revisedDateTo, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String poNumber, Long poLine, String customer, String rStatus,
                                                       String revisedBy, String skillLevel, String accountability, List<String> businessUnitList, String machineDataDeviceId) {
+        List<RiCriteria> responseList = null;
         ArrayList<RiCriteria> response = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -376,7 +379,7 @@ public class RiCriteriaDAO extends BaseDAO{
 
             sql.append("SELECT RIC.*,RMT.MEMO_TEXT \n");
             sql.append("FROM RI_CRITERIA RIC \n");
-            sql.append("LEFT JOIN RI_MEMO_TEXT RMT ON RMT.MTSN =RIC.INST_MTSN AND RMT.BUSINESS_UNIT =RIC.BUSINESS_UNIT   \n");
+            sql.append("INNER JOIN RI_MEMO_TEXT RMT ON RMT.MTSN =RIC.INST_MTSN \n");
             sql.append("WHERE RIC.CRIT_REV = (SELECT MAX(RICIN.CRIT_REV) FROM RI_CRITERIA RICIN WHERE RICIN.CRIT_SN = RIC.CRIT_SN AND RICIN.BUSINESS_UNIT = RIC.BUSINESS_UNIT) \n");
 
             if (!isNullorEmpty(critCode)) {

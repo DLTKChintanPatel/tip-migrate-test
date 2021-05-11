@@ -302,4 +302,77 @@ public class GLotTransactionsDAO {
         return results;
     }
 
+    public GLotTransactions getGLotTransaction(String lotCode, Long taskId, Long projectId,
+                                               String warehouse, String partNumber, String row, String rack, String bin, String subinventory, Long locatorId, String locator, String planningGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GLotTransactions.class);
+        cr.add(Restrictions.eq("businessUnit",businessUnit));
+
+        if(lotCode != null) {
+            cr.add(Restrictions.eq("lotNumber", lotCode));
+        }
+
+        if(warehouse != null) {
+            cr.add(Restrictions.eq("warehouse", warehouse));
+        }
+
+        cr.add(Restrictions.eq("partNumber",partNumber));
+
+        if(row != null) {
+            cr.add(Restrictions.eq("row", row));
+        }
+
+        if(rack != null) {
+            cr.add(Restrictions.eq("rack", rack));
+        }
+
+        if(bin != null) {
+            cr.add(Restrictions.eq("bin", bin));
+        }
+
+        if(subinventory != null) {
+            cr.add(Restrictions.eq("subinventory", subinventory));
+        }
+
+        if(locatorId != null) {
+            cr.add(Restrictions.eq("locatorId", locatorId));
+        }
+
+        if(locator != null) {
+            cr.add(Restrictions.eq("locator", locator));
+        }
+
+        if(planningGroup != null) {
+            cr.add(Restrictions.eq("planningGroup", planningGroup));
+        }
+
+        if(projectId != null && taskId != null) {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", bin),
+                    Restrictions.eq("taskId", taskId)));
+        }
+        else if(projectId == null && taskId == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.isNull("taskId")));
+        }
+
+        else if(projectId == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.eq("taskId", projectId)));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", projectId),
+                    Restrictions.isNull("taskId")));
+        }
+
+        cr.addOrder(Order.desc("gLotTransactionsPk"));
+        cr.setMaxResults(1);
+        List<GLotTransactions> gLotTransactionsList =  cr.list();
+        if(gLotTransactionsList.isEmpty()) {
+            return null;
+        } else {
+            return gLotTransactionsList.get(0);
+        }
+    }
+
+
 }

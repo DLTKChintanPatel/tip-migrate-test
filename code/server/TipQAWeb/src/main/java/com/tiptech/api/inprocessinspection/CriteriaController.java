@@ -2,6 +2,7 @@ package com.tiptech.api.inprocessinspection;
 
 import com.tiptech.api.info.ApplicationHealthController;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CreateOrUpdateIPCommonDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -23,7 +24,7 @@ public class CriteriaController {
     @Autowired
     private CriteriaService criteriaService;
 
-    @Autowired
+    /*@Autowired
     private PartGroupService partGroupService;
 
     @RequestMapping(value = "/api/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
@@ -84,9 +85,22 @@ public class CriteriaController {
         }
 
         return response;
+    }*/
+
+    @RequestMapping(value = "/api/updateIPCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO updateIPCommonCriteria(@RequestBody CreateOrUpdateIPCommonDTO request){
+        BaseDTO response = null;
+        try {
+            response = criteriaService.updateIPCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
     }
-
-
 
 
 }
