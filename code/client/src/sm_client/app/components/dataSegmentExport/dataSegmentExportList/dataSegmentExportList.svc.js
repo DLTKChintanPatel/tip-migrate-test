@@ -1,15 +1,15 @@
-// LINT_TAG F4F8A59E2F8DB7333A93E0B3C6EDD56B5574F60AA4B79CC2E08D65610B40095F
+// LINT_TAG 6AF2A40CCE259920A14EB02DDD2A4EAD5FB35D2A36747111CE4C6E2C27584358
 'use strict';
 
 class DataSegmentExportListService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
-    
+
     getDataSegmentExportListing(params) {
         return this.dataService.getDataSegmentExportListing(params).then(result => result.data);
     }
-    
+
     getListGridColumns(lang) {
         let columns = [
             {
@@ -219,6 +219,21 @@ class DataSegmentExportListService {
                 "alignment": 'center',
                 "dataField": 'spcVariable',
                 "caption":   lang.DATA_SEGMENT_SPC_VARIABLE_VALUE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'startTime',
+                "caption":   lang.START_TIME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'endTime',
+                "caption":   lang.END_TIME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'elapsedTime',
+                "caption":   lang.ELAPSED_TIME
             },
         ];
         return columns;
