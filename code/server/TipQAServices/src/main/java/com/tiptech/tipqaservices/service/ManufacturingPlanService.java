@@ -1,4 +1,4 @@
-// LINT_TAG 2E46633852D2B60BB1799F363AE3802907DE58E2EE734EAF49C6110A30E3E773
+// LINT_TAG 7225EC1F05660A293567F48B63E438EA980ACAAF0A15748E241F8C0753B5D02
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4245,7 +4245,7 @@ public class ManufacturingPlanService {
             List<SnSpecInstructions> specificInstructionsList;
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
             GItemMaster gItemMaster = itemDAO.getGItemMaster(workOrder.getPartNumber(), workOrder.getBusinessUnit());
-            Long routeNumber = !isNull(gItemMaster) ? gItemMaster.getRouteNumber() : 0L;
+            Long routeNumber = !isNull(gItemMaster) && gItemMaster.getRouteNumber() != null ? gItemMaster.getRouteNumber() : 0L;
             WoOpStepResultTextDTO woOpStepResult = new WoOpStepResultTextDTO();
             copyProperties(oldStep, woOpStepResult);
 
