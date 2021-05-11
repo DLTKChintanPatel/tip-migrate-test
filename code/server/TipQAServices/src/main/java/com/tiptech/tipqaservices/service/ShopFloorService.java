@@ -3336,7 +3336,7 @@ public class ShopFloorService {
         }
         if(allOperationsComplete || request.isForceClose()){
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
-            if(businessUnitObj.getActivateOutboundMfg().equals("T")){
+            if(businessUnitObj.getActivateOutboundWoComp().equals("T")){
                 createOutBoudRecordsForShopFloorWO(request);
             }
             GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit() );
