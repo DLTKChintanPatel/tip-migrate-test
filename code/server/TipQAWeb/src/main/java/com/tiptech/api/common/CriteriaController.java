@@ -1,10 +1,7 @@
-package com.tiptech.api.inprocessinspection;
+package com.tiptech.api.common;
 
 import com.tiptech.api.info.ApplicationHealthController;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CreateOrUpdateIPCommonDTO;
-import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.ApplicationHealthService;
 import com.tiptech.tipqaservices.service.CriteriaService;
@@ -92,6 +89,21 @@ public class CriteriaController {
         BaseDTO response = null;
         try {
             response = criteriaService.updateIPCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/api/updateRICriteriaRelation", method = RequestMethod.PUT)
+    public BaseDTO updateIPCommonCriteria(@RequestBody RICriteriaRelationRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = criteriaService.updateRICriteriaRelation(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
