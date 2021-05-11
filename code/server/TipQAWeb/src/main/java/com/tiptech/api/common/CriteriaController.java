@@ -117,6 +117,20 @@ public class CriteriaController {
         return response;
     }
 
+    @RequestMapping(value = "/api/updateRISpecificCriteria", method = RequestMethod.PUT)
+    public BaseDTO updateRISpecificCriteria(@RequestBody CreateOrUpdateRISpecificDTO request){
+        BaseDTO response = null;
+        try {
+            response = riCodeMaintenanceService.updateRISpecificCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/api/updateRICriteriaRelation", method = RequestMethod.PUT)
     public BaseDTO updateRICriteriaRelation(@RequestBody RICriteriaRelationRequestDTO request){
         BaseDTO response = null;
