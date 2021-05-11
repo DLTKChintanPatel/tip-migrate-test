@@ -68,9 +68,6 @@ public class CriteriaService {
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
 
-    @Autowired
-    private WarehouseDAO warehouseDAO;
-
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
