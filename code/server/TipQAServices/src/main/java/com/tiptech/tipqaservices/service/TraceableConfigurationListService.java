@@ -4543,7 +4543,15 @@ public class TraceableConfigurationListService {
                 return response;
             }
 
-            GLotTransactions gLotTransaction = gLotTransactionDao.getGLotTransaction(requestDTO.getLowerLevelLotCode(), requestDTO.getTaskId(), requestDTO.getProjectId(),
+            List<String> buList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+            TcmInventory tcmInventory = tcmInventoryDAO.getTCMInventoryRecord(buList,requestDTO.getLowerLevelPartNumber(), requestDTO.getLowerLevelInventoryItemNumber(), "A");
+
+            if (tcmInventory == null) {
+                response.setMessage("Entered Inventory Number is invalid.");
+                return response;
+            }
+
+            GLotTransactions gLotTransaction = gLotTransactionDao.getGLotTransaction(tcmInventory.getLotCode(), requestDTO.getTaskId(), requestDTO.getProjectId(),
                     requestDTO.getWarehouse(), requestDTO.getLowerLevelPartNumber(), requestDTO.getRow(), requestDTO.getRack(), requestDTO.getBin(), requestDTO.getSubinventory(), requestDTO.getLocatorId(), requestDTO.getLocator(), requestDTO.getPlanningGroup(), requestDTO.getBusinessUnit());
             BigDecimal newTranTransactionQty = null;
             if(gLotTransaction == null) {
@@ -4572,21 +4580,13 @@ public class TraceableConfigurationListService {
                     return response;
                 }
 
-                List<String> buList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
-                TcmInventory tcmInventory = tcmInventoryDAO.getTCMInventoryRecord(buList,requestDTO.getLowerLevelPartNumber(), requestDTO.getLowerLevelInventoryItemNumber(), "A");
-
-                if(tcmInventory == null) {
-                    response.setMessage("Entered Inventory Number is invalid.");
-                    return response;
-                } else {
-                    if ("F".equals(tcmInventory.getContainerOpened())) {
-                        //If container is not opened, then open and set ShelfLifeWipExpirationDate
-                        tcmInventory.setContainerOpened("T");
-                        tcmInventory.setDateContainerOpened(now);
-                        if (tcmInventory.getShelfLifeDaysWip() != null) {
-                            Date newShelfLifeWipExpirationDate = dateUtils.addDay(tcmInventory.getDateContainerOpened(), tcmInventory.getShelfLifeDaysWip().intValue());
-                            tcmInventory.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
-                        }
+                if ("F".equals(tcmInventory.getContainerOpened())) {
+                    //If container is not opened, then open and set ShelfLifeWipExpirationDate
+                    tcmInventory.setContainerOpened("T");
+                    tcmInventory.setDateContainerOpened(now);
+                    if (tcmInventory.getShelfLifeDaysWip() != null) {
+                        Date newShelfLifeWipExpirationDate = dateUtils.addDay(tcmInventory.getDateContainerOpened(), tcmInventory.getShelfLifeDaysWip().intValue());
+                        tcmInventory.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }
                 }
 
@@ -4595,8 +4595,8 @@ public class TraceableConfigurationListService {
                 for(LowerLevelResponseDTO tcLowerLevel: lowerLevelConfigurations) {
                     if(tcLowerLevel.getLlPartNumber().equals(requestDTO.getLowerLevelPartNumber()) &&
                             (StringHelper.isNullorEmpty(tcLowerLevel.getLlSerialNumber()) || tcLowerLevel.getLlSerialNumber().equals(requestDTO.getLowerLevelSerialNumber())) &&
-                            (tcLowerLevel.getStepOrder() == null || requestDTO.getLowerLevelStepOrder() != null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder())) &&
-                            (tcLowerLevel.getLlRefDesignator() == null || requestDTO.getLowerLevelRefDesignator() != null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelRefDesignator()))) {
+                            (tcLowerLevel.getStepOrder() == null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder())) &&
+                            (tcLowerLevel.getLlRefDesignator() == null || tcLowerLevel.getLlRefDesignator().equals(requestDTO.getLowerLevelRefDesignator()))) {
                         tcLowerLevel.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                         tcLowerLevel.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
                         tcLowerLevel.setContainer(tcmInventory.getContainer());
