@@ -1,4 +1,4 @@
-// LINT_TAG BDEF6CD0AECF6ECA7F56F38DA236EC1DFA31452D4EF4ED0F13BB378C9E658F9A
+// LINT_TAG 7A72037C3E8439266CB0FB98BD580CCF2052136F688104B55BA3A27D7B5A6D01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,6 +329,9 @@ public class WorkOrderService {
 
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
+
+    @Autowired
+    private SpecInstructionService specInstructionService;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -2265,14 +2268,10 @@ public class WorkOrderService {
 
             // finding the existing specific instruction for cloning those to new changes
             if(isOperationCodeUpdated){
-                boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
-                Date now = dateUtils.getCurrentDBDate();
-                SpecInstructionDataSegmentDTO specInstructionDataSegment = manufacturingPlanService.getSpecificInstructionsByOperationForCopy(
-                        operation, businessUnits, woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), ignoreCloningSpecInst,
-                        workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getMrpRouteRev(),
-                        workOrderNew.getAlternate(), routeNumber,dataSegmentsOfPlanZeroInsts);
+                SpecInstructionDataSegmentDTO specInstructionDataSegment = getSpecificInstructionsByOperationForCopy(workOrderNew, woOpStepResult, operation, businessUnits, routeNumber, dataSegmentsOfPlanZeroInsts);
 
                 // updating new instructions with work order data
+                Date now = dateUtils.getCurrentDBDate();
                 for (SnSpecInstructions instruction : specInstructionDataSegment.getSpecInstructionList()) {
                     SnSpecInstructions copiedSnSpecInstruction = manufacturingPlanService.getCopiedSnSpecInstruction(instruction, workOrderNew, "NEW", now, null);
                     instructionList.add(copiedSnSpecInstruction);
@@ -2725,5 +2724,38 @@ public class WorkOrderService {
             instruction.setRouteNumber(routeNumber);
             instructionsList.add(instruction);
         }
+    }
+
+
+    public SpecInstructionDataSegmentDTO getSpecificInstructionsByOperationForCopy(
+            GWorkOrders workOrder,
+            WoOpStepResultTextDTO woOpStepResult,
+            GOperation operation,
+            List<String> businessUnits,
+            Long routeNumber,
+            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts) throws SQLException, IOException {
+        List <SnSpecInstructions> instructions = new ArrayList<>();
+        SpecInstructionDataSegmentDTO specInstructionDataSegment = new SpecInstructionDataSegmentDTO();
+        boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
+
+        if(operation != null){
+            if(operation.getPlanNumber() == 0 && (!"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
+                specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
+                        workOrder.getPartRevision(), operation.getPlanNumber(), operation.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
+                        instructions, dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber);
+
+                specInstructionDataSegment.setHasDataSegment(true);
+            }else {
+                Map<Long,SnSpecInstructions> instructionRelList = new HashMap<Long,SnSpecInstructions>();
+                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
+                BeanUtils.copyProperties(woOpStepResult, step);
+                cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, instructionRelList, businessUnits, operation.getRouteCode(), routeNumber,0,0);
+                specInstructionDataSegment.setHasDataSegment(false);
+            }
+        }
+
+        specInstructionDataSegment.setSpecInstructionList(instructions);
+
+        return specInstructionDataSegment;
     }
 }

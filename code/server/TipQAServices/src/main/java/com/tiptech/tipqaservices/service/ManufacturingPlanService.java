@@ -1,4 +1,4 @@
-// LINT_TAG 2F104A48CAD34430375A2F580F1E868B5D1C17B468DEABE8A726F62586CC7C0A
+// LINT_TAG 10E5025B9231161241C8492CE1539382EC899103FC76A2DE901B4767F8123CB2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -67,7 +67,6 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.SpecInstructionDataSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
@@ -4745,66 +4744,6 @@ public class ManufacturingPlanService {
             }
         }
         return childWOList;
-    }
-
-    /**
-     * The Instructions associated to the Operation code depend on the Operation Code
-     *  a. Common Operation Code Plan Number = '0' Clone = 'F', then don't copy/clone
-     *  b. Common Operation Code Plan Number = '0' Clone = 'T', then copy/clone if Specific Instructions exist and will be concatenated if multiple as like manufacturing plan developed under TWJ-4321
-     *  c. Operation Code (not common) Plan Number = '0' copy/clone if Specific Instruction exist for the Operation Code, Plan Number = '0' ignoring Step and Sub-Step Order
-     *  c. Operation Code (not common) Plan Number <> '0' copy/clone any associated instructions using the Operation Code, Plan Number, Plan Revision selected if only a single Instruction exists.
-     *     If multiple Step Sub Step Combination exist, only copy the matching Step Sub Step Instruction record. If multiple and no matching Step Order Sub Step exist, then do not copy
-     * @param operation
-     * @param businessUnits
-     * @param stepOrder
-     * @param stepOrderSub
-     * @return List of SnSpecInstructions
-     */
-    public SpecInstructionDataSegmentDTO getSpecificInstructionsByOperationForCopy(
-            GOperation operation,
-            List<String> businessUnits,
-            Long stepOrder,
-            Long stepOrderSub,
-            boolean ignoreCloningSpecInst,
-            String partNumber,
-            String partRevision,
-            String mrpRouteRev,
-            String alternate,
-            Long routeNumber,
-            Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts) throws SQLException, IOException {
-        List <SnSpecInstructions> instructions = new ArrayList<>();
-        SpecInstructionDataSegmentDTO specInstructionDataSegment = new SpecInstructionDataSegmentDTO();
-
-        if(operation != null){
-            if("T".equals(operation.getCommonOperation())){
-                if(operation.getPlanNumber() == 0 && !ignoreCloningSpecInst){
-                   specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(),
-                            stepOrder, stepOrderSub,
-                            partNumber, partRevision,
-                            operation.getPlanNumber(), operation.getPlanRevision(), mrpRouteRev, alternate, operation.getBusinessUnit(), instructions,
-                           dataSegmentsOfPlanZeroInsts, businessUnits, operation.getRouteCode(), routeNumber);
-
-                    specInstructionDataSegment.setHasDataSegment(true);
-                }
-
-            } else{
-                if(operation.getPlanNumber() == 0){
-                    instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnits, operation.getOperationCode(), null,false,null, null, true, true);
-                } else {
-                    instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnits, operation.getOperationCode(), null,false,null, null, false, true);
-
-                    if(instructions != null && instructions.size() > 1){
-                        instructions = instructions.stream().filter( instruction -> instruction.getStepOrder().equals(stepOrder) && instruction.getStepOrderSub().equals(stepOrderSub)).collect(Collectors.toList());
-                    }
-                }
-
-                specInstructionDataSegment.setHasDataSegment(false);
-            }
-        }
-
-        specInstructionDataSegment.setSpecInstructionList(instructions);
-
-        return specInstructionDataSegment;
     }
 
     public GOperation getOperationOfSpecificInstruction(SnSpecInstructions specInstructions) {
