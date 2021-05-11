@@ -1,4 +1,4 @@
-// LINT_TAG 988ED388A20CE3B56A174E82BA54B5A8E915CE5CDCB1579A37914915EFA9CAFC
+// LINT_TAG F64780E55CEE6523098DD1699B93D5E7B32FC6E2D3C7AB788CCDDD6A42B9FD82
 'use strict';
 import $log from 'hlog';
 import DataSegmentExportController from '../dataSegmentExport.controller';
@@ -14,15 +14,15 @@ class DataSegmentExportListController extends DataSegmentExportController {
         this.dataSegmentExportGridListContainer = this.enums.DATA_SGEMENT_EXPORT_GRID_CONTAINER;
         this.dataSegmentExportListGridGenericName = this.enums.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME;
         this.dataSegmentExportListGridConfig = this.getListGridConfigs(this);
-        
+
         this.queryArg = {
-            "queryType":           'SFE_DS_EXP',
-            "accessName":          '',
-            "useDefault":          true,
-            "loadFunction":        this.queryData,
-            "autoLoad":            false,
-            "ctx":                 this,
-            "disableQuickFind":    true
+            "queryType":        'SFE_DS_EXP',
+            "accessName":       '',
+            "useDefault":       true,
+            "loadFunction":     this.queryData,
+            "autoLoad":         false,
+            "ctx":              this,
+            "disableQuickFind": true
         };
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -98,25 +98,25 @@ class DataSegmentExportListController extends DataSegmentExportController {
     }
 
     deriveDataSegmentSpecificFieldsFromSegmentListing(segmentListing) {
-        if(segmentListing && segmentListing.length > 0) {
+        if (segmentListing && segmentListing.length > 0) {
             for (let segmentRecord of segmentListing) {
                 if (this.isNullOrUndefined(segmentRecord.identifier)) {
                     segmentRecord.identifier = this.startingIdentifier;
                     this.startingIdentifier += 1;
-                    if(segmentRecord.elementType == 'input' || segmentRecord.elementType == 'checkbox' || segmentRecord.elementType == 'dropdown' 
+                    if (segmentRecord.elementType == 'input' || segmentRecord.elementType == 'checkbox' || segmentRecord.elementType == 'dropdown'
                         || segmentRecord.elementType == 'radiogroup' || segmentRecord.elementType == 'textarea' || segmentRecord.elementType == 'attachmentbarWithTextarea') {
                         this.populateSegmentSpecificField('Txt', segmentRecord, segmentRecord.textVal);
-                    } else if(segmentRecord.elementType == 'number') {
+                    } else if (segmentRecord.elementType == 'number') {
                         this.populateSegmentSpecificField('Num', segmentRecord, segmentRecord.numberVal);
-                    } else if(segmentRecord.elementType == 'date' || segmentRecord.elementType == 'datetime' || segmentRecord.elementType == 'datetimewithstamp') {
+                    } else if (segmentRecord.elementType == 'date' || segmentRecord.elementType == 'datetime' || segmentRecord.elementType == 'datetimewithstamp') {
                         this.populateSegmentSpecificField('Date', segmentRecord, this.frmtDateToDate(segmentRecord.dateVal));
-                    } else if(segmentRecord.elementType == 'recordAsset') {
+                    } else if (segmentRecord.elementType == 'recordAsset') {
                         this.populateRecordAssetSpecificFields(segmentRecord);
-                    } else if(segmentRecord.elementType == 'customDataCalculation') {
+                    } else if (segmentRecord.elementType == 'customDataCalculation') {
                         this.handleCustomDataCalcSegmentType(segmentRecord);
-                    } else if(segmentRecord.elementType == 'timeLapseEvent') {
+                    } else if (segmentRecord.elementType == 'timeLapseEvent') {
                         this.handleTimeLapseSegmentType(segmentRecord);
-                    } else if(segmentRecord.elementType == 'spcDataEntry') {
+                    } else if (segmentRecord.elementType == 'spcDataEntry') {
                         this.handleSpcDataSegmentType(segmentRecord);
                     }
                 }
@@ -126,24 +126,24 @@ class DataSegmentExportListController extends DataSegmentExportController {
 
     replicateSegementRowForCustomSegments(gridRows, segmentRecord) {
         let populateMethod = null;
-        if(segmentRecord.elementType == "customDataCalculation") {
+        if (segmentRecord.elementType == "customDataCalculation") {
             populateMethod = this.populateCustomDataCalcSpecificFields;
-        } else if(segmentRecord.elementType == "timeLapseEvent") {
+        } else if (segmentRecord.elementType == "timeLapseEvent") {
             populateMethod = this.populateTimeLapseSpecificFields;
-        } else if(segmentRecord.elementType == "spcDataEntry") {
+        } else if (segmentRecord.elementType == "spcDataEntry") {
             populateMethod = this.populateSpcSpecificFields;
         }
 
-        for(let i = 0; i < gridRows.length; i++) {
+        for (let i = 0; i < gridRows.length; i++) {
             let row = gridRows[i];
-            if(i > 0) {
+            if (i > 0) {
                 //repeating the various data elements in the list if a Data segment contains more than one row
                 let repeatedRow = angular.copy(segmentRecord);
                 repeatedRow.identifier = this.startingIdentifier;
                 this.startingIdentifier += 1;
                 populateMethod(repeatedRow, row);
                 this.domain.dataSegmentExportListGridData.splice(this.domain.dataSegmentExportListGridData.indexOf(segmentRecord)
-                , 0, repeatedRow);
+                    , 0, repeatedRow);
             } else {
                 populateMethod(segmentRecord, row);
             }
@@ -160,7 +160,6 @@ class DataSegmentExportListController extends DataSegmentExportController {
     populateSpcSpecificFields(segmentRecord, row) {
         segmentRecord.spcVariable = row.variable;
     }
-
 
     //Time-Lapse
     handleTimeLapseSegmentType(segmentRecord) {
@@ -187,11 +186,11 @@ class DataSegmentExportListController extends DataSegmentExportController {
 
     //Custom Data Calculation
     handleCustomDataCalcSegmentType(segmentRecord) {
-        if(segmentRecord.customDataCalcGrid) {
+        if (segmentRecord.customDataCalcGrid) {
             let customGrid = JSON.parse(segmentRecord.customDataCalcGrid).customGrid;
-            if(customGrid && customGrid.length > 0) {
+            if (customGrid && customGrid.length > 0) {
                 this.replicateSegementRowForCustomSegments(customGrid, segmentRecord);
-            } 
+            }
         }
     }
 
@@ -205,16 +204,15 @@ class DataSegmentExportListController extends DataSegmentExportController {
         segmentRecord.customFormula = customRow.formula;
     }
 
-    
     //Record Asset
     populateRecordAssetSpecificFields(segmentRecord) {
-        if(segmentRecord.attributes.includes('assetNumber')) {
+        if (segmentRecord.attributes.includes('assetNumber')) {
             segmentRecord.recordAssetAssetNum = segmentRecord.assetValue;
-        } else if(segmentRecord.attributes.includes('assetFamily')) {
+        } else if (segmentRecord.attributes.includes('assetFamily')) {
             segmentRecord.recordAssetAssetFam = segmentRecord.assetValue;
         }
     }
-    
+
     //Generic segments like textbox, number, date
     populateSegmentSpecificField(extension, segmentRecord, dataValue) {
         let dataField = segmentRecord.elementType + extension;
@@ -236,7 +234,6 @@ class DataSegmentExportListController extends DataSegmentExportController {
         }
         return dataField;
     }
-
 }
 
 export default DataSegmentExportListController;
