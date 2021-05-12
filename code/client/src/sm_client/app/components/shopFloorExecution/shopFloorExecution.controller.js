@@ -1,4 +1,4 @@
-// LINT_TAG 1980E051BB15FBA79B2A9EF28DFBE385A5F5E81D9AF4FA681FE0B939DD6407A5
+// LINT_TAG FE6A0151278A09F695B655E54FFCD83A1D28F5BF8E371348C2DEB15B0834E58B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11706,9 +11706,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     actuallyCalculateTransaction(lowerRecord, forIssuedQuantity, applyRowChanges) {
         let indexToSelect = this.tcLowerLevelList.indexOf(lowerRecord);
-        if (forIssuedQuantity) {
-            lowerRecord.issuedQuantity = this.oldIssuedQuantity;
-        }
+        // if (forIssuedQuantity) {
+        //     lowerRecord.issuedQuantity = this.oldIssuedQuantity;
+        // }
         let issuedQuantity = lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0;
 
         let findBlankRowMatchingLowerLevel = () => this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
@@ -11876,8 +11876,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.createTransactOutBoundRecord(lowerRecord);
                 }
             } else {
-                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-                dataGrid.selectRowsByIndexes(indexToSelect, false);
+                // let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                // dataGrid.selectRowsByIndexes(indexToSelect, false);
             }
         }
         this.updateTotalIssuedQuantities();

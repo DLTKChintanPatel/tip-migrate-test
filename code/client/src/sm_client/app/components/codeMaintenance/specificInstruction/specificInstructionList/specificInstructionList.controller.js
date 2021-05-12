@@ -1,4 +1,4 @@
-// LINT_TAG D7C88F3FC8A68B625E71D3E08A276D1F34668B991E880B049E488E9370C38CC2
+// LINT_TAG BD1A2BE9CD9BA3155D740EE3F1EAEF49B6F5730EB773DB3F4E42B55C502843BA
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -32,7 +32,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionList tip:logout" );
             self1.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
+            var doLogout = self1.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
