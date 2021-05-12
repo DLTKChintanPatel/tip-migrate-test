@@ -4,7 +4,7 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import uiConfigRskIdentification from './uiConfigRskIdentification/uiConfigRskIdentification'
+//import uiConfigRskIdentification from './uiConfigRskIdentification/uiConfigRskIdentification'
 //import uiConfigRskDiscrepancy from './uiConfigRskDiscrepancy/uiConfigRskDiscrepancy';
 //import uiConfigRskCauseCorrectiveAction from './uiConfigRskCauseRiskManagement/uiConfigRskCauseCorrectiveAction';
 //import uiConfigRskFollowup from './uiConfigRskFollowup/uiConfigRskFollowup';
@@ -27,7 +27,7 @@ let rskTypeUiConfigComponent = function(){
 let rsktypeuiconfig = angular.module( 'rsktypeuiconfig', [
     'ui.router',
     'ui.bootstrap',
-    uiConfigRskIdentification.name,
+  //  uiConfigRskIdentification.name,
    // uiConfigRskDiscrepancy.name,
     //uiConfigRskCauseCorrectiveAction.name,
     //uiConfigRskFollowup.name,
