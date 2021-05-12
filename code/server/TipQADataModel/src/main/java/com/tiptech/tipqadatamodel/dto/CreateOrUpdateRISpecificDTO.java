@@ -30,7 +30,6 @@ public class CreateOrUpdateRISpecificDTO {
 
     private String appliesToFirstArticle = "T";
     private String appliesToStandardLot = "T";
-    private String appliesToRework = "T";
     private String appliesToEngineering = "T";
     private String appliesToCertified = "T";
     private String appliesToSourceInspection = "T";
@@ -194,15 +193,7 @@ public class CreateOrUpdateRISpecificDTO {
         this.appliesToStandardLot = appliesToStandardLot;
     }
 
-    public String getAppliesToRework() {
-        return appliesToRework;
-    }
-
-    public void setAppliesToRework(String appliesToRework) {
-        this.appliesToRework = appliesToRework;
-    }
-
-    public String getAppliesToEngineering() {
+   public String getAppliesToEngineering() {
         return appliesToEngineering;
     }
 
@@ -596,7 +587,6 @@ public class CreateOrUpdateRISpecificDTO {
                 ", inspectionLevel='" + inspectionLevel + '\'' +
                 ", appliesToFirstArticle='" + appliesToFirstArticle + '\'' +
                 ", appliesToStandardLot='" + appliesToStandardLot + '\'' +
-                ", appliesToRework='" + appliesToRework + '\'' +
                 ", appliesToEngineering='" + appliesToEngineering + '\'' +
                 ", appliesToCertified='" + appliesToCertified + '\'' +
                 ", appliesToSourceInspection='" + appliesToSourceInspection + '\'' +
