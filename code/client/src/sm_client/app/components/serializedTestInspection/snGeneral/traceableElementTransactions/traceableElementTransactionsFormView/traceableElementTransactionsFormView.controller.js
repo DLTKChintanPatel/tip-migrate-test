@@ -1,4 +1,4 @@
-// LINT_TAG 3EC38C5E51845C424C989857DC25C195A505ACB0A70575767FB9997CDB01DD55
+// LINT_TAG 3D999827D4775091C0ACBF7DDED7100189D238B9733E0FB3E448398E1CB5B4ED
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -1070,6 +1070,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         this.buildCustomDataElements();
                         this.updateInstView(data.customElementsData);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
+                    } else {
+                        this.setSpecInst();
                     }
                 }
             });
