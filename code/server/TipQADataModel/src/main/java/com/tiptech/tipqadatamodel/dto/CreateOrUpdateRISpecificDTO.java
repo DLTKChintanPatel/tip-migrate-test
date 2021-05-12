@@ -28,7 +28,6 @@ public class CreateOrUpdateRISpecificDTO {
     private String inspectionLevel; //Validate based on Sampling Method for not null or empty [Is a validation for correct value needed ???]
 
 
-    private String requireRevision = "F";
     private String appliesToFirstArticle = "T";
     private String appliesToStandardLot = "T";
     private String appliesToRework = "T";
@@ -177,14 +176,6 @@ public class CreateOrUpdateRISpecificDTO {
 
     public void setInspectionLevel(String inspectionLevel) {
         this.inspectionLevel = inspectionLevel;
-    }
-
-    public String getRequireRevision() {
-        return requireRevision;
-    }
-
-    public void setRequireRevision(String requireRevision) {
-        this.requireRevision = requireRevision;
     }
 
     public String getAppliesToFirstArticle() {
@@ -603,7 +594,6 @@ public class CreateOrUpdateRISpecificDTO {
                 ", samplingMethod='" + samplingMethod + '\'' +
                 ", aqlLevel=" + aqlLevel +
                 ", inspectionLevel='" + inspectionLevel + '\'' +
-                ", requireRevision='" + requireRevision + '\'' +
                 ", appliesToFirstArticle='" + appliesToFirstArticle + '\'' +
                 ", appliesToStandardLot='" + appliesToStandardLot + '\'' +
                 ", appliesToRework='" + appliesToRework + '\'' +
