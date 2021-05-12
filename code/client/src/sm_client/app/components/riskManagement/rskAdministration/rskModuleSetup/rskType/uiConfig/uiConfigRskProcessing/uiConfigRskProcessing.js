@@ -7,14 +7,14 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
-import rskDiscrepancyService from '../../../../../rskDiscrepancy/rskDiscrepancy.svc';
+import rskProcessingService from '../../../../../rskProcessing/rskProcessing.svc';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../rskDiscrepancy/rskDiscrepancy.html!text';
-import controller from '../../../../../rskDiscrepancy/rskDiscrepancy.controller';
+import template from '../../../../../rskProcessing/rskProcessing.html!text';
+import controller from '../../../../../rskProcessing/rskProcessing.controller';
 
-let rskTypeUiConfigrskDiscrepancyComponent = function(){
+let rskTypeUiConfigrskProcessingComponent = function(){
 	return {
 		template,
 		controller,
@@ -25,19 +25,19 @@ let rskTypeUiConfigrskDiscrepancyComponent = function(){
 	};
 };
 
-let rskDiscrepancy = angular.module('rskTypeUiConfigrskDiscrepancy', [
+let rskProcessing = angular.module('rskTypeUiConfigrskProcessing', [
 	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsktypeuiconfig.rskDiscrepancy', {
-                url: '/rskDiscrepancy',
-                template: '<rskDiscrepancy></rskDiscrepancy>'
+            .state('app.rsktype.rsktypeuiconfig.rskprocessing', {
+                url: '/rskprocessing',
+                template: '<rskprocessing></rskprocessing>'
             });
     })
-.directive('rsktypeuiconfigrskDiscrepancy', rskTypeUiConfigrskDiscrepancyComponent)
-.factory('rskDiscrepancyService', rskDiscrepancyService.factory);
+.directive('rsktypeuiconfigrskProcessing', rskTypeUiConfigrskProcessingComponent)
+.factory('rskProcessingService', rskProcessingService.factory);
 
-export default rskDiscrepancy;
+export default rskProcessing;

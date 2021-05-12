@@ -5,10 +5,8 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import uiConfigRskIdentification from './uiConfigRskIdentification/uiConfigRskIdentification'
-//import uiConfigRskDiscrepancy from './uiConfigRskDiscrepancy/uiConfigRskDiscrepancy';
-//import uiConfigRskCauseCorrectiveAction from './uiConfigRskCauseRiskManagement/uiConfigRskCauseCorrectiveAction';
-//import uiConfigRskFollowup from './uiConfigRskFollowup/uiConfigRskFollowup';
-//import uiConfigRskClosure from './uiConfigRskClosure/uiConfigRskClosure';
+import uiConfigRskProcessing from './uiConfigRskProcessing/uiConfigRskProcessing';
+import uiConfigRskClosure from './uiConfigRskClosure/uiConfigRskClosure';
 
 import template from './uiConfig.html!text';
 import controller from '../rskTypeState.controller';
@@ -27,11 +25,9 @@ let rskTypeUiConfigComponent = function(){
 let rsktypeuiconfig = angular.module( 'rsktypeuiconfig', [
     'ui.router',
     'ui.bootstrap',
-     uiConfigRskIdentification.name
-   // uiConfigRskDiscrepancy.name,
-    //uiConfigRskCauseCorrectiveAction.name,
-    //uiConfigRskFollowup.name,
-    //uiConfigRskClosure.name
+     uiConfigRskIdentification.name,
+     uiConfigRskProcessing.name,
+     uiConfigRskClosure.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

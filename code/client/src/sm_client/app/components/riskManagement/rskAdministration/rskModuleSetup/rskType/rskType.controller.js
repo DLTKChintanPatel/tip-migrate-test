@@ -508,7 +508,7 @@ class RskTypeController extends ComponentController {
                         this.domain.rskTypeGridResults = angular.copy(this.domain.rskTypeGridData);
                         this.domain.rskTypeFilterValue = "";
                         this.domain.isScreenReadOnly = true;
-                        this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
+                        this.Scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
                     }
                 });
             }
@@ -521,7 +521,7 @@ class RskTypeController extends ComponentController {
             this.domain.rskTypeGridResults = this.domain.savedRskTypeGridResults;
             this.domain.rskTypeFilterValue = this.domain.savedRskTypeFilterValue;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
-            this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
+            this.Scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
         }
     }
 
@@ -529,11 +529,11 @@ class RskTypeController extends ComponentController {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelCategoryCode', 'rskTypeRelCauseCode', 'rskTypeRelCorrectiveAction', 'rskTypeRelDefectLocation', 'rskTypeRelFactoryCode', 'rskTypeRelProcessCode', 'rskTypeRelTaskPlanTemplate', 'rskTypeRelStandardText' ];
-        let rskTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'rskTypeComments', 'codeUsage', 'rskPopup', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
+        let rskTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'rskTypeComments', 'codeUsage', , 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.activation', 'app.rsktype.integration', 'app.rsktype.codeusage', 'app.rsktype.rskpopup', 'app.rsktype.escalation', 'app.rsktype.validation', 'app.rsktype.voidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+            let allowedState = [ 'app.rsktype.activation', 'app.rsktype.integration', 'app.rsktype.escalation', 'app.rsktype.validation', 'app.rsktype.voidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

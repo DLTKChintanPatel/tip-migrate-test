@@ -14,15 +14,11 @@ import rskTypeDomain from './rskType.domain';
 import rskTypeList from './rskTypeList/rskTypeList';
 import activation from './activation/activation';
 import integration from './integration/integration';
-import codeUsage from './codeUsage/codeUsage';
-import rskPopUp from './rskPopUp/rskPopUp';
-import validation from './validation/validation';
 import uiConfig from './uiConfig/uiConfig';
 import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
 import rskTypeRelations from './rskTypeRelations/rskTypeRelations';
 import rskTypeRelApprovalGroup from './rskTypeRelations/rskTypeRelApprovalGroup/rskTypeRelApprovalGroup';
 import rskTypeRelCauseCode from './rskTypeRelations/rskTypeRelCauseCode/rskTypeRelCauseCode';
-import rskTypeRelCorrectiveAction from './rskTypeRelations/rskTypeRelCorrectiveAction/rskTypeRelCorrectiveAction';
 import rskTypeRelDefectLocation from './rskTypeRelations/rskTypeRelDefectLocation/rskTypeRelDefectLocation';
 import rskTypeRelFactoryCode from './rskTypeRelations/rskTypeRelFactoryCode/rskTypeRelFactoryCode';
 import rskTypeRelProcessCode from './rskTypeRelations/rskTypeRelProcessCode/rskTypeRelProcessCode';
@@ -41,15 +37,11 @@ let rskType = angular.module('app.rskType', [
     rskTypeList.name,
     activation.name,
     integration.name,
-    codeUsage.name,
-    rskPopUp.name,
-    validation.name,
     voidRevisionReassignment.name,
     uiConfig.name,
     rskTypeRelations.name,
     rskTypeRelApprovalGroup.name,
     rskTypeRelCauseCode.name,
-    rskTypeRelCorrectiveAction.name,
     rskTypeRelDefectLocation.name,
     rskTypeRelFactoryCode.name,
     rskTypeRelProcessCode.name,

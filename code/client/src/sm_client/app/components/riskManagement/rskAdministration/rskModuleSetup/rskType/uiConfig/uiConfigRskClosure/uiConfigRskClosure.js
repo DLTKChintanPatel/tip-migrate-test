@@ -7,12 +7,12 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
-import rskCosureService from '../../../../../rskCosure/rskCosure.svc';
+import rskClosureService from '../../../../../rskClosure/rskClosure.svc';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../rskCosure/rskCosure.html!text';
-import controller from '../../../../../rskCosure/rskCosure.controller';
+import template from '../../../../../rskClosure/rskClosure.html!text';
+import controller from '../../../../../rskClosure/rskClosure.controller';
 
 let rskTypeUiConfigRskClosureComponent = function(){
 	return {
@@ -24,7 +24,7 @@ let rskTypeUiConfigRskClosureComponent = function(){
 		bindToController: true
 	};
 };
-let rskCosure = angular.module('rskTypeUiConfigRskClosure', [
+let rskClosure = angular.module('rskTypeUiConfigRskClosure', [
 	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -37,6 +37,6 @@ let rskCosure = angular.module('rskTypeUiConfigRskClosure', [
             });
     })
 .directive('rsktypeuiconfigrskclosure', rskTypeUiConfigRskClosureComponent)
-.factory('rskCosureService', rskCosureService.factory);
+.factory('rskClosureService', rskClosureService.factory);
 
-export default rskCosure;
+export default rskClosure;

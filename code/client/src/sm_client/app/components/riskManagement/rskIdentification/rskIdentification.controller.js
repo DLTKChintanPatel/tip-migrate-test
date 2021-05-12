@@ -1841,7 +1841,7 @@ class RskIdentificationController extends RiskManagementController {
                                 if (this.domain.getRskRecord() && this.domain.getRskRecord().rsksn && !this.domain.lockedByOther) {
                                     this.unlockCa(this.domain.getRskRecord().rsksn);
                                 }
-                                if (coRecordParams.isCaCreating || this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.riskmanagement.rskdiscrepancy") {
+                                if (coRecordParams.isCaCreating || this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.riskmanagement.rskprocessing") {
                                     this.domain.isCAFromAM = false;
                                     if (this.stateParams.isCreateFromOtherMod) {
                                         this.handleCreatedCaRecordFromNC(this.rskRecord);
@@ -1849,7 +1849,7 @@ class RskIdentificationController extends RiskManagementController {
                                         if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
                                             this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
                                         } else {
-                                            this.$state.go('app.riskmanagement.rskdiscrepancy');
+                                            this.$state.go('app.riskmanagement.rskprocessing');
                                         }
                                     }
                                 }
@@ -2619,7 +2619,7 @@ class RskIdentificationController extends RiskManagementController {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
                     if (!this.isFromCaUIConfig && ((this.rskRecord && !this.rskRecord.rsksn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
-                        if (this.goingToStateWithoutSaving == "app.riskmanagement.rskdiscrepancy" && this.rskRecord.rskStatus && (this.rskRecord.rskStatus == "NA" || this.rskRecord.rskStatus == "NEW")) {
+                        if (this.goingToStateWithoutSaving == "app.riskmanagement.rskprocessing" && this.rskRecord.rskStatus && (this.rskRecord.rskStatus == "NA" || this.rskRecord.rskStatus == "NEW")) {
                             if (this.validateRequiredFields()) {
                                 this.saveData();
                             }
@@ -4226,7 +4226,7 @@ class RskIdentificationController extends RiskManagementController {
                         this.chData.chProductComplaint = data2.chProductComplaint;
                         this.getRskRecordInfoAfterDescrpCreation().then(() => {
                             if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
-                                this.$state.go('app.riskmanagement.rskdiscrepancy');
+                                this.$state.go('app.riskmanagement.rskprocessing');
                             }
                         });
                         // this.$state.go('app.riskmanagement.rskidentification', { "rsksn": caRecord.rsksn, "rskReturnState": this.$state.current.name });
