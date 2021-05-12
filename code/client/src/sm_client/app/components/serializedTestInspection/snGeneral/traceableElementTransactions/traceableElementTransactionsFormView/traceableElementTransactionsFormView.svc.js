@@ -39,6 +39,10 @@ class traceableElementTransactionsFormViewService {
         return this.dataService.getMinStepSn(request).then(result => result.data);
     }
 
+    getTimeLapseInfoGridData(params) {
+        return this.dataService.getTimeLapseOperationData(params).then(result => result.data);
+    }
+
     getListGridColumns(lang) {
         let columns = [
             {
