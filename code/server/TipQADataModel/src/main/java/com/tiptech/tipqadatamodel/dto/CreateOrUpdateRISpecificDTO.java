@@ -84,7 +84,11 @@ public class CreateOrUpdateRISpecificDTO {
     private String frequencyType;
     private String quantityType;
     private BigDecimal quantity;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateExpires;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateNextLoad;
     private BigDecimal quantityCount;
     private String componentPartNumber;
