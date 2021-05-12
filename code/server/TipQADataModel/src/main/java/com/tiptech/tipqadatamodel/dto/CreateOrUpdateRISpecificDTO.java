@@ -29,16 +29,15 @@ public class CreateOrUpdateRISpecificDTO {
 
 
     private String requireRevision = "F";
-    private String prvntProcessingIfPriorCritAreIncomplete =  "F";
     private String appliesToFirstArticle = "T";
     private String appliesToStandardLot = "T";
     private String appliesToRework = "T";
     private String appliesToEngineering = "T";
-    private String appliesToCertify = "T";
-    private String sourceInsp = "T";
+    private String appliesToCertified = "T";
+    private String appliesToSourceInspection = "T";
+    private String appliesToPeriodicInspection = "T";
     private String machineCapable = "F";
     private String machineDataRetrievalMethod = "S";
-    private String periodicInsp = "F";
     private String measurementType = "A";   //Default is A for attribute & V for variable
     private String measurementReq = "F";    //Default is F due to attribute and should be "T" for Variable
     private String showMeasurementLimits = "F"; //Default is F and is applicable only when measurementReq is T
@@ -186,14 +185,6 @@ public class CreateOrUpdateRISpecificDTO {
 
     public void setRequireRevision(String requireRevision) {
         this.requireRevision = requireRevision;
-    }
-
-    public String getPrvntProcessingIfPriorCritAreIncomplete() {
-        return prvntProcessingIfPriorCritAreIncomplete;
-    }
-
-    public void setPrvntProcessingIfPriorCritAreIncomplete(String prvntProcessingIfPriorCritAreIncomplete) {
-        this.prvntProcessingIfPriorCritAreIncomplete = prvntProcessingIfPriorCritAreIncomplete;
     }
 
     public String getAppliesToFirstArticle() {
@@ -420,22 +411,6 @@ public class CreateOrUpdateRISpecificDTO {
         this.rStatus = rStatus;
     }
 
-    public String getAppliesToCertify() {
-        return appliesToCertify;
-    }
-
-    public void setAppliesToCertify(String appliesToCertify) {
-        this.appliesToCertify = appliesToCertify;
-    }
-
-    public String getSourceInsp() {
-        return sourceInsp;
-    }
-
-    public void setSourceInsp(String sourceInsp) {
-        this.sourceInsp = sourceInsp;
-    }
-
     public String getMachineCapable() {
         return machineCapable;
     }
@@ -450,14 +425,6 @@ public class CreateOrUpdateRISpecificDTO {
 
     public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
         this.machineDataRetrievalMethod = machineDataRetrievalMethod;
-    }
-
-    public String getPeriodicInsp() {
-        return periodicInsp;
-    }
-
-    public void setPeriodicInsp(String periodicInsp) {
-        this.periodicInsp = periodicInsp;
     }
 
     public String getPeriodType() {
@@ -596,6 +563,30 @@ public class CreateOrUpdateRISpecificDTO {
         this.componentPartNumber = componentPartNumber;
     }
 
+    public String getAppliesToCertified() {
+        return appliesToCertified;
+    }
+
+    public void setAppliesToCertified(String appliesToCertified) {
+        this.appliesToCertified = appliesToCertified;
+    }
+
+    public String getAppliesToSourceInspection() {
+        return appliesToSourceInspection;
+    }
+
+    public void setAppliesToSourceInspection(String appliesToSourceInspection) {
+        this.appliesToSourceInspection = appliesToSourceInspection;
+    }
+
+    public String getAppliesToPeriodicInspection() {
+        return appliesToPeriodicInspection;
+    }
+
+    public void setAppliesToPeriodicInspection(String appliesToPeriodicInspection) {
+        this.appliesToPeriodicInspection = appliesToPeriodicInspection;
+    }
+
     @Override
     public String toString() {
         return "CreateOrUpdateRISpecificDTO{" +
@@ -613,16 +604,15 @@ public class CreateOrUpdateRISpecificDTO {
                 ", aqlLevel=" + aqlLevel +
                 ", inspectionLevel='" + inspectionLevel + '\'' +
                 ", requireRevision='" + requireRevision + '\'' +
-                ", prvntProcessingIfPriorCritAreIncomplete='" + prvntProcessingIfPriorCritAreIncomplete + '\'' +
                 ", appliesToFirstArticle='" + appliesToFirstArticle + '\'' +
                 ", appliesToStandardLot='" + appliesToStandardLot + '\'' +
                 ", appliesToRework='" + appliesToRework + '\'' +
                 ", appliesToEngineering='" + appliesToEngineering + '\'' +
-                ", appliesToCertify='" + appliesToCertify + '\'' +
-                ", sourceInsp='" + sourceInsp + '\'' +
+                ", appliesToCertified='" + appliesToCertified + '\'' +
+                ", appliesToSourceInspection='" + appliesToSourceInspection + '\'' +
+                ", appliesToPeriodicInspection='" + appliesToPeriodicInspection + '\'' +
                 ", machineCapable='" + machineCapable + '\'' +
                 ", machineDataRetrievalMethod='" + machineDataRetrievalMethod + '\'' +
-                ", periodicInsp='" + periodicInsp + '\'' +
                 ", measurementType='" + measurementType + '\'' +
                 ", measurementReq='" + measurementReq + '\'' +
                 ", showMeasurementLimits='" + showMeasurementLimits + '\'' +
