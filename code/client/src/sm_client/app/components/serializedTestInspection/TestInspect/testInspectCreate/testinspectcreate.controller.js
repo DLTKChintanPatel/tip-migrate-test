@@ -1,4 +1,4 @@
-// LINT_TAG 84DE4A3FFD4609BF1ED105205A90A0B80D1B21AA504F9C1271D602629B052E80
+// LINT_TAG 3F7482ECEC68D9BF5CC4F1F1B50AD8FDA8903AD27AD0F26EC56A1FD30E020CFE
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -788,6 +788,10 @@ class TetsInspectionCreateController extends TestInspectController {
         this.clearPartial();
         this.dataObject.loginId = this.userData.loginId;//set to current user
         this.dataObject.password = "";
+        this.dataObject.operationCode = null;
+        this.dataObject.stepOrderSub = null;
+        this.dataObject.stepOrder = null;
+        this.clearComponents();
     }
 
     clearComponents() {
