@@ -1607,14 +1607,18 @@ class DataService {
             "businessUnit": user.getUserData().businessUnit,
             "whereFrom":    whereFrom
         };
-        let key = JSON.stringify(params);
-        if (this.gridLayoutConfigCache[key]) {
-            d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
+        if(gridName) {
+            let key = JSON.stringify(params);
+            if (this.gridLayoutConfigCache[key]) {
+                d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
+            } else {
+                this.doPut('getGridConfigList', params, true).then(result => {
+                    this.gridLayoutConfigCache[key] = result.data.gridConfigs;
+                    d.resolve(angular.copy(result.data.gridConfigs));
+                });
+            }
         } else {
-            this.doPut('getGridConfigList', params, true).then(result => {
-                this.gridLayoutConfigCache[key] = result.data.gridConfigs;
-                d.resolve(angular.copy(result.data.gridConfigs));
-            });
+            d.resolve();
         }
         return d.promise();
     }
