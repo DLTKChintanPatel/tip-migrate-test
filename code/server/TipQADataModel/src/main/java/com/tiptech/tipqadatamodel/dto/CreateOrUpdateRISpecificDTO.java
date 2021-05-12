@@ -28,10 +28,8 @@ public class CreateOrUpdateRISpecificDTO {
     private String inspectionLevel; //Validate based on Sampling Method for not null or empty [Is a validation for correct value needed ???]
 
 
-    private String requireRevision = "F";
     private String appliesToFirstArticle = "T";
     private String appliesToStandardLot = "T";
-    private String appliesToRework = "T";
     private String appliesToEngineering = "T";
     private String appliesToCertified = "T";
     private String appliesToSourceInspection = "T";
@@ -86,7 +84,11 @@ public class CreateOrUpdateRISpecificDTO {
     private String frequencyType;
     private String quantityType;
     private BigDecimal quantity;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateExpires;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateNextLoad;
     private BigDecimal quantityCount;
     private String componentPartNumber;
@@ -179,14 +181,6 @@ public class CreateOrUpdateRISpecificDTO {
         this.inspectionLevel = inspectionLevel;
     }
 
-    public String getRequireRevision() {
-        return requireRevision;
-    }
-
-    public void setRequireRevision(String requireRevision) {
-        this.requireRevision = requireRevision;
-    }
-
     public String getAppliesToFirstArticle() {
         return appliesToFirstArticle;
     }
@@ -203,15 +197,7 @@ public class CreateOrUpdateRISpecificDTO {
         this.appliesToStandardLot = appliesToStandardLot;
     }
 
-    public String getAppliesToRework() {
-        return appliesToRework;
-    }
-
-    public void setAppliesToRework(String appliesToRework) {
-        this.appliesToRework = appliesToRework;
-    }
-
-    public String getAppliesToEngineering() {
+   public String getAppliesToEngineering() {
         return appliesToEngineering;
     }
 
@@ -603,10 +589,8 @@ public class CreateOrUpdateRISpecificDTO {
                 ", samplingMethod='" + samplingMethod + '\'' +
                 ", aqlLevel=" + aqlLevel +
                 ", inspectionLevel='" + inspectionLevel + '\'' +
-                ", requireRevision='" + requireRevision + '\'' +
                 ", appliesToFirstArticle='" + appliesToFirstArticle + '\'' +
                 ", appliesToStandardLot='" + appliesToStandardLot + '\'' +
-                ", appliesToRework='" + appliesToRework + '\'' +
                 ", appliesToEngineering='" + appliesToEngineering + '\'' +
                 ", appliesToCertified='" + appliesToCertified + '\'' +
                 ", appliesToSourceInspection='" + appliesToSourceInspection + '\'' +
