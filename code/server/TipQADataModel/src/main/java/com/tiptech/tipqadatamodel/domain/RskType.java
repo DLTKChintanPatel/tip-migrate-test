@@ -81,6 +81,17 @@ public class RskType extends DomainBase {
     private String autoAssignAuthorWcl;
     private String useEmailForApq;
 
+    // one-to-one
+    private RskTypeExt rskTypeExt;
+
+    public RskTypeExt getRskTypeExt() {
+        return rskTypeExt;
+    }
+
+    public void setRskTypeExt(RskTypeExt rskTypeExt) {
+        this.rskTypeExt = rskTypeExt;
+    }
+
     public long getRskTypePk() {
         return rskTypePk;
     }
@@ -616,4 +627,5 @@ public class RskType extends DomainBase {
     public void setUseEmailForApq(String useEmailForApq) {
         this.useEmailForApq = useEmailForApq;
     }
+
 }
