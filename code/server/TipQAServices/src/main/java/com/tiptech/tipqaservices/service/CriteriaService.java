@@ -637,7 +637,7 @@ public class CriteriaService {
             processingMessagesToNotify.append(processPartGroupToCommonRIRelations(request));
         }
         response = new BaseDTO();
-        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        response.setMessageType(processingMessagesToNotify.length() > 0 ? EnumTypes.MESSAGE_TYPE.ERROR : EnumTypes.MESSAGE_TYPE.INFO);
         response.setMessage("Finished processing the RI criteria relation update request." + processingMessagesToNotify.toString());
         return response;
     }

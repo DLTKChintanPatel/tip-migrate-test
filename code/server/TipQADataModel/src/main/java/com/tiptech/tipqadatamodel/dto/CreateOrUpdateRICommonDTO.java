@@ -33,7 +33,7 @@ public class CreateOrUpdateRICommonDTO {
     private String prvntProcessingIfPriorCritAreIncomplete =  "F";
     private String appliesToFirstArticle = "T";
     private String appliesToStandardLot = "T";
-    private String appliesToRework = "T";
+   // private String appliesToRework = "T";
     private String appliesToEngineering = "T";
     private String appliesToCertify = "T";
     private String sourceInsp = "T";
