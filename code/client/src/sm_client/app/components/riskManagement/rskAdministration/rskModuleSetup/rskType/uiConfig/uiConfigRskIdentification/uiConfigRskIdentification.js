@@ -8,7 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
-//import rskIdentificationService from '../../../../../rskIdentification/rskIdentification.svc';
+import rskIdentificationService from '../../../../../rskIdentification/rskIdentification.svc';
 import TipAdminUIDrawer from '../../../../../../common/adminUiDrawer/adminUiDrawer';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import TipqaUi from '../../../../../../common/tipqaUi/tipqaUi';

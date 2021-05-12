@@ -13,7 +13,7 @@ import riskManagementDomain from './riskManagement.domain';
 import riskManagementService from './riskManagement.svc';
 import rskList from './rskList/rskList';
 import rskType from './rskAdministration/rskModuleSetup/rskType/rskType';
-//import rskIdentification from './rskIdentification/rskIdentification';
+import rskIdentification from './rskIdentification/rskIdentification';
 //import rskClosure from './rskClosure/rskClosure';
 //import rskProcessing from './rskProcessing/rskProcessing';
 //import rskSubscription from './rskSubscription/rskSubscription';
@@ -30,7 +30,7 @@ let riskManagement = angular.module('app.riskmanagement', [
     tipqaUi.name,
     rskType.name,
     //rskList.name,
-   // rskIdentification.name,
+    rskIdentification.name,
     //rskClosure.name,
     //rskProcessing.name,
   // 'rsksubscription',

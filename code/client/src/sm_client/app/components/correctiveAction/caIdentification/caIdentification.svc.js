@@ -1,13 +1,13 @@
 // LINT_TAG BBD535980895AFBFF95DF8941330BE26119CDC1CC9B66989F45298F03B96F0EC
 'use strict';
 
-class caIdentificationService {
+class rskIdentificationService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
-    saveCaIdentification ( caIdntificationData ) {
-        return this.dataService.saveCaIdentification( caIdntificationData ).then( result => result.data );
+    saveCaIdentification ( rskIdntificationData ) {
+        return this.dataService.saveCaIdentification( rskIdntificationData ).then( result => result.data );
     }
 
     validatePO ( params ) {
@@ -22,27 +22,27 @@ class caIdentificationService {
         return this.dataService.getLocationCodeList( params ).then( result => result.data );
     }
 
-    getCaFactoryCodes ( params ) {
-        return this.dataService.getCaFactoryCodes( params ).then( result => result.data );
+    getRskFactoryCodes ( params ) {
+        return this.dataService.getRskFactoryCodes( params ).then( result => result.data );
     }
 
-    getCaData ( data ) {
+    getRskData ( data ) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "supplierNumber": userData.restrictSupplier,
             "siteCode":       data.siteCode,
             "businessUnit":   userData.businessUnit,
-            "casn":           data.casn,
+            "rsksn":           data.rsksn,
             "typeRev":        data.typeRev,
-            "caType":         data.caType,
+            "rskType":         data.rskType,
             "loginId":        userData.loginId,
-            "isCaViewOnly":   data.isCaViewOnly
+            "isRskViewOnly":   data.isRskViewOnly
         };
-        return this.dataService.getCaRecord( request ).then( result => result.data );
+        return this.dataService.getRskRecord( request ).then( result => result.data );
     }
 
-    getCaLinkedDocumentList ( params ) {
-        return this.dataService.getCaLinkedDocumentList( params ).then( result => result.data );
+    getRskLinkedDocumentList ( params ) {
+        return this.dataService.getRskLinkedDocumentList( params ).then( result => result.data );
     }
 
     updateSaveCaLinkedDocument ( params ) {
@@ -69,7 +69,7 @@ class caIdentificationService {
         return this.dataService.getNcRecord(params).then(result => result.data);
     }
 
-    getCaLinkedDocumentGridColumns (lang) {
+    getRskLinkedDocumentGridColumns (lang) {
         return [
             {
                 "alignment": 'center',
@@ -93,7 +93,7 @@ class caIdentificationService {
         ];
     }
 
-    getCaTypeListGridColumns ( lang ) {
+    getRskTypeListGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -123,12 +123,12 @@ class caIdentificationService {
         return columns;
     }
 
-    getCaTypeList () {
+    getRskTypeList () {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit
         };
-        return this.dataService.getCaTypeList( request ).then( result => result.data );
+        return this.dataService.getRskTypeList( request ).then( result => result.data );
     }
 
     getAssociatedPartNumbersColumns(lang, self) {
@@ -155,8 +155,8 @@ class caIdentificationService {
         return columns;
     }
 
-    getCaAssociatedPartNumbersList(params) {
-        return this.dataService.getCaAssociatedPartNumbersList(params).then(result => result.data);
+    getRskAssociatedPartNumbersList(params) {
+        return this.dataService.getRskAssociatedPartNumbersList(params).then(result => result.data);
     }
 
     saveCaAssociatedPartNumber(params) {
@@ -172,9 +172,9 @@ class caIdentificationService {
     }
 
     static factory ( dataService ) {
-        return new caIdentificationService( dataService );
+        return new rskIdentificationService( dataService );
     }
 }
 
-caIdentificationService.factory.$inject = [ 'dataService' ];
-export default caIdentificationService;
+rskIdentificationService.factory.$inject = [ 'dataService' ];
+export default rskIdentificationService;
