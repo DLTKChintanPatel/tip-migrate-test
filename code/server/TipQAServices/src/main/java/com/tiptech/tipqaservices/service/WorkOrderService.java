@@ -1,4 +1,4 @@
-// LINT_TAG 46AB5FB309EA32DFD8D4C117C14E20FC1EFB9E8A4EC3AB963C7D214556C6C969
+// LINT_TAG 2A932487AF9645B85AE0D81DE9FB1C65BE42A185530C4AF30BB6E3C290F1A908
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2326,6 +2326,8 @@ public class WorkOrderService {
             copiedSnSpecInstruction.setPlanNumber(woOpStepResult.getPlanNumber());
             copiedSnSpecInstruction.setPlanRevision(woOpStepResult.getPlanRevision());
             copiedSnSpecInstruction.setMrpRouteRev(workOrderNew.getMrpRouteRev());
+            copiedSnSpecInstruction.setRouteCode(null);
+            copiedSnSpecInstruction.setRouteNumber(null);
             newInstructionList.add(copiedSnSpecInstruction);
         }
 
@@ -2747,10 +2749,8 @@ public class WorkOrderService {
             instruction.setAlternate(workOrder.getAlternate());
             instruction.setStepOrder(step.getStepOrder());
             instruction.setStepOrderSub(step.getStepOrderSub());
-            if (!isNullorEmpty(routeCode)) {
-                instruction.setRouteCode(routeCode);
-                instruction.setRouteNumber(routeNumber);
-            }
+            instruction.setRouteCode(routeCode);
+            instruction.setRouteNumber(routeNumber);
             instructionsList.add(instruction);
 
             if (dataSegments.size() > 0) {
@@ -2775,12 +2775,12 @@ public class WorkOrderService {
         if(operation != null){
             GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(woOpStepResult, step);
-            cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, 0L,stepOrder,subStepOrder);
+            cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null,stepOrder,subStepOrder);
 
             if((operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
                         workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
-                        instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, 0L);
+                        instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null);
 
             }
         }
