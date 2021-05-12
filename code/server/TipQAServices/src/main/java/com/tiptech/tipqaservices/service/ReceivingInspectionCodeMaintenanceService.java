@@ -2562,9 +2562,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         commonCriteria.setBilateralTolerance(request.getBilateralToleranceCharacteristic());
         commonCriteria.setPlanCode(request.getSamplingMethod());
         commonCriteria.setFirstarticle(request.getAppliesToFirstArticle());
-        commonCriteria.setPeriodicInsp(request.getPeriodicInsp());
-        commonCriteria.setAppliesToCertify(request.getAppliesToCertify());
-        commonCriteria.setSourceInsp(request.getSourceInsp());
+        commonCriteria.setPeriodicInsp(request.getAppliesToPeriodicInspection());
+        commonCriteria.setAppliesToCertify(request.getAppliesToCertified());
+        commonCriteria.setSourceInsp(request.getAppliesToSourceInspection());
         commonCriteria.setMachineCapable("F");
         commonCriteria.setMachineDataRetrievalMethod("S");
         commonCriteria.setLotByLot(request.getAppliesToStandardLot());
