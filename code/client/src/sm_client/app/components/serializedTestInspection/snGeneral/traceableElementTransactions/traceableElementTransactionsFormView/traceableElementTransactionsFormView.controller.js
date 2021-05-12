@@ -767,16 +767,16 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         //     this.timeLapseInfoGridDataCollection[element.elementId] = data.gridRows || [];
                         // }
 
-                        if (data.data.message) {
-                            this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        if (data.message) {
+                            this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.message] : data.message;
                             angular.element('#sfeInstWarningMess').modal('show');
                         } else {
-                            if (data.data.timeLapseOperationDataList && data.data.timeLapseOperationDataList.length > 0) {
-                                this.domain.timeLapseOperationBatchData = data.data;
+                            if (data.timeLapseOperationDataList && data.timeLapseOperationDataList.length > 0) {
+                                this.domain.timeLapseOperationBatchData = data;
                                 this.domain.isTimeLapseElementInStep = true;
                                 this.domain.timeLapseElementIndex = this.customDataCaptureInstView.indexOf(element);
-                                this.domain.timeLapseBatchSelectGridData = data.data.timeLapseBatchSelectList;
-                                this.setStatusTimeLapseBatchSelectList(data.data.timeLapseOperationDataList, data.data.timeLapseBatchSelectList);
+                                this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
+                                this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                 this.updateTimeLapseView();
                             }
                         }
@@ -941,6 +941,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     updateTimeLapseView() {
+        this.timeLapseInfoGridDataCollection =  {};
         if (this.domain.copyOfSelectedTimeLapseBatchRec) {
             this.domain.currentSelectedTimeLapseBatchRecord = angular.copy(this.domain.copyOfSelectedTimeLapseBatchRec);
             this.domain.copyOfSelectedTimeLapseBatchRec = null;
