@@ -2813,6 +2813,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         if(specificCriteria.getRiCriteriaPk() == 0){
             riCriteriaDAO.saveUpdateRiSpecCriteria(specificCriteria, true, request.getRequiredAssetsList());
         } else {
+            riCriteriaDAO.saveUpdateRiSpecCriteria(specificCriteria, false, request.getRequiredAssetsList());
             //save old record as inactive
             if(riCriteriaOriginal != null) {
                 riCriteriaOriginal.setRStatus("I");
@@ -2825,7 +2826,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
                 riCriteriaDAO.saveOrUpdate(riCriteriaOriginal);
             }
-            riCriteriaDAO.saveUpdateRiSpecCriteria(specificCriteria, false, request.getRequiredAssetsList());
         }
     }
 
