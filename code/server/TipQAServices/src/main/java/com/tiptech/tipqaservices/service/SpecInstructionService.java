@@ -1,4 +1,4 @@
-// LINT_TAG A9A97A7CC2928A3D5A66D442B8403506E5C0F8108F7116472ED8733FB1C570D
+// LINT_TAG 27359EF14D09B1BEAB655250CCF61BAD7066D6E9FD3ACB79E155ABF5170A9CBC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -232,10 +232,8 @@ public class SpecInstructionService {
             concatenatedInstruction.setAlternate(alternate);
             concatenatedInstruction.setStepOrder(stepOrder);
             concatenatedInstruction.setStepOrderSub(subStepOrder);
-            if (!isNullorEmpty(routeCode)) {
-                concatenatedInstruction.setRouteCode(routeCode);
-                concatenatedInstruction.setRouteNumber(routeNumber);
-            }
+            concatenatedInstruction.setRouteCode(routeCode);
+            concatenatedInstruction.setRouteNumber(routeNumber);
             concatenatedInstruction.setRStatus("A");
             concatenatedInstruction.setBusinessUnit(currentBU);
             concatenatedInstruction.setSpecInstMtsn(memoService.saveMemoHtml("SN", currentBU, memoTextConcatenated, null));
