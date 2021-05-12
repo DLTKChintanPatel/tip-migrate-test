@@ -2743,9 +2743,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         specificCriteria.setBilateralTolerance(request.getBilateralToleranceCharacteristic());
         specificCriteria.setPlanCode(request.getSamplingMethod());
         specificCriteria.setFirstarticle(request.getAppliesToFirstArticle());
-        specificCriteria.setPeriodicInsp(request.getPeriodicInsp());
-        specificCriteria.setAppliesToCertify(request.getAppliesToCertify());
-        specificCriteria.setSourceInsp(request.getSourceInsp());
+        specificCriteria.setPeriodicInsp(request.getAppliesToPeriodicInspection());
+        specificCriteria.setAppliesToCertify(request.getAppliesToCertified());
+        specificCriteria.setSourceInsp(request.getAppliesToSourceInspection());
         specificCriteria.setMachineCapable("F");
         specificCriteria.setMachineDataRetrievalMethod("S");
         specificCriteria.setLotByLot(request.getAppliesToStandardLot());
@@ -2813,6 +2813,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         if(specificCriteria.getRiCriteriaPk() == 0){
             riCriteriaDAO.saveUpdateRiSpecCriteria(specificCriteria, true, request.getRequiredAssetsList());
         } else {
+            riCriteriaDAO.saveUpdateRiSpecCriteria(specificCriteria, false, request.getRequiredAssetsList());
             //save old record as inactive
             if(riCriteriaOriginal != null) {
                 riCriteriaOriginal.setRStatus("I");
@@ -2825,7 +2826,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
                 riCriteriaDAO.saveOrUpdate(riCriteriaOriginal);
             }
-            riCriteriaDAO.saveUpdateRiSpecCriteria(specificCriteria, false, request.getRequiredAssetsList());
         }
     }
 
