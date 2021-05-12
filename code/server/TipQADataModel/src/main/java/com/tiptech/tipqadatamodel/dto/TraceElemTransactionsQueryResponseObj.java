@@ -1,4 +1,4 @@
-// LINT_TAG 8974A5A3862F58889689CC2C758A47DD9376FF04D8DAAE6220217BEFD3CAA84D
+// LINT_TAG 9DE70E972512A11A40B25F41B872787446882011DFE2E971CAEDD27CB7122889
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -33,6 +35,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
     private String priority;
     private String workOrderStatus;
     private String groupNumber;
+    private Long operationStepSn;
 
     public TraceElemTransactionsQueryResponseObj(Object[] element) {
         this.serialnum = (String) element[0];
@@ -124,7 +127,16 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.ncnumber = (String) element[86];
         this.priority = (String) element[87];
         this.groupNumber = (String) element[88];
+        this.operationStepSn = element[89] != null ? ((BigDecimal) element[89]).longValue() : null;
         this.isCommentRevised = "F";
+    }
+
+    public Long getOperationStepSn() {
+        return operationStepSn;
+    }
+
+    public void setOperationStepSn(Long operationStepSn) {
+        this.operationStepSn = operationStepSn;
     }
 
     public String getProject() {

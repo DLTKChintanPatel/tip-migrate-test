@@ -1,4 +1,4 @@
-// LINT_TAG E30818DC449FD6F886D8619AFF1C6C6768F5D39B17DEBE8DE380D420875C240B
+// LINT_TAG B11ECF70674255847551CC0E7B862351B8E6DC4101F58138232FDE36E9A7EB7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -984,7 +984,8 @@ public class GSerialAssignDAO extends BaseDAO {
                     "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n" +
                     "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
                     "             AS PRIORITY, \n" +
-                    "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n" +
+                    "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER,\n" +
+                    "       WOS.STEP_SN \n"+
                     "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
         if(!isNullorEmpty(ncNumber)){
