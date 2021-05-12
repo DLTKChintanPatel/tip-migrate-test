@@ -9864,6 +9864,10 @@ class DataService {
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
     }
+    //Risk Management -> Rsk Type
+    getRskTypeCurrentList(params) {
+        return this.doPut('rsk/getRskTypeList', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

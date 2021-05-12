@@ -16,12 +16,12 @@ let rskPopUp = angular.module('rskPopUp', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rskPopup', {
-                "url":      '/rskPopup',
-                "template": '<rskPopup></rskPopup>'
+            .state('app.rsktype.rskpopup', {
+                "url":      '/rskpopup',
+                "template": '<rskpopup></rskpopup>'
             });
     })
-    .directive('rskPopup', rskPopUpComponent)
+    .directive('rskpopup', rskPopUpComponent)
     .factory('rskPopUpService', rskPopUpService.factory);
 
 export default rskPopUp;

@@ -110,7 +110,7 @@ class RskTypeController extends ComponentController {
         this.domain.newRecord = true;
         this.domain.saveDataDisable = false;
         this.domain.recordEdited = true;
-        this.domain.currentSelectedRecord = this.getNewCAType();
+        this.domain.currentSelectedRecord = this.getNewRSKType();
         this.$state.go('app.rsktype.activation');
     }
 
@@ -209,7 +209,7 @@ class RskTypeController extends ComponentController {
         this.Scope.$broadcast('CANCEL_RSK_TYPE_CHANGES');
     }
 
-    getNewCAType() {
+    getNewRSKType() {
         return {
             "activateFirstPass":               "F",
             "activateFirstPassValue":          false,

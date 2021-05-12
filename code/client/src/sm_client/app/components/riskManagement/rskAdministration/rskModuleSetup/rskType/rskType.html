@@ -7,11 +7,11 @@
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.type" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].RSK_TYPE, 'CA_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:0')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].RSK_TYPE, 'RSK_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:0')" >
                 </div>
                 <div class="col-sm-4">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].RSK_TYPE, 'CA_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:1')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].RSK_TYPE, 'RSK_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:1')" >
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
@@ -56,7 +56,7 @@
                 <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !(vm.userData.menuAccessMap.CAfrmRskType416 && vm.userData.menuAccessMap.CAfrmRskType416.accessType == 'E') || vm.domain.showHistory" ng-click="vm.createNewRskType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !(vm.userData.menuAccessMap.RSKfrmRskType2510 && vm.userData.menuAccessMap.RSKfrmRskType2510.accessType == 'E') || vm.domain.showHistory" ng-click="vm.createNewRskType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -111,7 +111,7 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktypeuiconfig.caidentification"
+                <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.rsktype.rsktypeuiconfig.rskidentification"
                     aria-controls="" role="tab">
                     {{vm.vari[0].UI_CONFIG}}
                 </a>

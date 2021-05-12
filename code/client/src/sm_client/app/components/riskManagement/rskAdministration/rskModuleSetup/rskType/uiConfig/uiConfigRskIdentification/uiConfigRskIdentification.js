@@ -55,7 +55,7 @@ let rskIdentification = angular.module('rskTypeUiConfigRskIdentification', [
                 },
             });
     })
-.directive('rsktypeuiconfigcaidentification', rskTypeUiConfigRskIdentificationComponent)
+.directive('rsktypeuiconfigrskidentification', rskTypeUiConfigRskIdentificationComponent)
 .factory('rskIdentificationService', rskIdentificationService.factory);
 
 export default rskIdentification;
