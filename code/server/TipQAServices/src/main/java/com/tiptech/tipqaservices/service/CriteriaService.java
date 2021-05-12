@@ -638,7 +638,7 @@ public class CriteriaService {
         }
         response = new BaseDTO();
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        response.setMessage("Finished processing the RI criteria relation update request.");
+        response.setMessage("Finished processing the RI criteria relation update request." + processingMessagesToNotify.toString());
         return response;
     }
 }
