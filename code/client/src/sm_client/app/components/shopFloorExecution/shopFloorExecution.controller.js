@@ -1,4 +1,4 @@
-// LINT_TAG C00B97153460BC510C5F98EAA41F6E508CD9F82608D144AD34C27DB6D51990E8
+// LINT_TAG B7FF719D57E3DCC533DB44F1E3EEE37B8368957AFBA30EDF1B1D7C8F72285888
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11756,6 +11756,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.isModified = false;
                 newRecord.isInserted = true;
                 newRecord.snLowerLevelPk = 0;
+                newRecord.receiverNumber = null;
                 newRecord.llSerialNumber = null;
                 newRecord.issuedQuantity = null;
                 newRecord.inventoryItemNumber = "";
