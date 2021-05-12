@@ -1,4 +1,4 @@
-// LINT_TAG 39289BC197D0BF80E0B9C148DD8A1E002D7128D2624B7BDB7C65DD607792DE01
+// LINT_TAG 4AA196CF89FF0AC8FCFA8F9B73FB705ED485C741D436D37AC9CCE1D443C4C3CF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4243,8 +4243,6 @@ public class ManufacturingPlanService {
 
             List<SnSpecInstructions> specificInstructionsList;
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
-            GItemMaster gItemMaster = itemDAO.getGItemMaster(workOrder.getPartNumber(), workOrder.getBusinessUnit());
-            Long routeNumber = !isNull(gItemMaster) && gItemMaster.getRouteNumber() != null ? gItemMaster.getRouteNumber() : 0L;
             WoOpStepResultTextDTO woOpStepResult = new WoOpStepResultTextDTO();
             copyProperties(oldStep, woOpStepResult);
 
@@ -4258,7 +4256,7 @@ public class ManufacturingPlanService {
                 }
 
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, routeNumber, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
             } else{
                 long gRouteOperationStepsPk = 0;
                 for(GRouteOperationSteps addstep : addsteps){
@@ -4277,7 +4275,7 @@ public class ManufacturingPlanService {
                 }
 
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, routeNumber, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
             }
 
             if (!isNull(specificInstructionsList) && !specificInstructionsList.isEmpty()) {
