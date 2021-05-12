@@ -1,4 +1,4 @@
-// LINT_TAG E8FEB5B248347C92AD616A692634B65BCFC42275F21E1E9B5C9BC5CB44392C0B
+// LINT_TAG 3EC38C5E51845C424C989857DC25C195A505ACB0A70575767FB9997CDB01DD55
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -823,11 +823,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             }
         }
 
-        if (this.sfeDomain.currentOperationInfo.woOperationStepRecord &&
-            this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn) {
+        if ((this.isFromSfe && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn)
+        || (!this.isFromSfe && this.record.operationStepSn)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "stepSn":       this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn
+                "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).then(data => {
                 let message = data.message;
@@ -839,6 +839,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
                 }
             });
+        } else {
+            this.setSpecInst();
         }
     }
 
