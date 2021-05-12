@@ -398,12 +398,12 @@ public class CriteriaService {
         }
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        if(!StringHelper.isNullorEmpty(request.getWarehouse()) && warehouseDAO.warehouseExists(request.getWarehouse().trim(), buList)) {
-            throw new Exception("Warehouse value must be less than or equal to 8 characters.");
+        if(!StringHelper.isNullorEmpty(request.getWarehouse()) && !warehouseDAO.warehouseExists(request.getWarehouse().trim(), buList)) {
+            throw new Exception("Warehouse value must be valid and less than or equal to 8 characters.");
         }
 
         if(!StringHelper.isNullorEmpty(request.getWarehouse()) && request.getWarehouse().trim().length() > 8) {
-            throw new Exception("Warehouse value must be less than or equal to 8 characters.");
+            throw new Exception("Warehouse value must be valid and less than or equal to 8 characters.");
         }
 
         if(request.getrStatus().length() != 1 || !("A".equals(request.getrStatus()) || "I".equals(request.getrStatus()))) {
