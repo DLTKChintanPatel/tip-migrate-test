@@ -1,4 +1,4 @@
-// LINT_TAG 9CC8F4240FBC98D3D898F645E7C46013B16E5E5846A7D953DA14E17355088B62
+// LINT_TAG 88F9D35BD5C0CD64A97CDD519A0740E3EEB7D28A8CEAB1CCC233EAB8B5D133B7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -306,39 +306,39 @@ class CaListController extends CorrectiveActionController {
 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            $log.info( 'onRowClick', e );
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
-                $log.info("rowIndex: ", e.rowIndex);
-                clearTimeout(self.clickTimer);
-                self.clickTimer = null;
-                self.lastRowCLickedId = e.rowIndex;
-                self.getDataAndGo(e.data);
-            } else {
-                self.lastRowCLickedId = e.rowIndex;
-                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-                self.clickTimer = setTimeout(function () {
+                $log.info( 'onRowClick', e );
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
+                    $log.info("rowIndex: ", e.rowIndex);
+                    clearTimeout(self.clickTimer);
+                    self.clickTimer = null;
+                    self.lastRowCLickedId = e.rowIndex;
+                    self.getDataAndGo(e.data);
+                } else {
+                    self.lastRowCLickedId = e.rowIndex;
+                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                    self.clickTimer = setTimeout(function () {
                     //single click
-                    $log.info("single");
-                    if (e.data) {
-                        self.domain.setSelectedListRow(e.data);
-                        self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                        self.caRowData = e.data;
-                        self.caRowData.isCaViewOnly = true;
-                        let defer = self.getCA(self.caRowData, true);
-                        defer.then(data => {
-                            if (!data.message || data.messageType === 'INFO') {
-                                self.updateDomainData(data, self.parentScope);
-                            }
+                        $log.info("single");
+                        if (e.data) {
+                            self.domain.setSelectedListRow(e.data);
+                            self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                            self.caRowData = e.data;
+                            self.caRowData.isCaViewOnly = true;
+                            let defer = self.getCA(self.caRowData, true);
+                            defer.then(data => {
+                                if (!data.message || data.messageType === 'INFO') {
+                                    self.updateDomainData(data, self.parentScope);
+                                }
 
-                            self.caRowData.isCaViewOnly = false;
-                        });
-                        self.changeSelectedRow(false);
-                    }
-                }, 400);
-            }
-            self.lastRowCLickedId = e.rowIndex;
+                                self.caRowData.isCaViewOnly = false;
+                            });
+                            self.changeSelectedRow(false);
+                        }
+                    }, 400);
+                }
+                self.lastRowCLickedId = e.rowIndex;
             }
         };
         gridConfig.onRowPrepared = (e) => {
@@ -381,7 +381,7 @@ class CaListController extends CorrectiveActionController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.findFormLoaded );
+            activatePivotGrid( e, this.vari[0], this.findFormLoaded, 'caListPivot');
         };
         return gridConfig;
     }
