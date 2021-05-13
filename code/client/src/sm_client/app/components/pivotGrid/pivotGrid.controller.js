@@ -1,4 +1,4 @@
-// LINT_TAG 7BE26FBC64D97EBB4F8A5DEE12CD818FA0F3F59D53EAE15CB75306857286DB14
+// LINT_TAG D323123BE6DA2F429D9B49DFA3C4D520B4A9DB23EA7393EA3F0F37062629A764
 'use strict';
 import $log from 'hlog';
 
@@ -32,8 +32,8 @@ class PivotGridController {
             "gridConfig": {
                 "onContentReady": function(e) {
                     console.log('onContentReady');
-                        var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
-                        e.component.bindChart(chartInstance);
+                    var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
+                    e.component.bindChart(chartInstance);
 
                     var baseComponentHeight = $("#pivotGridDiv").height();
                     var rowCount = e.element.find(".dx-pivotgrid-vertical-headers").find("table")[0].rows.length;
