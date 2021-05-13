@@ -158,6 +158,16 @@ class dataSegmentListService {
                     let cellvalue = (data.appliesToAPQ == 'T' || data.appliesToAPQ == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToRSK',
+                "caption":            lang.APPLIES_TO_RSK,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToRSK == 'T' || data.appliesToRSK == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;

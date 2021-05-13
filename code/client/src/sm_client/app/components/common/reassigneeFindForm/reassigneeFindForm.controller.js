@@ -1,4 +1,4 @@
-// LINT_TAG 44053370EDEB89E01E2C94AF84FDAC032F6782724A42559AEC003AFABA404CEB
+// LINT_TAG 61136113B7C1393BF6D43F617542F61799E9EE02B7C319AFE9974B9AC0A313FF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -96,9 +96,10 @@ class ReassigneeFindFormController {
         if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
-            (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
+            (fromModuleScreen == "FME_VOID_DOCUMENT") || (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "DM_OWNER") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
-            (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "APQ_APPROVAL")) {
+            (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "APQ_APPROVAL") ||
+            (fromModuleScreen == "FME_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "FME_APPROVAL") || (fromModuleScreen == "FME_APPROVALS")) {
             angular.element('#reassignModel').modal('hide');
             if (fromModuleScreen == "CA_APPROVALS") {
                 parentScope.createCAApprovalGroup(this.userData.loginId);
@@ -386,6 +387,12 @@ class ReassigneeFindFormController {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
+        } else if (fromModuleScreen == "FME" && thisScope.parentType.forceReassignComment == 'T') {
+            if (!this.reassignComntText || this.reassignComntText.length == 0) {
+                this.showReassignCommentRequired = true;
+                $("#reassignCmntTextArea").css("border-color", "red");
+                return;
+        }
         }
         if (!this.userData.restrictSupplier && !this.newWhoResp) {
             $("#newAssigneeId").css("border-color", "red");
@@ -588,7 +595,7 @@ class ReassigneeFindFormController {
         this.isFromCC = false;
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
-        if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ") {
+        if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ" || this.fromModuleScreen == "FME") {
             parentScope.cancelReassignModal();
         } else if (parentScope.cancelReassignModal) {
             parentScope.cancelReassignModal();
@@ -684,6 +691,8 @@ class ReassigneeFindFormController {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     } else if (fromModuleScreen == "APQ_APPROVAL") {
                         parentScope.createApqApprovalGroup(this.newWhoResp);
+                    } else if (fromModuleScreen == "FME_APPROVAL") {
+                        parentScope.createFmeApprovalGroup(this.newWhoResp);
                     }
                 } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == 'ESC_LIMIT_EXC_CONTACT' || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE" || fromModuleScreen == "DM_RELEASE") {
                     angular.element('#findAssigneeModel').modal('hide');
@@ -701,7 +710,7 @@ class ReassigneeFindFormController {
                         parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                         angular.element('#findAssigneeModel').modal('hide');
                     }
-                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
+                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == 'FME_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
@@ -771,6 +780,9 @@ class ReassigneeFindFormController {
                 break;
             case "APQ":
                 parentScope.reassignApq(this.newWhoResp, this.reassignComntText, this.ccLoginId);
+                break;
+            case "FME":
+                parentScope.reassignFme(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
         }
     }
@@ -918,7 +930,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
     thisScope.clearFields();
-    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ" || fromModuleScreen == "CH") {
+    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ" || fromModuleScreen == "FME" || fromModuleScreen == "CH") {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
     thisScope.timeout(() => {
@@ -952,6 +964,13 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
             }
             break;
         case "APQ":
+            if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                $('#commentSection').show();
+            } else {
+                $('#commentSection').hide();
+            }
+            break;
+        case "FME":
             if (thisScope.parentType.reasCmntPrmpt == 'T') {
                 $('#commentSection').show();
             } else {
