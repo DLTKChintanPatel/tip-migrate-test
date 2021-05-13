@@ -7,6 +7,7 @@
    issue: TWJ-3903
    desc: New column OPERATOR in Table G_WORK_ORDER_OPERATION_STEPS
 */
+set serveroutput on;
 
 DECLARE
     filename varchar(10);
@@ -14,7 +15,7 @@ DECLARE
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-    filename := 'o210302b';
+    filename := 'o210513a';
     res := update_begin_step(filename, '10.0.0.16');
     if res = 1 then
         Begin
@@ -29,7 +30,7 @@ BEGIN
             -- ----------------------------------------------------------------------
 
             BEGIN
-                Execute Immediate 'ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD OPERATOR VARCHAR2(8 CHAR);
+                Execute Immediate 'ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD OPERATOR VARCHAR2(8 CHAR)';
             EXCEPTION
                 WHEN column_exists THEN
                     NULL;
@@ -45,3 +46,4 @@ BEGIN
     End If;
 END;
 /
+Exit;
