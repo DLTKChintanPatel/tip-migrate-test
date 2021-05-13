@@ -31,9 +31,9 @@ Begin
 
         -- Entering 41 items in Q_FIELD and Q_TYPE_FIELDS and 5 fields in Q_TYPE_QUICKFIELD
 
-        SET @currId = 908;
+        SET @currId = 1100;
 
-        SET @qOpId = 329;
+        SET @qOpId = 400;
 
         SET @qbOrder = 1;
 

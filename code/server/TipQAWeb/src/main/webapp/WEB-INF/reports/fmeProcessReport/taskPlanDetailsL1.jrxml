@@ -4,21 +4,39 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="taskCode" class="java.lang.String"/>
-	<field name="taskDesc" class="java.lang.String"/>
+	<field name="item" class="java.lang.String"/>
+	<field name="functions" class="java.lang.String"/>
+	<field name="requirement" class="java.lang.String"/>
+	<field name="failureMode" class="java.lang.String"/>
+	<field name="effects" class="java.lang.String"/>
+	<field name="severity" class="java.lang.Long"/>
+	<field name="klass" class="java.lang.String"/>
+	<field name="causes" class="java.lang.String"/>
+	<field name="preventionControl" class="java.lang.String"/>
+	<field name="occurrence" class="java.lang.Long"/>
+	<field name="detectionControl" class="java.lang.String"/>
+	<field name="detection" class="java.lang.Long"/>
+	<field name="caRequired" class="java.lang.String"/>
+	<field name="canumber" class="java.lang.String"/>
+	<field name="caStatus" class="java.lang.String"/>
+	<field name="rpn" class="java.lang.Long"/>
+	<field name="rpnColor" class="java.lang.String"/>
+	<field name="action" class="java.lang.String"/>
 	<field name="assignTo" class="java.lang.String"/>
 	<field name="dateActionDue" class="java.util.Date"/>
 	<field name="dateExtended" class="java.util.Date"/>
+	<field name="reEvalSeverity" class="java.lang.String"/>
+	<field name="reEvalOccurrence" class="java.lang.String"/>
+	<field name="reEvalDetection" class="java.lang.String"/>
+	<field name="reEvalRpn" class="java.lang.Long"/>
+	<field name="reEvalRpnColor" class="java.lang.String"/>
+	<field name="nextEscDate" class="java.util.Date"/>
+	<field name="lastEscLoginid" class="java.lang.String"/>
 	<field name="dateCompleted" class="java.util.Date"/>
-	<field name="scheduledStartDate" class="java.util.Date"/>
-	<field name="percentComplete" class="java.math.BigDecimal"/>
-	<field name="taskPlanText" class="java.lang.String"/>
-	<field name="resultsText" class="java.lang.String"/>
-	<field name="isHeader" class="java.lang.String"/>
 	<pageHeader>
-		<band height="21" splitType="Stretch">
+		<band height="55" splitType="Stretch">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="205f5723-085c-4866-96b0-e4df2aa41b04">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="80" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="205f5723-085c-4866-96b0-e4df2aa41b04">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -28,10 +46,10 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Task Code"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Item"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="70" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="4612e387-c19b-43f1-8055-4aa99ced48c7">
+				<reportElement positionType="Float" mode="Opaque" x="80" y="0" width="80" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="4612e387-c19b-43f1-8055-4aa99ced48c7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -42,10 +60,22 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Description"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Functions"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="210" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="3b801c60-347a-4eb3-9f4d-572d80f5d1f6">
+				<reportElement positionType="Float" mode="Opaque" x="240" y="0" width="80" height="55" isPrintWhenDetailOverflows="true" forecolor="#FF0000" backcolor="#9E9E9E" uuid="b7acfe5b-5048-4e74-8f55-4d671c91dac5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Failure Mode"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="320" y="0" width="80" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="edbdb042-8cde-46ee-a9a3-87a4cefaf307">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -54,10 +84,23 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Date Due"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Effects"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="140" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="b7acfe5b-5048-4e74-8f55-4d671c91dac5">
+				<reportElement positionType="Float" mode="Opaque" x="400" y="0" width="40" height="55" isPrintWhenDetailOverflows="true" forecolor="#FF0000" backcolor="#9E9E9E" uuid="aaa2a962-e234-42bd-87c9-1d5e01bb210e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Severity"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="160" y="0" width="80" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="3b801c60-347a-4eb3-9f4d-572d80f5d1f6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -66,22 +109,10 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Scheduled Start Date"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Requirement"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="280" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="edbdb042-8cde-46ee-a9a3-87a4cefaf307">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.75"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Date Extended"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="484" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="aaa2a962-e234-42bd-87c9-1d5e01bb210e">
+				<reportElement positionType="Float" mode="Opaque" x="440" y="0" width="40" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="057e7636-a4d7-452d-ada0-e7a9fba31b7a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -91,11 +122,12 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Date Completed"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Class"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="420" y="0" width="64" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="fae8970c-ecf7-412d-9621-9c8c3541e5ac">
+				<reportElement positionType="Float" mode="Opaque" x="480" y="0" width="75" height="55" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="3ca53ace-1f79-428b-a170-5acaaba92718">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
@@ -103,27 +135,14 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["% Complete"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="350" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="8b005345-de9c-4e5e-a856-bd157608819d">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.75"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Causes"]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="45" splitType="Stretch">
-			<printWhenExpression><![CDATA["T".equals($F{isHeader})]]></printWhenExpression>
+		<band height="46">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="858b57f6-9daa-4a0f-91de-983f63cb87ec">
+				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="80" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a8aa71ea-0719-4a53-b69e-73ffde92722b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -132,59 +151,10 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{taskCode}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{item}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="70" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="8a4513b3-681c-41b4-8b34-2a20ce765931">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{taskDesc}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="350" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="7ed132e7-99b8-4f23-b9ad-4ba005cf3df8">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{assignTo}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="210" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="319faf06-003e-45a6-9ac5-9336b993a44f">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{dateActionDue}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="140" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="f68501bd-b38b-4643-a80b-c98a136db360">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{scheduledStartDate}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="280" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="bc143f88-d814-4454-bc92-e32279b17f6a">
+				<reportElement positionType="Float" mode="Transparent" x="80" y="0" width="80" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="d599cdf2-5924-415d-99ee-a6d2d57f5cf2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -194,10 +164,46 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dateExtended}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{functions}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="484" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="1723c769-9e1b-4a28-bc3f-f4d2cccc006f">
+				<reportElement positionType="Float" mode="Transparent" x="160" y="0" width="80" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="c60adca5-9a71-41c9-bf9e-e0ffc0089b66">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{requirement}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="240" y="0" width="80" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="d5999eda-b2bb-463a-9865-e169cace0ddb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{failureMode}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="320" y="0" width="80" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="8d3c9bfc-dbcb-4bf2-ba72-a05842c4edae">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{effects}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="400" y="0" width="40" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="5faec65b-35b6-4d69-8a80-9e7a7c5be3e6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -207,37 +213,10 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{severity}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="420" y="-1" width="64" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="43d91b8a-bacb-4084-94de-e15a2c9e9e6a">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{percentComplete}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="45">
-			<printWhenExpression><![CDATA[!"T".equals($F{isHeader})]]></printWhenExpression>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="0" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a8aa71ea-0719-4a53-b69e-73ffde92722b">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{taskCode}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="70" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="d599cdf2-5924-415d-99ee-a6d2d57f5cf2">
+				<reportElement positionType="Float" mode="Transparent" x="440" y="0" width="40" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="3990917c-0c8e-41f1-8550-3d1fca3c1a6d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -247,46 +226,10 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{taskDesc}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{klass}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="350" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="c60adca5-9a71-41c9-bf9e-e0ffc0089b66">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{assignTo}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="210" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="d5999eda-b2bb-463a-9865-e169cace0ddb">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{dateActionDue}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="140" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="8d3c9bfc-dbcb-4bf2-ba72-a05842c4edae">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{scheduledStartDate}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="280" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="5faec65b-35b6-4d69-8a80-9e7a7c5be3e6">
+				<reportElement positionType="Float" mode="Transparent" x="480" y="0" width="75" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a43359d2-a055-4ef6-ba04-c5d5bdfb7a88">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -296,67 +239,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dateExtended}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="484" y="-1" width="70" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="02200820-1979-4b47-8040-98c75b1d9fd8">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="420" y="-1" width="64" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="80307af5-81a2-4b4d-a01e-a73c793b53d7">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.25"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{percentComplete}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="37">
-			<staticText>
-				<reportElement x="1" y="7" width="46" height="14" uuid="ad96cc76-8d41-4f23-9d7b-0c7ca6e89172">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement>
-					<font size="8"/>
-				</textElement>
-				<text><![CDATA[Instruction]]></text>
-			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="51" y="7" width="504" height="30" uuid="f3faa47d-22da-4982-ae3b-dba5298f4f6a"/>
-				<textElement markup="html">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{taskPlanText}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<printWhenExpression><![CDATA[!"T".equals($F{isHeader})]]></printWhenExpression>
-			<staticText>
-				<reportElement x="1" y="10" width="46" height="14" uuid="4f2ab313-e21a-46a7-83f3-6d303beed867"/>
-				<textElement>
-					<font size="8"/>
-				</textElement>
-				<text><![CDATA[Result]]></text>
-			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="51" y="10" width="504" height="30" uuid="4d716431-9f90-46fc-aded-ea1df48ba1b2"/>
-				<textElement markup="html">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{resultsText}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{causes}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
