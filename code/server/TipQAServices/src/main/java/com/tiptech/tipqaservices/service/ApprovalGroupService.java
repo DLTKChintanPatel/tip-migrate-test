@@ -569,6 +569,9 @@ public class ApprovalGroupService {
             case "APQ":
                 result = "T";
                 break;
+            case "RSK":
+                result = "T";
+                break;
               default: 
                 break;
         }

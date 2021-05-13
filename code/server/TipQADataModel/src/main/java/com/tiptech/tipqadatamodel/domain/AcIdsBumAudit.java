@@ -55,6 +55,7 @@ public class AcIdsBumAudit extends DomainBase {
      private String tcmAccess;
     private String dmViewerOnly;
     private String apqAccess;
+    private String rskAccess;
 
     public AcIdsBumAudit() {
         super();
@@ -351,5 +352,13 @@ public class AcIdsBumAudit extends DomainBase {
 
     public void setApqAccess(String apqAccess) {
         this.apqAccess = apqAccess;
+    }
+
+    public String getRskAccess() {
+        return rskAccess;
+    }
+
+    public void setRskAccess(String rskAccess) {
+        this.rskAccess = rskAccess;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C5E475A2AEC3AB0FF998E2F6ACABD79752C24C2D4D48552990E18E9027C84BE
+// LINT_TAG 3C5C9F743F61B04CF58AA8852D7C52998A3092E023C2E6F9D783AD75CF23249
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,9 +12,9 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.MdPwadmin;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -25,13 +25,16 @@ import com.tiptech.tipqadatamodel.dto.ApqPwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmePwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
@@ -41,9 +44,9 @@ import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
-import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveShopFloorExecutionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
@@ -66,16 +69,16 @@ import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
-
-import java.util.List;
-import java.util.ArrayList;
-import static java.util.Objects.isNull;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "AccessService")
 @Scope("singleton")
@@ -493,10 +496,29 @@ public class AccessService {
         return response;
     }
 
+    public FmePwAdminResponseDTO getFailureModeEffectsModuleData(ModuleSetupRequestDTO request) {
+        FmePwAdminResponseDTO response = new FmePwAdminResponseDTO();
+        response.setFmePwadmin(securityDAO.getFailureModeEffectsModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public RskPwAdminResponseDTO getRiskManagementModuleData(ModuleSetupRequestDTO request) {
+        RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
+        response.setRskPwadmin(securityDAO.getRiskManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
     public ApqPwAdminResponseDTO saveOrUpdateAdvProductQualityModule(ApqPwAdminRequestDTO request) {
         ApqPwAdminResponseDTO response = new ApqPwAdminResponseDTO();
         securityDAO.saveOrUpdate(request.getApqPwadmin());
         response.setApqPwadmin(securityDAO.getAdvProductQualityModuleData(request.getApqPwadmin().getSecurityGroup(), request.getApqPwadmin().getBusinessUnit()));
+        return response;
+    }
+
+    public FmePwAdminResponseDTO saveOrUpdateFailureModeEffectsModule(FmePwAdminRequestDTO request) {
+        FmePwAdminResponseDTO response = new FmePwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getFmePwadmin());
+        response.setFmePwadmin(securityDAO.getFailureModeEffectsModuleData(request.getFmePwadmin().getSecurityGroup(), request.getFmePwadmin().getBusinessUnit()));
         return response;
     }
 
