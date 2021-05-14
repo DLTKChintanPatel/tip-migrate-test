@@ -236,19 +236,19 @@
                 when they select the Standard Message button.</comment>
       </column>
     </property>
-    <property name="typeCaPopup" type="java.lang.Long">
+    <property name="typeRskPopup" type="java.lang.Long">
       <column name="TYPE_RSK_POPUP" precision="10" scale="0">
         <comment>Pop Up for Identification, Create/Disposition, Corrective Action, Disposition, Discrepancy; Closure , Purchasing Closure or Follow Up: Displays the Pop up
                 selected for the specific CA or NC Type established.</comment>
       </column>
     </property>
-    <property name="frcDsplyCaPop" type="string">
+    <property name="frcDsplyRskPop" type="string">
       <column length="1" name="FRC_DSPLY_RSK_POP" not-null="true">
         <comment>Automatically Display Corrective Action Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at
                 the selected status to the user as soon as the Post Edit button is pressed.</comment>
       </column>
     </property>
-    <property name="frcCmpltCaPop" type="string">
+    <property name="frcCmpltRskPop" type="string">
       <column length="1" name="FRC_CMPLT_RSK_POP" not-null="true">
         <comment>Complete Corrective Action Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design
                 specified required data fields before processing to the next status.</comment>
@@ -353,13 +353,13 @@
                 This continues until it is escalated to a log-in id that has no supervisor</comment>
       </column>
     </property>
-    <property name="caShowCaDesc" type="string">
+    <property name="rskShowRskDesc" type="string">
       <column length="1" name="RSK_SHOW_RSK_DESC" not-null="true">
         <comment>Auto Fill Corrective Action: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text
                 description of the Corrective Action Code.</comment>
       </column>
     </property>
-    <property name="caShowCcDesc" type="string">
+    <property name="rskShowCcDesc" type="string">
       <column length="1" name="RSK_SHOW_CC_DESC" not-null="true">
         <comment>Auto Fill Cause Code: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text
                 description of the Cause Code.</comment>
@@ -445,7 +445,7 @@
                 from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
       </column>
     </property>
-    <property name="printCaPopup" type="string">
+    <property name="printRskPopup" type="string">
       <column length="1" name="PRINT_RSK_POPUP" not-null="true">
         <comment>Print Pop Up: When checked, sets the system to print the Corrective Action pop up</comment>
       </column>
@@ -1065,7 +1065,7 @@
     <property name="editDateExtendedWoReverse" type="string">
       <column length="1" name="EDIT_DATE_EXTENDED_WO_REVERSE" not-null="true"/>
     </property>
-    <property name="editCaPriorityWoReverse" type="string">
+    <property name="editRskPriorityWoReverse" type="string">
       <column length="1" name="EDIT_RSK_PRIORITY_WO_REVERSE" not-null="true"/>
     </property>
     <property name="editAssocPartsWoReverse" type="string">

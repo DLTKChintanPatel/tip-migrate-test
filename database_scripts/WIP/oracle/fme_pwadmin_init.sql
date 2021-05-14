@@ -2,19 +2,19 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: tab
-       date: 03/17/2021
+       date: 05/14/2021
    versions: 10.0.0.16
-      issue: TWJ-841
-       desc: Insert FME_PWADMIN records for exisiting Security Groups from AC_SECURITY_GROUP
+      issue: TWJ-860
+       desc: Insert RSK_PWADMIN records for exisiting Security Groups from AC_SECURITY_GROUP
 */
 
-DECLARE 
+DECLARE
   filename varchar(10);
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'fme_pwadmin_init';
+  filename := 'update_rsk_pwadmin';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,12 +30,12 @@ BEGIN
     Execute Immediate
     'INSERT
       INTO
-      FME_PWADMIN (SECURITY_GROUP, BUSINESS_UNIT, MOD_SPECIFIC_MOTD, ALLOW_DOCUMENT_CREATION, ALW_APPR_GROUP_ADD, APPR_OVERRIDE, ALW_REASSIGN, ALW_RVRS_RVS_OTHER, ALW_RVRS_RVS_CLS, ALLOW_PROC_NEW, ALLOW_PROC_WP, ALLOW_PROC_WCL, ALLOW_SUBSCRIBE_OWN_LOGIN, ALLOW_SUBSCRIBE_ALL_LOGIN)
+      RSK_PWADMIN (SECURITY_GROUP, BUSINESS_UNIT, MOD_SPECIFIC_MOTD, ALLOW_DOCUMENT_CREATION, ALW_APPR_GROUP_ADD, APPR_OVERRIDE, ALW_REASSIGN, ALW_RVRS_RVS_OTHER, ALW_RVRS_RVS_CLS, ALLOW_PROC_NEW, ALLOW_PROC_WP, ALLOW_PROC_WCL, ALLOW_SUBSCRIBE_OWN_LOGIN, ALLOW_SUBSCRIBE_ALL_LOGIN)
     SELECT
       asg.SECURITY_GROUP, asg.BUSINESS_UNIT, ''F'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T''
     FROM
       AC_SECURITY_GROUP asg
-    LEFT JOIN FME_PWADMIN ap ON
+      LEFT JOIN RSK_PWADMIN ap ON
       asg.SECURITY_GROUP = ap.SECURITY_GROUP
       AND asg.BUSINESS_UNIT = ap.BUSINESS_UNIT
     WHERE
