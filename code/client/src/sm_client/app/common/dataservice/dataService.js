@@ -1,4 +1,4 @@
-// LINT_TAG 9B88EDB0CE7D410975E3C83C280D9736E7772904564EC5723D1EFB64493DCBF1
+// LINT_TAG 147A053866B85EE760E116D8FA8E9DB0881A9463E1135D06F987F7FD03A3ADDB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1606,7 +1606,7 @@ class DataService {
             "businessUnit": user.getUserData().businessUnit,
             "whereFrom":    whereFrom
         };
-        if(gridName) {
+        if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
                 d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
@@ -3373,6 +3373,14 @@ class DataService {
             return this.doPut('nc/validateAssignTo', params, hideLoadPanel);
         } else {
             return this.doPut('nc/validateAssignTo', params);
+        }
+    }
+
+    validateLoginId(params, hideLoadPanel) {
+        if (hideLoadPanel) {
+            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+        } else {
+            return this.doPut('nc/validateLoginId', params);
         }
     }
 
