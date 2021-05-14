@@ -10572,3 +10572,7 @@ FIELD_ALSO_APPLIES_TO_RSK_TASK_PLANNING_ESCALATION=* \= Field also applies to RS
 APPLIES_TO_RSK=Applies To RSK
 RSK_TYPE_LIST=RSK Type List
 RSK_TYPE_RELATIONS=RSK Type Relations
+
+PROCESSING = Processing
+DUPLICATE_RSK_TYPE_USE_HISTORY=The CA type already exists in the history record. Do you want to use the history data?
+RSK_TYPE_NOT_FOUND=The RSK Type Record was not found.

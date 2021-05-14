@@ -53,6 +53,8 @@ import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.service.CaTypeService;
 import com.tiptech.tipqaservices.service.RskTypeService;
 import org.apache.logging.log4j.LogManager;
@@ -92,7 +94,23 @@ public class RskTypeController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "rsk/updateSaveRskTypeRecord", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskTypeUpdateSaveResponseDTO updateSaveRskTypeRecord(@RequestBody RskTypeUpdateSaveRequestDTO request){
+        RskTypeUpdateSaveResponseDTO response = null;
+        try {
+            response = rskTypeService.updateSaveRskTypeRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+
 //    @RequestMapping(value = "ca/getCaTypeHistList", method = RequestMethod.PUT)
 //    public @ResponseBody CaTypeHistListResponseDTO getCaTypeHistList(@RequestBody CaTypeRequestDTO aRequest) {
 //        CaTypeHistListResponseDTO response = null;

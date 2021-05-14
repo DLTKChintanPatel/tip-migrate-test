@@ -7,86 +7,89 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeExt;
-import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
+//import com.tiptech.tipqadatamodel.dto.RskTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
-import com.tiptech.tipqadatamodel.domain.CaType;
-import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
-import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
+import com.tiptech.tipqadatamodel.domain.RskType;
+//import com.tiptech.tipqadatamodel.domain.RskTypeCaCdRel;
+//import com.tiptech.tipqadatamodel.domain.RskTypeCategoryCdRel;
+//import com.tiptech.tipqadatamodel.domain.RskTypeCcCdRel;
+//import com.tiptech.tipqadatamodel.domain.RskTypeDefectLocationRel;
+//import com.tiptech.tipqadatamodel.domain.RskTypeFactoryCodeRel;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
+//import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.CaTypeExt;
-import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
-import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
-import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
+import com.tiptech.tipqadatamodel.domain.RskTypeExt;
+//import com.tiptech.tipqadatamodel.domain.RskTypeStdLnRel;
+import com.tiptech.tipqadatamodel.domain.RskTypeExtHist;
+import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
+//import com.tiptech.tipqadatamodel.domain.RskTypeTaskPlanTemplate;
+//import com.tiptech.tipqadatamodel.dto.RskTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
-import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
-import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
-import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
-import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
-import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
+//import com.tiptech.tipqadatamodel.dto.RskTypeCauseCdRelDTO;
+//import com.tiptech.tipqadatamodel.dto.RskTypeCorrectCdRelDTO;
+//import com.tiptech.tipqadatamodel.dto.RskTypeDefectLocRelDTO;
+//import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
+//import com.tiptech.tipqadatamodel.dto.RskTypeStdLnRelDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCategoryCdRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCategoryCdRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCategoryCdRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCategoryCdRelUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCauseCdRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCauseCdRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCauseCdRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCauseCdRelUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCorrectCdRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCorrectCdRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCorrectCdRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeCorrectCdRelUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeDefectLocRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeDefectLocRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeDefectLocRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeDefectLocRelUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeStdLnRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeStdLnRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeStdLnRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeStdLnRelUpdateSaveResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelListResponseDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelUpdateSaveRequestDTO;
+//import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -154,92 +157,92 @@ public class RskTypeService {
         return response;
     }
     
-//    public CaTypeHistListResponseDTO getCaTypeHistList(CaTypeRequestDTO request) {
-//        CaTypeHistListResponseDTO response = new CaTypeHistListResponseDTO();
+//    public RskTypeHistListResponseDTO getRskTypeHistList(RskTypeRequestDTO request) {
+//        RskTypeHistListResponseDTO response = new RskTypeHistListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-//        List<CaTypeHist> caTypeHistList = caTypeDAO.getCaTypeHistList(request.getType(), businessUnitList);
-//        if(caTypeHistList != null) {
-//            for (CaTypeHist caTypeHist : caTypeHistList) {
-//                if (caTypeHist.getCaTypeExt() == null) {
-//                    CaTypeExtHist caTypeExt = new CaTypeExtHist();
-//                    caTypeExt.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
-//                    caTypeExt.setNotiTempltEscalation("Default CA Escalation Template");
-//                    caTypeExt.setNotiTempltReassigned("Default CA Notification Template");
-//                    caTypeExt.setNotiTempltWarnUser("Default CA Escalation Template");
-//                    caTypeHist.setCaTypeExt(caTypeExt);
+//        List<RskTypeHist> rskTypeHistList = rskTypeDAO.getRskTypeHistList(request.getType(), businessUnitList);
+//        if(rskTypeHistList != null) {
+//            for (RskTypeHist rskTypeHist : rskTypeHistList) {
+//                if (rskTypeHist.getRskTypeExt() == null) {
+//                    RskTypeExtHist rskTypeExt = new RskTypeExtHist();
+//                    rskTypeExt.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+//                    rskTypeExt.setNotiTempltEscalation("Default CA Escalation Template");
+//                    rskTypeExt.setNotiTempltReassigned("Default CA Notification Template");
+//                    rskTypeExt.setNotiTempltWarnUser("Default CA Escalation Template");
+//                    rskTypeHist.setRskTypeExt(rskTypeExt);
 //                } else {
-//                    caTypeHist.getCaTypeExt().setCaTypeHist(null);
-//                    if (caTypeHist.getCaTypeExt().getUseEmailForCa() == null) {
-//                        caTypeHist.getCaTypeExt().setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+//                    rskTypeHist.getRskTypeExt().setRskTypeHist(null);
+//                    if (rskTypeHist.getRskTypeExt().getUseEmailForCa() == null) {
+//                        rskTypeHist.getRskTypeExt().setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
 //                    }
 //                }
 //            }
 //        }
-//        response.setCaTypeHistList(caTypeHistList);
+//        response.setRskTypeHistList(rskTypeHistList);
 //        return response;
 //    }
 //
-//    public CaTypeUpdateSaveResponseDTO updateSaveCaTypeRecord(CaTypeUpdateSaveRequestDTO request) {
-//        CaTypeUpdateSaveResponseDTO response = new CaTypeUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeRecord().getBusinessUnit());
-//        CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
-//        if(!isNull(caTypeRecord) && request.isIsNew()) {
-//            response.setMessage("DUPLICATE_CA_TYPE");
-//            return response;
-//        }
-//        CaType newCaTypeRecord = new CaType();
-//        if(request.isIsNew()) {
-//            CaTypeHist caTypeHist = caTypeDAO.getCaTypeHist(request.getCaTypeRecord().getType(), null, businessUnits);
-//            if (request.getUseHistory() == null) {
-//                if (!isNull(caTypeHist) && isNull(caTypeRecord)) {
-//                    response.setMessage("DUPLICATE_CA_TYPE_USE_HISTORY");
-//                    return response;
-//                }
-//                BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord);
-//            } else {
-//                if(!isNull(caTypeHist) && isNull(caTypeRecord)){
-//                    String[] excluded = {"caTypePk"};
-//                    caTypeRecord = new CaType();
-//                    caTypeRecord.setCaTypeExt(new CaTypeExt());
-//                    BeanUtils.copyProperties(caTypeHist, caTypeRecord, excluded);
-//                    BeanUtils.copyProperties(caTypeHist.getCaTypeExt(), caTypeRecord.getCaTypeExt(), excluded);
-//                }
-//                if (!request.getUseHistory()) {
-//                    BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord);
-//                    newCaTypeRecord.setTypeRev(caTypeRecord.getTypeRev());
-//                } else {
-//                    BeanUtils.copyProperties(caTypeRecord, newCaTypeRecord);
-//                }
-//            }
-//        } else if (!isNull(caTypeRecord)) {
-//            BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord);
-//        } else {
-//            response.setMessage("CA_TYPE_NOT_FOUND");
-//            return response;
-//        }
-//        newCaTypeRecord.setTypeRev(newCaTypeRecord.getTypeRev() + 1);
-//        newCaTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
-//        newCaTypeRecord.setWhoModified(userInfo.getLoginId());
-//        if(request.getCaTypeRecord().isCaTypeCommentsUpdated() && (request.getUseHistory() == null || !request.getUseHistory())) {
-//            newCaTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), request.getCaTypeRecord().getCaTypeCommentsText(), 0L));
-//        }
-//        newCaTypeRecord.getCaTypeExt().setCaType(newCaTypeRecord);
-//        newCaTypeRecord.getCaTypeExt().setBusinessUnit(newCaTypeRecord.getBusinessUnit());
-//        newCaTypeRecord.getCaTypeExt().setTypeCode(newCaTypeRecord.getType());
-//        newCaTypeRecord.getCaTypeExt().setTypeRev(newCaTypeRecord.getTypeRev());
-//        caTypeDAO.updateSaveCaTypeRecord(newCaTypeRecord, request.isIsNew());
-//        caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
-//        response.setCaTypeRecord(caTypeRecord);
-//        return response;
-//    }
+     public RskTypeUpdateSaveResponseDTO updateSaveRskTypeRecord(RskTypeUpdateSaveRequestDTO request) {
+        RskTypeUpdateSaveResponseDTO response = new RskTypeUpdateSaveResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeRecord().getBusinessUnit());
+        RskType rskTypeRecord = rskTypeDAO.getRskType(businessUnits, request.getRskTypeRecord().getType());
+        if(!isNull(rskTypeRecord) && request.isIsNew()) {
+            response.setMessage("DUPLICATE_RSK_TYPE");
+            return response;
+        }
+        RskType newRskTypeRecord = new RskType();
+        if(request.isIsNew()) {
+            RskTypeHist rskTypeHist = rskTypeDAO.getRskTypeHist(request.getRskTypeRecord().getType(), null, businessUnits);
+            if (request.getUseHistory() == null) {
+                if (!isNull(rskTypeHist) && isNull(rskTypeRecord)) {
+                    response.setMessage("DUPLICATE_RSK_TYPE_USE_HISTORY");
+                    return response;
+                }
+                BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
+            } else {
+                if(!isNull(rskTypeHist) && isNull(rskTypeRecord)){
+                    String[] excluded = {"rskTypePk"};
+                    rskTypeRecord = new RskType();
+                    rskTypeRecord.setRskTypeExt(new RskTypeExt());
+                    BeanUtils.copyProperties(rskTypeHist, rskTypeRecord, excluded);
+                    BeanUtils.copyProperties(rskTypeHist.getRskTypeExt(), rskTypeRecord.getRskTypeExt(), excluded);
+                }
+                if (!request.getUseHistory()) {
+                    BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
+                    newRskTypeRecord.setTypeRev(rskTypeRecord.getTypeRev());
+                } else {
+                    BeanUtils.copyProperties(rskTypeRecord, newRskTypeRecord);
+                }
+            }
+        } else if (!isNull(rskTypeRecord)) {
+            BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
+        } else {
+            response.setMessage("RSK_TYPE_NOT_FOUND");
+            return response;
+        }
+        newRskTypeRecord.setTypeRev(newRskTypeRecord.getTypeRev() + 1);
+        newRskTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
+        newRskTypeRecord.setWhoModified(userInfo.getLoginId());
+        if(request.getRskTypeRecord().isRskTypeCommentsUpdated() && (request.getUseHistory() == null || !request.getUseHistory())) {
+            newRskTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newRskTypeRecord.getBusinessUnit(), request.getRskTypeRecord().getRskTypeCommentsText(), 0L));
+        }
+        newRskTypeRecord.getRskTypeExt().setRskType(newRskTypeRecord);
+        newRskTypeRecord.getRskTypeExt().setBusinessUnit(newRskTypeRecord.getBusinessUnit());
+        newRskTypeRecord.getRskTypeExt().setTypeCode(newRskTypeRecord.getType());
+        newRskTypeRecord.getRskTypeExt().setTypeRev(newRskTypeRecord.getTypeRev());
+        rskTypeDAO.updateSaveRskTypeRecord(newRskTypeRecord, request.isIsNew());
+        rskTypeRecord = rskTypeDAO.getRskType(businessUnits, request.getRskTypeRecord().getType());
+        response.setRskTypeRecord(rskTypeRecord);
+        return response;
+    }
 //
-//    public BaseDTO deleteCaTypeRecord(CaTypeRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeRecord(RskTypeRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getType());
-//        if (!isNull(caTypeRecord)) {
-//            caTypeDAO.deleteCaType(caTypeRecord.getType(), caTypeRecord.getBusinessUnit());
+//        RskType rskTypeRecord = rskTypeDAO.getRskType(businessUnits, request.getType());
+//        if (!isNull(rskTypeRecord)) {
+//            rskTypeDAO.deleteRskType(rskTypeRecord.getType(), rskTypeRecord.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_NOT_FOUND");
 //        }
@@ -247,47 +250,47 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeApprGroupRelListResponseDTO getCaTypeApprGroupRelList(CaTypeRequestDTO request) {
-//        CaTypeApprGroupRelListResponseDTO response = new CaTypeApprGroupRelListResponseDTO();
+//    public RskTypeApprGroupRelListResponseDTO getRskTypeApprGroupRelList(RskTypeRequestDTO request) {
+//        RskTypeApprGroupRelListResponseDTO response = new RskTypeApprGroupRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeApprGroupRelDTO> caTypeApprGroupRelList = caTypeDAO.getCaTypeApprGroupRelList(request.getType(), businessUnitList);
-//        response.setCaTypeApprGroupRelList(caTypeApprGroupRelList);
+//        List<RskTypeApprGroupRelDTO> rskTypeApprGroupRelList = rskTypeDAO.getRskTypeApprGroupRelList(request.getType(), businessUnitList);
+//        response.setRskTypeApprGroupRelList(rskTypeApprGroupRelList);
 //        return response;
 //    }
 //
-//    public CaTypeApprGroupRelUpdateSaveResponseDTO updateSaveCaApprGroupRelRecord(CaTypeApprGroupRelUpdateSaveRequestDTO request) {
-//        CaTypeApprGroupRelUpdateSaveResponseDTO response = new CaTypeApprGroupRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
+//    public RskTypeApprGroupRelUpdateSaveResponseDTO updateSaveCaApprGroupRelRecord(RskTypeApprGroupRelUpdateSaveRequestDTO request) {
+//        RskTypeApprGroupRelUpdateSaveResponseDTO response = new RskTypeApprGroupRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeApprGroupRelRecord().getBusinessUnit());
 //        CaApprovals newCaApprovalsRecord = new CaApprovals();
 //        String[] excluded = {"dateModified", "whoModified", "groupDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeApprGroupRelRecord(), newCaApprovalsRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeApprGroupRelRecord(), newCaApprovalsRecord, excluded);
 //        if(request.isIsNew()) {
 //            newCaApprovalsRecord.setCaApprovalsPk(0);
-//            newCaApprovalsRecord.setBusinessUnit(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits) != null) {
+//            newCaApprovalsRecord.setBusinessUnit(request.getRskTypeApprGroupRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeApprGroupRel(request.getRskTypeApprGroupRelRecord().getRskType(), request.getRskTypeApprGroupRelRecord().getGroupId(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_APPR_GROUP_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeApprGroupRelRecord(newCaApprovalsRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeApprGroupRelRecord(newCaApprovalsRecord)) {
 //                response.setMessage("CA_TYPE_APPR_GROUP_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
 //        newCaApprovalsRecord.setDateModified(utilDAO.getDBCurrentDate());
 //        newCaApprovalsRecord.setWhoModified(userInfo.getLoginId());
-//        caTypeDAO.updateSaveCaTypeApprGroupRelRecord(newCaApprovalsRecord, request.isIsNew());
-//        CaTypeApprGroupRelDTO dto = caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits);
-//        response.setCaTypeApprGroupRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeApprGroupRelRecord(newCaApprovalsRecord, request.isIsNew());
+//        RskTypeApprGroupRelDTO dto = rskTypeDAO.getRskTypeApprGroupRel(request.getRskTypeApprGroupRelRecord().getRskType(), request.getRskTypeApprGroupRelRecord().getGroupId(), businessUnits);
+//        response.setRskTypeApprGroupRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeApprGroupRelRecord(CaTypeApprGroupRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeApprGroupRelRecord(RskTypeApprGroupRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //       List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeApprGroupRelDTO dto = caTypeDAO.getCaTypeApprGroupRel(request.getCaType(), request.getGroupId(), businessUnits);
+//        RskTypeApprGroupRelDTO dto = rskTypeDAO.getRskTypeApprGroupRel(request.getRskType(), request.getGroupId(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeApprGroupRelRecord(dto.getCaType(), dto.getGroupId(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeApprGroupRelRecord(dto.getRskType(), dto.getGroupId(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_APPR_GROUP_REL_NOT_FOUND");
 //        }
@@ -295,46 +298,46 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeCategoryCdRelListResponseDTO getCaTypeCategoryCdRelList(CaTypeRequestDTO request) {
-//        CaTypeCategoryCdRelListResponseDTO response = new CaTypeCategoryCdRelListResponseDTO();
+//    public RskTypeCategoryCdRelListResponseDTO getRskTypeCategoryCdRelList(RskTypeRequestDTO request) {
+//        RskTypeCategoryCdRelListResponseDTO response = new RskTypeCategoryCdRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeCategoryCdRelDTO> caTypeCategoryCdRelList = caTypeDAO.getCaTypeCategoryCdRelList(request.getType(), businessUnitList);
-//        response.setCaTypeCategoryCdRelList(caTypeCategoryCdRelList);
+//        List<RskTypeCategoryCdRelDTO> rskTypeCategoryCdRelList = rskTypeDAO.getRskTypeCategoryCdRelList(request.getType(), businessUnitList);
+//        response.setRskTypeCategoryCdRelList(rskTypeCategoryCdRelList);
 //        return response;
 //    }
 //
-//    public CaTypeCategoryCdRelUpdateSaveResponseDTO updateSaveCaTypeCategoryCdRelRecord(CaTypeCategoryCdRelUpdateSaveRequestDTO request) {
-//        CaTypeCategoryCdRelUpdateSaveResponseDTO response = new CaTypeCategoryCdRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeCategoryCdRelRecord().getBusinessUnit());
+//    public RskTypeCategoryCdRelUpdateSaveResponseDTO updateSaveRskTypeCategoryCdRelRecord(RskTypeCategoryCdRelUpdateSaveRequestDTO request) {
+//        RskTypeCategoryCdRelUpdateSaveResponseDTO response = new RskTypeCategoryCdRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeCategoryCdRelRecord().getBusinessUnit());
 //
-//        CaTypeCategoryCdRel newCaTypeCategoryCdRelRecord = new CaTypeCategoryCdRel();
+//        RskTypeCategoryCdRel newRskTypeCategoryCdRelRecord = new RskTypeCategoryCdRel();
 //        String[] excluded = {"categoryDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeCategoryCdRelRecord(), newCaTypeCategoryCdRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeCategoryCdRelRecord(), newRskTypeCategoryCdRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeCategoryCdRelRecord.setCaTypeCategoryCdRelPk(0);
-//            newCaTypeCategoryCdRelRecord.setBusinessUnit(request.getCaTypeCategoryCdRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeCategoryCdRel(request.getCaTypeCategoryCdRelRecord().getCaType(), request.getCaTypeCategoryCdRelRecord().getCaCategory(), businessUnits) != null) {
+//            newRskTypeCategoryCdRelRecord.setRskTypeCategoryCdRelPk(0);
+//            newRskTypeCategoryCdRelRecord.setBusinessUnit(request.getRskTypeCategoryCdRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeCategoryCdRel(request.getRskTypeCategoryCdRelRecord().getRskType(), request.getRskTypeCategoryCdRelRecord().getCaCategory(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_CATEGORY_CD_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeCategoryCdRelRecord(newCaTypeCategoryCdRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeCategoryCdRelRecord(newRskTypeCategoryCdRelRecord)) {
 //                response.setMessage("CA_TYPE_CATEGORY_CD_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeCategoryCdRelRecord(newCaTypeCategoryCdRelRecord, request.isIsNew());
-//        CaTypeCategoryCdRelDTO dto = caTypeDAO.getCaTypeCategoryCdRel(request.getCaTypeCategoryCdRelRecord().getCaType(), request.getCaTypeCategoryCdRelRecord().getCaCategory(), businessUnits);
-//        response.setCaTypeCategoryCdRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeCategoryCdRelRecord(newRskTypeCategoryCdRelRecord, request.isIsNew());
+//        RskTypeCategoryCdRelDTO dto = rskTypeDAO.getRskTypeCategoryCdRel(request.getRskTypeCategoryCdRelRecord().getRskType(), request.getRskTypeCategoryCdRelRecord().getCaCategory(), businessUnits);
+//        response.setRskTypeCategoryCdRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeCategoryCdRelRecord(CaTypeCategoryCdRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeCategoryCdRelRecord(RskTypeCategoryCdRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeCategoryCdRelDTO dto = caTypeDAO.getCaTypeCategoryCdRel(request.getCaType(), request.getCaCategory(), businessUnits);
+//        RskTypeCategoryCdRelDTO dto = rskTypeDAO.getRskTypeCategoryCdRel(request.getRskType(), request.getCaCategory(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeCategoryCdRelRecord(dto.getCaType(), dto.getCaCategory(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeCategoryCdRelRecord(dto.getRskType(), dto.getCaCategory(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_CATEGORY_CD_REL_NOT_FOUND");
 //        }
@@ -342,45 +345,45 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeCauseCdRelListResponseDTO getCaTypeCauseCdRelList(CaTypeRequestDTO request) {
-//        CaTypeCauseCdRelListResponseDTO response = new CaTypeCauseCdRelListResponseDTO();
+//    public RskTypeCauseCdRelListResponseDTO getRskTypeCauseCdRelList(RskTypeRequestDTO request) {
+//        RskTypeCauseCdRelListResponseDTO response = new RskTypeCauseCdRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeCauseCdRelDTO> caTypeCauseCdRelList = caTypeDAO.getCaTypeCauseCdRelList(request.getType(), businessUnitList);
-//        response.setCaTypeCauseCdRelList(caTypeCauseCdRelList);
+//        List<RskTypeCauseCdRelDTO> rskTypeCauseCdRelList = rskTypeDAO.getRskTypeCauseCdRelList(request.getType(), businessUnitList);
+//        response.setRskTypeCauseCdRelList(rskTypeCauseCdRelList);
 //        return response;
 //    }
 //
-//    public CaTypeCauseCdRelUpdateSaveResponseDTO updateSaveCaTypeCauseCdRelRecord(CaTypeCauseCdRelUpdateSaveRequestDTO request) {
-//        CaTypeCauseCdRelUpdateSaveResponseDTO response = new CaTypeCauseCdRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeCauseCdRelRecord().getBusinessUnit());
-//        CaTypeCcCdRel newCaTypeCauseCdRelRecord = new CaTypeCcCdRel();
+//    public RskTypeCauseCdRelUpdateSaveResponseDTO updateSaveRskTypeCauseCdRelRecord(RskTypeCauseCdRelUpdateSaveRequestDTO request) {
+//        RskTypeCauseCdRelUpdateSaveResponseDTO response = new RskTypeCauseCdRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeCauseCdRelRecord().getBusinessUnit());
+//        RskTypeCcCdRel newRskTypeCauseCdRelRecord = new RskTypeCcCdRel();
 //        String[] excluded = {"causeLongDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeCauseCdRelRecord(), newCaTypeCauseCdRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeCauseCdRelRecord(), newRskTypeCauseCdRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeCauseCdRelRecord.setCaTypeCcCdRelPk(0);
-//            newCaTypeCauseCdRelRecord.setBusinessUnit(request.getCaTypeCauseCdRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeCauseCdRel(request.getCaTypeCauseCdRelRecord().getCaType(), request.getCaTypeCauseCdRelRecord().getCauseCode(), businessUnits) != null) {
+//            newRskTypeCauseCdRelRecord.setRskTypeCcCdRelPk(0);
+//            newRskTypeCauseCdRelRecord.setBusinessUnit(request.getRskTypeCauseCdRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeCauseCdRel(request.getRskTypeCauseCdRelRecord().getRskType(), request.getRskTypeCauseCdRelRecord().getCauseCode(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeCauseCdRelRecord(newCaTypeCauseCdRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeCauseCdRelRecord(newRskTypeCauseCdRelRecord)) {
 //                response.setMessage("CA_TYPE_CAUSE_CD_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeCauseCdRelRecord(newCaTypeCauseCdRelRecord, request.isIsNew());
-//        CaTypeCauseCdRelDTO dto = caTypeDAO.getCaTypeCauseCdRel(request.getCaTypeCauseCdRelRecord().getCaType(), request.getCaTypeCauseCdRelRecord().getCauseCode(), businessUnits);
-//        response.setCaTypeCauseCdRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeCauseCdRelRecord(newRskTypeCauseCdRelRecord, request.isIsNew());
+//        RskTypeCauseCdRelDTO dto = rskTypeDAO.getRskTypeCauseCdRel(request.getRskTypeCauseCdRelRecord().getRskType(), request.getRskTypeCauseCdRelRecord().getCauseCode(), businessUnits);
+//        response.setRskTypeCauseCdRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeCauseCdRelRecord(CaTypeCauseCdRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeCauseCdRelRecord(RskTypeCauseCdRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeCauseCdRelDTO dto = caTypeDAO.getCaTypeCauseCdRel(request.getCaType(), request.getCauseCode(), businessUnits);
+//        RskTypeCauseCdRelDTO dto = rskTypeDAO.getRskTypeCauseCdRel(request.getRskType(), request.getCauseCode(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeCauseCdRelRecord(dto.getCaType(), dto.getCauseCode(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeCauseCdRelRecord(dto.getRskType(), dto.getCauseCode(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_CAUSE_CD_REL_NOT_FOUND");
 //        }
@@ -388,45 +391,45 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeCorrectCdRelListResponseDTO getCaTypeCorrectCdRelList(CaTypeRequestDTO request) {
-//        CaTypeCorrectCdRelListResponseDTO response = new CaTypeCorrectCdRelListResponseDTO();
+//    public RskTypeCorrectCdRelListResponseDTO getRskTypeCorrectCdRelList(RskTypeRequestDTO request) {
+//        RskTypeCorrectCdRelListResponseDTO response = new RskTypeCorrectCdRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeCorrectCdRelDTO> caTypeCorrectCdRelList = caTypeDAO.getCaTypeCorrectCdRelList(request.getType(), businessUnitList);
-//        response.setCaTypeCorrectCdRelList(caTypeCorrectCdRelList);
+//        List<RskTypeCorrectCdRelDTO> rskTypeCorrectCdRelList = rskTypeDAO.getRskTypeCorrectCdRelList(request.getType(), businessUnitList);
+//        response.setRskTypeCorrectCdRelList(rskTypeCorrectCdRelList);
 //        return response;
 //    }
 //
-//    public CaTypeCorrectCdRelUpdateSaveResponseDTO updateSaveCaTypeCorrectCdRelRecord(CaTypeCorrectCdRelUpdateSaveRequestDTO request) {
-//        CaTypeCorrectCdRelUpdateSaveResponseDTO response = new CaTypeCorrectCdRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeCorrectCdRelRecord().getBusinessUnit());
-//        CaTypeCaCdRel newCaTypeCorrectCdRelRecord = new CaTypeCaCdRel();
+//    public RskTypeCorrectCdRelUpdateSaveResponseDTO updateSaveRskTypeCorrectCdRelRecord(RskTypeCorrectCdRelUpdateSaveRequestDTO request) {
+//        RskTypeCorrectCdRelUpdateSaveResponseDTO response = new RskTypeCorrectCdRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeCorrectCdRelRecord().getBusinessUnit());
+//        RskTypeCaCdRel newRskTypeCorrectCdRelRecord = new RskTypeCaCdRel();
 //        String[] excluded = {"correctLongDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeCorrectCdRelRecord(), newCaTypeCorrectCdRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeCorrectCdRelRecord(), newRskTypeCorrectCdRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeCorrectCdRelRecord.setCaTypeCaCdRelPk(0);
-//            newCaTypeCorrectCdRelRecord.setBusinessUnit(request.getCaTypeCorrectCdRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeCorrectCdRel(request.getCaTypeCorrectCdRelRecord().getCaType(), request.getCaTypeCorrectCdRelRecord().getCorrectCode(), businessUnits) != null) {
+//            newRskTypeCorrectCdRelRecord.setRskTypeCaCdRelPk(0);
+//            newRskTypeCorrectCdRelRecord.setBusinessUnit(request.getRskTypeCorrectCdRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeCorrectCdRel(request.getRskTypeCorrectCdRelRecord().getRskType(), request.getRskTypeCorrectCdRelRecord().getCorrectCode(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_CORRECT_CD_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeCorrectCdRelRecord(newCaTypeCorrectCdRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeCorrectCdRelRecord(newRskTypeCorrectCdRelRecord)) {
 //                response.setMessage("CA_TYPE_CORRECT_CD_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeCorrectCdRelRecord(newCaTypeCorrectCdRelRecord, request.isIsNew());
-//        CaTypeCorrectCdRelDTO dto = caTypeDAO.getCaTypeCorrectCdRel(request.getCaTypeCorrectCdRelRecord().getCaType(), request.getCaTypeCorrectCdRelRecord().getCorrectCode(), businessUnits);
-//        response.setCaTypeCorrectCdRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeCorrectCdRelRecord(newRskTypeCorrectCdRelRecord, request.isIsNew());
+//        RskTypeCorrectCdRelDTO dto = rskTypeDAO.getRskTypeCorrectCdRel(request.getRskTypeCorrectCdRelRecord().getRskType(), request.getRskTypeCorrectCdRelRecord().getCorrectCode(), businessUnits);
+//        response.setRskTypeCorrectCdRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeCorrectCdRelRecord(CaTypeCorrectCdRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeCorrectCdRelRecord(RskTypeCorrectCdRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeCorrectCdRelDTO dto = caTypeDAO.getCaTypeCorrectCdRel(request.getCaType(), request.getCorrectCode(), businessUnits);
+//        RskTypeCorrectCdRelDTO dto = rskTypeDAO.getRskTypeCorrectCdRel(request.getRskType(), request.getCorrectCode(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeCorrectCdRelRecord(dto.getCaType(), dto.getCorrectCode(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeCorrectCdRelRecord(dto.getRskType(), dto.getCorrectCode(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_CORRECT_CD_REL_NOT_FOUND");
 //        }
@@ -434,45 +437,45 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeDefectLocRelListResponseDTO getCaTypeDefectLocRelList(CaTypeRequestDTO request) {
-//        CaTypeDefectLocRelListResponseDTO response = new CaTypeDefectLocRelListResponseDTO();
+//    public RskTypeDefectLocRelListResponseDTO getRskTypeDefectLocRelList(RskTypeRequestDTO request) {
+//        RskTypeDefectLocRelListResponseDTO response = new RskTypeDefectLocRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeDefectLocRelDTO> caTypeDefectLocRelList = caTypeDAO.getCaTypeDefectLocRelList(request.getType(), businessUnitList);
-//        response.setCaTypeDefectLocRelList(caTypeDefectLocRelList);
+//        List<RskTypeDefectLocRelDTO> rskTypeDefectLocRelList = rskTypeDAO.getRskTypeDefectLocRelList(request.getType(), businessUnitList);
+//        response.setRskTypeDefectLocRelList(rskTypeDefectLocRelList);
 //        return response;
 //    }
 //
-//    public CaTypeDefectLocRelUpdateSaveResponseDTO updateSaveCaTypeDefectLocRelRecord(CaTypeDefectLocRelUpdateSaveRequestDTO request) {
-//        CaTypeDefectLocRelUpdateSaveResponseDTO response = new CaTypeDefectLocRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeDefectLocRelRecord().getBusinessUnit());
-//        CaTypeDefectLocationRel newCaTypeDefectLocRelRecord = new CaTypeDefectLocationRel();
+//    public RskTypeDefectLocRelUpdateSaveResponseDTO updateSaveRskTypeDefectLocRelRecord(RskTypeDefectLocRelUpdateSaveRequestDTO request) {
+//        RskTypeDefectLocRelUpdateSaveResponseDTO response = new RskTypeDefectLocRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeDefectLocRelRecord().getBusinessUnit());
+//        RskTypeDefectLocationRel newRskTypeDefectLocRelRecord = new RskTypeDefectLocationRel();
 //        String[] excluded = {"defectLocDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeDefectLocRelRecord(), newCaTypeDefectLocRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeDefectLocRelRecord(), newRskTypeDefectLocRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeDefectLocRelRecord.setCaTypeDefectLocRelPk(0);
-//            newCaTypeDefectLocRelRecord.setBusinessUnit(request.getCaTypeDefectLocRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeDefectLocRel(request.getCaTypeDefectLocRelRecord().getCaType(), request.getCaTypeDefectLocRelRecord().getDefectLocation(), businessUnits) != null) {
+//            newRskTypeDefectLocRelRecord.setRskTypeDefectLocRelPk(0);
+//            newRskTypeDefectLocRelRecord.setBusinessUnit(request.getRskTypeDefectLocRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeDefectLocRel(request.getRskTypeDefectLocRelRecord().getRskType(), request.getRskTypeDefectLocRelRecord().getDefectLocation(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeDefectLocRelRecord(newCaTypeDefectLocRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeDefectLocRelRecord(newRskTypeDefectLocRelRecord)) {
 //                response.setMessage("CA_TYPE_DEFECT_LOC_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeDefectLocRelRecord(newCaTypeDefectLocRelRecord, request.isIsNew());
-//        CaTypeDefectLocRelDTO dto = caTypeDAO.getCaTypeDefectLocRel(request.getCaTypeDefectLocRelRecord().getCaType(), request.getCaTypeDefectLocRelRecord().getDefectLocation(), businessUnits);
-//        response.setCaTypeDefectLocRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeDefectLocRelRecord(newRskTypeDefectLocRelRecord, request.isIsNew());
+//        RskTypeDefectLocRelDTO dto = rskTypeDAO.getRskTypeDefectLocRel(request.getRskTypeDefectLocRelRecord().getRskType(), request.getRskTypeDefectLocRelRecord().getDefectLocation(), businessUnits);
+//        response.setRskTypeDefectLocRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeDefectLocRelRecord(CaTypeDefectLocRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeDefectLocRelRecord(RskTypeDefectLocRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeDefectLocRelDTO dto = caTypeDAO.getCaTypeDefectLocRel(request.getCaType(), request.getDefectLocation(), businessUnits);
+//        RskTypeDefectLocRelDTO dto = rskTypeDAO.getRskTypeDefectLocRel(request.getRskType(), request.getDefectLocation(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getDefectLocation(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeDefectLocRelRecord(dto.getRskType(), dto.getDefectLocation(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_DEFECT_LOC_REL_NOT_FOUND");
 //        }
@@ -480,45 +483,45 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeFactoryCdRelListResponseDTO getCaTypeFactoryCdRelList(CaTypeRequestDTO request) {
-//        CaTypeFactoryCdRelListResponseDTO response = new CaTypeFactoryCdRelListResponseDTO();
+//    public RskTypeFactoryCdRelListResponseDTO getRskTypeFactoryCdRelList(RskTypeRequestDTO request) {
+//        RskTypeFactoryCdRelListResponseDTO response = new RskTypeFactoryCdRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeFactoryCdRelDTO> caTypeFactoryCdRelList = caTypeDAO.getCaTypeFactoryCdRelList(request.getType(), businessUnitList);
-//        response.setCaTypeFactoryCdRelList(caTypeFactoryCdRelList);
+//        List<RskTypeFactoryCdRelDTO> rskTypeFactoryCdRelList = rskTypeDAO.getRskTypeFactoryCdRelList(request.getType(), businessUnitList);
+//        response.setRskTypeFactoryCdRelList(rskTypeFactoryCdRelList);
 //        return response;
 //    }
 //
-//    public CaTypeFactoryCdRelUpdateSaveResponseDTO updateSaveCaTypeFactoryCdRelRecord(CaTypeFactoryCdRelUpdateSaveRequestDTO request) {
-//        CaTypeFactoryCdRelUpdateSaveResponseDTO response = new CaTypeFactoryCdRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeFactoryCdRelRecord().getBusinessUnit());
-//        CaTypeFactoryCodeRel newCaTypeFactoryCdRelRecord = new CaTypeFactoryCodeRel();
+//    public RskTypeFactoryCdRelUpdateSaveResponseDTO updateSaveRskTypeFactoryCdRelRecord(RskTypeFactoryCdRelUpdateSaveRequestDTO request) {
+//        RskTypeFactoryCdRelUpdateSaveResponseDTO response = new RskTypeFactoryCdRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeFactoryCdRelRecord().getBusinessUnit());
+//        RskTypeFactoryCodeRel newRskTypeFactoryCdRelRecord = new RskTypeFactoryCodeRel();
 //        String[] excluded = {"factoryDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeFactoryCdRelRecord(), newCaTypeFactoryCdRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeFactoryCdRelRecord(), newRskTypeFactoryCdRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeFactoryCdRelRecord.setCaTypeFactoryCodeRelPk(0);
-//            newCaTypeFactoryCdRelRecord.setBusinessUnit(request.getCaTypeFactoryCdRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeFactoryCdRel(request.getCaTypeFactoryCdRelRecord().getCaType(), request.getCaTypeFactoryCdRelRecord().getFactoryCode(), businessUnits) != null) {
+//            newRskTypeFactoryCdRelRecord.setRskTypeFactoryCodeRelPk(0);
+//            newRskTypeFactoryCdRelRecord.setBusinessUnit(request.getRskTypeFactoryCdRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeFactoryCdRel(request.getRskTypeFactoryCdRelRecord().getRskType(), request.getRskTypeFactoryCdRelRecord().getFactoryCode(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_FACTORY_CD_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeFactoryCdRelRecord(newCaTypeFactoryCdRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeFactoryCdRelRecord(newRskTypeFactoryCdRelRecord)) {
 //                response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeFactoryCdRelRecord(newCaTypeFactoryCdRelRecord, request.isIsNew());
-//        CaTypeFactoryCdRelDTO dto = caTypeDAO.getCaTypeFactoryCdRel(request.getCaTypeFactoryCdRelRecord().getCaType(), request.getCaTypeFactoryCdRelRecord().getFactoryCode(), businessUnits);
-//        response.setCaTypeFactoryCdRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeFactoryCdRelRecord(newRskTypeFactoryCdRelRecord, request.isIsNew());
+//        RskTypeFactoryCdRelDTO dto = rskTypeDAO.getRskTypeFactoryCdRel(request.getRskTypeFactoryCdRelRecord().getRskType(), request.getRskTypeFactoryCdRelRecord().getFactoryCode(), businessUnits);
+//        response.setRskTypeFactoryCdRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeFactoryCdRelRecord(CaTypeFactoryCdRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeFactoryCdRelRecord(RskTypeFactoryCdRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeFactoryCdRelDTO dto = caTypeDAO.getCaTypeFactoryCdRel(request.getCaType(), request.getFactoryCode(), businessUnits);
+//        RskTypeFactoryCdRelDTO dto = rskTypeDAO.getRskTypeFactoryCdRel(request.getRskType(), request.getFactoryCode(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeFactoryCdRelRecord(dto.getCaType(), dto.getFactoryCode(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeFactoryCdRelRecord(dto.getRskType(), dto.getFactoryCode(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
 //        }
@@ -526,45 +529,45 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeProcessCdRelListResponseDTO getCaTypeProcessCdRelList(CaTypeRequestDTO request) {
-//        CaTypeProcessCdRelListResponseDTO response = new CaTypeProcessCdRelListResponseDTO();
+//    public RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(RskTypeRequestDTO request) {
+//        RskTypeProcessCdRelListResponseDTO response = new RskTypeProcessCdRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeProcessCdRelDTO> caTypeProcessCdRelList = caTypeDAO.getCaTypeProcessCdRelList(request.getType(), businessUnitList);
-//        response.setCaTypeProcessCdRelList(caTypeProcessCdRelList);
+//        List<RskTypeProcessCdRelDTO> rskTypeProcessCdRelList = rskTypeDAO.getRskTypeProcessCdRelList(request.getType(), businessUnitList);
+//        response.setRskTypeProcessCdRelList(rskTypeProcessCdRelList);
 //        return response;
 //    }
 //
-//    public CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(CaTypeProcessCdRelUpdateSaveRequestDTO request) {
-//        CaTypeProcessCdRelUpdateSaveResponseDTO response = new CaTypeProcessCdRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeProcessCdRelRecord().getBusinessUnit());
-//        CaTypeProcessCdRel newCaTypeProcessCdRelRecord = new CaTypeProcessCdRel();
+//    public RskTypeProcessCdRelUpdateSaveResponseDTO updateSaveRskTypeProcessCdRelRecord(RskTypeProcessCdRelUpdateSaveRequestDTO request) {
+//        RskTypeProcessCdRelUpdateSaveResponseDTO response = new RskTypeProcessCdRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeProcessCdRelRecord().getBusinessUnit());
+//        RskTypeProcessCdRel newRskTypeProcessCdRelRecord = new RskTypeProcessCdRel();
 //        String[] excluded = {"processDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeProcessCdRelRecord(), newCaTypeProcessCdRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeProcessCdRelRecord(), newRskTypeProcessCdRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeProcessCdRelRecord.setCaTypeProcessCdRelPk(0);
-//            newCaTypeProcessCdRelRecord.setBusinessUnit(request.getCaTypeProcessCdRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeProcessCdRel(request.getCaTypeProcessCdRelRecord().getCaType(), request.getCaTypeProcessCdRelRecord().getProcessCode(), businessUnits) != null) {
+//            newRskTypeProcessCdRelRecord.setRskTypeProcessCdRelPk(0);
+//            newRskTypeProcessCdRelRecord.setBusinessUnit(request.getRskTypeProcessCdRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeProcessCdRel(request.getRskTypeProcessCdRelRecord().getRskType(), request.getRskTypeProcessCdRelRecord().getProcessCode(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_PROCESS_CD_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeProcessCdRelRecord(newCaTypeProcessCdRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeProcessCdRelRecord(newRskTypeProcessCdRelRecord)) {
 //                response.setMessage("CA_TYPE_PROCESS_CD_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeProcessCdRelRecord(newCaTypeProcessCdRelRecord, request.isIsNew());
-//        CaTypeProcessCdRelDTO dto = caTypeDAO.getCaTypeProcessCdRel(request.getCaTypeProcessCdRelRecord().getCaType(), request.getCaTypeProcessCdRelRecord().getProcessCode(), businessUnits);
-//        response.setCaTypeProcessCdRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeProcessCdRelRecord(newRskTypeProcessCdRelRecord, request.isIsNew());
+//        RskTypeProcessCdRelDTO dto = rskTypeDAO.getRskTypeProcessCdRel(request.getRskTypeProcessCdRelRecord().getRskType(), request.getRskTypeProcessCdRelRecord().getProcessCode(), businessUnits);
+//        response.setRskTypeProcessCdRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeProcessCdRelRecord(CaTypeProcessCdRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeProcessCdRelRecord(RskTypeProcessCdRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeProcessCdRelDTO dto = caTypeDAO.getCaTypeProcessCdRel(request.getCaType(), request.getProcessCode(), businessUnits);
+//        RskTypeProcessCdRelDTO dto = rskTypeDAO.getRskTypeProcessCdRel(request.getRskType(), request.getProcessCode(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeProcessCdRelRecord(dto.getCaType(), dto.getProcessCode(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeProcessCdRelRecord(dto.getRskType(), dto.getProcessCode(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_PROCESS_CD_REL_NOT_FOUND");
 //        }
@@ -572,50 +575,50 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeStdLnRelListResponseDTO getCaTypeStdLnRelList(CaTypeRequestDTO request) {
-//        CaTypeStdLnRelListResponseDTO response = new CaTypeStdLnRelListResponseDTO();
+//    public RskTypeStdLnRelListResponseDTO getRskTypeStdLnRelList(RskTypeRequestDTO request) {
+//        RskTypeStdLnRelListResponseDTO response = new RskTypeStdLnRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeStdLnRelDTO> caTypeStdLnRelList = caTypeDAO.getCaTypeStdLnRelList(request.getType(), businessUnitList);
-//        response.setCaTypeStdLnRelList(caTypeStdLnRelList);
+//        List<RskTypeStdLnRelDTO> rskTypeStdLnRelList = rskTypeDAO.getRskTypeStdLnRelList(request.getType(), businessUnitList);
+//        response.setRskTypeStdLnRelList(rskTypeStdLnRelList);
 //        return response;
 //    }
 //
-//    public CaTypeStdLnRelUpdateSaveResponseDTO updateSaveCaTypeStdLnRelRecord(CaTypeStdLnRelUpdateSaveRequestDTO request) {
-//        CaTypeStdLnRelUpdateSaveResponseDTO response = new CaTypeStdLnRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeStdLnRelRecord().getBusinessUnit());
-//        CaTypeStdLnRel newCaTypeStdLnRelRecord = new CaTypeStdLnRel();
+//    public RskTypeStdLnRelUpdateSaveResponseDTO updateSaveRskTypeStdLnRelRecord(RskTypeStdLnRelUpdateSaveRequestDTO request) {
+//        RskTypeStdLnRelUpdateSaveResponseDTO response = new RskTypeStdLnRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeStdLnRelRecord().getBusinessUnit());
+//        RskTypeStdLnRel newRskTypeStdLnRelRecord = new RskTypeStdLnRel();
 //        String[] excluded = {"standMessMtsn", "attachmentGrp", "attachmentGrpTemplate"};
-//        BeanUtils.copyProperties(request.getCaTypeStdLnRelRecord(), newCaTypeStdLnRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeStdLnRelRecord(), newRskTypeStdLnRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeStdLnRelRecord.setCaTypeStdLnRelPk(0);
-//            newCaTypeStdLnRelRecord.setBusinessUnit(request.getCaTypeStdLnRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeStdLnRel(request.getCaTypeStdLnRelRecord().getCaType(), request.getCaTypeStdLnRelRecord().getMessagenum(), businessUnits) != null) {
+//            newRskTypeStdLnRelRecord.setRskTypeStdLnRelPk(0);
+//            newRskTypeStdLnRelRecord.setBusinessUnit(request.getRskTypeStdLnRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeStdLnRel(request.getRskTypeStdLnRelRecord().getRskType(), request.getRskTypeStdLnRelRecord().getMessagenum(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_STD_LN_REL");
 //                return response;
 //            }
 //        } else {
-//            CaTypeStdLnRelDTO existingRecord = caTypeDAO.getCaTypeStdLnRel(request.getCaTypeStdLnRelRecord().getCaType(), request.getCaTypeStdLnRelRecord().getMessagenum(), businessUnits);
-//            if( existingRecord != null && existingRecord.getCaTypeStdLnRelPk() != request.getCaTypeStdLnRelRecord().getCaTypeStdLnRelPk()) {
+//            RskTypeStdLnRelDTO existingRecord = rskTypeDAO.getRskTypeStdLnRel(request.getRskTypeStdLnRelRecord().getRskType(), request.getRskTypeStdLnRelRecord().getMessagenum(), businessUnits);
+//            if( existingRecord != null && existingRecord.getRskTypeStdLnRelPk() != request.getRskTypeStdLnRelRecord().getRskTypeStdLnRelPk()) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_STD_LN_REL");
 //                return response;
 //            }
-//            if(!caTypeDAO.verifyCaTypeStdLnRelRecord(newCaTypeStdLnRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeStdLnRelRecord(newRskTypeStdLnRelRecord)) {
 //                response.setMessage("CA_TYPE_STD_LN_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeStdLnRelRecord(newCaTypeStdLnRelRecord, request.isIsNew());
-//        CaTypeStdLnRelDTO dto = caTypeDAO.getCaTypeStdLnRel(request.getCaTypeStdLnRelRecord().getCaType(), request.getCaTypeStdLnRelRecord().getMessagenum(), businessUnits);
-//        response.setCaTypeStdLnRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeStdLnRelRecord(newRskTypeStdLnRelRecord, request.isIsNew());
+//        RskTypeStdLnRelDTO dto = rskTypeDAO.getRskTypeStdLnRel(request.getRskTypeStdLnRelRecord().getRskType(), request.getRskTypeStdLnRelRecord().getMessagenum(), businessUnits);
+//        response.setRskTypeStdLnRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeStdLnRelRecord(CaTypeStdLnRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeStdLnRelRecord(RskTypeStdLnRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeStdLnRelDTO dto = caTypeDAO.getCaTypeStdLnRel(request.getCaType(), request.getMessagenum(), businessUnits);
+//        RskTypeStdLnRelDTO dto = rskTypeDAO.getRskTypeStdLnRel(request.getRskType(), request.getMessagenum(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeStdLnRelRecord(dto.getCaType(), dto.getMessagenum(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeStdLnRelRecord(dto.getRskType(), dto.getMessagenum(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_STD_LN_REL_NOT_FOUND");
 //        }
@@ -623,45 +626,45 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaTypeTaskPlanTempRelListResponseDTO getCaTypeTaskPlanTempRelList(CaTypeRequestDTO request) {
-//        CaTypeTaskPlanTempRelListResponseDTO response = new CaTypeTaskPlanTempRelListResponseDTO();
+//    public RskTypeTaskPlanTempRelListResponseDTO getRskTypeTaskPlanTempRelList(RskTypeRequestDTO request) {
+//        RskTypeTaskPlanTempRelListResponseDTO response = new RskTypeTaskPlanTempRelListResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeTaskPlanTempRelDTO> caTypeTaskPlanTempRelList = caTypeDAO.getCaTypeTaskPlanTempRelList(request.getType(), businessUnitList);
-//        response.setCaTypeTaskPlanTempRelList(caTypeTaskPlanTempRelList);
+//        List<RskTypeTaskPlanTempRelDTO> rskTypeTaskPlanTempRelList = rskTypeDAO.getRskTypeTaskPlanTempRelList(request.getType(), businessUnitList);
+//        response.setRskTypeTaskPlanTempRelList(rskTypeTaskPlanTempRelList);
 //        return response;
 //    }
 //
-//    public CaTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCaTypeTaskPlanTempRelRecord(CaTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
-//        CaTypeTaskPlanTempRelUpdateSaveResponseDTO response = new CaTypeTaskPlanTempRelUpdateSaveResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCaTypeTaskPlanTempRelRecord().getBusinessUnit());
-//        CaTypeTaskPlanTemplate newCaTypeTaskPlanTempRelRecord = new CaTypeTaskPlanTemplate();
+//    public RskTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveRskTypeTaskPlanTempRelRecord(RskTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+//        RskTypeTaskPlanTempRelUpdateSaveResponseDTO response = new RskTypeTaskPlanTempRelUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeTaskPlanTempRelRecord().getBusinessUnit());
+//        RskTypeTaskPlanTemplate newRskTypeTaskPlanTempRelRecord = new RskTypeTaskPlanTemplate();
 //        String[] excluded = {"templateDesc"};
-//        BeanUtils.copyProperties(request.getCaTypeTaskPlanTempRelRecord(), newCaTypeTaskPlanTempRelRecord, excluded);
+//        BeanUtils.copyProperties(request.getRskTypeTaskPlanTempRelRecord(), newRskTypeTaskPlanTempRelRecord, excluded);
 //        if(request.isIsNew()) {
-//            newCaTypeTaskPlanTempRelRecord.setCaTypeTaskPlanTemplatePk(0);
-//            newCaTypeTaskPlanTempRelRecord.setBusinessUnit(request.getCaTypeTaskPlanTempRelRecord().getBusinessUnit());
-//            if(caTypeDAO.getCaTypeTaskPlanTempRel(request.getCaTypeTaskPlanTempRelRecord().getCaType(), request.getCaTypeTaskPlanTempRelRecord().getTemplateName(), businessUnits) != null) {
+//            newRskTypeTaskPlanTempRelRecord.setRskTypeTaskPlanTemplatePk(0);
+//            newRskTypeTaskPlanTempRelRecord.setBusinessUnit(request.getRskTypeTaskPlanTempRelRecord().getBusinessUnit());
+//            if(rskTypeDAO.getRskTypeTaskPlanTempRel(request.getRskTypeTaskPlanTempRelRecord().getRskType(), request.getRskTypeTaskPlanTempRelRecord().getTemplateName(), businessUnits) != null) {
 //                response.setMessage("DUPLICATE_CA_TYPE_TO_TASK_PLAN_TEMP_REL");
 //                return response;
 //            }
 //        } else {
-//            if(!caTypeDAO.verifyCaTypeTaskPlanTempRelRecord(newCaTypeTaskPlanTempRelRecord)) {
+//            if(!rskTypeDAO.verifyRskTypeTaskPlanTempRelRecord(newRskTypeTaskPlanTempRelRecord)) {
 //                response.setMessage("CA_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
 //                return response;
 //            }
 //        }
-//        caTypeDAO.updateSaveCaTypeTaskPlanTempRelRecord(newCaTypeTaskPlanTempRelRecord, request.isIsNew());
-//        CaTypeTaskPlanTempRelDTO dto = caTypeDAO.getCaTypeTaskPlanTempRel(request.getCaTypeTaskPlanTempRelRecord().getCaType(), request.getCaTypeTaskPlanTempRelRecord().getTemplateName(), businessUnits);
-//        response.setCaTypeTaskPlanTempRelRecord(dto);
+//        rskTypeDAO.updateSaveRskTypeTaskPlanTempRelRecord(newRskTypeTaskPlanTempRelRecord, request.isIsNew());
+//        RskTypeTaskPlanTempRelDTO dto = rskTypeDAO.getRskTypeTaskPlanTempRel(request.getRskTypeTaskPlanTempRelRecord().getRskType(), request.getRskTypeTaskPlanTempRelRecord().getTemplateName(), businessUnits);
+//        response.setRskTypeTaskPlanTempRelRecord(dto);
 //        return response;
 //    }
 //
-//    public BaseDTO deleteCaTypeTaskPlanTempRelRecord(CaTypeTaskPlanTempRelRequestDTO request) throws Exception {
+//    public BaseDTO deleteRskTypeTaskPlanTempRelRecord(RskTypeTaskPlanTempRelRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CaTypeTaskPlanTempRelDTO dto = caTypeDAO.getCaTypeTaskPlanTempRel(request.getCaType(), request.getTemplateName(), businessUnits);
+//        RskTypeTaskPlanTempRelDTO dto = rskTypeDAO.getRskTypeTaskPlanTempRel(request.getRskType(), request.getTemplateName(), businessUnits);
 //        if (!isNull(dto)) {
-//            caTypeDAO.deleteCaTypeTaskPlanTempRelRecord(dto.getCaType(), dto.getTemplateName(), dto.getBusinessUnit());
+//            rskTypeDAO.deleteRskTypeTaskPlanTempRelRecord(dto.getRskType(), dto.getTemplateName(), dto.getBusinessUnit());
 //        } else {
 //            response.setMessage("CA_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
 //        }
@@ -669,40 +672,40 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public CaReportTypeRelResponseDTO getCaTypeReportTypeRelList(CaReportTypeRelRequestDTO request) {
+//    public CaReportTypeRelResponseDTO getRskTypeReportTypeRelList(CaReportTypeRelRequestDTO request) {
 //        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        List<String> typeList = new ArrayList<>();
 //        if(StringUtils.isNotBlank(request.getType())) {
 //            typeList.add(request.getType());
 //        }
-//        response.setCaTypeReportTypeRelList(caTypeDAO.getCaReportTypeList(businessUnits, typeList));
+//        response.setRskTypeReportTypeRelList(rskTypeDAO.getCaReportTypeList(businessUnits, typeList));
 //        return response;
 //    }
 //
 //    public CaReportTypeRelResponseDTO updateSaveCaReportTypeRelRecord(CaReportTypeRelRequestDTO request) {
 //        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeRptTypeRel> rptList = caTypeDAO.getCaReportTypeList(businessUnits, request.getCaTypeReportTypeRelRecord().getCaType(), request.getCaTypeReportTypeRelRecord().getCaRptType());
+//        List<RskTypeRptTypeRel> rptList = rskTypeDAO.getCaReportTypeList(businessUnits, request.getRskTypeReportTypeRelRecord().getRskType(), request.getRskTypeReportTypeRelRecord().getCaRptType());
 //        if(rptList.size() == 0){
 //            if(request.isIsNew()){
-//                caTypeDAO.saveObject(request.getCaTypeReportTypeRelRecord());
+//                rskTypeDAO.saveObject(request.getRskTypeReportTypeRelRecord());
 //            } else {
-//                caTypeDAO.saveOrUpdate(request.getCaTypeReportTypeRelRecord());
+//                rskTypeDAO.saveOrUpdate(request.getRskTypeReportTypeRelRecord());
 //            }
-//            response.setCaTypeReportTypeRelRecord(caTypeDAO.getCaReportType(businessUnits, request.getCaTypeReportTypeRelRecord().getCaType(), request.getCaTypeReportTypeRelRecord().getCaRptType()));
+//            response.setRskTypeReportTypeRelRecord(rskTypeDAO.getCaReportType(businessUnits, request.getRskTypeReportTypeRelRecord().getRskType(), request.getRskTypeReportTypeRelRecord().getCaRptType()));
 //        } else {
 //            response.setMessage("DUPLICATE_REPORT_TYPE_RELATION");
 //        }
 //        return response;
 //    }
 //
-//    public CaReportTypeRelResponseDTO deleteCaTypeReportTypeRelRecord(CaReportTypeRelRequestDTO request) {
+//    public CaReportTypeRelResponseDTO deleteRskTypeReportTypeRelRecord(CaReportTypeRelRequestDTO request) {
 //        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
 //        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<CaTypeRptTypeRel> rptList = caTypeDAO.getCaReportTypeList(businessUnits, request.getType(), request.getCaRptType());
+//        List<RskTypeRptTypeRel> rptList = rskTypeDAO.getCaReportTypeList(businessUnits, request.getType(), request.getCaRptType());
 //        if(rptList.size() == 1){
-//            caTypeDAO.deleteObject(rptList.get(0));
+//            rskTypeDAO.deleteObject(rptList.get(0));
 //        } else {
 //            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
 //        }
@@ -711,7 +714,7 @@ public class RskTypeService {
 //
 //    public CaReportTypeRelResponseDTO getCaReportTypeList(CaReportTypeRelRequestDTO request) {
 //        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
-//        response.setCaReportTypeList(caTypeDAO.getCaProcessReport(request.getBusinessUnit()));
+//        response.setCaReportTypeList(rskTypeDAO.getCaProcessReport(request.getBusinessUnit()));
 //        return response;
 //    }
 }

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Selva
-       date: 05/11/2021
+       date: 05/13/2021
    versions: WEB
       issue: 
        desc: Create RSK_TYPE_EXT and RSK_TYPE_EXT_HIST
@@ -27,14 +27,31 @@ Begin
 	-- ----------------------------------------------------------------------
   if Not exists (select * from sysobjects where name = 'RSK_TYPE_EXT')
     CREATE TABLE RSK_TYPE_EXT (
-	  RSK_TYPE_PK numeric(10,0) NOT NULL,
-	  BUSINESS_UNIT nvarchar(3) NOT NULL,
-	  TYPE_CODE nvarchar(2) NOT NULL,
-	  TYPE_REV numeric(10,0) NOT NULL,
-	  USE_EMAIL_FOR_RSK nvarchar(1) DEFAULT 'T',
-	  NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default RSK Escalation Template',
-	  NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default RSK Escalation Template',
-	  NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default RSK Notification Template'
+	RSK_TYPE_PK numeric(10, 0) NOT NULL,
+	BUSINESS_UNIT nvarchar(3) NOT NULL,
+	TYPE_CODE nvarchar(2) NOT NULL,
+	TYPE_REV numeric(10, 0) NOT NULL,
+	USE_EMAIL_FOR_RSK nvarchar(1) NULL,
+	NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default RSK Escalation Template',
+	NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default RSK Escalation Template',
+	NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default RSK Escalation Template',
+	REQ_TASK_ACTION_DUE_DATE nvarchar(1) NOT NULL,
+	STATUS_FOR_TASK_EMAIL nvarchar(1) NOT NULL,
+	SEND_TASK_EMAIL_ASSIGNED nvarchar(1) NOT NULL,
+	SEND_TASK_EMAIL_APPROVED nvarchar(1) NOT NULL,
+	SEND_TASK_EMAIL_PRIOR nvarchar(1) NOT NULL,
+	NOTI_TEMPLT_ASSIGNED nvarchar(100) NULL,
+	OWNER_VALIDATE nvarchar(1) NOT NULL,
+	DFLT_EFFECTIVENESS_DAYS numeric(10, 0) NULL,
+	USE_DATE_EFFECTIVENSS_DUE nvarchar(1) NULL,
+	REQ_APPR_REJECT_COMMENT nvarchar(1) NULL,
+	REQ_APPR_REJECT_REASON nvarchar(1) NULL,
+	EDIT_OWNER_WO_REVERSE nvarchar(1) NOT NULL,
+	DISCREPANCY_DESC nvarchar(40) NULL,
+	DISCREPANCY_DESC_TABLE nvarchar(40) NULL,
+	FOLLOW_UP_DESC nvarchar(40) NULL,
+	FOLLOW_UP_DESC_TABLE nvarchar(40) NULL
+	
 	);
 
   if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'RSK_TYPE_EXT')
@@ -42,14 +59,30 @@ Begin
 	
   if Not exists (select * from sysobjects where name = 'RSK_TYPE_EXT_HIST')
     CREATE TABLE RSK_TYPE_EXT_HIST (
-	  RSK_TYPE_HIST_PK numeric(10,0) NOT NULL,
-	  BUSINESS_UNIT nvarchar(3) NOT NULL,
-	  TYPE_CODE nvarchar(2) NOT NULL,
-	  TYPE_REV numeric(10,0) NOT NULL,
-	  USE_EMAIL_FOR_CA nvarchar(1) DEFAULT 'T',
-	  NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default RSK Escalation Template',
-	  NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default RSK Escalation Template',
-	  NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default RSK Notification Template'
+	RSK_TYPE_HIST_PK numeric(10, 0) NOT NULL,
+	BUSINESS_UNIT nvarchar(3) NOT NULL,
+	TYPE_CODE nvarchar(2) NOT NULL,
+	TYPE_REV numeric(10, 0) NOT NULL,
+	USE_EMAIL_FOR_RSK nvarchar(1) NULL,
+	NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default RSK Escalation Template',
+	NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default RSK Escalation Template',
+	NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default RSK Escalation Template',
+	REQ_TASK_ACTION_DUE_DATE nvarchar(1) NOT NULL,
+	STATUS_FOR_TASK_EMAIL nvarchar(1) NOT NULL,
+	SEND_TASK_EMAIL_ASSIGNED nvarchar(1) NOT NULL,
+	SEND_TASK_EMAIL_APPROVED nvarchar(1) NOT NULL,
+	SEND_TASK_EMAIL_PRIOR nvarchar(1) NOT NULL,
+	NOTI_TEMPLT_ASSIGNED nvarchar(100) NULL,
+	OWNER_VALIDATE nvarchar(1) NOT NULL,
+	DFLT_EFFECTIVENESS_DAYS numeric(10, 0) NULL,
+	USE_DATE_EFFECTIVENSS_DUE nvarchar(1) NULL,
+	REQ_APPR_REJECT_COMMENT nvarchar(1) NULL,
+	REQ_APPR_REJECT_REASON nvarchar(1) NULL,
+	EDIT_OWNER_WO_REVERSE nvarchar(1) NOT NULL,
+	DISCREPANCY_DESC nvarchar(40) NULL,
+	DISCREPANCY_DESC_TABLE nvarchar(40) NULL,
+	FOLLOW_UP_DESC nvarchar(40) NULL,
+	FOLLOW_UP_DESC_TABLE nvarchar(40) NULL
 	);
 
   if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'RSK_TYPE_EXT_HIST')

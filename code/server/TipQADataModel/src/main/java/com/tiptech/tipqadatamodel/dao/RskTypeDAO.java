@@ -3,7 +3,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskType;
+import com.tiptech.tipqadatamodel.domain.RskTypeExt;
+import com.tiptech.tipqadatamodel.domain.RskTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
@@ -12,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.Order;
@@ -21,11 +25,16 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "RskTypeDAO")
 @Transactional
@@ -62,17 +71,37 @@ public class RskTypeDAO extends BaseDAO {
         return querySingle(RskType.class, conditions);
     }
 
-    public RskTypeHist getRskTypeHist(String type, long typeRev, List<String> businessUnitList) {
+    public RskTypeHist getRskTypeHist(String type, Long typeRev, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         return getRskTypeHist(session, type, typeRev, businessUnitList);
     }
-    
-    public RskTypeHist getRskTypeHist(Session session, String type, long typeRev, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
-        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return querySingle(session, RskTypeHist.class, conditions);
+
+    public RskTypeHist getRskTypeHist(Session session, String type, Long typeRev, List<String> businessUnitList) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RskTypeHist> criteria = builder.createQuery(RskTypeHist.class);
+        Root<RskTypeHist> root = criteria.from(RskTypeHist.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(3);
+        if(StringUtils.isNotEmpty(type) ) {
+            predicates.add(builder.equal(root.get("type"), type));
+        }
+        if(!isNull(typeRev)) {
+            predicates.add(builder.equal(root.get("typeRev"), typeRev));
+        }
+        if (businessUnitList != null && !businessUnitList.isEmpty()) {
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        }
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("typeRev")));
+        List<RskTypeHist> recordList = session.createQuery(criteria).getResultList();
+
+        if (!isNull(recordList) && !recordList.isEmpty()) {
+            return recordList.get(0);
+        } else {
+            return null;
+        }
     }
 
     public void saveOrUpdateRskType(RskType rskType, boolean isNew) {
@@ -294,6 +323,52 @@ public class RskTypeDAO extends BaseDAO {
         return response;
     }
 
+    public void updateSaveRskTypeRecord(RskType rskType, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+
+        RskTypeExt rskExt = rskType.getRskTypeExt();
+        if(rskExt == null){
+            rskExt = new RskTypeExt();
+        }
+        rskType.setRskTypeExt(rskExt);
+        rskExt.setRskType(rskType);
+
+        if(isNew) {
+            session.save(rskType);
+        } else {
+            session.update(rskType);
+        }
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(rskType.getBusinessUnit());
+        RskType rskTypeNew = getRskType(businessUnits, rskType.getType());
+        if(isNull(rskTypeNew)) {
+            rskTypeNew = new RskType();
+            rskTypeNew.setRskTypePk(rskType.getRskTypePk());
+        }
+        String[] excluded = {"rskTypePk"};
+        BeanUtils.copyProperties(rskType, rskTypeNew, excluded);
+        RskTypeHist rskTypeHist = new RskTypeHist();
+        RskTypeExtHist rskTypeExtHist = new RskTypeExtHist();
+        BeanUtils.copyProperties(rskTypeNew, rskTypeHist);
+        BeanUtils.copyProperties(rskTypeNew.getRskTypeExt(), rskTypeExtHist);
+        rskTypeHist.setRskTypeExt(rskTypeExtHist);
+        rskTypeExtHist.setRskTypeHist(rskTypeHist);
+        session.save(rskTypeHist);
+    }
+
+    public RskType getRskType(List<String> businessUnitList, String type ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria rsk = session.createCriteria(RskType.class);
+        rsk.add(Restrictions.in("businessUnit", businessUnitList));
+        rsk.add(Restrictions.eq("type", type));
+        rsk.addOrder(Order.desc("typeRev"));
+        List<RskType> rskTypes = (List<RskType>)rsk.list();
+        if(rskTypes != null && !rskTypes.isEmpty()) {
+            return rskTypes.get(0);
+        } else {
+            return null;
+        }
+    }
     public List<String> getAllRskTypeHist(List<String> buList) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT TYPE \n");
