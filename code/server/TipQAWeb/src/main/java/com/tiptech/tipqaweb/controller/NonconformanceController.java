@@ -1,4 +1,4 @@
-// LINT_TAG F67A77028C7993F2E409B44A5E2AEB7FD31DBEA83592B8B3AE6671622CDC2D42
+// LINT_TAG 55526996CCF23FCE5E5F0FEF653948F0A67427639E9C6D38657A925BB0A304A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1230,6 +1230,24 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ReassignNcResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nc/validateLoginId", method = RequestMethod.PUT)
+    public @ResponseBody
+    validationAssignToDataResponseDTO validateLoginId(@RequestBody NcBaseDTO request) {
+        validationAssignToDataResponseDTO response = null;
+        try {
+            //njp: removed validation since it was not valid for this service
+            if (request != null) {
+                response = nonconformanceService.validateLoginId(request.getLoginId());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new validationAssignToDataResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

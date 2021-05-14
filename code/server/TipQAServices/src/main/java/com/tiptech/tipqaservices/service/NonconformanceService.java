@@ -1,4 +1,4 @@
-// LINT_TAG E32B5BF0656F61631A873F0E7B1CC05109168A836116D6CC723623CB06614F68
+// LINT_TAG 54EC95CF126B6F5E2D3C19C165C647656704EFC6DDA79A00D6C2B141C4D040BC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6352,6 +6352,27 @@ public class NonconformanceService {
         }
         return response;
 
+    }
+
+    public validationAssignToDataResponseDTO validateLoginId(String loginId) throws Exception{
+        validationAssignToDataResponseDTO response = new validationAssignToDataResponseDTO();
+        if(!isNull(loginId)) {
+            String bu = userInfo.getBusinessUnit();
+            if ((loginId.equals(loginId.toLowerCase()))) {
+                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, bu);
+                AcIds acIds = businessUnitDAO.getAcIds(loginId);
+//                acIds.setCommentsText(null);    //JSON serialization fails if Comments Text not null
+                response.setId(acIds);
+                if (isNull(acIdsBum) || !acIds.getRStatus().equals("A")) {
+                    response.setMessage("INVALID_LOGINID");
+                } else {
+                    acIds.setCommentsText(null);
+                }
+            } else {
+                response.setMessage("INVALID_LOGINID");
+            }
+        }
+        return response;
     }
 
     public validationAssignToDataResponseDTO validateAssignToData(String loginId) throws Exception{
