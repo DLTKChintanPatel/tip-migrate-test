@@ -1606,7 +1606,7 @@ class DataService {
             "businessUnit": user.getUserData().businessUnit,
             "whereFrom":    whereFrom
         };
-        if(gridName) {
+        if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
                 d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
@@ -3373,6 +3373,14 @@ class DataService {
             return this.doPut('nc/validateAssignTo', params, hideLoadPanel);
         } else {
             return this.doPut('nc/validateAssignTo', params);
+        }
+    }
+
+    validateLoginId(params, hideLoadPanel) {
+        if (hideLoadPanel) {
+            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+        } else {
+            return this.doPut('nc/validateLoginId', params);
         }
     }
 
