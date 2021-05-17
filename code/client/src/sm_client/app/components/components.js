@@ -198,6 +198,8 @@ import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
+import './sfedashboard/sfedashboard';
+import './riskManagement/riskManagement';
 import './dataSegmentExport/dataSegmentExport';
 
 export default angular.module('app.components', [
@@ -241,6 +243,7 @@ export default angular.module('app.components', [
     'dataManager',
     'chartWizard',
     'app.shopfloorexecution',
+    'app.sfedashboard',
     'app.ipinspect',
     'app.fai',
     serialAssign.name,
@@ -267,6 +270,7 @@ export default angular.module('app.components', [
     'app.accessControl',
     'acworkday',
     'app.receivinginspection',
+    'app.riskmanagement',
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
@@ -391,7 +395,9 @@ export default angular.module('app.components', [
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
+
+    ipSkipLot.name,
     "app.datasegmentexport",
-    lotCertificationLetter.name
+    lotCertificationLetter.name,
 ])
     .controller('ComponentController', ComponentController);

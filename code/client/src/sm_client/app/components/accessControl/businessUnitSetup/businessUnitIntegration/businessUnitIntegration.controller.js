@@ -1,4 +1,4 @@
-// LINT_TAG FD5552DA329D64158BA5FC55366A71A4C08266FE3E46977AC3CCD81F51C4C5F8
+// LINT_TAG A2AC0F9F0A1F39848C292BC923D63C002EA054145970E4E37DD1668F08D21D3F
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from './../businessUnitSetup.controller';
@@ -27,6 +27,10 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
             // self.initAttachmentBars();
             self.loadData();
         } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            self.changeState(event);
+        });
 
         this.contractTypeArray = [ {
             "id":   'O',

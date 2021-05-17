@@ -1,0 +1,425 @@
+// LINT_TAG 87202C3FE52DEE119EDA95E787042315D18955BF03AE5328F2FD8B3382163C66
+'use strict';
+
+import $log from 'hlog';
+import ComponentController from '../../../../components.controller';
+
+class FmeTypeController extends ComponentController {
+    constructor(name, fmeTypeService, dataService, $state, fmeTypeDomain, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.scope = $scope;
+        this.domain = fmeTypeDomain;
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.fmeTypeService = fmeTypeService;
+        this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.setScreenReadOnly();
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            let doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+    }
+
+    setScreenReadOnly() {
+        let menuAccess = this.getMenuAccess('FMEfrmFmeType');
+        if (menuAccess.accessType != 'N') {
+            if (menuAccess.accessType == 'E') {
+                this.domain.isScreenReadOnly = this.domain.showHistory;
+                this.domain.savedIsScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+                this.domain.savedIsScreenReadOnly = true;
+            }
+        } else {
+            // access state error, you shouldn't have gotten here
+            this.domain.isScreenReadOnly = true;
+            this.warningMessage = "You are not authorized to access FME Type";
+            this.$state.go('error', { "data": this.warningMessage });
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecordOriginalData = record;
+        this.domain.currentSelectedRecord = angular.copy(record);
+        this.scope.$broadcast('FME_TYPE_RECORD_CHANGED');
+    }
+
+    dataModified() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
+    enablePrevRecord() {
+        return this.domain.currentRecordIndex == 0 || this.domain.fmeTypeGridResults.length == 0;
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.fmeTypeGridResults[this.domain.currentRecordIndex]);
+    }
+
+    enableNextRecord() {
+        return this.domain.currentRecordIndex == this.domain.fmeTypeGridResults.length - 1 || this.domain.fmeTypeGridResults.length == 0;
+    }
+
+    nextRecord() {
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.fmeTypeGridResults[this.domain.currentRecordIndex]);
+    }
+
+    firstRecord() {
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.fmeTypeGridResults[this.domain.currentRecordIndex]);
+    }
+
+    lastRecord() {
+        this.domain.currentRecordIndex = this.domain.fmeTypeGridResults.length - 1;
+        this.setRecord(this.domain.fmeTypeGridResults[this.domain.currentRecordIndex]);
+    }
+
+    createNewFmeType() {
+        this.domain.newRecord = true;
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+        this.domain.currentSelectedRecord = this.getNewFmeType();
+        this.$state.go('app.fmetype.fmetypeactivation');
+    }
+
+    openDeleteConfirmModal() {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSelectedRecord();
+            }
+        });
+    }
+
+    deleteSelectedRecord() {
+        let params = {
+            "type":         this.domain.currentSelectedRecord.type,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.fmeTypeService.deleteFmeType(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
+    }
+
+    removeFromGrid() {
+        if (this.domain.fmeTypeGridData.length > 0) {
+            let index = this.domain.fmeTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+            if (index != -1) {
+                this.domain.fmeTypeGridData.splice(index, 1);
+                index = this.domain.fmeTypeGridOriginalData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+                this.domain.fmeTypeGridOriginalData.splice(index, 1);
+                index = this.domain.fmeTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+                this.domain.fmeTypeGridResults.splice(index, 1);
+                this.domain.createMapSource();
+                if (this.domain.fmeTypeGridResults.length > 0) {
+                    if (this.domain.fmeTypeGridResults.length == index) {
+                        index--;
+                    }
+                    this.domain.currentRecordIndex = index;
+                    this.setRecord(this.domain.fmeTypeGridResults[this.domain.currentRecordIndex]);
+                } else {
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                }
+            }
+        }
+    }
+
+    saveChanges() {
+        this.convertDataForServer(this.domain.currentSelectedRecord);
+        let params = {
+            "fmeType":           this.domain.currentSelectedRecord,
+            "isNew":             this.domain.newRecord,
+            "isCommentsUpdated": this.domain.isCommentsUpdated,
+            "comments":          this.domain.comments
+        };
+        if (!this.isNullOrEmpty(params.fmeType.type)) {
+            this.fmeTypeService.saveOrUpdateFmeType(params).then(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    data.fmeType.dateModified = this.dateToFrmtDateDetailed(data.fmeType.dateModified);
+                    this.domain.currentSelectedRecordOriginalData = data.fmeType;
+                    this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                    this.updateFmeTypeGridData();
+                    this.domain.clearFlags();
+                    this.scope.$broadcast("FME_TYPE_RECORD_CHANGED", true);
+                }
+            });
+        } else {
+            this.messageDialogBoxService.show("ENTER_FME_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    updateFmeTypeGridData() {
+        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+            if (this.domain.fmeTypeGridOriginalData && this.domain.fmeTypeGridOriginalData.length > 0) {
+                let rowIndex = this.domain.fmeTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.fmeTypeGridOriginalData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+            if (this.domain.fmeTypeGridData && this.domain.fmeTypeGridData.length > 0) {
+                let rowIndex = this.domain.fmeTypeGridData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.fmeTypeGridData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.domain.createMapSource();
+                }
+            }
+            if (this.domain.fmeTypeGridResults && this.domain.fmeTypeGridResults.length > 0) {
+                let rowIndex = this.domain.fmeTypeGridResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.fmeTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+        } else {
+            this.domain.fmeTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.fmeTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.fmeTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.createMapSource();
+        }
+    }
+
+    convertDataForUi(item) {
+        this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
+    }
+
+    convertDataForServer(item) {
+        this.domain.dataToConvert.forEach(x => item[x] = (item[x] == 'T' || item[x] == true) ? "T" : "F");
+    }
+
+    cancelChanges() {
+        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+        this.domain.clearFlags();
+        this.scope.$broadcast("CANCEL_FME_TYPE_CHANGES");
+    }
+
+    toggleHistory() {
+        if (!this.domain.showHistory) {
+            if (this.domain.currentSelectedRecord) {
+                let params = {
+                    "type":         this.domain.currentSelectedRecord.type,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                };
+                this.fmeTypeService.getFmeTypeHistList(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.showHistory = true;
+                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
+                        this.domain.savedCurrentSelectedRecord = this.domain.currentSelectedRecord;
+                        this.domain.savedFmeTypeGridOriginalData = this.domain.fmeTypeGridOriginalData;
+                        this.domain.savedFmeTypeGridData = this.domain.fmeTypeGridData;
+                        this.domain.savedFmeTypeGridResults = this.domain.fmeTypeGridResults;
+                        this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
+                        let dateModifiedData = data.fmeTypeHistList.map(row => {
+                            this.convertDataForUi(row);
+                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                            return row;
+                        });
+                        this.domain.fmeTypeGridOriginalData = dateModifiedData;
+                        this.domain.fmeTypeGridData = angular.copy(dateModifiedData);
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = this.domain.fmeTypeGridData[0];
+                        this.domain.fmeTypeGridResults = angular.copy(this.domain.fmeTypeGridData);
+                        this.domain.isScreenReadOnly = true;
+                        this.scope.$broadcast('FME_SHOW_HISTORY_CHANGED');
+                    }
+                });
+            }
+        } else {
+            this.domain.showHistory = false;
+            this.domain.currentRecordIndex = this.domain.savedCurrentRecordIndex;
+            this.domain.currentSelectedRecord = this.domain.savedCurrentSelectedRecord;
+            this.domain.fmeTypeGridOriginalData = this.domain.savedFmeTypeGridOriginalData;
+            this.domain.fmeTypeGridData = this.domain.savedFmeTypeGridData;
+            this.domain.fmeTypeGridResults = this.domain.savedFmeTypeGridResults;
+            this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
+            this.scope.$broadcast('FME_SHOW_HISTORY_CHANGED');
+        }
+    }
+
+    getNewFmeType() {
+        return {
+            "type":                      "",
+            "typeRev":                   0,
+            "typeDesc":                  null,
+            "typeOrder":                 null,
+            "autoAssignAuthorWa":        false,
+            "autoAssignAuthorWcl":       false,
+            // "approveAssignmnt":          null,
+            // "waitClsAssignmnt":          null,
+            "alwVdFromNew":              true,
+            "alwVdFromWp":               true,
+            "alwVdFromWa":               true,
+            "alwVdFromWcl":              true,
+            "alwVdFromCls":              true,
+            "restrictTaskCompletion":    false,
+            "editTaskPlanDateComplete":  false,
+            "activateParallelEmails":    false,
+            "restrictCls":               false,
+            "alwRvrsFromCls":            false,
+            "rvrsCmntPrmpt":             false,
+            "forceReverseComment":       false,
+            "reasCmntPrmpt":             false,
+            "forceReassignComment":      false,
+            "resetEscIfReassign":        true,
+            "limitReassignToAuthor":     false,
+            "sendEmailReassigned":       true,
+            "notifiTempltReassigned":    'Default Reassignment Template',
+            "notifiTempltWarnUser":      'Default Warn User Template',
+            "notifiTempltEscalation":    'Default Escalation Template',
+            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "escNotifyNew":              null,
+            "escOverdueNew":             null,
+            "escNotifyWp":               null,
+            "escOverdueWp":              null,
+            "escNotifyWa":               null,
+            "escOverdueWa":              null,
+            "escNotifyWcl":              null,
+            "escOverdueWcl":             null,
+            "reqTaskActionDueDate":      'T',
+            "sendTaskEmailAssigned":     'T',
+            "sendTaskEmailPrior":        'T',
+            "commentsMtsn":              0,
+            "attachmentGrp":             0,
+            "forceFmeSummary":           false,
+            "lockSupplierFld":           false,
+            "lockPnFld":                 false,
+            "lockContractFld":           false,
+            "lockProjectFld":            false,
+            "lockPoFld":                 false,
+            "lockPlannerFld":            false,
+            "lockProgramFld":            false,
+            "lockCustomerNumber":        false,
+            "lockPoLineFld":             false,
+            "lockSiteCode":              false,
+            "lockBuyerFld":              false,
+            // "poNumberValidate":          'O',
+            // "snValidate":                'O',
+            "pnValidate":                'O',
+            "contractValidate":          'O',
+            "projectValidate":           'O',
+            "customerNumberValidate":    'O',
+            "programValidate":           'O',
+            "ownerValidate":             'O',
+            "businessUnit":              this.userData.businessUnit,
+            "useEmailForFme":            'T',
+            "riskPriorityMedThres":      null,
+            "riskPriorityHighThres":     null,
+            "riskPriorityExtrThres":     null,
+            "riskPriorityLowColor":      '#00ff00',
+            "riskPriorityMedColor":      '#ffff00',
+            "riskPriorityHighColor":     '#ff7f7f',
+            "riskPriorityExtrColor":     '#ff0000',
+            "riskPriorityLowCaReq":      'F',
+            "riskPriorityMedCaReq":      'F',
+            "riskPriorityHighCaReq":     'T',
+            "riskPriorityExtrCaReq":     'T',
+            "limitTaskPlanComplete":     'N',
+            "specifiedRpn":              0,
+            "reqAllLinkedCaCls":         'F',
+            "alwTaskPlanCompleteWoCa":   'N',
+            "reqClsCaForTaskPlanComp":   'N',
+            "transferTextForCa":         'T',
+            "useFmeTypeToCaTypeRel":     'F',
+            "detectionControlVal":       'O',
+            "preventionControlVal":      'O',
+            "failureModeVal":            'O'
+        };
+    }
+
+    validateNotificationTemplate(field) {
+        if (!this.domain.currentSelectedRecord[field]) {
+            return;
+        }
+        if (this.templateList && this.templateList.length > 0) {
+            this.checkTemplateExist(field);
+        } else {
+            let params = {
+                "moduleType":   'FME',
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                    this.checkTemplateExist(field);
+                }
+            });
+        }
+    }
+
+    checkTemplateExist(field) {
+        let isFound = false;
+        this.templateList.forEach((item) => {
+            if (item.description == this.domain.currentSelectedRecord[field]) {
+                isFound = true;
+            }
+        });
+
+        if (!isFound) {
+            this.domain.currentSelectedRecord[field] = "";
+            this.dataModified();
+            this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    $(`#${field}`).focus();
+                }, 0);
+            });
+        }
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let relationTabList = [ 'fmeTypeRelApprovalGroup', 'fmeTypeRelProcessReport', 'fmeTypeRelTaskPlanTemplate' ];
+        let fmeTypeTabListWithoutListAndUiConfigTab = [ 'fmeTypeActivation', 'fmeTypeComments', 'fmeEscalation', 'fmeTypeVoidRevisionReassignment' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (fmeTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.fmetype.fmetypeactivation', 'app.fmetype.fmetypenotifications.fmetypeescalation', 'app.fmetype.fmetypevoidrevisionreassignment', 'app.fmetype.fmetypecomments' ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup (eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
+    }
+}
+
+export default FmeTypeController;
