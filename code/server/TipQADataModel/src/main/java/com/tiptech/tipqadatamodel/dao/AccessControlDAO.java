@@ -1,4 +1,4 @@
-// LINT_TAG 5ED78F0B90692A103697F281262BB4C1AE982468655914C29363106C96F4E820
+// LINT_TAG EA5AF7A7EE4F85B2986B9517E2901EB7489BC1513A68B6C70DBA3082B24A11F4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -955,7 +955,7 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
 
-    private void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
+    public void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
         Criteria cr = session.createCriteria(AcIdsBumExt.class);
         cr.add(Restrictions.eq("loginid", login.getLoginid()));
         cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
@@ -966,6 +966,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
+            acIdsBumExt.setRskAccess(login.getRskAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
@@ -976,6 +977,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
+            acIdsBumExt.setRskAccess(login.getRskAccess());
             session.save(acIdsBumExt);
         }
     }
