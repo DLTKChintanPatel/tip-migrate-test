@@ -1,4 +1,4 @@
-// LINT_TAG B3FF54E41783553795D76B09836524E0DA52F35F808DDEAA95AC371932582864
+// LINT_TAG F712B359BA876975A9EF45B750192DE81F4FBD9DF0551A5219FAB2FB61DC2B99
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -129,7 +129,6 @@ class NcListController extends NonconformanceController {
             this.passedQuery = null;
         } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
-            this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.ncListGridData,
                 "paginate": false,
@@ -137,7 +136,11 @@ class NcListController extends NonconformanceController {
             });
             setTimeout(() => {
                 //add data segments in the grid columns
-                self.buildAdditionalGridColumns(self);
+                var columns = self.buildAdditionalGridColumns(self);
+                self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', self, self.gridConfigList, 'ncListPivotGeneric', columns);
+                self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');
+                self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
+                self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
             }, 0);
         } else {
             var params;
@@ -327,6 +330,7 @@ class NcListController extends NonconformanceController {
                 dataGrid.columnOption(index, 'dataField', field);
             }
         }
+        return columns;
         // dataGrid.endUpdate();
     }
 
@@ -530,7 +534,7 @@ class NcListController extends NonconformanceController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded);
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded, 'ncListPivot');
         };
         gridConfig.customizeExportData = (columns, rows) => {
             // this is a deprecated method, but continuing with this as system does not have ExcelJS package
@@ -598,10 +602,12 @@ class NcListController extends NonconformanceController {
                     datagrid.beginUpdate();
                     self.ncListGridData = data.ncList ? data.ncList : [];
 
-                    self.buildAdditionalGridColumns(self);
+                    var columns = self.buildAdditionalGridColumns(self);
                     self.updateDateGridColumnsToMapSource(self);
-
-                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
+                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData, 'ncListPivot', this, self.gridConfigList, 'ncListPivotGeneric', columns);
+                    self.pivotGridConfig.pivotgridcontainer = "ncListPivot";
+                    self.pivotGridConfig.stategenericname = 'ncListPivotGeneric';
+                    self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'ncListPivot', 'ncListPivotGeneric');
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.ncListGridData,
                         "paginate": false,

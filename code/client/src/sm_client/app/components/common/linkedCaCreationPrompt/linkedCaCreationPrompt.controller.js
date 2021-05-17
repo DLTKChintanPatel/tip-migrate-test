@@ -1,4 +1,4 @@
-// LINT_TAG 1C903B4CAAF01C01DACF055823838E432BED77FD2FA88610AEF3D0582790C218
+// LINT_TAG 10C2E4A7337FECBF3A867E1989DF2A8C7D6BB78F917EDCA2D5DE536345D5CEB3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -66,6 +66,7 @@ class LinkedCaCreationPromptController {
         this.moduleName = params.moduleName;
         this.moduleSn = params.moduleSn;
         this.screenName = params.screenName;
+        this.skipLetterSelection = params.skipLetterSelection;
     }
 
     isNullOrEmpty(field) {
@@ -88,11 +89,16 @@ class LinkedCaCreationPromptController {
             }
             if (this.lettersForCreateCAListData.length > 0) {
                 //view Multi select letter modal
+                if (!this.skipLetterSelection) {
                 angular.element('#letterSelectForCa').modal('show');
                 setTimeout(() => {
                     this.$scope.$apply();
                     getGridInstance(this.letterDataGridContainer).refresh();
                 }, 100);
+                } else {
+                    this.selectedLetters = this.lettersForCreateCAListData.slice();
+                    this.initCA();
+            }
             }
         } else {
             let selectedLetter = [];
@@ -153,6 +159,27 @@ class LinkedCaCreationPromptController {
                     this.caTypeListGridData = intersect;
                 }
             });
+        } else if (this.parentModule == 'FME') {
+            prom = this.initFme().then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX);
+        } else {
+                    let intersect = [];
+                    if (data.fmeTypeCaTypeRelList && data.fmeTypeCaTypeRelList.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
+                        for (let i = 0 ; i < data.fmeTypeCaTypeRelList.length ; i++ ) {
+                            let res = data.caTypeList.find( item => {
+                                return item.type == data.fmeTypeCaTypeRelList[i].caType;
+                            });
+                            if (res) {
+                                intersect.push(res);
+                            }
+                        }
+                    } else {
+                        intersect = data.caTypeList;
+                    }
+                    this.caTypeListGridData = intersect;
+                }
+            });
         } else {
             prom = this.nonNC().then(data => {
                 if (data.message) {
@@ -181,6 +208,14 @@ class LinkedCaCreationPromptController {
             "ncType":       this.parentRecord.ncType
         };
         return this.dataService.getNcTypeCaRelation(params).then(result => result.data);
+    }
+
+    initFme() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "fmeType":      this.parentRecord.fmeType
+        };
+        return this.dataService.getFmeTypeCaTypeRelList(params).then(result => result.data);
     }
 
     nonNC() {

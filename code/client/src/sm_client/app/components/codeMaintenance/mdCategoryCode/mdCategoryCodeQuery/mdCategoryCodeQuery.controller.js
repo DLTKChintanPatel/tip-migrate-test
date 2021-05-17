@@ -1,4 +1,4 @@
-// LINT_TAG 8A65D81F5DFD887F0F205C31B0F27164DC02633EE6CAFA40533F8631F21BAC0F
+// LINT_TAG A94C70D73C58DB6681BEF94048CE52E584A031EBB406E08B78C994B383278BC0
 'use strict';
 
 import MDCategoryCodeController from './../mdCategoryCode.controller';
@@ -43,6 +43,7 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
             "RStatus":      this.domain.active ? "A" : "I",
             "appliesToCa":  this.domain.queryData.appliesToCa != null ? (this.domain.queryData.appliesToCa ? "T" : "F") : null,
             "appliesToApq": this.domain.queryData.appliesToApq != null ? (this.domain.queryData.appliesToApq ? "T" : "F") : null,
+            "appliesToFme": this.domain.queryData.appliesToFme != null ? (this.domain.queryData.appliesToFme ? "T" : "F") : null
         };
         this.mdCategoryCodeQueryService.getGCategoryList(params).then(data =>{
             if (data.message) {

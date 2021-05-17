@@ -1,4 +1,4 @@
-// LINT_TAG 58F3CD0776A6094C39D4EEC6BAB03E17A41C66BDD6268B0D13722D7DD3B414A1
+// LINT_TAG 4F7927542335DF399327D80F6D2658756FCBE4D13C69CA49885BB75B122465F4
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -34,6 +34,10 @@ class businessUnitOracleInterfaceController extends BusinessUnitSetupController 
         $scope.$on('RECORD_SAVED', function (event, arg) {
             self.enableWarehouseItemRelModified = false;
         } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            self.changeState(event);
+        });
     }
 
     loadData() {

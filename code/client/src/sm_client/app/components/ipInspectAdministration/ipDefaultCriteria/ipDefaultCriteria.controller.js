@@ -1,4 +1,4 @@
-// LINT_TAG 12B341E20FBB6AF6738D76E6DD7F111067F438C3D26B1B33BDE3A3FCD822A556
+// LINT_TAG FBDC5662CAEF207AA1CC2C7F5F3451FCFD7C646FC54AA010CB5F5EA59E7CB36D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -639,7 +639,7 @@ class IpDefaultCriteriaController extends ComponentController {
     warnClickOK () {
         switch (this.warningMessage) {
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
-                this.timeout(() => $('numberRowsPerPiece').focus(), 10);
+                this.timeout(() => $('#numberRowsPerPiece').focus(), 10);
                 break;
             default:
                 break;

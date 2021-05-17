@@ -1,0 +1,144 @@
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="dashboardSummaryTab" role="presentation" class="tablinks active"
+                onclick="openTab(event, 'dashboardSummary')">
+                <a id="dashboardSummaryLink" ng-attr-title="{{vm.vari[0].DASHBOARD}}" class="inner_tab wrap-lablel "
+                    aria-controls="">
+                    {{vm.vari[0].DASHBOARD}}
+                </a>
+            </li>
+        </ul>
+        <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
+            <div class="white-bk">
+                <div class="row">
+                </br>
+                <div class="col-sm-12">
+                    <label>{{vm.vari[0].OPERATORS_STATUS}}</label>
+                </div>
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.sfeDashboardGridContainer" gridconfig="vm.getOperatorStatusGridConfig"
+                        results="vm.operatorGridData"
+                        stategenericname="vm.sfeDashboardGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeDashboardGridContainer]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
+                </div>
+            </div>
+            </div>
+            <div class="white-bk" id="RECENT_ACTIVITY" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <label>{{vm.vari[0].RECENT_ACTIVITY}}</label>
+                    </div>
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.recentActivityGridContainter" gridconfig="vm.getRecentActivityGridConfig"
+                        results="vm.recentActivityGridData" gridcanedit="vm.recentActivityGridCanEdit"
+                        stategenericname="vm.domain.recentActivityGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.recentActivityGridContainter]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="white-bk" id="NC_ACTIVITY" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <label>{{vm.vari[0].NC_ACTIVITY}}</label>
+                    </div>
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.ncActivityGridContainter" gridconfig="vm.getNcActivityGridConfig"
+                        results="vm.operatorNCGridData" gridcanedit="vm.ncActivityGridCanEdit"
+                        stategenericname="vm.domain.ncActivityGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncActivityGridContainter]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="white-bk" id="SKILLS" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <label>{{vm.vari[0].SKILLS}}</label>
+                    </div>
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.operatorSkillsGridContainter" gridconfig="vm.getOperatorSkillsGridConfig"
+                        results="vm.operatorSkillsGridData" gridcanedit="vm.operatorSkillsGridCanEdit"
+                        stategenericname="vm.domain.operatorSkillsGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operatorSkillsGridContainter]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="white-bk" id="UNASSIGNED_OPERATIONS" ng-show ="IsVisible" >
+                <div class="row" ng-show ="IsVisible">
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <label>{{vm.vari[0].UNASSIGNED_OPERATIONS}}</label>
+                    </div>
+                    <div class="col-sm-12" ng-show ="IsVisible">
+                        <tipgrid gridcontainer="vm.unassignedOperationsGridContainter" gridconfig="vm.getUnassignedOperationsGridConfig"
+                        results="vm.unassignedOperationsGridData" gridcanedit="vm.unassignedOperationsGridCanEdit"
+                        stategenericname="vm.domain.unassignedOperationsGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.unassignedOperationsGridContainter]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
+                    </div>
+                </div>
+            </div>
+            </br>
+        </div>
+        <div class="fixed-footer-button page-content-full-width apq-task-plan-footer text-right">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
+                    ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button"
+                    ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Documents warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">Ok</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Documents warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">Ok</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operator"></tipreassigneefindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+

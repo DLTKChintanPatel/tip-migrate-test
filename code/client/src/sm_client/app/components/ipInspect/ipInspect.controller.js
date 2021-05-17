@@ -5277,7 +5277,9 @@ class IpInspectController extends ComponentController {
             "businessUnit":  this.userData.businessUnit
         };
         this.findFormLoaded.ncWorkflow = true;
-        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        }, 0);
         return deferred.promise;
     }
 
