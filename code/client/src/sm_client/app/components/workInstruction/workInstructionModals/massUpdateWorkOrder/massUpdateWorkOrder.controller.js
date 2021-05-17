@@ -1,4 +1,4 @@
-// LINT_TAG 81166CEBF6262F429831CF3CBEC6CDAFE06EF20B6EB97FF7CDF808593F0E19E3
+// LINT_TAG A74B52A921D54B38F91C79807F0EB0D20D417BC8684B1227395952B6D759B30A
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -189,8 +189,8 @@ class MassUpdateWorkOrderController {
         } else {
             params = {
                 "businessUnit":  this.userData.businessUnit,
-                "stepOrder":     this.specificInstruction.stepOrder,
-                "stepOrderSub":  this.specificInstruction.stepOrderSub,
+                "stepOrder":     this.specificInstruction.stepOrder ? this.specificInstruction.stepOrder : '0',
+                "stepOrderSub":  this.specificInstruction.stepOrderSub ? this.specificInstruction.stepOrderSub : '0',
                 "operationCode": this.specificInstruction.operationCode,
             };
         }

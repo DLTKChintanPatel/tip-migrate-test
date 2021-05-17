@@ -1,4 +1,4 @@
-// LINT_TAG 96C4BCD6696BCCE1CA6122227EA626F9E35F8D95F1D995C3B01C8B392E57F019
+// LINT_TAG 5A4B0ACC1A13D1E54470664334506E4B81CECE89A8BD4E21FC4DD08A08B61077
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2932,7 +2932,7 @@ class ncDispositionController extends NonconformanceController {
                         this.isStandardTextUsed = true;
                         this.ncLineItem.dispMtsn = dispositionDataListGridData[0].standDispMtsn || 0;
                         this.handleNcLineLoad();
-                        if (!this.autoAssignSerial) {
+                        if (!this.autoAssignSerial && this.serialAssignGridData && this.serialAssignGridData.length > 0) {
                             this.updateQuantityBasedOnGrid();
                         }
                         this.finishedLoadingDefDispDesc = true;

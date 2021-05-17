@@ -1,4 +1,4 @@
-// LINT_TAG E8FEB5B248347C92AD616A692634B65BCFC42275F21E1E9B5C9BC5CB44392C0B
+// LINT_TAG 3D999827D4775091C0ACBF7DDED7100189D238B9733E0FB3E448398E1CB5B4ED
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -32,6 +32,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
         this.historyListGridContainer = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
+        this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
+        this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.historyList = [];
         this.shopToolsGridData = [];
@@ -741,31 +743,51 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     element.spcDataEntryListConfig = this.getSpcDataEntryGridConfig(element);
                     element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
                 }
+
+
                 if (element.elementType === 'timeLapseEvent') {
-                    var dataFetchParams = {
-                        "businessUnit":   this.userData.businessUnit,
-                        "gOperationPk":   this.domain.currentOperationInfo.operation.goperationPk,
-                        "gUiElementPk":   element.guiElementsPk,
-                        "opCodeRevision": this.sfeDomain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                        "workOrder":      this.domain.selectedWorkOrderData.workOrder
-                    };
-                    this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
-                        if (data.message) {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            angular.element('#sfeWarningMess').modal('show');
-                        } else {
-                            var endTime = this.customElementData[element.bindValue];
-                            element.dateTimeRow = data.dateTimeRow;
-                            if (data.completionDate) {
-                                element.dateTimeRow.completionDate = this.frmtDateToDate(data.completionDate);
+                    this.getMinStepSn().then(minStepSn => {
+                        var dataFetchParams = {
+                            "businessUnit": this.userData.businessUnit,
+                            "gOperationPk": this.sfeDomain.currentOperationInfo.operation.goperationPk,
+                            "gUiElementPk": element.guiElementsPk,
+                            "opCodeRevision": this.sfeDomain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                            "workOrder":    this.sfeDomain.selectedWorkOrderData.workOrder,
+                            "snsn":         minStepSn,
+                            "screenName":   "specificInstructions"
+                        };
+                        this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
+                            // if (data.message) {
+                            //     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            //     angular.element('#sfeWarningMess').modal('show');
+                            // } else {
+                            //     var endTime = this.customElementData[element.bindValue];
+                            //     element.dateTimeRow = data.dateTimeRow;
+                            //     if (data.completionDate) {
+                            //         element.dateTimeRow.completionDate = this.frmtDateToDate(data.completionDate);
+                            //     }
+                            //     this.setTimeLapseAttributeValuesToGridRows(data.gridRows, data.attribute);
+                            //     if (endTime) {
+                            //         this.setTimeLapseGridDuration(data.gridRows, endTime, this.frmtDateToDate(data.completionDate));
+                            //     }
+                            //     //element.infoGridData = data.gridRows || [];
+                            //     this.timeLapseInfoGridDataCollection[element.elementId] = data.gridRows || [];
+                            // }
+
+                            if (data.message) {
+                                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.message] : data.message;
+                                angular.element('#sfeInstWarningMess').modal('show');
+                            } else {
+                                if (data.timeLapseOperationDataList && data.timeLapseOperationDataList.length > 0) {
+                                    this.domain.timeLapseOperationBatchData = data;
+                                    this.domain.isTimeLapseElementInStep = true;
+                                    this.domain.timeLapseElementIndex = this.customDataCaptureInstView.indexOf(element);
+                                    this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
+                                    this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
+                                    this.updateTimeLapseView();
+                                }
                             }
-                            this.setTimeLapseAttributeValuesToGridRows(data.gridRows, data.attribute);
-                            if (endTime) {
-                                this.setTimeLapseGridDuration(data.gridRows, endTime, this.frmtDateToDate(data.completionDate));
-                            }
-                            //element.infoGridData = data.gridRows || [];
-                            this.timeLapseInfoGridDataCollection[element.elementId] = data.gridRows || [];
-                        }
+                        });
                     });
                 }
                 if (element.elementType === 'customDataCalculation') {
@@ -800,8 +822,13 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             var fillElements = document.getElementsByClassName("customElement");
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
-                    let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                    let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     //let element = document.getElementById(fillElements[n].id);
+                    if (isNaN(fillElements[n].id)) {
+                        html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
+                        <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+                    }
                     let element = fillElements[n];
                     element = angular.element(element);
                     element.append(html);
@@ -810,6 +837,240 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             }
             this.domain.customElementsUpdated = false;
             this.assignUILayoutDataSources(this.customDataCaptureInstView);
+        }
+    }
+
+    
+    extraElementArguments() {
+        let string = `
+        <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">
+            <div class="row">
+                <div class="col-sm-9">
+                    <h3><strong>{{vm.vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                </div>
+                <div class="col-sm-3">
+                    <div class="row">
+                        <label>{{vm.vari[0].BATCH_NUMBER}}</label>
+                    </div>
+                    <div class="row">
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'Operation_Code_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                </div>
+                <div class="col-sm-2" style="padding: 0px">
+                    <div class="col-sm-6">
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'Step_Order_Sub_Step_Order_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{vm.vari[0].SEGMENT_NAME}}</label>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{vm.vari[0].COMPLETION_DATE_TIME}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" />
+                </div>
+                <div class="col-sm-2" style="padding: 0px">
+                    <div class="col-sm-6">
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" />
+                    </div>
+                    <div class="col-sm-6">
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" />
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" />
+                </div>
+                <div class="col-sm-4">
+                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" />
+                </div>
+            </div>
+            <hr class="sqm-hr">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label ng-mouseenter="vm.openHelpInfo('End_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_TIME}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" ng-model="vm.customElementInstData[element.id]" />
+                        </div>
+                        <div class="col-sm-1">
+                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
+                                {{vm.vari[0].STAMP}}
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-if="vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                                {{vm.vari[0].UN_STAMP}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding-top: 5px;">
+                <div class='col-xs-12 col-sm-12 margin-btn-rows'>
+                    <!--+ element.id-->
+                    <tipgrid 
+                        gridcontainer="vm.sfeTimeLapseInfoGridContainer + element.id"
+                        gridconfig="vm.timeLapseInfoGridConfig"
+                        results="vm.timeLapseInfoGridDataCollection[element.id]" 
+                        gridcanedit="false"
+                        stategenericname="vm.sfeTimeLapseInfoGridGenericName" 
+                        lang="vm.vari[0]" 
+                        pagescope="vm">
+                    </tipgrid>
+                </div>
+            </div>
+        </div>`;
+        return string;
+    }
+
+    getTimeLapseInfoGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridColumns(this.vari[0]);
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.height = 150;
+        return gridConfig;
+    }
+
+    setStatusTimeLapseBatchSelectList(timeLapseOperationDataList, timeLapseBatchSelectList) {
+        timeLapseBatchSelectList.forEach(row => {
+            row.startDateTime = this.frmtDateToDate(row.startDateTime);
+            let index = timeLapseOperationDataList.findIndex(x => x.opCollectionBatchNumber === row.batchNumber);
+            if (row.status === "C" && index > -1) {
+                row.status = "Complete";
+            } else {
+                row.status = "Open";
+            }
+        });
+    }
+
+    updateTimeLapseView() {
+        this.timeLapseInfoGridDataCollection =  {};
+        this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
+        if (this.sfeDomain.copyOfSelectedTimeLapseBatchRec) {
+            this.sfeDomain.currentSelectedTimeLapseBatchRecord = angular.copy(this.sfeDomain.copyOfSelectedTimeLapseBatchRec);
+            this.sfeDomain.copyOfSelectedTimeLapseBatchRec = null;
+        }
+        let tempTimeLapseBatchData = null;
+        if (this.sfeDomain.currentSelectedBatch && this.sfeDomain.currentSelectedBatch.batchNumber) {
+            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList.find(x => x.batchNumber === this.sfeDomain.currentSelectedBatch.batchNumber);
+        }
+        if (!tempTimeLapseBatchData) {
+            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList[0];
+        }
+        this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
+        if (tempTimeLapseBatchData.completionDate) {
+            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(tempTimeLapseBatchData.completionDate);
+        }
+        if (this.sfeDomain.currentSelectedTimeLapseBatchRecord) {
+            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.sfeDomain.currentSelectedTimeLapseBatchRecord.batchNumber;
+            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = this.frmtDateToDate(this.sfeDomain.currentSelectedTimeLapseBatchRecord.startDateTime);
+            this.sfeDomain.currentSelectedBatch.quantity = this.sfeDomain.currentSelectedTimeLapseBatchRecord.quantity;
+            this.sfeDomain.currentSelectedTimeLapseBatchRecord = null;
+        }
+        this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
+        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = [];
+
+        //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
+        //opTimeLapseData record which needs to be filtered out
+        if (tempTimeLapseBatchData.gridRows) {
+            let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder
+                && record.subStepOrder == this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub
+                && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+            if (!this.objectIsEmpty(timeLapseGridRow)) {
+                this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+            }
+        }
+        //After rendering time lapse element, need to populate fields with already saved data value
+        if (this.sfeDomain.customElementsInstDataFromDb && this.sfeDomain.currentSelectedBatch
+            && this.sfeDomain.currentSelectedBatch.batchNumber && this.customElementInstData) {
+            let timeLapseDataSavedValue = this.sfeDomain.customElementsInstDataFromDb.find(item => item.elementId == this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.sfeDomain.currentSelectedBatch.batchNumber);
+            if (timeLapseDataSavedValue) {
+                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, this.customDataCaptureInstView[this.domain.timeLapseElementIndex], this.customElementInstData);
+            }
+        }
+    }
+
+    populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, timeLapseElement, savedDataObject) {
+        var endDate = this.frmtDateToDate(timeLapseDataSavedValue.dateValue);
+        savedDataObject[timeLapseDataSavedValue.elementId] = endDate;
+        if (timeLapseElement.dateTimeRow && timeLapseElement.dateTimeRow.completionDate) {
+            this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[timeLapseDataSavedValue.elementId], endDate, timeLapseElement.dateTimeRow.completionDate);
+        }
+    }
+
+    getTimeLapseDuration (endTime, completionDate) {
+        if (endTime != null && completionDate != null) {
+            return Math.round((endTime - completionDate) / (1000 * 60));
+        }
+        return null;
+    }
+
+    setTimeLapseGridDuration(gridData, endTime, completionDate) {
+        var duration = this.getTimeLapseDuration(endTime, completionDate);
+        if (duration !== null && duration < 1) {
+            duration = 1;
+        }
+        gridData.forEach(row => {
+            row.duration = duration;
+        });
+    }
+
+    setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
+        list = list.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
+        var eventGridRows = JSON.parse(eventAttribute);
+        if (eventGridRows.length > 1 && list != null) {
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                if (i < eventGridRows.length - 1) {
+                    item.minDuration = eventGridRows[i + 1].minDuration || null;
+                    item.maxDuration = eventGridRows[i + 1].maxDuration || null;
+                    item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+                }
+            }
+        }
+    }
+
+    getMinStepSn(groupManagementInfo) {
+        let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
+        if (stepSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.traceableElementTransactionsFormViewService.getMinStepSn(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#traceElementTransFormViewWarningModal').modal('show');
+                } else {
+                    return data.stepSn;
+                }
+            });
         }
     }
 
@@ -823,11 +1084,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             }
         }
 
-        if (this.sfeDomain.currentOperationInfo.woOperationStepRecord &&
-            this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn) {
+        if ((this.isFromSfe && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn)
+        || (!this.isFromSfe && this.record.operationStepSn)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "stepSn":       this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn
+                "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).then(data => {
                 let message = data.message;
@@ -839,6 +1100,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
                 }
             });
+        } else {
+            this.setSpecInst();
         }
     }
 
@@ -863,6 +1126,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         this.buildCustomDataElements();
                         this.updateInstView(data.customElementsData);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
+                    } else {
+                        this.setSpecInst();
                     }
                 }
             });

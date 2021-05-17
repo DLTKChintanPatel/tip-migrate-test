@@ -1,0 +1,99 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].REPORT_HEADER}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_HEADER}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header')" ></div>
+                    </div>
+                    <div class="col-sm-9">
+                        <div id="headerMemoContainer" dx-html-editor="vm.getEditorConfigForHeader()"></div>
+                    </div>
+                    <div class="col-sm-1">
+                        <label ng-click="vm.openZoomMemoPageHeader()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].TITLE}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showReportTitleValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title')" ></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].TITLE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="text" maxlength="60" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle"
+                        ng-change="vm.dataModified()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title')" >
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].ATTENTION}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAttentionValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention')"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].ATTENTION_LINE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="text" maxlength="30" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.attention"
+                        ng-change="vm.dataModified()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line')" >
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].INTRODUCTION}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showIntroMtsnValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro')" ></div>
+                    </div>
+                    <div class="col-sm-9">
+                        <div id="introMemoContainer" dx-html-editor="vm.getEditorConfigForIntro()"></div>
+                    </div>
+                    <div class="col-sm-1">
+                        <label ng-click="vm.openZoomMemoIntroduction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
