@@ -1,39 +1,273 @@
 // LINT_TAG 518665BCC597F5520417A63A0BA126DC975BC39A8DC50CDCBB0B82D28920BF0E
 package com.tiptech.tipqadatamodel.dao;
-
-
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityDataDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsDataDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardUnassignedOperationsDataDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
+//import com.tiptech.tipqaservices.dto.SFEDashboardSaveOperatorRequestDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 @Repository(value = "SFEDashboardDAO")
 @Transactional
 public class SFEDashboardDAO extends BaseDAO {
-//    public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, Long itemId) {
-//        List<SFEDashboardOperatorDataDTO> result = new ArrayList<>();
-//        Session session = sessionFactory.getCurrentSession();
-//        StringBuilder sql = new StringBuilder(2048);
-//
-//        sql.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, WO.PART_NUMBER, SFC.CLOCK_IN_OUT_TIME, G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP, \n");
-//        sql.append("     AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-//        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS  \n");
-//        sql.append(" LEFT JOIN AC_IDS ON G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP = AC_IDS.LOGINID\n");
-//        sql.append(" LEFT JOIN G_WORK_ORDERS WO ON WO.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
-//        sql.append("        AND WO.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
-//        sql.append(" LEFT JOIN SFE_CLOCK SFC ON SFC.WORK_ORDER = WO.WORK_ORDER\n");
-//        sql.append(" LEFT JOIN AC_IDS_BUM AIB ON AIB.LOGINID = SFC.LOGINID\n");
-//        sql.append("         WHERE     WORK_ORDER = :supervisor  \n");
-//
-//
-//        NativeQuery query = session.createNativeQuery(sql.toString());
-//        query.setParameter("supervisor", loginId);
-//        List<Object[]> queryResult = query.list();
-//        for (Object item[] : queryResult) {
-//            result.add(new SFEDashboardOperatorDataDTO(item));
+
+    final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
+
+    public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit) {
+        List<SFEDashboardOperatorDataDTO> operatorList = null;
+//        try {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" SELECT DISTINCT  WOS.OPERATOR,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,\n");
+        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS AS STANDARD,\n");
+        sql.append("DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()) AS 'TIME_SPENT' \n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
+        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
+        sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
+        sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =I.LOGINID \n");
+        sql.append(" WHERE AC_IDS_BUM.SUPERVISOR = :loginId AND WOS.BUSINESS_UNIT=:businessUnit \n");
+        sql.append(" AND NOT EXISTS ( \n");
+        sql.append(" SELECT 1 \n");
+        sql.append("FROM SFE_CLOCK O \n");
+        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
+        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
+        sql.append("AND TRANSACT_TYPE = 'O' \n");
+        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
+        sql.append("); \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResult = query.list();
+        operatorList = new ArrayList<>();
+
+        for (Object[] element : queryResult) {
+            SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO(element);
+            operatorList.add(record);
+        }
+//        } catch (Exception ex) {
+//            logger.error("Unable to load all fields from the database.", ex);
+//            throw ex;
 //        }
-//        return result;
+        return operatorList;
+    }
+
+    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<SFEDashboardRecentActivityDataDTO> recentActivityList = null;
+//        try {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT DISTINCT WOS.OPERATOR, SFE_CLOCK.OPERATION_CODE,SFE_CLOCK.CLOCK_IN_OUT_TIME,SFE_CLOCK.WORK_ORDER \n");
+        sql.append("FROM SFE_CLOCK \n");
+        sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = SFE_CLOCK.OPERATION_CODE AND WOS.WORK_ORDER = SFE_CLOCK.WORK_ORDER \n");
+        sql.append("WHERE WOS.OPERATOR=:loginId \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        // query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResult = query.list();
+        recentActivityList = new ArrayList<>();
+
+        for (Object[] element : queryResult) {
+            SFEDashboardRecentActivityDataDTO record = new SFEDashboardRecentActivityDataDTO(element);
+            recentActivityList.add(record);
+        }
+//        } catch (Exception ex) {
+//            logger.error("Unable to load all fields from the database.", ex);
+//            throw ex;
+//        }
+        return recentActivityList;
+    }
+    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<SFEDashboardNcActivityDataDTO> recentNcActivityList = null;
+//        try {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT distinct NONCONFORM.NCNUMBER,NONCONFORM.OPERATION_CODE,NC_PN AS PART_NUMBER,NC_INSPECTOR AS AUTHOR, \n");
+        sql.append("NC_WHO_RESP AS RESPONSIBLE,NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER \n");
+        sql.append("FROM NONCONFORM  INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = NONCONFORM.OPERATION_CODE \n");
+        sql.append(" AND WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
+        sql.append(" WHERE NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        // query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResult = query.list();
+        recentNcActivityList = new ArrayList<>();
+
+        for (Object[] element : queryResult) {
+            SFEDashboardNcActivityDataDTO record = new SFEDashboardNcActivityDataDTO(element);
+            recentNcActivityList.add(record);
+        }
+//        } catch (Exception ex) {
+//            logger.error("Unable to load all fields from the database.", ex);
+//            throw ex;
+//        }
+        return recentNcActivityList;
+    }
+
+    public List<SFEDashboardSkillsDataDTO> getSFEDashboardSkillsList(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<SFEDashboardSkillsDataDTO> recentSkillsList = null;
+//        try {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT DISTINCT GKE.SKILL_LEVEL AS SKILL,GKE.DATE_SKILL_OBTAINED AS DATE_OBTAINED,GKE.DATE_SKILL_EXPIRES AS DATE_EXPIRES, \n");
+        sql.append("TP.NEXT_ASSESSMENT_DATE FROM TM_PERSONNEL TP \n");
+        sql.append("LEFT JOIN G_SKILLS_TO_EMP GKE ON GKE.LOGINID = TP.LOGINID \n");
+        sql.append("WHERE TP.LOGINID = :loginId \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        // query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResult = query.list();
+        recentSkillsList = new ArrayList<>();
+
+        for (Object[] element : queryResult) {
+            SFEDashboardSkillsDataDTO record = new SFEDashboardSkillsDataDTO(element);
+            recentSkillsList.add(record);
+        }
+//        } catch (Exception ex) {
+//            logger.error("Unable to load all fields from the database.", ex);
+//            throw ex;
+//        }
+        return recentSkillsList;
+    }
+
+    public List<SFEDashboardUnassignedOperationsDataDTO> getSFEDashboardUnAssignedList(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<SFEDashboardUnassignedOperationsDataDTO> unassignedOperationsList = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT GWOS.G_WORK_ORDER_OPER_STEPS_PK,GWOS.OPERATOR,GWOS.OPERATION_CODE,WO.PART_NUMBER,GWOS.WORK_ORDER,GOS.SKILL_LEVEL,GWOS.WORK_CENTER,\n");
+        sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY AS SFE_PRIORITY,WO.ORDER_QTY,GWOS.OPERATION_HOURS AS STANDARD_HOURS\n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOS\n");
+        sql.append("INNER JOIN SFE_CLOCK SC ON SC.OPERATION_CODE = GWOS.OPERATION_CODE AND SC.WORK_ORDER = GWOS.WORK_ORDER\n");
+        sql.append("LEFT JOIN G_WORK_ORDERS WO ON WO.WORK_ORDER=GWOS.WORK_ORDER AND WO.BUSINESS_UNIT = GWOS.BUSINESS_UNIT\n");
+        sql.append("LEFT JOIN SFE_PRIORITY SP ON SP.WORK_ORDER=GWOS.WORK_ORDER\n");
+        sql.append("LEFT JOIN G_OPERATION_TO_SKILL GOS ON GOS.OPERATION_CODE=GWOS.OPERATION_CODE\n");
+        sql.append("WHERE SC.LOGINID=:loginId AND SC.TRANSACT_TYPE='I'\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        //Execute query and get response:
+        List<Object[]> queryResult = query.list();
+        List<SFEDashboardUnassignedOperationsDataDTO> response = new ArrayList<>();
+
+        for (Object[] element : queryResult) {
+            SFEDashboardUnassignedOperationsDataDTO record = new SFEDashboardUnassignedOperationsDataDTO();
+            record.setWorkOrderOperationStepsPk((element[0] != null) ? ((BigDecimal) element[0]).longValue() : 0);
+            record.setOperator((String) element[1]);
+            record.setOperatorCode((String) element[2]);
+            record.setPartNumber((String) element[3]);
+            record.setWorkOrder((String) element[4]);
+            record.setSkillsRequired((String) element[5]);
+            record.setWorkCenter((String) element[6]);
+            record.setDateCompletionSchedule((Timestamp) element[7]);
+            record.setSfePriority((Double) element[8]);
+            record.setOrderQty((Double) element[9]);
+            record.setStandardHours((element[10] != null) ? ((BigDecimal) element[10]).longValue() : 0);
+            record.setBusinessUnit((String) element[11]);
+
+            response.add(record);
+        }
+        return response;
+    }
+
+//    private boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request, Session session) throws SQLException {
+//        //TODO change to use StringBuffer for sql creation
+//        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET OPERATOR = :operator, SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
+//
+//        sql = sql + " WHERE     (WORK_ORDER = :workOrder)\n"
+//                + "       AND (OPERATOR_CODE = :operatorCode)\n"
+//                + "       AND (PART_NUMBER = :partNumber)\n"
+//                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
+////                + "       AND STEP_SN IN\n"
+////                + "               (SELECT MAX (STEP_SN)\n"
+////                + "                  FROM G_WORK_ORDER_OPERATION_STEPS\n"
+////                + "                 WHERE     WORK_ORDER = :workOrder\n"
+////                + "                       AND OPERATOR_CODE = :operatorCode\n"
+////                + "                       AND PART_NUMBER = :partNumber\n"
+////                + "                       AND BUSINESS_UNIT = :businessUnit\n"
+////                + "                    --   AND ROUTE_REV <= :routeRev);
+//
+//        boolean success = false;
+//
+//        if ( session == null ) {
+//            session = sessionFactory.getCurrentSession();
+//        }
+//        NativeQuery query = session.createNativeQuery(sql);
+//
+//        query.setParameter("businessUnit", request.getBusinessUnit());
+//        query.setParameter("workOrder", request.getWorkOrder());
+//        query.setParameter("operatorCode", request.setOperatorData;);
+//        query.setParameter("stepOrderSub", request.getStepOrderSub());
+//        query.setParameter("routeRev", request.getRouteRev());
+//        query.setParameter("modifiedBy", request.getWhoModifiedStep());
+//        query.setParameter("currentDate", dateUtils.getCurrentDBDate());
+//        success = query.executeUpdate() > 0;
+//        return success;
 //    }
 
-
-
+//    public void getSFEDashboardSaveOperator(ApqTaskPlan apqTaskPlan) {
+//        Transaction tx = null;
+//        ZNextId zNextId = null;
+//        if(apqTaskPlan.getTpsn() == 0) {
+//            zNextId = getNext("G_WORK_ORDER_OPERATION_STEPS", apqTaskPlan.getBusinessUnit(), "TPSN");
+//            apqTaskPlan.setTpsn(zNextId.getNextId());
+//        }
+//        Session session = sessionFactory.openSession();
+//        try {
+//            tx = session.beginTransaction();
+//            saveOrUpdateOperator(session, apqTaskPlan);
+//            tx.commit();
+//        }catch (Exception e) {
+//            if(tx != null) {
+//                tx.rollback();
+//            }
+//            throw e;
+//        } finally {
+//            session.close();
+//        }
+//    }
+//
+//    public void saveOrUpdateOperator(Session session, ApqTaskPlan apqTaskPlan) {
+//        ZNextId zNextIdApq;
+//        if(apqTaskPlan.getTpsn() == 0){
+//            zNextIdApq = getNext("G_WORK_ORDER_OPERATION_STEPS", apqTaskPlan.getBusinessUnit(), "TPSN");
+//            apqTaskPlan.setTpsn(zNextIdApq.getNextId());
+//        }
+//        session.saveOrUpdate(apqTaskPlan);
+//
+//    }
 }
-
