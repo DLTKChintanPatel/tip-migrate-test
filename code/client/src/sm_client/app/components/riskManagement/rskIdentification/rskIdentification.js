@@ -39,7 +39,7 @@ let rskIdentification = angular.module('rskIdentification', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rskidentification.rskidentification', {
+            .state('app.riskmanagement.rskidentification', {
                 "url":      '/rskidentification',
                 "template": '<rskidentification></rskidentification>',
                 "params":   {
