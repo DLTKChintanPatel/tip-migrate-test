@@ -845,13 +845,25 @@ class GtProcessToolCriteriaController extends GtProcessController {
             }
         } );
         //Allow delete if the number of rows for the criteria is above the minimum requirement.
-        if ( measurementRows > numRows ) {
-            let deleteRequest = {
-                "deleteCriteria": false,
-                "numResultSn":    this.selectedCriteria.numResultSn,
-                "businessUnit":   this.selectedCriteria.businessUnit,
-                "gtsn":           this.selectedCriteria.gtsn,
-            };
+        if ( measurementRows > numRows  || this.selectedCriteria.critType == 'I' || this.selectedCriteria.critType == 'X' ) { //Allow delete if inserted or blank criteria
+            let deleteRequest = {};
+            if(this.selectedCriteria.critType == 'I' || this.selectedCriteria.critType == 'X') {
+                deleteRequest = {
+                    "deleteCriteria": true,
+                    "businessUnit":   this.selectedCriteria.businessUnit,
+                    "gtsn":           this.selectedCriteria.gtsn,
+                    "critCode":       this.selectedCriteria.critCode,
+                    "critType":       this.selectedCriteria.critType,
+                    "critSn":         this.selectedCriteria.critSn
+                };
+            } else {
+                deleteRequest = {
+                    "deleteCriteria": false,
+                    "numResultSn":    this.selectedCriteria.numResultSn,
+                    "businessUnit":   this.selectedCriteria.businessUnit,
+                    "gtsn":           this.selectedCriteria.gtsn,
+                };
+            }
             this.dataService.gtProcessDeleteCritRow( deleteRequest ).then( data =>{
                 data = data.data;
                 this.domain.setToolCriteria(data.toolCriteria);
@@ -1311,7 +1323,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 "isNewCriteriaRow": true,
                 "gtsn":             this.domain.gtSelectRow.gtsn,
                 "businessUnit":     this.userData.businessUnit,
-                "critType":         "C",
+                "critType":         "I",
             };
             let insert = {
                 "isInit":       false,

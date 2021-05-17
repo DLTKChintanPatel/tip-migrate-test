@@ -1,4 +1,4 @@
-// LINT_TAG E338ECF95FEFFC61BA6502DF0A3DDF58C95BEF408123553199E9E0453A12CFA8
+// LINT_TAG 84DE4A3FFD4609BF1ED105205A90A0B80D1B21AA504F9C1271D602629B052E80
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -2324,6 +2324,12 @@ class TetsInspectionCreateController extends TestInspectController {
             openNcWorkflowHoldStatusPrompt(this, params, deferred);
         }, 0);
         return deferred.promise;
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
+        }, 0);
     }
 }
 

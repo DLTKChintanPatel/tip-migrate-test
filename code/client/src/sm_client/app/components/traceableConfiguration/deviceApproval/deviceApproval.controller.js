@@ -1,4 +1,4 @@
-// LINT_TAG A3AF42C7DE32C5AC5397ADE417568E1A8267E25529996900FF199B2EDB9B2A75
+// LINT_TAG 131A3165D626B4917DDACADB672F4C5C74925426F0297CDAE13A1387708944AB
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -131,6 +131,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
             "useDeviceHistoryRecordsOnly": this.useDeviceHistoryRecordsOnly,
             // isSerialised : this.tcdata.isSerialized
             "isSerialised":                this.isSerialized,
+            "ulsn":                        this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
             // isCheckOpenNC: this.isCheckOpenNC,
             // isCheckClosedNonAcceptedDispoNC: this.isCheckClosedNonAcceptedDispoNC
         };
@@ -163,7 +164,8 @@ class DeviceApprovalController extends TraceableConfigurationController {
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode,
             "traceCode":           this.selectedUpperLevel.ulTraceCode,
             "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
-            "approved":            !this.deviceApproved
+            "approved":            !this.deviceApproved,
+            "ulsn":                this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
         };
         this.deviceapprovalservice.getapproveDeviceApproval(param).then(response => {
             this.deviceApproved = !this.deviceApproved;

@@ -147,8 +147,8 @@
         });
         (async () => {
             await worker.load();
-            await worker.loadLanguage('gdt_model_11');
-            await worker.initialize('gdt_model_11');
+            await worker.loadLanguage('gdt_model_12');
+            await worker.initialize('gdt_model_12');
         })();
 
         closeButtons.forEach(button => {
@@ -242,12 +242,16 @@
         }
 
         function cropAndDetect(x, y, height, width, rectangle, selectCommand) {
-            if (!x) {
+            if (!x && autoScans.length > 0) {
                 let scan = autoScans.shift();
                 x = scan.x;
                 y = scan.y;
                 height = scan.height;
                 width = scan.width;
+            } else {
+                autoScanOngoing = false;
+                document.getElementById("autoScan").innerText = "Auto Scan";
+                return;
             }
             let bufferCanvas = document.getElementById('cropped');
             let originalCanvas = document.getElementById('original');
@@ -494,6 +498,8 @@
                     if (scale < 2) {
                         greyScaleParam = 200;
                         whiteSpaceParam = 35;
+                    } else {
+                        scale = 2.5;
                     }
                     
                     var viewport = page.getViewport({scale: scale});

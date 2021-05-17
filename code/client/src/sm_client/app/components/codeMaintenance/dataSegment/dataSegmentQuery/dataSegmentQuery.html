@@ -1,5 +1,5 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.performQuery()">   
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.performQuery()">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin">
                 <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
@@ -62,6 +62,11 @@
                         <div id="appliesToAPQ" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAPQ"
                         ng-focus="vm.helpModalListener('APQ', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" ></div>
                         <label ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}" >APQ</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div id="appliesToRSK" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRSK"
+                        ng-focus="vm.helpModalListener('RSK', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">RSK</label>
                     </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">

@@ -12,7 +12,7 @@
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();" autocomplete="off" 
+                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();" autocomplete="off"
                         name="none" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:1')" />
                     </div>
                 </div>
@@ -28,12 +28,12 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();"
-                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:3')">    
+                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:3')">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();"
-                ng-focus="vm.helpModalListener(vm.vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:4')" >    
+                ng-focus="vm.helpModalListener(vm.vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:4')" >
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
             <!-- According to ticket 28651, this is now an override for logins to approval not just email -->
@@ -77,6 +77,11 @@
             <li id="apqLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:14em">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].APQ_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.apqloginidrelation" aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].APQ_LOGIN_ID_RELATION}}
+                </a>
+            </li>
+            <li id="rskLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:14em">
+                <a id="tab_8" ng-attr-title="{{vm.vari[0].RSK_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.rskloginidrelation" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].RSK_LOGIN_ID_RELATION}}
                 </a>
             </li>
             <li id="amLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:19em">

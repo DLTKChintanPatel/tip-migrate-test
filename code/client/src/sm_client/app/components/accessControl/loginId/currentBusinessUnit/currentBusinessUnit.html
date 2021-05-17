@@ -149,8 +149,14 @@
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.licenseInfo.apq'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.apqAccessValue"
-                            ng-focus="vm.helpModalListener('APQ', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:20')" ></div>
+                            ng-focus="vm.helpModalListener('APQ', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:21')" ></div>
                             <label ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}" >APQ</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.licenseInfo.rsk'}}" ng-change="vm.currentBusinessUnitDataChanged()"
+                            ng-model="vm.domain.currentBusinessUnitDetail.rskAccessValue"
+                            ng-focus="vm.helpModalListener('RSK', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:22')" ></div>
+                            <label ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}" >RSK</label>
                         </div>
                     </div>
                 </div>

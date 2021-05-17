@@ -1,4 +1,4 @@
-// LINT_TAG 615D42296E01F1B66AB8E241900204300129CDF1E40C5AFC84DD11B9C5B5E2DC
+// LINT_TAG C69E3133EF30BFF3B75300756584E870B56FE65D93DB05512D0CC2FC9C6134E4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1591,7 +1591,9 @@ class IpInspectResultController extends IpInspectController {
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
                     if (this.domain.locus == "SFE") {
+                        this.domain.externalDomain.offClockOffWarn = true;
                         runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                            this.domain.externalDomain.offClockOffWarn = false;
                             if ( result.clockedOff ) {
                                 this.getFinalClockState();
                             }
@@ -2442,9 +2444,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     onclickCreateNC () {
-        if ( this.ncTypeListGridData.length > 0 ) {
+        if ( this.ncTypeListGridData.length > 0) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
-            this.selectedNcType = ncTypes[0];
+            if (ncTypes && ncTypes.length) {
+                this.selectedNcType = ncTypes[0];
+            }
         }
         $log.info( 'Create NC Onclick' );
         let selectedKeys = [];
@@ -2491,9 +2495,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
-        if ( this.ncTypeListGridData.length > 0 ) {
+        if ( this.ncTypeListGridData.length > 0) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
-            this.selectedNcType = ncTypes[0];
+            if (ncTypes && ncTypes.length) {
+                this.selectedNcType = ncTypes[0];
+            }
         }
         $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect

@@ -21,6 +21,7 @@ import tmLoginIdRelation from './approvalGroupFormView/tmLoginIdRelation/tmLogin
 import apprGrpRelationOverview from './approvalGroupFormView/apprGrpRelationOverview/apprGrpRelationOverview';
 import approvalGroupDomain from './approvalGroup.domain';
 import apqLoginIdRelation from './approvalGroupFormView/apqLoginIdRelation/apqLoginIdRelation';
+import rskLoginIdRelation from './approvalGroupFormView/rskLoginIdRelation/rskLoginIdRelation';
 
 import 'angular-ui-sortable';
 
@@ -37,7 +38,8 @@ let approvalGroup = angular.module('app.approvalgroup', [
     dmLoginIdRelation.name,
     tmLoginIdRelation.name,
     apprGrpRelationOverview.name,
-    apqLoginIdRelation.name
+    apqLoginIdRelation.name,
+    rskLoginIdRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

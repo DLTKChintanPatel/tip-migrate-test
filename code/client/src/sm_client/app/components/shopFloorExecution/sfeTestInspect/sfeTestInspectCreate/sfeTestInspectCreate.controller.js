@@ -1,4 +1,4 @@
-// LINT_TAG 93D4EC9BAD8F8D32CF0D3C67D494AEF63A0979D9972EB0CD2DD340DDF8340FBF
+// LINT_TAG 201D6C2EDD885DD5B3BDA24511DE972C305C7669893B4F6D9E307D9989C02236
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2395,6 +2395,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             openNcWorkflowHoldStatusPrompt(this, params, deferred);
         }, 0);
         return deferred.promise;
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
+        }, 0);
     }
 }
 

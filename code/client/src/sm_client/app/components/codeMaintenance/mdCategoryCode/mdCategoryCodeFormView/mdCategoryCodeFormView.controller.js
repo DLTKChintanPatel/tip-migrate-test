@@ -1,4 +1,4 @@
-// LINT_TAG 5EFAC7964661E5AF07F6C63EF9DAF61C64C7D5AB84BD4982D953AB2A1D1615CB
+// LINT_TAG F89B3679EBCF861355E0FA50EA8B69BEE69755B65B0CE0E1C84C85F9643CADCF
 'use strict';
 
 import $log from 'hlog';
@@ -78,6 +78,7 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
             this.segmentRecord.appliesToCa = this.segmentRecord.appliesToCa == "T";
             this.segmentRecord.appliesToApq = this.segmentRecord.appliesToApq == "T";
+            this.segmentRecord.appliesToFme = this.segmentRecord.appliesToFme == "T";
         } else {
             this.segmentRecord = null;
         }
@@ -92,6 +93,7 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
         this.segmentRecord.revisedBy = this.userData.loginId;
         this.segmentRecord.appliesToCa = false;
         this.segmentRecord.appliesToApq = false;
+        this.segmentRecord.appliesToFme = false;
         this.setAppliesToCheckBox();
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
@@ -131,6 +133,9 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
                 break;
             case "APQ":
                 this.segmentRecord.appliesToApq  = true;
+                break;
+            case "FME":
+                this.segmentRecord.appliesToFme  = true;
                 break;
         }
     }

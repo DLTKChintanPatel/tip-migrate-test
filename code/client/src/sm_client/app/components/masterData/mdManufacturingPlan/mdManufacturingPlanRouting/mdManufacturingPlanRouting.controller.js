@@ -1,4 +1,4 @@
-// LINT_TAG 2BF51A06C0BD993D86AF3AB3B81431AF04E01DCFB21BEC71FE672BCD99431BAE
+// LINT_TAG 7EF1689BC6F2662352654B5A506D1B8B05B1205D3FB30943543AE71530083D20
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -448,10 +448,13 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "allowEditing": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'reworkStep',
-            "caption":   lang.REWORK_STEP,
-            "dataType":  'boolean',
+            "alignment":          'center',
+            "dataField":          'reworkStep',
+            "caption":            lang.REWORK_STEP,
+            "dataType":           'boolean',
+            "calculateCellValue": function (data) {
+                return (data.reworkStep == 'T');
+            },
         },
         {
             "alignment":    'center',
