@@ -275,8 +275,8 @@ class SfeDashboardController extends ComponentController {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
-            } else if (data.dashboardAssignedToCountList) {
-                self.operatorGridData = data.dashboardAssignedToCountList;
+            } else if (data.sfeOperatorDataList) {
+                self.operatorGridData = data.sfeOperatorDataList;
             }
         });
     }
