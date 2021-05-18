@@ -301,7 +301,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             //sql.append(" , REQUEST_ID , PROGRAM_APPLICATION_ID, PROGRAM_ID, PROGRAM_UPDATE_DATE, TO_SERIAL_NUM, VENDOR_SERIAL_NUM, VENDOR_LOT_NUM, ITEM_ID, ORGANIZATION_ID ");
             sql.append(" )");
             sql.append(" VALUES( ");
-            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :lastUpdateLogin, transactionDate, fmSerialNumber, :lotNumber ");
+            sql.append(" :transactionInterfaceId, :lastUpdateDate, :lastUpdatedBy, :creationDate, :createdBy, :lastUpdateLogin, :transactionDate, :fmSerialNumber, :lotNumber ");
             sql.append(" ");
             sql.append(" )");
             sql.append(" ");

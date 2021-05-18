@@ -293,6 +293,7 @@ public class LicenseService {
                         || licenseInfo.hasTCMLicense()
                         || licenseInfo.hasTMLicense()
                         || licenseInfo.hasAPQLicense()
+                        || licenseInfo.hasRSKLicense()
                         || licenseInfo.hasViewOnlyLicense()
                         || licenseInfo.hasCustomerLicense()
                         || licenseInfo.hasSupplierLicense())) {

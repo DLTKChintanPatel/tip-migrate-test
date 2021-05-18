@@ -54,6 +54,7 @@ public class AcIdsBum extends DomainBase {
      private String tcmAccess;
      private String dmViewerOnly;
      private String apqAccess;
+     private String rskAccess;
 
     public AcIdsBum() {
         super();
@@ -343,5 +344,13 @@ public class AcIdsBum extends DomainBase {
 
     public void setApqAccess(String apqAccess) {
         this.apqAccess = apqAccess;
+    }
+
+    public String getRskAccess() {
+        return rskAccess;
+    }
+
+    public void setRskAccess(String rskAccess) {
+        this.rskAccess = rskAccess;
     }
 }

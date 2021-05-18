@@ -1,4 +1,4 @@
-// LINT_TAG D89A7389C79D4D387DB95CED76917ECAE287F64C70501AF652A33616D3AA78C8
+// LINT_TAG 6DD3C60A312C0BF45E6396E87113CE36C84443920F0E1659E42F5754F3FA158
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -8,13 +8,19 @@ import com.tiptech.tipqadatamodel.dto.ApqPwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmePwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
@@ -24,24 +30,40 @@ import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveShopFloorExecutionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
-import com.tiptech.tipqadatamodel.dto.SaveShopFloorExecutionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.*;
-import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
+import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
+import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.GtAllPwadminReqDTO;
+import com.tiptech.tipqaservices.dto.GtAllPwadminRespDTO;
+import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
+import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+import com.tiptech.tipqaservices.dto.SaveMotdDTO;
+import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
+import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
+import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -196,6 +218,12 @@ public class AccessController {
                     break;
                 case "APQ":
                     response = accessService.getAdvProductQualityModuleData(request);
+                    break;
+                case "FME":
+                    response = accessService.getFailureModeEffectsModuleData(request);
+                    break;
+                case "RSK":
+                    response = accessService.getRiskManagementModuleData(request);
                     break;
                 default:
                     break;
@@ -644,6 +672,20 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApqPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveOrUpdateFailureModeEffectsModule", method = RequestMethod.PUT)
+    public FmePwAdminResponseDTO saveOrUpdateFailureModeEffectsModule(@RequestBody FmePwAdminRequestDTO request) {
+        FmePwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateFailureModeEffectsModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FmePwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

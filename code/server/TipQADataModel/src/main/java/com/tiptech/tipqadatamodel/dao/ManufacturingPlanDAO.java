@@ -1,4 +1,4 @@
-// LINT_TAG 11077D8625F085E8EAB4721A560CCDC3E7220E3684AB1CE7970FDFDFA272D98E
+// LINT_TAG B4608BF35BC4A251E2434FC6AAFADA4CD402EE862C4170ACA6E3993488EF4B4F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1864,9 +1864,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
-        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
-        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND A.OPERATION_CODE = :operationCode");
+
+        if (planNumber > 0L && planRevision > 0L) {
+            sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+            sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        }
 
         if (!isNullorEmpty(partNumber)) {
             sql.append("        AND A.PART_NUMBER = :partNumber");
@@ -1899,8 +1902,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("operationCode", operationCode);
-        query.setParameter("planNumber", planNumber);
-        query.setParameter("planRevision", planRevision);
+
+        if (planNumber > 0L && planRevision > 0L) {
+            query.setParameter("planNumber", planNumber);
+            query.setParameter("planRevision", planRevision);
+        }
 
         if (!isNullorEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);

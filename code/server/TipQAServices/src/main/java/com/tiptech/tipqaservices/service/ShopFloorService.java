@@ -1,4 +1,4 @@
-// LINT_TAG C38A280D69565BAF09D033B1CEF770EE7453ECF47BAFE805694BED1B681D75BE
+// LINT_TAG 4E0281CA96B9BFD9DF2D9AE7E9C2332005D2056E90124D21B2FC0E88A0FB4FBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1233,7 +1233,7 @@ public class ShopFloorService {
         //looks for existing history to determine memo notes at started instance
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( req );
         List<SnSpecInstructions> instructions = new ArrayList<>();
-        if ( transHist.size() > 0 ) {
+        if ( transHist.size() > 0 && !req.isIgnoreTransHistRelation()) {
             // Work Order, Step Order and Step Order Sub is enough to get Specific Instructions. Hence removing the usage of work order's plan number and plan revision.
             instructions = shopFloorDAO.getSpecificInstructionsInstRel( transHist.get( 0 ), req.getBusinessUnit() , isNull(gWorkOrders) ? req.getPlanNumber() : null, isNull(gWorkOrders) ? req.getPlanRevision() : null);
         }
@@ -1357,6 +1357,7 @@ public class ShopFloorService {
 
             response.setInstructionData( inst );
         }
+        response.setInstructionsList(instructions); // For internal use only, we are clearing this data in controller as iframe does not need this yet
         
         response.setNonViewableAttachments(nonViewableAttachments);
         
@@ -3336,7 +3337,7 @@ public class ShopFloorService {
         }
         if(allOperationsComplete || request.isForceClose()){
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
-            if(businessUnitObj.getActivateOutboundMfg().equals("T")){
+            if(businessUnitObj.getActivateOutboundWoComp().equals("T")){
                 createOutBoudRecordsForShopFloorWO(request);
             }
             GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit() );
@@ -3489,27 +3490,46 @@ public class ShopFloorService {
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( specInstReqest );
         List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );
-        //Get all current active instructions
-        instructions = shopFloorDAO.getSpecificInstructionsByWo( specInstReqest, buList );
-        if(instructions.isEmpty()){
-            instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
-        }
-        
-        
-        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(request.getPlanNumber()) && !Long.valueOf(0L).equals(request.getPlanRevision())) {
-            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(request.getPlanNumber(), request.getPlanRevision(), buList);
-            instructions = instructions.stream()                
-                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
-                .collect(Collectors.toList());
-        }
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
-        if (!instructions.isEmpty()) {
-            List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
-            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
-            instructions = instructions.stream()                
-            .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent()) 
-            .collect(Collectors.toList());
-        }
+        WorkOrderOperationsResponseDTO currentStep = request.getCurrentWoOperationStep();
+        specInstReqest = new SFEInstructionDataRequestDTO();
+        specInstReqest.setOperationCode(currentStep.getOperationCode());
+        specInstReqest.setPartNumber(gWorkOrders.getPartNumber());
+        specInstReqest.setPartRevision(gWorkOrders.getPartRevision());
+        specInstReqest.setWorkOrder(currentStep.getWorkOrder());
+        specInstReqest.setStepOrder(currentStep.getStepOrder());
+        specInstReqest.setSubStepOrder(currentStep.getStepOrderSub());
+        specInstReqest.setRouteCode(gWorkOrders.getTemplateRouteCodeUsed());
+        specInstReqest.setRouteNumber(gWorkOrders.getTemplateRouteNumberUsed());
+        specInstReqest.setBusinessUnit(currentStep.getBusinessUnit());
+        specInstReqest.setPlanNumber(currentStep.getPlanNumber());
+        specInstReqest.setPlanRevision(currentStep.getPlanRevision());
+        specInstReqest.setIsFromSFEInstruction(true);
+        specInstReqest.setCheckChangeEventNumber(false);
+        specInstReqest.setIgnoreTransHistRelation(true);
+        specInstReqest.setChangeEventNumber(gWorkOrders.getChangeEventNum());
+        specInstReqest.setOpcodeRevision(currentStep.getOpcodeRevision());
+        specInstReqest.setGOperationHistPk(currentStep.getGOperationHistPk());
+        //Get all current active instructions
+        instructions = getInstructionData(specInstReqest).getInstructionsList(); // using the same endpoint of SFE instruction screen
+//        instructions = shopFloorDAO.getSpecificInstructionsByWo( specInstReqest, buList );
+//        if(instructions.isEmpty()){
+//            instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
+//        }
+
+//        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(request.getPlanNumber()) && !Long.valueOf(0L).equals(request.getPlanRevision())) {
+//            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(request.getPlanNumber(), request.getPlanRevision(), buList);
+//            instructions = instructions.stream()
+//                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
+//                .collect(Collectors.toList());
+//        }
+//        if (!instructions.isEmpty()) {
+//            List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
+//            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
+//            instructions = instructions.stream()
+//            .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent())
+//            .collect(Collectors.toList());
+//        }
         //Save SnTransHist to Specific Instruction relation
         for(int i =0; i<instructions.size(); i++){
             for(int j =0; j<transHist.size(); j++){
@@ -4152,6 +4172,7 @@ public class ShopFloorService {
        WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
         SFEInstructionDataRequestDTO instructionReq = new SFEInstructionDataRequestDTO();
         BeanUtils.copyProperties(req, instructionReq);
+        instructionReq.setSubStepOrder(req.getStepOrderSub());
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
        if(instructionList.isEmpty() || req.isManageByRoute()){
@@ -6164,6 +6185,8 @@ public class ShopFloorService {
                     handleTimeLapseEventTypeForDataSegmentExport(segmentRecord, stepSn);
                 } else if("spcDataEntry".equals(segmentRecord.getElementType())) {
                     handleSpcDataEntryTypeForDataSegmentExport(segmentRecord);
+                } else if ("textarea".equals(segmentRecord.getElementType()) || "attachmentbarWithTextarea".equals(segmentRecord.getElementType())) {
+                    handleTextAreaTypeForDataSegmentExport(segmentRecord);
                 }
             }
         }
@@ -6297,6 +6320,16 @@ public class ShopFloorService {
 
 
         return resultList;
+    }
+
+    private void handleTextAreaTypeForDataSegmentExport(DataSegmentExportDTO segmentRecord) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setMtsn(segmentRecord.getTextMtsn());
+        memoReq.setModuleType("SN");
+        memoReq.setrStatus("A");
+        memoReq.setBusinessUnit(segmentRecord.getBusinessUnit());
+        MemoResponseDTO memoRes = memoService.getMemoText(memoReq, segmentRecord.getBusinessUnit());
+        segmentRecord.setTextVal(memoRes.getMemoHtml());
     }
 }
 

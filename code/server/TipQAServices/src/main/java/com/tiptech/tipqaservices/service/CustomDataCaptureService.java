@@ -1,4 +1,4 @@
-// LINT_TAG 2A2F06AD66E1B1E8AB9E357567DB5CAF05C03AE879E3A62A480D3A27DEB7BDC6
+// LINT_TAG 394604E3399FDC1B2D275673515196377F4AB8C755DA0F845662D37D768B0F97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
+import com.tiptech.tipqadatamodel.domain.FmeCustomData;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
@@ -98,36 +99,38 @@ import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
-import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
-import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
-import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteReactivateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteReactivateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetByPkDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
 import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
@@ -355,6 +358,12 @@ public class CustomDataCaptureService {
                 break;
             case "APQ":
                 table = "APQ_CUSTOM_DATA";
+                break;
+            case "FME":
+                table = "FME_CUSTOM_DATA";
+                break;
+            case "RSK":
+                table = "RSK_CUSTOM_DATA";
                 break;
             default:
                 table = "SN_CUSTOM_DATA";
@@ -585,6 +594,11 @@ public class CustomDataCaptureService {
 
         if("T".equals(elem.getAppliesToAPQ()) && "APQ".equals(module)) {
             qType = "APQ";
+            getTypeField(session, qType, field, opGroup);
+        }
+
+        if("T".equals(elem.getAppliesToFME()) && "FME".equals(module)) {
+            qType = "FME";
             getTypeField(session, qType, field, opGroup);
         }
 
@@ -931,6 +945,7 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null,
+                    null,
                     false,
                     null,
                     null);
@@ -987,7 +1002,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(), customElementCreateReq.getDataCaptureLevel(), false, null);
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getDataCaptureLevel(), false, null);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1427,6 +1442,7 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToGT(request.getAppliesToGT());
         uiElement.setAppliesToSR(request.getAppliesToSR());
         uiElement.setAppliesToAPQ(request.getAppliesToAPQ() != null ? request.getAppliesToAPQ() : "F");
+        uiElement.setAppliesToFME(request.getAppliesToFME() != null ? request.getAppliesToFME() : "F");
         uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
         uiElement.setMachineCapable(request.getMachineCapable());
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
@@ -2256,7 +2272,7 @@ public class CustomDataCaptureService {
                 session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getAppliesToSR(), request.getAppliesToAPQ(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
+                request.getAppliesToSR(), request.getAppliesToAPQ(), request.getAppliesToFME(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
@@ -2742,6 +2758,17 @@ public class CustomDataCaptureService {
         return response;
     }
 
+    public FmeCustomDataGetResponseDTO getFmeCustomElementsData(FmeCustomDataGetRequestDTO request) throws SQLException{
+        FmeCustomDataGetResponseDTO response = new FmeCustomDataGetResponseDTO();
+        if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
+            List<Long> elementIdList = request.getElementIdList();
+            List<FmeCustomData> savedData = customElementDao.getFmeCustomElementsData(request.getFmesn(),
+                    request.getScreenName(), elementIdList, request.getBusinessUnit());
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
+
     public CustomElementSaveResponseDTO saveApqCustomData(ApqCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
@@ -2779,6 +2806,50 @@ public class CustomDataCaptureService {
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
                 long mtsn = memoService.saveMemo("APQ", businessUnit, elementData.getMemoText(), 0L);
+                customData.setTextMtsn(mtsn);
+            }
+            customData.setTextValue(elementData.getTextValue());
+            customData.setNumberValue(elementData.getNumberValue());
+            customData.setDateValue(elementData.getDateValue());
+            customData.setAttachmentGrp(elementData.getAttachmentGrp());
+            customData.setStartTime(elementData.getStartTime());
+            customData.setEndTime(elementData.getEndTime());
+            customData.setElapsedTime(elementData.getElapsedTime());
+            //End-----------actual data attributes
+
+            customData.setWhoModified(whoModified);
+            customData.setDateModified(dateUtils.getCurrentDBDate());
+            success = customElementDao.saveOrUpdateCustomData(customData);
+        }
+        return success;
+    }
+
+    public boolean saveFmeCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long fmesn,
+                                            String screenName, String businessUnit) throws Exception {
+        boolean success = true;
+        for(CustomElementDataDTO elementData : elementDataList) {
+            FmeCustomData customDataOld = customElementDao.getAlreadyFmeSavedDataForElement(elementData.getElementId(), fmesn,
+                    screenName, businessUnit);
+            FmeCustomData customData = new FmeCustomData();
+            if(customDataOld != null) {
+                if(!isCustomDataModified(customDataOld, elementData)) {
+                    //skip the iteration without saving data if data is not being modified
+                    continue;
+                }
+                BeanUtils.copyProperties(customDataOld, customData);
+                customData.setFmeCustomDataPk(0);
+                customData.setRevision(customData.getRevision() + 1);
+            } else {
+                customData.setRevision(1);
+                customData.setElementId(elementData.getElementId());
+                customData.setGUiElementsFk(elementData.getGUiElementsFk());
+                customData.setScreenName(screenName);
+                customData.setBusinessUnit(businessUnit);
+                customData.setFmesn(fmesn);
+            }
+            //Starts--------actual data attributes
+            if(elementData.isIsMemoTextChanged()) {
+                long mtsn = memoService.saveMemo("FME", businessUnit, elementData.getMemoText(), 0L);
                 customData.setTextMtsn(mtsn);
             }
             customData.setTextValue(elementData.getTextValue());

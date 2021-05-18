@@ -1,4 +1,4 @@
-// LINT_TAG 469F0BBFE6666418022537A2C17673689F6FA5319032138D85CB7849C254E1DB
+// LINT_TAG 3D938F8EBA118206EECC40B65D3BEA4B568781841F59DD459ECE6367B283E906
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -26,6 +26,8 @@ import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
+import com.tiptech.tipqadatamodel.domain.FmeRecordHist;
+import com.tiptech.tipqadatamodel.domain.FmeTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
@@ -247,6 +249,10 @@ public class AuditTrailService {
 
         if ("APQ".equals(moduleName)) {
             return getApqAuditTrailRecords(moduleParam, businessUnit);
+        }
+
+        if ("FME".equals(moduleName)) {
+            return getFmeAuditTrailRecords(moduleParam, businessUnit);
         }
 
         Map<Class,String> auditTrailTables = auditTrailTableByModule.get(moduleName);
@@ -472,6 +478,148 @@ public class AuditTrailService {
             case "TASK_PLANNING":
                 memoAttachDTO.add(new AuditTrailMemoAttachDTO("TASK_PLAN_COMMENTS", "taskPlanMtsn", "attachGrpTaskPlan"));
                 memoAttachDTO.add(new AuditTrailMemoAttachDTO("RESULTS", "resultMtsn", "attachGrpResult"));
+                break;
+            default:
+                break;
+        }
+        return memoAttachDTO;
+    }
+
+    public AuditTrailResponseDTO getFmeAuditTrailRecords(String fmesn, String businessUnit) throws Exception {
+        AuditTrailResponseDTO response = new AuditTrailResponseDTO();
+        String[] tableNames = {"FAILURE_MODE_EFFECTS", "PROCESSING", "TASK_PLANNING", "CLOSURE"};
+        List<AuditTrailRecordDTO> records = new ArrayList<>();
+        Map<String, List<AuditTrailColumnDTO>> fmeAuditTrailColumns = getFmeAuditTrailColumns();
+        List<Object> fmeRecordHist = null;
+        for (String tableName : tableNames) {
+            AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
+            auditTrailRecord.setTableName(tableName);
+            auditTrailRecord.setColumnNames(fmeAuditTrailColumns.get(tableName));
+            if(tableName == "TASK_PLANNING") {
+                auditTrailRecord.setRowData(getFmeAuditTrailRowData(tableName, fmesn, businessUnit));
+            } else {
+                if(fmeRecordHist == null) {
+                    fmeRecordHist = getFmeAuditTrailRowData(tableName, fmesn, businessUnit);
+}
+                auditTrailRecord.setRowData(fmeRecordHist);
+            }
+
+            auditTrailRecord.setMemoAttachments(getFmeAuditTrailMemoAttachment(tableName));
+            records.add(auditTrailRecord);
+        }
+        response.setAuditTrailRecords(records);
+        return response;
+    }
+
+    private Map<String, List<AuditTrailColumnDTO>> getFmeAuditTrailColumns() {
+        Map<String, List<AuditTrailColumnDTO>> columnResponse = new HashMap<>();
+        List<Field> allFields;
+        List<String> processingColumns = Arrays.asList(
+                "fmesn",
+                "dueDate",
+                "fmeExtension",
+                "scheduleStatus",
+                "category",
+                "owner",
+                "processingMtsn",
+                "processingAttachGrp",
+                "isProcessingTextRevised",
+                "isProcessingAttachRevised",
+                "taskPlanComplete",
+                "whoModified",
+                "dateModified"
+        );
+        List<String> closureColumns = Arrays.asList(
+                "fmesn",
+                "fmeDocumentCompleted",
+                "closureMtsn",
+                "closureAttachmentGrp",
+                "isClosureTextRevised",
+                "isClosureAttachmentRevised",
+                "whoModified",
+                "dateModified"
+        );
+        List<String> commonColumns = Arrays.asList(
+                "fmesn",
+                "whoModified",
+                "dateModified"
+        );
+
+        allFields = getAllFields(new ArrayList(), FmeRecordHist.class);
+        List<AuditTrailColumnDTO> columnDtos = allFields.stream().
+                filter(item -> (((!processingColumns.contains(item.getName()) && !closureColumns.contains(item.getName()))
+                        || commonColumns.contains(item.getName())) && !item.getName().toUpperCase().endsWith("PK"))).
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column.getName());
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("FAILURE_MODE_EFFECTS", columnDtos);
+
+        columnDtos = processingColumns.stream().
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column);
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("PROCESSING", columnDtos);
+
+        columnDtos = closureColumns.stream().
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column);
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("CLOSURE", columnDtos);
+
+        allFields = getAllFields(new ArrayList(), FmeTaskPlanHist.class);
+        columnDtos = allFields.stream().
+                filter(item -> (!item.getName().toUpperCase().endsWith("PK"))).
+                map(column -> {
+                    AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
+                    auditTrailColumn.setDataField(column.getName());
+                    return auditTrailColumn;
+                }).
+                collect(Collectors.toList());
+        columnResponse.put("TASK_PLANNING", columnDtos);
+
+        return columnResponse;
+    }
+
+    private List<Object> getFmeAuditTrailRowData(String tableName, String fmesn, String businessUnit) throws Exception {
+        List<Object> rowData = null;
+        Map<String, Object> criteria = new HashMap<>();
+        criteria.put("fmesn", Long.parseLong(fmesn));
+        switch (tableName) {
+            case "FAILURE_MODE_EFFECTS":
+            case "PROCESSING":
+            case "CLOSURE":
+                rowData = auditTrailDao.getAuditTrail((Class)FmeRecordHist.class, criteria, businessUnit);
+                break;
+            case "TASK_PLANNING":
+                rowData = auditTrailDao.getAuditTrail((Class)FmeTaskPlanHist.class, criteria, businessUnit);
+                break;
+            default:
+                break;
+        }
+        return rowData;
+    }
+
+    private List<AuditTrailMemoAttachDTO> getFmeAuditTrailMemoAttachment(String tableName) {
+        List<AuditTrailMemoAttachDTO> memoAttachDTO = new ArrayList<>();
+        switch (tableName) {
+            case "FAILURE_MODE_EFFECTS":
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("APPROVALS_COMMENTS", "approvalMtsn", "attachGrpAppr"));
+                break;
+            case "PROCESSING":
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("PROCESSING_COMMENTS", "processingMtsn", "processingAttachGrp"));
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("RISK_ASSESSMENT_COMMENTS", "riskMtsn", "riskAttachmentGrp"));
+                break;
+            case "CLOSURE":
+                memoAttachDTO.add(new AuditTrailMemoAttachDTO("CLOSURE_COMMENTS", "closureMtsn", "closureAttachmentGrp"));
                 break;
             default:
                 break;

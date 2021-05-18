@@ -1,9 +1,10 @@
-// LINT_TAG 7414F50FEFE1E8F2249E4C3B48538476170DDC5B2C14330322A8010C723D1D1E
+// LINT_TAG 24077574F804D1DE73EE20B3EC2761854A1EC1482CD67FDCD20AF0614F4336D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -15,7 +16,6 @@ import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
@@ -31,7 +31,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -52,11 +51,8 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
-import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -67,16 +63,10 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
@@ -90,7 +80,6 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListRec;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -102,6 +91,7 @@ import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponse
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
@@ -110,7 +100,6 @@ import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.SnLowerLevelByPnDTO;
 import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.TCMInventoryStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.TcApprovePassFailResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
@@ -190,7 +179,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.servlet.ServletContext;
 import java.io.File;
@@ -361,7 +349,7 @@ public class TraceableConfigurationListService {
     private ShopFloorService shopFloorService;
 
     @Autowired
-    private ShopFloorDAO shopFloorDAO;
+    private GLotTransactionsDAO gLotTransactionDao;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1120,10 +1108,16 @@ public class TraceableConfigurationListService {
                             newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                         }
                         long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
-                        long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
+                        if (lowerConfigurationDTO.getComponentId() == 0) {
+                            long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
+                            newSnLowerLevel.setComponentId(componentId);
+                            newSnLowerLevel.setComponentRev(1);
+                        } else {
+                            newSnLowerLevel.setComponentId(lowerConfigurationDTO.getComponentId());
+                            newSnLowerLevel.setComponentRev(lowerConfigurationDTO.getComponentRev());
+                        }
                         newSnLowerLevel.setLlsn(llsn);
                         newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
-                        newSnLowerLevel.setComponentId(componentId);
                         newSnLowerLevel.setLlUlsn(requestDTO.getUlsn());
                         newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row. 
                         traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
@@ -1290,7 +1284,8 @@ public class TraceableConfigurationListService {
                     newSnLowerLevel.setLlsn(llsn);
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());
                     newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
-                    if(newSnLowerLevel.getComponentId() == 0 || !requestDTO.isFromTransactMaterial()) {
+//                    if(newSnLowerLevel.getComponentId() == 0 || !requestDTO.isFromTransactMaterial()) {
+                    if(newSnLowerLevel.getComponentId() == 0) {
                         long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
                         newSnLowerLevel.setComponentRev(1);
                         newSnLowerLevel.setComponentId(componentId);
@@ -4129,14 +4124,15 @@ public class TraceableConfigurationListService {
         String folderName = partNumber != null ? partNumber: "";
         String traceability = "";
         if("T".equals(treeItem.getTraceBySerialNumber())) {
-            traceability = serialNumber != null ? serialNumber : "";
-        } else if("T".equals(treeItem.getTraceByInventoryItemNumber())) {
-            traceability = inventoryNumber != null ? inventoryNumber : "";
-        } else if("T".equals(treeItem.getTraceByLotCode())) {
-            traceability = lotCode != null ? lotCode : "";
+            traceability += serialNumber != null ? ("-" + serialNumber) : "";
         }
-        if(!isNullorEmpty(folderName) && !isNullorEmpty(traceability)) {
-            folderName += "-";
+        if("T".equals(treeItem.getTraceByInventoryItemNumber())) {
+            traceability += inventoryNumber != null ? ("-" + inventoryNumber) : "";
+        }
+        if("F".equals(treeItem.getTraceBySerialNumber())
+                && "F".equals(treeItem.getTraceByInventoryItemNumber())
+                &&"T".equals(treeItem.getTraceByLotCode())) {
+            traceability += lotCode != null ? ("-" + lotCode) : "";
         }
         return reportService.removeSpecialCharacters(folderName + traceability);
     }
@@ -4492,207 +4488,220 @@ public class TraceableConfigurationListService {
 
     public BaseDTO transactOrReturnMaterial(TransactOrReturnMaterialRequestDTO requestDTO) throws Throwable {
         BaseDTO response = new BaseDTO();
-        BaseDTO woPickList = new BaseDTO();
-        BaseDTO transTypeList = new BaseDTO();
-        BusinessUnitDTO transactMaterial = new BusinessUnitDTO();
-        BaseRequestDTO request = new BaseRequestDTO();
-        request.setBusinessUnit(this.userInfo.getBusinessUnit());
-        BigDecimal issuedQty = new BigDecimal(0);
-        Date CurrentDate = dateUtils.getCurrentDBDate();
-        String transType = null;
-        issuedQty = requestDTO.getLowerLevelIssuedQuantity();
-        Boolean isTransTypeExist = false;
+        Date now = dateUtils.getCurrentDBDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
-        TcFilterRequestDTO req = new TcFilterRequestDTO();
-        TcFilterResponseDTO lowerRecord = new TcFilterResponseDTO();
-        TcListRequestDTO reqlist = new TcListRequestDTO();
-        TcConfigListResponseDTO tcList = new TcConfigListResponseDTO();
-        List<TcFilterItemResponseDTO> itemList = new ArrayList<>();
-        UpdateGWorkOrdersPickListRequestDTO reqWoPick = new UpdateGWorkOrdersPickListRequestDTO();
-        ValidateInventoryForSingleUseItemNumberRequestDTO validateInventoryItemNumber = new ValidateInventoryForSingleUseItemNumberRequestDTO();
-        TCMInventoryFindFormQueryRequestDTO inventoryListReq = new TCMInventoryFindFormQueryRequestDTO();
-        TCMInventoryListDTO inventoryListRes = new TCMInventoryListDTO();
-        TCMInventoryFindFormQueryRequestDTO tcmInvFindFormReq = new TCMInventoryFindFormQueryRequestDTO();
-        SFELowerLevelTransactMaterialGridDataRequestDTO sfeTransactMaterialReq = new SFELowerLevelTransactMaterialGridDataRequestDTO();
-        SFELowerLevelTransactMaterialGridDataResponseDTO sfeTransactMaterialRes = new SFELowerLevelTransactMaterialGridDataResponseDTO();
-        TraceableConfigurationUpdateLowerLevelRequestDTO updateLowerLevelReq = new TraceableConfigurationUpdateLowerLevelRequestDTO();
         UpdateLotTransactionRecordRequestDTO updateLotReq = new UpdateLotTransactionRecordRequestDTO();
-        UpdateGWorkOrdersPickListRequestDTO updateWOPickReq = new UpdateGWorkOrdersPickListRequestDTO();
-        OutboundRecordCreationNonTcmReqDTO outboundReq = new OutboundRecordCreationNonTcmReqDTO();
-        Boolean transactThroughInventoryItemNumber = false;
-        Boolean transactThroughSerialNumber = false;
-        Boolean transactThroughLotCode = false;
-        Boolean diffInvPartNum = true;
 
-        try {
             if (requestDTO.getBusinessUnit() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_BUSINESS_UNIT");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Business Unit is required.");
                 return response;
             }
             if (requestDTO.getTransactionType() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_TRANSACTION_TYPE");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Transaction type is required.");
                 return response;
             }
             if (requestDTO.getLowerLevelPartNumber() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_LOWER_LEVEL_PART_NUMBER");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Lower level Part Number is required.");
                 return response;
             }
             if (requestDTO.getUpperLevelPartNumber() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_UPPER_LEVEL_PART_NUMBER");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Upper level Part Number is required.");
                 return response;
             }
             if (requestDTO.getUpperLevelWorkOrder() == null) {
-                response.setMessage("PLEASE_ENTER_A_VALID_UPPER_LEVEL_WORK_ORDER");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Upper level Work Order is required.");
                 return response;
             }
             if (requestDTO.getLowerLevelIssuedQuantity() == null) {
-                response.setMessage("PLEASE_ENTER_A_TRANSACTION_QUANTITY");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Issued Quantity is required.");
                 return response;
             } else if (requestDTO.getLowerLevelIssuedQuantity() != null) {
                 //Set Issued Quantity Decimal places to 4
-                requestDTO.setLowerLevelIssuedQuantity(tCMAllocationStatusDAO.getToFixedOrIntegerValue(issuedQty));
+                requestDTO.setLowerLevelIssuedQuantity(tCMAllocationStatusDAO.getToFixedOrIntegerValue(requestDTO.getLowerLevelIssuedQuantity()));
             }
             //Checking for allocation status in the db
-            List<TCMAllocationStatus> tcmAllocationStatusList = tCMAllocationStatusDAO.getAllocRecords(businessUnitList, requestDTO.getrStatus());
-            if (tcmAllocationStatusList.isEmpty()) {
+            TCMAllocationStatus allocationStatusObj = tCMAllocationStatusDAO.getAllocationStatus(requestDTO.getTransactionType(), businessUnitList);
+            if (allocationStatusObj == null) {
                 //Allocation status is a required. Its a fail-safe check to prevent database level exception
-                response.setMessage("ALLOCATION_STATUS_NOT_FOUND");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Enter valid Allocation Status.");
+                return response;
+            } else if("N".equals(allocationStatusObj.getTransactionType())) {
+                response.setMessage("Negative transaction is not supported.");
+                return response;
+            }
+
+            List<String> buList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+            TcmInventory tcmInventory = tcmInventoryDAO.getTCMInventoryRecord(buList,requestDTO.getLowerLevelPartNumber(), requestDTO.getLowerLevelInventoryItemNumber(), "A");
+
+            if (tcmInventory == null) {
+                response.setMessage("Entered Inventory Number is invalid.");
+                return response;
+            }
+
+            GLotTransactions gLotTransaction = gLotTransactionDao.getGLotTransaction(tcmInventory.getLotCode(), requestDTO.getTaskId(), requestDTO.getProjectId(),
+                    requestDTO.getWarehouse(), requestDTO.getLowerLevelPartNumber(), requestDTO.getRow(), requestDTO.getRack(), requestDTO.getBin(), requestDTO.getSubinventory(), requestDTO.getLocatorId(), requestDTO.getLocator(), requestDTO.getPlanningGroup(), requestDTO.getBusinessUnit());
+            BigDecimal newTranTransactionQty = null;
+            if(gLotTransaction == null) {
+                response.setMessage("G_LOT_TRANSACTION record not found");
                 return response;
             } else {
-                for (TCMAllocationStatus tcmAllocationStatus : tcmAllocationStatusList) {
-                    if (requestDTO.getTransactionType().equals(tcmAllocationStatus.getAllocStatus())) {
-                        isTransTypeExist = true;
-                        transType = requestDTO.getTransactionType();
-                    }
+                newTranTransactionQty = gLotTransaction.getTransactionQuantity().subtract(requestDTO.getLowerLevelIssuedQuantity());
+                if(newTranTransactionQty.compareTo(BigDecimal.ZERO) < 0) {
+                    response.setMessage("Available quantity is less than quantity to allocate.");
+                    return response;
                 }
             }
-            if (tcmAllocationStatusList.isEmpty() || isTransTypeExist == false) {
-                response.setMessage("ALLOCATION_STATUS_NOT_FOUND");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return response;
-            }
-
-
-            //Assigning Request Params
-            reqlist.setBusinessUnit(requestDTO.getBusinessUnit());
-            reqlist.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
-
-            //Getting Upper Level Records
-            tcList = traceableConfigurationListService.getTcList(reqlist);
 
             //Making a call to Update Lower Level Record
-            if (!transType.equals("N") && requestDTO.getLowerLevelIssuedQuantity() != null) {
-                req.setBusinessUnit(requestDTO.getBusinessUnit());
-                req.setUlLotCode(requestDTO.getUpperLevelLotCode());
-                req.setUlSerialNumber(requestDTO.getLowerLevelSerialNumber());
-                req.setUlHeatCode(null);
-                req.setUlDateCode(null);
-                req.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
-                req.setUlReceiverNumber(null);
-                req.setUlTraceCode(null);
-                req.setUlPartNumber(requestDTO.getUpperLevelPartNumber());
-                req.setBusinessUnit(requestDTO.getBusinessUnit());
-                inventoryListReq.setInventoryItemNumber(requestDTO.getLowerLevelInventoryItemNumber());
-                tcmInvFindFormReq.setInventoryItemNumber(requestDTO.getLowerLevelInventoryItemNumber());
-                sfeTransactMaterialReq.setBusinessUnit(requestDTO.getBusinessUnit());
-                sfeTransactMaterialReq.setPartNumber(requestDTO.getLowerLevelPartNumber());
-                sfeTransactMaterialReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
-                GLotTransactions transRec = new GLotTransactions();
-
+            if (requestDTO.getLowerLevelIssuedQuantity() != null) {
+                //Get Upper Level
+                SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevelForApi(requestDTO.getUpperLevelWorkOrder(), requestDTO.getUpperLevelPartNumber(), requestDTO.getUpperLevelSerialNumber(), requestDTO.getUpperLevelInventoryItemNumber(), requestDTO.getUpperLevelLotCode(), requestDTO.getBusinessUnit());
+                if(snUpperLevel == null) {
+                    response.setMessage("Traceable Configuration upper level record not found.");
+                    return response;
+                }
                 //Getting Lower Level Records
-                lowerRecord = traceableConfigurationListService.filterTraceableConfiguration(req);
+                List<LowerLevelResponseDTO> lowerLevelConfigurations = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnitList, null);
+                if(lowerLevelConfigurations.isEmpty()) {
+                    response.setMessage("Traceable Configuration lower level record not found to update.");
+                    return response;
+                }
 
-                //Get Transaction Type List
-                transTypeList = shopFloorService.getTransactionTypeList(request);
+                if ("F".equals(tcmInventory.getContainerOpened())) {
+                    //If container is not opened, then open and set ShelfLifeWipExpirationDate
+                    tcmInventory.setContainerOpened("T");
+                    tcmInventory.setDateContainerOpened(now);
+                    if (tcmInventory.getShelfLifeDaysWip() != null) {
+                        Date newShelfLifeWipExpirationDate = dateUtils.addDay(tcmInventory.getDateContainerOpened(), tcmInventory.getShelfLifeDaysWip().intValue());
+                        tcmInventory.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
+                    }
+                }
 
-                //if isTracebyInventoryItemNumber = True then code block
-                if(requestDTO.getTraceByInventoryItemNumber().equals("T")) {
-                   transactThroughInventoryItemNumber = true;
-                   inventoryListReq.setInventoryItemNumber(requestDTO.getLowerLevelInventoryItemNumber());
-                   inventoryListRes = tcmInventoryMasterService.getTcmInventoryList(inventoryListReq);
-                    if(inventoryListRes == null) {
-                        response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                        return response;
+                boolean lowerLevelRecordFound = false;
+                LowerLevelResponseDTO lowerLevelRecordToUpdate = null;
+                for(LowerLevelResponseDTO tcLowerLevel: lowerLevelConfigurations) {
+                    if(tcLowerLevel.getLlPartNumber().equals(requestDTO.getLowerLevelPartNumber()) &&
+                            (isNullorEmpty(tcLowerLevel.getLlSerialNumber()) || tcLowerLevel.getLlSerialNumber().equals(requestDTO.getLowerLevelSerialNumber())) &&
+                            (tcLowerLevel.getStepOrder() == null || tcLowerLevel.getStepOrder().equals(requestDTO.getLowerLevelStepOrder())) &&
+                            (tcLowerLevel.getLlRefDesignator() == null || tcLowerLevel.getLlRefDesignator().equals(requestDTO.getLowerLevelRefDesignator()))) {
+                        tcLowerLevel.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                        tcLowerLevel.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
+                        tcLowerLevel.setContainer(tcmInventory.getContainer());
+                        tcLowerLevel.setShelfLifeExpiration(tcmInventory.getShelfLifeExpirationDate());
+                        tcLowerLevel.setShelfLifeWipExpiration(tcmInventory.getShelfLifeWipExpirationDate());
+                        tcLowerLevel.setLotCode(tcmInventory.getLotCode());
+                        lowerLevelRecordFound = true;
+                        lowerLevelRecordToUpdate = tcLowerLevel;
+                        break;
+                    }
+                }
+                if(!lowerLevelRecordFound) {
+                    response.setMessage("No matching lower level record found based on the inputs.");
+                    return response;
+                }
+
+                GWorkOrders workOrder = workOrderDAO.getGWorkOrder(requestDTO.getUpperLevelWorkOrder(), requestDTO.getBusinessUnit());
+                if(workOrder == null) {
+                    response.setMessage("Entered Work Order is invalid.");
+                    return response;
+                }
+
+                //----------------TCM Inventory update starts---------------//
+                tcmInventory.setDateRevised(now);
+                tcmInventory.setReceivedBy(requestDTO.getTransactedBy());
+                //tcmInventoryDAO.saveOrUpdateInventory(tcmInventory, false);
+                TCMInventorySaveOrUpdateRequestDTO inventorySaveOrUpdateRequestDTO = new TCMInventorySaveOrUpdateRequestDTO();
+                inventorySaveOrUpdateRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+                inventorySaveOrUpdateRequestDTO.setInventory(tcmInventory);
+                inventorySaveOrUpdateRequestDTO.setIsNew(false);
+                inventorySaveOrUpdateRequestDTO.setManufactureDateValidationIgnored(true);
+                TCMInventorySaveOrUpdateResponseDTO inventorySaveResponse = tcmInventoryMasterService.saveOrUpdateInventory(inventorySaveOrUpdateRequestDTO);
+                if(!isNullorEmpty(inventorySaveResponse.getMessage())) {
+                    response.setMessage(inventorySaveResponse.getMessage());
+                    return response;
+                }
+                //----------------TCM Inventory update starts---------------//
+
+                //Save in IM_MATERIAL_ALLOCATION
+//                    ImMaterialAllocation materialAllocation = new ImMaterialAllocation();
+//                    materialAllocation.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+//                    materialAllocation.setInventoryItemNumber(requestDTO.getLowerLevelInventoryItemNumber());
+//                    materialAllocation.setAllocationStatus(allocationStatusObj.getAllocStatus()); //TODO;
+//                    materialAllocation.setWhoModified(requestDTO.getTransactedBy());
+//                    materialAllocation.setDateModified(now);
+//                    materialAllocation.setBusinessUnit(requestDTO.getBusinessUnit());
+//                    tcmInventoryDAO.saveOrUpdate(materialAllocation);
+
+                //----------------TC Lower Level update starts---------------//
+                TraceableConfigurationUpdateLowerLevelRequestDTO tcSaveRequestDTO = new TraceableConfigurationUpdateLowerLevelRequestDTO();
+                tcSaveRequestDTO.setAllocationStatus(allocationStatusObj.getAllocStatus());
+                tcSaveRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+                tcSaveRequestDTO.setFromTransactMaterial(true);
+                tcSaveRequestDTO.setLoginId(requestDTO.getTransactedBy());
+                tcSaveRequestDTO.setUlRev(snUpperLevel.getUlRev());
+                tcSaveRequestDTO.setUlsn(snUpperLevel.getUlsn());
+
+                List<LowerConfigurationDTO> lowerConfigurationDTOList = new ArrayList(lowerLevelConfigurations.size());
+                for(LowerLevelResponseDTO lowerLevelResponseDTO : lowerLevelConfigurations) {
+                    LowerConfigurationDTO lowerConfigurationDTO = new LowerConfigurationDTO();
+                    BeanUtils.copyProperties(lowerConfigurationDTO, lowerLevelResponseDTO);
+                    lowerConfigurationDTOList.add(lowerConfigurationDTO);
+                }
+                tcSaveRequestDTO.setLowerConfigurationList(lowerConfigurationDTOList);
+
+                TraceableConfigurationUpdateLowerLevelResponseDTO rcSaveResponse = traceableConfigurationListService.updateLowerLevel(tcSaveRequestDTO);
+                if(!isNullorEmpty(rcSaveResponse.getMessage())) {
+                    response.setMessage(rcSaveResponse.getMessage());
+                    return response;
+                }
+                //----------------TC Lower Level update ends---------------//
+
+                //----------------G_LOT_TRANSACTIONS update starts---------------//
+                updateLotReq.setBusinessUnit(requestDTO.getBusinessUnit());
+                updateLotReq.setLowerLevelPartNumber(requestDTO.getLowerLevelPartNumber());
+                updateLotReq.setSendEmailNotification(true);
+                if(lowerLevelRecordFound && lowerLevelRecordToUpdate != null) {
+                    if(!isNullorEmpty(lowerLevelRecordToUpdate.getLlSerialNumber()) && "I".equals(lowerLevelRecordToUpdate.getLlQtyType())) {
+                        updateLotReq.setTotalRequiredQuantity(workOrder.getOrderQty().multiply(lowerLevelRecordToUpdate.getLlQuantity()).longValue());
+                    } else if("I".equals(lowerLevelRecordToUpdate.getLlQtyType())) {
+                        updateLotReq.setTotalRequiredQuantity(workOrder.getOrderQty().longValue());
                     } else {
-                        List<TCMInventoryListFindFormRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryFindFormList(businessUnitList, tcmInvFindFormReq);
-                        for(TCMInventoryListFindFormRecordDTO tcmList : tList) {
-                            if(tcmList.getPartNumber().equals(requestDTO.getLowerLevelPartNumber())) {
-                                diffInvPartNum = false;
-                            }
-                        }
-                        if(diffInvPartNum) {
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                            response.setMessage("The Part Number on the Inventory Item Number record does not match the currently selected Part Number. Please review");
-                            return response;
-                        }
-                    }
-                } else if ((transactMaterial.getMaterialTransaction().equals("T")) && (requestDTO.getTraceBySerialNumber().equals("T"))) {
-                    if(requestDTO.getTraceBySerialNumber().equals(null)) {
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                        response.setMessage("Please Enter A Serial Number");
-                        return response;
-                    }
-                } else if (requestDTO.getTraceByLotCode().equals("T")) {
-                    transactThroughLotCode = true;
-                    if(requestDTO.getLowerLevelLotCode().equals(null)) {
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                        response.setMessage("Please Enter A Lot Code");
-                        return response;
+                        updateLotReq.setTotalRequiredQuantity(lowerLevelRecordToUpdate.getLlQuantity().longValue());
                     }
                 }
-                    if(isNull(requestDTO.getLowerLevelIssuedQuantity())) {
-                        requestDTO.setLowerLevelIssuedQuantity(BigDecimal.ONE);
-                    }
+                gLotTransaction.setTransactionQuantity(newTranTransactionQty);
+                updateLotReq.setTransactionRecord(gLotTransaction);
+                updateLotReq.setUpperLevelWorkOrderPartNumber(requestDTO.getUpperLevelPartNumber());
+                updateLotReq.setTotalRequiredQuantity(requestDTO.getLowerLevelQuantity().longValue());
+                updateLotReq.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
+                updateLotReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+                updateLotReq.setUpperLevelWorkOrderPartNumber(requestDTO.getUpperLevelPartNumber());
+                updateLotReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+                shopFloorService.updateLotTransactionRecord(updateLotReq);
+                //----------------G_LOT_TRANSACTIONS update ends---------------//
 
-                    sfeTransactMaterialReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
-                    sfeTransactMaterialReq.setPartNumber(requestDTO.getLowerLevelPartNumber());
-                    sfeTransactMaterialReq.setBusinessUnit(requestDTO.getBusinessUnit());
-                   // sfeTransactMaterialReq.setSerialNum(requestDTO.getLowerLevelSerialNumber());
-
-                    sfeTransactMaterialRes = shopFloorService.getLowerLevelTransactMaterialGridData(sfeTransactMaterialReq);
-
-                    //Making a call to CreateInventoryItem
-                    tcmInventoryMasterService.createAndGetInventoryItem(requestDTO.getUpperLevelWorkOrder(), requestDTO.getLowerLevelPartNumber(), requestDTO.getUpperLevelLotCode(), requestDTO.getBusinessUnit(), CurrentDate);
-
-                    //Call to Update Lot Transaction Record
-                    updateLotReq.setBusinessUnit(requestDTO.getBusinessUnit());
-                    updateLotReq.setSendEmailNotification(false);
-                    updateLotReq.setUpperLevelWorkOrderPartNumber(requestDTO.getUpperLevelPartNumber());
-                    updateLotReq.setTotalRequiredQuantity(requestDTO.getLowerLevelQuantity().longValue());
-                    updateLotReq.setIssuedQuantity(requestDTO.getLowerLevelIssuedQuantity());
-                    updateLotReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
-                    updateLotReq.setLowerLevelPartNumber(requestDTO.getLowerLevelPartNumber());
-                    updateLotReq.setTransactionRecord(transRec);
-
-                    shopFloorService.updateLotTransactionRecord(updateLotReq);
-
-                    //Call to updateGWorkOrdersPickList
-                    shopFloorService.createOrUpdateGWorkOrdersPickList(updateWOPickReq);
-
-                    //Call to OutboundRecordRecration TCM
-                    shopFloorService.outboundRecordCreationNonTcm(outboundReq);
-
-                    //Call to UpdateLower Level
-                    traceableConfigurationListService.updateLowerLevel(updateLowerLevelReq);
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    response.setMessage("Success");
+                if(lowerLevelRecordToUpdate.getSuppressMatAllocToHost() == null || "F".equals(lowerLevelRecordToUpdate.getSuppressMatAllocToHost())) {
+                    //----------------G_HOST_TRANS update starts---------------//
+                    OutboundRecordCreationNonTcmDTO gHostDto = new OutboundRecordCreationNonTcmDTO();
+                    BeanUtils.copyProperties(gHostDto, gLotTransaction);
+                    List<OutboundRecordCreationNonTcmDTO> transactionMaterialList = new ArrayList<>();
+                    transactionMaterialList.add(gHostDto);
+                    OutboundRecordCreationNonTcmReqDTO outboundCreateReq = new OutboundRecordCreationNonTcmReqDTO();
+                    outboundCreateReq.setBusinessUnit(requestDTO.getBusinessUnit());
+                    outboundCreateReq.setWorkOrder(requestDTO.getUpperLevelWorkOrder());
+                    outboundCreateReq.setStepOrder(lowerLevelRecordToUpdate.getStepOrder());
+                    outboundCreateReq.setTransactionMaterialList(transactionMaterialList);
+                    outboundCreateReq.setTransactionQuantity(requestDTO.getLowerLevelIssuedQuantity());
+                    outboundCreateReq.setTransactionType(allocationStatusObj.getTransactionType());
+                    outboundCreateReq.setTransactionTypeId(allocationStatusObj.getHostTransactionTypeId());
+                    shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
+                    //----------------G_HOST_TRANS update ends---------------//
                 }
 
-        } catch (Exception e) {
-//                logger.error("Email sending failed due to " + e.getCause().getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage(e.getMessage());
-            return response;
-        }
-            return response;
+                response.setMessage("Transaction has been completed.");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        return response;
     }
 
 }

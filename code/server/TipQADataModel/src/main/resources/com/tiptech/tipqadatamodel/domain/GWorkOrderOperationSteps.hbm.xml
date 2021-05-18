@@ -180,11 +180,17 @@
         <comment>Detect alternate BOM items associated to an Alternate Operation</comment>
       </column>
     </property>
-    <property name="GOperationHistPk" type="java.lang.Long">
+    <property name="operator" type="string">
+      <column length="8" name="OPERATOR" >
+        <comment>Operator: The reference login id of the operator.</comment>
+      </column>
+    </property>
+	<property name="GOperationHistPk" type="java.lang.Long">
       <column name="G_OPERATION_HIST_PK" precision="10" scale="0">
         <comment>Associated G_OPERATION_HIST_PK</comment>
       </column>
     </property>
+
   </class>
 
   <database-object>
@@ -193,7 +199,6 @@
     </create>
     <drop></drop>
   </database-object>
-
 
   <database-object>
     <create>
