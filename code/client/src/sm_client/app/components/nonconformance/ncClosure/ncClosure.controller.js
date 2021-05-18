@@ -1,4 +1,4 @@
-// LINT_TAG 6DA5ED9BE955D90E1DF77E01BB862E1B520A08E16D58F8D43CB7420FA7A11AD5
+// LINT_TAG BC838C7A1F117C0A03650730D6073A7B4B6419C21EA10A53021C949AA70F2471
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -592,6 +592,11 @@ class ncClosureController extends NonconformanceController {
         } else {
             let self = this;
             this.updateMemosTextForLetter();
+            if (this.isPhysicalQtyGreaterThanNcQty()) {
+                let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             this.ncClosureService.saveNcClosure( params ).then( data => {
                 let dataaaaa = angular.copy(data);
                 $log.info( 'Received: ', dataaaaa );
@@ -626,6 +631,17 @@ class ncClosureController extends NonconformanceController {
             } );
         }
         return deferred.promise;
+    }
+
+    isPhysicalQtyGreaterThanNcQty() {
+        let physicalQty = 0;
+        for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if (physicalQty > this.ncRecord.ncQtyNc) {
+            return true;
+        }
+        return false;
     }
 
     checkFromState () {
