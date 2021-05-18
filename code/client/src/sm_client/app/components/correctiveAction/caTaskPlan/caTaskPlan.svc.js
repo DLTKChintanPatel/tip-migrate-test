@@ -1,4 +1,4 @@
-// LINT_TAG 6B0D00F7BE3C6C3B396B265ABA8C28C217EE825FE2AB8530768429174195199C
+// LINT_TAG 7CF7492445981083155C39DF94910ACADE5F6E877CA7A922E7BFC8A39E4C0F26
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -69,7 +69,7 @@ class caTaskPlanService {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
-                    if (!self.screenReadOnly) {
+                    if (!self.screenReadOnly && self.gridCanEdit) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },
@@ -82,7 +82,7 @@ class caTaskPlanService {
                                 options.setValue(e.value);
                             }
                         });
-                    if (!self.screenReadOnly) {
+                    if (!self.screenReadOnly && self.gridCanEdit) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.drilldownLoginId(${options.rowIndex})">`;
