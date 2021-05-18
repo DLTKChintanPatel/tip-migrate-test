@@ -1,4 +1,4 @@
-// LINT_TAG A8FAB60341CE90978743736B08AA13A37819F3BF1533448382F4A447F70AC5E0
+// LINT_TAG 27D06F9E998D9D44D1D52182765FDC3FA9AFB2A35ADE7DBD35F6ACB870C4CCAF
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../trainingManagement.controller';
@@ -68,6 +68,7 @@ class TmSetupController extends TrainingManagementController {
         this.resetFlags();
         if (this.domain.originalGridData.length > 0) {
             this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
+            this.tmParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
         } else {
             this.domain.currentSelectedRecord = {};
         }

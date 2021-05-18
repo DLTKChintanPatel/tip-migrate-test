@@ -23,6 +23,7 @@ import shopFloorExecutionModule from '../../../common/moduleSetup/shopFloorExecu
 import temperatureControlledInventoryModule from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule';
 import masterDataModule from '../../../common/moduleSetup/masterDataModule/masterDataModule';
 import advProductQualityModule from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule';
+import riskManagementModule from '../../../common/moduleSetup/riskManagementModule/riskManagementModule';
 
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
@@ -50,7 +51,8 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
     shopFloorExecutionModule.name,
     temperatureControlledInventoryModule.name,
     masterDataModule.name,
-    advProductQualityModule.name
+    advProductQualityModule.name,
+    riskManagementModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

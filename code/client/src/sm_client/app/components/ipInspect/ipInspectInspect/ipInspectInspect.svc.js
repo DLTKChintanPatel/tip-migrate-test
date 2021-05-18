@@ -1,4 +1,4 @@
-// LINT_TAG 92FF7FBBE82C2BE95B61271D281E9841CA1CCFA5E1887AF4F45B929517AC0A85
+// LINT_TAG D6E7616075530AA161B6AFF666284D941A881E0971C09C975C5E71B45B60BFC7
 'use strict';
 import $log from 'hlog';
 
@@ -512,16 +512,16 @@ class ipInspectInspectService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'operationStatus',
-                "caption":      lang.CRITERIA_STATUS,
-                "cellTemplate": function (container, options) {
-                    if (options.data && (options.data.attribute || options.data.dataCollection || options.data.dateCapture || (options.data.measure !== null && options.data.measure !== undefined))) {
-                        container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                    } else {
-                        container[0].innerText = '';
-                    }
-                }
+                "alignment": "center",
+                "dataField": 'operationStatus',
+                "caption":   lang.CRITERIA_STATUS,
+                // "cellTemplate": function (container, options) {
+                //     if (options.data && (options.data.attribute || options.data.dataCollection || options.data.dateCapture || (options.data.measure !== null && options.data.measure !== undefined))) {
+                //         container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                //     } else {
+                //         container[0].innerText = '';
+                //     }
+                // }
             },
             {
                 "id":           'defectCode',

@@ -1,4 +1,4 @@
-// LINT_TAG 8BFF98F02EF6FF120AC0F59B83A5B7DF1F437C628C176EB1EBBC4F88CEFEE2E0
+// LINT_TAG B0601D607B3019FBEC2F4427A231DDE13476DEE90B3F1087DAA684EF13BA8FBD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -448,7 +448,7 @@ class IpCommonCriteriaController extends ComponentController {
                 this.timeout(() => $( '#critCode' ).focus(), 10 );
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
-                this.timeout(() => $('numberRowsPerPiece').focus(), 10);
+                this.timeout(() => $('#numberRowsPerPiece').focus(), 10);
                 break;
             default:
                 break;

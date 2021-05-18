@@ -1,3 +1,4 @@
+// LINT_TAG AF896529C0FC1066404BCBF9CD09D6026E0416A26061B0A8C6680E754157B66A
 'use strict';
 
 class MDCategoryCodeListService {
@@ -31,6 +32,11 @@ class MDCategoryCodeListService {
                 "alignment": 'center',
                 "dataField": 'appliesToApq',
                 "caption":   lang.APPLIES_TO_APQ
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToFme',
+                "caption":   lang.APPLIES_TO_FME
             },
             {
                 "alignment": 'center',

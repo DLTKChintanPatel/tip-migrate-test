@@ -1,4 +1,4 @@
-// LINT_TAG CC453153A3DBEB1505C6CA4C88F9A505214B56FC27EA039BDEAFEC1F748C3D2
+// LINT_TAG E844553A8B942DA43D06E60CF839B59F92FB2C4F13874E5EE99E3F693CAF93C8
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -70,7 +70,7 @@ class WOOpStepRelController extends MasterDataController {
         // }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly":          this.isScreenReadOnly,
+            "isViewOnly":          this.domain.screenIsViewOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -409,8 +409,9 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.domain.active && !this.isScreenReadOnly,
+            "allowUpdating": self.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps(),
         };
+        //"allowUpdating": self.domain.active && !this.isScreenReadOnly,
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e, true);
@@ -1123,6 +1124,7 @@ class WOOpStepRelController extends MasterDataController {
         $log.info("getOperationNotesData: ", data);
 
         if (data) {
+            this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || (data.fromHost == 'T' && !this.allowEditRouteFromHost) || !this.canEditSteps();
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
             this.operationNotes = data.text;
         }
@@ -1216,6 +1218,10 @@ class WOOpStepRelController extends MasterDataController {
         this.selectedStep.stepOrderAttachmentGrp = grp;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
+    }
+
+    canEditSteps() {
+        return this.domain.sfeSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS';
     }
 }
 
