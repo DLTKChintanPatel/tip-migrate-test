@@ -1,6 +1,7 @@
-// LINT_TAG 543DA03ED69C17643A488807CADAF988EC62B4C82127DA694FB04997883BD670
+// LINT_TAG 3CF0785FDF8D739460F3C8CC20AA612912DA7F2C580A2D34441EDDA78EF100A8
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import TmSetupController from '../tmSetup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
@@ -48,7 +49,13 @@ class TmSetupCommentsController extends TmSetupController {
         });
 
         this.initAttachmentBars();
-        this.loadTmSetupCommentsData();
+        if (this.domain.saveDataDisable) {
+            this.loadTmSetupCommentsData();
+        } else {
+            this.tmComments = lodash.get(this, 'domain.currentSelectedRecord.commentsText');
+            this.setupAttachSettings.attachmentGrp = lodash.get(this, 'domain.currentSelectedRecord.attachmentGrp');
+            this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
+        }
     }
 
     initAttachmentBars () {

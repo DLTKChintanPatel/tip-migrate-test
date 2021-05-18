@@ -1,4 +1,4 @@
-// LINT_TAG B7FF719D57E3DCC533DB44F1E3EEE37B8368957AFBA30EDF1B1D7C8F72285888
+// LINT_TAG 9209FDE7C9A8A4F6ED793339D10B1C50D38A3EC8F7E6C37C605ED1EE667F043C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3401,7 +3401,6 @@ class ShopFloorExecutionController extends ComponentController {
         //     $log.info('onSelectionChanged', e);
         // }
 
-        gridConfig.editing = false;
         gridConfig.onSelectionChanged = false;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
