@@ -1,0 +1,55 @@
+<!-- failureMode Find Form -->
+<div class="modal" id="failureModeQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_DETECTION_CONTROL}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findFailureModeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findFailureModeCodeQuery')">
+                        <a id="failureModeQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                    </li>
+                    <li id="findFailureModeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findbLocationQueryResult')">
+                        <a id="failureModeListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findFailureModeCodeQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findFailureModes()">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.failureModeGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findFailureModes()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
+                        </div>
+                    </div>
+                    </br> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="FailureMode">{{vm.vari[0].DETECTION_CONTROL}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm uppercase" list="bLocationMRUList" ng-model="vm.findForm.failureModeCode"  name="none" autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+                <div id="findFailureModeQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickFailureModeOkFunction()">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.failureModeGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickFailureModeOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.failureModeListGridContainer" gridconfig="vm.failureModeListGridConfig" results="vm.failureModeListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

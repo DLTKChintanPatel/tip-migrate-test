@@ -44,8 +44,8 @@
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-hide="!vm.domain.queryData.toggledCheck" ng-click="vm.checkAll()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
-            <button class="btn" title="{{vm.vari[0].MOTD_UNCHECK_ALL}}" ng-hide="vm.domain.queryData.toggledCheck" ng-click="vm.uncheckAll()">{{vm.vari[0].MOTD_UNCHECK_ALL}}</button> 
+            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-hide="!vm.domain.queryData.toggledCheck" ng-click="vm.checkAll()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>
+            <button class="btn" title="{{vm.vari[0].MOTD_UNCHECK_ALL}}" ng-hide="vm.domain.queryData.toggledCheck" ng-click="vm.uncheckAll()">{{vm.vari[0].MOTD_UNCHECK_ALL}}</button>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
@@ -92,8 +92,8 @@
                     ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:11')" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ri" ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">{{vm.vari[0].RI_MODULE}}</label> 
-                    <div id="appliesToRi" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRi" 
+                    <label style="width: 30px" for="ri" ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">{{vm.vari[0].RI_MODULE}}</label>
+                    <div id="appliesToRi" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRi"
                     ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:12')" ></div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -127,13 +127,17 @@
                     <label style="width: 30px" for="apq" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                     <div id="appliesToApq" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToApq" ng-focus="vm.helpModalListener(vm.vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="rsk" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
+                    <div id="appliesToApq" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRsk" ng-focus="vm.helpModalListener(vm.vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to_Rsk')"></div>
+                </div>
                 <!-- <div class="row margin-btn-rows">
                     <label style="width: 30px" for="spr">{{vm.vari[0].SPR_MODULE}}</label>
                     <div id="appliesToSpr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpr"></div>
                 </div> -->
             </div>
         </div>
-    </fieldset>    
+    </fieldset>
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_SETTINGS_FOR_DM_VIEWER}}</legend>
 
@@ -151,5 +155,5 @@
                 </div>
             </div>
         </div>
-    </fieldset>    
+    </fieldset>
 </div>
