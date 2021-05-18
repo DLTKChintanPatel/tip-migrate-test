@@ -14,6 +14,7 @@ DECLARE
     menuid              NUMBER;
     menu_seq            NUMBER;
     process_menuid      NUMBER;
+    reports_menuid      NUMBER;
     admin_menuid        NUMBER;
     code_maint_menuid   NUMBER;
     general_menuid      NUMBER;
@@ -60,156 +61,183 @@ BEGIN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+	    menuid := menuid + 1;
             menu_seq := menu_seq + 1;
 
-            admin_menuid := menuid;
+            reports_menuid := menuid;
 
-            BEGIN
+	    BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, 0, 'M', '', 'ADMINISTRATION');
+                VALUES (@menuid, 'FME', @menu_seq, 0, 'M', '', 'REPORTS');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
-
-            code_maint_menuid := menuid;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @admin_menuid, 'M', '', 'CODE_MAINTENANCE');
+                VALUES (@menu_id, 'FME', @menu_seq, @reports_menu_id, 'F', 'frmFmeTracking',
+                        'FME_TRACKING');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+	    menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
+
+            admin_menu_id := menu_id;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @code_maint_menuid, 'F', 'frmGCategoryCode', 'CATEGORY_CODE');
+                VALUES (@menu_id, 'FME', @menu_seq, 0, 'M', '', 'ADMINISTRATION');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
+            menu_seq := menu_seq + 1;
+
+            code_maint_menu_id := menu_id;
+
+            BEGIN
+                INSERT INTO AC_MENU_WEB
+                (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+                VALUES (@menu_id, 'FME', @menu_seq, @admin_menu_id, 'M', '', 'CODE_MAINTENANCE');
+            EXCEPTION
+                WHEN DUP_VAL_ON_INDEX THEN
+                    NULL;
+            END;
+
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @code_maint_menuid, 'F', 'frmFmeDetectionControl',
+                VALUES (@menu_id, 'FME', @menu_seq, @code_maint_menu_id, 'F', 'frmGCategoryCode', 'CATEGORY_CODE');
+            EXCEPTION
+                WHEN DUP_VAL_ON_INDEX THEN
+                    NULL;
+            END;
+
+            menu_id := menu_id + 1;
+            menu_seq := menu_seq + 1;
+
+            BEGIN
+                INSERT INTO AC_MENU_WEB
+                (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+                VALUES (@menu_id, 'FME', @menu_seq, @code_maint_menu_id, 'F', 'frmFmeDetectionControl',
                         'DETECTION_CONTROL');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @code_maint_menuid, 'F', 'frmFmeFailureMode', 'FAILURE_MODE');
+                VALUES (@menu_id, 'FME', @menu_seq, @code_maint_menu_id, 'F', 'frmFmeFailureMode', 'FAILURE_MODE');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @code_maint_menuid, 'F', 'frmFmePreventionControl',
+                VALUES (@menu_id, 'FME', @menu_seq, @code_maint_menu_id, 'F', 'frmFmePreventionControl',
                         'PREVENTION_CONTROL');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
-            general_menuid := menuid;
+            general_menu_id := menu_id;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, 0, 'M', '', 'GENERAL');
+                VALUES (@menu_id, 'FME', @menu_seq, 0, 'M', '', 'GENERAL');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @general_menuid, 'F', 'frmFmeEscalation', 'ESCALATION');
+                VALUES (@menu_id, 'FME', @menu_seq, @general_menu_id, 'F', 'frmFmeEscalation', 'ESCALATION');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @general_menuid, 'F', 'frmFmeVoid', 'VOID_FME');
+                VALUES (@menu_id, 'FME', @menu_seq, @general_menu_id, 'F', 'frmFmeVoid', 'VOID_FME');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
-            module_setup_menuid := menuid;
+            module_setup_menu_id := menu_id;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, 0, 'M', '', 'MODULE_SETUP');
+                VALUES (@menu_id, 'FME', @menu_seq, 0, 'M', '', 'MODULE_SETUP');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
             END;
 
-            menuid := menuid + 1;
+            menu_id := menu_id + 1;
             menu_seq := menu_seq + 1;
 
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (@menuid, 'FME', @menu_seq, @module_setup_menuid, 'F', 'frmFmeProcessReportType',
+                VALUES (@menu_id, 'FME', @menu_seq, @module_setup_menu_id, 'F', 'frmFmeProcessReportType',
                         'FME_PROCESS_REPORT_TYPE');
             EXCEPTION
                 EXCEPTIONWHEN DUP_VAL_ON_INDEX THEN
             NULL;
         END;
 
-        menuid := menuid + 1;
+        menu_id := menu_id + 1;
         menu_seq := menu_seq + 1;
 
         BEGIN
             INSERT INTO AC_MENU_WEB
             (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-            VALUES (@menuid, 'FME', @menu_seq, @module_setup_menuid, 'F', 'frmFmeType', 'FME_TYPE');
+            VALUES (@menu_id, 'FME', @menu_seq, @module_setup_menu_id, 'F', 'frmFmeType', 'FME_TYPE');
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 NULL;
