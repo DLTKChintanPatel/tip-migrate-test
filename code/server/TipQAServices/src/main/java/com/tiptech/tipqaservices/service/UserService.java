@@ -1,4 +1,4 @@
-// LINT_TAG 4E9955EDF15E03D2F99F756CF0CE68820D6C3B1E618D72F59AB28BEE3A6970F4
+// LINT_TAG 24FFDFCED864440843102ECA8FD33D83ADD403B546264FC3A93B5AFAD3162BE9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1195,6 +1195,7 @@ public class UserService {
 
         //Decision on disabling Reverse button on shop floor header
         response.setDisableReverseButton(shopFloorService.decideDisableLogicForReverseFunction(req));
+        response.setEligibleForPerformingReverse(shopFloorService.isEligibleForPerformingReverseFunction(req));
         return response;
     }
 

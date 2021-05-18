@@ -10576,3 +10576,4 @@ PROCESSING = Processing
 DUPLICATE_RSK_TYPE_USE_HISTORY=The CA type already exists in the history record. Do you want to use the history data?
 RSK_TYPE_NOT_FOUND=The RSK Type Record was not found.
 SKILLS = Skills
+OPERATION_CANNOT_BE_REVERSED_AS_COMPLETIONS_RECORDED = Operation cannot be reversed as completions have been recorded
