@@ -1,4 +1,4 @@
-// LINT_TAG 1A9774ECF59806C7078F02AF7C1905B2C48A368CF44A850A081C13D7A65FD5CD
+// LINT_TAG E23CE3FB313A034031A079968304F91AA4ADF256CF400F59B5E5D5C08A4C93E3
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -239,10 +239,11 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
-
-        self.iptypeparamsdomain.saveDataDisable = false;
-        self.iptypeparamsdomain.dataChanged = true;
-        self.iptypeparamsdomain.deleteDisable = true;
+        if (self.canEditIpUiConfig) {
+            self.iptypeparamsdomain.saveDataDisable = false;
+            self.iptypeparamsdomain.dataChanged = true;
+            self.iptypeparamsdomain.deleteDisable = true;
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

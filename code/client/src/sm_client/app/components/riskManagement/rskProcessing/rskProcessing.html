@@ -1,0 +1,269 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="RSKProcessingParentId" class="white-bk">
+         <div class="row">
+            <div class="col-sm-4">
+                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-attr-title="{{vm.vari[0].PREVIOUS_LETTER}}">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-attr-title="{{vm.vari[0].NEXT_LETTER}}">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.rskRecord.rskStatus != 'NEW'" ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.rskRecord.rskStatus != 'NEW'" ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+            <div class="col-sm-8">
+                <div class="pull-right">
+                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-primary btn-md has-feedback" type="button" name="button" ng-click="vm.showDispPopUp()" ng-class="{'required-field': vm.rskData.caTypes.typeDisPopup != null && vm.rskData.caTypes.typeDisPopup > 0 && vm.rskData.caTypes.frcCmpltDisPop == 'T'}" ng-disabled="vm.rskData.caTypes.typeDisPopup == null || (vm.rskData.caTypes.typeDisPopup != null && vm.rskData.caTypes.typeDisPopup == 0)" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].POP_UP}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly && vm.rskRecord.rskStatus == 'NEW'">{{vm.vari[0].STANDARD_TEXT}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-if="!vm.isStatusViewOnly && vm.domain.getCaPwadmin().allowEarlyEditWclComments == 'T' && vm.rskRecord.rskStatus =='NEW'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromCaUIConfig || !vm.userData.isWebAdmin || !vm.caTypeDomain || vm.caTypeDomain.isScreenReadOnly"
+                                ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <tipadminuidrawer ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromCaUIConfig || (vm.generalView && vm.generalView.length > 0)">
+            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.generalView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsResponseActionView" ng-model="vm.responseActionView" ng-if="vm.rskData.caTypes.emergencyResponse == 'T' && (vm.isFromCaUIConfig || ( vm.responseActionView && vm.responseActionView.length > 0))" >
+             <b><span ng-if="vm.rskData.caTypes.typeStyle === 'T'">D0 </span>{{vm.vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.responseActionView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsContainmentActionView" ng-model="vm.containmentActionView" ng-if="vm.rskData.caTypes.containment == 'T' && (vm.isFromCaUIConfig || ( vm.containmentActionView && vm.containmentActionView.length > 0))">
+            <b><span ng-if="vm.rskData.caTypes.typeStyle === 'T'">D3 </span>{{vm.vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.containmentActionView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView" ng-if="vm.rskData.caTypes.useRiskAssessment == 'T' && (vm.isFromCaUIConfig || ( vm.riskAssessmentView && vm.riskAssessmentView.length > 0))">
+            <b>{{vm.vari[0].RISK_ASSESSMENT}}</b><br/><br/>
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.riskAssessmentView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+            </div>
+        </div> -->
+        <div class="tipitem margin-betn-divs" ng-if ="vm.popupView.length > 0" ui-sortable="vm.sortableOptionsPopupView" ng-model="vm.popupView">
+            <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.popupView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromCaUIConfig"></div>
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+            </div>
+        </div> -->
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" id="warningMessCaDis" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Saving Confirmation-->
+<div class="modal2" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.contWithoutSave()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessCaDisYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickWarningNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickWarningYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Standard Text Modal -->
+<div class="modal" id="standardTextSelect" tabindex="-1" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_TEXT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-offset-8 col-sm-4">
+                        <div style="float: right">
+                            <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">OK</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.standardTextGridContainer" gridconfig="vm.standardTextGridConfig" results="vm.standardTextGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div ng-attr-title="{{vm.vari[0].CONTENT}}">
+                            <span>
+                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
+                            <label ng-click="vm.openZoomMemoForm(vm.disStdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </span>
+                            <div id="stdTextContainer" dx-html-editor="vm.getEditorConfigContent()"></div>
+                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardTextModalValue"></textarea> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.standardTextAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+
+            </div>
+            <!-- <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">OK</button>
+            </div> -->
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="CaChangeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_CA_TYPE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid
+                                gridcontainer="vm.caTypeListGridContainer"
+                                gridconfig="vm.caTypeListGridConfig"
+                                results="vm.caTypeListGridData"
+                                gridcanedit= "vm.caListgridCanEdit",
+                                stategenericname= "vm.caTypeListConfigGenericName",
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]"
+                                lang= "vm.vari[0]",
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.changeDocumentType()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Model -->
+<div class="modal" id="closureCommentModel" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CLOSURE_COMMENTS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">
+                    <div id="closureCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                </div>
+                <attachmentbar class="dropup" settings="vm.closureAttachmentSettings" class="form-control input-md" save-parent="vm.saveClosureAttachment(attachmentGrp)"></attachmentbar>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.saveClosureComments()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelClosureComments()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Append Replace modal -->
+<div class="modal" id="appendReplaceModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].UPDATE_MEMO_TEXT}}</h5>
+            </div>
+            <div class="modal-body">
+                <h4>{{vm.vari[0].DISCREPANCY_COMMENTS}}</h4>
+                {{vm.vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISCREPANCY_COMMENTS}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-click="vm.actuallyAppendStandardText('R')">{{vm.vari[0].REPLACE}}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-attr-title="{{vm.vari[0].APPEND }}" ng-click="vm.actuallyAppendStandardText('A')">{{vm.vari[0].APPEND }}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-click="vm.actuallyAppendStandardText('C')">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+
+<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform> -->
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+

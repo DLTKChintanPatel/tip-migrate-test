@@ -1,0 +1,153 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].DETAIL}}</legend>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="row equal-margin">
+                            <div class="col-sm-4"></div>
+                            <div class="col-sm-3 text-center">
+                                {{vm.vari[0].IF_DATA_EXISTS}}
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                {{vm.vari[0].IF_NO_DATA_EXISTS}}
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vm.vari[0].SHOW_PROCESSING}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showProcessingValue" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PROCESSING 'Show_Processing')"></div>
+                            </div>
+                            <div class="col-sm-4 text-center">
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vm.vari[0].SHOW_APPROVALS}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showApprovalsValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App')"></div>
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankApprovalValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App')"></div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vm.vari[0].SHOW_CLOSURE}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosureValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure')"></div>
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankClosureValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure')"></div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vm.vari[0].SHOW_ACTION_HISTORY}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showActionHistValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist')"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].AUTHOR}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAuthorValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR_APP, 'Show_Author')" ></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].AUTHOR}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.author"
+                        ng-change="vm.dataModified()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_TITLE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAuthTitleValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TITLE, 'Show_Title')" ></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].TITLE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.authTitle" ng-change="vm.dataModified()"
+                        ng-disabled="vm.domain.isScreenReadOnly" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title')" >
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_CLOSING}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showCloseMtsnValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing')" ></div>
+                    </div>
+                    <div class="col-sm-9">
+                        <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
+                    </div>
+                    <div class="col-sm-1">
+                        <label ng-click="vm.openZoomMemoClosing()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].REPORT_FOOTER}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.addPageFooterValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer')" ></div>
+                    </div>
+                    <div class="col-sm-9">
+                        <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>
+                    </div>
+                    <div class="col-sm-1">
+                        <label ng-click="vm.openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

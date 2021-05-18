@@ -1,0 +1,164 @@
+// LINT_TAG 3498BC6BC79BFBDED97832D94478F07A1B77C63F1D0EB63F1F7D3C7F2730EAC3
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import Enums from '../../common/enums';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
+var parentScope = {};
+var ffc;
+
+//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
+
+class PreventionControlFindFormController {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService ) {
+        this.name = 'preventionControlFindForm';
+        this.dataService = dataService;
+        this.scope = $scope;
+        this.timeout = $timeout;
+        this.preventionControlListGridContainer = 'preventionControlListGridContainer';
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.enums = new Enums();
+        this.preventionControl = "";
+        ffc = this;
+        this.initialize();
+    }
+
+    initialize () {
+        $('#preventionControlQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+        $('#preventionControlQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#preventionControlQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+        this.preventionControlListGridConfig = this.getPreventionControlListGridConfig();
+        this.preventionControlListGridData = [];
+        this.findForm = {};
+        this.isOKDisabled = false;
+    }
+
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null || field == 0 ) {
+            return true;
+        }
+        return false;
+    }
+
+    getVariMessage (message) {
+        if (this.vari && this.vari[0]) {
+            return this.vari[0][message] ? this.vari[0][message] : message;
+        } else {
+            return message;
+        }
+    }
+
+    findPreventionControls () {
+        this.preventionControlListGridData = [];
+        let params = {
+            "preventionControl": this.findForm.preventionControl,
+            "RStatus":           'A',
+            "businessUnit":      this.userData.businessUniit
+        };
+        this.dataService.getPreventionControlList( params ).then( data =>{
+            if ( data.data.message ) {
+                angular.element( '#preventionControlQuery' ).modal( 'hide' );
+                this.messageDialogBoxService(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.preventionControlListGridData = data.data.list;
+                if ( !this.preventionControlListGridData || !( this.preventionControlListGridData.length > 0 ) ) {
+                    this.isOKDisabled = true;
+                } else if (this.preventionControlListGridData.length > 0) {
+                    this.isOKDisabled = false;
+                }
+            }
+        } );
+        angular.element('#preventionControlListTab').trigger( 'click' );
+    }
+
+    getPreventionControlListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getPreventionControlListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            if (blffc.multi) {
+                e.component.option("selection.mode", 'multiple');
+                e.component.option("selection.allowSelectAll", true);
+                e.component.option("selection.selectAllMode", 'allPages');
+            } else {
+                e.component.option("selection.mode", 'single');
+            }
+            let keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes(0);
+                this.preventionControlRowData = e.component.getSelectedRowsData()[0];
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.preventionControlRowData = e.data;
+            if (!blffc.multi) {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickPreventionControlOkFunction();
+                    }, 0);
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    getPreventionControlListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'preventionControlCode',
+                "caption":   lang.DETECTION_CONTROL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    clickPreventionControlOkFunction () {
+        let dataGrid = getGridInstance( this.preventionControlListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.preventionControlFindFormGridClickOK( selectedRows );
+        angular.element('#preventionControlQuery').modal('hide');
+    }
+
+    customerGridClickCancel () {
+        this.clearFields();
+        if (parentScope.preventionControlFindFormClickCancel) {
+            parentScope.preventionControlFindFormClickCancel();
+        }
+    }
+
+    clearFields () {
+        this.findForm = {};
+        this.preventionControlRowData = {};
+    }
+}
+
+export function openPreventionControlFindForm ( pageScope, preventionControl, multiSelect ) {
+    angular.element( '#preventionControlQueryTab' ).trigger( 'click' );
+    parentScope = pageScope;
+    ffc.preventionControl = preventionControl;
+    ffc.multi = multiSelect;
+}
+
+export default PreventionControlFindFormController;

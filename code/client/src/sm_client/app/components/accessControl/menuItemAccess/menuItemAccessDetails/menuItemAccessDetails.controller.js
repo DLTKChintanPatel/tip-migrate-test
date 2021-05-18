@@ -30,6 +30,7 @@ import { openShopFloorExecutionModule } from '../../../common/moduleSetup/shopFl
 import { openTemperatureControlledInventoryModule } from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule.controller';
 import { openMasterDataModule } from '../../../common/moduleSetup/masterDataModule/masterDataModule.controller';
 import { openAdvProductQualityModule } from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule.controller';
+import { openRiskManagementModule } from '../../../common/moduleSetup/riskManagementModule/riskManagementModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -571,6 +572,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             //     break;
             case "APQ":
                 openAdvProductQualityModule(this);
+                break;
+            case "RSK":
+                openRiskManagementModule(this);
                 break;
             default:
                 break;
