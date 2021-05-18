@@ -1,4 +1,4 @@
-// LINT_TAG 3C5C9F743F61B04CF58AA8852D7C52998A3092E023C2E6F9D783AD75CF23249
+// LINT_TAG 979FC65700249AC4F8322638B494108D42FFC705FD6431058160FBBF99831970
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,10 +90,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import static java.util.Objects.isNull;
 import javax.servlet.ServletContext;
 
 @Service(value = "AccessService")

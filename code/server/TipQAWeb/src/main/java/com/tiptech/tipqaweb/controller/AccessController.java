@@ -1,4 +1,4 @@
-// LINT_TAG 6DD3C60A312C0BF45E6396E87113CE36C84443920F0E1659E42F5754F3FA158
+// LINT_TAG A77187F46ED9F39F8D929846CF1D9D645152D022DF44FAF6A5FE562BB32120E3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -56,6 +56,8 @@ import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+import com.tiptech.tipqaservices.dto.MenuAccessItemReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
