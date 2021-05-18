@@ -1,4 +1,4 @@
-// LINT_TAG 191D61778448E4B5C89CF3503335BC722300A10D6F69CAD525AD66286C2B446
+// LINT_TAG CEFB74605CC9FFC9C0A7638B22B93EFAB3E4073532CFD8FDF0127999F89C4197
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3324,6 +3324,16 @@ class IpInspectInspectController extends IpInspectController {
     contractInstructions () {
         this.instructionsExpanded = false;
         this.instructionEditorHeight = 267;
+        this.resultEditorHeight = 133;
+    }
+
+    expandResultRemarks() {
+        this.resultRemarksExpanded = true;
+        this.resultEditorHeight = 700;
+    }
+
+    contractResultRemarks() {
+        this.resultRemarksExpanded = false;
         this.resultEditorHeight = 133;
     }
 
