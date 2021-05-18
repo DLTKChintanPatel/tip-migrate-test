@@ -1,4 +1,4 @@
-// LINT_TAG 147A053866B85EE760E116D8FA8E9DB0881A9463E1135D06F987F7FD03A3ADDB
+// LINT_TAG BCEBF75A51D6BA44D69C9CC69A44A79CE638EB1AF2C3F8BADBF050ECC1138AE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3515,6 +3515,15 @@ class DataService {
 
     saveUpdateNcPopup75DetailData(params) {
         return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    // NC Popup 37
+    getNcPopup67Data(params) {
+        return this.doPut('nc/getNcPopup67Data', params);
+    }
+
+    updateNcCostPopupData(params) {
+        return this.doPut('nc/updateNcCostPopupData', params);
     }
 
     getPopupListData(params) {
