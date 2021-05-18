@@ -1,4 +1,4 @@
-// LINT_TAG 24E962410728DEB9F1887EB9FEE6E5CF12F7FA81665EECCB5C406EB6587E0F59
+// LINT_TAG E938DD17DC3DE3ADB70A36EC771A0830A7F0FA1C0B57455F8F6D0AD42B7690D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5326,6 +5326,7 @@ public class InterfaceToTipQaDataService {
                 isRouteRevisionChanged = false;
                 long newRouteRevision = 0;
                 long prevRouteRevision = 0;
+                Date currentDate = dateUtils.getCurrentDBDate();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Routing record: " + stgRouting.getOperationCode(), logs);
@@ -5398,6 +5399,8 @@ public class InterfaceToTipQaDataService {
                             if (gRouting.getWorkOrder() == null) {
                                 gRouting.setWorkOrder("N/A");
                             }
+                            gRouting.setDateModified(currentDate);
+                            gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             Boolean saveResult = true;
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
@@ -5486,6 +5489,8 @@ public class InterfaceToTipQaDataService {
                         if (!newRecord) {
                             // inactive RC with max rev
                             gRouting.setRStatus("I");
+                            gRouting.setDateModified(currentDate);
+                            gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, false);
 
                             prevRouteRevision = gRouting.getRouteRev();
@@ -5495,6 +5500,8 @@ public class InterfaceToTipQaDataService {
                             newRouteRevision = gRouting.getRouteRev();
                             isRouteRevisionChanged = true;
                             gRouting.setRStatus("A");
+                            gRouting.setDateModified(currentDate);
+                            gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, true);
                             } catch (Exception ex) {
