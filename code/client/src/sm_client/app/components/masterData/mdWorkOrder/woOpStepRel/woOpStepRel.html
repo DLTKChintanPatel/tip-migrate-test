@@ -6,14 +6,16 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="true" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
+            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev"   ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
+            <!-- ng-disabled="vm.isScreenReadOnly" -->
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
                 <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-mousedown="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
                 <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
-                    ng-click="vm.addStepRelation()">
+                <button class="btn btn-md btn-primary" ng-click="vm.applyRequest()" >{{vm.vari[0].APPLY}}</button>
+                <!-- ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" -->
+				<button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"                    ng-click="vm.addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
@@ -28,6 +30,7 @@
                     ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
+                <!-- ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" -->
             </div>
         </div>
     </div>

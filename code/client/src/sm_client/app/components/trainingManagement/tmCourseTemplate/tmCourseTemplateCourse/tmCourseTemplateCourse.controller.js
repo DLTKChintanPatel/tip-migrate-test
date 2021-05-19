@@ -1,4 +1,4 @@
-// LINT_TAG 8AF28319F22A01FAFE234C643E5D12CF66F29B98AD58EA0BBED858F2DB994C42
+// LINT_TAG 224A277CA7FA9D874262211FD293D72BF213596C7781CB9F248A208170129706
 
 'use strict';
 import $log from 'hlog';
@@ -45,6 +45,14 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             self.loadInstructionMemoText();
             self.getSkillLevelDesc();
+        });
+
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (this.domain.recordEdited && fromState.name != toState.name) {
+                event.preventDefault();
+                let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         });
     }
 

@@ -411,6 +411,7 @@ class WOOpStepRelController extends MasterDataController {
             "mode":          'cell',
             "allowUpdating": self.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps(),
         };
+        //"allowUpdating": self.domain.active && !this.isScreenReadOnly,
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e, true);
