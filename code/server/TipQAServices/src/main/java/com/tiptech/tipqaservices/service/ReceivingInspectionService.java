@@ -8951,7 +8951,7 @@ public class ReceivingInspectionService {
             Date currentDate = dateUtils.getCurrentDBDate();
             Long numberOfDays = riMaster.getLastInspection() != null ? dateUtils.differenceInDays(riMaster.getLastInspection(), currentDate) : 0;
 
-            if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots && (riMaster.getLastInspection() == null || riMaster.getOverrideDays() == null || riMaster.getOverrideDays() == 0 || (numberOfDays < riMaster.getOverrideDays()))) {
+            if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots && (riMaster.getLastInspection() == null || riMaster.getOverrideDays() == null || riMaster.getOverrideDays() == 0 || (numberOfDays <= riMaster.getOverrideDays()))) {
                 //Close RI after all conditions are met for completion
                 boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT", isFromInterface);
 
