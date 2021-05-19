@@ -1,4 +1,4 @@
-// LINT_TAG 4C1ABEF688BE6D8A672A0100FED2CF79240356A5AC278B7E7AA4F72E59590D5B
+// LINT_TAG F266C416346062771035B220C4393CC5CC14F90FD1A84B3693FFDFA55A289DF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -36,7 +36,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         context = this;
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK","SN", "SPC", "SM", "TM", "TCM","RSK"];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK" ];
         this.selectedModule = this.module[0];
         this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);
@@ -251,7 +251,7 @@ class AppController extends ComponentController {
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
-              //  self.isAPQEnabled = self.isModuleEnabled('APQ');
+                //  self.isAPQEnabled = self.isModuleEnabled('APQ');
                 self.isRSKEnabled = self.isModuleEnabled('RSK');
                 self.isCAEnabled = self.isModuleEnabled('CA');
                 self.isCHEnabled = self.isModuleEnabled('CH');
@@ -1317,8 +1317,8 @@ class AppController extends ComponentController {
         if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
             this.$state.go("app.sfedashboard");
         } else {
-        this.$state.go("app.dashboard");
-    }
+            this.$state.go("app.dashboard");
+        }
     }
 
     switchApplication(moduleId, confirm) {
@@ -3982,6 +3982,22 @@ class AppController extends ComponentController {
                                         "url":        "app.failuremodeeffects.fmelist",
                                         "parentName": "app.failuremodeeffects",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeProcess')
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeTracking'),
+                                        "name":       lang.FME_TRACKING,
+                                        "url":        "app.fmereports.fmetrackingreport",
+                                        "parentName": "app.fmereports",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeTracking')
                                     }
                                 ]
                             }
