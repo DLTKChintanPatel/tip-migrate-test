@@ -1,4 +1,4 @@
-// LINT_TAG E43DAF12D182BC5AAB43713F9D93242DAC2FFD077908B1A89E6C82D9F2C498A6
+// LINT_TAG 127586C52ED83C1124E68471BE3A37FCA3715B979BC83F4A955E91BF0342A2D8
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -215,7 +215,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.record.year = new Date().getFullYear();
         this.record.limitRating = "F";
         this.record.includeMonth = "F";
-        this.record.useSupplier = "T";
+        this.record.useSupplier = "F";
         this.record.setupType = this.domain && this.domain.letterSetupTypeList && this.domain.letterSetupTypeList.length > 0
             ? this.domain.letterSetupTypeList[0]
             : "";

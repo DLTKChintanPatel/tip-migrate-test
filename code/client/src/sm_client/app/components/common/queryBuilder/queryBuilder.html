@@ -201,19 +201,26 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <div style="display:inline-block" ng-if="vm.qbContext.addCol.radio.model">
-                        <label>
-                            <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio1.val}} ng-checked="vm.qbContext.addCol.radio.radio1.check"/>
-                            {{vm.lang[vm.qbContext.addCol.radio.radio1.display]}}
-                        </label>
-                        <label>
-                            <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio2.val}} ng-checked="vm.qbContext.addCol.radio.radio2.check"/>
-                            {{vm.lang[vm.qbContext.addCol.radio.radio2.display]}}
-                        </label>
-                        <label ng-if="vm.qbContext.addCol.radio.radio3">
-                            <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio3.val}} ng-checked="vm.qbContext.addCol.radio.radio3.check"/>
-                            {{vm.lang[vm.qbContext.addCol.radio.radio3.display]}}
-                        </label>
+                    <div style="display:inline-block; margin-left: 5px; margin-top:-10px;" ng-if="vm.qbContext.addCol.radio.model">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].QUERY_FILTER}}">{{vm.vari[0].QUERY_FILTER}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>
+                                        <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio1.val}} ng-checked="vm.qbContext.addCol.radio.radio1.check"/>
+                                        {{vm.lang[vm.qbContext.addCol.radio.radio1.display]}}
+                                    </label>
+                                    <label>
+                                        <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio2.val}} ng-checked="vm.qbContext.addCol.radio.radio2.check"/>
+                                        {{vm.lang[vm.qbContext.addCol.radio.radio2.display]}}
+                                    </label>
+                                    <label ng-if="vm.qbContext.addCol.radio.radio3">
+                                        <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio3.val}} ng-checked="vm.qbContext.addCol.radio.radio3.check"/>
+                                        {{vm.lang[vm.qbContext.addCol.radio.radio3.display]}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
             </div>
