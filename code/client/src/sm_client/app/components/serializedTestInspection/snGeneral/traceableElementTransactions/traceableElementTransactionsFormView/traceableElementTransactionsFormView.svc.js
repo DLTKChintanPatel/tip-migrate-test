@@ -39,6 +39,10 @@ class traceableElementTransactionsFormViewService {
         return this.dataService.getMinStepSn(request).then(result => result.data);
     }
 
+    getTimeLapseInfoGridData(params) {
+        return this.dataService.getTimeLapseOperationData(params).then(result => result.data);
+    }
+
     getListGridColumns(lang) {
         let columns = [
             {
@@ -330,6 +334,90 @@ class traceableElementTransactionsFormViewService {
         ];
 
         return columns;
+    }
+
+    getTimeLapseInfoGridColumns(lang) {
+        var columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_DASH_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'segmentName',
+                "caption":   lang.SEGMENT_NAME
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'duration',
+                "dataType":     'number',
+                "caption":      lang.DURATION_IN_MINUTES,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
+                    container[0].innerText = options.data.duration || "";
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warnMinutes',
+                "dataType":  'number',
+                "caption":   lang.WARN_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType":  'number',
+                "caption":   lang.MIN_DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType":  'number',
+                "caption":   lang.MAX_DURATION
+            }
+        ];
+
+        return columns;
+    }
+
+    getTimeLapseCellBackgroundColor(value, minValue, maxValue, warnValue) {
+        if (value) {
+            if (!minValue) {
+                if (!maxValue) {
+                    return 'tip-green-background';
+                } else if (value > warnValue && value < maxValue) {
+                    return 'tip-yellow-background';
+                } else if (value < maxValue) {
+                    return 'tip-green-background';
+                } else if (value > maxValue) {
+                    return 'tip-red-background';
+                }
+            } else if (value < minValue) {
+                return 'tip-red-background';
+            } else if (value > warnValue && value < maxValue) {
+                return 'tip-yellow-background';
+            } else if (value < maxValue) {
+                return 'tip-green-background';
+            } else if (value > maxValue) {
+                return 'tip-red-background';
+            }
+        }
+
+        return "";
     }
 
     static factory (dataService) {

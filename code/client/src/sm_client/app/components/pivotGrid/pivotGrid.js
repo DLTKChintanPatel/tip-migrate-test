@@ -1,3 +1,4 @@
+// LINT_TAG ACFFECE6E3B4D31A988F14F7E89D9768DD566BE7490253AD024128322FA3EC2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,6 +12,6 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 let pivotGridModule = angular.module('pivotgrid', [
     'ui.router', 'ui.bootstrap', 'app.common'
 ])
-.directive('tippivotgrid', pivotGridComponent);
+    .directive('tippivotgrid', pivotGridComponent);
 
 export default pivotGridModule;

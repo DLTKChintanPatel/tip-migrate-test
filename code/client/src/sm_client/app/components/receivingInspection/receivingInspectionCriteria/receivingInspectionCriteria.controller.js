@@ -1,4 +1,4 @@
-// LINT_TAG 963D10E65092E8C7C198C4887386F7D99340483A491AB4BDA469E99811FD99BF
+// LINT_TAG 1CA330E8F91764C28F9C1E3A4C036A44766AD5A66A4C5E84FD3B09F98DF87FCC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -485,6 +485,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
     }
 
+    attributeUpdate (row) {
+        if (row.measurementType == 'A' && row.sampleSize > 1 && this.countRIResultRows(row.riResultPk) == 1) {
+            if (row.failQty && row.failQty > 0) {
+                row.attribute = 'FAIL';
+            } else if (row.passQty && row.passQty > 0) {
+                row.attribute = 'PASS';
+            } else {
+                row.attribute = null;
+            }
+        }
+    }
+
     loadInspectionData() {
         this.zoom = 1;
         // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
@@ -672,10 +684,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 e.cancel = true;
                 return;
             }
-            if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && (e.row.data.passQty > 0 || e.row.data.failQty > 0)) || e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
-                e.cancel = true;
-                return;
-            }
+            // if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && (e.row.data.passQty > 0 || e.row.data.failQty > 0)) || e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
+            //     e.cancel = true;
+            //     return;
+            // }
             if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
                 e.cancel = true;
                 return;
@@ -729,6 +741,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
                                 if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
                                     self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                    self.attributeUpdate(self.domain.RICriteriaListData[c]);
                                 }
                             }
                             self.handleKeys(e, args);
@@ -790,6 +803,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
                                 if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
                                     self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                    self.attributeUpdate(self.domain.RICriteriaListData[c]);
                                 }
                             }
                         }
@@ -801,6 +815,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
                                 if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
                                     self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                    self.attributeUpdate(self.domain.RICriteriaListData[c]);
                                 }
                             }
                         }

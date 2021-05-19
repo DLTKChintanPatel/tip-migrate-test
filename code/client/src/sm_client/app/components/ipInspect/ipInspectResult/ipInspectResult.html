@@ -11,6 +11,12 @@
         <div class="col-xs-12 col-md-4">
             <div class="col-xs-12">
                     <div class="col-xs-12" style="padding-top:10px">
+                        <div class="row pull-right" style="margin-right: 0px">
+                            <button type="button" class="btn btn-default"
+                                ng-click="vm.openZoomMemo('inspRemMemoTraceable');" style="pointer-events: auto; cursor:pointer">
+                                <i class="glyphicon glyphicon-fullscreen noMargin"></i>
+                            </button>
+                        </div>
                         <label>{{vm.vari[0].INSPECTOR_REMARKS}}</label>
                     </div>
                 </div>
@@ -146,6 +152,12 @@
                 </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">
+                            <div class="row pull-right" style="margin-right: 0px">
+                                <button type="button" class="btn btn-default"
+                                    ng-click="vm.openZoomMemo('inspRemMemoNonTrace');" style="pointer-events: auto; cursor:pointer">
+                                    <i class="glyphicon glyphicon-fullscreen noMargin"></i>
+                                </button>
+                            </div>
                             <label>{{vm.vari[0].INSPECTOR_REMARKS}}</label>
                         </div>
                     </div>
@@ -861,3 +873,4 @@
         </div>
     </div>
 </div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
