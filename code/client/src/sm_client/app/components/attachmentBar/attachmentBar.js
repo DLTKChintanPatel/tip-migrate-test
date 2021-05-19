@@ -1,4 +1,4 @@
-// LINT_TAG 8DD58D5B1AF48EA410D08504BF4698A995DF2CAA858ED2A86CD1483B91F8F148
+// LINT_TAG 2C2269D843DF71D72CE8B38E3B6C07AC177987A91880249E54A20D3B35973262
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -880,7 +880,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     thisScope.downloadFile = function(aFile) {
-        if (aFile.storeFile != 'T') {
+        if (aFile.storeFile != 'T' && aFile.storeDoc != 'T' && !aFile.dmsn) {
             if (aFile.filename.indexOf('http://') === 0 || aFile.filename.indexOf('https://') === 0 || aFile.filename.indexOf('ftp://') === 0) {
                 window.open(aFile.filename);
             }
