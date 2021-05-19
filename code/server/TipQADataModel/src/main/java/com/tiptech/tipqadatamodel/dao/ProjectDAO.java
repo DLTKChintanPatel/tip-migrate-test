@@ -1,4 +1,4 @@
-// LINT_TAG DD159603D7322E93BB001027ADA1C049271699EDD50FAAB78688D040040E6C19
+// LINT_TAG F2B913EBA146B7D8E33D01EBF9B51452AE592502ABCA7F84269F57ED105D9BDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,7 +241,7 @@ public class ProjectDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(req.getContractType())){            
-            if(req.getDescription().contains("%") || req.getDescription().contains("_")){
+            if(req.getContractType().contains("%") || req.getContractType().contains("_")){
                 cr.add(Restrictions.like("contractType", req.getContractType()));
             }else{
                 cr.add(Restrictions.eq("contractType", req.getContractType()));
