@@ -1,4 +1,4 @@
-// LINT_TAG 7E766BAC88168F5128DD45004CC0D8A314395DAF702C4BCF24F0BFD512C53015
+// LINT_TAG 4B3BDB6EAB26EFE66EBC97424658D92E07E004E00A59659F134032A74319937C
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -141,7 +141,7 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
     openZoomMemo( ) {
         this.footerTextElement = {
             "id":            "footerText",
-            // "isReadOnly":    this.domain.isScreenReadOnly,
+            "isReadOnly":    this.isSnProcReportTypeViewOnly(),
             "dataSource":    this.domain.selectedListRow,
             "bindValue":     'bodyText',
             "ngChangeEvent": this.footerTextEdit,

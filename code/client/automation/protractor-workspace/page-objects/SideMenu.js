@@ -21,6 +21,7 @@ var SideMenu = function() {
     self.viewMonthlyResultsLink = self.scope.$('a[ui-sref="app.suppliermanagement.viewmonthlyresults.suppliergridview"]');
     self.documentViewerLink = self.scope.$('a[ui-sref="app.documentviewer.documentviewerquery"]');
     self.deviceApprovalLink = self.scope.$('a[ui-sref="app.deviceapproval"]');
+    self.riskManagementActionLink = self.scope.$('a[ui-sref="app.riskmanagement.rsklist"]');
     //Below link has since been removed?
     // self.shopFloorLink = self.scope.$('a[ui-sref=""]');
 
