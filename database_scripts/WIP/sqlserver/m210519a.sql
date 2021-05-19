@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 05/xx/2021
+   date: 05/19/2021
    versions: 10.0.0.16
    issue: TWJ-2265
    desc: Increase field size for SKIP_CHNG_REASON to 100 in RI_MASTER, RI_SKIP_LOT_HIST tables.
