@@ -1,4 +1,4 @@
-// LINT_TAG D7DAB395C9A44955F60EFBC44CE01A220E81D8A9455485B9CC1CAE34E9983FA0
+// LINT_TAG 2DC0E49684AC2F13CF4A7EAFA8BB6E1E0F09FF747B68C5E2325AC961E55DC0B9
 'use strict';
 import $log from 'hlog';
 
@@ -150,7 +150,7 @@ class FmeTrackingReportController extends FmeReportsController {
         }
 
         let upperCaseFields = [
-            "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "fmeDrawNum", "riskAssessmentLevel"
+            "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "fmeDrawNum"
         ];
 
         let dateFields = [
@@ -179,7 +179,7 @@ class FmeTrackingReportController extends FmeReportsController {
 
     resetFields() {
         let nullableFields = [
-            "fmeType", "partBuyer", "planner", "partNumber", "modelNumber", "whoModified", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "riskAssessmentLevel", "fmeDrawNum"
+            "fmeType", "partBuyer", "planner", "partNumber", "modelNumber", "whoModified", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "fmeDrawNum"
         ];
 
         nullableFields.forEach(fieldName => {
@@ -223,29 +223,6 @@ class FmeTrackingReportController extends FmeReportsController {
                 }
             } else {
                 this.record.siteCode = "";
-            }
-        });
-    }
-
-    getRiskAssessmentLevelList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "RStatus":      "A"
-        };
-        this.fmeTrackingReportService.getRiskAssessmentLevelList(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.riskAssessmentLevelList && data.riskAssessmentLevelList.length > 0) {
-                    this.riskAssessmentLevelList = [ "" ];
-                    data.riskAssessmentLevelList.forEach(element => {
-                        this.riskAssessmentLevelList.push(element.riskAssessmentLevel);
-                    });
-                    this.record.riskAssessmentLevel = this.riskAssessmentLevelList[0];
-                } else {
-                    this.riskAssessmentLevelList = [];
-                }
             }
         });
     }
