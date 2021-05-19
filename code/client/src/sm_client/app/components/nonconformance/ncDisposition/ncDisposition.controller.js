@@ -1,4 +1,4 @@
-// LINT_TAG 56C9CE0857957ECD9DCF930908E61F6423C4219DF422FB71D7A497554498514D
+// LINT_TAG 69E51050A720ED953EED6FECBB6A3D9F196299B5B2A20FFCAADFE61BB9075C8B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2438,9 +2438,10 @@ class ncDispositionController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
+        // }
         // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         // }
@@ -2931,7 +2932,7 @@ class ncDispositionController extends NonconformanceController {
                         this.isStandardTextUsed = true;
                         this.ncLineItem.dispMtsn = dispositionDataListGridData[0].standDispMtsn || 0;
                         this.handleNcLineLoad();
-                        if (!this.autoAssignSerial) {
+                        if (!this.autoAssignSerial && this.serialAssignGridData && this.serialAssignGridData.length > 0) {
                             this.updateQuantityBasedOnGrid();
                         }
                         this.finishedLoadingDefDispDesc = true;
@@ -6127,6 +6128,43 @@ class ncDispositionController extends NonconformanceController {
         }
 
         return false;
+    }
+
+    openPopup67() {
+        this.getNcPopup67Data();
+        angular.element("#popUp67Modal").modal("show");
+    }
+
+    getNcPopup67Data() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncRecord.ncsn,
+            "ncLetter":     this.ncLineItem.ncLetter,
+            "lineNumber":   this.ncLineItem.lineNumber
+        };
+        this.dataService.getNcPopup67Data(params)
+            .then(data => {
+                $log.info('NcPopup67Data: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gDllFormsRec = data.data.gDllFormsRec;
+                    this.popup67Obj = data.data.ncCostPopup;
+                }
+            });
+    }
+
+    updateNcCostPopupData() {
+        let params = { ...this.popup67Obj };
+        this.dataService.updateNcCostPopupData(params)
+            .then(data => {
+                $log.info('popUp75PnList: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
     }
 }
 

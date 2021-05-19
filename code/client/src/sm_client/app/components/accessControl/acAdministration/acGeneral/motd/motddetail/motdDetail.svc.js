@@ -96,6 +96,10 @@ class MotdDetailService {
                 });
                 pwAdminPropertyName = "pwadmin";
                 break;
+            case "RSK":
+                    pwAdminPromise = this.dataService.getRskPwAdmin(params);
+                    pwAdminPropertyName = "rskPwadmin";
+                    break;
             default:
                 break;
         }

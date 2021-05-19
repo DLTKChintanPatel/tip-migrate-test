@@ -1,4 +1,4 @@
-// LINT_TAG 46F18FD545A599D3FBCAF8E3F22347F273C24023F6B9443A9626157E6E13996F
+// LINT_TAG 65B08DFE5ACE3908D717AE975D1B0504E5A80FD15E715CBF1C0020146219E025
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -544,11 +544,18 @@ class SFEClockController extends ComponentController {
                     };
                     this.deferred.resolve(val);
                 } else {
-                    // do you want to clock off?
-                    let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
-                    this.warningMessage = t.replace("%1%", this.clockState.operationCode);
                     this.ynBranch = 'CheckClockOff';
-                    angular.element("#sfeClockYesNoModal").modal("show");
+                    if (this.sfeDomain.offClockOffWarn) {
+                        this.sfeClockYesNoYes();
+                    } else {
+                        // do you want to clock off?
+                        let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
+                        this.warningMessage = t.replace("%1%", this.clockState.operationCode);
+                        this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
+                        this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
+
+                        angular.element("#sfeClockYesNoModal").modal("show");
+                    }
                 }
             } else {
                 this.openSfeClockOnModal();
@@ -556,11 +563,17 @@ class SFEClockController extends ComponentController {
         } else if (!this.onFlag && !this.multiFlag) {
             // clock off
             if (this.clockState && this.clockState.transactType == 'I') {
-                // do you want to clock off?
-                let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
-                this.warningMessage = t.replace("%1%", this.clockState.operationCode);
                 this.ynBranch = 'WarnClockOff';
-                angular.element("#sfeClockYesNoModal").modal("show");
+                if (this.sfeDomain.offClockOffWarn) {
+                    this.sfeClockYesNoYes();
+                } else {
+                    // do you want to clock off?
+                    let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
+                    this.warningMessage = t.replace("%1%", this.clockState.operationCode);
+                    this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
+                    this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
+                    angular.element("#sfeClockYesNoModal").modal("show");
+                }
             } else {
                 // no need to clock off...
                 let val = {
@@ -582,11 +595,17 @@ class SFEClockController extends ComponentController {
                         };
                         this.deferred.resolve(val);
                     } else {
-                        // do you want to clock off?
-                        let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
-                        this.warningMessage = t.replace("%1%", this.clockState.operationCode);
                         this.ynBranch = 'CheckClockOffMulti';
-                        angular.element("#sfeClockYesNoModal").modal("show");
+                        if (this.sfeDomain.offClockOffWarn) {
+                            this.sfeClockYesNoYes();
+                        } else {
+                            // do you want to clock off?
+                            let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
+                            this.warningMessage = t.replace("%1%", this.clockState.operationCode);
+                            this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
+                            this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
+                            angular.element("#sfeClockYesNoModal").modal("show");
+                        }
                     }
                 } else {
                     if (this.doExtendChecks) {

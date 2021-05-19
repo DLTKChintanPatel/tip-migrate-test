@@ -1,4 +1,4 @@
-// LINT_TAG 11E6638579A81FDAF9D347ACF4157C6B9D0801C354750435AD4CFA40EDBBDB8E
+// LINT_TAG 3321243816C60A2C183DAFE77FA130E40612221BF287437B96A9375B59712546
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5276,7 +5276,10 @@ class IpInspectController extends ComponentController {
             "moduleType":    "IP",
             "businessUnit":  this.userData.businessUnit
         };
-        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        this.findFormLoaded.ncWorkflow = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        }, 0);
         return deferred.promise;
     }
 
@@ -5288,6 +5291,9 @@ class IpInspectController extends ComponentController {
         if (!flag && this.$state.current.name.includes("app.ipinspect.ipinspectident")) {
             this.scope.$broadcast('IP_RECORD_CHANGED');
         }
+        this.timeout(() => {
+            this.findFormLoaded.ncWorkflow = false;
+        }, 0);
     }
 
     checkNcWorkFlowValidation() {

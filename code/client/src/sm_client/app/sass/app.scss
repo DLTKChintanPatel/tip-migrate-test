@@ -911,6 +911,15 @@ a {
     font-size: 13px;
 }
 
+.tip-font-bold {
+  font-weight: bolder !important;
+  font-size: 16px !important;
+}
+
+.label-pull-right {
+  text-align: right
+}
+
 //auditProcess.html---------------------------
 
 //auditProcess.html-------------Bread crumb--------------
@@ -4881,6 +4890,11 @@ a.title, a > span.title {
     z-index: -10;
 }
 .apq-schedule-status {
+  option {
+    background-color: white !important;
+  }
+}
+.fme-schedule-status {
   option {
     background-color: white !important;
   }

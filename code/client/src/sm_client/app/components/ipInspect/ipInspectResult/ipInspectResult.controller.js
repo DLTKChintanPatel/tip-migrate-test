@@ -1,4 +1,4 @@
-// LINT_TAG 615D42296E01F1B66AB8E241900204300129CDF1E40C5AFC84DD11B9C5B5E2DC
+// LINT_TAG 4C244825E7CCFC4EBEC80BD858121A9C253AAB9B76D9E969FBD73ECD796F2999
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -10,6 +10,7 @@ import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFind
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 import { openUidForm } from '../../common/uidForm/uidForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class IpInspectResultController extends IpInspectController {
     constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService, messageDialogBoxService, notificationService ) {
@@ -113,6 +114,10 @@ class IpInspectResultController extends IpInspectController {
         $scope.$on( 'IP_RECORD_CANCEL', function () {
             self.resetToOrig();
         } );
+
+        this.instructionRemarksEdited = () => {
+            this.updateInstructionRemarks();
+        };
     }
 
     initGrids () {
@@ -1591,7 +1596,9 @@ class IpInspectResultController extends IpInspectController {
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
                     if (this.domain.locus == "SFE") {
+                        this.domain.externalDomain.offClockOffWarn = true;
                         runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                            this.domain.externalDomain.offClockOffWarn = false;
                             if ( result.clockedOff ) {
                                 this.getFinalClockState();
                             }
@@ -2442,9 +2449,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     onclickCreateNC () {
-        if ( this.ncTypeListGridData.length > 0 ) {
+        if ( this.ncTypeListGridData.length > 0) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
-            this.selectedNcType = ncTypes[0];
+            if (ncTypes && ncTypes.length) {
+                this.selectedNcType = ncTypes[0];
+            }
         }
         $log.info( 'Create NC Onclick' );
         let selectedKeys = [];
@@ -2491,9 +2500,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
-        if ( this.ncTypeListGridData.length > 0 ) {
+        if ( this.ncTypeListGridData.length > 0) {
             let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
-            this.selectedNcType = ncTypes[0];
+            if (ncTypes && ncTypes.length) {
+                this.selectedNcType = ncTypes[0];
+            }
         }
         $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
@@ -3487,6 +3498,18 @@ class IpInspectResultController extends IpInspectController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openZoomMemo(id) {
+        let inspectorRemarksElement = {
+            "id":            id,
+            "dataSource":    this,
+            "bindValue":     'currentInspectorRemarks',
+            "ngChangeEvent": this.instructionRemarksEdited,
+        };
+        this.zoomElement = inspectorRemarksElement;
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this);
     }
 
     dataModified() {

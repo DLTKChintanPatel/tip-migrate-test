@@ -1,4 +1,4 @@
-// LINT_TAG C570AA12846B72CD6E1159A0F8632CCBDCB18C644A6FFF9E36E8397B1EABC7B4
+// LINT_TAG A6A6A4AB405D6BBDDFF3256ABF0C8D5249B0A07D8E94A64ED955EEB260126F09
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,6 +9,7 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import { openCustomerFindForm } from '../common/customerFindForm/customerFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SerialAssignController extends ComponentController {
     constructor ( serialAssignService, dataService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
@@ -843,17 +844,23 @@ class SerialAssignController extends ComponentController {
                 "bindValue":      "usePickList"
             },
             {
-                "id":             "ulComments",
-                "elementType":    "textarea",
-                "displayLabelID": "UPPER_LEVEL_COMMENTS",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "tccData",
-                "bindValue":      "ulComments"
+                "id":                "ulComments",
+                "elementType":       "textarea",
+                "displayLabelID":    "UPPER_LEVEL_COMMENTS",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "tccData",
+                "bindValue":         "ulComments",
+                "ngChangeEventName": "updateComment",
+                "zoomMemoEventName": "openZoomMemoForm",
             }
         ];
+    }
+
+    updateComment () {
+        // Intentionally left blank, cannot be deleted
     }
 
     clickWarningOk () {
@@ -2447,6 +2454,12 @@ class SerialAssignController extends ComponentController {
     // ToDo: rjw 6/21/18 requirements missing for the functionality of this button.  Discuss w/Badri & Jim, deferred. Unsure if we even need this any longer
     // openSerialRangeReassign () {
     // }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
 }
 
 export default SerialAssignController;

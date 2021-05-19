@@ -1,4 +1,4 @@
-// LINT_TAG 6D1AF58D9453DD78C1DBB039E0C80638A3785F539E73910984FAB7C374701A5F
+// LINT_TAG 4C1ABEF688BE6D8A672A0100FED2CF79240356A5AC278B7E7AA4F72E59590D5B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -36,7 +36,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         context = this;
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK","SN", "SPC", "SM", "TM", "TCM","RSK"];
         this.selectedModule = this.module[0];
         this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);
@@ -56,6 +56,9 @@ class AppController extends ComponentController {
                 case 'DM':
                     self.dmTreeGridList = self.favorite.dmMenu;
                     break;
+                case 'FME':
+                    self.dmTreeGridList = self.favorite.fmeMenu;
+                    break;
                 case 'GT':
                     self.dmTreeGridList = self.favorite.gtMenu;
                     break;
@@ -67,6 +70,9 @@ class AppController extends ComponentController {
                     break;
                 case 'RI':
                     self.dmTreeGridList = self.favorite.riMenu;
+                    break;
+                case 'RSK':
+                    self.dmTreeGridList = self.favorite.rskMenu;
                     break;
                 case 'SN':
                     self.dmTreeGridList = self.favorite.snMenu;
@@ -245,14 +251,17 @@ class AppController extends ComponentController {
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
-                self.isAPQEnabled = self.isModuleEnabled('APQ');
+              //  self.isAPQEnabled = self.isModuleEnabled('APQ');
+                self.isRSKEnabled = self.isModuleEnabled('RSK');
                 self.isCAEnabled = self.isModuleEnabled('CA');
                 self.isCHEnabled = self.isModuleEnabled('CH');
                 self.isDMEnabled = self.isModuleEnabled('DM');
+                self.isFMEEnabled = self.isModuleEnabled('FME');
                 self.isGTEnabled = self.isModuleEnabled('GT');
                 self.isIPEnabled = self.isModuleEnabled('IP');
                 self.isNCEnabled = self.isModuleEnabled('NC');
                 self.isRIEnabled = self.isModuleEnabled('RI');
+                self.isRSKEnabled = self.isModuleEnabled('RSK');
                 self.isSNEnabled = self.isModuleEnabled('SN');
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
@@ -1301,7 +1310,11 @@ class AppController extends ComponentController {
 
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
+        if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            this.$state.go("app.sfedashboard");
+        } else {
         this.$state.go("app.dashboard");
+    }
     }
 
     switchApplication(moduleId, confirm) {
@@ -1462,6 +1475,23 @@ class AppController extends ComponentController {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
             this.defaultOperationCode = rowData[0].operationCode;
         }
+    }
+
+    getMenuAccessMatch (match) {
+        if (this.userData && this.userData.menuAccessMap) {
+            let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
+            if (key) {
+                return this.userData.menuAccessMap[key].accessType;
+            } else {
+                return 'N';
+            }
+        } else {
+            return 'N';
+        }
+    }
+
+    userCanViewPageMatch (match) {
+        return this.getMenuAccessMatch(match) && this.getMenuAccessMatch(match) != 'N';
     }
 
     userCanViewPage(menuItem) {
@@ -1651,6 +1681,7 @@ class AppController extends ComponentController {
                 this.setSelectedFavoriteMenu(ldata.snMenu, this.favorite.snMenu);
                 this.setSelectedFavoriteMenu(ldata.spcMenu, this.favorite.spcMenu);
                 this.setSelectedFavoriteMenu(ldata.tmMenu, this.favorite.tmMenu);
+                this.setSelectedFavoriteMenu(ldata.rskMenu, this.favorite.rskMenu);
             } else {
                 this.getDefaultFavoriteMenu();
             }
@@ -1707,11 +1738,17 @@ class AppController extends ComponentController {
                 case 'DM':
                     availableMenuItems = this.getDMMenu();
                     break;
+                case 'FME':
+                    availableMenuItems = this.getFMEMenu();
+                    break;
                 case 'IP':
                     availableMenuItems = this.getIPMenu();
                     break;
                 case 'RI':
                     availableMenuItems = this.getRIMenu();
+                    break;
+                case 'RSK':
+                    availableMenuItems = this.getRSKMenu();
                     break;
                 case 'SN':
                     availableMenuItems = this.getSNMenu();
@@ -1745,8 +1782,8 @@ class AppController extends ComponentController {
     }
 
     getDefaultFavoriteMenu() {
-        this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu = this.favorite.gtMenu =
-            this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu = this.favorite.snMenu =
+        this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu = this.favorite.fmeMenu = this.favorite.gtMenu =
+            this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.rskMenu = this.favorite.smMenu = this.favorite.snMenu =
             this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
@@ -1754,10 +1791,12 @@ class AppController extends ComponentController {
             this.favorite.caMenu = this.getCAMenu();
             this.favorite.chMenu = this.getCHMenu();
             this.favorite.dmMenu = this.getDMMenu();
+            this.favorite.fmeMenu = this.getFMEMenu();
             this.favorite.gtMenu = this.getGTMenu();
             this.favorite.ipMenu = this.getIPMenu();
             this.favorite.ncMenu = this.getNCMenu();
             this.favorite.riMenu = this.getRIMenu();
+            this.favorite.rskMenu = this.getRSKMenu();
             this.favorite.smMenu = this.getSMMenu();
             this.favorite.snMenu = this.getSNMenu();
             this.favorite.spcMenu = this.getSPCMenu();
@@ -1855,6 +1894,11 @@ class AppController extends ComponentController {
         return this.buildFavoritesMenu(menu);
     }
 
+    getFMEMenu() {
+        let menu = this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
+    }
+
     getCHMenu() {
         let menu = this.getComplaintHandling(this.vari[0]).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu);
@@ -1867,6 +1911,11 @@ class AppController extends ComponentController {
 
     getAMMenu() {
         let menu = this.getAuditManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
+    }
+
+    getRSKMenu() {
+        let menu = this.getRiskManagement(this.vari[0]).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu);
     }
 
@@ -2066,6 +2115,11 @@ class AppController extends ComponentController {
                 this.megaMenuItem = this.getDocumentManagement(this.vari[0]);
                 break;
             }
+            case 'FME': {
+                $("#dmMenuLink").addClass("bold-main-menu");
+                this.megaMenuItem = this.getFailureModeEffects(this.vari[0]);
+                break;
+            }
             case 'IP': {
                 $("#ipMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getInProcessInspection(this.vari[0]);
@@ -2074,6 +2128,11 @@ class AppController extends ComponentController {
             case 'RI': {
                 $("#" + elemId).addClass("bold-main-menu");
                 this.megaMenuItem = this.getReceivingInspection(this.vari[0]);
+                break;
+            }
+            case 'RSK': {
+                $("#" + elemId).addClass("bold-main-menu");
+                this.megaMenuItem = this.getRiskManagement(this.vari[0]);
                 break;
             }
             case 'SN': {
@@ -3892,6 +3951,207 @@ class AppController extends ComponentController {
                                         "url":        "app.canotificationtemplate",
                                         "parentName": "app.canotificationtemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmNotificationTemplate416 ? this.userData.menuAccessMap.CAfrmNotificationTemplate416.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+        return megaMenu;
+    }
+
+    getFailureModeEffects(lang) {
+        let megaMenu = {
+            "megaMenu": {
+                "heading":  lang.FAILURE_MODE_EFFECTS,
+                "menuItem": [
+                    {
+                        "menuName": lang.PROCESS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeProcess'),
+                                        "name":       lang.FAILURE_MODE_EFFECTS,
+                                        "url":        "app.failuremodeeffects.fmelist",
+                                        "parentName": "app.failuremodeeffects",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeProcess')
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.ADMINISTRATION,
+                        "ul":       [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmGCategoryCode'),
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodelist",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmGCategoryCode')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('FMEfrmFmeDetectionControl'),
+                                        "name":       lang.DETECTION_CONTROL,
+                                        "url":        "app.codemaintenance.detectioncontrol.detectioncontrollist",
+                                        "parentName": "app.codemaintenance.detectioncontrol",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeDetectionControl')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('FMEfrmFmeFailureMode'),
+                                        "name":       lang.FAILURE_MODE,
+                                        "url":        "app.codemaintenance.failuremode.failuremodelist",
+                                        "parentName": "app.codemaintenance.failuremode",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeFailureMode')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('FMEfrmFmePreventionControl'),
+                                        "name":       lang.PREVENTION_CONTROL,
+                                        "url":        "app.codemaintenance.preventioncontrol.preventioncontrollist",
+                                        "parentName": "app.codemaintenance.preventioncontrol",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmePreventionControl')
+                                    }
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeEscalation'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.fmeescalation.fmeescalationlist",
+                                        "parentName": "app.fmeescalation",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeEscalation')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeVoid'),
+                                        "name":       lang.VOID_FME,
+                                        "url":        "app.fmevoid.fmevoidquery",
+                                        "parentName": "app.fmevoid",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeVoid')
+                                    }
+                                ]
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeProcessReportType'),
+                                        "name":       lang.FME_PROCESS_REPORT_TYPE,
+                                        "url":        "app.fmeprocessreporttype.fmeprocessreporttypelist",
+                                        "parentName": "app.fmeprocessreporttype",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeProcessReportType')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeType'),
+                                        "name":       lang.FME_TYPE,
+                                        "url":        "app.fmetype.fmetypelist",
+                                        "parentName": "app.fmetype",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeType')
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+        return megaMenu;
+    }
+
+    getRiskManagement(lang) {
+        let megaMenu = {
+            "megaMenu": {
+                "heading":  lang.RISK_MANAGEMENT,
+                "menuItem": [
+                    {
+                        "menuName": lang.PROCESS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPageMatch('RSKfrmRskProcess2500'),
+                                        "name":       lang.RISK_MANAGEMENT,
+                                        "url":        "app.riskmanagement.rsklist",
+                                        "parentName": "app.riskmanagement",
+                                        "accessType": this.getMenuAccessMatch('RSKfrmRskProcess2500')
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmRiskTracking2502'),
+                                        "name":       lang.RISK_TRACKING,
+                                        "url":        "app.risktracking.risktracking",
+                                        "parentName": "app.risktracking",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRiskTracking2502 ? this.userData.menuAccessMap.RSKfrmRiskTracking2502.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.ADMINISTRATION,
+                        "ul":       [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskPotentialAreasOfImpact2505'),
+                                        "name":       lang.POTENTIAL_AREAS_OF_IMPACT,
+                                        "url":        "app.operationcode.operationcodequery",
+                                        "parentName": "app.operationcode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact2505 ? this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact2505.accessType : "N"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskEscalation2507'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                                        "parentName": "app.ipcommoditytocommonrelation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation2507 ? this.userData.menuAccessMap.RSKfrmRskEscalation2507.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskVoid2507'),
+                                        "name":       lang.VOID_RSK,
+                                        "url":        "app.rskvoid.voidrsk",
+                                        "parentName": "app.rskvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid2507 ? this.userData.menuAccessMap.RSKfrmRskVoid2507.accessType : "N"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType2510'),
+                                        "name":       lang.RSK_PROCESS_REPORT_TYPE,
+                                        "url":        "app.rskprocessreporttype.rskprocessreporttype",
+                                        "parentName": "app.rskprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType2510 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType2510.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskType2510'),
+                                        "name":       lang.RSK_TYPE,
+                                        "url":        "app.rsktype.rsktypelist",
+                                        "parentName": "app.rsktype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskType2510 ? this.userData.menuAccessMap.RSKfrmRskType2510.accessType : "N"
                                     }
                                 ]
                             }
@@ -5776,6 +6036,13 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "FME")).length == 0) {
+                modList = modList.filter(row => row.appliesToFme === "T");
+                this.openedModules.push("FME");
+            } else {
+                modList = [];
+            }
         } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "GT")).length == 0) {
                 modList = modList.filter(row => row.appliesToGt === "T");
@@ -5801,6 +6068,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "RI")).length == 0) {
                 modList = modList.filter(row => row.appliesToRi === "T");
                 this.openedModules.push("RI");
+            } else {
+                modList = [];
+            }
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
+                modList = modList.filter(row => row.appliesToRsk === "T");
+                this.openedModules.push("RSK");
             } else {
                 modList = [];
             }
@@ -5843,6 +6117,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "APQ")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToApq === "T");
                 this.openedModules.push("APQ");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
+                this.openedModules.push("RSK");
             } else {
                 modList = [];
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 4722770EAC87F56A77CA9306BC827D1C23896F02CA5CE46E4CD54FC622C3487F
+// LINT_TAG 1C9C55FEDCBD294A934997DBB9160BDFBE99D1860FE9D13B1D12CA3A93D5CE5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -70,7 +70,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.supportedModules = [ { "modLinkFrom": 'AM' },
             { "modLinkFrom": 'CA' },
             { "modLinkFrom": 'CH' },
-            { "modLinkFrom": 'NC' } ];
+            { "modLinkFrom": 'NC' },
+            { "modLinkFrom": 'FME' }
+        ];
         this.caLinkedDocumentGridContainer = this.enums.CA_LINKED_DOCUMENT_GRID_CONTAINER;
         this.caLinkedDocumentGridGenericName = this.enums.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
         this.caLinkedDocumentGridConfig = null;
@@ -3220,7 +3222,9 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
-                if ((this.caLinkedDocumentModified &&
+                if (e.row.data.modLinkFrom == 'FME' && e.row.data.ismaster == 'T') {
+                    e.editorOptions.disabled = true;
+                } else if ((this.caLinkedDocumentModified &&
                     (e.row.data.caLinkedDocumentsPk != this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk)) ||
                     (e.row.data.modLinkFrom == this.caRecord.modLinkFrom && e.row.data.modLinkSn == this.caRecord.modLinkSn)) {
                     e.editorOptions.disabled = true;
@@ -3381,7 +3385,7 @@ class CaIdentificationController extends CorrectiveActionController {
             (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
             !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
-            if (row) {
+            if (row && !(row.modLinkFrom == 'FME' && row.ismaster == 'T')) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
             } else {
                 return false;

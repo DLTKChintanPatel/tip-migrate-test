@@ -1,4 +1,4 @@
-// LINT_TAG 51A761AD60F695A65C3751FCD542939F8A6996627407F45B1AB06B26BCE44B4
+// LINT_TAG 90A8BF32855F6E35823A7FA4DEBC7F309BC5C5C295E2ED04C544670E9AC9A072
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -4601,6 +4601,12 @@ class NonconformanceController extends ComponentController {
 
     isShopFloorNcViewOnly() {
         return this.domain.isShopFloorNc && lodash.get(this, 'userData.menuAccessMap.SFEfrmSfeProcess822.accessType', 'V') !== 'E';
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.domain.findFormLoaded.ncWorkflow = false;
+        }, 0);
     }
 }
 

@@ -63,6 +63,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToIP = undefined;
         this.appliesToSR = undefined;
         this.appliesToAPQ = undefined;
+        this.appliesToRSK = undefined;
         this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
@@ -92,6 +93,7 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToCH":            this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
             "appliesToSR":            this.appliesToSR == true ? "T" : (this.appliesToSR == false ? 'F' : this.appliesToSR),
             "appliesToAPQ":           this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
+            "appliesToRSK":           this.appliesToRSK == true ? "T" : (this.appliesToRSK == false ? 'F' : this.appliesToRSK),
             "dataCaptureLevel":       this.dataCaptureLevel,
             "isFromDataSegmentQuery": true,
             "RStatus":                this.domain.active == true ? "A" : "I"

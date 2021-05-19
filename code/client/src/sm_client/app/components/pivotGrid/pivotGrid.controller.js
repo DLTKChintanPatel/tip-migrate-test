@@ -1,3 +1,4 @@
+// LINT_TAG D323123BE6DA2F429D9B49DFA3C4D520B4A9DB23EA7393EA3F0F37062629A764
 'use strict';
 import $log from 'hlog';
 
@@ -7,16 +8,41 @@ class PivotGridController {
         this.pivotGridDefaultConfig = null;
         this.pivotgridchartcontainer;
         this.pivotgridcontainer;
-            }
+        this.types = [ "Bar", "Line", "Area", "Fullstackedline" ];
+        this.currentType = this.types[0];
 
-    getPivotGridDefaultConfig() {
-        var self = this;
+        this.charttypes = {
+            "items":          this.types,
+            "bindingOptions": {
+                "value": "vm.currentType"
+            }
+        };
+
+        this.closepivotmodel = {
+            "icon":    "close",
+            "onClick": function ( e ) {
+                angular.element( '#pivotGrid' ).modal( 'hide' );
+            },
+        };
+    }
+
+    getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric) {
+        let configList = globalConfigList[pivotGridContainer] = [];
         this.pivotGridDefaultConfig = {
             "gridConfig": {
                 "onContentReady": function(e) {
                     console.log('onContentReady');
-                        var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
-                        e.component.bindChart(chartInstance);
+                    var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
+                    e.component.bindChart(chartInstance);
+
+                    var baseComponentHeight = $("#pivotGridDiv").height();
+                    var rowCount = e.element.find(".dx-pivotgrid-vertical-headers").find("table")[0].rows.length;
+                    var heightBasedOnRowCount = (((rowCount == 0) ? (rowCount + 3) : rowCount + 2) * 40);
+                    if (heightBasedOnRowCount >= baseComponentHeight) {
+                        e.component.option("height", baseComponentHeight);
+                    } else {
+                        e.component.option("height", 'auto');
+                    }
                 },
                 "allowSortingBySummary": true,
                 "allowFiltering":        true,
@@ -29,6 +55,9 @@ class PivotGridController {
                     "enabled": true,
                     "height":  400
                 },
+                "export": {
+                    "enabled": true
+                }
             },
             "chartConfig": {
                 "commonSeriesSettings": {
@@ -49,28 +78,53 @@ class PivotGridController {
                     "border":              { "visible": true }
                 },
                 "title":  "",
-                    }
+                "export": {
+                    "enabled": true
+                },
+            },
+            "fieldChooserOptions": {
+                "texts": {
+                    "allFields":    "All",
+                    "columnFields": "Columns",
+                    "dataFields":   "Data",
+                    "rowFields":    "Rows",
+                    "filterFields": "Filter"
+                },
+            },
+            "deletePivConfig": {
+                "icon":    "trash",
+                "onClick": function ( e ) {
+                    pageScope.onGridConfigDeleteClick( pivotGridContainer, false, pageScope );
+                }
+            },
+            "savePivConfig": {
+                "icon":    "save",
+                "onClick": function ( e ) {
+                    angular.element( '#' + pivotGridContainer + 'Config' ).modal( 'show' );
+                }
+            },
+            "gridLayoutSelectConfig": {
+                "width":         200,
+                "items":         configList,
+                "displayExpr":   "text",
+                "valueExpr":     "value",
+                // value: "config1",
+                "onInitialized": function ( e ) {
+                    pageScope.onInitializedGridConfigList( pivotGridContainer, pivotGridContainerGeneric, configList, e.component );
+                },
+                "onValueChanged": function ( e ) {
+                    pageScope.onValueChangedGridConfig( pivotGridContainer, this.vm.pivotgridfieldchooser.dataSource, e.value );
+                }
+            }
 
         };
 
         return this.pivotGridDefaultConfig;
     }
 
-    showFieldChooser() {
-        var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
-        pivotGridInstance.getFieldChooserPopup().show();
+    closeModal ( modal ) {
+        angular.element( '#' + modal ).modal( 'hide' );
     }
-}
-
-export function bindChart(thisGrid, pageScope, pivotConfig) {
-    //var pivotGrid = thisGrid.component;
-    var test = {
-        "aa": {
-            "onInitialized": function (e) {
-                console.log("here");
-            }
-        }
-    };
 }
 
 export default PivotGridController;

@@ -1,4 +1,4 @@
-// LINT_TAG A4B859464600646338CDCEDAA73B0E0110FBFD4C7639A2D150D64D1FADA5E975
+// LINT_TAG 2BDD8C2C7E7D694BEED2C86712BA40FCFE5934E2EE577F3514ED2DDE4C7B21DE
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -207,6 +207,8 @@ class SfeTestInspectListController extends SfeTestInspectController {
             //Already clokcked on to other operation
             let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
             this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
+            this.warningMessage = this.warningMessage.replace( "%2%", this.domain.clockState.stepOrder );
+            this.warningMessage = this.warningMessage.replace( "%3%", this.domain.clockState.stepOrderSub );
             angular.element( "#tiAlreadyClockedOnModal" ).modal( "show" );
         } else if ( this.domain.clockState && this.domain.clockState.transactType == "I" && this.checkMatchStep() ) {
             //Already clokcked on to current operation
@@ -269,6 +271,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
         let workCenter = clockOn ? (this.domain.step ? this.domain.step.workCenter : 0) : this.domain.clockState.workCenter;
         let deptNum = clockOn ? (this.domain.step ? this.domain.step.deptCode : null) : this.domain.clockState.deptNum;
         let operationCode = clockOn ? (this.domain.step ? this.domain.step.operationCode : null) : this.domain.clockState.operationCode;
+        let operationStatus = clockOn ? (this.domain.step ? this.domain.step.operationStatus : null) : this.domain.clockState.operationStatus;
         if ( this.domain.woInfo && workOrder && this.domain.step && operationCode ) {
             let sfeClock = {
                 "clockSn":        0,
@@ -287,7 +290,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
             };
             let gWorkOrderStep = {
                 "workOrder":       workOrder,
-                "operationStatus": operationCode,
+                "operationStatus": operationStatus,
                 "whoModifiedStep": this.userData.loginId,
                 "stepOrder":       stepOrder,
                 "stepOrderSub":    stepOrderSub,
@@ -323,6 +326,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
                         this.clockOnOrClockOff(true);
                     } else {
                         this.createTestInspect();
+                    }
+                    if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.domain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                        this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
                     }
                     // this.scope.$broadcast('LOAD_OPERATIONS');
                 }

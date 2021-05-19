@@ -1,4 +1,4 @@
-// LINT_TAG B025588F131AA4568458DD2974D0DD2357ED1BB7642FBC2E09295D54793BCC30
+// LINT_TAG D4A9888513007512CBD5E17E61BFEFCB9D1FBF3EDF833C7761062CB4116E7A96
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -313,13 +313,13 @@ class ReceivingInspectionCriteriaService {
             "minWidth":     '100',
             "dataField":    'operationStatus',
             "caption":      lang.CRITERIA_STATUS,
-            "cellTemplate": function (container, options) {
-                if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && (options.data.passQty > 0 || options.data.failQty > 0)) || options.data.operationStatus == 'SOURCE' || options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                } else {
-                    container[0].innerText = '';
-                }
-            },
+            // "cellTemplate": function (container, options) {
+            //     if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && (options.data.passQty > 0 || options.data.failQty > 0)) || options.data.operationStatus == 'SOURCE' || options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+            //         container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+            //     } else {
+            //         container[0].innerText = '';
+            //     }
+            // },
             "allowEditing": allowEdit
         },
         {

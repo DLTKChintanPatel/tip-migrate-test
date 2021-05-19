@@ -1,5 +1,4 @@
-
-// LINT_TAG 68D781B868EA06846B62790F2869B86DB319895A8C264F1716508886286DC84D
+// LINT_TAG BCEBF75A51D6BA44D69C9CC69A44A79CE638EB1AF2C3F8BADBF050ECC1138AE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1607,14 +1606,18 @@ class DataService {
             "businessUnit": user.getUserData().businessUnit,
             "whereFrom":    whereFrom
         };
-        let key = JSON.stringify(params);
-        if (this.gridLayoutConfigCache[key]) {
-            d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
+        if (gridName) {
+            let key = JSON.stringify(params);
+            if (this.gridLayoutConfigCache[key]) {
+                d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
+            } else {
+                this.doPut('getGridConfigList', params, true).then(result => {
+                    this.gridLayoutConfigCache[key] = result.data.gridConfigs;
+                    d.resolve(angular.copy(result.data.gridConfigs));
+                });
+            }
         } else {
-            this.doPut('getGridConfigList', params, true).then(result => {
-                this.gridLayoutConfigCache[key] = result.data.gridConfigs;
-                d.resolve(angular.copy(result.data.gridConfigs));
-            });
+            d.resolve();
         }
         return d.promise();
     }
@@ -3373,6 +3376,14 @@ class DataService {
         }
     }
 
+    validateLoginId(params, hideLoadPanel) {
+        if (hideLoadPanel) {
+            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+        } else {
+            return this.doPut('nc/validateLoginId', params);
+        }
+    }
+
     getApprGroupsIds(params) {
         return this.doPut('ac/getApprGroupsIds', params);
     }
@@ -3504,6 +3515,15 @@ class DataService {
 
     saveUpdateNcPopup75DetailData(params) {
         return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    // NC Popup 37
+    getNcPopup67Data(params) {
+        return this.doPut('nc/getNcPopup67Data', params);
+    }
+
+    updateNcCostPopupData(params) {
+        return this.doPut('nc/updateNcCostPopupData', params);
     }
 
     getPopupListData(params) {
@@ -4292,12 +4312,20 @@ class DataService {
         return this.doPut('apq/pwAdmin', params);
     }
 
+    getFmePwAdmin(params) {
+        return this.doPut('fme/pwAdmin', params);
+    }
+
     getSpcPwAdmin(params) {
         return this.doPut('spc/pwAdmin', params);
     }
 
     getSrPwAdmin(params) {
         return this.doPut('sm/pwAdmin', params);
+    }
+
+    getRskPwAdmin(params) {
+        return this.doPut('rsk/pwAdmin', params);
     }
 
     //////////// End of PwAdmins
@@ -5333,6 +5361,30 @@ class DataService {
 
     saveUpdateBinLocation(params) {
         return this.doPut('cm/updateSaveBinLocation', params);
+    }
+
+    getDetectionControlList(params) {
+        return this.doPut('cm/getDetectionControlList', params);
+    }
+
+    saveUpdateDetectionControl(params) {
+        return this.doPut('cm/updateSaveDetectionControl', params);
+    }
+
+    getPreventionControlList(params) {
+        return this.doPut('cm/getPreventionControlList', params);
+    }
+
+    saveUpdatePreventionControl(params) {
+        return this.doPut('cm/updateSavePreventionControl', params);
+    }
+
+    getFailureModeList(params) {
+        return this.doPut('cm/getFailureModeList', params);
+    }
+
+    saveUpdateFailureMode(params) {
+        return this.doPut('cm/updateSaveFailureMode', params);
     }
 
     getCauseCodeList(params) {
@@ -9460,6 +9512,10 @@ class DataService {
         return this.doPut('saveOrUpdateAdvProductQualityModule', params);
     }
 
+    saveOrUpdateFailureModeEffectsModule(params) {
+        return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
+    }
+
     getSecGrpToApqTypeRelList(params) {
         return this.doPut("securityGroup/apqTypeRel/list", params);
     }
@@ -9540,6 +9596,142 @@ class DataService {
         return this.doPut('apq/saveApqEscalationData', params);
     }
 
+    saveOrUpdateFmeType(params) {
+        return this.doPut('fme/saveOrUpdateFmeType', params);
+    }
+
+    getFmeTypeList(params) {
+        return this.doPut('fme/getFmeTypeList', params);
+    }
+
+    deleteFmeType(params) {
+        return this.doPut('fme/deleteFmeType', params);
+    }
+
+    getFmeTypeHistList(params) {
+        return this.doPut('fme/getFmeTypeHistList', params);
+    }
+
+    getFmeTypeApprGroupRelList(params) {
+        return this.doPut('fme/getFmeTypeApprGroupRelList', params);
+    }
+
+    getFmeTypesForReport(params) {
+        return this.doPut('fme/getFmeTypesForReport', params);
+    }
+
+    printFmeTrackingReport(params) {
+        return this.doPut("fme/getFmeTrackingReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateSaveFmeApprGroupRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeApprGroupRelRecord', params);
+    }
+
+    deleteFmeTypeApprGroupRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeApprGroupRelRecord', params);
+    }
+
+    queryFmeList(params) {
+        return this.doPut('fme/queryFmeList', params);
+    }
+
+    getSavedCustomElementDataForFme(params) {
+        return this.doPut('fme/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForFme(params) {
+        return this.doPut('fme/dataCapture/saveData', params);
+    }
+
+    getSecGrpToFmeTypeRelList(params) {
+        return this.doPut("securityGroup/fmeTypeRel/list", params);
+    }
+
+    updateSecGrpToFmeTypeRel(params) {
+        return this.doPut("securityGroup/fmeTypeRel/update", params);
+    }
+
+    getFmeTypeReportTypeRelList(params) {
+        return this.doPut('fme/getFmeTypeReportTypeRelList', params);
+    }
+
+    updateSaveFmeReportTypeRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeReportTypeRelRecord', params);
+    }
+
+    deleteFmeTypeReportTypeRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeReportTypeRelRecord', params);
+    }
+
+    getFmeTypeCaTypeRelList(params) {
+        return this.doPut('fme/getFmeTypeCaTypeRelList', params);
+    }
+
+    updateSaveFmeCaTypeRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeCaTypeRelRecord', params);
+    }
+
+    deleteFmeTypeCaTypeRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeCaTypeRelRecord', params);
+    }
+
+    getFmeTypeTaskPlanTempRelList(params) {
+        return this.doPut('fme/getFmeTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveFmeTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteFmeTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeTaskPlanTempRelRecord', params);
+    }
+
+    getFmeData(params) {
+        return this.doPut('fme/getFmeData', params);
+    }
+
+    getFmeAuxiliaryData(params) {
+        return this.doPut('fme/getFmeAuxiliaryData', params);
+    }
+
+    getFmeVoidList(params) {
+        return this.doPut('fme/getFmeVoidData', params);
+    }
+
+    voidFme(params) {
+        return this.doPut('fme/voidFmeDocument', params);
+    }
+
+    deleteFme(params) {
+        return this.doPut('fme/delete', params);
+    }
+
+    getFmeProcessReportList(params) {
+        return this.doPut('fme/getFmeProcessReportList', params);
+    }
+
+    updateSaveFmeProcessReportRecord(params) {
+        return this.doPut('fme/updateSaveFmeProcessReportRecord', params);
+    }
+
+    deleteFmeProcessReportRecord(params) {
+        return this.doPut('fme/deleteFmeProcessReportRecord', params);
+    }
+
+    getFmeListForEscFme(params) {
+        return this.doPut('fme/getFmeListForEscFme', params);
+    }
+
+    getFmeTypeListforCurrentBu(params) {
+        return this.doPut('fme/getFmeTypeListForEscFme', params);
+    }
+
+    saveFmeEscalationData(params) {
+        return this.doPut('fme/saveFmeEscalationData', params);
+    }
+
     getGCategoryList(params) {
         return this.doPut("cm/getGCategoryList", params);
     }
@@ -9582,6 +9774,38 @@ class DataService {
 
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
+    }
+
+    saveOrUpdateFmeRecord(params) {
+        return this.doPut('fme/createOrUpdate', params);
+    }
+
+    getFmeTypesToCreate(params) {
+        return this.doPut('fme/getFmeTypesToCreate', params);
+    }
+
+    getFmeTypeHist(params) {
+        return this.doPut('fme/getFmeTypeHist', params);
+    }
+
+    getFmeSubscriptionList(params) {
+        return this.doPut('subscription/getFmeSubscriptionList', params);
+    }
+
+    updateSaveFmeSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveFmeSubscriptionRelation', params);
+    }
+
+    deleteFmeSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
+    }
+
+    getFmeTaskPlanList(params) {
+        return this.doPut('fme/getFmeTaskPlanList', params);
+    }
+
+    saveFmeTaskPlans(params) {
+        return this.doPut('fme/saveFmeTaskPlans', params);
     }
 
     saveOrUpdateSrLetterDistribution(params) {
@@ -9634,6 +9858,50 @@ class DataService {
 
     reassignApqRecord(params) {
         return this.doPut('apq/reassignApqRecord', params);
+    }
+
+    getFmeApprovalsList(params) {
+        return this.doPut('fme/getFmeApprovalsList', params);
+    }
+
+    createOrUpdateFmeApproval(params) {
+        return this.doPut('fme/createOrUpdateFmeApproval', params);
+    }
+
+    updateFmeApprovalCommentsAndAttach(params) {
+        return this.doPut('fme/updateFmeApprovalCommentsAndAttach', params);
+    }
+
+    saveFmeApprovalList(params) {
+        return this.doPut('fme/saveApprovalList', params);
+    }
+
+    processToNextFMEStatus(params) {
+        return this.doPut('fme/processToNextStatus', params);
+    }
+
+    reverseFmeRecord(params) {
+        return this.doPut('fme/reverseFmeRecord', params);
+    }
+
+    getFmeActionHistoryList(params) {
+        return this.doPut('fme/getFmeActionHistoryList', params);
+    }
+
+    getFmeProcessReportTypeList(params) {
+        return this.doPut('fme/getFmeProcessReportTypeList', params);
+    }
+
+    getFmeTypeToRptTypeRelList(params) {
+        return this.doPut('fme/getFmeTypeToRptTypeRelList', params);
+    }
+
+    downloadFmeProcessReport(params) {
+        return this.doPut("fme/fmeProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    reassignFmeRecord(params) {
+        return this.doPut('fme/reassignFmeRecord', params);
     }
 
     saveLabelData(params) {
@@ -9730,6 +9998,40 @@ class DataService {
 
     checkSerialsForNcHoldStatus(params) {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    getOperatorStatus(params) {
+        return this.doPut('SFEDashboard/getOperatorStatus', params);
+    }
+
+    getOperatorRecentActivity(params) {
+        return this.doPut('SFEDashboard/getOperatorRecentActivity', params);
+    }
+
+    getOperatorNcActivity(params) {
+        return this.doPut('SFEDashboard/getOperatorNcActivity', params);
+    }
+    getOperatorSkills(params) {
+        return this.doPut('SFEDashboard/getOperatorSkills', params);
+    }
+    getUnassignedOperations(params) {
+        return this.doPut('SFEDashboard/getUnassignedOperations', params);
+    }
+
+    saveSfeOperator(params) {
+        return this.doPut('SFEDashboard/saveSfeOoperator', params);
+    }
+
+    saveOrUpdateRiskManagementModule(params) {
+        return this.doPut('saveriskmanagementmoduledata', params);
+    }
+
+    getSecGrpToRskTypeRelList(params) {
+        return this.doPut("securityGroup/rskTypeRel/list", params);
+    }
+    //Risk Management -> Rsk Type
+    getRskTypeCurrentList(params) {
+        return this.doPut('rsk/getRskTypeList', params);
     }
 
     lookupLotCode (params, hideLoadPanel = false) {

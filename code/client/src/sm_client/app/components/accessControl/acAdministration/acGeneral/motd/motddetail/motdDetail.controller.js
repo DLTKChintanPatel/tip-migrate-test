@@ -50,7 +50,8 @@ class MotdDetailController extends MotdController {
             "SPC",
             "SR",
             "TM",
-            "APQ" ];
+            "APQ",
+            "RSK" ];
     }
 
     getAppliesToModuleProperties() {
@@ -113,6 +114,10 @@ class MotdDetailController extends MotdController {
             },
             "APQ": {
                 "propertyName": "gMotdExt.appliesToApq",
+                "enabled":      true,
+            },
+            "RSK": {
+                "propertyName": "gMotdExt.appliesToRsk",
                 "enabled":      true,
             },
         };
