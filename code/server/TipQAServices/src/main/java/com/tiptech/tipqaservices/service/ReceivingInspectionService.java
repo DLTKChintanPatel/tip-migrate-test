@@ -8948,7 +8948,10 @@ public class ReceivingInspectionService {
             Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
             Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
             Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
-            if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Long numberOfDays = riMaster.getLastInspection() != null ? dateUtils.differenceInDays(riMaster.getLastInspection(), currentDate) : 0;
+
+            if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots && (riMaster.getLastInspection() == null || riMaster.getOverrideDays() == null || riMaster.getOverrideDays() == 0 || (numberOfDays < riMaster.getOverrideDays()))) {
                 //Close RI after all conditions are met for completion
                 boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT", isFromInterface);
 
