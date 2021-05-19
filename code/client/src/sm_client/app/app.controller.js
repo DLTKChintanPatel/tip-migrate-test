@@ -319,6 +319,10 @@ class AppController extends ComponentController {
             self.updateAssetTypeStockRoom();
         });
 
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.getUserFavorites();
+        });
+
         $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
             //assign the "from" parameter to something
             console.log('toState ' + toState);

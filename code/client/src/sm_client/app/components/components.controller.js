@@ -194,13 +194,13 @@ class ComponentController {
                         this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
                         this.dataService.getUser().getUserData().hasLangObj = true;
                         this.setLanguage();
+                        this.waitForLanguage($timeout, 1);
                     });
                     //this.dataService.setMRUToDataService(tempLData);
                 });
             } else {
                 this.setLanguage();
             }
-            this.waitForLanguage($timeout, 1);
         }
     }
 
