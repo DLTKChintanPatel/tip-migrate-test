@@ -1,4 +1,4 @@
-// LINT_TAG B8B88DF6C02554142C121FDB6A07FD81D8C116F015A44E1EAF839F4B1BFED13
+// LINT_TAG D96EE98DE88409D7C2D8B089621FBA6A16807CAC5A6C5D277F24E85B2F4760CD
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,16 +10,18 @@ public class GCategoryListRequestDTO extends BaseRequestDTO {
     private String RStatus;
     private String appliesToCa;
     private String appliesToApq;
+    private String appliesToFme;
 
     public GCategoryListRequestDTO() {
     }
 
-    public GCategoryListRequestDTO(String category, String categoryDesc, String RStatus, String appliesToCa, String appliesToApq) {
+    public GCategoryListRequestDTO(String category, String categoryDesc, String RStatus, String appliesToCa, String appliesToApq, String appliesToFme) {
         this.category = category;
         this.categoryDesc = categoryDesc;
         this.RStatus = RStatus;
         this.appliesToCa = appliesToCa;
         this.appliesToApq = appliesToApq;
+        this.appliesToFme = appliesToFme;
     }
 
     public String getCategory() {
@@ -60,5 +62,13 @@ public class GCategoryListRequestDTO extends BaseRequestDTO {
 
     public void setAppliesToApq(String appliesToApq) {
         this.appliesToApq = appliesToApq;
+    }
+
+    public String getAppliesToFme() {
+        return appliesToFme;
+    }
+
+    public void setAppliesToFme(String appliesToFme) {
+        this.appliesToFme = appliesToFme;
     }
 }

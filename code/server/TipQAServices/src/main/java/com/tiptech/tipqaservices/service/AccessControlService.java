@@ -1,4 +1,4 @@
-// LINT_TAG 66D3158D6C7C4DFCB2F3332AC96DE46BF1C9AB533AA039C1E3694E57ECFA24B1
+// LINT_TAG C7F2A3AE69F62A808270FBEA4B12924A58D4F4621B3155CE309B83CACE9A4699
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -220,6 +221,9 @@ public class AccessControlService {
 
     @Autowired
     private TrainingManagementService trainingManagementService;
+
+    @Autowired
+    private GtStockRoomDAO gtStockRoomDAO;
     
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -1272,46 +1276,15 @@ public class AccessControlService {
     @Transactional
     public SuccessDTO copyMenuItemAccess(CopyMenuItemAccessRequestDTO req) throws Exception {
         SuccessDTO response = new SuccessDTO();
+        response.setSuccess(false);
         
         Session session = sessionFactory.getCurrentSession();
         
-        List<AcModuleAccess> sourceList = accessControlDAO.getAcModuleAccessList(session, req.getSourceGroup(), req.getSourceBusUnit());
-        
-        List<AcModuleAccess> targetList = accessControlDAO.getAcModuleAccessList(session, req.getTargetGroup(), req.getTargetBusUnit());
-        
-        if (!sourceList.isEmpty()) {
-            // Copy permissions (E/V/N) from source, leaving any entries in target that source does not have
-            String[] exclude = { "acModuleAccessPk", "securityGroup", "businessUnit" };
 
-            int tidx = 0;
-            int sidx = 0;
-            AcModuleSortModuleMenuGt comp = new AcModuleSortModuleMenuGt();
-        
-            while ( sidx < sourceList.size() ) {
-                AcModuleAccess target = getListItem(targetList, tidx);
-                AcModuleAccess source = getListItem(sourceList, sidx);
-                
-                int relate = comp.compare(source, target);
-                
-                if (relate < 0) {
-                    AcModuleAccess newRec = new AcModuleAccess();
-                    PropertyHelper.copyProperties(source, newRec, exclude);
-                    newRec.setSecurityGroup(req.getTargetGroup());
-                    newRec.setBusinessUnit(req.getTargetBusUnit());
-                    session.save(newRec);
-                    sidx++;
-                } else if (relate == 0) {
-                    target.setAccessType(source.getAccessType());
-                    sidx++;
-                    tidx++;
-                } else {
-                    tidx++;
-                }
-            }
             // copy pwadmin entries 
 //            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
             // removing ps_pwadmin - no domain item and no longer supported in web
-            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ" };
+            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ","RSK" };
 
             String[] excludes = { "securityGroup", "businessUnit", "pkName" };
             StringBuilder className = new StringBuilder(44);
@@ -1370,8 +1343,8 @@ public class AccessControlService {
                 List<AcGtAccess> accessTargetList = accessControlDAO.getAcGtAccessList(session, req.getTargetGroup(), req.getSourceBusUnit());
                 List<AcGtAccess> gtAccessList = new ArrayList<>();
                 gtAccessList.addAll(accessTargetList);
-                sidx = 0;
-                tidx = 0;
+                int sidx = 0;
+                int tidx = 0;
                 
                 AcGtAccessCompare acComp = new AcGtAccessCompare();
                 
@@ -1379,16 +1352,20 @@ public class AccessControlService {
                 while (sidx < accessSourceList.size()) {
                     AcGtAccess source = getListItem(accessSourceList, sidx);
                     AcGtAccess target = getListItem(accessTargetList, tidx);
-                    
+
                     int relate = acComp.compare(source, target);
 
-                    if (relate <= 0) {
+                    if (relate < 0) {
+                        AcGtAccess newRec = new AcGtAccess();
+                        PropertyHelper.copyProperties(source, newRec, excluded);
+                        newRec.setSecurityGroup(req.getTargetGroup());
+                        newRec.setBusinessUnit(req.getTargetBusUnit());
+                        gtTypeDao.saveOrUpdateAcGtAccessOnly(session, newRec, userInfo.getLoginId());
+                        gtAccessList.add(newRec);
                         sidx++;
-                        if(relate == 0) {
-                            tidx++;
-                        }
-                        gtAccessList.add(
-                                saveOrUpdateACGTAccess(session, source, relate == 0 ? target : null, userInfo.getLoginId(), req.getTargetGroup(), req.getTargetBusUnit()));
+                    } else if (relate == 0) {
+                        sidx++;
+                        tidx++;
                     } else {
                         tidx++;
                     }
@@ -1427,7 +1404,7 @@ public class AccessControlService {
                     session.saveOrUpdate(tgtPw);
                     if ( isNew ) {
                         pwTargetList.add(tgtPw);
-                }
+                    }
                 }
                 // ensure Pwadmin for each AC_GT_ACCESS
                 for ( AcGtAccess acAccess : gtAccessList ) {
@@ -1445,27 +1422,63 @@ public class AccessControlService {
                 response.setMessage("GAGE_TOOL_NOT_COPIED");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
-            
+            //
+            List<AcModuleAccess> sourceList = accessControlDAO.getAcModuleAccessList(session, req.getSourceGroup(), req.getSourceBusUnit());
+
+            List<AcModuleAccess> targetList = accessControlDAO.getAcModuleAccessList(session, req.getTargetGroup(), req.getTargetBusUnit());
+
+            if (!sourceList.isEmpty()) {
+                // Copy permissions (E/V/N) from source, leaving any entries in target that source does not have
+                String[] exclude = {"acModuleAccessPk", "securityGroup", "businessUnit", "acGtsn"};
+
+                int tidx = 0;
+                int sidx = 0;
+                AcModuleSortModuleMenuGt comp = new AcModuleSortModuleMenuGt();
+
+                while (sidx < sourceList.size()) {
+                    AcModuleAccess target = getListItem(targetList, tidx);
+                    AcModuleAccess source = getListItem(sourceList, sidx);
+                    if(target != null && "GT".equals(target.getModuleType())) {
+                        AcGtAccess targetGt = gtStockRoomDAO.getGtAccess(session, target.getSecurityGroup(), target.getBusinessUnit(), target.getAcGtsn());
+                        target.setGtype(targetGt.getGtype());
+                        target.setStockRoom(targetGt.getStockRoom());
+                    }
+                    if("GT".equals(source.getModuleType())) {
+                        AcGtAccess sourceGt = gtStockRoomDAO.getGtAccess(session, source.getSecurityGroup(), source.getBusinessUnit(), source.getAcGtsn());
+                        source.setGtype(sourceGt.getGtype());
+                        source.setStockRoom(sourceGt.getStockRoom());
+                    }
+
+                    int relate = comp.compare(source, target);
+
+                    if (relate < 0) {
+                        AcModuleAccess newRec = new AcModuleAccess();
+                        PropertyHelper.copyProperties(source, newRec, exclude);
+                        newRec.setSecurityGroup(req.getTargetGroup());
+                        newRec.setBusinessUnit(req.getTargetBusUnit());
+                        if("GT".equals(newRec.getModuleType()) && !isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())){
+                            AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
+                            if(!isNull(gtAcc)) {
+                                newRec.setAcGtsn(gtAcc.getAcGtsn());
+                            }
+                        }
+                        session.saveOrUpdate(newRec);
+                        sidx++;
+                    } else if (relate == 0) {
+                        target.setAccessType(source.getAccessType());
+                        session.saveOrUpdate(target);
+                        sidx++;
+                        tidx++;
+                    } else {
+                        tidx++;
+                    }
+                }
+            }
             // done
             response.setSuccess(true);
-        } else {
-            response.setSuccess(false);
-        }
+
         
         return response;
-    }
-
-    private AcGtAccess saveOrUpdateACGTAccess(
-            Session session, AcGtAccess source, AcGtAccess target, String loginId, String targetSecurityGroup, String targetBusinessUnit) {
-
-        String[] excluded = { "acGtAccessPk", "securityGroup", "businessUnit", "acGtsn" };
-        AcGtAccess updatedRec = target == null ? new AcGtAccess() : target;
-        PropertyHelper.copyProperties(source, updatedRec, excluded);
-        updatedRec.setSecurityGroup(targetSecurityGroup);
-        updatedRec.setBusinessUnit(targetBusinessUnit);
-        gtTypeDao.saveOrUpdateAcGtAccessOnly(session, updatedRec, loginId);
-
-        return updatedRec;
     }
     
     public AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(LoginIdRequestDTO request) {

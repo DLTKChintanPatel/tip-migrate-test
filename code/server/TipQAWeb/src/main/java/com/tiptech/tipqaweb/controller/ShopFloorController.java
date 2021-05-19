@@ -1,4 +1,4 @@
-// LINT_TAG B6104FEE9471AD7A92D1DB3B8AAC98B21755B7936712E1C3602676BB4E1CF03F
+// LINT_TAG 3DE557AD93ACD1B4EA845B989E8FACE76E95BAB385C527470E8DBDDF89C2786B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -436,6 +436,7 @@ public class ShopFloorController {
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.getInstructionData(req);
+                response.setInstructionsList(new ArrayList<>());
             }
         } catch (Exception e) {
             System.out.println(req.toString());

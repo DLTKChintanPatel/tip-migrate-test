@@ -1,4 +1,4 @@
-// LINT_TAG 4A8FC01499E9BF5D34B28946D11B07E9D004DA750CE4EFF6F09DD6DEBCB58ADE
+// LINT_TAG 3D99816000FB8B4E532C8D757703EEE1A968B53D64154A51CC31357AB6FCB794
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
+import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -69,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -98,9 +100,9 @@ import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsDTO;
-import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
@@ -406,6 +408,9 @@ public class CorrectiveActionService extends BaseDAO {
     @Autowired
     private NonconformanceService nonconformanceService;
 
+    @Autowired
+    private FailureModeEffectsDAO failureModeEffectsDAO;
+    
     @Autowired
     private AccessControlDAO accessControlDao;
     
@@ -1330,6 +1335,14 @@ public class CorrectiveActionService extends BaseDAO {
                         caRecord.setLastEscLoginid("");
                         caRecord.setNextEscDate(null);
                     }
+                } else if ("WFL".equals(caRecord.getCaStatus()) && caRecord.getCaFlwActionDue() != null) {
+                    Integer escNotifyWFL = caType.getEscNotifyWfl();
+                    if (escNotifyWFL != null ) {
+                        caRecord.setNextEscDate(nextDateInRange.calculateNextDate(caRecord.getCaFlwActionDue(), escNotifyWFL, caRecord.getBusinessUnit()));
+                    } else {
+                        caRecord.setLastEscLoginid("");
+                        caRecord.setNextEscDate(null);
+                    }
                 }
 
 
@@ -2187,6 +2200,7 @@ public class CorrectiveActionService extends BaseDAO {
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
                 correctObj.setProcessDateAppr(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
+                //BB
                 if (calineCaCoByA.getActionDueDate() != null) {
                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
                 } else if (caTypeObj.getDfltFollowupDays() != null) {
@@ -2506,7 +2520,7 @@ public class CorrectiveActionService extends BaseDAO {
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
                 correctObj.setNextEscDate(null);
                 if (escNotifyWFL != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = ((correctObj.getCaFlwActionDue() == null) ? dateUtils.getCurrentDBDate() : correctObj.getCaFlwActionDue());
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, businessUnit));
                 }
             }
@@ -3566,6 +3580,14 @@ public class CorrectiveActionService extends BaseDAO {
                 List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getModLinkSn(), null, null, businessUnitList);
                 for(CaLinkedDocuments result : results) {
                     correctiveActionDAO.deleteCaLinkedDocument(result);
+                }
+            } else if("FME".equals(ca.getModLinkFrom())) {
+                List<FmeTaskPlan> results = failureModeEffectsDAO.getFmeTaskPlansFromDb(req.getBusinessUnit(), ca.getModLinkSn());
+                for(FmeTaskPlan result : results) {
+                    if (!isNullorEmpty(result.getCanumber()) && result.getCanumber().equals(ca.getCanumber())) {
+                        result.setCanumber(null);
+                        failureModeEffectsDAO.updateOrSaveObject(result);
+            }
                 }
             }
 

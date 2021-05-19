@@ -426,6 +426,18 @@ public class GCommCodeDAO {
             throw e;
         }
     }
+
+    public List<GCommCode> getCommodityCodes(String commodityCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCommCode.class);
+
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("commRefNum", commodityCode));
+        cr.addOrder(Order.desc("GCommCodePk"));
+
+        List<GCommCode> commCodes = cr.list();
+        return commCodes;
+    }
     
     public List<GCommCode> listCommodityCodes(ListCommCodeRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();

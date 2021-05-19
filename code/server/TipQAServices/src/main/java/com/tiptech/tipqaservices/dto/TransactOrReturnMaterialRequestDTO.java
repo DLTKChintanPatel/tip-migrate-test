@@ -26,50 +26,35 @@ import java.util.List;
 public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
     private String businessUnit;
     private String transactionType;
+
     private String lowerLevelPartNumber;
     private BigDecimal lowerLevelQuantity;
-    private long lowerLevelStepOrder;
+    private Long lowerLevelStepOrder;
     private BigDecimal lowerLevelIssuedQuantity;
     private String lowerLevelInventoryItemNumber;
     private String lowerLevelLotCode;
     private String lowerLevelSerialNumber;
-    private String container;
-    private String traceByInventoryItemNumber;
-    private String traceByLotCode;
-    private String traceBySerialNumber;
+    private String lowerLevelRefDesignator;
+
     private String upperLevelInventoryItemNumber;
     private String upperLevelSerialNumber;
     private String upperLevelPartNumber;
     private String upperLevelWorkOrder;
     private String upperLevelLotCode;
     private String upperLevelQuantity;
-    private String rStatus;
 
-    public TransactOrReturnMaterialRequestDTO(String businessUnit,String transactionType, String lowerLevelPartNumber,BigDecimal lowerLevelQuantity,long lowerLevelStepOrder,BigDecimal lowerLevelIssuedQuantity,String lowerLevelInventoryItemNumber,String lowerLevelLotCode,String lowerLevelSerialNumber,String container,String traceByInventoryItemNumber,String traceByLotCode,String traceBySerialNumber,String upperLevelInventoryItemNumber,String upperLevelSerialNumber,String upperLevelPartNumber,String upperLevelWorkOrder,String upperLevelLotCode,String upperLevelQuantity,String rStatus) {
-        this.businessUnit = businessUnit;
-        this.transactionType = transactionType;
-        this.lowerLevelPartNumber = lowerLevelPartNumber;
-        this.lowerLevelQuantity = lowerLevelQuantity;
-        this.lowerLevelStepOrder = lowerLevelStepOrder;
-        this.lowerLevelIssuedQuantity = lowerLevelIssuedQuantity;
-        this.lowerLevelInventoryItemNumber =lowerLevelInventoryItemNumber;
-        this.lowerLevelLotCode =lowerLevelLotCode;
-        this.lowerLevelSerialNumber = lowerLevelSerialNumber;
-        this.container = container;
-        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
-        this.traceByLotCode = traceByLotCode;
-        this.traceBySerialNumber = traceBySerialNumber;
-        this.upperLevelInventoryItemNumber = upperLevelInventoryItemNumber;
-        this.upperLevelSerialNumber = upperLevelSerialNumber;
-        this.upperLevelPartNumber = upperLevelPartNumber;
-        this.upperLevelWorkOrder = upperLevelWorkOrder;
-        this.upperLevelLotCode = upperLevelLotCode;
-        this.upperLevelQuantity = upperLevelQuantity;
-        this.rStatus = getrStatus();
-    }
+    private String warehouse;
+    private String row;
+    private String bin;
+    private Long projectId;
+    private Long taskId;
+    private String rack;
+    private String subinventory;
+    private Long locatorId;
+    private String locator;
+    private String planningGroup;
+    private String transactedBy;
 
-    public TransactOrReturnMaterialRequestDTO() {
-    }
     @Override
     public String getBusinessUnit() {
         return businessUnit;
@@ -104,11 +89,11 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.lowerLevelQuantity = lowerLevelQuantity;
     }
 
-    public long getLowerLevelStepOrder() {
+    public Long getLowerLevelStepOrder() {
         return lowerLevelStepOrder;
     }
 
-    public void setLowerLevelStepOrder(long lowerLevelStepOrder) {
+    public void setLowerLevelStepOrder(Long lowerLevelStepOrder) {
         this.lowerLevelStepOrder = lowerLevelStepOrder;
     }
 
@@ -144,36 +129,12 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.lowerLevelSerialNumber = lowerLevelSerialNumber;
     }
 
-    public String getContainer() {
-        return container;
+    public String getLowerLevelRefDesignator() {
+        return lowerLevelRefDesignator;
     }
 
-    public void setContainer(String container) {
-        this.container = container;
-    }
-
-    public String getTraceByInventoryItemNumber() {
-        return traceByInventoryItemNumber;
-    }
-
-    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
-        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
-    }
-
-    public String getTraceByLotCode() {
-        return traceByLotCode;
-    }
-
-    public void setTraceByLotCode(String traceByLotCode) {
-        this.traceByLotCode = traceByLotCode;
-    }
-
-    public String getTraceBySerialNumber() {
-        return traceBySerialNumber;
-    }
-
-    public void setTraceBySerialNumber(String traceBySerialNumber) {
-        this.traceBySerialNumber = traceBySerialNumber;
+    public void setLowerLevelRefDesignator(String lowerLevelRefDesignator) {
+        this.lowerLevelRefDesignator = lowerLevelRefDesignator;
     }
 
     public String getUpperLevelInventoryItemNumber() {
@@ -224,4 +185,91 @@ public class TransactOrReturnMaterialRequestDTO extends BaseRequestDTO {
         this.upperLevelQuantity = upperLevelQuantity;
     }
 
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getRow() {
+        return row;
+    }
+
+    public void setRow(String row) {
+        this.row = row;
+    }
+
+    public String getBin() {
+        return bin;
+    }
+
+    public void setBin(String bin) {
+        this.bin = bin;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getRack() {
+        return rack;
+    }
+
+    public void setRack(String rack) {
+        this.rack = rack;
+    }
+
+    public String getSubinventory() {
+        return subinventory;
+    }
+
+    public void setSubinventory(String subinventory) {
+        this.subinventory = subinventory;
+    }
+
+    public Long getLocatorId() {
+        return locatorId;
+    }
+
+    public void setLocatorId(Long locatorId) {
+        this.locatorId = locatorId;
+    }
+
+    public String getLocator() {
+        return locator;
+    }
+
+    public void setLocator(String locator) {
+        this.locator = locator;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+
+    public String getTransactedBy() {
+        return transactedBy;
+    }
+
+    public void setTransactedBy(String transactedBy) {
+        this.transactedBy = transactedBy;
+    }
 }

@@ -1,0 +1,311 @@
+// LINT_TAG 5F8B37225DB9428FBD66342BCA84AD4E16F77C3AA5B288F0B78366DFC7F122B8
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.FmeApprovals;
+import com.tiptech.tipqadatamodel.domain.FmeType;
+import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
+import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelSaveUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeHistResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeSaveOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypesForReportResponseDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
+
+@Service(value = "FmeTypeService")
+@Scope("singleton")
+public class FmeTypeService {
+
+    final static Logger logger = LogManager.getLogger(FmeTypeService.class);
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private FmeTypeDAO fmeTypeDAO;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private MemoService memoService;
+
+    @Autowired
+    private SecurityDAO securityDAO;
+
+    public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
+        FmeTypeResponseDTO response = new FmeTypeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<FmeType> fmeTypeList = fmeTypeDAO.getFmeTypeList(businessUnitList);
+        response.setFmeTypeList(fmeTypeList);
+        return response;
+    }
+
+    public FmeTypeResponseDTO getFmeTypesToCreate(BaseRequestDTO request) {
+        FmeTypeResponseDTO response = new FmeTypeResponseDTO();
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<String> fmeTypesCreate = securityDAO.getUserFMETypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        //Update the allow deny map in userInfo
+        allowDenyMap.put("FMETypesCreate", fmeTypesCreate);
+
+        List<FmeType> fmeTypes = fmeTypeDAO.getFmeTypeList(fmeTypesCreate, request.getBusinessUnit());
+        response.setFmeTypeList(fmeTypes);
+        return response;
+    }
+
+
+    public FmeTypeHistListResponseDTO getFmeTypeHistList(FmeTypeRequestDTO request) {
+        FmeTypeHistListResponseDTO response = new FmeTypeHistListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<FmeTypeHist> fmeTypeHistList = fmeTypeDAO.getFmeTypeHistList(request.getType(), businessUnitList);
+        response.setFmeTypeHistList(fmeTypeHistList);
+        return response;
+    }
+
+    public FmeTypeSaveOrUpdateResponseDTO saveOrUpdateFmeType(FmeTypeSaveOrUpdateRequestDTO request) {
+        FmeTypeSaveOrUpdateResponseDTO response = new FmeTypeSaveOrUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getFmeType().getBusinessUnit());
+        FmeType existingRecord = fmeTypeDAO.getFmeType(request.getFmeType().getType(), businessUnitList);
+        FmeType fmeType = new FmeType();
+        if (request.isIsNew()) {
+            if (!isNull(existingRecord)) {
+                response.setMessage("DUPLICATE_FME_TYPE");
+                return response;
+            }
+        } else if (!isNull(existingRecord)) {
+            BeanUtils.copyProperties(existingRecord, fmeType);
+        } else {
+            response.setMessage("FME_TYPE_NOT_FOUND");
+            return response;
+        }
+        BeanUtils.copyProperties(request.getFmeType(), fmeType);
+        Date now = dateUtils.getCurrentDBDate();
+        fmeType.setDateModified(now);
+        fmeType.setWhoModified(userInfo.getLoginId());
+        fmeType.setTypeRev(fmeType.getTypeRev() + 1);
+        if (request.isIsCommentsUpdated()) {
+            fmeType.setCommentsMtsn(memoService.saveMemo("FME", fmeType.getBusinessUnit(), request.getComments(), fmeType.getCommentsMtsn()));
+            // TODO: Update memo hist ?
+        }
+        fmeTypeDAO.saveOrUpdateFmeType(fmeType, request.isIsNew());
+        response.setFmeType(fmeType);
+        return response;
+    }
+
+    public BaseDTO deleteFmeType(FmeTypeRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        FmeType fmeType = fmeTypeDAO.getFmeType(request.getType(), request.getBusinessUnit());
+        if (isNull(fmeType)) {
+            response.setMessage("FME_TYPE_NOT_FOUND");
+        } else {
+            fmeTypeDAO.deleteObject(fmeType);
+        }
+        return response;
+    }
+
+    public FmeTypeApprGroupRelListResponseDTO getFmeTypeApprGroupRelList(FmeTypeRequestDTO request) {
+        FmeTypeApprGroupRelListResponseDTO response = new FmeTypeApprGroupRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<FmeTypeApprGroupRelDTO> fmeTypeApprGroupRelList = fmeTypeDAO.getFmeTypeApprGroupRelList(request.getType(), businessUnitList);
+        response.setFmeTypeApprGroupRelList(fmeTypeApprGroupRelList);
+        return response;
+    }
+
+    public FmeTypeApprGroupRelUpdateSaveResponseDTO updateSaveFmeApprGroupRelRecord(FmeTypeApprGroupRelUpdateSaveRequestDTO request) {
+      FmeTypeApprGroupRelUpdateSaveResponseDTO response = new FmeTypeApprGroupRelUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getFmeTypeApprGroupRelRecord().getBusinessUnit());
+        FmeApprovals approvalRecord = new FmeApprovals();
+        BeanUtils.copyProperties(request.getFmeTypeApprGroupRelRecord(), approvalRecord);
+        if (approvalRecord.getFmeApprovalsPk() == 0) {
+            FmeApprovals existingRecord = fmeTypeDAO.getFmeTypeApprGroupRel(request.getFmeTypeApprGroupRelRecord().getFmeType(), request.getFmeTypeApprGroupRelRecord().getGroupId(), businessUnitList);
+            if (!isNull(existingRecord)) {
+                response.setMessage("DUPLICATE");
+                return response;
+            }
+        } else if (isNull(fmeTypeDAO.getFmeApprovalsByPk(approvalRecord.getFmeApprovalsPk()))) {
+            response.setMessage("FME_TYPE_APPR_GROUP_REL_NOT_FOUND");
+            return response;
+        }
+        Date now = dateUtils.getCurrentDBDate();
+        approvalRecord.setDateModified(now);
+        approvalRecord.setWhoModified(userInfo.getLoginId());
+        fmeTypeDAO.saveOrUpdate(approvalRecord);
+        FmeTypeApprGroupRelDTO dto = fmeTypeDAO.getFmeTypeApprGroupRelWithDetail(request.getFmeTypeApprGroupRelRecord().getFmeType(), request.getFmeTypeApprGroupRelRecord().getGroupId(), businessUnitList);
+        response.setFmeTypeApprGroupRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteFmeTypeApprGroupRelRecord(FmeTypeApprGroupRelUpdateSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        FmeApprovals fmeApprovals = fmeTypeDAO.getFmeApprovalsByPk(request.getFmeTypeApprGroupRelRecord().getFmeApprovalsPk());
+        if (isNull(fmeApprovals)) {
+            response.setMessage("FME_TYPE_APPR_GROUP_REL_NOT_FOUND");
+        } else {
+            fmeTypeDAO.deleteObject(fmeApprovals);
+        }
+        return response;
+    }
+
+    public FmeProcessReportTypeRelListResponseDTO getFmeTypeReportTypeRelList(FmeProcessReportTypeRelListRequestDTO request) {
+        FmeProcessReportTypeRelListResponseDTO response = new FmeProcessReportTypeRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setFmeTypeReportTypeRelList(fmeTypeDAO.getFmeTypeReportTypeRelList(request.getFmeRptType(), businessUnitList));
+        return response;
+    }
+
+    public FmeProcessReportTypeRelSaveUpdateResponseDTO updateSaveFmeReportTypeRelRecord(FmeProcessReportTypeRelSaveUpdateRequestDTO request) {
+        FmeProcessReportTypeRelSaveUpdateResponseDTO response = new FmeProcessReportTypeRelSaveUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        FmeTypeRptTypeRel esistingRecord = fmeTypeDAO.getFmeReportType(request.getFmeTypeReportTypeRelRecord().getFmeType(), request.getFmeTypeReportTypeRelRecord().getFmeRptType(), businessUnitList);
+        if (esistingRecord != null){
+            response.setMessage("DUPLICATE");
+            return response;
+        }
+        fmeTypeDAO.saveOrUpdate(request.getFmeTypeReportTypeRelRecord());
+        response.setFmeTypeReportTypeRelRecord(fmeTypeDAO.getFmeReportType(request.getFmeTypeReportTypeRelRecord().getFmeType(), request.getFmeTypeReportTypeRelRecord().getFmeRptType(), businessUnitList));
+        return response;
+    }
+
+    public BaseDTO deleteFmeTypeReportTypeRelRecord(FmeProcessReportTypeRelSaveUpdateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        FmeTypeRptTypeRel fmeTypeRpt = fmeTypeDAO.getFmeReportTypeByPk(request.getFmeTypeReportTypeRelRecord().getFmeTypeRptTypeRelPk());
+        if (isNull(fmeTypeRpt)) {
+            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+        } else {
+            fmeTypeDAO.deleteObject(fmeTypeRpt);
+        }
+        return response;
+    }
+
+    public FmeCaTypeRelListResponseDTO getFmeTypeCaTypeRelList(FmeCaTypeRelListRequestDTO request) {
+        FmeCaTypeRelListResponseDTO response = new FmeCaTypeRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setFmeTypeCaTypeRelList(fmeTypeDAO.getFmeTypeCaTypeRelList(request.getFmeType(), businessUnitList));
+        return response;
+    }
+
+    public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(FmeCaTypeRelSaveUpdateRequestDTO request) {
+        FmeCaTypeRelSaveUpdateResponseDTO response = new FmeCaTypeRelSaveUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        FmeTypeCaTypeRel existingRecord = fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList);
+        if (existingRecord != null){
+            response.setMessage("DUPLICATE");
+            return response;
+        }
+        fmeTypeDAO.saveOrUpdate(request.getFmeTypeCaTypeRelRecord());
+        response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList));
+        return response;
+    }
+
+    public BaseDTO deleteFmeTypeCaTypeRelRecord(FmeCaTypeRelSaveUpdateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        FmeTypeCaTypeRel fmeTypeCa = fmeTypeDAO.getFmeCaTypeByPk(request.getFmeTypeCaTypeRelRecord().getFmeTypeCaTypeRelPk());
+        if (isNull(fmeTypeCa)) {
+            response.setMessage("FME_TYPE_CA_TYPE_REL_NOT_FOUND");
+        } else {
+            fmeTypeDAO.deleteObject(fmeTypeCa);
+        }
+        return response;
+    }
+
+//    public FmeTypeTaskPlanTempRelListResponseDTO getFmeTypeTaskPlanTempRelList(FmeTypeRequestDTO request) {
+//        FmeTypeTaskPlanTempRelListResponseDTO response = new FmeTypeTaskPlanTempRelListResponseDTO();
+//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        List<FmeTypeTaskPlanTempRelDTO> fmeTypeTaskPlanTempRelList = fmeTypeDAO.getFmeTypeTaskPlanTempRelList(request.getType(), businessUnitList);
+//        response.setFmeTypeTaskPlanTempRelList(fmeTypeTaskPlanTempRelList);
+//        return response;
+//    }
+//
+//    public FmeTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveFmeTypeTaskPlanTempRelRecord(FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+//        FmeTypeTaskPlanTempRelUpdateSaveResponseDTO response = new FmeTypeTaskPlanTempRelUpdateSaveResponseDTO();
+//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getFmeTypeTaskPlanTempRelRecord().getBusinessUnit());
+//        FmeTaskPlanTmplt newRecord = new FmeTaskPlanTmplt();
+//        BeanUtils.copyProperties(request.getFmeTypeTaskPlanTempRelRecord(), newRecord);
+//        if (request.getFmeTypeTaskPlanTempRelRecord().getFmeTypeTaskPlanTmpltPk() == 0) {
+//            FmeTaskPlanTmplt existingRecord = fmeTypeDAO.getFmeTypeTaskPlanTempRel(request.getFmeTypeTaskPlanTempRelRecord().getFmeType(), request.getFmeTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
+//            if (existingRecord != null) {
+//                response.setMessage("DUPLICATE");
+//                return response;
+//            }
+//        } else if (isNull(fmeTypeDAO.getTaskPlanTmpltByPk(newRecord.getFmeTypeTaskPlanTmpltPk()))) {
+//            response.setMessage("FME_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
+//            return response;
+//        }
+//        fmeTypeDAO.saveOrUpdate(newRecord);
+//        FmeTypeTaskPlanTempRelDTO dto = fmeTypeDAO.getFmeTypeTaskPlanTempRelWithDetail(request.getFmeTypeTaskPlanTempRelRecord().getFmeType(), request.getFmeTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
+//        response.setFmeTypeTaskPlanTempRelRecord(dto);
+//        return response;
+//    }
+//
+//    public BaseDTO deleteFmeTypeTaskPlanTempRelRecord(FmeTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+//        BaseDTO response = new BaseDTO();
+//        FmeTaskPlanTmplt fmeTaskPlanTmplt = fmeTypeDAO.getTaskPlanTmpltByPk(request.getFmeTypeTaskPlanTempRelRecord().getFmeTypeTaskPlanTmpltPk());
+//        if (isNull(fmeTaskPlanTmplt)) {
+//            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+//        } else {
+//            fmeTypeDAO.deleteObject(fmeTaskPlanTmplt);
+//        }
+//        return response;
+//    }
+
+    public FmeTypeHistResponseDTO getFmeTypeHist(FmeTypeRequestDTO request) {
+        FmeTypeHistResponseDTO response = new FmeTypeHistResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        FmeTypeHist fmeTypeHist = fmeTypeDAO.getFmeTypeHist(request.getType(), request.getTypeRev(), businessUnitList);
+        response.setFmeTypeHist(fmeTypeHist);
+        return response;
+    }
+
+    public FmeTypesForReportResponseDTO getFmeTypesForReport(BaseRequestDTO request) {
+        FmeTypesForReportResponseDTO response = new FmeTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        List<FmeType> activeFmeTypeRecords = fmeTypeDAO.getFmeTypeList(businessUnitList);
+        List<String> activeFmeTypes = activeFmeTypeRecords.stream().map(FmeType::getType).distinct().sorted().collect(Collectors.toList());
+        response.setActiveFmeTypes(activeFmeTypes);
+
+        List<String> allFmeTypes = fmeTypeDAO.getAllFmeTypeHist(businessUnitList);
+        response.setAllFmeTypes(allFmeTypes);
+
+        return response;
+    }
+}

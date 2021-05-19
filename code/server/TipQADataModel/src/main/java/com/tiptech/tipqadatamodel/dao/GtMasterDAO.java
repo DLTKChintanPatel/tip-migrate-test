@@ -899,10 +899,10 @@ public class GtMasterDAO extends BaseDAO {
         if (sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
         }
-        if(!StringHelper.isNullorEmpty(stockRoom) && !stockRoomSpecified) {
+        if(!StringHelper.isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             query.setParameter("stockRoom", stockRoom);
         }
-        if(!StringHelper.isNullorEmpty(toolType) && !toolTypeSpecified) {
+        if(!StringHelper.isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             query.setParameter("toolType", toolType);
         }
         Map<String, List> vars = qOptions.getLists();

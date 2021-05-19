@@ -409,6 +409,15 @@ public class GtReportService {
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+
+        MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
+        certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
+        certReportMemoReq.setModuleType("GT");
+        certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
+        String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
+        certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
+        parameters.put("certReportMemoText", certReportMemoText);
+
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
             InputStream companyLogoStream = new ByteArrayInputStream(dearr);
@@ -419,7 +428,7 @@ public class GtReportService {
             List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
             for(gtToolCriteriaDTO crit : resultList){
                 //get Common or Specific Criteria
-                if(("C").equals(crit.getCritType())){
+                if(("C").equals(crit.getCritType()) || ("I").equals(crit.getCritType())){
                     GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                     if(isNull(calHist)){
                         //If history doesn't have criteria then return the latest crit record from regular table
@@ -1071,7 +1080,7 @@ public class GtReportService {
             gtResultRequestDTO.setGtsn(gtProcessItem.getGtsn());
             gtResultRequestDTO.setToolNum(request.getToolNum());
             gtResultRequestDTO.setBusinessUnit(request.getBusinessUnit());
-            gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO));
+            gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO, attachmentList));
             if ("P".equals(request.getCalType())) {
                 gtPmMaintenanceResultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(request.getBusinessUnit(), gtProcessItem.getToolNum(), gtProcessItem.getGtsn());
             }
@@ -1542,6 +1551,12 @@ public class GtReportService {
                 gtProcessReportTool.addMeasure(criteria);
                 gtProcessReportToolCriteriaList.add(gtProcessReportTool);
                 gtCalResultPkMap.put(critCode, gtProcessReportTool);
+            }
+            if(!isNull(criteria.getInstAttachmentGrp()) && criteria.getInstAttachmentGrp() > 0 && !isNull(attachmentList)) {
+                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                atReq.setAttachmentGrp(criteria.getInstAttachmentGrp());
+                atReq.setModuleType("GT");
+                attachmentList.add(atReq);
             }
             if(!isNull(criteria.getResultAttachmentGrp()) && criteria.getResultAttachmentGrp() > 0 && !isNull(attachmentList)) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
