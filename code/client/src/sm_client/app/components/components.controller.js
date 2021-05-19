@@ -1,4 +1,4 @@
-// LINT_TAG 260503E4094D6D579D0026FEAAB290070E1A19EEFCBD9DDC2D99ACF49D7FD4FC
+// LINT_TAG DF0A93BEA2425B0D44E638026D959AC22EEB06B491DD0BDCAE45132B730095F3
 /**
  * Base controller class
  */
@@ -1080,7 +1080,7 @@ class ComponentController {
         return out;
     }
 
-    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
+    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope, pivot) {
         angular.element('#' + gridContainer + 'Config').modal('hide');
         angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
         let self = pageScope;
@@ -1099,8 +1099,12 @@ class ComponentController {
                 }
             }
         }
-
-        let gridSetting = getGridInstance(gridContainer).state();
+        let gridSetting = {};
+        if (pivot) {
+            gridSetting = pivot.pivotgridfieldchooser.dataSource.state();
+        } else {
+            gridSetting = getGridInstance(gridContainer).state();
+        }
         //Create list of security group in which grid config is set as public
         let securityGroups = [];
         for (var element in self.securityGroups[gridContainer]) {
@@ -2353,6 +2357,19 @@ class ComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+	getMenuAccess (match) {
+        if (this.userData && this.userData.menuAccessMap) {
+            let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
+            if (key) {
+                return this.userData.menuAccessMap[key];
+            } else {
+                return { "accessType": 'N' };
+            }
+        } else {
+            return { "accessType": 'N' };
+        }
     }
 
     // If value is of floating type then rounds it to certain number of decimal places

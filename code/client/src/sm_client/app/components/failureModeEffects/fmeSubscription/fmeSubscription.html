@@ -1,0 +1,53 @@
+<!-- Fme Subscriotion Prompt -->
+<div class="modal" id="fmeSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width:80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FME_SUBSCRIPTIONS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="col-md-1">
+                        <label ng-attr-title="{{vm.vari[0].FMESN}}">{{vm.vari[0].FMESN}}</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control input-sm" ng-model="vm.parentInfo.fmesn" readonly autocomplete="off"/>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="pull-right">
+                            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="New" ng-disabled="!vm.canCreateFmeSubscription()" ng-click="vm.createFmeSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteFmeSubscription()" ng-click="vm.deleteFmeSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Save" ng-disabled="!vm.canSaveFmeSubscription()" ng-click="vm.saveFmeSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelFmeSubscription()" ng-click="vm.cancelFmeSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <tipgrid
+                        gridcontainer="vm.fmeSubscriptionGridContainer"
+                        gridconfig="vm.fmeSubscriptionGridConfig"
+                        stategenericname= "vm.fmeSubscriptionGridGenericName",
+                        results="vm.fmeSubscriptionGridData"
+                        gridcanedit="true",
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.fmeSubscriptionGridContainer]"
+                        lang= "vm.vari[0]",
+                        securitygroups= "vm.securityGroups"
+                        savestate= "vm.saveGridConfigOkClick"
+                        deletestate= "vm.onGridConfigDeleteClick"
+                        pagescope= "vm">
+                    </tipgrid>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.fmeSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>

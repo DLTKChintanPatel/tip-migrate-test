@@ -18,6 +18,7 @@ var SideBar = function() {
     self.gageToolManagementLink = self.scope.$('a[ng-click="vm.megaMenu(\'GTM\')"]');
     self.inProcessInspectionLink = self.scope.$('a[ng-click="vm.megaMenu(\'IPI\')"]');
     self.nonconformanceLink = self.scope.$('a[ng-click="vm.megaMenu(\'NC\')"]');
+    self.riskManagementLink = self.scope.$('a[ng-click="vm.megaMenu(\'RSK\')"]');
     //Some of the menu items, like receivingInspection, seem to just repeat others for now.
     //I'm assuming this will change over time and will get fixed in my POs when they're fixed in the app.
     self.receivingInspectionLink = self.scope.$('a[ng-click="vm.megaMenu(\'IPI\')"]');
