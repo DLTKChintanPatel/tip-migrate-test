@@ -1,4 +1,4 @@
-// LINT_TAG 4E0281CA96B9BFD9DF2D9AE7E9C2332005D2056E90124D21B2FC0E88A0FB4FBC
+// LINT_TAG A284041D6BA5D585B8005E40810A8E24BFE7706F0C87B8535285F17EA3238E0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5834,55 +5834,9 @@ public class ShopFloorService {
     }
 
 
-    public boolean decideDisableLogicForReverseFunction(TestInspectListRequestDTO req) throws Throwable {
-        if("S".equals(req.getOperationStatus()) && req.getQtyMfg().compareTo(BigDecimal.ZERO) == 0) {
-            //Fetch Associated nonconformance records
-            QueryRequestDTO ncQueryReq = new QueryRequestDTO();
-            ncQueryReq.setQueryType("NC");
-            ncQueryReq.setIgnoreSupplierRestriction(true);
-            String conditions = "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":121,\"operationValue\":\"31\",\"criteriaValue\":[\""
-                    + req.getWorkOrder()
-                    + "\"]},{\"columnValue\":232,\"operationValue\":\"1\",\"criteriaValue\":[\""
-                    + req.getStepOrder()
-                    + "\"]},{\"columnValue\":235,\"operationValue\":\"1\",\"criteriaValue\":[\""
-                    + req.getStepOrderSub()
-                    + "\"]},{\"columnValue\":218,\"operationValue\":\"1\",\"criteriaValue\":[\""
-                    + req.getOperationCode()
-                    + "\"]}]}\"";
-            ncQueryReq.setConditions(conditions);
-            NcSQMListResponseDTO associatedNcRecords = nonconformanceListService.queryListNc(ncQueryReq);
-
-            if(associatedNcRecords != null && associatedNcRecords.getNcList() != null && associatedNcRecords.getNcList().size() > 0) {
-                return true;
-            }
-
-            //fetch associated ip inspect records
-            List<String> busUnits = new ArrayList();
-            busUnits.add( userInfo.getBusinessUnit() );
-            if ( userInfo.getMasterBusinessUnit() != null ) {
-                busUnits.add( userInfo.getMasterBusinessUnit() );
-            }
-            List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperationCode(), Long.parseLong(req.getStepOrder()), Long.parseLong(req.getStepOrderSub()), "", userInfo.getRestrictCustomer() );
-
-            if(ipList != null && ipList.size() > 0) {
-                return true;
-            }
-
-            //fetch associated serialized test and inspect records
-            List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
-            if(testInspectList != null && testInspectList.size() > 0) {
-                //Filtering out 0 qty transactions as they were not inserted by any inspection
-                testInspectList = testInspectList.stream().filter(record -> !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
-                if(testInspectList != null && testInspectList.size() > 0) {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-        return true;
+    public boolean decideDisableLogicForReverseFunction(TestInspectListRequestDTO req) {
+        return !"S".equals(req.getOperationStatus());
     }
-
 
     public ReverseOpStatusResponseDTO reverseWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO req) throws Exception {
         ReverseOpStatusResponseDTO response = new ReverseOpStatusResponseDTO();
@@ -6330,6 +6284,55 @@ public class ShopFloorService {
         memoReq.setBusinessUnit(segmentRecord.getBusinessUnit());
         MemoResponseDTO memoRes = memoService.getMemoText(memoReq, segmentRecord.getBusinessUnit());
         segmentRecord.setTextVal(memoRes.getMemoHtml());
+    }
+
+    public boolean isEligibleForPerformingReverseFunction(TestInspectListRequestDTO req) throws Throwable {
+        if (req.getQtyMfg().compareTo(BigDecimal.ZERO) > 0) {
+            return false;
+        }
+        //Fetch Associated nonconformance records
+        QueryRequestDTO ncQueryReq = new QueryRequestDTO();
+        ncQueryReq.setQueryType("NC");
+        ncQueryReq.setIgnoreSupplierRestriction(true);
+        String conditions = "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":121,\"operationValue\":\"31\",\"criteriaValue\":[\""
+                + req.getWorkOrder()
+                + "\"]},{\"columnValue\":232,\"operationValue\":\"1\",\"criteriaValue\":[\""
+                + req.getStepOrder()
+                + "\"]},{\"columnValue\":235,\"operationValue\":\"1\",\"criteriaValue\":[\""
+                + req.getStepOrderSub()
+                + "\"]},{\"columnValue\":218,\"operationValue\":\"1\",\"criteriaValue\":[\""
+                + req.getOperationCode()
+                + "\"]}]}\"";
+        ncQueryReq.setConditions(conditions);
+        NcSQMListResponseDTO associatedNcRecords = nonconformanceListService.queryListNc(ncQueryReq);
+
+        if(associatedNcRecords != null && associatedNcRecords.getNcList() != null && associatedNcRecords.getNcList().size() > 0) {
+            return false;
+        }
+
+        //fetch associated ip inspect records
+        List<String> busUnits = new ArrayList();
+        busUnits.add( userInfo.getBusinessUnit() );
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            busUnits.add( userInfo.getMasterBusinessUnit() );
+        }
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperationCode(), Long.parseLong(req.getStepOrder()), Long.parseLong(req.getStepOrderSub()), "", userInfo.getRestrictCustomer() );
+
+        if(ipList != null && ipList.size() > 0) {
+            return false;
+        }
+
+        //fetch associated serialized test and inspect records
+        List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getMasterBusinessUnit(), req.getSerials());
+        if(testInspectList != null && testInspectList.size() > 0) {
+            //Filtering out 0 qty transactions as they were not inserted by any inspection
+            testInspectList = testInspectList.stream().filter(record -> !record.getDateCodeQuantity().equals(0L)).collect(Collectors.toList());
+            if(testInspectList.size() > 0) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
 

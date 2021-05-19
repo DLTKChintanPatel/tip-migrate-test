@@ -1,4 +1,4 @@
-// LINT_TAG F62888AD5FDB9B11A47E0CCEB153C7EC8A575C5CDE71D6EC318CABE03D56F81E
+// LINT_TAG 90FFEEB1C442B9282C343C8EB82D25EA41770AE58E4EBDC32440EAC1DB3891BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,15 @@ public class NcSQMListDTO {
     private String productGroup;
     private String productSubgroup;
     private String owner;
+    private BigDecimal ncQtyInsp;
+
+    public BigDecimal getNcQtyInsp() {
+        return ncQtyInsp;
+    }
+
+    public void setNcQtyInsp(BigDecimal ncQtyInsp) {
+        this.ncQtyInsp = ncQtyInsp;
+    }
 
     public String getOwner() {
         return owner;

@@ -1,4 +1,4 @@
-// LINT_TAG 2AD51FD45F9BFC14F8E69A899CC88BAECFF5F91507A851A49885822958B539E4
+// LINT_TAG 6D74829ED8591F2095D24A347E6853781370F9B186D71ED78CB70AEF79BD78FA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -488,14 +488,6 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("AND FME_RECORD.FME_LN = :poLine \n");
         }
 
-        if (StringUtils.isNotEmpty(req.getRiskAssessmentLevel())) {
-            if (req.getRiskAssessmentLevel().contains("%") || req.getRiskAssessmentLevel().contains("_")) {
-                sql.append("AND FME_RECORD.RISK_ASSESSMENT_LEVEL LIKE :riskAssessmentLevel \n");
-            } else {
-                sql.append("AND FME_RECORD.RISK_ASSESSMENT_LEVEL = :riskAssessmentLevel \n");
-            }
-        }
-
         if (StringUtils.isNotEmpty(req.getPartBuyer())) {
             if (req.getPartBuyer().contains("%") || req.getPartBuyer().contains("_")) {
                 sql.append("AND FME_RECORD.FME_BUYER LIKE :fmeBuyer \n");
@@ -528,9 +520,6 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 break;
             case "partNumber":
                 sql.append("ORDER BY FME_RECORD.FME_PN, ");
-                break;
-            case "riskAssessmentLevel":
-                sql.append("ORDER BY FME_RECORD.RISK_ASSESSMENT_LEVEL, ");
                 break;
             case "supplierNumber":
                 sql.append("ORDER BY FME_RECORD.FME_SUPPLIER, ");
@@ -634,10 +623,6 @@ public class FailureModeEffectsDAO extends BaseDAO {
 
         if (StringUtils.isNotEmpty(req.getPoLine())) {
             query.setParameter("poLine", req.getPoLine());
-        }
-
-        if (StringUtils.isNotEmpty(req.getRiskAssessmentLevel())) {
-            query.setParameter("riskAssessmentLevel", req.getRiskAssessmentLevel());
         }
 
         if (StringUtils.isNotEmpty(req.getPartBuyer())) {
