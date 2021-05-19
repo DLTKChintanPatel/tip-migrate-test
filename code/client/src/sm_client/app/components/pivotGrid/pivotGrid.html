@@ -2,16 +2,101 @@
 <div class="modal" id="pivotGrid" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-xl" role="document">
         <div class="modal-content" style="height: 100%; margin-left: 5%; width: 90%;">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <button type="button" class="btn btn-default" ng-click="vm.showFieldChooser()">{{vm.lang.FIELD_CHOOSER}}</button>
-            </div>
-            <div class="modal-body" style="height: 100%; overflow-y: inherit;">
-                <div class="row">
-                    <div id="pivotgridchartcontainer" dx-chart="vm.pivotchartconfig"></div>
-                    </br>
-                    <div id="pivotgridcontainer" dx-pivot-grid="vm.pivotgridconfig"></div>
+            
+                <div class="row" style="height: 100%; width: 100%;">
+                    <div class="pull-right" style="padding-top: 10px;">
+                        <div dx-button="vm.deletepivotconfig"></div>
+                        <div dx-button="vm.savepivotconfig"></div>
+                        <div dx-select-box="vm.gridlayoutselect" style="display: inline-block;"></div>
+                        <div dx-select-box="vm.charttypes" style="display: inline-block;"></div>
+                        <div dx-button="vm.closepivotmodel"></div>
+                    </div>
+                    <div class="col-md-4" style="height: 100%;">
+                        <div id="pivotgridfieldchoosercontainer" dx-pivot-grid-field-chooser="vm.pivotgridfieldchooser"></div>
+                    </div>
+                    <div class="col-md-8" style="height: inherit;">
+                        <div class="row" style="width: 100%; height: inherit;">
+                            <div style="height: 45%;">
+                                <div id="pivotgridchartcontainer" dx-chart="vm.pivotchartconfig" style="width: 100%;"></div>
+                            </div>
+                            <div id="pivotGridDiv" style="height: 49%;">
+                                <div id="{{vm.pivotgridcontainer}}" dx-pivot-grid="vm.pivotgridconfig" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            
+        </div>
+    </div>
+</div>
+<div class="modal" id="{{vm.pivotgridcontainer}}Config" tabindex="-1" style="z-index: 3000;" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:225px; margin-top: 160px; margin-bottom: 5px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div>
+                            <label ng-attr-title="{{vm.lang.SAVE_GRID_CONFIG_AS}}" class="wrap-lablel" style="width:95px">{{vm.lang.SAVE_GRID_CONFIG_AS}}:</label>
+                            <input type="text" class="form-control" ng-change="vm.selectedgridlayoutconfig.canEdit = 'true'" ng-model="vm.selectedgridlayoutconfig.configName" name="none" autocomplete="off"/> 
+                        </div>
+                        <div>
+                            <input type="checkbox" ng-model="vm.selectedgridlayoutconfig.isPublic" ng-disabled="(!vm.selectedgridlayoutconfig.canEdit && !vm.selectedgridlayoutconfig.hasSecGroups) || !vm.selectedgridlayoutconfig.canEdit || !vm.selectedgridlayoutconfig.hasSecGroups">
+                            <label ng-attr-title="{{vm.lang.PUBLIC}}">{{vm.lang.PUBLIC}}</label>                           
+                        </div>
+                        <label ng-attr-title="{{vm.lang.SECURITY_GROUPS}}" class="wrap-lablel" style="width:95px">{{vm.lang.SECURITY_GROUPS}}</label>
+                        <div class="grid-save-dialog">
+                            <div ng-repeat="(group,enabled) in vm.securitygroups[vm.pivotgridcontainer]">
+                                <input type="checkbox" ng-model="vm.securitygroups[vm.pivotgridcontainer][group]" ng-disabled="!vm.selectedgridlayoutconfig.canEdit || !vm.selectedgridlayoutconfig.isPublic"> {{group}}</br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" ng-click="vm.closeModal(vm.pivotgridcontainer+'Config')">{{vm.lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-disabled="!vm.selectedgridlayoutconfig.canEdit" ng-click="vm.savestate(false, vm.pivotgridcontainer, vm.stategenericname, vm.pagescope, vm)">{{vm.lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="{{vm.pivotgridcontainer}}Warn" tabindex="-1" style="z-index: 5000;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.closeModal(vm.pivotgridcontainer+'Warn')" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Delete alert Modal -->
+<div class="modal" id="{{vm.pivotgridcontainer}}DeletePrompt" tabindex="-1" style="z-index: 4000;" role="dialog" data-backdrop="static" >
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.pagescope.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm" ng-click="vm.closeModal(vm.pivotgridcontainer+'DeletePrompt')">{{vm.lang.CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.deletestate(vm.pivotgridcontainer, true, vm.pagescope)">{{vm.lang.OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- save alert Modal -->
+<div class="modal" id="{{vm.pivotgridcontainer}}SavePrompt" tabindex="-1" style="z-index: 4000;" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" ng-click="vm.closeModal(vm.pivotgridcontainer+'SavePrompt')">{{vm.lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.savestate(true, vm.pivotgridcontainer, vm.stategenericname, vm.pagescope, vm)">{{vm.lang.OK}}</button>
             </div>
         </div>
     </div>

@@ -33,6 +33,9 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openPopup67()"
+                            ng-hide="vm.ncType.typeDisPopup != 67"
+                            ng-disabled="vm.isFromNcUIConfig || !vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD'">{{vm.vari[0].POP_UP_DETAILS}}</button>
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment" ng-if="((!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD') || (vm.domain.userHasEditAccess && vm.ncRecord.ncStatus =='WA') || (vm.domain.userHasEditAccess && vm.isMoveWcaToCls() && vm.ncRecord.ncStatus =='WCA')) && vm.ncPwAdmin.allowEarlyEditWclComments == 'T'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
@@ -746,6 +749,178 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--NC POP UP 67 model -->
+<div class="modal" id="popUp67Modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].POPUP_ID_67}} - {{ vm.gDllFormsRec.formDesc }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-1">
+                        <label>{{vm.vari[0].LINE}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" ng-model="vm.ncLineItem.letterAndLine" class="form-control" readonly>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vm.vari[0].DISPOSITION_CODE}}</label>                    
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" ng-model="vm.ncLineItem.disposition" class="form-control" readonly>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <fieldset> 
+                        <div class="col-sm-6">
+                            <label class="tip-font-bold">{{vm.vari[0].MFG_LABOR}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label class>{{vm.vari[0].SHOP_TIME}}:</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.shopTime" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vm.vari[0].ENGINEERING}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].MFG}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.engMfg" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].QE}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.engQe" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].DESIGN}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.engDesign" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vm.vari[0].QA}} / {{vm.vari[0].QC}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].OPEN_RINR}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcOpenRinr" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].CLOSE_RINR}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcCloseRinr" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].INSP}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcInsp" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].VENDOR_QA}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcVendorQa" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="tip-font-bold">{{vm.vari[0].SHIP}} / {{vm.vari[0].REC}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].TIME}}:</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.shipRecTime" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vm.vari[0].PURCHASING}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].TIME}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.purchTime" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vm.vari[0].ACCOUNTIGN}}</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].TIME}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.accountingTime" class="form-control" max="999" step=".1">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vm.vari[0].SCRAP_REJECT_MATERIAL}} $$</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].COST_OF_EACH_UNIT}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.scrapRejectUnitCost" class="form-control" maxlength="8" step=".01">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].DISPOSITION_QUANTITY}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.scrapRejectTotalUnits" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].TOTAL_COST}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.scrapRejectTotalCost" readonly class="form-control">
+                                </div>
+                            </div>
+                            <label class="tip-font-bold">{{vm.vari[0].OTHER_MATERIAL}} $$</label>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6 label-pull-right">
+                                    <label>{{vm.vari[0].VALUE}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="number" ng-model="vm.popup67Obj.otherMaterialCost" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.updateNcCostPopupData()" data-dismiss="modal">
+                    <div class="fixed-length">{{ vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>

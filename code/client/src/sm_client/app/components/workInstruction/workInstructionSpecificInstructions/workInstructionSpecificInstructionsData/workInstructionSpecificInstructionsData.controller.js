@@ -1,4 +1,4 @@
-// LINT_TAG ABC8F172170FC60CC965A06405822CA30A68B663D19561800028286F63E9C3BA
+// LINT_TAG 70EEA45241D67329F6CD3DDAEB619216FC9C2E4AEF34387A3DB222715376A88
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1882,21 +1882,21 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 "alignment":    'center',
                 "dataField":    'operationCodeCollectionPk',
                 "dataType":     'text',
-                "allowEditing": !this.checkEditOrDeleteSpecificInstruction(this),
+                "allowEditing": this.checkEditOrDeleteSpecificInstruction(this),
                 "caption":      lang.OPERATION_CODE_COLLECTION,
             },
             {
                 "alignment":    'center',
                 "dataField":    'stepOrder',
                 "dataType":     'number',
-                "allowEditing": !this.checkEditOrDeleteSpecificInstruction(this),
+                "allowEditing": this.checkEditOrDeleteSpecificInstruction(this),
                 "caption":      lang.STEP_ORDER
             },
             {
                 "alignment":    'center',
                 "dataField":    'subStepOrder',
                 "dataType":     'number',
-                "allowEditing": !this.checkEditOrDeleteSpecificInstruction(this),
+                "allowEditing": this.checkEditOrDeleteSpecificInstruction(this),
                 "caption":      lang.SUB_STEP_ORDER
             },
             {

@@ -40,5 +40,11 @@
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
             </div>
         </div>
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToFmeViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToFme"></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_FAILURE_MODE_EFFECTS}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
+            </div>
+        </div>
     </div>
 </div>
