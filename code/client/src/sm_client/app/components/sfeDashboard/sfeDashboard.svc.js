@@ -46,7 +46,12 @@ class SfeDashboardService  {
                 "caption":   lang.OPERATOR_NAME,
                 "cellTemplate": (container, options) => {
                    let operator = options.data.operator;
-                    if (operator) {
+                   if(operator === null) {
+                    operator = 'Unassgined'
+                    container.append(`${operator} `);
+                    container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                   } else
+                   {
                         container.append(`${options.data.operator} `);
                         container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
                     }

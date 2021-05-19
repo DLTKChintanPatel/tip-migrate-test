@@ -1,4 +1,4 @@
-// LINT_TAG 5A4B0ACC1A13D1E54470664334506E4B81CECE89A8BD4E21FC4DD08A08B61077
+// LINT_TAG 69E51050A720ED953EED6FECBB6A3D9F196299B5B2A20FFCAADFE61BB9075C8B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -6128,6 +6128,43 @@ class ncDispositionController extends NonconformanceController {
         }
 
         return false;
+    }
+
+    openPopup67() {
+        this.getNcPopup67Data();
+        angular.element("#popUp67Modal").modal("show");
+    }
+
+    getNcPopup67Data() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncRecord.ncsn,
+            "ncLetter":     this.ncLineItem.ncLetter,
+            "lineNumber":   this.ncLineItem.lineNumber
+        };
+        this.dataService.getNcPopup67Data(params)
+            .then(data => {
+                $log.info('NcPopup67Data: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gDllFormsRec = data.data.gDllFormsRec;
+                    this.popup67Obj = data.data.ncCostPopup;
+                }
+            });
+    }
+
+    updateNcCostPopupData() {
+        let params = { ...this.popup67Obj };
+        this.dataService.updateNcCostPopupData(params)
+            .then(data => {
+                $log.info('popUp75PnList: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
     }
 }
 

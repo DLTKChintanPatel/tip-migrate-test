@@ -1,4 +1,4 @@
-// LINT_TAG BF722749B98AD87A522CC28CA9AAFAB2328937351AF6524130ED3D271D051B6
+// LINT_TAG CEFB74605CC9FFC9C0A7638B22B93EFAB3E4073532CFD8FDF0127999F89C4197
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -425,10 +425,10 @@ class IpInspectInspectController extends IpInspectController {
                 e.cancel = true;
                 return;
             }
-            if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !(e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
-                e.cancel = true;
-                return;
-            }
+            // if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !(e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
+            //     e.cancel = true;
+            //     return;
+            // }
             if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countResultRows(e.row.data.pk) == 1)) {
                 e.cancel = true;
                 return;
@@ -472,6 +472,7 @@ class IpInspectInspectController extends IpInspectController {
                         for (let c = 0; c < self.ipInspectInspectionGridData.length; c++) {
                             if (self.ipInspectInspectionGridData[c].pk == e.row.data.pk) {
                                 self.criteriaStatusUpdate(self.ipInspectInspectionGridData[c]);
+                                self.attributeUpdate(self.ipInspectInspectionGridData[c]);
                             }
                         }
                         self.handleKeys(e, args);
@@ -559,6 +560,8 @@ class IpInspectInspectController extends IpInspectController {
                         for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
                             if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                 self.ipInspectInspectionGridData[i].passQty = args.value;
+                                self.criteriaStatusUpdate(self.ipInspectInspectionGridData[i]);
+                                self.attributeUpdate(self.ipInspectInspectionGridData[i]);
                             }
                         }
                     }
@@ -570,6 +573,8 @@ class IpInspectInspectController extends IpInspectController {
                         for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
                             if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                 self.ipInspectInspectionGridData[i].failQty = args.value;
+                                self.criteriaStatusUpdate(self.ipInspectInspectionGridData[i]);
+                                self.attributeUpdate(self.ipInspectInspectionGridData[i]);
                             }
                         }
                     }
@@ -935,6 +940,18 @@ class IpInspectInspectController extends IpInspectController {
             rowData.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
         } else if ( rowData.failQty == 0 && rowData.passQty == 0 ) {
             rowData.operationStatus = "";
+        }
+    }
+
+    attributeUpdate (row) {
+        if (row.measurementType == 'A' && row.sampleSize > 1 && this.countResultRows(row.pk) == 1) {
+            if (row.failQty && row.failQty > 0) {
+                row.attribute = 'FAIL';
+            } else if (row.passQty && row.passQty > 0) {
+                row.attribute = 'PASS';
+            } else {
+                row.attribute = null;
+            }
         }
     }
 
@@ -3307,6 +3324,16 @@ class IpInspectInspectController extends IpInspectController {
     contractInstructions () {
         this.instructionsExpanded = false;
         this.instructionEditorHeight = 267;
+        this.resultEditorHeight = 133;
+    }
+
+    expandResultRemarks() {
+        this.resultRemarksExpanded = true;
+        this.resultEditorHeight = 700;
+    }
+
+    contractResultRemarks() {
+        this.resultRemarksExpanded = false;
         this.resultEditorHeight = 133;
     }
 
