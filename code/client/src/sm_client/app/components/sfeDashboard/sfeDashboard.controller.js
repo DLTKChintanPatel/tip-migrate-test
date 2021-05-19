@@ -78,7 +78,7 @@ class SfeDashboardController extends ComponentController {
             self.getRecentActivityGridConfig = self.getRecentActivityGridConfig(self);
             self.getNcActivityGridConfig = self.getNcActivityGridConfig(self);
             self.getOperatorSkillsGridConfig = self.getOperatorSkillsGridConfig(self);
-            self.getUnassignedOperationsGridConfig = self.getUnassignedOperationsGridConfig(self);
+            //self.getUnassignedOperationsGridConfig = self.getUnassignedOperationsGridConfig(self);
         });
 
         if (self.vari) {
@@ -86,7 +86,7 @@ class SfeDashboardController extends ComponentController {
             self.getRecentActivityGridConfig = self.getRecentActivityGridConfig(self);
             self.getNcActivityGridConfig = self.getNcActivityGridConfig(self);
             self.getOperatorSkillsGridConfig = self.getOperatorSkillsGridConfig(self);
-            self.getUnassignedOperationsGridConfig = self.getUnassignedOperationsGridConfig(self);
+            //self.getUnassignedOperationsGridConfig = self.getUnassignedOperationsGridConfig(self);
         }
 
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -149,6 +149,23 @@ class SfeDashboardController extends ComponentController {
         };
 
         gridConfig.height = 200;
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if ((e.data && e.data.operator != null)) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("operator", "allowEditing", true);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("operator", "allowEditing", false);
+            }
+           // self.selectedRelationCopy = angular.copy(self.selectedRelation);
+        };
+
+
         gridConfig.stateStoring = initGridStateStoring(self, self.sfeDashboardGridContainer, self.sfeDashboardGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.sfeDashboardGridContainer, self.sfeDashboardGridGenericName, self.gridConfigList, self.vari[0] );
@@ -275,8 +292,8 @@ class SfeDashboardController extends ComponentController {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
-            } else if (data.dashboardAssignedToCountList) {
-                self.operatorGridData = data.dashboardAssignedToCountList;
+            } else if (data.sfeOperatorDataList) {
+                self.operatorGridData = data.sfeOperatorDataList;
             }
         });
     }
@@ -296,9 +313,9 @@ class SfeDashboardController extends ComponentController {
                     let promise1 = this.getOperatorRecentActivity(params);
                     let promise2 = this.getOperatorNcActivity(params);
                     let promise3 = this.getOperatorSkills(params);
-                    let promise4 = this.getUnassignedOperations(params);
+                    //let promise4 = this.getUnassignedOperations(params);
 
-                    Promise.all([ promise1, promise2, promise3,promise4 ]).then(data => {
+                    Promise.all([promise1, promise2, promise3]).then(data => {
                         $log.info('Operator Dashboard Grid: ', data);
                     });
                 }, 0);

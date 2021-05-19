@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane active" id="tab_ipInspectInspect">
     <div id="IPInspectInspect" class="white-bk" style="margin-bottom: 40px">
-        <div class="row" ng-hide="vm.instructionsExpanded">
+        <div class="row" ng-hide="vm.instructionsExpanded || vm.resultRemarksExpanded">
             <div style='display:inline-block; margin-left:15px;'> 
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || !vm.selectedCriteria || vm.selectedCriteria.measurementType == 'A' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.inspectionData.ipPwadmin.inspectionData == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') || vm.restrictCriteriaOpForNotWaitingInsp" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
@@ -15,7 +15,7 @@
                <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.selectedCriteria">{{vm.vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
-        <div class="row" ng-hide="vm.instructionsExpanded">
+        <div class="row" ng-hide="vm.instructionsExpanded || vm.resultRemarksExpanded">
             <div class="col-xs-12">
                 <tipgrid 
                     gridcontainer= "vm.ipInspectInspectionGridContainer" 
@@ -32,7 +32,7 @@
                 </tipgrid>
             </div>
         </div>
-        <div style="display: flex; justify-content: center;" ng-hide="vm.instructionsExpanded">
+        <div style="display: flex; justify-content: center;" ng-hide="vm.instructionsExpanded || vm.resultRemarksExpanded">
             <div>
                 <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
                 <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
@@ -54,12 +54,12 @@
             </div>
             <!-- right column-->
             <div class="col-xs-12 col-sm-12 col-md-12" ng-class="{'col-md-6': vm.selectedCriteria.attachment }">
-                <div class="row pull-right">
+                <div class="row pull-right" ng-hide="vm.resultRemarksExpanded">
                     <button type="button" class="btn btn-default" ng-hide="vm.instructionsExpanded" ng-click="vm.expandInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                     <button type="button" class="btn btn-primary" ng-hide="!vm.instructionsExpanded" ng-click="vm.contractInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
                 <!-- Result/Traceability No. -->
-                <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded">
+                <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded || vm.resultRemarksExpanded">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
@@ -74,18 +74,18 @@
                     </div>
                 </div>
                 <!-- Instructions -->
-                <div class="row">
+                <div class="row" ng-hide="vm.resultRemarksExpanded">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].INSTRUCTIONS}}</label>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row" ng-hide="vm.resultRemarksExpanded">
                     <div class="col-sm-12" id="resultInstructionsContainer">
                          <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigForIns()"
                          ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" ></div>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row" ng-hide="vm.resultRemarksExpanded">
                     <div class="col-sm-12">
                         <attachmentbar  settings="vm.instructionAttachSettings"
                         ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:1')" ></attachmentbar>
@@ -94,6 +94,16 @@
                 <!-- Result Remarks -->
                 <div class="row" ng-hide="vm.instructionsExpanded">
                     <div class="col-sm-12">
+                        <div class="row pull-right">
+                            <button type="button" class="btn btn-default" ng-hide="vm.resultRemarksExpanded" 
+                                ng-click="vm.expandResultRemarks();" style="pointer-events: auto;cursor:pointer">
+                                <i class="glyphicon glyphicon-fullscreen noMargin"></i>
+                            </button>
+                            <button type="button" class="btn btn-primary" ng-hide="!vm.resultRemarksExpanded" 
+                                ng-click="vm.contractResultRemarks();" style="pointer-events: auto;cursor:pointer">
+                                <i class="glyphicon glyphicon-fullscreen noMargin"></i>
+                            </button>
+                        </div>
                         <label>{{vm.vari[0].RESULT_REMARKS}}</label>
                     </div>
                 </div>
