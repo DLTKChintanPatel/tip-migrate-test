@@ -30,7 +30,7 @@ var $ = require('gulp-load-plugins')({DEBUG:false});
  * List the available gulp tasks to help the confused mind - New Engineer.
  */
 gulp.task('help', $.taskListing);
-gulp.task('default', ['help']);
+gulp.task('default', gulp.series('help'));
 
 /**
  * serve the dev environment. This is the task every developer runs.
@@ -47,7 +47,7 @@ var sass = require('gulp-sass');
  * serve the code
  */
 function serve() {
-    var debugMode = '--debug';
+    var debugMode = '--inspect';
     var nodeOptions = getNodeOptions();
 	nodeOptions.nodeArgs = [debugMode + '=5858'];
 	
@@ -150,10 +150,14 @@ function startBrowserSync() {
         reloadDelay: 0 //1000
     });
 
-    gulp.watch([config.less], ['styles']).on('change', changeEvent);
+    //gulp.watch([config.less], ['styles']).on('change', changeEvent);
+	gulp.task('watch', function() {
+		gulp.watch([config.less], gulp.series('styles')).on('change', changeEvent);
+		gulp.watch("./src/sm_client/app/sass/**/*.scss", gulp.series('sass'));
+	});
     
     // sass injection works on change it will refresh page with new css
-    gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
+    //gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
 
     // These don't work yet
     // gulp.watch("./src/**/*.html", bs.reload);
