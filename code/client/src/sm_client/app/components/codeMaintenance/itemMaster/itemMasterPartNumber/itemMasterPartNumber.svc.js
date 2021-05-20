@@ -1,4 +1,4 @@
-// LINT_TAG B683F13AFD0D14FB8992710232243CBC3DD54E1F7A1110370291FDE500FE7BB8
+// LINT_TAG CDCC320B092950A7E9D034386F60CBEA89EBCF54773066239E9246A232A4E036
 'use strict';
 
 class itemMasterPartNumberService {
@@ -12,6 +12,10 @@ class itemMasterPartNumberService {
 
     validatePartNum(request) {
         return this.dataService.validatePartNum(request).then(result => result.data);
+    }
+
+    getCommodityCode(request) {
+        return this.dataService.getCommodityList(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

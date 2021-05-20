@@ -583,9 +583,9 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
         this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
         this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-        this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
-        this.workOrderData.planNumber = routeCodeRowData.planNumber;
-        this.workOrderData.planRevision = routeCodeRowData.planRevision;
+        //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+        //this.workOrderData.planNumber = routeCodeRowData.planNumber;
+        //this.workOrderData.planRevision = routeCodeRowData.planRevision;
         this.workOrderData.woRoutingTemplate = "";
         this.workOrderData.woRoutingTemplateRev = "";
         this.skipSpecificRouting = false;
