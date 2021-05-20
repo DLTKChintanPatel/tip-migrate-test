@@ -10608,3 +10608,4 @@ SELECT_FME_TYPE = Select FME Type
 FIND_PART_GROUP = Find Part Group
 FIND_PROCESS_CODE = Find Process Code
 ALLOW_EDIT_OF_PART_NUMBER = Allow Edit of Part Number
+MENU_ITEM_ACCESS_REPORT=Menu Item Access Report
