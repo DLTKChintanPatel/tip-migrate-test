@@ -1,4 +1,4 @@
-// LINT_TAG 7F900DB0A1DE7AA93910244E0319A4EE4C162E1A74B49FEB23059615AA5F2E6E
+// LINT_TAG 1B6C4CBD6249F73FEF01B8CE1C32119484EAE1338B7B980DD33BA6052C7D50F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -81,11 +81,23 @@ class OperationFindFormController extends ComponentController {
             this.setupDone = true;
         }
 
+        this.setAppliesToCheckbox();
         this.findForm.operationCode = null;
         this.findForm.operationDesc = null;
         this.findForm.planNumber = lookupParams.planNumber;
         this.findForm.launchExternalType = null;
+        this.findForm.reworkStep = undefined;
+        this.findForm.opControlInspection = undefined;
+        this.findForm.opControlManufacturing = undefined;
+        this.findForm.opControlOsp = undefined;
+        this.fixedPlanNumber = lookupParams.fixedPlanNumber;
+        this.disableAllAppliesToFields = lookupParams.disableAllAppliesToFields && lookupParams.disableAllAppliesToFields == "T" ? true : false;
+        if (lookupParams.allowGrpOpCompletion) {
+            this.findForm.allowGrpOpCompletion = lookupParams.allowGrpOpCompletion;
+        }
+    }
 
+    setAppliesToCheckbox() {
         if (lookupParams.appliesTo && lookupParams.appliesTo.length > 0) {
             this.fixedAppliesTo = true;
             this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
@@ -109,16 +121,6 @@ class OperationFindFormController extends ComponentController {
             this.findForm.appliesToTc = false;
             this.findForm.appliesToNc = undefined;
             this.findForm.appliesToMfg = undefined;
-        }
-
-        this.findForm.reworkStep = undefined;
-        this.findForm.opControlInspection = undefined;
-        this.findForm.opControlManufacturing = undefined;
-        this.findForm.opControlOsp = undefined;
-        this.fixedPlanNumber = lookupParams.fixedPlanNumber;
-        this.disableAllAppliesToFields = lookupParams.disableAllAppliesToFields && lookupParams.disableAllAppliesToFields == "T" ? true : false;
-        if (lookupParams.allowGrpOpCompletion) {
-            this.findForm.allowGrpOpCompletion = lookupParams.allowGrpOpCompletion;
         }
     }
 
@@ -403,14 +405,12 @@ class OperationFindFormController extends ComponentController {
 
     clearFields () {
         $log.info( "clearFields" );
-        if (lookupParams && lookupParams.appliesTo
-            && lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1) {
-            this.findForm = {};
-            this.findForm.appliesToNc = true;
-        } else {
-            this.findForm = {};
+        this.findForm = {};
+        this.setAppliesToCheckbox();
+        this.findForm.planNumber = lookupParams.planNumber;
+        if (lookupParams.allowGrpOpCompletion) {
+            this.findForm.allowGrpOpCompletion = lookupParams.allowGrpOpCompletion;
         }
-
         this.operationRowData = {};
         clearSavedQuery();
     }
