@@ -1,4 +1,4 @@
-// LINT_TAG D4C01F6B662F8F0BD86FC7E7C6E3F885F91F97B913387C624D87F62BF55BB4AF
+// LINT_TAG A21943949E8F694A0BA8C4F4D4B549248927BFA67D473D0FB90DD5A587616304
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -41,7 +41,6 @@ public class FmeTrackingReportRequestDTO {
     private String project;
     private String contract;
     private String poLine;
-    private String riskAssessmentLevel;
     private String fmeDrawNum;
     private String groupBy;
     private String includeInactiveTypes;
@@ -230,14 +229,6 @@ public class FmeTrackingReportRequestDTO {
 
     public void setPoLine(String poLine) {
         this.poLine = poLine;
-    }
-
-    public String getRiskAssessmentLevel() {
-        return riskAssessmentLevel;
-    }
-
-    public void setRiskAssessmentLevel(String riskAssessmentLevel) {
-        this.riskAssessmentLevel = riskAssessmentLevel;
     }
 
     public String getGroupBy() {
