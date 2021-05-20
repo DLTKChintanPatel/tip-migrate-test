@@ -1,4 +1,4 @@
-// LINT_TAG BBFA468B0EADA99F44E4AACFE21FE95C195EC734FEC230F16CA8F30490E6C062
+// LINT_TAG 41D8E4075F661A11875F9809C37105F92B269E4736096AC51B6AAE695E01AAE0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2175,7 +2175,7 @@ class ncDiscrepancyController extends NonconformanceController {
             super.navigateToPage( 'ncdisposition' );
         } else if ( this.ncRecord.ncStatus == 'WA' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
-            super.navigateToPage( 'ncdiscrepancy', {}, true );
+            super.navigateToPage( 'ncapprovals', {}, true );
         } else if ( this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' ) {
             // this.$state.go('app.nonconformance.ncclosure');
             super.navigateToPage( 'ncclosure' );

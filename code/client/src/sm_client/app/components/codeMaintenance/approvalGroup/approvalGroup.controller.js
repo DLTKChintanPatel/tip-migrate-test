@@ -1,4 +1,4 @@
-// LINT_TAG 51D2CFED9B1A0340D4B2E12B50DD5140922DC9D91274C764B56E313C392DE2C4
+// LINT_TAG 3EE2DD2E878A6D079540EE32E39EE01D0FD89CF45CBCDD1F6FCDE2830E7A0C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -131,7 +131,7 @@ class ApprovalGroupController extends ComponentController {
     createRecord() {
         $log.info("createRecord");
         if (this.$state.current.name != 'app.approvalgroup.approvalgroupformview') {
-            this.$state.go('app.approvalgroup.approvalgroupformview', { "redirectToState": 'new' });
+            this.$state.go('app.approvalgroup.approvalgroupformview', { "redirectToState": 'new' }, { "reload": 'app.approvalgroup.approvalgroupformview' });
         } else {
             this.scope.$broadcast('CREATE_RECORD');
         }

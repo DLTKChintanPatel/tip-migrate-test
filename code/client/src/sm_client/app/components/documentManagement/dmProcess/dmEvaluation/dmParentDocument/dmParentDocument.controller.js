@@ -1,4 +1,4 @@
-// LINT_TAG A4766E9FFC31445AC61F24E14A6F8445D0A644910F99BF588A343EAC738EAA5C
+// LINT_TAG 2F8E43AF89D95F1566431EB5988C325BEB1FC63FA5F029DF788BE53C239E8713
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2019,6 +2019,9 @@ class DmParentDocumentController extends dmEvaluationController {
         }
         if (this.nonconfomView) {
             combinedArrayOfAllSection.push(this.nonconfomView);
+        }
+        if (this.adminDrawerView) {
+            combinedArrayOfAllSection.push(this.adminDrawerView);
         }
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         super.setScreenViewOnly(combinedArrayOfAllSection);
