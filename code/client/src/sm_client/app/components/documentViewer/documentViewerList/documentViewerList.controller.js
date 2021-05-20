@@ -1,4 +1,4 @@
-// LINT_TAG 2FE920B1DAF90BBB7BF8EC5F42132027C4733E2FE7B67D9477A64DC52EBEBCBE
+// LINT_TAG 36447D5C0358A3B0987F0FC342FD3938098C15A4CA6592704E93F9947B47EBCD
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -330,7 +330,7 @@ class DocumentViewerListController extends DocumentViewerController {
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
                     let nodeView = new NodeViewController();
-                    nodeView.nodeViewConfig(this.dmNodeView, this.state);
+                    nodeView.nodeViewConfig(this.dmNodeView, this.state, true, this);
 
                     angular.element('#viewDocumentFamily').modal('show');
                 }
