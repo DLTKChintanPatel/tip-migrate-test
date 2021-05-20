@@ -1,4 +1,4 @@
-// LINT_TAG 3C5C9F743F61B04CF58AA8852D7C52998A3092E023C2E6F9D783AD75CF23249
+// LINT_TAG 104033B7C68BFACD4D15136396BE11071A949BB679B3412AA1DCB0DCFAE0ED51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.MdPwadmin;
@@ -64,21 +65,32 @@ import com.tiptech.tipqaservices.dto.GtAllPwadminRespDTO;
 import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
+import com.tiptech.tipqaservices.dto.MenuAccessItemReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
+
+import java.io.File;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
+
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import static java.util.Objects.isNull;
+import javax.servlet.ServletContext;
 
 @Service(value = "AccessService")
 @Scope("singleton")
@@ -91,6 +103,12 @@ public class AccessService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
 
     public SecurityGroupListResponseDTO getSecurityGroupList(SecurityGroupListRequestDTO request) {
         SecurityGroupListResponseDTO response = new SecurityGroupListResponseDTO();
@@ -531,5 +549,54 @@ public class AccessService {
         }
 
         return securityGroups;
+    }
+
+    public ReportResponseDTO generateMenuItemAccessReport(MenuAccessItemReportRequestDTO request) throws Exception {
+        ReportResponseDTO response;
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "menuItemAccessReport" + File.separator + "menuItemAccessReport.jasper";
+        response = fillMenuItemAccessReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    private ReportResponseDTO fillMenuItemAccessReport(String compiledReportFilePath, MenuAccessItemReportRequestDTO request) throws Exception {
+
+        Map parameters = new HashMap();
+
+        AcSecurityGroup securityGroup = null;
+        if (!isNull(request.getSecurityGroup())) {
+            securityGroup = securityDAO.getSecurityGroup(request.getSecurityGroup(), request.getBusinessUnit());
+        }
+
+        parameters.put("securityGroup", request.getSecurityGroup());
+        parameters.put("securityGroupDesc", isNull(securityGroup) ? "" : securityGroup.getSecurityDesc());
+        parameters.put("moduleType", request.getModuleType());
+        parameters.put("menuItemAccessList", request.getMenuItemAccessList());
+        String sqlQuery = "";
+        if (request.isShowSqlQuery()) {
+            sqlQuery = replaceParametersInMenuItemAccessQuery(securityDAO.getMenuItemAccessListSqlQuery(request.getModuleType()).toString(),
+                    request.getSecurityGroup(), request.getBusinessUnit(), request.getModuleType(), request.getAcGtsn());
+        }
+        parameters.put("sqlQuery", sqlQuery);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        String fileName = "MENU_ITEM_ACCESS_" + request.getSecurityGroup() + "_" + request.getModuleType() + ".pdf";
+        reportService.exportToPdf(jasperPrint, response, fileName);
+        return response;
+    }
+
+    private String replaceParametersInMenuItemAccessQuery(String query, String securityGroup,
+                                                                 String businessUnit, String moduleType, Long acGtsn) {
+        query = query.replaceAll(":SECURITYGROUP", securityGroup);
+        query = query.replaceAll(":BUSINESS_UNIT", businessUnit);
+        query = query.replaceAll(":MODULE_TYPE", moduleType);
+
+        if ("GT".equals(moduleType)) {
+            query = query.replaceAll(":AC_GTSN", Long.toString(acGtsn));
+        }
+        return query;
     }
 }

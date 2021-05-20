@@ -4736,7 +4736,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     BigDecimal hostOrderNumber = (BigDecimal) queryResult[8 - salesOrderIndex];
                     stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
-                    stgReceiver.setInspectionStatusCode((String) queryResult[13]);
+                    stgReceiver.setInspectionStatusCode((String) queryResult[13 - salesOrderIndex] );
 
                     String hostOrganizationID =  queryResult[12 - salesOrderIndex].toString();
                     String wareHouse = stgReceiver.getWarehouse();

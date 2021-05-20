@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcTracePopupDetail;
 import com.tiptech.tipqadatamodel.domain.NcTracePopupHeader;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -92,6 +93,21 @@ public class NcTracePopupDAO extends BaseDAO {
             NcTracePopupDetailInfoDTO item = new NcTracePopupDetailInfoDTO(element);
             response.add(item);
         }
+        return response;
+    }
+
+    public NcCostPopup getNcCostPopupData(long ncsn, String letter, long lineNumber, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcCostPopup> criteria = builder.createQuery(NcCostPopup.class);
+        Root<NcCostPopup> root = criteria.from(NcCostPopup.class);
+        final List<Predicate> predicates = new ArrayList<>(4);
+        predicates.add(builder.equal(root.get("businessUnit"), aBusinessUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("ncLetter"), letter));
+        predicates.add(builder.equal(root.get("lineNumber"), lineNumber));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        NcCostPopup response = session.createQuery(criteria).uniqueResult();
         return response;
     }
     
