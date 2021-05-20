@@ -584,8 +584,8 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
         this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
         //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
-        //this.workOrderData.planNumber = routeCodeRowData.planNumber;
-        //this.workOrderData.planRevision = routeCodeRowData.planRevision;
+        this.workOrderData.planNumber = routeCodeRowData.planNumber;
+        this.workOrderData.planRevision = routeCodeRowData.planRevision;
         this.workOrderData.woRoutingTemplate = "";
         this.workOrderData.woRoutingTemplateRev = "";
         this.skipSpecificRouting = false;
