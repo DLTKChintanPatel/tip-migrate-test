@@ -1,4 +1,4 @@
-// LINT_TAG B7FF719D57E3DCC533DB44F1E3EEE37B8368957AFBA30EDF1B1D7C8F72285888
+// LINT_TAG 1B57BF641F21A757E36D193F2BC70048377A8F04B0F50AD882DB8CAD1F32089F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4590,7 +4590,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.completionQty = completeAll ? this.completionQty
             : this.objectIsEmpty(groupManagementInfo) ? this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture) ? this.domain.currentSelectedBatch.quantity : this.completionQty : groupManagementInfo.groupQuantity;
 
-        if (!completeAll && this.isNullOrEmpty(groupManagementInfo) && !this.validatePartialQty(this.completionQty)) {
+        if (!completeAll && this.isNullOrEmpty(groupManagementInfo) && !this.validatePartialQty(this.completionQty, groupManagementInfo)) {
             return;
         }
 
@@ -5032,7 +5032,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo) {
-        if (!completeAll && !this.validatePartialQty(serialNumberList.length)) {
+        if (!completeAll && !this.validatePartialQty(serialNumberList.length, groupManagementInfo)) {
             return;
         }
         this.validateNcWorkFlowHoldStatus(groupManagementInfo, serialNumberList).then(() => {
@@ -5094,7 +5094,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 }
                             });
                             if (!this.objectIsEmpty(groupManagementInfo)) {
-                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, true);
+                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.domain.warningMessage, true);
                             } else {
                                 angular.element('#sfeWarningMessWithGrid').modal('show');
                             }
@@ -10425,7 +10425,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 let preventIfPriorIncomplete = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.preventIfPriorIncomplete : groupManagementInfo.preventIfPriorIncomplete;
                 if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                    this.setFailedOpSerialNumbers(data.data.failedOpList);
+                    this.setFailedOpSerialNumbers(data.data.failedOpList, groupManagementInfo);
                 } else {
                     for (let serialNumber of data.data.openNcList) {
                         this.domain.openNcSerialNumbers[serialNumber] = true;
@@ -16847,12 +16847,13 @@ class ShopFloorExecutionController extends ComponentController {
             "operationCode":            stepSpecificCandidate.workOrderOperationStep.operationCode,
             "stepOrder":                stepSpecificCandidate.workOrderOperationStep.stepOrder,
             "stepOrderSub":             stepSpecificCandidate.workOrderOperationStep.stepOrderSub,
+            "gworkOrderOperStepsPk":    stepSpecificCandidate.workOrderOperationStep.gworkOrderOperStepsPk,
             "allOpStepsForWo":          stepSpecificCandidate.allStepsInWo,
             "preventIfPriorIncomplete": this.domain.selectedOperationRecordForGroupCreation.preventIfPriorIncomplete
         };
         let serialList = [
             {
-                "serialNum": serialEntered
+                "serialnum": serialEntered
             }
         ];
         this.prevalidate(serialList, false, groupMangementInfo).then(() => {
@@ -17618,9 +17619,9 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#inventoryItemNumberPrompt').modal('show');
     }
 
-    validatePartialQty(partialQty) {
-        let gridData = this.domain.originalOperationGridData;
-        let row = this.domain.currentOperationInfo.woOperationStepRecord;
+    validatePartialQty(partialQty, groupManagementInfo) {
+        let gridData = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.allOpStepsForWo : this.domain.originalOperationGridData;
+        let row = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
 
         let latestStepOrder = -1, latestQty = 0, currentQty = partialQty + row.qtyMfg;
@@ -17641,10 +17642,10 @@ class ShopFloorExecutionController extends ComponentController {
         return true;
     }
 
-    setFailedOpSerialNumbers(failedOpList) {
-        let latestStartedOperation = null;
-        let gridData = angular.copy(this.domain.originalOperationGridData);
-        let row = this.domain.currentOperationInfo.woOperationStepRecord;
+    setFailedOpSerialNumbers(failedOpList, groupManagementInfo) {
+        let lastInCompleteOperation = null;
+        let gridData = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.allOpStepsForWo : angular.copy(this.domain.originalOperationGridData);
+        let row = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
 
         gridData.sort((a, b) => {
             if (a.stepOrder == b.stepOrder) {
@@ -17657,14 +17658,14 @@ class ShopFloorExecutionController extends ComponentController {
         let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
 
         for (let i = selectedRowIndex - 1; i >= 0; i--) {
-            if (gridData[i].operationStatus == 'S') {
-                latestStartedOperation = gridData[i];
+            if (gridData[i].operationStatus != 'C') {
+                lastInCompleteOperation = gridData[i];
                 break;
             }
         }
 
-        if (latestStartedOperation != null) {
-            let latestFailedOp = failedOpList.find(element => element.stepOrder == latestStartedOperation.stepOrder && element.stepOrderSub == latestStartedOperation.stepOrderSub);
+        if (lastInCompleteOperation != null) {
+            let latestFailedOp = failedOpList.find(element => element.stepOrder == lastInCompleteOperation.stepOrder && element.stepOrderSub == lastInCompleteOperation.stepOrderSub);
             if (latestFailedOp != null) {
                 latestFailedOp.serialList.forEach(serial => {
                     this.domain.failedOpSerialNumbers[serial.serialNumber] = true;
