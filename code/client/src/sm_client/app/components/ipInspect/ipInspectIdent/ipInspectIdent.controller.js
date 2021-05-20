@@ -1,4 +1,4 @@
-// LINT_TAG E23CE3FB313A034031A079968304F91AA4ADF256CF400F59B5E5D5C08A4C93E3
+// LINT_TAG 48BC4668B105D416444A6748C0F7ECE2269E7CCC5C1E15D76650F6E3D6D7B3B1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -239,11 +239,10 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
-        if (self.canEditIpUiConfig) {
-            self.iptypeparamsdomain.saveDataDisable = false;
-            self.iptypeparamsdomain.dataChanged = true;
-            self.iptypeparamsdomain.deleteDisable = true;
-        }
+
+        self.iptypeparamsdomain.saveDataDisable = false;
+        self.iptypeparamsdomain.dataChanged = true;
+        self.iptypeparamsdomain.deleteDisable = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1229,7 +1228,7 @@ class IpInspectIdentController extends IpInspectController {
             self.setElementState("commRefNum", "F", self.myType.commCodeValidate, "F");
             this.addDisableElementToAdminDrawer(self.myType.commCodeValidate, "commRefNum");
 
-            self.setElementState("partNumber", self.myType.editPn, self.myType.pnValidate, "F");
+            self.setElementState("partNumber", self.myType.editPn == 'T' ? 'F' : 'T', self.myType.pnValidate, "F");
             self.setElementState("partGroup", "F", self.myType.partgroupValidate, "F");
             self.setElementState("location", "F", self.myType.locationValidate, "F");
             self.setElementState("factoryCode", "F", self.myType.factoryValidate, "F");
@@ -1239,8 +1238,8 @@ class IpInspectIdentController extends IpInspectController {
             self.setElementState("workCenter", "F", self.myType.wcValidate, "F");
             self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F");
             self.setElementState("programCode", "F", self.myType.programValidate, "F");
-            self.setElementState("project", self.myType.editProject, self.myType.projectValidate, "F");
-            self.setElementState("contract", self.myType.editContract, "O", "F");
+            self.setElementState("project", self.myType.editProject == 'T' ? 'F' : 'T', self.myType.projectValidate, "F");
+            self.setElementState("contract", self.myType.editContract == 'T' ? 'F' : 'T', "O", "F");
             self.setElementState("dateInsp", self.myType.alwDtEntOnLot, "O", "F");
             self.setElementState("stepOrder", "F", "O", self.myType.requireStepOrder);
             self.setElementState("stepOrderSub", "F", "O", self.myType.requireStepOrderSub);
