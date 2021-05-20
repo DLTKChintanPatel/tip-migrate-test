@@ -27,7 +27,8 @@ public enum ModuleMask {
     TM  (0x800000, "TRAINING_MANAGEMENT"),
     TCM  (0x1000000, "TEMPERATURE_CONTROLLED_MATERIAL"),
     APQ  (0x2000000, "ADVANCE_PRODUCT_QUALITY"),
-    RSK  (0x4000000, "RISK_MANAGEMENT");
+    RSK  (0x4000000, "RISK_MANAGEMENT"),
+    FME  (0x8000000, "FAILURE_MODE_EFFECTS"),;
 
     private long mask;
     private String displayKey;
