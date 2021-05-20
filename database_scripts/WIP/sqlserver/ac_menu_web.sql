@@ -15,6 +15,7 @@ DECLARE @cnt int
 DECLARE @menu_id int
 DECLARE @menu_seq int
 DECLARE @process_menu_id int
+DEClARE @reports_menu_id int
 DECLARE @admin_menu_id int
 DECLARE @code_maint_menu_id int
 DECLARE @general_menu_id int
@@ -58,6 +59,32 @@ Begin
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM,             MENU_ITEM_DESC)
          VALUES 
         (@menu_id, 'FME', @menu_seq, @process_menu_id, 'F', 'frmFmeProcess', 'FAILURE_MODE_EFFECTS');
+    End;
+
+    set @menu_id = @menu_id + 1;
+    set @menu_seq = @menu_seq + 1;
+
+    set @reports_menu_id = @menu_id;
+
+    select @cnt = count(1) from AC_MENU_WEB where MENU_ID = @menu_id;
+    if @cnt < 1
+    BEGIN
+        INSERT INTO AC_MENU_WEB
+        (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+         VALUES
+        (@menu_id, 'FME', @menu_seq, 0, 'M', '', 'REPORTS');
+    End;
+
+    set @menu_id = @menu_id + 1;
+    set @menu_seq = @menu_seq + 1;
+
+    select @cnt = count(1) from AC_MENU_WEB where MENU_ID = @menu_id;
+    if @cnt < 1
+    BEGIN
+        INSERT INTO AC_MENU_WEB 
+        (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM,             MENU_ITEM_DESC)
+         VALUES 
+        (@menu_id, 'FME', @menu_seq, @reports_menu_id, 'F', 'frmFmeTracking', 'FME_TRACKING');
     End;
 
     set @menu_id = @menu_id + 1;
