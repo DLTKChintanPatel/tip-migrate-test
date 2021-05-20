@@ -1,0 +1,1298 @@
+// LINT_TAG 2C52FA7B4231E09AB778ECC9B696FF984DBBD2B1A885C71C9A36D4F62D252A8A
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import {
+    getGridInstance,
+    gridDoubleClick
+} from '../../grid/grid.controller';
+import Enums from '../../common/enums';
+const SupplierMasterAuditTrailInstances = {};
+const DEFAULT_INSTANCE_NAME = "default";
+const TAB_NAME = {
+    "GENERAL":              "general",
+    "ADDRESS":              "address",
+    "SURVEY_RESULTS":       "survey",
+    "REPORT_SETUP":         "reportSetup",
+    "PROCESS_CAPABILITIES": "processCapabilities",
+    "CURRENT_RATING":       "currentRating",
+    "PART_CERTIFICATION":   "pnCertification",
+    "PART_STATUS":          "partStatus",
+    "COMMODITY":            "commodity",
+    "ASSOCIATED_DOCUMENTS": "associatedDocuments",
+    "ASSOCIATED_SUBTIERS":  "associatedSubtiers",
+    "STATUS_UPDATE":        "statusUpdate",
+};
+
+class SupplierMasterAuditTrailController {
+    constructor($scope, $compile, $timeout, dataService, messageDialogBoxService) {
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.inventoryItemNumberListGridContainer = 'inventoryItemNumberListGridContainer';
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.$scope = $scope;
+        this.$compile = $compile;
+        this.enums = new Enums();
+        this.initializationCompleted = false;
+        this.$onInit = () => {
+            if (this.isNullOrBlank(this.instanceName)) {
+                this.instanceName = DEFAULT_INSTANCE_NAME;
+            }
+            this.currentActiveTab = {};
+            SupplierMasterAuditTrailInstances[this.instanceName] = this;
+            this.tabs = this.getTabs();
+            this.loadTab(this.tabs[0]);
+            this.upperListGridContainer = this.getCorrectElementId("upperListContainer");
+            this.lowerListGridContainer = this.getCorrectElementId("lowerListContainer");
+            this.upperListGridConfig = this.getUpperListGridConfig();
+            this.lowerListGridConfig = this.getLowerListGridConfig();
+            this.initializationCompleted = true;
+        };
+    }
+
+    getTabs() {
+        return [ {
+            "name":                    TAB_NAME.GENERAL,
+            "labelKey":                "GENERAL",
+            "hasMemoAndAttachment":    true,
+            "moduleTypeFoMemo":        "G",
+            "moduleTypeForAttachment": "SR",
+            "columns":                 this.getColumns(TAB_NAME.GENERAL),
+        },
+        {
+            "name":                 TAB_NAME.ADDRESS,
+            "labelKey":             "SM_ADDRESS",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.ADDRESS),
+        },
+        {
+            "name":                    TAB_NAME.SURVEY_RESULTS,
+            "labelKey":                "SM_SURVEY_RESULTS",
+            "hasMemoAndAttachment":    true,
+            "moduleTypeFoMemo":        "G",
+            "moduleTypeForAttachment": "SR",
+            "columns":                 this.getColumns(TAB_NAME.SURVEY_RESULTS),
+        },
+        {
+            "name":                 TAB_NAME.REPORT_SETUP,
+            "labelKey":             "SM_REPORT_SETUP",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.REPORT_SETUP),
+        },
+        {
+            "name":                 TAB_NAME.CURRENT_RATING,
+            "labelKey":             "CURRENT_RATING",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.CURRENT_RATING),
+        },
+        {
+            "name":                    TAB_NAME.PROCESS_CAPABILITIES,
+            "labelKey":                "PROCESS_CAPABILITY",
+            "hasMemoAndAttachment":    true,
+            "moduleTypeFoMemo":        "G",
+            "moduleTypeForAttachment": "SR",
+            "columns":                 this.getColumns(TAB_NAME.PROCESS_CAPABILITIES),
+        },
+        {
+            "name":                    TAB_NAME.PART_CERTIFICATION,
+            "labelKey":                "PART_CERTIFICATION",
+            "hasMemoAndAttachment":    true,
+            "moduleTypeFoMemo":        "G",
+            "moduleTypeForAttachment": "G",
+            "columns":                 this.getColumns(TAB_NAME.PART_CERTIFICATION),
+        },
+        {
+            "name":                 TAB_NAME.PART_STATUS,
+            "labelKey":             "SM_PART_STATUS",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.PART_STATUS),
+        },
+        {
+            "name":                 TAB_NAME.COMMODITY,
+            "labelKey":             "SM_COMMODITY_STATUS",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.COMMODITY),
+        },
+        {
+            "name":                 TAB_NAME.ASSOCIATED_DOCUMENTS,
+            "labelKey":             "SM_ASSOCIATED_DOCUMENTS",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.ASSOCIATED_DOCUMENTS),
+        },
+        {
+            "name":                 TAB_NAME.ASSOCIATED_SUBTIERS,
+            "labelKey":             "SM_ASSOCIATED_SUBTIERS",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.ASSOCIATED_SUBTIERS),
+        },
+        {
+            "name":                 TAB_NAME.STATUS_UPDATE,
+            "labelKey":             "SM_STATUS_UPDATE",
+            "hasMemoAndAttachment": false,
+            "columns":              this.getColumns(TAB_NAME.STATUS_UPDATE),
+        },
+        ];
+    }
+
+    getUpperListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getUpperGridColumns();
+        gridConfig.height = 200;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && this.upperListGridData) {
+                this.currentSelectedUpperRow = this.upperListGridData[0];
+                dataGrid.selectRows(this.currentSelectedUpperRow);
+            } else if (keys[0] != this.currentSelectedUpperRow) {
+                dataGrid.selectRows(this.currentSelectedUpperRow);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.supplierRevision != this.currentSelectedUpperRow.supplierRevision) {
+                this.currentSelectedUpperRow = e.data;
+                this.loadDataForLowerGrid(this.currentActiveTab.name);
+            }
+        };
+        return gridConfig;
+    }
+
+    getLowerListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = [];
+        gridConfig.height = 250;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && this.lowerListGridData) {
+                this.currentSelectedLowerRow = this.lowerListGridData[0];
+                dataGrid.selectRows(this.currentSelectedLowerRow);
+            } else if (keys[0] != this.currentSelectedLowerRow) {
+                dataGrid.selectRows(this.currentSelectedLowerRow);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.identity != this.currentSelectedLowerRow.identity) {
+                this.currentSelectedLowerRow = e.data;
+                this.loadMemoAndAttachmentForLowerRecord();
+            }
+        };
+        return gridConfig;
+    }
+
+    clearMemoAndAttachment() {
+        this.memoText = "";
+        this.attachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          this.currentActiveTab.moduleTypeForAttachment,
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
+
+    loadMemoAndAttachmentForLowerRecord() {
+        if (this.currentActiveTab && this.currentSelectedLowerRow && this.currentActiveTab.hasMemoAndAttachment) {
+            this.loadMemoText();
+            this.loadAttachment();
+        } else {
+            this.clearMemoAndAttachment();
+        }
+    }
+
+    loadMemoText() {
+        let memoRequestDto = {
+            "moduleType":   this.currentActiveTab.moduleTypeFoMemo,
+            "rStatus":      "A",
+            "mtsn":         this.currentSelectedLowerRow.mtsnForHistory,
+            "businessUnit": this.businessUnit
+        };
+        if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+            this.dataService.getMemo(memoRequestDto)
+                .then(data => {
+                    this.timeout(() => {
+                        if (memoRequestDto.mtsn == this.currentSelectedLowerRow.mtsnForHistory) {
+                            this.memoText = data.data.text;
+                        }
+                    }, 0);
+                });
+        } else {
+            this.memoText = '';
+        }
+    }
+
+    loadAttachment() {
+        this.attachmentSettings.attachmentGrp = this.currentSelectedLowerRow.attachmentGrpForHistory;
+    }
+
+    initialize(supplierNumber, siteCode, businessUnit) {
+        this.supplierNumber = supplierNumber;
+        this.businessUnit = businessUnit;
+        this.siteCode = siteCode;
+        this.upperListGridData = [];
+        this.lowerListGridData = [];
+        this.currentSelectedUpperRow = {};
+        this.currentSelectedLowerRow = {};
+        this.openModal();
+        this.loadDataForUpperGrid()
+            .then(success => success && this.loadTab(this.tabs[0], true));
+    }
+
+    loadDataForUpperGrid() {
+        let params = {
+            "supplierNumber": this.supplierNumber,
+            "businessUnit":   this.businessUnit
+        };
+        return this.dataService.getSupplierAuditList(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    this.upperListGridData = data.supplierRevisionList;
+                    this.currentSelectedUpperRow = this.upperListGridData[0];
+                    return true;
+                }
+            });
+    }
+
+    loadDataForLowerGrid(tabName) {
+        let dataPromise = Promise.resolve([]);
+        switch (tabName) {
+            case TAB_NAME.GENERAL:
+                dataPromise = this.getGeneralTabData();
+                break;
+            default:
+                break;
+        }
+        return dataPromise.then(lowerList => {
+            this.lowerListGridData = lowerList;
+            this.currentSelectedLowerRow = lowerList[0];
+            this.loadMemoAndAttachmentForLowerRecord();
+        });
+    }
+
+    getColumns(tabName) {
+        switch (tabName) {
+            case TAB_NAME.GENERAL:
+                return this.getGeneralTabColumns();
+            case TAB_NAME.ADDRESS:
+                return this.getAddressTabColumns();
+            case TAB_NAME.SURVEY_RESULTS:
+                return this.getSurveyTabColumns();
+            case TAB_NAME.REPORT_SETUP:
+                return this.getReportSetupTabColumns();
+            case TAB_NAME.PROCESS_CAPABILITIES:
+                return this.getProcessCapabilitiesColumns();
+            case TAB_NAME.CURRENT_RATING:
+                return this.getCurrentRatingColumns();
+            case TAB_NAME.PART_CERTIFICATION:
+                return this.getPnCertificationColumns();
+            case TAB_NAME.PART_STATUS:
+                return this.getPartStatusColumns();
+            case TAB_NAME.COMMODITY:
+                return this.getCommodityColumns();
+            case TAB_NAME.ASSOCIATED_DOCUMENTS:
+                return this.getAssociatedDocColumns();
+            case TAB_NAME.ASSOCIATED_SUBTIERS:
+                return this.getAssociatedSubtiersColumns();
+            case TAB_NAME.STATUS_UPDATE:
+                return this.getStatusUpdateColumns();
+            default:
+                return [];
+        }
+    }
+
+    loadTab(tab, force) {
+        if (this.currentActiveTab.name != tab.name || force) {
+            this.currentActiveTab = tab;
+            this.clearMemoAndAttachment();
+            let dataGrid = getGridInstance(this.lowerListGridContainer);
+            if (dataGrid) {
+                dataGrid.option('columns', this.currentActiveTab.columns);
+                dataGrid.refresh();
+            }
+            if (this.currentSelectedUpperRow && this.currentSelectedUpperRow.supplierRevision) {
+                this.loadDataForLowerGrid(this.currentActiveTab.name)
+                    .then(() => dataGrid.selectRows(this.currentSelectedLowerRow))
+                    .catch(() => console.log("Could not load data for the tab"));
+            }
+        }
+    }
+
+    getCorrectElementId(id) {
+        return this.instanceName + "-smat-" + id;
+    }
+
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
+        }
+        return translatedi18nPropertyValue;
+    }
+
+    getGeneralTabData() {
+        return Promise.resolve(this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision));
+    }
+
+    getGeneralTabColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'vnumber',
+            "dataType":  'string',
+            "caption":   lang.SUPPLIER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'vname',
+            "dataType":  'string',
+            "caption":   lang.SUPPLIER_NAME
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierStatus',
+            "dataType":  'string',
+            "caption":   lang.SUPPLIER_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'parentVNumber',
+            "dataType":  'string',
+            "caption":   lang.PARENT_SUPPLIER_ID
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'vtype',
+            "dataType":  'string',
+            "caption":   lang.SUPPLIER_TYPE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'srCategory',
+            "dataType":  'string',
+            "caption":   lang.SR_CATEGORY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'subtierType',
+            "dataType":  'string',
+            "caption":   lang.SUB_TIER_TYPE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'appliesToFRACAS',
+            "dataType":  'string',
+            "caption":   lang.APPLIES_TO_FRACAS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'toolMfgOnly',
+            "dataType":  'string',
+            "caption":   lang.SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'poYearToDate',
+            "dataType":  'number',
+            "caption":   lang.PO_YEAR_TO_DATE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'pymntYrToDateAmt',
+            "dataType":  'number',
+            "caption":   lang.PAYMENT_YEAR_TO_DATE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'previousYearPOTotal',
+            "dataType":  'number',
+            "caption":   lang.PREVIOUS_YEAR_PO_TOTAL
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'vstatus',
+            "dataType":  'string',
+            "caption":   lang.MRP_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'vlastRec',
+            "dataType":  'date',
+            "caption":   lang.LAST_RECEIPT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateLastLogin',
+            "dataType":  'date',
+            "caption":   lang.SM_DATE_SUPPLIER_LAST_LOGGED_IN
+        },
+        ];
+    }
+
+    getReportSetupTabColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "caption":   lang.FIRST_NAME,
+            "dataField": "vqualFirst",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.LAST_NAME,
+            "dataField": "vqualLast",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.EMAIL,
+            "dataField": "vqualEmail",
+        }, {
+            "alignment": 'center',
+            "caption":   lang.DELIVERY_PERFORMANCE,
+            "dataField": "dlvrPrfmTrgt",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.QUALITY_PERFORMANCE,
+            "dataField": "qltyPrfmTrgt",
+        }, {
+            "alignment": 'center',
+            "caption":   lang.PRINT_GROUP,
+            "dataField": "letterGroup",
+        }, {
+            "alignment": 'center',
+            "caption":   lang.PRINTER,
+            "dataField": "destByPrinter",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.EMAIL,
+            "dataField": "destByEmail",
+        }, {
+            "alignment": 'center',
+            "caption":   lang.OVERWRITE_DEFAULT_RATING_ALERT,
+            "dataField": "useAlertRating",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.EMAIL_LOGIN,
+            "dataField": "ratingAlertUser",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.NOTIFICATION_RATING,
+            "dataField": "alertUseRate",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.SEND_RATING_ALERT_NOTIFICATION,
+            "dataField": "alertRatingPercnt",
+        }
+        ];
+    }
+
+    getCurrentRatingColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "caption":   lang.BUSINESS_UNIT,
+            "dataField": "businessUnit",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.MONTH,
+            "dataField": "ratingMonth",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.YEAR,
+            "dataField": "ratingYear",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.RI_ACTIVITY,
+            "dataField": "riActivity",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.PO_ACTIVITY,
+            "dataField": "poActivity",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.NC_ACTIVITY,
+            "dataField": "ncActivity",
+        }, {
+
+            "alignment": 'center',
+            "caption":   lang.OVERALL_1_MONTH,
+            "dataField": "overall1Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.DELIVERY_1_MONTH,
+            "dataField": "delivery1Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.QUALITY_1_MONTH,
+            "dataField": "quality1Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.OVERALL_3_MONTH_AVG,
+            "dataField": "overall3Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.DELIVERY_3_MONTH_AVG,
+            "dataField": "delivery3Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.QUALITY_3_MONTH_AVG,
+            "dataField": "quality3Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.OVERALL_6_MONTH_AVG,
+            "dataField": "overall6Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.DELIVERY_6_MONTH_AVG,
+            "dataField": "delivery6Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.QUALITY_6_MONTH_AVG,
+            "dataField": "quality6Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.OVERALL_12_MONTH_AVG,
+            "dataField": "overall12Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.DELIVERY_12_MONTH_AVG,
+            "dataField": "delivery12Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.QUALITY_12_MONTH_AVG,
+            "dataField": "quality12Month",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.NUMERIC,
+            "dataField": "vnumberGoal",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.PCT_IMPROVEMENT,
+            "dataField": "vpercentGoal",
+        },
+        ];
+    }
+
+    getSurveyTabColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "caption":   lang.DATE_LAST_SURVEYED,
+            "dataField": "surveyLast",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.SURVEY_BY,
+            "dataField": "surveyBy",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.SURVEY_APPROVAL_CLASS,
+            "dataField": "appClass",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.DATE_SURVEY_DUE,
+            "dataField": "surveyNext",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.DATE_FOLLOW_UP_DUE,
+            "dataField": "sfollowDue",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.SURVEY_TYPE,
+            "dataField": "surveyType",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.DATE_FOLLOW_UP_COMPLETED,
+            "dataField": "sfollowDone",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.SURVEY_REQUIRED,
+            "dataField": "surveyReq",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.CERTIFIED_SUPPLIER,
+            "dataField": "certificationFlag",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.SEQUENCE_NUMBER,
+            "dataField": "amsn",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.PERCENT_MAX_WEIGHTED_SCORE,
+            "dataField": "pcntMaxWeighted",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang.PERCENT_QUANTITY_PASSED,
+            "dataField": "pcntPassed",
+        }
+        ];
+    }
+
+    getAddressTabColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": "center",
+            "dataField": "siteCode",
+            "caption":   lang.SITE_CODE
+        },
+        {
+            "alignment": "center",
+            "dataField": "defaultInternalContact1",
+            "caption":   lang.INTERNAL_CONTACT
+        },
+        {
+            "alignment": "center",
+            "dataField": "defaultInternalContact2",
+            "caption":   lang.INTERNAL_CONTACT2
+        },
+        {
+            "alignment": "center",
+            "dataField": "hostSiteId",
+            "caption":   lang.HOST_SITE_ID
+        },
+        {
+            "alignment": "center",
+            "dataField": "phone",
+            "caption":   lang.PHONE
+        },
+        {
+            "alignment": "center",
+            "dataField": "entidLdDoDaac",
+            "caption":   lang.IAC_LD_DO_DAAC
+        },
+        {
+            "alignment": "center",
+            "dataField": "add1",
+            "caption":   lang.ADDRESS_LINE_1
+        },
+        {
+            "alignment": "center",
+            "dataField": "add2",
+            "caption":   lang.ADDRESS_LINE_2
+        },
+        {
+            "alignment": "center",
+            "dataField": "add3",
+            "caption":   lang.ADDRESS_LINE_3
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.ADDRESS_LINE_4,
+            "dataField": "add4",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.ADDRESS_LINE_5,
+            "dataField": "add5",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.ADDRESS_LINE_6,
+            "dataField": "add6",
+        },
+        {
+            "alignment": "center",
+            "dataField": "fax",
+            "caption":   lang.FAX
+        },
+        {
+            "alignment": "center",
+            "dataField": "entidUnDuns",
+            "caption":   lang.IAC_UN_DUNS
+        },
+        {
+            "alignment": "center",
+            "dataField": "contact1",
+            "caption":   lang.CONTACT1
+        },
+        {
+            "alignment": "center",
+            "dataField": "entidDCageCode",
+            "caption":   lang.IAC_D_CAGE_CODE
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.CONTACT1_PHONE,
+            "dataField": "contact1Phone",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.CITY,
+            "dataField": "city",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.CONTACT1_EMAIL,
+            "dataField": "contact1Email",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.STATE,
+            "dataField": "state",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.CONTACT2,
+            "dataField": "contact2",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.COUNTY,
+            "dataField": "county",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.CONTACT2_PHONE,
+            "dataField": "contact2Phone",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.ZIP,
+            "dataField": "zip",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.CONTACT2_EMAIL,
+            "dataField": "contact2Email",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.PROVINCE,
+            "dataField": "province",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.COUNTRY,
+            "dataField": "country",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.WWW,
+            "dataField": "www",
+        },
+        {
+            "alignment": "center",
+            "caption":   lang.USE_FOR_REPORTS,
+            "dataField": "useForReports",
+        },
+        ];
+    }
+
+    getProcessCapabilitiesColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'processCode',
+            "caption":   lang.PROCESS_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'processDescription',
+            "caption":   lang.PROCESS_DESC
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'status',
+            "caption":   lang.CAPABILITY,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'statusDescription',
+            "caption":   lang.CAPABILITY_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'processSpec',
+            "caption":   lang.PROCESS_SPECIFICATION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'processSRev',
+            "caption":   lang.PROCESS_REVISION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'processCategory',
+            "caption":   lang.PROCESS_CATEGORY_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'processIntS',
+            "caption":   lang.PROCESS_INTERNAL_SPECIFICATION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'processIntSRev',
+            "caption":   lang.PROCESS_INTERNAL_SPECIFICATION_REV
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'loginId',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'addDate',
+            "dataType":  'date',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'origBusinessUnit',
+            "caption":   lang.ORIGINATING_BUSINESS_UNIT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'hostOrganization',
+            "caption":   lang.HOST_ORGANIZATION
+        }
+        ];
+    }
+
+    getPnCertificationColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'siteCode',
+            "caption":   lang.SITE_CODE
+        }, {
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption":   lang.PART_NUMBER,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'partDescription',
+            "caption":   lang.PART_NUMBER_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'mfgPartNumber',
+            "caption":   lang.MFG_PART_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'certificationFlag',
+            "caption":   lang.CERTIFIED,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'pnCertRevCode',
+            "caption":   lang.CERT_REV_CODE,
+        }, {
+            "alignment": 'center',
+            "dataField": 'skipLotApproved',
+            "caption":   lang.SKIP_LOT_APPROVED,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'loginId',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'changeDate',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'hostOrganization',
+            "caption":   lang.HOST_ORGANIZATION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        }
+        ];
+    }
+
+    getPartStatusColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'siteCode',
+            "caption":   lang.SITE_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption":   lang.PART_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'partDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'commRefNum',
+            "caption":   lang.COMMODITY_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierStatus',
+            "caption":   lang.PART_SUPPLIER_STATUS,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'effectiveFrom',
+            "caption":   lang.PART_STATUS_EFFECTIVE_FROM
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'effectiveTo',
+            "caption":   lang.PART_STATUS_EFFECTIVE_TO
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY,
+            // "cellTemplate": (container, options) => {
+            //     if (options.data.whoModified) {
+            //         container.append(`${options.data.whoModified} `);
+            //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+            //     }
+            // }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'hostOrganization',
+            "caption":   lang.HOST_ORGANIZATION,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BU
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'usesSubTierSuppliers',
+            "caption":   lang.USES_SUB_TIER_SUPPLIERS,
+        }
+        ];
+    }
+
+    getCommodityColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'commRefNum',
+            "caption":   lang.COMMODITY_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'commDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierStatus',
+            "caption":   lang.SM_SUPPLIER_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "dataType":  'date',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        }
+        ];
+    }
+
+    getAssociatedDocColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'dmsn',
+            "caption":   lang.DM_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'filename',
+            "caption":   lang.DOCUMENT,
+            // "cellTemplate": (container, options) => {
+            //     if (options.data.filename && options.data.dmStatus == 'REL') {
+            //         container.append(`${options.data.filename} `);
+            //         container.append($compile(`<i class="glyphicon glyphicon-download-alt show-pointer" ng-click="vm.showDocumentByRowIndex(${options.rowIndex})"></i>`)($scope));
+            //     }
+            // }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'docTitle',
+            "caption":   lang.TITLE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'docRev',
+            "caption":   lang.DOC_REVISION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dmStatus',
+            "caption":   lang.DM_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dmTypeCode',
+            "caption":   lang.DM_TYPE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dmCategory',
+            "caption":   lang.CATEGORY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'deptNumber',
+            "caption":   lang.DEPARTMENT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'docAuthor',
+            "caption":   lang.AUTHOR
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'owner',
+            "caption":   lang.OWNER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'docReviewDate',
+            "caption":   lang.DATE_PERIODIC_REVIEW_DUE
+        }
+        ];
+    }
+
+    getAssociatedSubtiersColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'supplierName',
+            "caption":   lang.SM_SUPPLIER_NAME
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'tier',
+            "caption":   lang.TIER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'subTierType',
+            "caption":   lang.SM_SUBTIER_TYPE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierStatus',
+            "caption":   lang.SM_SUPPLIER_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'MRPStatus',
+            "caption":   lang.SM_MRP_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'parentNumber',
+            "caption":   lang.SM_PARENT_SUPPLIER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'srCategory',
+            "caption":   lang.SR_CATEGORY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'busCode',
+            "caption":   lang.SM_BUSINESS_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'toolMfgOnly',
+            "caption":   lang.SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierNumber',
+            "caption":   lang.SUPPLIER_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierType',
+            "caption":   lang.SUPPLIER_TYPE
+        }
+        ];
+    }
+
+    getStatusUpdateColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'siteCode',
+            "caption":   lang.SITE_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierStatus',
+            "caption":   lang.SM_SUPPLIER_STATUS,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'newStatus',
+            "caption":   lang.SM_MRP_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'statusDescription',
+            "caption":   lang.MRP_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'creason',
+            "caption":   lang.REASON_STATUS_CHANGED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'loginid',
+            "caption":   lang.REVISED_BY,
+            // "cellTemplate": (container, options) => {
+            //     if (options.data.loginid) {
+            //         container.append(`${options.data.loginid} `);
+            //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+            //     }
+            // }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'CDatetime',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        }
+        ];
+    }
+
+    getUpperGridColumns() {
+        const lang = this.vari[0];
+        return [ {
+            "alignment": 'center',
+            "dataField": 'supplierRevision',
+            "caption":   lang.REVISION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateRevised',
+            "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revisedBy',
+            "caption":   lang.REVISED_BY
+        },
+        ];
+    }
+
+    isNullOrEmpty(field) {
+        return this.isNullOrBlank(field) || field == 0;
+    }
+
+    isNullOrBlank(field) {
+        return (field == '' || field == null);
+    }
+
+    openModal() {
+        angular.element('#' + this.getCorrectElementId('supplierAuditTrailModal')).modal('show');
+    }
+}
+
+export function openSupplierMasterAuditTrail(supplierNumber, siteCode, businessUnit, instanceName = DEFAULT_INSTANCE_NAME) {
+    let instance = SupplierMasterAuditTrailInstances[instanceName];
+    if (instance == null) {
+        instance = SupplierMasterAuditTrailInstances[DEFAULT_INSTANCE_NAME];
+    }
+    instance.initialize(supplierNumber, siteCode, businessUnit);
+}
+
+export default SupplierMasterAuditTrailController;
