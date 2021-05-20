@@ -1,4 +1,4 @@
-// LINT_TAG E291D9016EA6253C5F939423293BAE1737A848D6BBA90AE83A37D230884F2059
+// LINT_TAG 482067E36B19560B1442DAD6755DADE3B4B06715A46E513FC3A330C28680B370
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -67,13 +67,11 @@ public class DeviceApprovalDAO {
             cr.add(Restrictions.eq("ulSerialNumber", aRequest.getSerialNumber()));
         }
         // Only check WO if it's the root Upperlevel, or there is no serial
-        if (isNested && nullOrEmpty(aRequest.getSerialNumber()) || !isNested) {
-            if (nullOrEmpty(aRequest.getOrderNum())) {
+        if (!isNested || nullOrEmpty(aRequest.getSerialNumber())) {
+            if (!isNested && nullOrEmpty(aRequest.getOrderNum())) {
                 cr.add(Restrictions.or(Restrictions.isNull("workOrder"), Restrictions.eq("workOrder", ""), Restrictions.eq("workOrder", snSetup.getSubstWorkOrder())));
-            } else {
-                if(aRequest.getIsSerialised()){
-                    cr.add(Restrictions.eq("workOrder", aRequest.getOrderNum()));
-                }
+            } else if(aRequest.getIsSerialised()) {
+                cr.add(Restrictions.eq("workOrder", aRequest.getOrderNum()));
             }
         }
         if (nullOrEmpty(aRequest.getSerialNumber())) {

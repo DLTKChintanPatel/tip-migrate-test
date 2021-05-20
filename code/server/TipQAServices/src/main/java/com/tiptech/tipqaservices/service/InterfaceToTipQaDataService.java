@@ -1,4 +1,4 @@
-// LINT_TAG 426D2EF127FA08703432031B6BA791A3A9DB51A8F4860AB17A9690B1DD7DDCB1
+// LINT_TAG 24E962410728DEB9F1887EB9FEE6E5CF12F7FA81665EECCB5C406EB6587E0F59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5316,6 +5316,8 @@ public class InterfaceToTipQaDataService {
                 }
             }
 
+            Collections.sort(stgRoutingList, StgRouting.routingAgentRecordComparator);
+
             for (StgRouting stgRouting : stgRoutingList) {
                 String errorMessage = null;
                 processRC = true;
@@ -5387,7 +5389,7 @@ public class InterfaceToTipQaDataService {
                                 isRouteRevisionChanged = true;
 
                             }
-                            currentRouteCodePk = gRouting.getGRouteCodePk();
+
                             String[] defaultProperties = {"routeRev", "workOrder"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip),
                                     Arrays.stream(defaultProperties)).toArray(String[]::new);
@@ -5399,6 +5401,7 @@ public class InterfaceToTipQaDataService {
                             Boolean saveResult = true;
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
+                                currentRouteCodePk = gRouting.getGRouteCodePk();
                             } catch (Exception ex) {
                                 saveResult = false;
                                 errorMessage = ex.getMessage();
@@ -6257,6 +6260,18 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ lotQtyRecord,
                             logs);
+
+                    //update open Qty in remaining riPoDistribution records with same distribution ID (TCS-750)
+                    List<RiPoDistributions> riPoDistributionsbyPoDistIdList = riPoDistributionsDAO.getRiPodistributionsByPoDistIdList(
+                            riPoDistribution.getBusinessUnit(), riPoDistribution.getPoDistributionId(), riPoDistribution.getReceiverNum());
+                    if (riPoDistributionsbyPoDistIdList != null && riPoDistributionsbyPoDistIdList.size() > 0) {
+                        for (RiPoDistributions riPoDistRecord : riPoDistributionsbyPoDistIdList) {
+                            if (riPoDistRecord.getRiPoDistributionsPk() != riPoDistribution.getRiPoDistributionsPk()) {
+                                riPoDistRecord.setQtyOpen(riPoDistribution.getQtyOpen());
+                                riPoDistributionsDAO.savePoDistribution(riPoDistRecord);
+                            }
+                        }
+                    }
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                             "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ lotQtyRecord,
@@ -6545,7 +6560,7 @@ public class InterfaceToTipQaDataService {
 
                 String receiptNumParam = stgReceiver.getReceiptNum();
                 if (prefixReceiver) {
-                    receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
+                    receiptNumParam = stgReceiver.getHostOrganization() + "-" + receiptNumParam;
                 }
 
                 if(isCombined) {

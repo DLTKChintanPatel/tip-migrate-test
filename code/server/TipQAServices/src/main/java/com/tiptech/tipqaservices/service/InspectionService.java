@@ -1601,7 +1601,7 @@ public class InspectionService {
             ipResult.setBlankInstMtsn( 0L );
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
-            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null) {
+            if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null && commonCriteriaByProcessCode.get(ipResult.getCritCode()) != null) {
                 ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
                 ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
                 ipResult.setCustomerApproval(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getCustomerApproval());
@@ -4040,10 +4040,11 @@ public class InspectionService {
             validationType = ValidationType.fromString( ipType.getPartgroupValidate() );
             resultPair = validationService.validatePartGroup( rec.getPartGroup(), businessUnitList, validationType );
             addThisFailure( fails, resultPair, validationType, "partGroup", warningsAccepted );
-            
-            validationType = ValidationType.fromString( ipType.getPcValidate() );
-            resultPair = validationService.validateProcessCode( rec.getProcessCode(), businessUnitList, validationType, EnumTypes.MODULE_NAME.IP, false );
-            addThisFailure( fails, resultPair, validationType, "processCode", warningsAccepted );
+
+            //These is not needed because user can enter process code only using find form so it will be always valid.
+//            validationType = ValidationType.fromString( ipType.getPcValidate() );
+//            resultPair = validationService.validateProcessCode( rec.getProcessCode(), businessUnitList, validationType, EnumTypes.MODULE_NAME.IP, false );
+//            addThisFailure( fails, resultPair, validationType, "processCode", warningsAccepted );
             
             validationType = ValidationType.fromString( ipType.getWorkSupervisorValidate() );
             resultPair = validationService.validateWorkSupervisor( rec.getWorkSupervisor(), validationType );
@@ -4644,9 +4645,10 @@ public class InspectionService {
             resultPair = validationService.validateOperation( rec.getOperationCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.IP, "F", null );
             addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
 
-            validationType = ValidationType.fromString( ipSetup.getPcValidate() );
-            resultPair = validationService.validateProcessCode( rec.getProcessCode(), buList, validationType, EnumTypes.MODULE_NAME.IP, false );
-            addThisFailure( fails, resultPair, validationType, "processCode", warningsAccepted );
+//            These is not needed because user can enter process code only using find form so it will be always valid.
+//            validationType = ValidationType.fromString( ipSetup.getPcValidate() );
+//            resultPair = validationService.validateProcessCode( rec.getProcessCode(), buList, validationType, EnumTypes.MODULE_NAME.IP, false );
+//            addThisFailure( fails, resultPair, validationType, "processCode", warningsAccepted );
         
         }
 

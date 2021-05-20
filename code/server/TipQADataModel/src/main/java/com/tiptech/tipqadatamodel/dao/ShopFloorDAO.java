@@ -1,4 +1,4 @@
-// LINT_TAG CBFA95FD8344ADFCB2B348524BF40F8DB4FECAC767D86D86F6BA23183FE4FD7D
+// LINT_TAG F462AEB3484ED48071CAA9993C5C9D21F1B70B65B45FCB1A0C344CD35ED7335
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3045,7 +3045,11 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" G_OPERATION.G_OPERATION_PK,\n");
         sql.append(" SN_CUSTOM_DATA.G_UI_ELEMENTS_FK,\n");
         sql.append(" SN_CUSTOM_DATA.SCREEN_NAME, \n"); //32
-        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION \n");
+        sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
+        sql.append(" SN_CUSTOM_DATA.START_TIME, \n");
+        sql.append(" SN_CUSTOM_DATA.END_TIME, \n");
+        sql.append(" SN_CUSTOM_DATA.ELAPSED_TIME \n"); //36
+
     }
 
     private void getFromListForDataSegmentExportQuery(StringBuilder sql) {
@@ -3122,7 +3126,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" AND (ssi.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB OR ssi.STEP_ORDER_SUB = 0 OR ssi.STEP_ORDER_SUB is NULL) \n");
         sql.append(" AND (ssi.PART_REVISION = G_WORK_ORDERS.PART_REVISION  OR ssi.PART_REVISION = 'N/A') \n");
         sql.append(" 	WHERE \n");
-        sql.append(" 		gucr.MODULE_NAME = 'SN' \n");
+        sql.append(" 		gucr.MODULE_NAME = 'SNS' \n");
         sql.append(" 		AND gucr.MODULE_FK = ssi.SN_SPEC_INSTRUCTIONS_PK \n");
         sql.append(" 		AND gucr.MODULE_REV <= ssi.SPEC_INST_REV \n");
         sql.append(" 		AND gucr.REVISION = ( \n");
@@ -3130,7 +3134,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 			MAX(REVISION) \n");
         sql.append(" 		FROM \n");
         sql.append(" 			G_UI_CUSTOM_RECORDS gucr2  \n");
-        sql.append(" 			WHERE gucr2.MODULE_NAME = 'SN' \n");
+        sql.append(" 			WHERE gucr2.MODULE_NAME = 'SNS' \n");
         sql.append(" 			AND gucr2.MODULE_FK = ssi.SN_SPEC_INSTRUCTIONS_PK \n");
         sql.append(" 			AND gucr2.MODULE_REV <= ssi.SPEC_INST_REV ) ))) \n");
         sql.append("  LEFT JOIN SN_ASSET_CUSTOM_DATA SN_ASSET_CUSTOM_DATA ON \n");

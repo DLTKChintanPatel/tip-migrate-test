@@ -569,6 +569,9 @@ public class ApprovalGroupService {
             case "APQ":
                 result = "T";
                 break;
+            case "RSK":
+                result = "T";
+                break;
               default: 
                 break;
         }
@@ -821,10 +824,9 @@ public class ApprovalGroupService {
             }
             isValid = response.getMissingApprovalGroupList().isEmpty();
 
-        }else if(request.getPlanningApprovalRelationList().isEmpty()){
+        }else if(request.getPlanningApprovalRelationList() == null || request.getPlanningApprovalRelationList().isEmpty()){
             isValid = true;
         }
-
         response.setIsValid(isValid);
         return  response;
     }

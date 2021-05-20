@@ -409,11 +409,15 @@ public class GtReportService {
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+
         MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
         certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
         certReportMemoReq.setModuleType("GT");
         certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
-        parameters.put("certReportMemoText", memoService.getMemoText(certReportMemoReq,  req.getBusinessUnit()));
+        String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
+        certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
+        parameters.put("certReportMemoText", certReportMemoText);
+
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
             InputStream companyLogoStream = new ByteArrayInputStream(dearr);
@@ -424,7 +428,7 @@ public class GtReportService {
             List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
             for(gtToolCriteriaDTO crit : resultList){
                 //get Common or Specific Criteria
-                if(("C").equals(crit.getCritType())){
+                if(("C").equals(crit.getCritType()) || ("I").equals(crit.getCritType())){
                     GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                     if(isNull(calHist)){
                         //If history doesn't have criteria then return the latest crit record from regular table

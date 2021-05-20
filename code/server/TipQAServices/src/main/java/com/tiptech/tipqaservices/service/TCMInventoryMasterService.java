@@ -1,4 +1,4 @@
-// LINT_TAG B18D49C1690CA89DB8EC2FE190D2550D204689F239FCA9C8F28637F881036C93
+// LINT_TAG 441A26B16A4F5BD5A95708E4C09FE9039216EB3FCB78B403E412BB7956129708
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,121 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.*;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
+import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
+import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
+import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
+import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnBomLowerDAO;
+import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
+import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
+import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GLockFile;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.ImSetup;
+import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.SrReceiver;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialLabel;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcmInventoryWorkOrderDataDTO;
+import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
+import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
+import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
+import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPnByTcmInventoryResponseDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryMassUpdateRespObj;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
+
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.TIPException;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -36,8 +146,15 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.*;
 import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.StringJoiner;
 
 import static java.lang.Long.max;
 import static java.util.Objects.isNull;
@@ -75,7 +192,8 @@ public class TCMInventoryMasterService {
     @Autowired
     private MemoService memoService;
     
-    @Autowired MemosDAO memosDAO;
+    @Autowired
+    MemosDAO memosDAO;
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -1563,6 +1681,7 @@ public class TCMInventoryMasterService {
         TcmRequalificationRequestDTO requestDTO = prepareRequalificationRequestData(req);
         for(Long inventoryPk : inventoryPkList){
             requestDTO.getRequalificationRecord().setTcmInventoryPk(inventoryPk);
+            requestDTO.getRequalificationRecord().setTcmInventoryRequalificationPk(0L);
             requalifyInventory(requestDTO);
             TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
             TcmInventory inventory = tcmInventoryDAO.getTCMInventory(inventoryPk);

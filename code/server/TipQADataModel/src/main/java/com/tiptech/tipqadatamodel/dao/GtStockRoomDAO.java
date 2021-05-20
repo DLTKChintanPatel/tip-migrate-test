@@ -1,4 +1,4 @@
-// LINT_TAG 5CDD80360081CFAF6E7AB2444D33F667827156F50969D7D2E479283EFAC9F73A
+// LINT_TAG 4D8EA6DAC5D9F784C2A8B9D3F35770D2B9683124EE3DF88DF69CF970F24B180C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,33 @@ public class GtStockRoomDAO extends BaseDAO {
                 }
             }
         } 
+        return response;
+    }
+
+    public AcGtAccess getGtAccess(Session session, String securityGroup, String busUnit, long acGtsn) {
+        AcGtAccess response = new AcGtAccess();
+        Criteria cr = session.createCriteria(AcGtAccess.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", busUnit));
+        cr.add(Restrictions.eq("acGtsn", acGtsn));
+        List<AcGtAccess> queryResponse = cr.list();
+        if(!isNull(queryResponse) && queryResponse.size() > 0){
+            response = queryResponse.get(0);
+        }
+        return response;
+    }
+
+    public AcGtAccess getGtAccess(Session session, String securityGroup, String stockRoom, String gtype, String businessUnit) {
+        AcGtAccess response = new AcGtAccess();
+        Criteria cr = session.createCriteria(AcGtAccess.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        List<AcGtAccess> queryResponse = cr.list();
+        if(!isNull(queryResponse) && queryResponse.size() > 0){
+            response = queryResponse.get(0);
+        }
         return response;
     }
 

@@ -70,7 +70,19 @@ public class GClauseCodeDAO {
         List<GClauseCode> clauseCodes = cr.list();
         return clauseCodes;    
     }
-    
+
+    public List<GClauseCode> getClauseCodes(List<String> businessUnits, String clauseCode) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GClauseCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("clauseCode", clauseCode));
+
+        cr.addOrder(Order.desc("GClauseCodePk"));
+
+        List<GClauseCode> clauseCodes = cr.list();
+        return clauseCodes;
+    }
     public void updateSaveClauseCode(GClauseCode clauseCode, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         if(isNew) {

@@ -1,4 +1,4 @@
-// LINT_TAG 12E20A96CE0DC22CAB693C39B218870C7B7DD3F93B1B7D37B98E2D58A4C9B4B6
+// LINT_TAG EAB17A9840957525FF3D5CCAE28E42EE8AB910CFEE5BAA8C813A1BFD461F1A88
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -15,11 +15,13 @@ import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.RskPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
@@ -36,7 +38,6 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -335,7 +336,7 @@ public class SecurityDAO extends BaseDAO {
         if (modules == null || modules.isEmpty()) {
             modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
                     "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ"));
+                    "AC", "SPC", "TM","TCM", "APQ","RSK"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -599,6 +600,30 @@ public class SecurityDAO extends BaseDAO {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
             session.update(acPwAdmin);
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+
+    public boolean saveOrUpdateRiskManagementModule(RskPwadmin rskPwAdmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.update(rskPwAdmin);
             transaction.commit();
             session.close();
             isSuccess = true;
@@ -1123,6 +1148,38 @@ public class SecurityDAO extends BaseDAO {
         return userAPQTypesCloseList;
     }
 
+    public List getUserFMETypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_VIEW", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_VIEW", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesViewList);
+        userFMETypesViewList.addAll(temp);
+        return userFMETypesViewList;
+    }
+
+    public List getUserFMETypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_CREATE", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesCreateList);
+        userFMETypesCreateList.addAll(temp);
+        return userFMETypesCreateList;
+    }
+
+    public List getUserFMETypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_EDIT", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_EDIT", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesEditList);
+        userFMETypesEditList.addAll(temp);
+        return userFMETypesEditList;
+    }
+
+    public List getUserFMETypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userFMETypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_CLOSE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_FME_TYPE", true);
+        temp.removeAll(userFMETypesCloseList);
+        userFMETypesCloseList.addAll(temp);
+        return userFMETypesCloseList;
+    }
+
     public List<GridConfigAccessDTO> getGridConfigPermission(String loginId, String businessUnit) {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("select SECURITY_GROUP, ALLOW_MAINTAIN_PUBLIC_GRIDS from AC_ID_SECGRP_REL\n"
@@ -1419,6 +1476,8 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("mdAccess", "MD");
         modulePropertyMap.put("tcmAccess", "TCM");
         modulePropertyMap.put("apqAccess", "APQ");
+        modulePropertyMap.put("fmeAccess", "FME");
+        modulePropertyMap.put("rskAccess", "RSK");
 
         return modulePropertyMap;
     }
@@ -1502,5 +1561,19 @@ public class SecurityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(ApqPwadmin.class, conditions);
+    }
+
+    public FmePwadmin getFailureModeEffectsModuleData(String securityGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(FmePwadmin.class, conditions);
+    }
+
+    public RskPwadmin getRiskManagementModuleData(String securityGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(RskPwadmin.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4267A6F8F07BF4DE517313DDABCFC4EF9ADE96230A36B55D27ADC2A805977D13
+// LINT_TAG 356F7F76FE4C6FBCE64BBF1407970CFC6AEF0D65CE5ACF99936D7FBA4DCF4004
 /*
  */
 package com.tiptech.tipqadatamodel.util;
@@ -34,7 +34,26 @@ public class AcModuleSortModuleMenuGt implements Comparator<AcModuleAccess> {
         if (temp != 0) {
             return temp;
         }
-        temp = (int)a.getAcGtsn() - (int)b.getAcGtsn();
+
+        if(a.getGtype() == null && b.getGtype() == null) {
+            return 0;
+        }
+
+        if(a.getGtype() == null) {
+            return 1;
+        }
+
+        if(b.getGtype() == null) {
+            return -1;
+        }
+
+        temp = a.getGtype().compareTo(b.getGtype());
+        if (temp != 0) {
+            return temp;
+        }
+        temp = a.getStockRoom().compareTo(b.getStockRoom());
         return temp;
+
+
     } 
 }

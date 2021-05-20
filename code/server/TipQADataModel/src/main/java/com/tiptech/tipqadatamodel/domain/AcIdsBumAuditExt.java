@@ -19,6 +19,7 @@ public class AcIdsBumAuditExt extends DomainBase {
     private String tcmAccess;
     private String dmViewerOnly;
     private String apqAccess;
+    private String rskAccess;
 
     public AcIdsBumAuditExt() {
         super();
@@ -26,6 +27,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         this.tcmAccess = "F";
         this.apqAccess = "F";
         this.dmViewerOnly = "F";
+        this.rskAccess = "F";
     }
 
 //    public long getAcIdsBumAuditExtPk() {
@@ -92,9 +94,17 @@ public class AcIdsBumAuditExt extends DomainBase {
         this.apqAccess = apqAccess;
     }
 
+    public String getRskAccess() {
+        return rskAccess;
+    }
+
+    public void setRskAccess(String rskAccess) {
+        this.rskAccess = rskAccess;
+    }
+
     @Override
     public String toString() {
-        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess + '}';
+        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess + ", rskAccess=" + rskAccess + '}';
     }
 
     @Override
@@ -106,6 +116,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         hash = 53 * hash + Objects.hashCode(this.mdAccess);
         hash = 53 * hash + Objects.hashCode(this.tcmAccess);
         hash = 53 * hash + Objects.hashCode(this.apqAccess);
+        hash = 53 * hash + Objects.hashCode(this.rskAccess);
         return hash;
     }
 
@@ -136,7 +147,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         if (!Objects.equals(this.tcmAccess, other.tcmAccess)) {
             return false;
         }
-        if (!Objects.equals(this.apqAccess, other.apqAccess)) {
+        if (!Objects.equals(this.rskAccess, other.rskAccess)) {
             return false;
         }
         return true;

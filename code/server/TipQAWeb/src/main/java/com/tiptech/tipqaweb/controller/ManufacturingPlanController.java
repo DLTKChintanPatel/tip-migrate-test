@@ -746,6 +746,7 @@ public class ManufacturingPlanController {
             }
             payload.setUpdatedSteps(clonedUpdatedSteps);
         }
+        logger.info("Payload is :" + payload);
         pushNotificationService.publish(businessUnit, payload);
     }
 

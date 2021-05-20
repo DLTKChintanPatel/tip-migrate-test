@@ -480,13 +480,13 @@ public class CaTypeDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_CATEGORY_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY, ");
-        sql.append(" CA_CATEGORY.CA_CATEGORY_DESC, ");
+        sql.append(" G_CATEGORY.CATEGORY_DESC, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN CA_CATEGORY CA_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY ");
+        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN G_CATEGORY G_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = G_CATEGORY.CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
 
         Session session = sessionFactory.getCurrentSession();

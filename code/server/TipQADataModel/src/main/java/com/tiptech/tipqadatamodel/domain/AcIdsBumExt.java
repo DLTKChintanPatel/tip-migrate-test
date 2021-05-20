@@ -18,6 +18,7 @@ public class AcIdsBumExt extends DomainBase {
     private String tcmAccess;
     private String dmViewerOnly;
     private String apqAccess;
+    private String rskAccess;
 
     public AcIdsBumExt() {
         super();
@@ -25,6 +26,7 @@ public class AcIdsBumExt extends DomainBase {
         this.tcmAccess = "F";
         this.apqAccess = "F";
         this.dmViewerOnly = "F";
+        this.rskAccess = "F";
     }
 
 //    public long getAcIdsBumExtPk() {
@@ -83,9 +85,17 @@ public class AcIdsBumExt extends DomainBase {
         this.apqAccess = apqAccess;
     }
 
+    public String getRskAccess() {
+        return rskAccess;
+    }
+
+    public void setRskAccess(String rskAccess) {
+        this.rskAccess = rskAccess;
+    }
+
     @Override
     public String toString() {
-        return "AcIdsBumExt{" + /*"acIdsBumExtPk=" + acIdsBumExtPk + */", loginid=" + loginid + ", businessUnit=" + businessUnit + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess + '}';
+        return "AcIdsBumExt{" + /*"acIdsBumExtPk=" + acIdsBumExtPk + */", loginid=" + loginid + ", businessUnit=" + businessUnit + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess +", rskAccess=" + rskAccess + '}';
     }
 
     @Override
@@ -96,6 +106,7 @@ public class AcIdsBumExt extends DomainBase {
         hash = 83 * hash + Objects.hashCode(this.mdAccess);
         hash = 83 * hash + Objects.hashCode(this.tcmAccess);
         hash = 83 * hash + Objects.hashCode(this.apqAccess);
+        hash = 83 * hash + Objects.hashCode(this.rskAccess);
         return hash;
     }
 
@@ -124,6 +135,9 @@ public class AcIdsBumExt extends DomainBase {
             return false;
         }
         if (!Objects.equals(this.apqAccess, other.apqAccess)) {
+            return false;
+        }
+        if (!Objects.equals(this.rskAccess, other.rskAccess)) {
             return false;
         }
         return true;

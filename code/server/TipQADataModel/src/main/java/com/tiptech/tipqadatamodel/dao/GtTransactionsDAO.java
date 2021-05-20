@@ -40,7 +40,7 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("GT_MASTER.TOOL_NUM_DESC, \n");
         sql.append(tableName).append(".GTYPE, \n");
         sql.append(tableName).append(".TOOL_NUM_STATUS, \n");
-        sql.append("GT_MASTER.GT_STATUS_CODE, \n");
+        sql.append(tableName).append(".GT_STATUS_CODE, \n");
         sql.append(tableName).append(".OUT_DATE, \n");
         sql.append(tableName).append(".IN_DATE, \n");
         sql.append("GT_MASTER.CUSTODIAN, \n");
