@@ -34,6 +34,7 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openPopup67()"
+                            ng-class="{'required-button': vm.ncType.frcCmpltDisPop == 'T'}"
                             ng-hide="vm.ncType.typeDisPopup != 67"
                             ng-disabled="vm.isFromNcUIConfig || !vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD'">{{vm.vari[0].POP_UP_DETAILS}}</button>
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment" ng-if="((!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD') || (vm.domain.userHasEditAccess && vm.ncRecord.ncStatus =='WA') || (vm.domain.userHasEditAccess && vm.isMoveWcaToCls() && vm.ncRecord.ncStatus =='WCA')) && vm.ncPwAdmin.allowEarlyEditWclComments == 'T'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
@@ -786,7 +787,7 @@
                                     <label class>{{vm.vari[0].SHOP_TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.shopTime" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.shopTime" ng-change="vm.updateDecimalPlace('shopTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vm.vari[0].ENGINEERING}}</label>
@@ -795,7 +796,7 @@
                                     <label>{{vm.vari[0].MFG}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.engMfg" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.engMfg" ng-change="vm.updateDecimalPlace('engMfg')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -803,7 +804,7 @@
                                     <label>{{vm.vari[0].QE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.engQe" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.engQe" ng-change="vm.updateDecimalPlace('engQe')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -811,7 +812,7 @@
                                     <label>{{vm.vari[0].DESIGN}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.engDesign" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.engDesign" ng-change="vm.updateDecimalPlace('engDesign')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vm.vari[0].QA}} / {{vm.vari[0].QC}}</label>
@@ -820,7 +821,7 @@
                                     <label>{{vm.vari[0].OPEN_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.qaQcOpenRinr" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcOpenRinr" ng-change="vm.updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -828,7 +829,7 @@
                                     <label>{{vm.vari[0].CLOSE_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.qaQcCloseRinr" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcCloseRinr" ng-change="vm.updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -836,7 +837,7 @@
                                     <label>{{vm.vari[0].INSP}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.qaQcInsp" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcInsp" ng-change="vm.updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -844,7 +845,7 @@
                                     <label>{{vm.vari[0].VENDOR_QA}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.qaQcVendorQa" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.qaQcVendorQa" ng-change="vm.updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
                                 </div>
                             </div>
                         </div>
@@ -855,7 +856,7 @@
                                     <label>{{vm.vari[0].TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.shipRecTime" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.shipRecTime" ng-change="vm.updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vm.vari[0].PURCHASING}}</label>
@@ -864,16 +865,16 @@
                                     <label>{{vm.vari[0].TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.purchTime" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.purchTime" ng-change="vm.updateDecimalPlace('purchTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
-                            <label class="tip-font-bold">{{vm.vari[0].ACCOUNTIGN}}</label>
+                            <label class="tip-font-bold">{{vm.vari[0].ACCOUNTING}}</label>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6 label-pull-right">
                                     <label>{{vm.vari[0].TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.accountingTime" class="form-control" max="999" step=".1">
+                                    <input type="number" ng-model="vm.popup67Obj.accountingTime" ng-change="vm.updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{vm.vari[0].SCRAP_REJECT_MATERIAL}} $$</label>
@@ -882,7 +883,7 @@
                                     <label>{{vm.vari[0].COST_OF_EACH_UNIT}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.scrapRejectUnitCost" class="form-control" maxlength="8" step=".01">
+                                    <input type="number" ng-model="vm.popup67Obj.scrapRejectUnitCost" ng-change="vm.costOfUnitChanged()" class="form-control" max="99999999">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
