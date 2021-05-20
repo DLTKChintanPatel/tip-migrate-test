@@ -11,9 +11,13 @@ import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
 import com.tiptech.tipqadatamodel.domain.GDllForms;
+import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcTracePopupHeader;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.NcCostPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcCostPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
@@ -30,6 +34,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 /**
@@ -115,6 +120,29 @@ public class NcPopupService {
             List<NcTracePopupDetailInfoDTO> popUp75PnList = ncTracePopupDAO.getNcTracePopupDetailInfo(request.getBusinessUnit(), request.getNcsn());
             response.setPopUp75PnList(popUp75PnList);
         }
+        return response;
+    }
+
+    public NcCostPopupResponseDTO getNcPopup67Data(NcCostPopupRequestDTO request) throws SQLException{
+        NcCostPopupResponseDTO response = new NcCostPopupResponseDTO();
+        GDllForms gDllForms = gDllFormsDAO.getGDllFromsRecord(67, request.getBusinessUnit(), "NC");
+        NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(request.getNcsn(),request.getNcLetter(), request.getLineNumber(), request.getBusinessUnit());
+        if(isNull(ncCostPopupData)){
+            ncCostPopupData = new NcCostPopup();
+            ncCostPopupData.setBusinessUnit(request.getBusinessUnit());
+            ncCostPopupData.setNcsn(request.getNcsn());
+            ncCostPopupData.setNcLetter(request.getNcLetter());
+            ncCostPopupData.setLineNumber(request.getLineNumber());
+            ncTracePopupDAO.saveObject(ncCostPopupData);
+        }
+        response.setNcCostPopup(ncCostPopupData);
+        response.setgDllFormsRec(gDllForms);
+        return response;
+    }
+
+    public BaseDTO updateNcCostPopupData(NcCostPopup objToSave) throws Exception {
+        NcPopup75DetailDataSaveResponseDTO response = new NcPopup75DetailDataSaveResponseDTO();
+        ncTracePopupDAO.saveOrUpdate(objToSave);
         return response;
     }
     

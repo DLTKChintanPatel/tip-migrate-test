@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
@@ -19,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcCostPopupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcCostPopupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
@@ -1992,7 +1995,38 @@ public class NonconformanceController {
         }
         return response;        
     }
-    
+
+    @RequestMapping(value = "nc/getNcPopup67Data", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcCostPopupResponseDTO getNcPopup67Data(@RequestBody NcCostPopupRequestDTO req) {
+        NcCostPopupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = ncPopupService.getNcPopup67Data(req);
+            }
+        } catch (Throwable e) {
+            response = new NcCostPopupResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "nc/updateNcCostPopupData", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO updateNcCostPopupData(@RequestBody NcCostPopup req) {
+        BaseDTO response;
+        try {
+            response = ncPopupService.updateNcCostPopupData(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "nc/getNcPopup75Data", method = RequestMethod.PUT)
     public @ResponseBody NcPopup75ResponseDTO getNcPopup75Data(@RequestBody NcBaseDTO req) {
         NcPopup75ResponseDTO response = null;

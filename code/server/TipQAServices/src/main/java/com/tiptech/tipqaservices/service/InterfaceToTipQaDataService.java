@@ -6560,7 +6560,7 @@ public class InterfaceToTipQaDataService {
 
                 String receiptNumParam = stgReceiver.getReceiptNum();
                 if (prefixReceiver) {
-                    receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
+                    receiptNumParam = stgReceiver.getHostOrganization() + "-" + receiptNumParam;
                 }
 
                 if(isCombined) {
