@@ -1,4 +1,4 @@
-// LINT_TAG F266C416346062771035B220C4393CC5CC14F90FD1A84B3693FFDFA55A289DF2
+// LINT_TAG A05ED0FF53FFDA591594036204EC25246C9EB72483B1DC47A0D178CC601658CE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2909,7 +2909,7 @@ class AppController extends ComponentController {
                         "ul":       [ {
                             "li": [
                                 {
-                                    "isVisible":  this.userCanViewPage('IPfrmIpInspect4'),
+                                    "isVisible":  this.userCanViewPage('IPfrmIpInspect4') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                     "name":       lang.IN_PROCESS_INSPECTION,
                                     "url":        "app.ipinspect.ipinspectlist",
                                     "parentName": "app.ipinspect",
@@ -2931,7 +2931,7 @@ class AppController extends ComponentController {
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092.accessType : "N"
                                 },
                                 {
-                                    "isVisible":  this.userCanViewPage("IPfrmIpFirstPassYieldRpt1092"),
+                                    "isVisible":  this.userCanViewPage("IPfrmIpFirstPassYieldRpt1092") && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                     "name":       lang.FIRST_PASS_YIELD,
                                     "url":        "app.firstpassyield",
                                     "parentName": "app.firstpassyield",
@@ -2993,7 +2993,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121 ? this.userData.menuAccessMap.IPfrmIPCurrAutoLevel121.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('IPfrmIpRecord121'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpRecord121') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.INPROCESS_INSPECTION_MAINTENANCE,
                                         "url":        "app.ipmain.ipmainlist",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
