@@ -1,4 +1,4 @@
-// LINT_TAG 2D5EB9287DBE99EF2EA7C8CA881FCBD28FD56BC65B9E26361E2065506F64FB95
+// LINT_TAG E80805785AEF925764261977D2629F9F5D3AB728C37E5CFCDFE35D745E831B4E
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1373,6 +1373,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "bindValue":               "commRefNum",
             "ngChangeEventName":       "dataChanged",
             "ngClickEventName":        "openCommodityCodeFindForm",
+            "ngBlurEventName":         "getCommodityCode",
             "maxlength":               81,
             "helpName":                "Commodity_Code",
             "isLockIconVisible":       true,
@@ -2554,6 +2555,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         angular.element('#commodityQuery').modal('hide');
         if (selectedRow && selectedRow[0].commRefNum) {
             this.itemMasterRecord.commRefNum = selectedRow[0].commRefNum;
+            this.itemMasterRecord.receivingOpportunityCount = selectedRow[0].opportunityCount;
             this.dataChanged();
         }
     }
@@ -2674,6 +2676,27 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.itemMasterRecord.treatInventoryAsSingleItem = "F";
         }
         this.dataChanged();
+    }
+
+    getCommodityCode() {
+        if (!this.isNullOrEmptyString(this.itemMasterRecord.commRefNum)) {
+            let self = this;
+            let params = {
+                "commodityCode": this.itemMasterRecord.commRefNum.toUpperCase(),
+                "businessUnit":  this.userData.businessUnit,
+            };
+            this.itemMasterPartNumberService.getCommodityCode(params).then(data => {
+                if (data.message) {
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.commodityCodeList && data.commodityCodeList.length > 0) {
+                        self.itemMasterRecord.receivingOpportunityCount = data.commodityCodeList[0].opportunityCount;
+                    } else {
+                        self.itemMasterRecord.receivingOpportunityCount = null;
+                    }
+                }
+            });
+        }
     }
 }
 

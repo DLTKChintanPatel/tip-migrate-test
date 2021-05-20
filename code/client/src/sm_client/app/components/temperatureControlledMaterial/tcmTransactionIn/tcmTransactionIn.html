@@ -95,7 +95,7 @@
                     <input type="text" class="form-control" ng-class="{'required-field': (vm.tcmSetup.reqToolNum == 'T' || vm.tcmSetup.toolNumValidate == 'V') && !vm.screenReadOnly}" ng-model="vm.currentRecord.toolNum" id="assetNumberFld"
                         ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'Storage_Location_Asset_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:4')"/>
                     <span class="input-group-btn">
-                        <button type="button" ng-click="vm.openAssetNumberFindForm()"
+                        <button type="button" ng-click="vm.openAssetNumberFindForm()" ng-disabled="vm.screenReadOnly"
                             class="btn btn-default" style="line-height: inherit">
                             <i class="fa fa-ellipsis-v">
                             </i>
@@ -160,7 +160,7 @@
         <div class = "col-md-4"> 
             <label>{{vm.vari[0].STORAGE_TYPE}} </label> 
             <span>
-                <select class="form-control" ng-model="vm.currentRecord.storageType" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
+                <select class="form-control" ng-model="vm.currentRecord.storageType" ng-disabled="vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
                     <option ng-repeat="select in ['N/A', 'COOLER', 'FREEZER']" value="{{select}}">{{select}}</option>
                 </select> 
             </span>

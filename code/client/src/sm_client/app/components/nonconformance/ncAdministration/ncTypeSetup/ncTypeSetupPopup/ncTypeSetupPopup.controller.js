@@ -1,4 +1,4 @@
-// LINT_TAG 96C443F37B37E35371AB33EFF3A235E8318822015AC6B53DDC5B9A1240B0D7B9
+// LINT_TAG EB22FC438F18737F8D387E17083822E5823835B0990C9836BFE61DF4271B16EB
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -16,6 +16,7 @@ class ncTypeSetupPopupController extends ncTypeSetupController {
         this.manageScreenAccess();
         this.popupListforWPD = [];
         this.getPopupListForWPD();
+        this.getPopupListForWD();
 
         let self = this;
 
@@ -60,10 +61,37 @@ class ncTypeSetupPopupController extends ncTypeSetupController {
         });
     }
 
+    getPopupListForWD() {
+        let params = {
+            "businessUnit": this.domain.ncType.businessUnit,
+            "module":       "NC",
+            "dllFormSn":    67
+        };
+        this.dataService.getPopupListData(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element( '#warningMessNcTypePopup' ).modal( 'show' );
+            } else {
+                this.popupListforWD = data.data.gDllFormsList || [];
+                this.popupListforWD.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+                this.popupListforCLS = data.data.gDllFormsList || [];
+                this.popupListforCLS.sort((a, b) => (a.dllFormSn > b.dllFormSn) ? 1 : -1);
+            }
+        });
+    }
+
     popupModified() {
         if (this.domain.ncType && this.domain.ncType.typePrePopup == 0) {
             this.domain.ncType.frcCmpltPrePop = "F";
             this.domain.ncType.frcDsplyPrePop = "F";
+        }
+        if (this.domain.ncType && this.domain.ncType.typeDisPopup == 0) {
+            this.domain.ncType.frcCmpltDisPop = "F";
+            this.domain.ncType.frcDsplyDisPop = "F";
+        }
+        if (this.domain.ncType && this.domain.ncType.typeClsPopup == 0) {
+            this.domain.ncType.frcCmpltClsPop = "F";
+            this.domain.ncType.frcDsplyClsPop = "F";
         }
         this.dataModified();
     }

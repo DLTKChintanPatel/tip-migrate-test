@@ -1,4 +1,4 @@
-// LINT_TAG FC2D1863D9D6ABD89CBFD08D0F9E4955D0153F231C8EDEC352B76684960B8D48
+// LINT_TAG 2A42DB687FBAF08EE4285138C0CC8C6B0525D1151F53EA077DECF0912B881021
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -146,7 +146,7 @@ class DmEvaluationController extends dmProcessController {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = this.isFromUIConfiguration;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -202,7 +202,7 @@ class DmEvaluationController extends dmProcessController {
 
     getAttachmentSettings() {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isFromUIConfiguration,
             "moduleType":          "DM",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

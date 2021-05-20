@@ -188,14 +188,16 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    const currentCritCodes = this.riClauseToCommonCritListGridData.map(crit => crit.critCode);
-                                    if (currentCritCodes.includes(value)) {
-                                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                                        angular.element('#clauseCritWarningModal').modal('show');
-                                    } else {
-                                        if (options.data.critCode != value && (options.data.critCode != null && value != "")) {
-                                            options.data.critCode = value;
-                                            self.relationDataEdited = true;
+                                    if(this.riClauseToCommonCritListGridData) {
+                                        const currentCritCodes = this.riClauseToCommonCritListGridData.map(crit => crit.critCode);
+                                        if (currentCritCodes.includes(value)) {
+                                            this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                            angular.element('#clauseCritWarningModal').modal('show');
+                                        } else {
+                                            if (options.data.critCode != value && (options.data.critCode != null && value != "")) {
+                                                options.data.critCode = value;
+                                                self.relationDataEdited = true;
+                                            }
                                         }
                                     }
                                 }
