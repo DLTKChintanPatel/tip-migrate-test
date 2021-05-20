@@ -1,4 +1,4 @@
-// LINT_TAG F63DBA3C0156D98DA49E294C7D9F397FC14D92185E94C2805A35FAA5E236C2FD
+// LINT_TAG B218050E7288D67C43E9342FC37B03CE5EF9BBEFD2322F046A0D22DDDF6C1D53
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -227,6 +227,10 @@ class MenuItemAccessController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    downloadReportClicked() {
+        this.menuItemAccessScope.$broadcast('DOWNLOAD_REPORT_CLICKED');
     }
 }
 

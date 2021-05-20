@@ -10122,6 +10122,10 @@ class DataService {
         return this.doPut('wo/updateWorkOrderHoldStep', params);
     }
 
+    downloadMenuItemAccessReport(params) {
+        return this.doPut('ac/getMenuItemAccessReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
