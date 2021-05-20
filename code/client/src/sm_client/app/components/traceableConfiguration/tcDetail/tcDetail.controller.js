@@ -1,4 +1,4 @@
-// LINT_TAG B1BF8F9D8CD56AD3F6BC88EE2721827DC9503FD62FF401D127782BDE19087DA0
+// LINT_TAG EEAA15253B003B3D941C18A004F21846F78098E89695AD97651414B77BD84DA2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -292,7 +292,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         this.upperLevelAuditAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -303,7 +303,7 @@ class TcDetailController extends TraceableConfigurationController {
             "viewingDoc":          false
         };
         this.lowerLevelAuditAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
