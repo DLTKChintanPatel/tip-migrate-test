@@ -6260,6 +6260,18 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ lotQtyRecord,
                             logs);
+
+                    //update open Qty in remaining riPoDistribution records with same distribution ID (TCS-750)
+                    List<RiPoDistributions> riPoDistributionsbyPoDistIdList = riPoDistributionsDAO.getRiPodistributionsByPoDistIdList(
+                            riPoDistribution.getBusinessUnit(), riPoDistribution.getPoDistributionId(), riPoDistribution.getReceiverNum());
+                    if (riPoDistributionsbyPoDistIdList != null && riPoDistributionsbyPoDistIdList.size() > 0) {
+                        for (RiPoDistributions riPoDistRecord : riPoDistributionsbyPoDistIdList) {
+                            if (riPoDistRecord.getRiPoDistributionsPk() != riPoDistribution.getRiPoDistributionsPk()) {
+                                riPoDistRecord.setQtyOpen(riPoDistribution.getQtyOpen());
+                                riPoDistributionsDAO.savePoDistribution(riPoDistRecord);
+                            }
+                        }
+                    }
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                             "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ lotQtyRecord,
@@ -6548,7 +6560,7 @@ public class InterfaceToTipQaDataService {
 
                 String receiptNumParam = stgReceiver.getReceiptNum();
                 if (prefixReceiver) {
-                    receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
+                    receiptNumParam = stgReceiver.getHostOrganization() + "-" + receiptNumParam;
                 }
 
                 if(isCombined) {

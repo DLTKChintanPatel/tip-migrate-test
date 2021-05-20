@@ -403,6 +403,10 @@ public class SourceInspectionService {
             RiRecord siRecord = new RiRecord();
             BeanUtils.copyProperties(request, siRecord);
             Date now = dateUtils.getCurrentDBDate();
+            GItemMaster itemMaster = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
+            if(itemMaster != null) {
+                siRecord.setPartGroup(itemMaster.getPartGroup());
+            }
             siRecord.setRStatus("A");
             siRecord.setFromHost("F");
             siRecord.setInspStatus("W");

@@ -1,4 +1,4 @@
-// LINT_TAG A9667C1C9CF8455FC85D46B1EF8FA2CBC2C54119DEC45518A48616035632F329
+// LINT_TAG 8E1E9598345FE1B3777934A8D771DA38CEDFFDD99A060071CDC85E5E39F04D65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
@@ -21,6 +22,7 @@ public class SFEInstructionDataResponseDTO extends BaseDTO{
     private List<SFEInstructionDTO> instructionData = new ArrayList<>();
     private SFEInstructionConcatenatedDTO instructionConcatenated;
     private List<Long> nonViewableAttachments;
+    private List<SnSpecInstructions> instructionsList;
 
     public SFEInstructionConcatenatedDTO getInstructionConcatenated() {
         return instructionConcatenated;
@@ -46,5 +48,11 @@ public class SFEInstructionDataResponseDTO extends BaseDTO{
         this.nonViewableAttachments = nonViewableAttachments;
     }
 
-    
+    public List<SnSpecInstructions> getInstructionsList() {
+        return instructionsList;
+    }
+
+    public void setInstructionsList(List<SnSpecInstructions> instructionsList) {
+        this.instructionsList = instructionsList;
+    }
 }

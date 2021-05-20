@@ -1,4 +1,4 @@
-// LINT_TAG 75FABC10A71097D328C7BD5F6F0EAFDA3DCC0D49AA31EF27B08733DB6856D17E
+// LINT_TAG B11ECF70674255847551CC0E7B862351B8E6DC4101F58138232FDE36E9A7EB7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -416,7 +416,6 @@ public class GSerialAssignDAO extends BaseDAO {
 
     public List<String> checkForDuplicateSerials(Session session, List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
-        int ssize = serialNums.size();
         boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
         List<String> serialsWithQuote = new ArrayList<>();
         for (String serial : serialNums) {
@@ -964,7 +963,7 @@ public class GSerialAssignDAO extends BaseDAO {
         if(!isNullorEmpty(phantom) && "T".equals(phantom)){
             itemTypes.add("P");
         }
-        sql.append("SELECT \n");
+        sql.append("SELECT DISTINCT \n");
         getSnTransHistFields(sql);
         sql.append(",\n");
         sql.append( "         G_WORK_ORDERS.PROJECT,\n" +
@@ -985,7 +984,8 @@ public class GSerialAssignDAO extends BaseDAO {
                     "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n" +
                     "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
                     "             AS PRIORITY, \n" +
-                    "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n" +
+                    "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER,\n" +
+                    "       WOS.STEP_SN \n"+
                     "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
         if(!isNullorEmpty(ncNumber)){

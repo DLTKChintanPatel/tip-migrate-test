@@ -1,4 +1,4 @@
-// LINT_TAG 39A86F24CF33065B6BBF8C258C63CD752FFAFF8046883703AEBD1E9EDDA1640
+// LINT_TAG 7C749F5B394DBB6F9E7EDBA8E3864DC305F60401B15DDC335ABFBE9481A5D54E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,9 @@ import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
+import com.tiptech.tipqadatamodel.dao.FmeDetectionControlDAO;
+import com.tiptech.tipqadatamodel.dao.FmeFailureModeDAO;
+import com.tiptech.tipqadatamodel.dao.FmePreventionControlDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprRejectDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
@@ -127,6 +130,9 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.domain.FmeDetectionControl;
+import com.tiptech.tipqadatamodel.domain.FmeFailureMode;
+import com.tiptech.tipqadatamodel.domain.FmePreventionControl;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GApprReject;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
@@ -524,6 +530,10 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlListRequestDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlListResponseDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.DetectionControlUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelListRequestDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelListResponseDTO;
 import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateRequestDTO;
@@ -536,6 +546,10 @@ import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FailureModeListResponseDTO;
+import com.tiptech.tipqaservices.dto.FailureModeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.FailureModeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListRequestDTO;
@@ -621,6 +635,10 @@ import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlListRequestDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlListResponseDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.PreventionControlUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SampleAdjustListReponseDTO;
 import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
@@ -1032,6 +1050,15 @@ public class CommonCodeMaintService {
     @Autowired
     private GApprRejectDAO gApprRejectDAO;
 
+    @Autowired
+    private FmeDetectionControlDAO fmeDetectionControlDAO;
+
+    @Autowired
+    private FmePreventionControlDAO fmePreventionControlDAO;
+
+    @Autowired
+    private FmeFailureModeDAO fmeFailureModeDAO;
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -1060,6 +1087,78 @@ public class CommonCodeMaintService {
             requestBinCode.setRevisedBy(userInfo.getLoginId());
             gBinLocationCodesDAO.updateSaveBinLocation(requestBinCode, request.getIsNew());
             response.setBinRecord(gBinLocationCodesDAO.getBinLocationCode(request.getBinRecord().getBinLocationCode(), businessUnits));
+        }
+
+        return response;
+    }
+
+    public DetectionControlListResponseDTO getDetectionControlList(DetectionControlListRequestDTO request) throws Exception {
+        DetectionControlListResponseDTO response = new DetectionControlListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setDetectionControlList(fmeDetectionControlDAO.getDetectionControl(request.getDetectionControl(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public DetectionControlUpdateResponseDTO updateSaveDetectionControl(DetectionControlUpdateRequestDTO request) throws Exception {
+        DetectionControlUpdateResponseDTO response = new DetectionControlUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        FmeDetectionControl detectionControl = fmeDetectionControlDAO.getDetectionControl(request.getDetectionControl().getDetectionControl(), businessUnits);
+        if(!isNull(detectionControl) && (request.getIsNew() == true || request.getDetectionControl().getFmeDetectionControlPk() != detectionControl.getFmeDetectionControlPk())) {
+            response.setMessage("DUPLICATE");
+        } else {
+            FmeDetectionControl requestDetectionControl = request.getDetectionControl();
+            requestDetectionControl.setDateRevised(dateUtils.getCurrentDBDate());
+            requestDetectionControl.setRevisedBy(userInfo.getLoginId());
+            fmeDetectionControlDAO.updateSaveDetectionControl(requestDetectionControl, request.getIsNew());
+            response.setDetectionControl(fmeDetectionControlDAO.getDetectionControl(request.getDetectionControl().getDetectionControl(), businessUnits));
+        }
+
+        return response;
+    }
+
+    public PreventionControlListResponseDTO getPreventionControlList(PreventionControlListRequestDTO request) throws Exception {
+        PreventionControlListResponseDTO response = new PreventionControlListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setPreventionControlList(fmePreventionControlDAO.getPreventionControl(request.getPreventionControl(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public PreventionControlUpdateResponseDTO updateSavePreventionControl(PreventionControlUpdateRequestDTO request) throws Exception {
+        PreventionControlUpdateResponseDTO response = new PreventionControlUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        FmePreventionControl preventionControl = fmePreventionControlDAO.getPreventionControl(request.getPreventionControl().getPreventionControl(), businessUnits);
+        if(!isNull(preventionControl) && (request.getIsNew() == true || request.getPreventionControl().getFmePreventionControlPk() != preventionControl.getFmePreventionControlPk())){
+            response.setMessage("DUPLICATE");
+        } else {
+            FmePreventionControl requestPreventionControl = request.getPreventionControl();
+            requestPreventionControl.setDateRevised(dateUtils.getCurrentDBDate());
+            requestPreventionControl.setRevisedBy(userInfo.getLoginId());
+            fmePreventionControlDAO.updateSavePreventionControl(requestPreventionControl, request.getIsNew());
+            response.setPreventionControl(fmePreventionControlDAO.getPreventionControl(request.getPreventionControl().getPreventionControl(), businessUnits));
+        }
+
+        return response;
+    }
+
+    public FailureModeListResponseDTO getFailureModeList(FailureModeListRequestDTO request) throws Exception {
+        FailureModeListResponseDTO response = new FailureModeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setFailureModeList(fmeFailureModeDAO.getFailureMode(request.getFailureMode(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public FailureModeUpdateResponseDTO updateSaveFailureMode(FailureModeUpdateRequestDTO request) throws Exception {
+        FailureModeUpdateResponseDTO response = new FailureModeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        FmeFailureMode failureMode = fmeFailureModeDAO.getFailureMode(request.getFailureMode().getFailureMode(), businessUnits);
+        if(!isNull(failureMode) && (request.getIsNew() == true || request.getFailureMode().getFmeFailureModePk() != failureMode.getFmeFailureModePk())) {
+            response.setMessage("DUPLICATE");
+        } else {
+            FmeFailureMode requestFailureMode = request.getFailureMode();
+            requestFailureMode.setDateRevised(dateUtils.getCurrentDBDate());
+            requestFailureMode.setRevisedBy(userInfo.getLoginId());
+            fmeFailureModeDAO.updateSaveFailureMode(requestFailureMode, request.getIsNew());
+            response.setFailureMode(fmeFailureModeDAO.getFailureMode(request.getFailureMode().getFailureMode(), businessUnits));
         }
 
         return response;

@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
+import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToChType;
 import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.GSecToDmType;
 import com.tiptech.tipqadatamodel.domain.GSecToNcType;
+import com.tiptech.tipqadatamodel.domain.GSecToRskType;
 import com.tiptech.tipqadatamodel.domain.GSecToSprType;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
@@ -52,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
@@ -81,6 +84,8 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
@@ -174,6 +179,9 @@ public class SecurityGroupService {
 
     @Autowired
     private ApqTypeDAO apqTypeDAO;
+
+    @Autowired
+    private RskTypeDAO rskTypeDAO;
 
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
@@ -829,6 +837,24 @@ public class SecurityGroupService {
             }
         }
         response.setSecurityGrpToApqTypeRelList(res);
+        return response;
+    }
+
+    public SecGrpToRskTypeRelResponseDTO getSecToRskTypeRelList(SecGrpRelListRequestDTO request) {
+        SecGrpToRskTypeRelResponseDTO response = new SecGrpToRskTypeRelResponseDTO();
+        List<SecGrpToRskTypeRelDTO> res = new ArrayList();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GSecToRskType> secGrpToRskTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToRskType.class);
+        for (GSecToRskType gSecToRskType : secGrpToRskTypes) {
+            SecGrpToRskTypeRelDTO obj = new SecGrpToRskTypeRelDTO();
+            RskType rskType = rskType = rskTypeDAO.getRskType(gSecToRskType.getRskType(), businessUnitList);
+            BeanUtils.copyProperties(gSecToRskType, obj);
+            if (!isNull(rskType)) {
+                obj.setRskTypeDesc(rskType.getTypeDesc());
+                res.add(obj);
+            }
+        }
+        response.setSecurityGrpToRskTypeRelList(res);
         return response;
     }
 }

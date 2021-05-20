@@ -349,6 +349,7 @@ public class LoginController {
             }
 
             System.out.println("userParams: " + userParams);
+
             if(!isNullorEmpty(userParams)) {
                 Map<String, String> userParamsResp = new HashMap<>();
                 String[] userParamTokens = userParams.split("\\?");

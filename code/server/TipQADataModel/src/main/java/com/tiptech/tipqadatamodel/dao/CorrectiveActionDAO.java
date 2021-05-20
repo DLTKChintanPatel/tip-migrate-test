@@ -1,4 +1,4 @@
-// LINT_TAG 1A2843BDB4A0F5503E558F40889D0AAC212C9C70A06B55C87D52FA5533510E30
+// LINT_TAG BF2234901EDC3F1FCDF1344F6EA142CC89C6E417AA289DD2C7E7ADDCA526E324
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3097,6 +3097,25 @@ public class CorrectiveActionDAO extends BaseDAO {
         return result;
     }
     
+    public List<CaLinkedDocuments> getAllCaLinkedDocumentList(String modLinkFrom, Long modLinkSn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaLinkedDocuments> criteria = builder.createQuery(CaLinkedDocuments.class);
+        Root<CaLinkedDocuments> root = criteria.from(CaLinkedDocuments.class);
+        final List<Predicate> predicates = new ArrayList<>(4);
+        if(!isNullorEmpty(modLinkFrom)) {
+            predicates.add(builder.equal(root.get("modLinkFrom"), modLinkFrom));
+        }
+        if(!isNull(modLinkSn)) {
+            predicates.add(builder.equal(root.get("modLinkSn"), modLinkSn));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("modLinkSn")));
+        return session.createQuery(criteria).getResultList();
+    }
+
     public List<CaLinkedDocuments> getCaLinkedDocumentList(long casn, String modLinkFrom, Long modLinkSn, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();

@@ -169,7 +169,7 @@ public class StgReceiverDAO {
     public RiRecord getCombineRecord(StgReceiver stgReceiver, boolean prefixReceiver, Map<String, String> defaultReceiverData) {
         String receiptNumQueryParam = stgReceiver.getReceiptNum() + "-%";
         if(prefixReceiver) {
-            receiptNumQueryParam = stgReceiver.getWarehouse()+"-"+receiptNumQueryParam;
+            receiptNumQueryParam = stgReceiver.getHostOrganization()+"-"+receiptNumQueryParam;
         }
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);

@@ -1,4 +1,4 @@
-// LINT_TAG 392208D34A97BC9204A305821727D38DB326457CCE6C2524046CF74497A24A48
+// LINT_TAG 910BD16DF2063353D1A06B713136EF84BA71CC212A782C50C1ECE6FB161E8110
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,6 +382,17 @@ public final class StringHelper {
         start.append(memoHtml).append(end);
         return start.toString();
     }
+
+    public static String replaceUnsupportedHtmlTagsInJasper(String html) {
+        return html
+                .replace("<s ","<font style=\"text-decoration: line-through\"><font ")
+                .replace("<s>","<font style=\"text-decoration: line-through\"><font>")
+                .replace("</s>","</font></font>")
+                .replace("<strong","<b").replace("</strong>","</b>")
+                .replace("<em ","<i ")
+                .replace("<em>","<i>")
+                .replace("</em>","</i>");
+    }
     
     public static String filterMemoTextForPdf(String memoHtml) {
         if(memoHtml == null) {
@@ -397,6 +408,7 @@ public final class StringHelper {
             }
             memoHtml = memoHtml.substring(start, end);
         }
+        memoHtml = replaceUnsupportedHtmlTagsInJasper(memoHtml);
         memoHtml = convertTextSizePxToPt(memoHtml);
         return memoHtml;
     }

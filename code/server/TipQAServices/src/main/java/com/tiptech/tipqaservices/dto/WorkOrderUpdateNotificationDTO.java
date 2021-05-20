@@ -171,4 +171,27 @@ public class WorkOrderUpdateNotificationDTO {
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
     }
+
+
+    @Override
+    public String toString() {
+        return "WorkOrderUpdateNotificationDTO{" +
+                "workOrder='" + workOrder + '\'' +
+                ", loginId='" + loginId + '\'' +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", operationStep='" + operationStep + '\'' +
+                ", forWOInst=" + forWOInst +
+                ", routingRev=" + routingRev +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", forApprStatus=" + forApprStatus +
+                ", changeEventNum=" + changeEventNum +
+                ", fromChangeEvent=" + fromChangeEvent +
+                ", workOrderRevision=" + workOrderRevision +
+                ", stepOrderChangeNotification=" + stepOrderChangeNotification +
+                ", holdStepOrder=" + holdStepOrder +
+                ", holdStepOrderSub=" + holdStepOrderSub +
+                ", updatedSteps=" + updatedSteps +
+                '}';
+    }
 }

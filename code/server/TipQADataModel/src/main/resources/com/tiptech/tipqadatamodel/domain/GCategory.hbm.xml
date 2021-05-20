@@ -35,6 +35,9 @@
         <property name="appliesToApq" type="string">
             <column name="APPLIES_TO_APQ" length="1" not-null="true"></column>
         </property>
+        <property name="appliesToFme" type="string">
+            <column name="APPLIES_TO_FME" length="1"></column>
+        </property>
 
     </class>
 
