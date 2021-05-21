@@ -122,7 +122,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         String agentUrl = "";
         switch (agentName) {
             case ITEM_MASTER:
-                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
+                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
                 break;
             case COMMODITY:
                 agentUrl = "etcomcodeSet?";
@@ -161,13 +161,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             jsonNodeList.add(jsonNode);
         }
 
+
         Collections.sort(jsonNodeList, new Comparator<JsonNode>() {
             @Override
             public int compare(JsonNode node1, JsonNode node2) {
-                Date date1 = new Date(node1.get("hostLastModifiedDate").asLong());
-                Date date2 = new Date(node2.get("hostLastModifiedDate").asLong());
-                Date maxDate = getMaxDate(date1, date2);
-                return (maxDate == date1) ? 1 : -1;
+                Long timeStamp1 = node1.get("hostLastModifiedDate").asLong();
+                Long timeStamp2 = node2.get("hostLastModifiedDate").asLong();
+                if (timeStamp1 == null || timeStamp2 == null) {
+                    return 0;
+                }
+                return timeStamp1.compareTo(timeStamp2);
             }
         });
         return jsonNodeList;
@@ -300,8 +303,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            currentDate = lastRan;
             for(String plantCode : plantCodes) {
-                currentDate = lastRan;
                 String url = originalUrl.replace("%plantCode%", plantCode);
                 try {
                     ArrayNode hostItemMasters = getHostRecords(restService, url, agentInfo, logId, logs);
@@ -312,9 +315,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                                 "ItemMaster record: " + stgItemMaster.getPartNumber() + "; Plant Code : " + plantCode, logs);
                         stgItemMaster.setHostOrganization(plantCode);
                         response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
-                        Date hostRecordDate = stgItemMaster.getHostLastImportDate();
-                        if(hostRecordDate != null) {
-                            currentDate = hostRecordDate; // we will not check after condition because record is already sorted
+                        Date hostRecordDate = stgItemMaster.getHostLastModifiedDate();
+                        if(hostRecordDate != null && hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
                         }
                     }
                 } finally {
