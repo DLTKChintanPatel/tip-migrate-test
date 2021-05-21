@@ -697,7 +697,8 @@ class DmParentDocumentController extends dmEvaluationController {
             params.dmsn = 0;
         }
         params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
-        if (this.validateFields()) {
+        this.validateFields().then(success => {
+            if (success) {
             let uploadPromise = Promise.resolve(true);
             if (params.dmsn == 0 && this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
                 let uploadedFile = this.domain.dmData.attachedDocuments.slice(0, 1)[0].file;
@@ -764,6 +765,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 }
             });
         }
+        });
     }
 
     handleValidationErrors(message) {
@@ -2153,6 +2155,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.lookUpUIElementById["18"].isRequired = true;
                 }
             }
+        }
             if (this.lookUpUIElementById["5"]) {
                 this.lookUpUIElementById["5"].isRequired = true;
             }
@@ -2160,7 +2163,6 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.lookUpUIElementById["7"].isRequired = true;
             }
         }
-    }
 
     validateLoginId(loginId) {
         if (loginId) {
