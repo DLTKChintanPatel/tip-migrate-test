@@ -151,7 +151,7 @@
                                     <label>{{vm.vari[0].VALUE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="number" ng-model="vm.popup67Obj.otherMaterialCost" ng-disabled="vm.isStatusViewOnly" class="form-control">
+                                    <input type="number" ng-model="vm.popup67Obj.otherMaterialCost" ng-disabled="vm.isStatusViewOnly" ng-change="vm.updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
                                 </div>
                             </div>
                         </div>
