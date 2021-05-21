@@ -1,4 +1,4 @@
-// LINT_TAG 4C5BB0767D81511B6337D8C27310162375C62588017D1B9948DEA57ECBBBEAC3
+// LINT_TAG A4E29E0F98325E83BD497B65981B170B09B577651DFF1D21778666ADB41FB17F
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -50,7 +50,7 @@ class dmProcessController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
-        if ( !this.domain.getPwadmin() ) {
+        if (!this.domain.getPwadmin() || !this.$state.previousState.name.includes("app.documentmanagement.dmprocess")) {
             this.getPwadmin();
         } else {
             this.pwAdmin = this.domain.getPwadmin();
@@ -207,6 +207,7 @@ class dmProcessController extends ComponentController {
                 this.domain.saveDataDisable = true;
                 this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == 'OBS' ? true : false;
                 this.documentObsoletedClickRestore();
+                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
             }
             this.isObsoleteFlag = false;
             this.unlockDm();
