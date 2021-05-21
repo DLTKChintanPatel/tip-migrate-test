@@ -1,4 +1,4 @@
-// LINT_TAG D00D1E1A731F2E006DF6C838FECC8BD37EEAA608D11B951D546E76CED7D4D36B
+// LINT_TAG 218DC39B908AEBE57B852274A8ED00906E21A48D68B0F63102484AE75BB26DCE
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -29,11 +29,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
         this.userData = this.dataService.getUser().getUserData();
         this.firstLoad = true;
 
-        this.domain.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.traceableBOMUpperListGridData.slice(),
-            "paginate": false
-        });
-
+        this.loadBomUpperMapSource();
         super.activate();
 
         // $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
@@ -114,6 +110,8 @@ class TraceableBOMUpperListController extends TraceableBOMController {
                         self.domain.currentSelectedRecord = self.traceableBOMUpperRowData;
                         self.domain.currentSelectedRecordOriginalData = angular.copy(self.domain.currentSelectedRecord);
                     }
+                } else {
+                    e.component.selectRows(self.domain.currentSelectedRecord, false);
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);
@@ -126,10 +124,10 @@ class TraceableBOMUpperListController extends TraceableBOMController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.traceableBOMUpperGridResults = items;
-                            self.domain.currentRecordIndex = self.domain.traceableBOMUpperGridResults.indexOf(self.domain.currentSelectedRecord);
+                            self.domain.currentRecordIndex = self.domain.traceableBOMUpperGridResults.findIndex(item => item.snBomUpperPk == self.domain.currentSelectedRecord.snBomUpperPk);
                         });
                 } else {
-                    self.domain.currentRecordIndex = self.domain.traceableBOMUpperGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentRecordIndex = self.domain.traceableBOMUpperGridResults.findIndex(item => item.snBomUpperPk == self.domain.currentSelectedRecord.snBomUpperPk);
                 }
             }
         };
