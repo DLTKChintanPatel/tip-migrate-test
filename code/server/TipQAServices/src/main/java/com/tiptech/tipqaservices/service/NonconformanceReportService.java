@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
+import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
@@ -138,6 +140,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -252,6 +255,9 @@ public class NonconformanceReportService {
 
     @Autowired
     CSVFileGenerateService csvFileGenerateService;
+
+    @Autowired
+    NcTracePopupDAO ncTracePopupDAO;
 
     @Autowired
     UtilService utilService;
@@ -601,7 +607,7 @@ public class NonconformanceReportService {
 
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
-        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable());
+        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), request.isIncludePopUpInformation(), ncType);
         JRBeanCollectionDataSource ncDispositionDataSource = null;
 
         // OT - 39335 - Commented code
@@ -1341,7 +1347,7 @@ public class NonconformanceReportService {
        }
      }
      
-     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk, boolean customerReportable, boolean includePopup, NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1472,6 +1478,31 @@ public class NonconformanceReportService {
                  letter.setDataSegmentList(dataSegmentList);
              }
              }
+
+             if(includePopup && ((ncType.getTypeDisPopup() != null && ncType.getTypeDisPopup() == 67) || (ncType.getTypeClsPopup() != null && ncType.getTypeClsPopup() == 67))) {
+                 NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncLineD.getNcsn(), ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncLineD.getBusinessUnit());
+                 if (ncCostPopupData != null) {
+                     //Set NC Cost Popup data
+                     letter.setShopTime(ncCostPopupData.getShopTime());
+                     letter.setEngMfg(ncCostPopupData.getEngMfg());
+                     letter.setEngQe(ncCostPopupData.getEngQe());
+                     letter.setEngDesign(ncCostPopupData.getEngDesign());
+                     letter.setQaQcOpenRinr(ncCostPopupData.getQaQcOpenRinr());
+                     letter.setQaQcCloseRinr(ncCostPopupData.getQaQcCloseRinr());
+                     letter.setQaQcInsp(ncCostPopupData.getQaQcInsp());
+                     letter.setQaQcVendorQa(ncCostPopupData.getQaQcVendorQa());
+                     letter.setShipRecTime(ncCostPopupData.getShipRecTime());
+                     letter.setPurchTime(ncCostPopupData.getPurchTime());
+                     letter.setAccountingTime(ncCostPopupData.getAccountingTime());
+                     letter.setScrapRejectUnitCost(ncCostPopupData.getScrapRejectUnitCost());
+                     letter.setScrapRejectTotalUnits(ncCostPopupData.getScrapRejectTotalUnits());
+                     letter.setScrapRejectDisp(ncCostPopupData.getScrapRejectDisp());
+                     letter.setScrapRejectTotalCost(ncCostPopupData.getScrapRejectTotalCost());
+                     letter.setOtherMaterialCost(ncCostPopupData.getOtherMaterialCost());
+                 }
+                 letter.setIncludePopUpInformation(true);
+             }
+
 //            letter.setNcSubAssayList(null);
             dispositionData.add(letter);
         }
