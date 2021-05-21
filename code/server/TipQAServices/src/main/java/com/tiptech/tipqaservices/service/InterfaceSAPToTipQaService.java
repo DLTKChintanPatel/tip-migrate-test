@@ -794,7 +794,21 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgProject.setHostLastModifiedDate(new Date(projectObject.get("hostLastModifiedDate").asLong()));
         stgProject.setHostLastImportDate(dateUtils.getCurrentDBDate());
         stgProject.setHostProjectId(projectObject.get("Pspnr").asLong());
+        String msgfn = projectObject.get("Msgfn").asText();
+        stgProject.setTransType(convertToTransType(msgfn));
         return stgProject;
+    }
+
+    public String convertToTransType(String msgfn) {
+        String transType = null;
+        if (msgfn.equals(EnumTypes.SAP_MSGFN.ORIGINAL)) {
+            transType = "A";
+        } else if (msgfn.equals(EnumTypes.SAP_MSGFN.CHANGE) || msgfn.equals(EnumTypes.SAP_MSGFN.REPLACE)) {
+            transType = "U";
+        } else if (msgfn.equals(EnumTypes.SAP_MSGFN.DELETE)) {
+            transType = "D";
+        }
+        return transType;
     }
 
     @Override
@@ -824,6 +838,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     List<JsonNode> hostProjectList = sortJSONByDate(hostProjects, "Aedat", "Erdat");
                     for(JsonNode projectObject : hostProjectList) {
                         StgProject stgProject = populateProjectFromJSON(projectObject, agentInfo);
+                        if (isNullorEmpty(stgProject.getTransType())) {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                    "Invalid Msgfn: Project record: " + stgProject.getProject() + "; Plant Code : " + plantCode, logs);
+                            continue;
+                        }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + stgProject.getProject() + "; Plant Code : " + plantCode, logs);
                         stgProject.setHostOrganization(plantCode);
