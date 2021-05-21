@@ -36,7 +36,7 @@ BEGIN
 
             BEGIN
                INSERT INTO AC_MENU_WEB(MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-               VALUES (2500, 'RSK', 1, 0, 'M', '', 'PROCESS');
+               VALUES (1098, 'RSK', 103, 0, 'M', '', 'PROCESS');
             EXCEPTION
                WHEN DUP_VAL_ON_INDEX THEN
                   NULL;
@@ -44,7 +44,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2501, 'RSK', 2, 2500, 'F', 'frmRskProcess','RISK_MANAGEMENT');
+                VALUES (1099, 'RSK', 104, 1098, 'F', 'frmRskProcess','RISK_MANAGEMENT');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -53,7 +53,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2502, 'RSK', 3, 0, 'M', '', 'REPORTS');
+                VALUES (2000, 'RSK', 105, 0, 'M', '', 'REPORTS');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -62,7 +62,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2503, 'RSK', 4, 2502, 'F', 'frmRiskTracking', 'RISK_TRACKING');
+                VALUES (2001, 'RSK', 106, 2000, 'F', 'frmRiskTracking', 'RISK_TRACKING');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -71,7 +71,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2504, 'RSK', 5, 0, 'M', '', 'ADMINISTRATION');
+                VALUES (2002, 'RSK', 107, 0, 'M', '', 'ADMINISTRATION');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -80,7 +80,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2505, 'RSK', 6, 2504, 'M', '', 'CODE_MAINTENANCE');
+                VALUES (2003, 'RSK', 108, 2002, 'M', '', 'CODE_MAINTENANCE');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -89,7 +89,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2506, 'RSK', 7, 2505, 'F', 'frmRskPotentialAreasOfImpact', 'POTENTIAL_AREAS_OF_IMPACT');
+                VALUES (2004, 'RSK', 109, 2003, 'F', 'frmRskPotentialAreasOfImpact', 'POTENTIAL_AREAS_OF_IMPACT');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -98,7 +98,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2507, 'RSK', 8, 0, 'M', '', 'GENERAL');
+                VALUES (2005, 'RSK', 110, 0, 'M', '', 'GENERAL');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -108,7 +108,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2508, 'RSK', 9, 2507, 'F', 'frmRskEscalation', 'ESCALATION');
+                VALUES (2006, 'RSK', 111, 2005, 'F', 'frmRskEscalation', 'ESCALATION');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -117,7 +117,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2509, 'RSK', 10, 2507, 'F', 'frmRskVoid', 'VOID_RSK');
+                VALUES (2007, 'RSK', 112, 2005, 'F', 'frmRskVoid', 'VOID_RSK');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -126,7 +126,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2510, 'RSK', 11, 0, 'M', '', 'MODULE_SETUP');
+                VALUES (2008, 'RSK', 113, 0, 'M', '', 'MODULE_SETUP');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                     NULL;
@@ -135,7 +135,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2511, 'RSK', 12, 2510, 'F', 'frmRskProcessReportType','RSK_PROCESS_REPORT_TYPE');
+                VALUES (2009, 'RSK', 114, 2008, 'F', 'frmRskProcessReportType','RSK_PROCESS_REPORT_TYPE');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                 NULL;
@@ -144,7 +144,7 @@ BEGIN
             BEGIN
                 INSERT INTO AC_MENU_WEB
                 (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-                VALUES (2512, 'RSK', 13, 2510, 'F', 'frmRskType', 'RSK_TYPE');
+                VALUES (2010, 'RSK', 115, 2008, 'F', 'frmRskType', 'RSK_TYPE');
             EXCEPTION
                 WHEN DUP_VAL_ON_INDEX THEN
                 NULL;
