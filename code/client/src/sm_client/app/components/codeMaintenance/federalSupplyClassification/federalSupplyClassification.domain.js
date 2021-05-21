@@ -1,10 +1,14 @@
-// LINT_TAG AF08D6334EA71D58D200F4C118F9EBE0D5DFDBA391C06AA753DE05E90D0000A
+// LINT_TAG 10900C27832899A811E8E66AAC1A45E5D74C76B6DF6EFCCB99C14C91CA69E3DB
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class FederalSupplyClassificationDomain {
     constructor () {
+        this.clear();
+    }
+
+    clear () {
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
@@ -13,32 +17,37 @@ class FederalSupplyClassificationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.originalGridDataResults = [];
+        this.gridSettings = null;
     }
 
-    createRecord(){
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
     }
 
-    clear () {
-        AP.set( this, {} );
-    }
-
     dumpToLog () {
         $log.info( 'FederalSupplyClassificationDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new FederalSupplyClassificationDomain();
