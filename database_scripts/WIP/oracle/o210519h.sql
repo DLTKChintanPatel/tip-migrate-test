@@ -2,7 +2,7 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: selva
-       date: 05/14/2021
+       date: 05/19/2021
    versions: 10.0.0.16
       issue: TWJ-860
        desc: New Table G_SEC_TO_RSK_TYPE
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'rsk_g_sec_to_rsk_type';
+  filename := 'o210519h';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

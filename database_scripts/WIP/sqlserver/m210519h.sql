@@ -11,12 +11,12 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'rsk_g_sec_to_rsk_type'
+select @filename = 'm210519h'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
-  PRINT 'skipped ' + @filename 
+  PRINT 'skipped ' + @filename
   RETURN
 End
 Else

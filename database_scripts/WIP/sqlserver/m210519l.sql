@@ -3,15 +3,15 @@
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: selva
        date: 05/07/2021
-   versions: 10.0.0.16
+   versions: WEB
       issue: TWJ-860
-       desc: New Table RSK_APPROVALS
+       desc: New Table RSK_TYPE_TASK_PLAN_TMPLT
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'rsk_approvals'
+select @filename = 'm210519l'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,28 +26,23 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('rsk_APPROVALS');
+	set @ex = dbo.tableExists('RSK_TYPE_TASK_PLAN_TMPLT');
 	if @ex < 1
 	begin
 
-        CREATE TABLE RSK_APPROVALS (
-			RSK_APPROVALS_PK numeric(10,0) NOT NULL IDENTITY(1,1),
+        CREATE TABLE RSK_TYPE_TASK_PLAN_TMPLT (
+			RSK_TYPE_TASK_PLAN_TMPLT_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 			RSK_TYPE nvarchar(2) NOT NULL,
-			GROUP_ID nvarchar(8) NOT NULL,
-			ASMNT_ORDER numeric(10,0),
+			TEMPLATE_NAME nvarchar(30) NOT NULL,
 			BUSINESS_UNIT nvarchar(3) NOT NULL,
-			ORIG_BUSINESS_UNIT nvarchar(3) NOT NULL,
-			LOCATE_CODE nvarchar(60),
-			DATE_MODIFIED datetime,
-			WHO_MODIFIED nvarchar(8),
-			CONSTRAINT RSK_APPROVALS_PK PRIMARY KEY (RSK_APPROVALS_PK)
+			CONSTRAINT RSK_TYPE_TASK_PLAN_TMPLT_PK PRIMARY KEY (RSK_TYPE_TASK_PLAN_TMPLT_PK)
 		);
 	end;
 
-	set @ex = dbo.indexExists('RSK_APPROVALS', 'RSK_APPROVALS001');
+	set @ex = dbo.indexExists('RSK_TYPE_TASK_PLAN_TMPLT', 'RSK_TYPE_TASK_PLAN_TMPLT001');
 	if @ex < 1
 	begin
-		CREATE UNIQUE INDEX RSK_APPROVALS001 ON RSK_APPROVALS (RSK_TYPE,GROUP_ID,LOCATE_CODE,BUSINESS_UNIT);
+		CREATE UNIQUE INDEX RSK_TYPE_TASK_PLAN_TMPLT001 ON RSK_TYPE_TASK_PLAN_TMPLT (RSK_TYPE,TEMPLATE_NAME,BUSINESS_UNIT);
 	end;
 
 

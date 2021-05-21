@@ -16,12 +16,13 @@ DECLARE @cnt int
 DECLARE @menu_id int
 DECLARE @menu_seq int
 DECLARE @process_menu_id int
+DECLARE @reports_menu_id int
 DECLARE @admin_menu_id int
 DECLARE @code_maint_menu_id int
 DECLARE @general_menu_id int
 DECLARE @module_setup_menu_id int
 
-select @filename = 'ac_menu_web'
+select @filename = 'm210519f'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -47,7 +48,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'PROCESS');
+        (2500, 'RSK', 1, 0, 'M', '', 'PROCESS');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -59,35 +60,35 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM,MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @process_menu_id, 'F', 'frmRskProcess', 'RISK_MANAGEMENT');
+        (2501, 'RSK', 2, 2500, 'F', 'frmRskProcess', 'RISK_MANAGEMENT');
     End;
-	
+
 	set @menu_id = @menu_id + 1;
     set @menu_seq = @menu_seq + 1;
-	
+
 	set @reports_menu_id = @menu_id;
-	
+
 	select @cnt = count(1) from AC_MENU_WEB where MENU_ID = @menu_id;
     if @cnt < 1
     BEGIN
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'REPORTS');
+        (2502, 'RSK', 3, 0, 'M', '', 'REPORTS');
     End;
-	
+
 	set @menu_id = @menu_id + 1;
     set @menu_seq = @menu_seq + 1;
-	
+
 	select @cnt = count(1) from AC_MENU_WEB where MENU_ID = @menu_id;
     if @cnt < 1
     BEGIN
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @reports_menu_id, 'F', 'frmRiskTracking', 'RISK_TRACKING');
+        (2503, 'RSK', 4, 2502, 'F', 'frmRiskTracking', 'RISK_TRACKING');
     End;
-	
+
 
     set @menu_id = @menu_id + 1;
     set @menu_seq = @menu_seq + 1;
@@ -100,7 +101,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'ADMINISTRATION');
+        (2504, 'RSK', 5, 0, 'M', '', 'ADMINISTRATION');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -114,8 +115,8 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @admin_menu_id, 'M', '', 'CODE_MAINTENANCE');
-    End; 
+        (2505, 'RSK', 6, 2504, 'M', '', 'CODE_MAINTENANCE');
+    End;
 
     set @menu_id = @menu_id + 1;
     set @menu_seq = @menu_seq + 1;
@@ -126,7 +127,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @code_maint_menu_id, 'F', 'frmRskPotentialAreasOfImpact', 'POTENTIAL_AREAS_OF_IMPACT');
+        (2506, 'RSK', 7, 2505, 'F', 'frmRskPotentialAreasOfImpact', 'POTENTIAL_AREAS_OF_IMPACT');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -140,7 +141,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'GENERAL');
+        (2507, 'RSK', 8, 0, 'M', '', 'GENERAL');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -152,7 +153,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @general_menu_id, 'F', 'frmRskEscalation', 'ESCALATION');
+        (2508, 'RSK', 9, 2507, 'F', 'frmRskEscalation', 'ESCALATION');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -164,7 +165,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @general_menu_id, 'F', 'frmRskVoid', 'VOID_RSK');
+        (2509, 'RSK', 10, 2507, 'F', 'frmRskVoid', 'VOID_RSK');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -178,7 +179,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'MODULE_SETUP');
+        (2510, 'RSK', 11, 0, 'M', '', 'MODULE_SETUP');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -190,7 +191,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @module_setup_menu_id, 'F', 'frmRskProcessReportType', 'RSK_PROCESS_REPORT_TYPE');
+        (2511, 'RSK', 12, 2510, 'F', 'frmRskProcessReportType', 'RSK_PROCESS_REPORT_TYPE');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -202,7 +203,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@menu_id, 'RSK', @menu_seq, @module_setup_menu_id, 'F', 'frmRskType', 'RSK_TYPE');
+        (2512, 'RSK', 13, 2510, 'F', 'frmRskType', 'RSK_TYPE');
     End;
 
 	-- ----------------------------------------------------------------------

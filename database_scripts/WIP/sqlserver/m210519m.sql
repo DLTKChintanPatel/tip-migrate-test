@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: selva
-       date: 05/07/2021
-   versions: WEB
+    mods by: Selva
+       date: 05/20/2021
+   versions: 10.0.0.16
       issue: TWJ-860
-       desc: New Table RSK_TYPE_TASK_PLAN_TMPLT
+       desc: Add columns RSK_ACCESS column in AC_IDS_BUM_EXT and AC_IDS_BUM_AUDIT_EXT table
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'RSK_TYPE_TASK_PLAN_TMPLT'
+select @filename = 'm210519m'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
-  PRINT 'skipped ' + @filename 
+  PRINT 'skipped ' + @filename
   RETURN
 End
 Else
@@ -26,26 +26,19 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('RSK_TYPE_TASK_PLAN_TMPLT');
+	set @ex = dbo.columnExists('AC_IDS_BUM_EXT', 'RSK_ACCESS');
 	if @ex < 1
 	begin
-
-        CREATE TABLE RSK_TYPE_TASK_PLAN_TMPLT (
-			RSK_TYPE_TASK_PLAN_TMPLT_PK numeric(10,0) NOT NULL IDENTITY(1,1),
-			RSK_TYPE nvarchar(2) NOT NULL,
-			TEMPLATE_NAME nvarchar(30) NOT NULL,
-			BUSINESS_UNIT nvarchar(3) NOT NULL,
-			CONSTRAINT RSK_TYPE_TASK_PLAN_TMPLT_PK PRIMARY KEY (RSK_TYPE_TASK_PLAN_TMPLT_PK)
-		);
+		ALTER TABLE AC_IDS_BUM_EXT ADD RSK_ACCESS NVARCHAR(1) DEFAULT 'F' NOT NULL;
 	end;
-	
-	set @ex = dbo.indexExists('RSK_TYPE_TASK_PLAN_TMPLT', 'RSK_TYPE_TASK_PLAN_TMPLT001');
+
+	set @ex = dbo.columnExists('AC_IDS_BUM_AUDIT_EXT', 'RSK_ACCESS');
 	if @ex < 1
 	begin
-		CREATE UNIQUE INDEX RSK_TYPE_TASK_PLAN_TMPLT001 ON RSK_TYPE_TASK_PLAN_TMPLT (RSK_TYPE,TEMPLATE_NAME,BUSINESS_UNIT);
+		ALTER TABLE AC_IDS_BUM_AUDIT_EXT ADD RSK_ACCESS NVARCHAR(1) DEFAULT 'F' NOT NULL;
 	end;
 
-	
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

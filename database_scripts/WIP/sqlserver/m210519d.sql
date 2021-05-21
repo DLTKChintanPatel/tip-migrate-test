@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'rsk_type_hist'
+select @filename = 'm210519d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -29,7 +29,7 @@ Begin
 	set @ex = dbo.tableExists('RSK_TYPE_HIST');
 	if @ex < 1
 	begin
-	CREATE TABLE RSK_TYPE_HIST (		
+	CREATE TABLE RSK_TYPE_HIST (
     [TYPE] nvarchar(2)  NOT NULL,
     TYPE_REV numeric(10,0) NOT NULL,
     TYPE_DESC nvarchar(30)  NULL,
@@ -243,15 +243,15 @@ Begin
 	USE_PROJECT_TO_PROGRAM nvarchar(1) NOT NULL,
 	USE_RISK_ASSESSMENT nvarchar(1) NOT NULL,
 	EDIT_LOCATION_CODE_WO_REVERSE nvarchar(1) NOT NULL,
-	ENABLE_APPROVAL_RELATION nvarchar(1) NOT NULL,	
+	ENABLE_APPROVAL_RELATION nvarchar(1) NOT NULL,
 	MUST_ENTER_EFFECTIVENESS_TEXT nvarchar(1) NOT NULL,
 	EDIT_TASK_PLAN_DATE_COMPLETE nvarchar(1) NOT NULL,
 	LIMIT_REASSIGN_TO_AUTHOR nvarchar(1) NOT NULL,
 	CALC_WFL_DUE_WITH_DEF_FLW_DAYS nvarchar(1) NOT NULL,
-	SUBTIER_SUPPLIER_VALIDATE nvarchar(1) NOT NULL,  	       
+	SUBTIER_SUPPLIER_VALIDATE nvarchar(1) NOT NULL,
     RSK_TYPE_PK numeric(10,0) NOT NULL,
     RSK_TYPE_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
-      CONSTRAINT RSK_TYPE_HIST_PK PRIMARY KEY (RSK_TYPE_HIST_PK)
+    CONSTRAINT RSK_TYPE_HIST_PK PRIMARY KEY (RSK_TYPE_HIST_PK)
     );
     CREATE UNIQUE INDEX RSK_TYPE_HIST001 ON RSK_TYPE_HIST (  TYPE, TYPE_REV , BUSINESS_UNIT );
 	end;
