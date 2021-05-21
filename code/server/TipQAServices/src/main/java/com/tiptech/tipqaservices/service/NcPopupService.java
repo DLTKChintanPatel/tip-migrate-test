@@ -155,6 +155,7 @@ public class NcPopupService {
                     } else {
                         ncCostPopupData.setScrapRejectTotalUnits(BigDecimal.ZERO);
                     }
+                    ncCostPopupData.setScrapRejectDisp(ncLineD.getDisposition());
                 }
                 ncCostPopupData.setScrapRejectTotalCost(BigDecimal.ZERO);
                 ncTracePopupDAO.saveObject(ncCostPopupData);
