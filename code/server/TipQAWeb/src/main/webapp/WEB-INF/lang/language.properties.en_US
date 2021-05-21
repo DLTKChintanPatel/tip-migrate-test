@@ -10596,6 +10596,7 @@ ACCOUNTING = Accounting
 SCRAP_REJECT_MATERIAL = Scrap / Reject Material
 OTHER_MATERIAL = Other Material
 LINE = Line
+POPUP_IS_INCOMPLETE = The associated Pop up must be completed before processing can occur.
 SKILLS = Skills
 OPERATION_CANNOT_BE_REVERSED_AS_COMPLETIONS_RECORDED = Operation cannot be reversed as completions have been recorded
 FME_TRACKING = FME Tracking

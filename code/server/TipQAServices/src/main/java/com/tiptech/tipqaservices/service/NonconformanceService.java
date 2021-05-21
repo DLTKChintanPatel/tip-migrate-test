@@ -88,6 +88,7 @@ import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
@@ -6002,7 +6003,7 @@ public class NonconformanceService {
 //                setDeafultNclineFields(nclineUpdate);
             } else {
                 updatesNclineD.setRevision(fetchedNclineD.getRevision());
-                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised","popupComplete", "ncInvestigation"};
+                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised", "ncInvestigation"};
                 canSave = (PropertyHelper.isModified(fetchedNclineD, updatesNclineD, false, excludedProperties)
                         || ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))
                         || ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised()))
@@ -6091,7 +6092,7 @@ public class NonconformanceService {
             
             //Delete the task plan if user choose to not to use task planning for the letter
             this.deleteTaskIfNotRequiredInNcLineD(nclineDUpdate);
-
+            this.updateNcCostPopupQty(nclineDUpdate.getNcsn(), nclineDUpdate.getNcLetter(), nclineDUpdate.getLineNumber(), nclineDUpdate.getBusinessUnit(), ncType.getTypeDisPopup(), nclineDUpdate.getDisposition(), nclineDUpdate.getLineQty());
             if(!isNullorEmpty(nclineDUpdate.getDisposition()) && "T".equals(nclineDUpdate.getDetailTaskPlanReq())){
                 checkAutoFillDisposition(nclineDUpdate, ncType, ncRecord, req.getLoginId());
             }
@@ -6109,6 +6110,30 @@ public class NonconformanceService {
         response.setNcLineCls(nclinesCls);
         response.setNcLineDList(nclineDListResponse);
         return response;
+    }
+
+    private void updateNcCostPopupQty(long ncsn, String ncLetter, long lineNumber, String businessUnit, Long typeDisPopup, String disposition, BigDecimal lineQty) {
+        if(typeDisPopup != null && typeDisPopup == 67) {
+            NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncsn,ncLetter, lineNumber, businessUnit);
+            if(!isNull(ncCostPopupData)){
+                if(StringHelper.isNullorEmpty(disposition)) {
+                    ncCostPopupData.setScrapRejectTotalUnits(BigDecimal.ZERO);
+                } else {
+                    List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+                    GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(disposition, businessUnitList);
+                    if(gDispositionCode != null && ("S".equals(gDispositionCode.getMrpDisCode()) || "R".equals(gDispositionCode.getMrpDisCode()))) {
+                        ncCostPopupData.setScrapRejectTotalUnits(lineQty);
+                    } else {
+                        ncCostPopupData.setScrapRejectTotalUnits(BigDecimal.ZERO);
+                    }
+                }
+                if(ncCostPopupData.getScrapRejectUnitCost() != null && ncCostPopupData.getScrapRejectTotalUnits() != null) {
+                    BigDecimal totalCost = ncCostPopupData.getScrapRejectUnitCost().multiply(ncCostPopupData.getScrapRejectTotalUnits());
+                    ncCostPopupData.setScrapRejectTotalCost(totalCost.setScale(2, RoundingMode.HALF_UP));
+                }
+                ncTracePopupDAO.saveOrUpdate(ncCostPopupData);
+            }
+        }
     }
     
     private void deleteTaskIfNotRequiredInNcLineD(NclineD nclineDUpdate) throws Exception{
@@ -6222,7 +6247,7 @@ public class NonconformanceService {
             BeanUtils.copyProperties(nclineCls, updatesNclineCls,getNullPropertyNames(nclineCls));
             if(fetchedNclineCls != null) {
                 updatesNclineCls.setRevision(fetchedNclineCls.getRevision());
-                String[] excludedProperties = {"ndate", "clsCommentsText", "isAttachmentRevised", "isTextRevised", "nclineClsPk", "isPopupRevised", "popupComplete", "popupLnComplete", "letterAndLine", "lineQty"};
+                String[] excludedProperties = {"ndate", "clsCommentsText", "isAttachmentRevised", "isTextRevised", "nclineClsPk", "isPopupRevised", "popupLnComplete", "letterAndLine", "lineQty"};
                 canSave = (PropertyHelper.isModified(fetchedNclineCls, updatesNclineCls, false, excludedProperties)
                         || ("T".equalsIgnoreCase(nclineCls.getIsTextRevised()))
                         || ("T".equalsIgnoreCase(nclineCls.getIsAttachmentRevised())));

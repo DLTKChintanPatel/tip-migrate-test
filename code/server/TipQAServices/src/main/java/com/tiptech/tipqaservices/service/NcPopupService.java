@@ -6,13 +6,16 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GDllForms;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcTracePopupHeader;
+import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -23,11 +26,15 @@ import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
 import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
+
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,6 +60,9 @@ public class NcPopupService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
     
     @Autowired
     private UserInfo userInfo;
@@ -128,12 +138,27 @@ public class NcPopupService {
         GDllForms gDllForms = gDllFormsDAO.getGDllFromsRecord(67, request.getBusinessUnit(), "NC");
         NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(request.getNcsn(),request.getNcLetter(), request.getLineNumber(), request.getBusinessUnit());
         if(isNull(ncCostPopupData)){
-            ncCostPopupData = new NcCostPopup();
-            ncCostPopupData.setBusinessUnit(request.getBusinessUnit());
-            ncCostPopupData.setNcsn(request.getNcsn());
-            ncCostPopupData.setNcLetter(request.getNcLetter());
-            ncCostPopupData.setLineNumber(request.getLineNumber());
-            ncTracePopupDAO.saveObject(ncCostPopupData);
+            NclineD ncLineD = nonconformanceDAO.getNclineD(request.getNcsn(), request.getBusinessUnit(), request.getNcLetter(), request.getLineNumber());
+            if(ncLineD != null) {
+                ncCostPopupData = new NcCostPopup();
+                ncCostPopupData.setBusinessUnit(request.getBusinessUnit());
+                ncCostPopupData.setNcsn(request.getNcsn());
+                ncCostPopupData.setNcLetter(request.getNcLetter());
+                ncCostPopupData.setLineNumber(request.getLineNumber());
+                if(StringHelper.isNullorEmpty(ncLineD.getDisposition())) {
+                    ncCostPopupData.setScrapRejectTotalUnits(BigDecimal.ZERO);
+                } else {
+                    List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+                    GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(ncLineD.getDisposition(), businessUnitList);
+                    if(gDispositionCode != null && ("S".equals(gDispositionCode.getMrpDisCode()) || "R".equals(gDispositionCode.getMrpDisCode()))) {
+                        ncCostPopupData.setScrapRejectTotalUnits(ncLineD.getLineQty());
+                    } else {
+                        ncCostPopupData.setScrapRejectTotalUnits(BigDecimal.ZERO);
+                    }
+                }
+                ncCostPopupData.setScrapRejectTotalCost(BigDecimal.ZERO);
+                ncTracePopupDAO.saveObject(ncCostPopupData);
+            }
         }
         response.setNcCostPopup(ncCostPopupData);
         response.setgDllFormsRec(gDllForms);
