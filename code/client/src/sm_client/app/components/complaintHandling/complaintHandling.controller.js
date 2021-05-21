@@ -1,4 +1,4 @@
-// LINT_TAG 7766E92025B9FF6AA65F77308109F79E72E99F1F475E2205D948169386B365EC
+// LINT_TAG 1F0847280672A588E6B1C5B81C559B663DFCC8558D66557217669C2072C4F533
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -136,6 +136,8 @@ class ComplaintHandlingController extends ComponentController {
             thisScope.chsn = rowData.chsn;
             thisScope.chSubscriptionChsn = rowData.chsn;
             thisScope.keyDataChsn = rowData.chsn;
+            thisScope.chDateCreat = this.dateToFrmtDate(rowData.chDateCreat);
+            thisScope.dateComplaint = this.dateToFrmtDate(lodash.get(this.domain.getChData(), "chProductComplaint[0].complaint.dateOfIncident", null));
         }
     }
 

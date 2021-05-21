@@ -38,7 +38,7 @@
                     <label for="poNumber" >{{vm.vari[0].PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
+                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.pdService.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
                 </div>
                 <!-- <div class="col-sm-3">
                     <button class="btn btn-primary" ng-attr-title=" {{ vm.vari[0].PREVIEW_CRITERIA }}" ng-disabled="!vm.pdService.anyPurchaseOrders || vm.purchaseData.inspRequired=='F'" ng-click="vm.getInspectionPlan()">{{ vm.vari[0].PREVIEW_CRITERIA }}</button>
@@ -49,13 +49,13 @@
                     <label for="poLine" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
+                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.pdService.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
                 </div>
                 <div class="col-sm-3">
                     <label for="releaseNumber" >{{vm.vari[0].RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
+                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.pdService.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
                 </div>
             </div>
         </div>
