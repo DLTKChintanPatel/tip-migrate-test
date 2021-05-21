@@ -197,7 +197,7 @@ class TestInspectCreateService {
         };
     }
 
-    getAttachSettings() {
+    getAttachSettings(isViewOnly) {
         return {
             "instructionAttachSettings": {
                 "isViewOnly":          true,
@@ -211,7 +211,7 @@ class TestInspectCreateService {
                 "viewingDoc":          false
             },
             "resultAttachSettings": {
-                "isViewOnly":              false,
+                "isViewOnly":              isViewOnly,
                 "moduleType":              "SN",
                 "canInsertAttachment":     true,
                 "maxAttachmentSize":       0,

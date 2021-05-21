@@ -38,7 +38,6 @@ class TetsInspectionCreateController extends TestInspectController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.initProperties();
         this.initMiscObjects();
-        this.initAttachSettingsObjects();
         this.loadData();
         this.testAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
         if (this.testAccess.accessType === "V") {
@@ -46,6 +45,7 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+        this.initAttachSettingsObjects();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "testInspectCreate tip:logout" );
@@ -124,7 +124,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     initAttachSettingsObjects() {
-        let attachSettings = this.testInspectService.getAttachSettings();
+        let attachSettings = this.testInspectService.getAttachSettings(this.inspectionViewOnly);
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
