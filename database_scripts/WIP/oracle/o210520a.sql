@@ -34,7 +34,7 @@ BEGIN
             --			Put all SQL statements here
             -- ----------------------------------------------------------------------
 
-            menu_id := 2000;
+            menu_id := 1098;
             menu_seq := 1;
 
             process_menu_id := menu_id;

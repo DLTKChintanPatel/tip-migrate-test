@@ -33,8 +33,6 @@ Begin
       [TYPE] nvarchar(2)  NOT NULL,
       TYPE_REV numeric(10,0) NOT NULL,
       TYPE_DESC nvarchar(30)  NULL,
---       APPROVE_ASSIGNMNT nvarchar(8)  NULL,
---       WAIT_CLS_ASSIGNMNT nvarchar(8)  NULL,
       ALW_VD_FROM_NEW nvarchar(1)  NOT NULL,
       ALW_VD_FROM_WP nvarchar(1)  NOT NULL,
       ALW_VD_FROM_WA nvarchar(1)  NOT NULL,

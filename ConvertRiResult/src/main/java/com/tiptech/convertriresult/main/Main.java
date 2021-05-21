@@ -1,9 +1,9 @@
-// LINT_TAG A7D48537B76AEA6F98C064B621005B130E3EAF469359F324D4FCF986B3D67E7
+// LINT_TAG 6BEA5D477578E31D01BADCE9662D5A1BE81E31941CE76195C3B8188FCD500685
 package com.tiptech.convertriresult.main;
 
 public class Main {
 
-    public static void main(String[] args) {
-        new ConvertRiResult.convertRiResult(args);
+    public static void main(String[] args) throws Exception {
+        new ConvertRiResult().convertRiResult(args);
     }
 }
