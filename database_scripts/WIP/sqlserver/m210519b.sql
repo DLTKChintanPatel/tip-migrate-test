@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'rsk_type'
+select @filename = 'm210519b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -249,7 +249,7 @@ Begin
 	EDIT_TASK_PLAN_DATE_COMPLETE nvarchar(1) NOT NULL,
 	LIMIT_REASSIGN_TO_AUTHOR nvarchar(1) NOT NULL,
 	CALC_WFL_DUE_WITH_DEF_FLW_DAYS nvarchar(1) NOT NULL,
-	SUBTIER_SUPPLIER_VALIDATE nvarchar(1) NOT NULL,	
+	SUBTIER_SUPPLIER_VALIDATE nvarchar(1) NOT NULL,
     RSK_TYPE_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
     CONSTRAINT RSK_TYPE_PK PRIMARY KEY (RSK_TYPE_PK)
     );

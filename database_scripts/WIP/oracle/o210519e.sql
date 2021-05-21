@@ -2,7 +2,7 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: selva
-       date: 05/14/2021
+       date: 05/19/2021
    versions: 10.0.0.16
       issue: TWJ-860
        desc: New Table RSK_PWADMIN
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'rsk_pwadmin';
+  filename := 'o210519e';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -45,8 +45,8 @@ BEGIN
       ALLOW_PROC_WCL VARCHAR2(1 CHAR)   NOT NULL,
       ALLOW_SUBSCRIBE_OWN_LOGIN VARCHAR2(1 CHAR)   NOT NULL,
       ALLOW_SUBSCRIBE_ALL_LOGIN VARCHAR2(1 CHAR)   NOT NULL,
-      ALLOW_REASSIGN_EMAIL_CC VARCHAR2(1 CHAR) NOT NULL DEFAULT ''F'',
-      ALW_OVERRIDE_CA_REQ VARCHAR2(1 CHAR) NOT NULL DEFAULT ''F'',
+      ALLOW_REASSIGN_EMAIL_CC VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL ,
+      ALW_OVERRIDE_CA_REQ VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL ,
       RSK_PWADMIN_PK NUMBER(10,0) NOT NULL,
       CONSTRAINT RSK_PWADMIN_PK PRIMARY KEY (RSK_PWADMIN_PK)
     )';
