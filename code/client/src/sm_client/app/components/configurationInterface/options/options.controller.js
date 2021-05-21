@@ -1,4 +1,4 @@
-// LINT_TAG 87A2EDAD62BE72534FD8622D479F2D69BFA22F06003FB366DA7083B68BBB3F18
+// LINT_TAG 1AF9133EF3D5888AB7ED3B1C708F8DE755417EC01F248301EC5724E71B51B14C
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -57,6 +57,8 @@ class optionsController extends configurationInterface {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
                 if (this.queryData.mrpType == 'ORACLE') {
                     this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
+                } else if (this.queryData.mrpType == 'SAP') {
+                    this.interfaceAgentOptionsData.vendorOrganizationList = this.interfaceAgentOptionsData.vendorOrganizationList || [];
                 }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
