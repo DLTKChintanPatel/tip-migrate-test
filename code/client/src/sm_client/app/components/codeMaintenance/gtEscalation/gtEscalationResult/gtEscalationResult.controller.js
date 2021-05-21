@@ -1,4 +1,4 @@
-// LINT_TAG 916B01C1AB1D934CE66EA470F5283DB45D0727D00CE30589B324BB0B9FE5C8D6
+// LINT_TAG F40844D72D37F88A2BBDC43455E9D4FCEFCD6A603F49F13499D96EE6D5536B68
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -153,10 +153,10 @@ class gtEscalationResultController extends gtEscalationController {
                         angular.element('#gtEscalationWarningModal').modal('show');
                     }
                 } else {
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
+                    this.domain.escalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
+                    this.domain.escalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
+                    this.domain.escalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
+                    this.domain.escalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
                     this.domain.escalationDataEdited = false;
                     this.domain.disabledNavigationBar = false;
                     this.escalationEdited = false;
@@ -243,8 +243,8 @@ class gtEscalationResultController extends gtEscalationController {
     }
 
     activate() {
-        if (this.domain.EscalationList) {
-            this.EscalationListGridData = this.domain.EscalationList;
+        if (this.domain.escalationList) {
+            this.escalationListGridData = this.domain.escalationList;
         }
     }
 

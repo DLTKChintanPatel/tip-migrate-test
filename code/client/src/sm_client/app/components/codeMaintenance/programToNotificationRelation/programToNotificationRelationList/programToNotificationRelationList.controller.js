@@ -1,4 +1,4 @@
-// LINT_TAG D2BE70114430E6B15BAAAAD059D84096CF97A88617FBED70CA4F71CAAA91ED35
+// LINT_TAG D070AB45D2CAAB8282CC4A7093763134093C2B5D8481C63815888808E5D5C679
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -15,7 +15,6 @@ class programToNotificationRelationListController extends programToNotificationR
         this.programToNotificationRelationListService = programToNotificationRelationListService;
         this.userData = this.dataService.getUser().getUserData();
 
-        this.programCodeListGridData = [];
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
 
@@ -42,14 +41,17 @@ class programToNotificationRelationListController extends programToNotificationR
     }
 
     activate() {
-        if (this.domain.programCodeList) {
-            this.programCodeListGridData = this.domain.programCodeList;
+        this.firstLoad = true;
+        if (!this.domain.programCodeList) {
+            this.domain.programCodeList = [];
         }
+        this.createMapSource();
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.domain.selectedProgram, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.selectedProgramIndex);
     }
 
     getListGridConfigs(self) {
@@ -60,31 +62,75 @@ class programToNotificationRelationListController extends programToNotificationR
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e, true);
             $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedProgram == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedProgramIndex = 0;
-                self.domain.selectedProgram = (self.domain.programCodeList && self.domain.programCodeList.length > 0) ? self.domain.programCodeList[0] : {};
-                self.getProgramData(self.domain.selectedProgram, false);
-            } else {
-                // if (self.domain.programCodeList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
-                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
-                self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
-                //}
+
+            if (self.domain.programCodeList.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (self.domain.gridSettings) {
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedProgram == null) {
+                        self.domain.selectedProgram = self.domain.programCodeListGridData[0];
+                    }
+                    self.domain.selectedProgramIndex = self.domain.programCodeListGridData.indexOf(self.domain.selectedProgram);
+                    if (self.domain.selectedProgramIndex >= 0) {
+                        self.updateGridRow();
+                        self.getProgramData(self.domain.selectedProgram, false);
+                    }
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.programCodeListGridData = self.domain.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.programCodeListGridData = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
+                }
             }
+            self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(e.selectedRowsData[0])];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedProgram = e.selectedRowsData[0];
+                self.domain.selectedProgramIndex = self.domain.programCodeListGridData.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
+            if (!self.domain.gridSettings) {
+                self.domain.gridSettings = {};
+            }
+            self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -92,7 +138,7 @@ class programToNotificationRelationListController extends programToNotificationR
                 if (gridDoubleClick(e)) {
                     self.getProgramData(self.domain.selectedProgram, true);
                 } else {
-                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
+                    self.domain.selectedProgramIndex = self.domain.programCodeListGridData.indexOf(e.data);
                     self.domain.selectedProgram = e.data;
                 }
             }
@@ -124,6 +170,30 @@ class programToNotificationRelationListController extends programToNotificationR
             }
         ];
         return columns;
+    }
+
+    clearGridSelection() {
+        this.domain.selectedProgramIndex = -1;
+        this.domain.selectedProgram = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.selectedProgramIndex = this.domain.programCodeListGridData.indexOf(this.domain.selectedProgram);
+        if (this.domain.selectedProgramIndex == -1) {
+            if (this.domain.programCodeListGridData.length > 0) {
+                this.domain.selectedProgramIndex = 0;
+                this.domain.selectedProgram = this.domain.programCodeListGridData[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
+        this.getProgramData(this.domain.selectedProgram, false);
     }
 }
 
