@@ -791,12 +791,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgProject.setProjectDesc(projectObject.get("Post1").asText());
         stgProject.setContract(projectObject.get("Pspnr").asText());
         stgProject.setUseProjMrbAppr("F");
-        stgProject.setHostLastModifiedDate(parseDateFromJSON(projectObject.get("Aedat").asText()));
+        stgProject.setHostLastModifiedDate(new Date(projectObject.get("hostLastModifiedDate").asLong()));
         stgProject.setHostLastImportDate(dateUtils.getCurrentDBDate());
-        /* TODO
-            HOST_PROJECT_ID
-            PRIORITY_RATING
-         */
+        stgProject.setHostProjectId(projectObject.get("Pspnr").asLong());
         return stgProject;
     }
 
@@ -824,8 +821,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 String url = originalUrl.replace("%plantCode%", plantCode);
                 try {
                     ArrayNode hostProjects = getHostRecords(restService, url, agentInfo, logId, logs);
-                    //@todo need sorting by date?
-                    for(JsonNode projectObject : hostProjects) {
+                    List<JsonNode> hostProjectList = sortJSONByDate(hostProjects, "Aedat", "Erdat");
+                    for(JsonNode projectObject : hostProjectList) {
                         StgProject stgProject = populateProjectFromJSON(projectObject, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + stgProject.getProject() + "; Plant Code : " + plantCode, logs);

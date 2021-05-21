@@ -1104,6 +1104,9 @@ public class InterfaceDAO {
             case "SNAssign":
                 tableName = "SNAssign";
                 break;
+            case "Contract":
+                tableName = "PROJECT";
+                break;
             default:
                 break;
         }
