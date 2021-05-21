@@ -16,7 +16,7 @@
                 456.</comment>
       </column>
     </property>
-    <property name="canumber" type="string">
+    <property name="caNumber" type="string">
       <column length="10" name="CANUMBER" not-null="true">
         <comment>CA Number: The Corrective Action Document number based on the Corrective Action Type and system generated sequence number within the CA module.</comment>
       </column>
