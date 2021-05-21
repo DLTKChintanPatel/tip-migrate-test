@@ -509,6 +509,14 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             this.scope.currentNumber = i;
             this.ncLineItem = this.getNCLine(i);
+            if ( this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+                this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
+                angular.element( '#warningMessNcClose' ).modal( 'show' );
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
+                return false;
+            }
             if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.ncData.nclinesCls[i].closeMtsn ) ) {
                 if ( this.ncType.mustEnterClosureComment == "P" ) {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -614,6 +622,10 @@ class ncClosureController extends NonconformanceController {
                         self.updateWithNcRecord(self.ncData.ncRecord);
                         if (!self.processClick) {
                             self.checkFromState();
+                            let isAutoDisplayPopup67 = self.ncType ? (self.ncType.frcDsplyClsPop == 'T' && self.ncRecord.ncStatus == 'WCL' && self.ncType.typeClsPopup == 67) : false;
+                            if(isAutoDisplayPopup67 && self.ncLineItem.popupComplete == 'F') {
+                                self.openPopup67();
+                            }
                         }
                         self.updateViews(self).then(() => {
                             deferred.resolve([]);
