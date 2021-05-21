@@ -4294,7 +4294,7 @@ class NonconformanceController extends ComponentController {
         console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
-        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        //this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
         this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
@@ -4617,6 +4617,13 @@ class NonconformanceController extends ComponentController {
     updateDecimalPlace(popupObjectField) {
         if(this.popup67Obj[popupObjectField]) {
             this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(1).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
+        }
+    }
+
+    updateDecimalPlace2(popupObjectField) {
+        if(this.popup67Obj[popupObjectField]) {
+            this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(2).replace(/(\.0+|0+)$/, '');
             this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
         }
     }
