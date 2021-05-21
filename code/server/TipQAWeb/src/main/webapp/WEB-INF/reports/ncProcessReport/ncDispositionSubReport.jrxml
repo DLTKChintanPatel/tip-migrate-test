@@ -51,6 +51,23 @@
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<field name="dispositionDesc" class="java.lang.String"/>
 	<field name="causeCodeDesc" class="java.lang.String"/>
+	<field name="shopTime" class="java.math.BigDecimal"/>
+	<field name="engMfg" class="java.math.BigDecimal"/>
+	<field name="engQe" class="java.math.BigDecimal"/>
+	<field name="engDesign" class="java.math.BigDecimal"/>
+	<field name="qaQcOpenRinr" class="java.math.BigDecimal"/>
+	<field name="qaQcCloseRinr" class="java.math.BigDecimal"/>
+	<field name="qaQcInsp" class="java.math.BigDecimal"/>
+	<field name="qaQcVendorQa" class="java.math.BigDecimal"/>
+	<field name="shipRecTime" class="java.math.BigDecimal"/>
+	<field name="purchTime" class="java.math.BigDecimal"/>
+	<field name="accountingTime" class="java.math.BigDecimal"/>
+	<field name="scrapRejectUnitCost" class="java.math.BigDecimal"/>
+	<field name="scrapRejectTotalUnits" class="java.math.BigDecimal"/>
+	<field name="scrapRejectDisp" class="java.lang.String"/>
+	<field name="scrapRejectTotalCost" class="java.math.BigDecimal"/>
+	<field name="otherMaterialCost" class="java.math.BigDecimal"/>
+	<field name="includePopUpInformation" class="java.lang.Boolean"/>
 	<detail>
 		<band height="62" splitType="Stretch">
 			<staticText>
@@ -307,7 +324,7 @@
 			</textField>
 		</band>
 		<band height="235">
-			<printWhenExpression><![CDATA[new Boolean($F{includePopUpInformation}!= null && !$F{traceableItemsAlloc}.trim().isEmpty())]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{includePopUpInformation}]]></printWhenExpression>
 			<staticText>
 				<reportElement mode="Opaque" x="0" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="b4b7f14f-8e30-42e5-846c-62ad692dbab4">
 					<printWhenExpression><![CDATA[new Boolean($F{includePopUpInformation}!= null)]]></printWhenExpression>
@@ -319,13 +336,13 @@
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[ NC Letter]]></text>
+				<text><![CDATA[Line]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="145" y="20" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{ncLetter}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{letter}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{ncLetter}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="232" y="20" width="112" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
@@ -335,26 +352,26 @@
 				<text><![CDATA[ Disposition Code]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="145" y="20" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
+				<reportElement x="350" y="20" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
 					<printWhenExpression><![CDATA[new Boolean($F{dispositionCode}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{dispositionCode}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{scrapRejectDisp}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="57" y="43" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[1) MFG Labor]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="115" y="58" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Shop Time:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="197" y="58" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
 					<printWhenExpression><![CDATA[new Boolean($F{shopTime}!= null)]]></printWhenExpression>
 				</reportElement>
@@ -363,123 +380,123 @@
 			<staticText>
 				<reportElement x="58" y="74" width="102" height="14" uuid="5d9bc3e1-5add-492b-80b2-bfa92d640482"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[2) Engineering]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="116" y="103" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Design:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="197" y="104" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{design}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{engDesign}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{design}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{engDesign}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="117" y="89" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[MFG:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="197" y="89" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{mfg}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{engMfg}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{mfg}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{engMfg}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="116" y="117" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[QE:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="197" y="118" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{qe}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{engQe}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{qe}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{engQe}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="61" y="135" width="56" height="14" uuid="20e734a4-45fe-4faa-8392-bfa7ad52ef20"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[3) QA / QC]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="116" y="152" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Open RINR:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="197" y="153" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{openRinr}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{qaQcOpenRinr}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{openRinr}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{qaQcOpenRinr}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="116" y="168" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Close RINR:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="197" y="169" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{closeRinr}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{qaQcCloseRinr}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{closeRinr}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{qaQcCloseRinr}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="116" y="183" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[INSP:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="197" y="183" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{insp}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{qaQcInsp}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{insp}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{qaQcInsp}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="116" y="198" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Vendor QA:]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="197" y="198" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{vendorQa}!= null)]]></printWhenExpression>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
+				<reportElement x="200" y="200" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
+					<printWhenExpression><![CDATA[new Boolean($F{qaQcVendorQa}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{vendorQa}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{qaQcVendorQa}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="319" y="42" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[4) Ship / Rec]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="401" y="58" width="39" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Time:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="440" y="58" width="100" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
 					<printWhenExpression><![CDATA[new Boolean($F{shipRecTime}!= null)]]></printWhenExpression>
 				</reportElement>
@@ -488,38 +505,38 @@
 			<staticText>
 				<reportElement x="319" y="71" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[5) Purchasing]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="398" y="112" width="44" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Time:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="440" y="84" width="100" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{purchasingTime}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{purchTime}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{purchasingTime}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{purchTime}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="319" y="99" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[6) Accounting]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="401" y="84" width="39" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Time:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.0##;(#,##0.0##-)">
 				<reportElement x="442" y="111" width="98" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
 					<printWhenExpression><![CDATA[new Boolean($F{accountingTime}!= null)]]></printWhenExpression>
 				</reportElement>
@@ -528,68 +545,68 @@
 			<staticText>
 				<reportElement x="319" y="125" width="150" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[7) Scrap / Reject Material $$]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="401" y="140" width="109" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Cost of each Unit:]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="509" y="139" width="70" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{costOfUnit}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{scrapRejectUnitCost}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{costOfUnit}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{scrapRejectUnitCost}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="401" y="154" width="109" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Disposition Quantity:]]></text>
 			</staticText>
-			<textField>
+			<textField pattern="#,##0.###;(#,##0.###-)">
 				<reportElement x="510" y="154" width="67" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{dispositionQty}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{scrapRejectTotalUnits}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{dispositionQty}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{scrapRejectTotalUnits}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="401" y="168" width="109" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Total Cost:]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="510" y="168" width="69" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{totalCost}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{scrapRejectTotalCost}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{totalCost}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{scrapRejectTotalCost}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="319" y="183" width="150" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[8) Other Material $$]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="401" y="199" width="41" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<textElement>
-					<font isBold="true"/>
+					<font isBold="false"/>
 				</textElement>
 				<text><![CDATA[Value:]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="444" y="199" width="69" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf">
-					<printWhenExpression><![CDATA[new Boolean($F{value}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{otherMaterialCost}!= null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{value}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{otherMaterialCost}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

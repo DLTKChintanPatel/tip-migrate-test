@@ -6126,6 +6126,7 @@ public class NonconformanceService {
                     } else {
                         ncCostPopupData.setScrapRejectTotalUnits(BigDecimal.ZERO);
                     }
+                    ncCostPopupData.setScrapRejectDisp(disposition);
                 }
                 if(ncCostPopupData.getScrapRejectUnitCost() != null && ncCostPopupData.getScrapRejectTotalUnits() != null) {
                     BigDecimal totalCost = ncCostPopupData.getScrapRejectUnitCost().multiply(ncCostPopupData.getScrapRejectTotalUnits());
