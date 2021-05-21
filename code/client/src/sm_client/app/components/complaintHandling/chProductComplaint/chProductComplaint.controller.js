@@ -1,4 +1,4 @@
-// LINT_TAG 78C98186EB9D1255E1713B5A570F0DCB91CB5F1E2EE3C4FABD8C2F010CED3C8E
+// LINT_TAG 45F212138B9C1995BAE2533207E76FD39DBDE67CD332525C1F5C723129FDFD1A
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2164,7 +2164,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.chProductComplaint = this.getChProductComplaint( index );
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // this.checkModifyChProductComplaint();    ////TODO - Need to implement
-            this.getAllocatedBasedOnLetterForProduct();
+            this.updateHeaderComplaintDate(this.chProductComplaint);
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChProductComplaintData( () => {
@@ -2173,6 +2173,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                 // this.checkModifyChProductComplaint();    //TODO - Need to implement
                 this.getAllocatedBasedOnLetterForProduct();
+                this.updateHeaderComplaintDate(this.chProductComplaint);
             } );
             //}, () => {
             //} );
@@ -3704,6 +3705,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
         } else {
             this.chProductComplaint.product.priorityRating = null;
+        }
+    }
+
+    updateHeaderComplaintDate(chProductComplaint) {
+        if (chProductComplaint && chProductComplaint.complaint) {
+            this.parentScope.dateComplaint = this.dateToFrmtDate(chProductComplaint.complaint.dateOfIncident);
         }
     }
 }
