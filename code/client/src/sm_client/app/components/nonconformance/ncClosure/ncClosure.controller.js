@@ -600,6 +600,11 @@ class ncClosureController extends NonconformanceController {
         } else {
             let self = this;
             this.updateMemosTextForLetter();
+            if (this.isPhysicalQtyGreaterThanNcQty()) {
+                let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             this.ncClosureService.saveNcClosure( params ).then( data => {
                 let dataaaaa = angular.copy(data);
                 $log.info( 'Received: ', dataaaaa );
@@ -638,6 +643,17 @@ class ncClosureController extends NonconformanceController {
             } );
         }
         return deferred.promise;
+    }
+
+    isPhysicalQtyGreaterThanNcQty() {
+        let physicalQty = 0;
+        for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if (physicalQty > this.ncRecord.ncQtyNc) {
+            return true;
+        }
+        return false;
     }
 
     checkFromState () {
