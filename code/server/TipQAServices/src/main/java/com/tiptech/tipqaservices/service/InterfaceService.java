@@ -2930,6 +2930,9 @@ public class InterfaceService {
                 missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" ,
                         "SUBTIER_TYPE"};
                 break;
+            case SAP:
+                missingColumns = new String[]{"PARENT_V_NUMBER" , "SUBTIER_TYPE"};
+                break;
             default:
                 break;
         }
