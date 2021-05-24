@@ -1,4 +1,4 @@
-// LINT_TAG 3F7482ECEC68D9BF5CC4F1F1B50AD8FDA8903AD27AD0F26EC56A1FD30E020CFE
+// LINT_TAG DE3CE139C9E5969EE55F2D6512E7F6133ECB6E6043D34E7B6C0AE7FEC1712193
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -38,7 +38,6 @@ class TetsInspectionCreateController extends TestInspectController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.initProperties();
         this.initMiscObjects();
-        this.initAttachSettingsObjects();
         this.loadData();
         this.testAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
         if (this.testAccess.accessType === "V") {
@@ -46,6 +45,7 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+        this.initAttachSettingsObjects();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "testInspectCreate tip:logout" );
@@ -124,7 +124,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     initAttachSettingsObjects() {
-        let attachSettings = this.testInspectService.getAttachSettings();
+        let attachSettings = this.testInspectService.getAttachSettings(this.inspectionViewOnly);
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
