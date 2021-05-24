@@ -1,4 +1,4 @@
-// LINT_TAG 595743A1D8E6658E76A4B185FB3F658321D8B3693926D50C3AECB489D3EFD0D5
+// LINT_TAG 16AC6D173ED073DA03185025D8C8EB53C5611CA4EFF743F3C2B61163B3BF8D78
 'use strict';
 
 class documentViewerListService {
@@ -43,7 +43,7 @@ class documentViewerListService {
             },
             {
                 "alignment":    "center",
-                "dataField":    'docRev',
+                "dataField":    'documentRevision',
                 "caption":      lang.DOCUMENT_REVISION,
                 "cellTemplate": function ( container, options ) {
                     if ( options.data.docSuperseded == 'T' ) {

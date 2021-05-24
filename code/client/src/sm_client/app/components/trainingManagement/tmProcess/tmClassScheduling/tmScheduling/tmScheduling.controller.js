@@ -1,4 +1,4 @@
-// LINT_TAG F7B25E580812C96E2A2614F243BE130C757556C7A043A5114E2AB79873B98EC
+// LINT_TAG 10F1B175ABBB1D5AE1F0A2F2E88E743F234A3C09BC6D6AA4C03C16F53AC8F67C
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -60,9 +60,13 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.tmClassSchedulingListGridConfig = this.tmClassSchedulingSetGridConfig( this );
     }
 
+    isReadOnlyScheduledConfirmedAttandenceColumn() {
+        return this.domain.tmPwadmin && this.domain.tmPwadmin.editScaFields == 'F';
+    }
+
     tmClassSchedulingSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.getLocationCodeBinLocationGridColumns( this.vari[0] );
+        gridConfig.columns = this.getLocationCodeBinLocationGridColumns( this.vari[0], this.isReadOnlyScheduledConfirmedAttandenceColumn());
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -236,6 +240,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.component.columnOption("testScore", "allowEditing", true);
                     e.component.columnOption("dateTested", "allowEditing", true);
                     this.allowEditingReasonForAbsence(e);
+                    this.allowEditingScheduledConfirmedAttandenceColumn(e);
                 } else {
                     self.disableDeleteButton = true;
                     e.component.columnOption("personnelId", "allowEditing", false);
@@ -521,7 +526,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         return this.dataService.saveUpdateClassScheduling(params).then(result => result.data);
     }
 
-    getLocationCodeBinLocationGridColumns(lang) {
+    getLocationCodeBinLocationGridColumns(lang, readOnlyScaFields) {
         let columns = [
             {
                 "alignment": 'center',
@@ -551,22 +556,25 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "caption":      lang.DATE_ADDED
             },
             {
-                "alignment": 'center',
-                "dataField": 'scheduled',
-                "dataType":  'string',
-                "caption":   lang.SCHEDULED
+                "allowEditing": !readOnlyScaFields,
+                "alignment":    'center',
+                "dataField":    'scheduled',
+                "dataType":     'string',
+                "caption":      lang.SCHEDULED
             },
             {
-                "alignment": 'center',
-                "dataField": 'confirmed',
-                "dataType":  'string',
-                "caption":   lang.CONFIRM
+                "allowEditing": !readOnlyScaFields,
+                "alignment":    'center',
+                "dataField":    'confirmed',
+                "dataType":     'string',
+                "caption":      lang.CONFIRM
             },
             {
-                "alignment": 'center',
-                "dataField": 'attendance',
-                "dataType":  'string',
-                "caption":   lang.ATTENDANCE
+                "allowEditing": !readOnlyScaFields,
+                "alignment":    'center',
+                "dataField":    'attendance',
+                "dataType":     'string',
+                "caption":      lang.ATTENDANCE
             },
             {
                 "alignment": 'center',
@@ -699,6 +707,17 @@ class TmSchedulingController extends TmClassSchedulingController {
     allowEditingReasonForAbsence (e) {
         if (e.data && e.rowType == 'data' && e.column.dataField == 'reasonForAbsence') {
             e.component.columnOption("reasonForAbsence", "allowEditing", e.data.attendance == 'A');
+        }
+    }
+
+    isScheduledConfirmedOrAttendanceColumn(columnName) {
+        return columnName == 'scheduled' || columnName == 'confirmed' || columnName == 'attendance';
+    }
+
+    allowEditingScheduledConfirmedAttandenceColumn (e) {
+        if (e.data && e.rowType === 'data' && this.isReadOnlyScheduledConfirmedAttandenceColumn()
+            && (this.isScheduledConfirmedOrAttendanceColumn(e.column.dataField))) {
+            e.component.columnOption(e.column.dataField, "allowEditing", false);
         }
     }
 }
