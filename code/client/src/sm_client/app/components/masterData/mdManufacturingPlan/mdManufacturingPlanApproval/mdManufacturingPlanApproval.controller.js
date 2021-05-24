@@ -1,4 +1,4 @@
-// LINT_TAG CC70738384B5106E11ED8F72D3937E8D4683FED167CB99B05ECD8C5FC70FCB6
+// LINT_TAG 1CD71677CC64D1C4EDE546C52E6D02085ADC5670F271A74CF0A8AF3B5CF5FEAA
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -272,6 +272,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gaApprovalsGridContainer, self.gaListConfigGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gaApprovalsGridContainer, self.gaListConfigGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 

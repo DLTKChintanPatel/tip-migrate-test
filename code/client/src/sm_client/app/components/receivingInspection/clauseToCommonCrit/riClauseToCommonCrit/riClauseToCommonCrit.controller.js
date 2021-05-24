@@ -1,4 +1,4 @@
-// LINT_TAG D7CA00DE68C8B61B9704485ED89FB7A00A3009ABA210B67B436C18B1B67418FB
+// LINT_TAG 3C5B36237408B7CCBD02C83F460893A2E159E40630241CD48EC9891F7E5A28C4
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -188,7 +188,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                 },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    if(this.riClauseToCommonCritListGridData) {
+                                    if (this.riClauseToCommonCritListGridData) {
                                         const currentCritCodes = this.riClauseToCommonCritListGridData.map(crit => crit.critCode);
                                         if (currentCritCodes.includes(value)) {
                                             this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;

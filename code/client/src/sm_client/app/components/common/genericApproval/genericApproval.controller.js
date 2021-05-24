@@ -1,8 +1,8 @@
-// LINT_TAG F00741B90E0F2040613F0B8698C2CF7935AF7514A7AE693D04FE34D1EEAC9CF2
+// LINT_TAG 83F6B6FE87957DEB3C9CD607D25413E37056CDD8BA131FB829A591439DEC1A61
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
-import { getGridInstance } from '../../../components/grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../components/grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import ComponentController from '../../../components/components.controller';
 
@@ -18,7 +18,8 @@ class GaApprovalsController extends ComponentController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.gaApprovalsService = gaApprovalsService;
-        this.gaApprovalsGridContainer = 'gaApprovalsGridContainer';
+        this.gaApprovalsGridContainer = this.enums.GENERIC_APPROVALS_GRID_CONTAINER;
+        this.gaApprovalsGridGenericName = this.enums.GENERIC_APPROVALS_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
         this.moduleInfo = this.parentVm.moduleInfo;
@@ -159,6 +160,7 @@ class GaApprovalsController extends ComponentController {
             this.memoText = "";
             this.setupAttachBars(this.commentsAttachSettings);
             this.setupAttachBars(this.updatecommentsAttachSettings);
+            this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
         }
 
         this.dateCompleted = null;
@@ -248,6 +250,10 @@ class GaApprovalsController extends ComponentController {
                 return;
             }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
+        };
+        gridConfig.stateStoring = initGridStateStoring(this, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gridConfigList, this.vari[0]);
         };
         return gridConfig;
     }
