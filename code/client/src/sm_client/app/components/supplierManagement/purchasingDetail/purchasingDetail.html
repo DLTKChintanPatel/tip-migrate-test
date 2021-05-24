@@ -17,7 +17,7 @@
             ng-disabled="!vm.reprocessPoLineAllowed() || !vm.pdService.userCanEdit || vm.pdService.canSave"
             ng-click="vm.reprocessPoLine()">{{vm.vari[0].REPROCESS_LINE_ITEM}}
         </button>
-        <button class="btn" title="{{vm.vari[0].REACTIVATE}}" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-show="!vm.pdService.currentlyActive" ng-click="vm.reactivatePO()"><div class="fixed-length" style="width: 86px;">{{vm.vari[0].REACTIVATE}}</div></button>
+        <button class="btn" title="{{vm.vari[0].REACTIVATE}}" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-disabled = "!vm.pdService.userCanEdit" ng-show="!vm.pdService.currentlyActive" ng-click="vm.reactivatePO()"><div class="fixed-length" style="width: 86px;">{{vm.vari[0].REACTIVATE}}</div></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowPrev()" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowPrev()" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowNext()" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -38,7 +38,7 @@
                     <label for="poNumber" >{{vm.vari[0].PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
+                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.pdService.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
                 </div>
                 <!-- <div class="col-sm-3">
                     <button class="btn btn-primary" ng-attr-title=" {{ vm.vari[0].PREVIEW_CRITERIA }}" ng-disabled="!vm.pdService.anyPurchaseOrders || vm.purchaseData.inspRequired=='F'" ng-click="vm.getInspectionPlan()">{{ vm.vari[0].PREVIEW_CRITERIA }}</button>
@@ -49,13 +49,13 @@
                     <label for="poLine" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
+                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.pdService.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
                 </div>
                 <div class="col-sm-3">
                     <label for="releaseNumber" >{{vm.vari[0].RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
+                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.pdService.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
                 </div>
             </div>
         </div>
