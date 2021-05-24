@@ -544,9 +544,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendor.setSubtierType("P"); //default value
         stgVendor.setVType(vendorObject.get("Ktokk").asText());
         stgVendor.setTransType(getTransType(vendorObject.get("Loevm").asText()));
-        Date hostLastCreatedDate = parseDateFromJSON(vendorObject.get("Erdat").asText());
-        Date hostLastUpdateDate = parseDateFromJSON(vendorObject.get("Updat").asText());
-        stgVendor.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate, hostLastUpdateDate));
+        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("hostLastModifiedDate").asLong()));
         stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
         return stgVendor;
     }
@@ -607,7 +605,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     String url = originalUrl.replace("%po%", vendorOrganizationItem.purchasingOrganization);
                     url = url.replace("%companyCode%", vendorOrganizationItem.companyCode);
                     ArrayNode hostVendors = getHostRecords(restService, url, agentInfo, logId, logs);
-                    for (JsonNode vendor : hostVendors) {
+                    List<JsonNode> hostVendorList = sortJSONByDate(hostVendors, "Updat", "Erdat");
+                    for (JsonNode vendor : hostVendorList) {
                         StgVendor stgVendor = populateVendorFromJSON(vendor, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor record: " + stgVendor.getVNumber(), logs);
