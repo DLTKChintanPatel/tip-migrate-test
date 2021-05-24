@@ -1,4 +1,4 @@
-// LINT_TAG 8A7B60CF3379AA2C091937A2A21447E35608E6A36AA397D29DD302A7289F07A
+// LINT_TAG F8EE8BEFCAEDC1E6102D35730F65B54A8E8DC7F10C778A339D3AEC239F30B19E
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -26,7 +26,7 @@ class TmClassSchedulingController extends ComponentController {
             this.initLanguage( $timeout );
         }
         this.getSetupParams();
-
+        this.loadTmPwAdmin();
         super.activate();
 
         // if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
@@ -52,6 +52,22 @@ class TmClassSchedulingController extends ComponentController {
                 this.springlogout();
             }
         });
+    }
+
+    loadTmPwAdmin() {
+        if (!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getTmPwadmin(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.tmPwadmin = data.data.tmPwadmin;
+                }
+            });
+        }
     }
 
     triggerSave() {
