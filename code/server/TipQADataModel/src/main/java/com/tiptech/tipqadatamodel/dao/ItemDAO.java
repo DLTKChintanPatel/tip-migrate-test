@@ -1,4 +1,4 @@
-// LINT_TAG 84174866D9522E4CACC99377CBDECCAFF13D2BC1993E5E6895CF167D6788ED5C
+// LINT_TAG 29B56BECB56D5871B267171A61ED4689F4EF20FDE6E539356DE6D9657CA3F0C2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3500,7 +3500,8 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
                 " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT, up.R_STATUS, \n " +
-                " up.UL_REV \n " +
+                " up.UL_REV, \n " +
+                " up.SN_BOM_UPPER_PK \n " +
                 " FROM SN_BOM_UPPER up \n " +
                 " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
                 " WHERE 1 = 1 \n " +
@@ -3577,6 +3578,7 @@ public class ItemDAO extends BaseDAO {
                 result.setRStatus((String) temp[17]);
             }
             result.setUlRev(!isNull(temp[18]) ? new BigDecimal(temp[18].toString()) : null);
+            result.setSnBomUpperPk(temp[19] != null ? ((BigDecimal) temp[19]).longValue() : 0L);
             response.add(result);
         }
         return response;

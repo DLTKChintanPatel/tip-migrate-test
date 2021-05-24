@@ -37,3 +37,8 @@ DbUpdater/DBUpdaterApplication/dbupdater/
 DbUpdater/DBUpdaterApplication/sqlLog.text
 SQLViewUtilty/SQLViewUtiltyApplication/TipQAWeb/
 SQLViewUtilty/SQLViewUtiltyApplication/sqlviewutility/
+ConvertRiResult/target/
+ConvertRiResult/.idea/
+ConvertRiResult/.classpath/
+ConvertRiResult/.project/
+ConvertRiResult/.settings/

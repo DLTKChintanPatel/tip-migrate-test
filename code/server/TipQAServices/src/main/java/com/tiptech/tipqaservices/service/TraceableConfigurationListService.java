@@ -1,4 +1,4 @@
-// LINT_TAG 24077574F804D1DE73EE20B3EC2761854A1EC1482CD67FDCD20AF0614F4336D
+// LINT_TAG 40DE47ECB6EAE000F32F81769DB4D788409DB88DFFAF43449C758E650190D1F5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2565,7 +2565,7 @@ public class TraceableConfigurationListService {
                 //copy defaults over
                 BeanUtils.copyProperties(bomUpperLevel, req.getUpper());
                 if(req.isUlMemoTextEdited()) {
-                    bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
+                    bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), 0L));
                 }
 
                 //reset ulRev

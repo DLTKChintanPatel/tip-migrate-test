@@ -151,6 +151,16 @@ public class GlobalProductSetupService {
             }
         }
 
+        if(!lic.isRsk()) {
+            GSetupModule dto = null;
+            dto = modList.stream()
+                    .filter(item -> item.getName() == "RSK")
+                    .findFirst().orElse(null);
+            if(dto != null) {
+                modList.remove(dto);
+            }
+        }
+
         response.setClientModuleList(modList);
         
         return response;
