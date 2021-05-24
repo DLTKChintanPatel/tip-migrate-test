@@ -84,8 +84,8 @@
         <comment>Allow process from status WCA</comment>
       </column>
     </property>
-    <property name="alwUserToOverrideRiskTypeCa" type="string">
-      <column length="1" name="ALW_USER_TO_OVERRIDE_RSK_TYPE_CA" not-null="true" default="F">
+    <property name="alwReassignEmailCc" type="string">
+      <column length="1" name="ALLOW_REASSIGN_EMAIL_CC" not-null="true" default="F">
         <comment>Allow user to override RSK Type CA Required Setting for the Associated Risk Impact Value</comment>
       </column>
     </property>

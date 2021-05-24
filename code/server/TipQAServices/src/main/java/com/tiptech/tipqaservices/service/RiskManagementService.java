@@ -1443,9 +1443,9 @@ public class RiskManagementService extends BaseDAO {
 //    }
 //
     public RskPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
-        RskPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);;
+        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);;
         RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
-        response.setRskPwadmin(apqPwAdmin);
+        response.setRskPwadmin(rskPwAdmin);
         return response;
     }
 

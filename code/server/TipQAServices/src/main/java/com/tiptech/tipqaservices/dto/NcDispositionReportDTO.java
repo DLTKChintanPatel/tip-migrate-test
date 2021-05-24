@@ -41,6 +41,25 @@ public class NcDispositionReportDTO {
     private List<SubassyComponentPartInfoDTO> ncSubAssayList;
     private List<DataSegmentForReportDTO> dataSegmentList;
 
+    //Nc Cost Popup
+    private BigDecimal shopTime;
+    private BigDecimal engMfg;
+    private BigDecimal engQe;
+    private BigDecimal engDesign;
+    private BigDecimal qaQcOpenRinr;
+    private BigDecimal qaQcCloseRinr;
+    private BigDecimal qaQcInsp;
+    private BigDecimal qaQcVendorQa;
+    private BigDecimal shipRecTime;
+    private BigDecimal purchTime;
+    private BigDecimal accountingTime;
+    private BigDecimal scrapRejectUnitCost;
+    private BigDecimal scrapRejectTotalUnits;
+    private String scrapRejectDisp;
+    private BigDecimal scrapRejectTotalCost;
+    private BigDecimal otherMaterialCost;
+    private boolean includePopUpInformation;
+
     public List<SubassyComponentPartInfoDTO> getNcSubAssayList() {
         return ncSubAssayList;
     }
@@ -198,5 +217,141 @@ public class NcDispositionReportDTO {
 
     public void setCauseCodeDesc(String causeCodeDesc) {
         this.causeCodeDesc = causeCodeDesc;
+    }
+
+    public BigDecimal getShopTime() {
+        return shopTime;
+    }
+
+    public void setShopTime(BigDecimal shopTime) {
+        this.shopTime = shopTime;
+    }
+
+    public BigDecimal getEngMfg() {
+        return engMfg;
+    }
+
+    public void setEngMfg(BigDecimal engMfg) {
+        this.engMfg = engMfg;
+    }
+
+    public BigDecimal getEngQe() {
+        return engQe;
+    }
+
+    public void setEngQe(BigDecimal engQe) {
+        this.engQe = engQe;
+    }
+
+    public BigDecimal getEngDesign() {
+        return engDesign;
+    }
+
+    public void setEngDesign(BigDecimal engDesign) {
+        this.engDesign = engDesign;
+    }
+
+    public BigDecimal getQaQcOpenRinr() {
+        return qaQcOpenRinr;
+    }
+
+    public void setQaQcOpenRinr(BigDecimal qaQcOpenRinr) {
+        this.qaQcOpenRinr = qaQcOpenRinr;
+    }
+
+    public BigDecimal getQaQcCloseRinr() {
+        return qaQcCloseRinr;
+    }
+
+    public void setQaQcCloseRinr(BigDecimal qaQcCloseRinr) {
+        this.qaQcCloseRinr = qaQcCloseRinr;
+    }
+
+    public BigDecimal getQaQcInsp() {
+        return qaQcInsp;
+    }
+
+    public void setQaQcInsp(BigDecimal qaQcInsp) {
+        this.qaQcInsp = qaQcInsp;
+    }
+
+    public BigDecimal getQaQcVendorQa() {
+        return qaQcVendorQa;
+    }
+
+    public void setQaQcVendorQa(BigDecimal qaQcVendorQa) {
+        this.qaQcVendorQa = qaQcVendorQa;
+    }
+
+    public BigDecimal getShipRecTime() {
+        return shipRecTime;
+    }
+
+    public void setShipRecTime(BigDecimal shipRecTime) {
+        this.shipRecTime = shipRecTime;
+    }
+
+    public BigDecimal getPurchTime() {
+        return purchTime;
+    }
+
+    public void setPurchTime(BigDecimal purchTime) {
+        this.purchTime = purchTime;
+    }
+
+    public BigDecimal getAccountingTime() {
+        return accountingTime;
+    }
+
+    public void setAccountingTime(BigDecimal accountingTime) {
+        this.accountingTime = accountingTime;
+    }
+
+    public BigDecimal getScrapRejectUnitCost() {
+        return scrapRejectUnitCost;
+    }
+
+    public void setScrapRejectUnitCost(BigDecimal scrapRejectUnitCost) {
+        this.scrapRejectUnitCost = scrapRejectUnitCost;
+    }
+
+    public BigDecimal getScrapRejectTotalUnits() {
+        return scrapRejectTotalUnits;
+    }
+
+    public void setScrapRejectTotalUnits(BigDecimal scrapRejectTotalUnits) {
+        this.scrapRejectTotalUnits = scrapRejectTotalUnits;
+    }
+
+    public String getScrapRejectDisp() {
+        return scrapRejectDisp;
+    }
+
+    public void setScrapRejectDisp(String scrapRejectDisp) {
+        this.scrapRejectDisp = scrapRejectDisp;
+    }
+
+    public BigDecimal getScrapRejectTotalCost() {
+        return scrapRejectTotalCost;
+    }
+
+    public void setScrapRejectTotalCost(BigDecimal scrapRejectTotalCost) {
+        this.scrapRejectTotalCost = scrapRejectTotalCost;
+    }
+
+    public BigDecimal getOtherMaterialCost() {
+        return otherMaterialCost;
+    }
+
+    public void setOtherMaterialCost(BigDecimal otherMaterialCost) {
+        this.otherMaterialCost = otherMaterialCost;
+    }
+
+    public boolean isIncludePopUpInformation() {
+        return includePopUpInformation;
+    }
+
+    public void setIncludePopUpInformation(boolean includePopUpInformation) {
+        this.includePopUpInformation = includePopUpInformation;
     }
 }
