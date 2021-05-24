@@ -43,7 +43,7 @@ public class SFEDashboardDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append(" SELECT DISTINCT  WOS.OPERATOR,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,\n");
+        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,\n");
         sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS AS STANDARD,\n");
         sql.append("DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()) AS 'TIME_SPENT' \n");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
