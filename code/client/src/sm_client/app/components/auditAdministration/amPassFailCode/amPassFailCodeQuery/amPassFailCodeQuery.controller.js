@@ -1,4 +1,4 @@
-// LINT_TAG 802DEF39802E7535EAE3E9439E9F19EE26325A730C8B41999C44C88AB3FE901F
+// LINT_TAG D3193FA1B06E217621A3135D912990504A53754ADB7278BF320A9C4506EEE7C
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -74,6 +74,7 @@ class AmPassFailCodeQueryController extends AmPassFailCodeController {
         this.domain.pfCodeQuery = '';
         this.domain.pfCodeDescQuery = '';
         this.domain.pfCodeStatQuery = '';
+        this.domain.activeQuery = true;
     }
 }
 

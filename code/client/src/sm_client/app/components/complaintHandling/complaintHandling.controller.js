@@ -1,4 +1,4 @@
-// LINT_TAG 1F0847280672A588E6B1C5B81C559B663DFCC8558D66557217669C2072C4F533
+// LINT_TAG 40B86B9E8487405CC34954E6E9826EB35B5FBBE0741D37E5F8B6253508977FB1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -811,7 +811,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     allowSubscription() {
-        return this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return  this.domain.userHasEditAccess && this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     allowNcCreate() {
