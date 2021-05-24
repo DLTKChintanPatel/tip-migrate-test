@@ -1,4 +1,4 @@
-// LINT_TAG 7766E92025B9FF6AA65F77308109F79E72E99F1F475E2205D948169386B365EC
+// LINT_TAG 40B86B9E8487405CC34954E6E9826EB35B5FBBE0741D37E5F8B6253508977FB1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -136,6 +136,8 @@ class ComplaintHandlingController extends ComponentController {
             thisScope.chsn = rowData.chsn;
             thisScope.chSubscriptionChsn = rowData.chsn;
             thisScope.keyDataChsn = rowData.chsn;
+            thisScope.chDateCreat = this.dateToFrmtDate(rowData.chDateCreat);
+            thisScope.dateComplaint = this.dateToFrmtDate(lodash.get(this.domain.getChData(), "chProductComplaint[0].complaint.dateOfIncident", null));
         }
     }
 
@@ -809,7 +811,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     allowSubscription() {
-        return this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return  this.domain.userHasEditAccess && this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     allowNcCreate() {

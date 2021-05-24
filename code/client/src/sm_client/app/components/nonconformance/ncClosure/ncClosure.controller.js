@@ -1,4 +1,4 @@
-// LINT_TAG BC838C7A1F117C0A03650730D6073A7B4B6419C21EA10A53021C949AA70F2471
+// LINT_TAG 20C88600DDF9398113A0282DAC27959C8DCE42AAB8F1F2EF5A6C147A18886034
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -509,6 +509,14 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             this.scope.currentNumber = i;
             this.ncLineItem = this.getNCLine(i);
+            if ( this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+                this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
+                angular.element( '#warningMessNcClose' ).modal( 'show' );
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
+                return false;
+            }
             if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.ncData.nclinesCls[i].closeMtsn ) ) {
                 if ( this.ncType.mustEnterClosureComment == "P" ) {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -619,6 +627,10 @@ class ncClosureController extends NonconformanceController {
                         self.updateWithNcRecord(self.ncData.ncRecord);
                         if (!self.processClick) {
                             self.checkFromState();
+                            let isAutoDisplayPopup67 = self.ncType ? (self.ncType.frcDsplyClsPop == 'T' && self.ncRecord.ncStatus == 'WCL' && self.ncType.typeClsPopup == 67) : false;
+                            if (isAutoDisplayPopup67 && self.ncLineItem.popupComplete == 'F') {
+                                self.openPopup67();
+                            }
                         }
                         self.updateViews(self).then(() => {
                             deferred.resolve([]);
