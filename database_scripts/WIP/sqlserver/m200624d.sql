@@ -1,0 +1,48 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: Enosis
+       date: 09/23/2020
+   versions: 10.0.0.15
+      issue: TWJ-1016
+       desc: Migrate SR_P_CODES records to SR_P_CODES_HIST
+*/
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+DECLARE @ex int
+select @filename = 'm200923b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename
+  RETURN
+End
+Else
+Begin
+  PRINT 'execute ' + @filename
+  -- ----------------------------------------------------------------------
+  --			Put all SQL statements here
+  -- ----------------------------------------------------------------------
+
+  set @ex = dbo.tableExists('SR_P_CODES_HIST');
+  if @ex > 0
+	begin
+    INSERT INTO dbo.SR_P_CODES_HIST
+      (PROCESS_CODE, SUPPLIER_NUMBER, ADD_DATE, STATUS, LOGIN_ID, R_STATUS, BUSINESS_UNIT, SITE_CODE, PROCESS_MTSN, ATTACHMENT_GRP, ORIG_BUSINESS_UNIT, SR_P_CODES_PK, SUPPLIER_REVISION)
+    SELECT PROCESS_CODE, SUPPLIER_NUMBER, ADD_DATE, STATUS, LOGIN_ID, R_STATUS, spc.BUSINESS_UNIT, SITE_CODE, PROCESS_MTSN, ATTACHMENT_GRP, ORIG_BUSINESS_UNIT, SR_P_CODES_PK, COALESCE(LATEST_HIST.SUPPLIER_REVISION, 1) SUPPLIER_REVISION
+    FROM SR_P_CODES spc
+      LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) as SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT
+      FROM G_VENDOR_HIST
+      GROUP BY V_NUMBER , BUSINESS_UNIT) as LATEST_HIST
+      ON spc.SUPPLIER_NUMBER = LATEST_HIST.V_NUMBER AND spc.BUSINESS_UNIT = LATEST_HIST.BUSINESS_UNIT
+    WHERE spc.SR_P_CODES_PK NOT IN (SELECT DISTINCT SR_P_CODES_HIST.SR_P_CODES_PK FROM SR_P_CODES_HIST);
+  end;
+
+  -- ----------------------------------------------------------------------
+  -- This EXECUTE MUST be here to prevent this batch from running again
+  -- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
