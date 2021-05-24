@@ -839,8 +839,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     for(JsonNode projectObject : hostProjectList) {
                         StgProject stgProject = populateProjectFromJSON(projectObject, agentInfo);
                         if (isNullorEmpty(stgProject.getTransType())) {
+                            String msgfn = projectObject.get("Msgfn").asText();
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                    "Invalid Msgfn: Project record: " + stgProject.getProject() + "; Plant Code : " + plantCode, logs);
+                                    "Invalid Msgfn: Project record: " + stgProject.getProject() + "; Plant Code : "
+                                            + plantCode + "; Msgfn: " + msgfn, logs);
                             continue;
                         }
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
