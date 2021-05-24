@@ -24,6 +24,8 @@
         <mapping resource="com/tiptech/convertriresult/domain/RiRecordAudit.hbm.xml"/>
         <mapping resource="com/tiptech/convertriresult/domain/RiResult.hbm.xml"/>
         <mapping resource="com/tiptech/convertriresult/domain/RiResultAudit.hbm.xml"/>
+        <mapping resource="com/tiptech/convertriresult/domain/RiSrcResult.hbm.xml"/>
+        <mapping resource="com/tiptech/convertriresult/domain/RiSrcResultAudit.hbm.xml"/>
         <mapping resource="com/tiptech/convertriresult/domain/ZNextId.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

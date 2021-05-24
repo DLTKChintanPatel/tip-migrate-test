@@ -35,7 +35,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    set @menu_id = 2000;
+    set @menu_id = 1098;
     set @menu_seq = 1;
 
     set @process_menu_id = @menu_id;
