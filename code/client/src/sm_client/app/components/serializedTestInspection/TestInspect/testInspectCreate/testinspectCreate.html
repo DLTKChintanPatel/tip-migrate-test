@@ -94,7 +94,7 @@
                             <div class="has-feedback">
                                 <label style="display: block">{{vm.vari[0].OPERATION_CODE}}</label>
                                 <input type="text" id="operationCode" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" ng-blur="vm.operationCodeBlurred()" name="none" autocomplete="off">
-                                <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                <span ng-click="!vm.inspectionViewOnly && vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -142,7 +142,7 @@
                                 <datalist id="partNumberMRUList" ng-disabled="vm.inspectionViewOnly">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
-                                <span ng-click="vm.openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                <span ng-click="!vm.inspectionViewOnly && vm.openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                      <i class="fa fa-ellipsis-v"></i>
                                 </span>
