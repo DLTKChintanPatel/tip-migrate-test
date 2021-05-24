@@ -1,4 +1,4 @@
-// LINT_TAG 1C512ADABEE7C8271D3AE934A2C04E6EEC1D13057D97582CBCB1CC9FF915C1F1
+// LINT_TAG DD45107A882DCBE500389DA6BA0B8F90FC9468E3E35ADEA714BA14C81AF9200D
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -15,8 +15,6 @@ public class FmeType extends DomainBase {
     private String type;
     private long typeRev;
     private String typeDesc;
-//    private String approveAssignmnt;
-//    private String waitClsAssignmnt;
     private String alwVdFromNew;
     private String alwVdFromWp;
     private String alwVdFromWa;
