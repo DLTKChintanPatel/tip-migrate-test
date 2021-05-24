@@ -2788,6 +2788,9 @@ public class InterfaceService {
             case ORACLE:
                 //all fields are populated
                 break;
+            case SAP:
+                missingColumns = new String[] {"TASK_ID", "TASK_NUMBER", "TASK_NAME", "USE_PROJ_MRB_APPR", "PRIORITY_RATING"};
+                break;
             default:
                 break;
         }
