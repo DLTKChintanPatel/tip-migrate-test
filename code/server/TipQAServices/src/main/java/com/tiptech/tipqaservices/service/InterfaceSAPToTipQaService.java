@@ -795,17 +795,17 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgProject.setHostLastImportDate(dateUtils.getCurrentDBDate());
         stgProject.setHostProjectId(projectObject.get("Pspnr").asLong());
         String msgfn = projectObject.get("Msgfn").asText();
-        stgProject.setTransType(convertToTransType(msgfn));
+        stgProject.setTransType(convertMsgfnToTransType(msgfn));
         return stgProject;
     }
 
-    public String convertToTransType(String msgfn) {
+    public String convertMsgfnToTransType(String msgfn) {
         String transType = null;
-        if (msgfn.equals(EnumTypes.SAP_MSGFN.ORIGINAL)) {
+        if (msgfn.equals(EnumTypes.SAP_MSGFN.ORIGINAL.getValue())) {
             transType = "A";
-        } else if (msgfn.equals(EnumTypes.SAP_MSGFN.CHANGE) || msgfn.equals(EnumTypes.SAP_MSGFN.REPLACE)) {
+        } else if (msgfn.equals(EnumTypes.SAP_MSGFN.CHANGE.getValue()) || msgfn.equals(EnumTypes.SAP_MSGFN.REPLACE.getValue())) {
             transType = "U";
-        } else if (msgfn.equals(EnumTypes.SAP_MSGFN.DELETE)) {
+        } else if (msgfn.equals(EnumTypes.SAP_MSGFN.DELETE.getValue())) {
             transType = "D";
         }
         return transType;
