@@ -23,7 +23,12 @@
                 gridcontainer="vm.routeListGridContainer" 
                 gridconfig="vm.routeListGridConfig" 
                 results="vm.routeListGridData"
-                lang= "vm.vari[0]"
+                stategenericname="vm.routeListGridGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.routeListGridContainer]"
+                securitygroups="vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                lang="vm.vari[0]"
                 pagescope= "vm">
             </tipgrid>     
         </div>
@@ -33,6 +38,11 @@
             gridcontainer="vm.woListGridContainer" 
             gridconfig="vm.woListGridConfig" 
             results="vm.woListGridData" 
+            stategenericname="vm.woListGridGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.woListGridContainer]"
+            securitygroups="vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
             lang="vm.vari[0]" 
             pagescope="vm">
         </tipgrid>
