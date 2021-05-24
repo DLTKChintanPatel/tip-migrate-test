@@ -2186,7 +2186,7 @@ public class ReceivingInspectionService {
 
             String fkey = validateByPartTrace(
                     req.getSerialList(),
-                    getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
+                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster));
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
