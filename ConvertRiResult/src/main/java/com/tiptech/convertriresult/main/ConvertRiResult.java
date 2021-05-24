@@ -1,4 +1,4 @@
-// LINT_TAG EC8C0FB75EF7C069FF81B984BF35BC6A0EA645F55C07DB0BA36FFB8629C839B
+// LINT_TAG 531DF2AE8A858835A43D6433DACFDC9265C3A54D41EC961AA288B6B65C2403A9
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.domain.GCritAttach;
@@ -202,10 +202,19 @@ public class ConvertRiResult {
             query.setParameter("businessUnit", businessUnit);
             query.addEntity(ZNextId.class);
             List<ZNextId> items = (List<ZNextId>)query.list();
-            for(ZNextId zNextId : items) {
-                nextId = zNextId.getNextId();
-                zNextId.setNextId(nextId + 1);
+            if (!items.isEmpty()) {
+                ZNextId zNextId = items.get(0);
+                nextId = zNextId.getNextId() + 1;
+                zNextId.setNextId(nextId);
                 mySession.update(zNextId);
+            } else {
+                ZNextId zNextId = new ZNextId();
+                zNextId.setNextId(1);
+                zNextId.setTableName(tableName);
+                zNextId.setFieldName(fieldName);
+                zNextId.setBusinessUnit(businessUnit);
+                session.save(zNextId);
+                nextId = 1;
             }
             tx.commit();
         } catch(Throwable t) {
