@@ -1,4 +1,4 @@
-// LINT_TAG 213A5EE81698CD5EAEF7A58013ECF9698DA0F7476AE0A6B60AEDB67E3D2146C5
+// LINT_TAG E8FCFB1DEB711BFCE0752F0898998C2E7723DBACE1C4C931A2D8D94701DED975
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -23,6 +23,10 @@ class OperationCodeListController extends OperationCodeController {
         this.warningMessage = "";
         this.domain.createNewDisable = false;
         let self1 = this;
+        this.filter = null;
+        this.sortOptions = null;
+        this.domain.firstLoad = true;
+
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
@@ -56,6 +60,9 @@ class OperationCodeListController extends OperationCodeController {
             "store":    this.domain.operationCodeGridData,
             "paginate": false
         });
+        if (!this.domain.gridSettings) {
+            this.domain.gridSettings = {};
+        }
     }
 
     loadData() {
@@ -119,78 +126,103 @@ class OperationCodeListController extends OperationCodeController {
         };
 
         gridConfig['paging'] = {
-            'pageSize': 10
+            "pageSize": 10
         };
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.operationCodeListGridContainer);
 
-            if (this.domain.operationCodeGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                let lastSelectedRow = self.domain.currentSelectedOperationRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    self.operationCodeRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.operationCodeRowData) {
-                        this.domain.currentSelectedOperationRecord = self.operationCodeRowData;
-                        this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
-                        this.domain.currentRecordIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
+            if (self.domain.operationCodeGridData && self.domain.operationCodeGridData.length > 0) {
+                if (self.domain.firstLoad) {
+                    if (!self.objectIsEmpty(self.domain.gridSettings)) {
+                        e.component.state(self.domain.gridSettings);
                     }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.domain.firstLoad = false;
+                    self.domain.currentOperationCodeGridResults = self.mapSource.store()._array;
+
+                    let keys = e.component.getSelectedRowKeys();
+
+                    if ( keys.length == 0 && self.objectIsEmpty(self.domain.currentSelectedOperationRecord)) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedOperationRecord = angular.copy(self.domain.currentOperationCodeGridResults[0]);
+                        self.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+                    } else  {
+                        self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
+                            self.domain.currentSelectedOperationRecord
+                                && row.operationCode == self.domain.currentSelectedOperationRecord.operationCode
+                                && row.planNumber == self.domain.currentSelectedOperationRecord.planNumber
+                                && row.planRevision == self.domain.currentSelectedOperationRecord.planRevision);
+                    }
+
+                    self.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                self.domain.currentOperationCodeGridResults = self.mapSource.store()._array;
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.currentOperationCodeGridResults = self.mapSource.store()._array.slice();
 
-                let self_ = this;
-                if (filter || sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
                             $log.info('My filtered datasource', items);
-                            self_.domain.currentOperationCodeGridResults = items;
-                            if (!self_.domain.firstLoad) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord(( self.domain.currentOperationCodeGridResults[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                            } else {
-                                self_.domain.firstLoad = false;
-                            }
+                            self.domain.currentOperationCodeGridResults = items;
+                            self.setRecordAfterSortOrFilterChanged();
                         });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             }
+
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-            this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
-            // if (this.domain.currentSelectedOperationRecord.planNumber != null) {
-            this.domain.deleteDisable = true;
-            // } else {
-            //     this.domain.deleteDisable = false;
-            // }
+            self.domain.deleteDisable = true;
+            if (e.selectedRowsData.length > 0) {
+                self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
+                self.domain.currentSelectedOperationRecord = angular.copy(e.selectedRowsData[0]);
+                self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
+                    self.domain.currentSelectedOperationRecord
+                        && row.operationCode == self.domain.currentSelectedOperationRecord.operationCode
+                        && row.planNumber == self.domain.currentSelectedOperationRecord.planNumber
+                        && row.planRevision == self.domain.currentSelectedOperationRecord.planRevision);
+                self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
+            } else {
+                self.clearGridSelection();
+            }
+            superOnRowScroll(e);
         };
+
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+                    if (self.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                        self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
                     } else {
-                        this.$state.go("app.operationcode.operationcodedetails");
+                        self.$state.go("app.operationcode.operationcodedetails");
                     }
                 } else {
-                    this.domain.currentSelectedOperationRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
-                    this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
+                    self.domain.currentSelectedOperationRecord = angular.copy(e.data);
+                    self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
+                        self.domain.currentSelectedOperationRecord
+                            && row.operationCode == self.domain.currentSelectedOperationRecord.operationCode
+                            && row.planNumber == self.domain.currentSelectedOperationRecord.planNumber
+                            && row.planRevision == self.domain.currentSelectedOperationRecord.planRevision);
+                    self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
+                    this.changeSelectedRow();
                 }
             }
         };
@@ -204,7 +236,9 @@ class OperationCodeListController extends OperationCodeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.operationCodeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedOperationRecord, false);
-        scrollToSelectedListRowByPageIndex(dataGrid, this.domain.currentRecordIndex);
+        this.timeout(()=> {
+            scrollToSelectedListRowByPageIndex(dataGrid, this.domain.currentRecordIndex);
+        }, 300);
     }
 
     filterChange(self) {
@@ -232,6 +266,35 @@ class OperationCodeListController extends OperationCodeController {
         } else if (dataGrid && comboFilter.length == 0) {
             dataGrid.clearFilter();
         }
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedOperationRecord = null;
+        let dataGrid = getGridInstance(this.operationCodeListGridContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.findIndex(row =>
+            this.domain.currentSelectedOperationRecord
+                && row.operationCode == this.domain.currentSelectedOperationRecord.operationCode
+                && row.planNumber == this.domain.currentSelectedOperationRecord.planNumber
+                && row.planRevision == this.domain.currentSelectedOperationRecord.planRevision);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.currentOperationCodeGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedOperationRecord = angular.copy(this.domain.currentOperationCodeGridResults[0]);
+                this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+            } else {
+                this.clearGridSelection();
+            }
+        }
+
+        this.changeSelectedRow();
     }
 }
 
