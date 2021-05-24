@@ -1,4 +1,4 @@
-// LINT_TAG 492E481D7A96B85275AF3B2925F2ADD21EF06630DCB7725FE3B08971187C98C5
+// LINT_TAG 68C86DA758BB6A7A23AE09F25690EB7A1160D1DEA140728CE7994A5761DB8A29
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -56,9 +56,12 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             let keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.currentAmPfRecord == null) {
+            let index = keys.length > 0 ? this.domain.amPfListGridData.findIndex(row => row.amPfCodesPk == keys[0].amPfCodesPk) : -1;
+            if (index == -1 && self.domain.currentAmPfRecord == null) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.setCurrentAmPf(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
+            } else if (self.domain.currentAmPfRecord) {
+                e.component.selectRows(this.domain.currentAmPfRecord, false);
             }
             self.mapSource.filter(filter ? filter : null);
             self.mapSource.sort(sortOptions ? sortOptions : null);
