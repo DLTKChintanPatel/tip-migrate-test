@@ -1,4 +1,4 @@
-// LINT_TAG 82FC187EBADB3D6526AB5BCFE9C7FF7F7D62E4EBBE9D24091A2E495D2B42DFEC
+// LINT_TAG FDB4994AFF2A6A06F5D70CABDD4992606E45067A0DA45CDFC62D088B5558A51F
 'use strict';
 
 class Enums {
@@ -1237,6 +1237,8 @@ class Enums {
         this.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME = "mdManufacturingPlanGridListGenericName";
         this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_CONTAINER = "mdManufacturingPlanAuditTrailContainer";
         this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME = "mdManufacturingPlanFormView";
+        this.MD_SUMMARY_CHANGE_GRID_CONTAINER = "mdSummaryChangeGridContainer";
+        this.MD_SUMMARY_CHANGE_GRID_GENERIC_NAME = "mdSummaryChangeGridGenericName";
 
         //Associated Sub-Tier Suppliers
         this.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer';
@@ -1577,8 +1579,6 @@ class Enums {
         // this.enums.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
         // this.enums.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
 
-
-
         //Standard Closure
         this.STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer";
         this.STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList";
@@ -1589,6 +1589,16 @@ class Enums {
 
         // RI Trace Select Grid
         this.RI_TRACE_SELECT_GRID_CONTAINER = "riTraceSelectGridContainer";
+
+        // SFE Work Instruction
+        this.SFE_WORK_INST_ROUTE_GRID_CONTAINER = "sfeWorkInstRouteGridContainer";
+        this.SFE_WORK_INST_ROUTE_GRID_GENERIC_NAME = "sfeWorkInstRouteGridGenericName";
+        this.SFE_WORK_INST_WO_GRID_CONTAINER = "sfeWorkInstWoGridContainer";
+        this.SFE_WORK_INST_WO_GRID_GENERIC_NAME = "sfeWorkInstWoGridGenericName";
+
+        // Generic Approvals
+        this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
+        this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
     }
 }
 

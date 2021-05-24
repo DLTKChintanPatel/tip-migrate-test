@@ -19,6 +19,8 @@ import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
+import { openPartGroupFindForm } from '../common/partGroupFindForm/partGroupFindForm.controller';
+import { openCommodityFindForm } from '../common/commodityFindForm/commodityFindForm.controller';
 import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
@@ -3478,10 +3480,34 @@ class IpInspectController extends ComponentController {
         angular.element('#warehouseQuery').modal('show');
     }
 
+    openPartGroupFind() {
+        openPartGroupFindForm(this);
+        angular.element('#partGroupQuery').modal('show');
+    }
+
+    openCommodityFind() {
+        openCommodityFindForm(this);
+        angular.element('#commodityQuery').modal('show');
+    }
+
     warehouseFindFormGridClickOK(rowData) {
         angular.element('#warehouseQuery').modal('hide');
         if (rowData) {
             this.newRec.warehouse = rowData.warehouse;
+        }
+    }
+
+    partGroupFindFormGridClickOK(rowData) {
+        angular.element('#partGroupQuery').modal('hide');
+        if (rowData) {
+            this.newRec.partGroup = rowData[0].partGroup;
+        }
+    }
+
+    commodityFindFormGridClickOK(rowData) {
+        angular.element('#commodityQuery').modal('hide');
+        if (rowData) {
+            this.newRec.commRefNum = rowData[0].commRefNum;
         }
     }
 
