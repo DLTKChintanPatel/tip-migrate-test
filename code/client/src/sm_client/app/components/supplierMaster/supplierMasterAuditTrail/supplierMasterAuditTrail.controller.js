@@ -1,4 +1,4 @@
-// LINT_TAG 2C52FA7B4231E09AB778ECC9B696FF984DBBD2B1A885C71C9A36D4F62D252A8A
+// LINT_TAG C90AC1F170E07D45B6BC1EE17338E8090116DB250FCDC238A5B62163E8E4AB68
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -180,7 +180,7 @@ class SupplierMasterAuditTrailController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.identity != this.currentSelectedLowerRow.identity) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.mainRecordIdentity != this.currentSelectedLowerRow.mainRecordIdentity) {
                 this.currentSelectedLowerRow = e.data;
                 this.loadMemoAndAttachmentForLowerRecord();
             }
@@ -262,7 +262,7 @@ class SupplierMasterAuditTrailController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
-                    this.upperListGridData = data.supplierRevisionList;
+                    this.upperListGridData = data.historyRecordList;
                     this.currentSelectedUpperRow = this.upperListGridData[0];
                     return true;
                 }
@@ -270,18 +270,31 @@ class SupplierMasterAuditTrailController {
     }
 
     loadDataForLowerGrid(tabName) {
-        let dataPromise = Promise.resolve([]);
+        let basicParams = {
+            "supplierNumber":   this.supplierNumber,
+            "siteCode":         this.siteCode,
+            "supplierRevision": this.currentSelectedUpperRow.supplierRevision,
+            "businessUnit":     this.businessUnit
+        };
+        let dataPromise = Promise.resolve({ "historyRecordList": [] });
         switch (tabName) {
             case TAB_NAME.GENERAL:
                 dataPromise = this.getGeneralTabData();
                 break;
+            case TAB_NAME.PROCESS_CAPABILITIES:
+                dataPromise = this.dataService.getSupplierProcessCapabilitiesForHist(basicParams).then(result => result.data);
+                break;
             default:
                 break;
         }
-        return dataPromise.then(lowerList => {
-            this.lowerListGridData = lowerList;
-            this.currentSelectedLowerRow = lowerList[0];
-            this.loadMemoAndAttachmentForLowerRecord();
+        return dataPromise.then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.lowerListGridData = data.historyRecordList;
+                this.currentSelectedLowerRow = lowerList[0];
+                this.loadMemoAndAttachmentForLowerRecord();
+            }
         });
     }
 
@@ -352,7 +365,7 @@ class SupplierMasterAuditTrailController {
     }
 
     getGeneralTabData() {
-        return Promise.resolve(this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision));
+        return Promise.resolve({ "historyRecordList": this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision) });
     }
 
     getGeneralTabColumns() {
@@ -886,7 +899,6 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'addDate',
-            "dataType":  'date',
             "caption":   lang.DATE_REVISED
         },
         {
@@ -1263,12 +1275,12 @@ class SupplierMasterAuditTrailController {
         },
         {
             "alignment": 'center',
-            "dataField": 'dateRevised',
+            "dataField": 'dateModified',
             "caption":   lang.DATE_REVISED
         },
         {
             "alignment": 'center',
-            "dataField": 'revisedBy',
+            "dataField": 'whoModified',
             "caption":   lang.REVISED_BY
         },
         ];
