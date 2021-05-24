@@ -1,4 +1,4 @@
-// LINT_TAG 841E259977DFC8DA399EC44F285534D2525378F2284AEEDF64A3ED3BD7B0BACF
+// LINT_TAG EC8C0FB75EF7C069FF81B984BF35BC6A0EA645F55C07DB0BA36FFB8629C839B
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.domain.GCritAttach;
@@ -55,30 +55,29 @@ public class ConvertRiResult {
                 if("S".equals(riRecord.getInspOrigin())) {
                     List<RiSrcResult> riSrcResults = getRiSrcResults(riRecord);
                     for(RiSrcResult riSrcResult : riSrcResults) {
-                        convertSingleRiSrcResult(riSrcResult);
+                        convertSingleRiSrcResult(riRecord, riSrcResult);
                     }
                 } else {
                     List<RiResult> riResults = getRiResults(riRecord);
                     for(RiResult riResult : riResults) {
-                        convertSingleRiResult(riResult);
+                        convertSingleRiResult(riRecord, riResult);
                     }
                 }
             }
-            session.flush();
             session.getTransaction().commit();
+            session.close();
             sessionFactory.close();
         } else {
             System.err.println("Usage: java -jar <jar file> {MSSQL | Oracle} db-url db-username db-password start-date end-date (dates are yyyy-MM-dd)");
         }
     }
 
-    public void convertSingleRiResult(RiResult riResult) {
+    public void convertSingleRiResult(RiRecord riRecord, RiResult riResult) {
         List<RiResultAudit> riResultAudits = getRiResultAudits(riResult);
-        System.out.println("Result Audits count: " + riResultAudits.size());
         if(!riResultAudits.isEmpty()) {
             RiResultAudit first = riResultAudits.get(0);
             if (first.getResultAttachmentGrp() != 0) {
-                System.out.println("Converting RISN: " + riResult.getRisn() + ", Business Unit: " + riResult.getBusinessUnit());
+                System.out.println("Converting Receiver Number: " + riRecord.getReceiverNum() + " RISN: " + riResult.getRisn() + " Crit Code: " + riResult.getCritCode() + " Business Unit: " + riResult.getBusinessUnit());
                 List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
                 RiResultAudit last = riResultAudits.get(riResultAudits.size() - 1);
                 long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
@@ -124,17 +123,18 @@ public class ConvertRiResult {
                 RiResultAudit newRiResultAudit = new RiResultAudit();
                 copyProperties(riResult, newRiResultAudit);
                 session.save(newRiResultAudit);
+            } else {
+                System.out.println("Skipping Receiver Number: " + riRecord.getReceiverNum() + " RISN: " + riResult.getRisn() + " Crit Code: " + riResult.getCritCode() + " Business Unit: " + riResult.getBusinessUnit());
             }
         }
     }
 
-    public void convertSingleRiSrcResult(RiSrcResult riSrcResult) {
+    public void convertSingleRiSrcResult(RiRecord riRecord, RiSrcResult riSrcResult) {
         List<RiSrcResultAudit> riSrcResultAudits = getRiSrcResultAudits(riSrcResult);
-        System.out.println("Src Result Audits count: " + riSrcResultAudits.size());
         if(!riSrcResultAudits.isEmpty()) {
             RiSrcResultAudit first = riSrcResultAudits.get(0);
             if (first.getResultAttachmentGrp() != 0) {
-                System.out.println("Converting Source RISN: " + riSrcResult.getSrcsn() + ", Business Unit: " + riSrcResult.getBusinessUnit());
+                System.out.println("Converting Source Receiver Number: " + riRecord.getReceiverNum() + " Source RISN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
                 List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
                 RiSrcResultAudit last = riSrcResultAudits.get(riSrcResultAudits.size() - 1);
                 long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
@@ -180,6 +180,8 @@ public class ConvertRiResult {
                 RiSrcResultAudit newRiSrcResultAudit = new RiSrcResultAudit();
                 copyProperties(riSrcResult, newRiSrcResultAudit);
                 session.save(newRiSrcResultAudit);
+            } else {
+                System.out.println("Skipping Source Receiver Number: " + riRecord.getReceiverNum() + " Source RISN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
             }
         }
     }
