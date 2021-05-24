@@ -1203,10 +1203,10 @@ public class NotificationTemplateService {
                         cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
                 sendEmailAndInsertLogEmail(emailMsg, today,
-                        getEmailErrorTextHeader(templateDescription, "Document Management", dmRecord.getDmTypeCode(),
-                                dmRecord.getWhoResp()),
-                        getEmailSuccessfulMessage(templateDescription, "Document Management", dmRecord.getDmTypeCode(),
-                                dmRecord.getWhoResp()), emailOptions);
+                        getEmailErrorTextHeader(templateDescription, "Document Management",
+                                String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                        getEmailSuccessfulMessage(templateDescription, "Document Management",
+                                String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()), emailOptions);
 
                 result = allFit && allFitCc;
             }
