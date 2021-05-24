@@ -1,4 +1,4 @@
-// LINT_TAG A1B6B8368261B8A1DFE68168749C3118ED067A5013339D3BB5B28019C8423899
+// LINT_TAG F9E65966A0813840262D0987DB16C65FDB7036F8D7DA2BB2076C28FB691D9D31
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -395,10 +395,6 @@ class dmReleaseController extends dmProcessController {
             // this.$state.go('app.nonconformance.ncclosure');
             super.navigateToPage('ncclosure');
         }
-    }
-
-    objectIsEmpty(obj) {
-        return Object.keys(obj).length <= 0;
     }
 
     getDmReleaseGridConfig() {
