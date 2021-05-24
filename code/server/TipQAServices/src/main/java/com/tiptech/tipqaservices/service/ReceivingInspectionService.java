@@ -1930,11 +1930,19 @@ public class ReceivingInspectionService {
         return sb.toString();
     }
 
-    private String validateByPartTrace(List<RiTransact> tList, GItemMaster part) {
+    private String validateByPartTrace(List<RiTransact> tList, GItemMaster part, BigDecimal receiverQty) {
         StringBuilder fkey = new StringBuilder(256);
         boolean found = true;
         tList = !isNull(tList) ? tList : new ArrayList<>();
         if(part != null) {
+            BigDecimal recordedQty = BigDecimal.ZERO;
+            if(!tList.isEmpty()) {
+                for(RiTransact rt : tList) {
+                    if(rt.getQtySn() != null) {
+                        recordedQty = recordedQty.add(rt.getQtySn());
+                    }
+                }
+            }
             if("T".equals(part.getTraceBySerialNumber())) {
                 found = true;
                 for(RiTransact rt : tList) {
@@ -1944,6 +1952,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -1960,6 +1970,8 @@ public class ReceivingInspectionService {
                 }
                 if(tList == null || tList.isEmpty()) {
                     found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
@@ -1974,6 +1986,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -1990,6 +2004,8 @@ public class ReceivingInspectionService {
                 }
                 if(tList == null || tList.isEmpty()) {
                     found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
@@ -2004,6 +2020,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -2020,6 +2038,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -2186,7 +2206,7 @@ public class ReceivingInspectionService {
 
             String fkey = validateByPartTrace(
                     req.getSerialList(),
-                    getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
+                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster), riRecord.getLotQty());
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -4733,7 +4753,7 @@ public class ReceivingInspectionService {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part));
+            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part), riRecord.getLotQty());
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -6436,7 +6456,7 @@ public class ReceivingInspectionService {
 
                 GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-                String fkey = validateByPartTrace(req.getTransactList(), part);
+                String fkey = validateByPartTrace(req.getTransactList(), part, riRecord.getLotQty());
                 //If autocompleting because of certified supplier/part or matching completed source inspection than User must have accepted all warnings earlier. hence we don't need to warn again. For skip lot completion default behaviour will continue
                 if(fkey.length() > 0 && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                     ResultAndMessage resultPair = new ResultAndMessage();

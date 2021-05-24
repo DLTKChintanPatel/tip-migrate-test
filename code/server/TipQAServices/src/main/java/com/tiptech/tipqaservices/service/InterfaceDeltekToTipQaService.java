@@ -1,4 +1,4 @@
-// LINT_TAG E9DD8F9C920B810BED56800288EFEA08929E6BB799D1A505DCC426167A884EFD
+// LINT_TAG EC0921B1614AC8C5A158B0DE89356F625CF7F126187656AEBD8E29F81D249624
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1487,8 +1487,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             if (savedStgRouteHeader != null) {
                                 routeHeaderId = savedStgRouteHeader.getWorkOrderRouteHeaderId();
                             }
+                            processWorkOrderOperationSteps(sessionFactoryDeltek, agentInfo, logId, logs, operationStepViewName,routeHeaderId, workOrder, organizationId);
                         }
-                        processWorkOrderOperationSteps(sessionFactoryDeltek, agentInfo, logId, logs, operationStepViewName,routeHeaderId, workOrder, organizationId);
                          if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
