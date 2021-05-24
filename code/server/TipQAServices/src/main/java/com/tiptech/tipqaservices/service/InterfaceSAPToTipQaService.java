@@ -303,10 +303,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
-            currentDate = lastRan;
-            for(String plantCode : plantCodes) {
-                String url = originalUrl.replace("%plantCode%", plantCode);
-                try {
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                for (String plantCode : plantCodes) {
+                    maxDateForCurrentPlantCode = lastRan;
+                    String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostItemMasters = getHostRecords(restService, url, agentInfo, logId, logs);
                     List<JsonNode> hostItemMasterList = sortJSONByDate(hostItemMasters, "Laeda", "Ersda");
                     for (JsonNode itemMasterObject : hostItemMasterList) {
@@ -316,14 +317,18 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         stgItemMaster.setHostOrganization(plantCode);
                         response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
                         Date hostRecordDate = stgItemMaster.getHostLastModifiedDate();
-                        if(hostRecordDate != null && hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
                         }
                     }
-                } finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
+                    }
                 }
+            }  finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
+
         } catch (Exception ex) {
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -533,9 +538,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendor.generateDefaultValues(agentInfo);
         stgVendor.setVNumber(vendorObject.get("Lifnr").asText());
         stgVendor.setVName(vendorObject.get("Name1").asText());
-        stgVendor.setPoYrToDateAmt(getFieldAsBigDecimal(vendorObject.get("Um01s").asLong()));
-        stgVendor.setPymntYrToDateAmt(getFieldAsBigDecimal(vendorObject.get("Um01h").asLong()));
-        stgVendor.setPrevsYrPoTotalAmt(getFieldAsBigDecimal(vendorObject.get("Um01s1").asLong()));
+        stgVendor.setPoYrToDateAmt(convertLongToBigDecimal(vendorObject.get("Um01s").asLong()));
+        stgVendor.setPymntYrToDateAmt(convertLongToBigDecimal(vendorObject.get("Um01h").asLong()));
+        stgVendor.setPrevsYrPoTotalAmt(convertLongToBigDecimal(vendorObject.get("Um01s1").asLong()));
         stgVendor.setSubtierType("P"); //default value
         stgVendor.setVType(vendorObject.get("Ktokk").asText());
         stgVendor.setTransType(getTransType(vendorObject.get("Loevm").asText()));
@@ -830,13 +835,14 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PROJECT);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
-            for(String plantCode : plantCodes) {
-                currentDate = lastRan;
-                String url = originalUrl.replace("%plantCode%", plantCode);
-                try {
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                for (String plantCode : plantCodes) {
+                    maxDateForCurrentPlantCode = lastRan;
+                    String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostProjects = getHostRecords(restService, url, agentInfo, logId, logs);
                     List<JsonNode> hostProjectList = sortJSONByDate(hostProjects, "Aedat", "Erdat");
-                    for(JsonNode projectObject : hostProjectList) {
+                    for (JsonNode projectObject : hostProjectList) {
                         StgProject stgProject = populateProjectFromJSON(projectObject, agentInfo);
                         if (isNullorEmpty(stgProject.getTransType())) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
@@ -848,14 +854,17 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                                 "Project record: " + stgProject.getProject() + "; Plant Code : " + plantCode, logs);
                         stgProject.setHostOrganization(plantCode);
                         response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logs);
-                        Date hostRecordDate = stgProject.getHostLastImportDate();
-                        if(hostRecordDate != null && hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate; // we will not check after condition because record is already sorted
+                        Date hostRecordDate = stgProject.getHostLastModifiedDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
                         }
                     }
-                } finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
+                    }
                 }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
@@ -1014,7 +1023,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     //add new agents before this line
 
-    private BigDecimal getFieldAsBigDecimal(Long value) {
+    private BigDecimal convertLongToBigDecimal(Long value) {
         return isNull(value) ? null : BigDecimal.valueOf(value);
     }
 
