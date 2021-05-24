@@ -1,0 +1,833 @@
+// LINT_TAG C55A250EAA5C874509222C3E53283552E9A5BEC00B95528A12ACF24EEB0F306F
+package com.tiptech.convertriresult.util;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public final class EnumTypes {
+    
+    public static enum MESSAGE_TYPE {
+        INFO,
+        ERROR,
+        WARNING
+    };
+    
+    public static enum AM_TRANSACTION_TYPE {
+        auditSave,
+        auditCriteriaSave,
+        auditReassign
+    };
+    
+    public static enum ASSET_TRANSACTION_TYPE {
+        NONE,
+        CHECK_IN_EMPLOYEE,
+        CHECK_IN_SUPPLIER,
+        CHECK_OUT_EMPLOYEE,
+        CHECK_OUT_SUUPLIER,
+        CHECK_OUT_CUSTOMER,
+        CHECK_OUT_TRANSFER,
+        UPDATE_LOCATION_EMPLOYEE
+    };
+    
+    public static enum APPLICATION_ID {
+        HANDHELD_ASSET,
+        IFRAME,
+        SFS,
+        SFS_AUTHENTICATED,
+        SQM,
+        SQM_AUTHENTICATED,
+        SQM_SUPPLIER,
+        SFE,
+        SFE_AUTHENTICATED,
+        TIPQA
+    };
+    
+    public static enum HANDHELD_ASSET_TRANSACTION_TYPE {
+        NONE,
+        TOOL_CHECK_IN,
+        TOOL_CHECK_OUT,
+        UPDATE_LOCATION,
+        TOOL_USAGE_IP,
+        TOOL_USAGE_WO
+    };
+    
+    public static enum GT_RECORD_TYPE {
+        CALIBRATION,
+        PREVENTIVE_MAINTENANCE,
+    };
+    
+    public enum EMAIL_TYPE {
+        WARN_USER, ASSIGN, APPROVALS, ESCALATION
+    };
+
+    public enum MODULE_NAME {
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME,RSK
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
+        SUPPLIER ("S"),
+        PART_NUMBER ("P"),
+        COMMODITY ("C");
+
+        private final String value;
+        private SUPPLIER_PERFORMANCE_BY_CALC_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_RATING_TYPE {
+        ALL,
+        RECEIVING,
+        PURCHASE_ORDER,
+        NONCONFORM,
+        CORRECTIVE_ACTION,
+        BLENED
+    };
+    
+    public static enum CA_PENALTY_TYPES {
+        CA_CREATED,
+        LATE_RESPONSE,
+        LATE_ACTION,
+        LATE_ACTION_IN_TASK
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
+        PREVIOUS ("P"),
+        SPECIFIC ("S"),
+        RANGE ("R");
+        
+        private final String value;
+        private SUPPLIER_PERFORMANCE_BY_MONTH_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE {
+        UI,
+        CRON
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
+        NONE ("N"),
+        RECEIVE ("R"),
+        QUALITY ("Q"),
+        PO ("P"),
+        ACTIVITY_NC ("A"), //used for NC Activity
+        DORMANT ("D");
+        
+        private final String value;
+        private SUPPLIER_PERFORMANCE_ACTIVITY_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+              
+    public static enum SUPPLIER_PERFORMANCE_SR_SCALE_TYPE {
+        RECEIVE,
+        NC,
+        PO
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BLEND_MONTH {
+        ONE (1),
+        THREE (3),
+        SIX (6),
+        TWELVE (12);
+
+        private final int value;
+        private SUPPLIER_PERFORMANCE_BLEND_MONTH(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+    };
+    
+    public static enum STATUS_CODE_TYPE {
+        SUPPLIER,
+        PART,
+        COMMODITY,
+        ALL
+    };
+
+    public static enum SUPPLIER_PERFORMANCE_SCHEDULE_TYPE {
+        MINUTES,
+        HOURS,
+        DAYS        
+    };
+    
+    public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
+        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ, FME,RSK;
+        public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
+            return moduleType.toString();
+        }
+        public static boolean isSupported(String moduleType) {
+            boolean isSupported =false;
+            String upperCaseModType = moduleType.toUpperCase();
+            switch (upperCaseModType) {
+                case "AC":
+                case "AM":
+                case "CA":
+                case "CH":
+                case "DM":
+                case "G":
+                case "GT":
+                case "IP":
+                case "NC":
+                case "RI":
+                case "SN":
+                case "SPC":
+                case "SR":
+                case "TM":
+                case "TCM":
+                case "APQ":
+                case "FME":
+                case "RSK":
+                    isSupported = true;
+                default:
+                    break;
+            }
+
+            return isSupported;
+        }
+    };
+
+    public static enum INFO_DRILLDOWN_TYPE {
+        ASSIGNTO(0),
+        ITEMMASTER(1),
+        BUYER(2),
+        PLANNER(3),
+        SUPERVISOR(4),
+        PARTNUMBER(5),
+        WORKORDER(6),
+        SPCCRITERIA(7),
+        SUPPLIER(8),
+        COMMODITY(9),
+        CUSTOMER(10),
+        MANUFACTURER(11);
+        
+        private final int value;
+        private INFO_DRILLDOWN_TYPE(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }        
+    };
+
+    public static enum APPROVAL_GROUP_LOGIN_REL {
+        AM ("AM"),
+        CA ("CA"),
+        CH ("CH"),
+        NC ("NC");
+        
+        private final String value;
+        private APPROVAL_GROUP_LOGIN_REL(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+
+    public static enum INSP_PLAN_CRIT_TYPE {
+        SPECIFIC ('S'),
+        COMMODITY ('C'),
+        PART_GROUP ('P'),
+        CLAUSE_CODE ('Q');
+
+        private final char value;
+        private INSP_PLAN_CRIT_TYPE(char value) {
+            this.value = value;
+        }
+
+        public char getValue() {
+            return value;
+        }
+    };
+    
+    public static enum MRP_TYPE {
+        DELTEK ("DELTEK", "IDeltek"),
+        INFOR ("INFOR", "IInfor"),
+        MANUGISTICS ("MANU", "IManu"),
+        ORACLE ("ORACLE", "IOracle"),
+        SAP ("SAP", "ISAP"),
+        CRONS ("CRONS", "Crons"),
+        REPORTS("REPORTS", "Reports"),
+        TIPQA ("TIPQA", "IGeneric");
+
+        private final String value;
+        private final String interfaceKeyId;
+        private static final Map<String, MRP_TYPE> ENUM_MAP;
+
+        private MRP_TYPE(String value, String interfaceKeyId) {
+            this.value = value;
+            this.interfaceKeyId = interfaceKeyId;
+        }
+
+        public String getInterfaceKeyId() {
+            return interfaceKeyId;
+        }
+        
+        public String getValue() {
+            return value;
+        }
+
+        static {
+            Map<String, MRP_TYPE> map = new ConcurrentHashMap<String, MRP_TYPE>();
+            for (MRP_TYPE instance : MRP_TYPE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static MRP_TYPE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+        
+        public static List<String> getNamedMRPTypes() {
+            List<String> namedMRPTypes = new ArrayList<String> ();
+            for(MRP_TYPE mrpType : MRP_TYPE.values()) {
+                if(!mrpType.equals(MRP_TYPE.TIPQA)) {
+                    namedMRPTypes.add(mrpType.getValue());
+                }
+            }
+            return namedMRPTypes;
+        }
+        
+        public static List<String> getInterfaceKeyIds() {
+            List<String> interfaceKeyIds = new ArrayList<String> ();
+            for(MRP_TYPE mrpType : MRP_TYPE.values()) {
+                if(!(mrpType.equals(MRP_TYPE.CRONS) || mrpType.equals(MRP_TYPE.REPORTS)) ) {
+                    interfaceKeyIds.add(mrpType.getInterfaceKeyId());
+                }
+            }
+            return interfaceKeyIds;
+        }
+        
+        public static List<String> getAllMRPTypes() {
+            List<String> namedMRPTypes = new ArrayList<String>();
+            for (MRP_TYPE mrpType : MRP_TYPE.values()) {
+                namedMRPTypes.add(mrpType.getValue());
+            }
+            return namedMRPTypes;
+        }
+    };
+    
+    public static enum INTERFACE_TYPE {
+        DELTEKTOQA ("DELTEKTOQA"),
+        QATODELTEK ("QATODELTEK"),
+        INFORTOQA ("INFORTOQA"),
+        QATOINFOR ("QATOINFOR"),
+        QAVALIDATION ("QAVALIDATION"),    //Infor To QA
+        QATRANSACTION ("QATRANSACTION"),  //QA To Infor
+        ORACLETOQA ("ORACLETOQA"),
+        QATOORACLE ("QATOORACLE"),
+        SAPTOQA ("SAPTOQA"),
+        QATOSAP ("QATOSAP"),
+        HOSTTOQA ("HOSTTOQA"),
+        QATOHOST ("QATOHOST"),
+        REPORTS ("REPORTS"),
+        CRONS ("CRONS"),
+        MSDAXTOQA ("MSDAXTOQA"),
+        QATOMSDAX ("QATOMSDAX");
+
+        private final String value;
+        private INTERFACE_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+        //public MRP_TYPE getType(String value) {
+        //    return this;
+        //}
+    };
+    
+    public static enum MRP_VERSION {
+        V70(MRP_TYPE.DELTEK, "V7.0"),
+        V71(MRP_TYPE.DELTEK, "V7.1"),
+        V71142(MRP_TYPE.DELTEK, "V7.1.1.42"),
+        BAAN22b(MRP_TYPE.INFOR, "BAAN 2.2b"),
+        BAAN71c(MRP_TYPE.INFOR, "BAAN 7.1c"),
+        ERPLNFP3(MRP_TYPE.INFOR, "ERP LN FP3"),
+        ERPLNFP5(MRP_TYPE.INFOR, "ERP LN FP5"),
+        ERPLN104(MRP_TYPE.INFOR, "ERPLN 10.4"),
+        ERPLN104DIR(MRP_TYPE.INFOR, "ERPLN 10.4 DIR"),
+        ECC50(MRP_TYPE.SAP, "ECC5.0"),
+        ECC60(MRP_TYPE.SAP, "ECC6.0"),
+        ECC60EHP6(MRP_TYPE.SAP, "ECC6.0-EhP6"),
+        ECC60EHP7(MRP_TYPE.SAP, "ECC6.0-EhP7"),
+        V11 (MRP_TYPE.ORACLE, "V11.5.10"),
+        R12 (MRP_TYPE.ORACLE, "R12"),
+        R1225 (MRP_TYPE.ORACLE, "R12.2.5"),
+        CCV22 (MRP_TYPE.MANUGISTICS, "CC V2.2"),
+        CCV5X (MRP_TYPE.MANUGISTICS, "CC V5.X"),
+        CCV6X (MRP_TYPE.MANUGISTICS, "CC V6.X"),
+        CCV7X (MRP_TYPE.MANUGISTICS, "CC V7.X"),
+        MTOV7X (MRP_TYPE.MANUGISTICS, "MTO V7.X"),
+        GENERIC(MRP_TYPE.TIPQA, "N/A");
+        
+        private final String versionText;
+        private final MRP_TYPE mrpType;
+        
+        private MRP_VERSION(MRP_TYPE mrpType, String versionText) {
+            this.mrpType = mrpType;
+            this.versionText = versionText;
+        }
+        
+        public String getValue() {
+            return this.versionText;
+        }
+        
+        public MRP_TYPE getType() {
+            return this.mrpType;
+        }
+    }
+    
+    public static enum MRP_ORACLE_VERSION {
+        V11 ("V11.0"),
+        R12 ("R12"),
+        R1225 ("R12.2.5");
+
+        private final String value;
+        private MRP_ORACLE_VERSION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT {
+        ASL ("ASL"),
+        BOM ("BOM"),
+        COMMODITY ("Commodity"),
+        CONTRACT ("Contract"),
+        PROJECT ("Project"),
+        CUSTOMER ("Customer"),
+        ITEM_MASTER ("ItemMaster"),
+        PO_LINE ("POLine"),
+        RECEIVER ("Receiver"),
+        REPAIR_ORDER ("RepairOrder"),
+        RI_ROUTINGS ("RIROUTINGS"),
+        RIWARNING ("RIWARNING"),
+        ROUTING ("Routing"),
+        SN_ASSIGN ("SNAssign"),
+        VENDOR ("Vendor"),
+        WORK_ORDER ("WorkOrder"),
+        ASL_OUT ("ASLOut"),
+        RCEIVER_OUT ("ReceiverOut"),
+        DEPARTMENT ("Department"),
+        OPERATION ("Operation"),
+        WORK_CENTER ("WorkCenter"),
+        SR_MONTHLY_RESULT("SRMNTHRSLT"),
+        ESCALATION("ESCALATION"),
+        DPM_RESULTS("DPM"),
+        PODETAIL("PODETAIL"),
+	    PERSONNEL("Personnel"),
+        INVENTORY("Inventory"),
+        MATERIAL_TRANSACTIONS("MaterialTransactions"),
+        AUTOSAMP ("AUTOSAMP"),
+        VENDOR_APPROVAL ("VendorApproval"),
+        RECEIVER_STOCK ("ReceiverStock"),
+        NONCONFORMANCE ("NC"),
+        SPECIFIC_CRITERIA("SpecificCriteria"),
+        GT_CALIBRATION ("GtCalibration"),
+	    SN_ASSING_OUT ("SNAssignOut"),
+        SN_CONFIG ("SNConfig"),
+        MANUFACTURING("Manufacturing"),
+        GT_MASTER ("Gage"),
+        PO_CLAUSE ("POClause"),
+        SR_LETTER_DISTRIBUTION ("SRLETTERDIST");
+
+        private final String value;
+
+        private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;
+
+        private BACKGROUND_AGENT(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        static {
+            Map<String, BACKGROUND_AGENT> map = new ConcurrentHashMap<String, BACKGROUND_AGENT>();
+            for (BACKGROUND_AGENT instance : BACKGROUND_AGENT.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT_LOG_LEVEL {
+        FATAL (0),
+        EXCEPTION (1),
+        ERROR (2),
+        WARNING (3),
+        DETAIL (4),
+        DEBUG (5);
+
+        private final int value;
+        
+        private static final Map<Integer, BACKGROUND_AGENT_LOG_LEVEL> ENUM_MAP;
+
+        private BACKGROUND_AGENT_LOG_LEVEL(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+        
+        static {
+            Map<Integer, BACKGROUND_AGENT_LOG_LEVEL> map = new ConcurrentHashMap<Integer, BACKGROUND_AGENT_LOG_LEVEL>();
+            for (BACKGROUND_AGENT_LOG_LEVEL instance : BACKGROUND_AGENT_LOG_LEVEL.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT_LOG_LEVEL getType(int value) {
+            return ENUM_MAP.get(value);
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT_LOG_OPTION {
+        ERROR ("Errors"),
+        WARNING ("Warnings"),
+        DETAIL ("Detailed"),
+        DEBUG ("Debugging");
+
+        private final String value;
+
+        private static final Map<String, BACKGROUND_AGENT_LOG_OPTION> ENUM_MAP;
+
+        private BACKGROUND_AGENT_LOG_OPTION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+        static {
+            Map<String, BACKGROUND_AGENT_LOG_OPTION> map = new ConcurrentHashMap<String, BACKGROUND_AGENT_LOG_OPTION>();
+            for (BACKGROUND_AGENT_LOG_OPTION instance : BACKGROUND_AGENT_LOG_OPTION.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT_LOG_OPTION getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+
+        public int getIntValue() {
+            int response = 6;  //DEBUG
+            switch (value) {
+                case "Errors":
+                    response = 3;
+                    break;
+                case "Warnings":
+                    response = 4;
+                    break;
+                case "Detailed":
+                    response = 5;
+                    break;
+                case "Debugging":
+                    response = 6;
+                    break;
+                default:
+                    response = -1;
+                    break;
+            }
+            return response;
+        }
+    };
+    
+    public static enum AGENT_STAT {
+        SUCCESS (0),
+        WARNING (1),
+        FAILURE (2);
+
+        private final int value;
+
+        private AGENT_STAT(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+    };
+
+    public static enum LOG_MESSAGE {
+        SYSTEM ("system");
+
+        private final String value;
+        private LOG_MESSAGE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT_STATUS {
+        ACTIVE ("Active"),
+        RUNNING ("Running"),
+        STOPPED ("Stopped"),
+        RUNONCE ("RunOnce");
+
+        private final String value;
+        private BACKGROUND_AGENT_STATUS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+
+    public static enum WO_SUBAGENT_LOTCODE {
+        DEFAULT_ASSIGN_OPERATION ("ASSIGN"),
+        DEFAULT_REASSIGN_OPERATION ("REASSIGN"),
+        DEFAULT_UNASSIGN_OPERATION ("UNASSIGN");
+
+        private final String value;
+        private WO_SUBAGENT_LOTCODE(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    };
+
+    public static enum AGENT_VENDOR {
+        DEFAULT_SITE_CODE ("N/A");
+        private final String value;
+        private AGENT_VENDOR(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum INTERFACE_DB_TYPE {
+        MSSQL ("MSSQL"),
+        ORACLE ("Oracle");
+
+        private final String value;
+        private static final Map<String, INTERFACE_DB_TYPE> ENUM_MAP;
+
+        private INTERFACE_DB_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        static {
+            Map<String, INTERFACE_DB_TYPE> map = new ConcurrentHashMap<String, INTERFACE_DB_TYPE>();
+            for (INTERFACE_DB_TYPE instance : INTERFACE_DB_TYPE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static INTERFACE_DB_TYPE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
+    
+    public static enum ASSOCIATION_TYPE {
+        BUYER ("BUYER"),
+        PLANNER ("PLANNER"),
+        ENGINEER ("ENGINEER");
+
+        private final String value;
+        private ASSOCIATION_TYPE(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
+    
+    public static enum GT_NOTIFICATION_TYPE {
+        CALIBRATION,
+        TRANSACTION,
+        PREVENTIVE_MAINTENANCE,
+    };
+    
+    public static enum DELTEK_SOAP_RESPONSE_MSG_SEVERITY {
+        ERROR,
+        WARNING,
+        SUCCESS,
+    };
+
+    public static enum DELTEK_OUTBOUND_OBJECT_TRANS_TYPE {
+        SELECT ("SELECT"),
+        UPDATE ("UPDATE"),
+        DELETE ("DELETE"),
+        INSERT ("INSERT");
+
+        private final String value;
+        private DELTEK_OUTBOUND_OBJECT_TRANS_TYPE(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    };
+
+    public static enum RECEIVER_TRANSACTION_TYPE {
+        RECEIVE("RECEIVE"),
+        CORRECT("CORRECT"),
+        TRANSFER("TRANSFER"),
+        RETURN_TO_RECEIVING("RETURN TO RECEIVING");
+        private final String value;
+
+        private RECEIVER_TRANSACTION_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum DEFAULT_NOTIFICATION_TEMPLATE {
+        DASHBOARD("Default <Type> Alert Notification");
+        private final String value;
+
+        private DEFAULT_NOTIFICATION_TEMPLATE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum DASHBO_NOTIFICATION_TYPE {
+        HIGH("High"),
+        LOW("Low");
+        private final String value;
+
+        private DASHBO_NOTIFICATION_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum ERROR_CODE {
+        INTERFACE_CHILD_FAILED(9, "One or more child records failed. Please review the child table record for details");
+        private Integer errorCode;
+        private  String errorMsg;
+
+        ERROR_CODE(Integer errorCode, String errorMsg) {
+            this.errorCode = errorCode;
+            this.errorMsg = errorMsg;
+        }
+        public Integer getErrorCode() { return errorCode; }
+        public String getErrorMsg() { return errorMsg; }
+    }
+
+    public static enum DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS {
+        RECEIPT("Receipt"),
+        ACCEPT("Accept");
+        private final String value;
+
+        DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum APQ_SCREEN_NAME {
+        APQ_IDENTIFICATION("apqIdentification"),
+        APQ_PROCESSING("apqProcessing"),
+        APQ_CLOSURE("apqClosure");
+
+        private final String value;
+
+        private APQ_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum FME_SCREEN_NAME {
+        FME_IDENTIFICATION("fmeIdentification"),
+        FME_PROCESSING("fmeProcessing"),
+        FME_CLOSURE("fmeClosure");
+
+        private final String value;
+
+        private FME_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+	public enum PLAN_APPROVAL_STATUS {
+        NEW("NEW"),
+        WAITING("WAITING"),
+        APPROVED("APPROVED");
+
+        private final String value;
+
+        PLAN_APPROVAL_STATUS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+}
