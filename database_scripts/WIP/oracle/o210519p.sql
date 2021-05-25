@@ -29,7 +29,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	BEGIN
-	  Execute Immediate 'ALTER TABLE G_CATEGORY ADD APPLIES_TO_RSK VARCHAR(1 CHAR) NULL';
+	  Execute Immediate 'ALTER TABLE G_CATEGORY ADD APPLIES_TO_RSK VARCHAR(1 CHAR) DEFAULT ''F'' NOT NULL';
+
 	EXCEPTION
 	  WHEN column_exists THEN
 		NULL;

@@ -28,8 +28,9 @@ Else
 	set @ex = dbo.columnExists('G_CATEGORY', 'APPLIES_TO_RSK');
         if @ex < 1
 	begin
-	        ALTER TABLE G_CATEGORY ADD APPLIES_TO_RSK NVARCHAR(1) NULL;		end;
+	        ALTER TABLE G_CATEGORY ADD APPLIES_TO_RSK NVARCHAR(1) NOT NULL DEFAULT 'F' WITH VALUES;
 
+    end;
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------
