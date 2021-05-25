@@ -325,14 +325,6 @@ public class RskTypeDAO extends BaseDAO {
 
     public void updateSaveRskTypeRecord(RskType rskType, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
-
-        RskTypeExt rskExt = rskType.getRskTypeExt();
-        if(rskExt == null){
-            rskExt = new RskTypeExt();
-        }
-        rskType.setRskTypeExt(rskExt);
-        rskExt.setRskType(rskType);
-
         if(isNew) {
             session.save(rskType);
         } else {
@@ -350,10 +342,9 @@ public class RskTypeDAO extends BaseDAO {
         RskTypeHist rskTypeHist = new RskTypeHist();
         RskTypeExtHist rskTypeExtHist = new RskTypeExtHist();
         BeanUtils.copyProperties(rskTypeNew, rskTypeHist);
-        BeanUtils.copyProperties(rskTypeNew.getRskTypeExt(), rskTypeExtHist);
-        rskTypeHist.setRskTypeExt(rskTypeExtHist);
-        rskTypeExtHist.setRskTypeHist(rskTypeHist);
-        session.save(rskTypeHist);
+     // rskTypeHist.setRskTypeExt(rskTypeExtHist);
+     // rskTypeExtHist.setRskTypeHist(rskTypeHist);
+     //   session.save(rskTypeHist);
     }
 
     public RskType getRskType(List<String> businessUnitList, String type ){
