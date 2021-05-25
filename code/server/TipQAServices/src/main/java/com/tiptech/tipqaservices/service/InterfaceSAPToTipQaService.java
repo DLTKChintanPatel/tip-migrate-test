@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
+import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
@@ -115,6 +117,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     private StgBomDAO stgBomDAO;
 
+    @Autowired
+    private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
+
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
 
@@ -153,6 +158,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 break;
             case BOM:
                 agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Stlan eq '%bomId%' &$expand=BOMHearderToItem&";
+                break;
+            case INVENTORY:
+                agentUrl = "etbatchinventorySet?$filter= Werks eq '1000'&";
                 break;
             default:
                 break;
@@ -1205,5 +1213,77 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomUpper.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate,hostLastUpdateDate));
         //stgBomUpper.setBomConfigId(null); // TODO Wating for feedback
         return stgBomUpper;
+    }
+
+    @Override
+    Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            if(isNullorEmpty(sapOptions.plantCodes)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Inventory agent Error: 'Plant Code' is empty");
+                return false;
+            }
+            String[] plantCodes = sapOptions.plantCodes.split(";");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY_TRANSACTION");
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.INVENTORY);
+//            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                for (String plantCode : plantCodes) {
+                    maxDateForCurrentPlantCode = lastRan;
+                    String url = originalUrl.replace("%plantCode%", plantCode);
+                    ArrayNode hostInventoryTrans = getHostRecords(restService, url, agentInfo, logId, logs);
+//                    List<JsonNode> hostItemMasterList = sortJSONByDate(hostInventoryTrans, "Laeda", "Ersda");
+                    for (JsonNode inventoryObject : hostInventoryTrans) {
+                        STGInventoryTransaction stgInventory = populateInventoryFromJSON(inventoryObject, agentInfo);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode, logs);
+                        stgInventory.setHostOrganization(plantCode);
+                        response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logs);
+                        Date hostRecordDate = stgInventory.getHostLastModifiedDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
+                    }
+                }
+            }  finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processAgentInventory Exception: " + ex.getMessage(), logs, stackTrace);
+            logger.error("InterfaceSAPToTipQaService.processAgentInventory Exception ", ex);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Inventory");
+        }
+        return response;
+    }
+
+    private STGInventoryTransaction populateInventoryFromJSON(JsonNode inventoryObject, AgentInfoDTO agentInfo) throws Exception {
+        STGInventoryTransaction inventory = new STGInventoryTransaction();
+        inventory.generateDefaultValues(agentInfo);
+        inventory.setWarehouse(inventoryObject.get("Lgnum").asText());
+        inventory.setPartNumber(inventoryObject.get("Matnr").asText());
+        inventory.setPartDescription(inventoryObject.get("Maktx").asText());
+        inventory.setUnitOfMeasure(inventoryObject.get("Meins").asText());
+        inventory.setPartRevision(inventoryObject.get("Revision").asText());
+        inventory.setLocatorId(inventoryObject.get("Lgort").asLong());
+        inventory.setLocationDescription(inventoryObject.get("Lgort1").asText());
+        inventory.setLotNumber(inventoryObject.get("Charg").asText());
+        inventory.setHostLastImportDate(dateUtils.getDateTime());
+        return inventory;
     }
 }
