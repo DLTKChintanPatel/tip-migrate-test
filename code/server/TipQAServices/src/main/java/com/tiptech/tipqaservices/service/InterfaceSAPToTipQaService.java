@@ -713,21 +713,27 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER");
             Date lastRan = hostDateObj.getDateModified();
-            Date currentDate = lastRan;
+            Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             try{
                 for(String plantCode: plantCodes) {
+                    Date maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, agentInfo, logId, logs);
-                    List<JsonNode> hostPoLines = sortJSONByDate(hostPoLineItems, "Eindt", null);
-                    for(JsonNode hostPoLineObject : hostPoLines) {
+                    for(JsonNode hostPoLineObject : hostPoLineItems) {
                         StgPoLineItem stgPoLineItem = populatePoLineItemFormJSON(hostPoLineObject, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "POLine record: " + stgPoLineItem.getPoNumber(), logs);
                         response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
-                        currentDate = stgPoLineItem.getHostLastImportDate(); //TODO remove when actual requirement available
+                        Date hostRecordDate = stgPoLineItem.getHostLastImportDate(); //TODO remove when actual requirement available
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
                     }
                 }
             } finally {
