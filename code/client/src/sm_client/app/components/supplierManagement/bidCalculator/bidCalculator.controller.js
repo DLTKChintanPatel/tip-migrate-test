@@ -1,4 +1,4 @@
-// LINT_TAG BF29E852786C62D2B81CAE48240FE155504F5FF1EF444699BF9CAC2358008249
+// LINT_TAG 8305F6B4E49BB593E47C665467C6478022B65677570D84F555BED6113FEFD849
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,7 +31,9 @@ class BidCalculatorController extends ComponentController {
         this.gridContainer = 'gridContainer';
         this.supplierBidsGenericName = this.enums.SUPPLIER_BID_CALCULATOR_GENERIC_NAME;
         this.isSiteCodeFindFormActivate = false;
+        this.gridcanedit = true;
         let self = this;
+        this.applyMenuItemAccess();
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
@@ -40,12 +42,11 @@ class BidCalculatorController extends ComponentController {
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
-        this.gridcanedit = true;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.gridConfig = self.listGridConfig(self.vari);
         });
-        this.applyMenuItemAccess();
+
         this.query = '';
     }
 
@@ -257,7 +258,7 @@ class BidCalculatorController extends ComponentController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSRBidCalc3.accessType == "V") {
+        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRBidCalc3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
