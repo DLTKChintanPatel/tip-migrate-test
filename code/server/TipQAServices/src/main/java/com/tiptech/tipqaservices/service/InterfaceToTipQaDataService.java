@@ -6033,7 +6033,21 @@ public class InterfaceToTipQaDataService {
                         if (riPoDistributions != null) {
                             riPoDistributions.setQtyCorrected((
                                     (riPoDistributions.getQtyCorrected() != null) ? riPoDistributions.getQtyCorrected().add(quantity) : quantity));
+                            BigDecimal newOpenQty = riPoDistributions.getQtyOpen().add(quantity.abs());
+                            riPoDistributions.setQtyOpen(newOpenQty);
                             riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+
+                            //update open Qty in remaining riPoDistribution records with same distribution ID(For ASN Type Receiver we need to update all records with same distribution ID)
+                            List<RiPoDistributions> riPoDistributionsbyPoDistIdList = riPoDistributionsDAO.getRiPodistributionsByPoDistIdList(
+                                    riPoDistributions.getBusinessUnit(), riPoDistributions.getPoDistributionId(), riPoDistributions.getReceiverNum());
+                            if (riPoDistributionsbyPoDistIdList != null && riPoDistributionsbyPoDistIdList.size() > 0) {
+                                for (RiPoDistributions riPoDistRecord : riPoDistributionsbyPoDistIdList) {
+                                    if (riPoDistRecord.getRiPoDistributionsPk() != riPoDistributions.getRiPoDistributionsPk()) {
+                                        riPoDistRecord.setQtyOpen(riPoDistributions.getQtyOpen());
+                                        riPoDistributionsDAO.savePoDistribution(riPoDistRecord);
+                                    }
+                                }
+                            }
                         }
                     }
                 }
