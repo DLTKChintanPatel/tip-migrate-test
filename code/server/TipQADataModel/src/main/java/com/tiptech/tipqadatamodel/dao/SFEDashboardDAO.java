@@ -51,6 +51,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
         sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =I.LOGINID \n");
         sql.append(" WHERE AC_IDS_BUM.SUPERVISOR = :loginId AND WOS.BUSINESS_UNIT=:businessUnit \n");
+        sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
         sql.append(" AND NOT EXISTS ( \n");
         sql.append(" SELECT 1 \n");
         sql.append("FROM SFE_CLOCK O \n");
@@ -58,7 +59,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
         sql.append("AND TRANSACT_TYPE = 'O' \n");
         sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-        sql.append("); \n");
+        sql.append(") \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -88,6 +89,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("LEFT JOIN SFE_CLOCK I ON I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
         sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
         sql.append(" WHERE I.LOGINID = :loginId AND I.BUSINESS_UNIT=:businessUnit \n");
+        sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
         sql.append(" AND NOT EXISTS ( \n");
         sql.append(" SELECT 1 \n");
         sql.append("FROM SFE_CLOCK O \n");
@@ -95,7 +97,8 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
         sql.append("AND TRANSACT_TYPE = 'O' \n");
         sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-        sql.append("); \n");
+        sql.append(") \n");
+        sql.append(" ORDER BY I.CLOCK_IN_OUT_TIME DESC \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
