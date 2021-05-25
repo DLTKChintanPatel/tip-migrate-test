@@ -1,4 +1,4 @@
-// LINT_TAG CC804FD5D679EBCE77946E817BD01B1E41F4F61BC4C7631943D06B5DA37B499F
+// LINT_TAG DC3B5001F098A27AF9E8C891BACF0298A58E38720DCE5A318F4160E8BF3DB342
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -430,13 +430,13 @@ public class SupplierPerformancePoDAO {
     public boolean isValidReceiverRecForLetterDistReport(PoDetailsDTO poDetails, SrVendorLetter reportSetup) {
         boolean validRecord = false;
         BigDecimal lowerPoint = new BigDecimal("0.00");
-        if(lowerPoint.compareTo(poDetails.getDaysEarly()) != 0 && "T".equals(reportSetup.getShowEarly())) {
-            validRecord = true;
+        if(reportSetup == null) {
+            return true;
         }
-        if(lowerPoint.compareTo(poDetails.getDaysLate()) != 0 && "T".equals(reportSetup.getShowLate())) {
-            validRecord = true;
-        }
-        if((lowerPoint.compareTo(poDetails.getDaysLate()) == 0 && lowerPoint.compareTo(poDetails.getDaysEarly()) == 0) && "T".equals(reportSetup.getShowOntime())) {
+        if((lowerPoint.compareTo(poDetails.getDaysEarly()) != 0 && "T".equals(reportSetup.getShowEarly())) ||
+                (lowerPoint.compareTo(poDetails.getDaysLate()) != 0 && "T".equals(reportSetup.getShowLate())) ||
+                    ((lowerPoint.compareTo(poDetails.getDaysLate()) == 0 && lowerPoint.compareTo(poDetails.getDaysEarly()) == 0)
+                            && "T".equals(reportSetup.getShowOntime()))) {
             validRecord = true;
         }
 
