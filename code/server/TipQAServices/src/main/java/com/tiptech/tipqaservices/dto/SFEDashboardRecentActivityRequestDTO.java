@@ -7,6 +7,8 @@ public class SFEDashboardRecentActivityRequestDTO extends RequestDTO {
 
     private String loginid;
 
+    private String businessUnit;
+
     public SFEDashboardRecentActivityRequestDTO() {
     }
 
@@ -16,6 +18,14 @@ public class SFEDashboardRecentActivityRequestDTO extends RequestDTO {
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     @Override
