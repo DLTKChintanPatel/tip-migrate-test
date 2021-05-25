@@ -493,12 +493,12 @@
             </column>
         </property>
         <property name="alwTaskPlanCompleteWoCa" type="string">
-            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="N">
+            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="'N'">
                 <comment>The parameter indicates an NMP value for whether to allow individual FME Task Plan Records to be Completed when a Record Requires a CA and no CA has been Created.</comment>
             </column>
         </property>
         <property name="reqClsCaForTaskPlanComp" type="string">
-            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="N">
+            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="'N'">
                 <comment>The parameter indicates an NMP value for whether to require a linked CA to be Closed when Completing an Individual Task Plan Record.</comment>
             </column>
         </property>
@@ -513,17 +513,17 @@
             </column>
         </property>
         <property name="detectionControlVal" type="string">
-            <column length="1" name="DETECTION_CONTROL_VAL" not-null="true" default="O">
+            <column length="1" name="DETECTION_CONTROL_VAL" not-null="true" default="'O'">
                 <comment>The parameter indicates an OLVN value for whether to validate Detection Control records.</comment>
             </column>
         </property>
         <property name="preventionControlVal" type="string">
-            <column length="1" name="PREVENTION_CONTROL_VAL" not-null="true" default="O">
+            <column length="1" name="PREVENTION_CONTROL_VAL" not-null="true" default="'O'">
                 <comment>The parameter indicates an OLVN value for whether to validate Prevention Control records.</comment>
             </column>
         </property>
         <property name="failureModeVal" type="string">
-            <column length="1" name="FAILURE_MODE_VAL" not-null="true" default="O">
+            <column length="1" name="FAILURE_MODE_VAL" not-null="true" default="'O'">
                 <comment>The parameter indicates an OLVN value for whether to validate Failure Mode records.</comment>
             </column>
         </property>

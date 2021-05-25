@@ -44,6 +44,13 @@ Begin
 		);
 	end;
 	
+	set @ex = dbo.indexExists('FME_APPROVALS', 'FME_APPROVALS001');
+	if @ex < 1
+	begin
+		CREATE UNIQUE INDEX FME_APPROVALS001 ON FME_APPROVALS (FME_TYPE,GROUP_ID,LOCATE_CODE,BUSINESS_UNIT);
+	end;
+
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

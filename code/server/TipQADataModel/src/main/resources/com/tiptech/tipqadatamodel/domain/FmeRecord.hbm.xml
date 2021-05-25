@@ -298,52 +298,6 @@
                 </comment>
             </column>
         </property>
-<!--        <property name="riskMtsn" type="java.lang.Long">-->
-<!--            <column name="RISK_MTSN" precision="10" scale="0">-->
-<!--                <comment>Memo text reference for Risk Assessment comment</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskAttachmentGrp" type="long">-->
-<!--            <column name="RISK_ATTACHMENT_GRP" precision="10" scale="0" not-null="true">-->
-<!--                <comment>Attachment reference for Risk Assessment comment</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskAssessmentLevel" type="string">-->
-<!--            <column name="RISK_ASSESSMENT_LEVEL" length="20">-->
-<!--                <comment>Risk assessment level</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskCompleted" type="string">-->
-<!--            <column name="RISK_COMPLETED" length="1" not-null="true">-->
-<!--                <comment>Risk Assessment Completed: When set (T)rue this field indicates that the Risk Assessment has-->
-<!--                    been Completed.-->
-<!--                </comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskCompletedBy" type="string">-->
-<!--            <column name="RISK_COMPLETED_BY" length="8">-->
-<!--                <comment>Login id who completed the Risk Assessment</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="isRiskTextRevised" type="string">-->
-<!--            <column name="IS_RISK_TEXT_REVISED" length="1" not-null="true">-->
-<!--                <comment>Is Risk Assessment Text Revised: When set (T)rue this field indicates that the text field of a-->
-<!--                    memo has been modified.-->
-<!--                </comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="isRiskAttachmentRevised" type="string">-->
-<!--            <column name="IS_RISK_ATTACHMENT_REVISED" length="1" not-null="true">-->
-<!--                <comment>Is Risk Assessment Attachment Revised: When set (T)rue this field indicates that the Attachment-->
-<!--                    has been modified.-->
-<!--                </comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="dateRiskCompleted" type="timestamp">-->
-<!--            <column name="DATE_RISK_COMPLETED" length="7">-->
-<!--                <comment>The date when the Risk Assessment has been completed</comment>-->
-<!--            </column>-->
-<!--        </property>-->
         <property name="taskPlanComplete" type="string">
             <column name="TASK_PLAN_COMPLETE" length="1" not-null="true">
                 <comment>A (T)rue or (F)alse field which indicates if the Task Plan has been completed.</comment>
