@@ -1,4 +1,4 @@
-// LINT_TAG C23318D1C731E041641A91D8A6EE64EDC0C9FD6C5B1A7453BFEBBD5BB6845BB3
+// LINT_TAG CB0ECAB39C479865B54E05D8AAFF62BD2FF0637896E3C4B4A5D26E47F772521F
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -73,7 +73,7 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -137,6 +137,11 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
                 this.domain.selectedVoidDocumentIndex = this.domain.currentGridDataResults.indexOf(e.data);
                 this.updateGridRow();
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
         return gridConfig;
     }
