@@ -407,8 +407,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             }
             String[] companyCodeList = sapOptions.companyCodes.split(";");
             Date lastRan = hostDateObj.getDateModified();
-            Date hostRecordDate = null;
-            Date currentDate = lastRan;
+            Date currentDate = null;
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             InterfaceRestService restService = getSAPRestService(agentInfo);
@@ -416,6 +415,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 for(String companyCode : companyCodeList) {
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostCustomer = getHostRecords(restService, url, agentInfo, logId, logs);
+                    Date maxDateForCurrentPlantCode = lastRan;
                     for (JsonNode customer : hostCustomer) {
                         StgCustomer stgCustomer = populateCustomerFromJSON(customer, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -428,10 +428,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         JsonNode customerSiteContacts = customer.get("Customercnct");
                         response = processSubAgentCustomerSiteContacts(customerSiteContacts, agentInfo, logId, logs, customerSite.get("Adrnr").asText());
 
-                        hostRecordDate = stgCustomer.getHostLastModifiedDate();
-                        if (hostRecordDate != null && hostRecordDate.after(currentDate)) { /// Todo When New field Erdat will be added remove null checking and take max betn Update and Insert.
-                            currentDate = hostRecordDate;
+                        Date hostRecordDate = stgCustomer.getHostLastModifiedDate();
+                        if (hostRecordDate != null) { /// Todo When New field Erdat will be added remove null checking and take max betn Update and Insert.
+                            maxDateForCurrentPlantCode = hostRecordDate;
                         }
+                    }
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
                     }
                 }
             } finally {
