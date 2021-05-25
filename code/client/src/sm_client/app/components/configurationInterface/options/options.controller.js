@@ -1,4 +1,4 @@
-// LINT_TAG 1AF9133EF3D5888AB7ED3B1C708F8DE755417EC01F248301EC5724E71B51B14C
+// LINT_TAG FE6311D0B056273AE0FCBC4F05AB596EB57D29B68CA0EF635F20813879B2BDCB
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -325,7 +325,7 @@ class optionsController extends configurationInterface {
     getSAPVendorGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.optionsService.getSAPVendorGridColumns(this.vari[0]);
+        gridConfig.columns = this.optionsService.getSAPVendorGridColumns(this.vari[0], this);
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -337,17 +337,72 @@ class optionsController extends configurationInterface {
             "allowDeleting": !this.screenIsViewOnly
         };
 
-        //@TODO add validation to save both po and company code
         gridConfig.onRowInserted = (e) => {
             self.domain.recordEdited = true;
+            self.clearSAPVendorOptionFlags(self);
         };
         gridConfig.onRowRemoved = (e) => {
             self.domain.recordEdited = true;
         };
         gridConfig.onRowUpdated = (e) => {
             self.domain.recordEdited = true;
+            self.clearSAPVendorOptionFlags(self);
+        };
+        gridConfig.onEditCanceled = (e) => {
+            self.clearSAPVendorOptionFlags(self);
+        };
+        gridConfig.onInitNewRow = (e) => {
+            self.sapVendorOptionAdd = true;
+        };
+        gridConfig.onEditingStart = (e) => {
+            self.sapVendorOptionEdit = true;
+            self.sapVendorOptionEditIndex = e.component.getRowIndexByKey(e.data);
         };
         return gridConfig;
+    }
+
+    validateSAPVendorOptionPurchasingOrg(params) {
+        let self = params.rule.context;
+        if (self.isNullOrEmptyString(params.data.purchasingOrganization)) {
+            params.rule.message = self.vari[0].BLANK_PURCHASING_ORGANIZATION;
+            return false;
+        }
+        return self.validateSAPVendorOptionRow(params, self);
+    }
+
+    validateSAPVendorOptionCompanyCode(params) {
+        let self = params.rule.context;
+        if (self.isNullOrEmptyString(params.data.companyCode)) {
+            params.rule.message = self.vari[0].BLANK_COMPANY_CODE;
+            return false;
+        }
+        return self.validateSAPVendorOptionRow(params, self);
+    }
+
+    validateSAPVendorOptionRow(params, self) {
+        let dupIndex = -1;
+        let currentGridList = self.interfaceAgentOptionsData.vendorOrganizationList;
+        let hasVal = currentGridList.some((element) => {
+            return element.purchasingOrganization == params.data.purchasingOrganization
+                    && element.companyCode == params.data.companyCode;
+        });
+        if (self.sapVendorOptionEdit) {
+            dupIndex = currentGridList.findIndex((element) => {
+                return element.purchasingOrganization == params.data.purchasingOrganization
+                    && element.companyCode == params.data.companyCode;
+            });
+        }
+        if (hasVal && (self.sapVendorOptionAdd
+            || (self.sapVendorOptionEdit && dupIndex != -1 && dupIndex != self.sapVendorOptionEditIndex))) {
+            params.rule.message = self.vari[0].DUPLICATE_SAP_VENDOR_OPTION;
+            return false;
+        }
+        return true;
+    }
+
+    clearSAPVendorOptionFlags(self) {
+        self.sapVendorOptionAdd = false;
+        self.sapVendorOptionEdit = false;
     }
 }
 
