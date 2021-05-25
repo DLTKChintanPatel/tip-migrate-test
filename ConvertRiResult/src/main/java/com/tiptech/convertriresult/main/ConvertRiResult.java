@@ -1,4 +1,4 @@
-// LINT_TAG FA7E38DC5EE25EDE24EC0BB412C8D3802F947785FCBF7454BC92182D658BDCA5
+// LINT_TAG 2FA12A67DBED8F7246647BA392AC92E419323C50533154576B4A8A1956D1C816
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.domain.GCritAttach;
@@ -12,6 +12,8 @@ import com.tiptech.convertriresult.domain.RiSrcResult;
 import com.tiptech.convertriresult.domain.RiSrcResultAudit;
 import com.tiptech.convertriresult.domain.ZNextId;
 import com.tiptech.convertriresult.util.HostConnectionUtils;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
@@ -25,10 +27,10 @@ import javax.persistence.criteria.Root;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
-import java.util.GregorianCalendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.convertriresult.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
@@ -39,37 +41,80 @@ public class ConvertRiResult {
     private Session session;
 
     public void convertRiResult(String[] args) throws Exception {
-        if (args.length == 6) {
+        if (args.length == 4) {
             dbType = args[0];
             sessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration(args[0], args[1], args[2], args[3]);
             session = sessionFactory.openSession();
             session.beginTransaction();
 
-            SimpleDateFormat parser = new SimpleDateFormat("yyyy-MM-dd");
-            Date startDate = parser.parse(args[4]);
-            Date endDate = parser.parse(args[5]);
-//            Date now = getDBCurrentDate();
-            List<RiRecord> riRecords = getRiRecords(startDate, endDate);
-            System.out.println("Results count: " + riRecords.size());
+            Date startDate = getStartDate();
+
+            System.out.println("Start Date: " + startDate);
+
+            List<String> businessUnits = getBusinessUnits();
+
+            List<RiRecord> riRecords = getRiRecords(startDate);
+            Map<Pair<Long, String>, RiRecord> riRecordMap = new HashMap();
             for(RiRecord riRecord : riRecords) {
-                if("S".equals(riRecord.getInspOrigin())) {
-                    List<RiSrcResult> riSrcResults = getRiSrcResults(riRecord);
-                    for(RiSrcResult riSrcResult : riSrcResults) {
-                        convertSingleRiSrcResult(riRecord, riSrcResult);
-                    }
-                } else {
-                    List<RiResult> riResults = getRiResults(riRecord);
-                    for(RiResult riResult : riResults) {
-                        convertSingleRiResult(riRecord, riResult);
-                    }
-                }
+                riRecordMap.put(new ImmutablePair<>(riRecord.getRisn(), riRecord.getBusinessUnit()), riRecord);
             }
+
+            List<RiResult> riResults = getRiResults(startDate, businessUnits);
+            List<RiSrcResult> riSrcResults = getRiSrcResults(startDate, businessUnits);
+
             session.getTransaction().commit();
+
+            for(RiResult riResult : riResults) {
+                session.beginTransaction();
+                RiRecord riRecord = riRecordMap.get(new ImmutablePair<>(riResult.getRisn(), riResult.getBusinessUnit()));
+                if(!isNull(riRecord)) {
+                    convertSingleRiResult(riRecord, riResult);
+                }
+                session.getTransaction().commit();
+            }
+
+            for(RiSrcResult riSrcResult : riSrcResults) {
+                session.beginTransaction();
+                RiRecord riRecord = riRecordMap.get(new ImmutablePair<>(riSrcResult.getSrcsn(), riSrcResult.getBusinessUnit()));
+                if(!isNull(riRecord)) {
+                    convertSingleRiSrcResult(riRecord, riSrcResult);
+                }
+                session.getTransaction().commit();
+            }
+
             session.close();
             sessionFactory.close();
         } else {
-            System.err.println("Usage: java -jar <jar file> {MSSQL | Oracle} db-url db-username db-password start-date end-date (dates are yyyy-MM-dd)");
+            System.err.println("Usage: java -jar <jar file> {MSSQL | Oracle} db-url db-username db-password");
         }
+    }
+
+    public Date getStartDate() throws Exception {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT UPDATE_FILENAME, VERSION, STARTED, COMPLETED FROM SQL_UPDATE ORDER BY UPDATE_FILENAME DESC;");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        List<Object[]> items = query.list();
+        Date startDate = new SimpleDateFormat("yyyy-MM-dd").parse("2020-03-25");
+        for(Object[] item : items) {
+            String updateFilename = (String)item[0];
+            Date started = (Date)item[2];
+            Date completed = (Date)item[3];
+            if(updateFilename.compareTo("m200325a") >= 0) {
+                if(!isNull(completed)) {
+                    startDate = completed;
+                } else if(!isNull(started)) {
+                    startDate = started;
+                }
+            }
+        }
+        return startDate;
+    }
+
+    public List<String> getBusinessUnits() {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT BUSINESS_UNIT FROM G_BUSINESS_UNIT WHERE ATTACHMENT_OBTAIN_TEMPLATE = 'T';");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        return query.list();
     }
 
     public void convertSingleRiResult(RiRecord riRecord, RiResult riResult) {
@@ -249,30 +294,29 @@ public class ConvertRiResult {
         return currentDate;
     }
 
-    private List<RiRecord> getRiRecords(Date startDate, Date endDate) {
-        Calendar calendar = new GregorianCalendar();
-        calendar.setTime(endDate);
-        calendar.add(Calendar.DATE, 1);
-        endDate = calendar.getTime();
+    private List<RiRecord> getRiRecords(Date startDate) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
         Root<RiRecord> root = criteria.from(RiRecord.class);
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.greaterThanOrEqualTo(root.get("dateModified"), startDate));
-        predicates.add(builder.lessThan(root.get("dateModified"), endDate));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RiRecord> response = session.createQuery(criteria).getResultList();
         return response;
     }
 
-    private List<RiResult> getRiResults(RiRecord riRecord) {
+    private List<RiResult> getRiResults(Date startDate, List<String> businessUnits) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiResult> criteria = builder.createQuery(RiResult.class);
-        Root<RiResult> root = criteria.from(RiResult.class);
-        List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("risn"), riRecord.getRisn()));
-        predicates.add(builder.equal(root.get("businessUnit"), riRecord.getBusinessUnit()));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        Root<RiRecord> riRecordRoot = criteria.from(RiRecord.class);
+        Root<RiResult> riResultRoot = criteria.from(RiResult.class);
+        List<Predicate> predicates = new ArrayList<>(5);
+        predicates.add(builder.equal(riResultRoot.get("risn"), riRecordRoot.get("risn")));
+        predicates.add(builder.greaterThanOrEqualTo(riRecordRoot.get("dateModified"), startDate));
+        predicates.add(builder.notEqual(riRecordRoot.get("inspOrigin"), "S"));
+        predicates.add(builder.in(riRecordRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(riResultRoot.get("businessUnit"), riRecordRoot.get("businessUnit")));
+        criteria.select(riResultRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RiResult> response = session.createQuery(criteria).getResultList();
         return response;
     }
@@ -288,14 +332,18 @@ public class ConvertRiResult {
         return response;
     }
 
-    private List<RiSrcResult> getRiSrcResults(RiRecord riRecord) {
+    private List<RiSrcResult> getRiSrcResults(Date startDate, List<String> businessUnits) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiSrcResult> criteria = builder.createQuery(RiSrcResult.class);
-        Root<RiSrcResult> root = criteria.from(RiSrcResult.class);
-        List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("srcsn"), !isNull(riRecord.getSrcsn()) && riRecord.getSrcsn() != 0 ? riRecord.getSrcsn() : riRecord.getRisn()));
-        predicates.add(builder.equal(root.get("businessUnit"), riRecord.getBusinessUnit()));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        Root<RiRecord> riRecordRoot = criteria.from(RiRecord.class);
+        Root<RiSrcResult> riSrcResultRoot = criteria.from(RiSrcResult.class);
+        List<Predicate> predicates = new ArrayList<>(5);
+        predicates.add(builder.equal(riSrcResultRoot.get("srcsn"), riRecordRoot.get("risn")));
+        predicates.add(builder.greaterThanOrEqualTo(riRecordRoot.get("dateModified"), startDate));
+        predicates.add(builder.equal(riRecordRoot.get("inspOrigin"), "S"));
+        predicates.add(builder.in(riRecordRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(riSrcResultRoot.get("businessUnit"), riRecordRoot.get("businessUnit")));
+        criteria.select(riSrcResultRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RiSrcResult> response = session.createQuery(criteria).getResultList();
         return response;
     }
