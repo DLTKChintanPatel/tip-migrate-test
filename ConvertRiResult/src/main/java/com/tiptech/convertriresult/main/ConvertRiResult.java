@@ -1,4 +1,4 @@
-// LINT_TAG 101AA9F3396244536229C69BE756B4F636D87AB0BF78C7C90C2D45D3FB5C694A
+// LINT_TAG FA7E38DC5EE25EDE24EC0BB412C8D3802F947785FCBF7454BC92182D658BDCA5
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.domain.GCritAttach;
@@ -134,7 +134,7 @@ public class ConvertRiResult {
         if(!riSrcResultAudits.isEmpty()) {
             RiSrcResultAudit first = riSrcResultAudits.get(0);
             if (first.getResultAttachmentGrp() != 0) {
-                System.out.println("Converting Source Receiver Number: " + riRecord.getReceiverNum() + " Source SN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
+                System.out.println("Converting Source Number: " + riRecord.getReceiverNum() + " Source SN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
                 List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
                 RiSrcResultAudit last = riSrcResultAudits.get(riSrcResultAudits.size() - 1);
                 long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
@@ -181,7 +181,7 @@ public class ConvertRiResult {
                 copyProperties(riSrcResult, newRiSrcResultAudit);
                 session.save(newRiSrcResultAudit);
             } else {
-                System.out.println("Skipping Source Receiver Number: " + riRecord.getReceiverNum() + " Source RISN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
+                System.out.println("Skipping Source Number: " + riRecord.getReceiverNum() + " Source SN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
             }
         }
     }
