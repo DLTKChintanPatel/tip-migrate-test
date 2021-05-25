@@ -43,9 +43,9 @@ public class SFEDashboardDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append(" SELECT DISTINCT  WOS.OPERATOR,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,\n");
+        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,\n");
         sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS AS STANDARD,\n");
-        sql.append("DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()) AS 'TIME_SPENT' \n");
+        sql.append("(((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/WOS.OPERATION_HOURS) * 100) AS TIME_SPENT_PERCENTAGE \n");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
         sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
         sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
@@ -84,10 +84,30 @@ public class SFEDashboardDAO extends BaseDAO {
 //        try {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT DISTINCT WOS.OPERATOR, SFE_CLOCK.OPERATION_CODE,SFE_CLOCK.CLOCK_IN_OUT_TIME,SFE_CLOCK.WORK_ORDER \n");
-        sql.append("FROM SFE_CLOCK \n");
-        sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = SFE_CLOCK.OPERATION_CODE AND WOS.WORK_ORDER = SFE_CLOCK.WORK_ORDER \n");
-        sql.append("WHERE WOS.OPERATOR=:loginId \n");
+        sql.append("SELECT DISTINCT SFC.LOGINID, SFC.OPERATION_CODE, \n");
+        sql.append("SFC.CLOCK_IN_OUT_TIME,SFC.WORK_ORDER \n");
+        sql.append("FROM SFE_CLOCK SFC \n");
+        sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = SFC.OPERATION_CODE AND WOS.WORK_ORDER = SFC.WORK_ORDER \n");
+        sql.append("WHERE SFC.LOGINID=:loginId \n");
+
+
+
+
+//        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER\n");
+//        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS AS STANDARD,\n");
+//        sql.append("DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()) AS 'TIME_SPENT' \n");
+//        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
+//        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
+//        sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
+//        sql.append(" WHERE I.LOGINID = :loginId AND I.BUSINESS_UNIT=:businessUnit \n");
+//        sql.append(" AND NOT EXISTS ( \n");
+//        sql.append(" SELECT 1 \n");
+//        sql.append("FROM SFE_CLOCK O \n");
+//        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
+//        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
+//        sql.append("AND TRANSACT_TYPE = 'O' \n");
+//        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
+//        sql.append("); \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
