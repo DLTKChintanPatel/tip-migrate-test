@@ -85,12 +85,12 @@
       </column>
     </property>
     <property name="allowReassignEmailCc" type="string">
-      <column length="1" name="ALLOW_REASSIGN_EMAIL_CC" not-null="true" default="F">
+      <column length="1" name="ALLOW_REASSIGN_EMAIL_CC" not-null="true" default="'F'">
         <comment>Reassignment CC Email: CC Email user the when reassigning a document to a different Login ID / Approval Group</comment>
       </column>
     </property>
     <property name="alwOverrideCaReq" type="string">
-      <column length="1" name="ALW_OVERRIDE_CA_REQ" not-null="true" default="F">
+      <column length="1" name="ALW_OVERRIDE_CA_REQ" not-null="true" default="'F'">
         <comment>Allow User to Override FME Type CA Requirement setting for Task Plans</comment>
       </column>
     </property>
