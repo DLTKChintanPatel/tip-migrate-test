@@ -33,14 +33,15 @@ Begin
     [TYPE] nvarchar(2)  NOT NULL,
     TYPE_REV numeric(10,0) NOT NULL,
     TYPE_DESC nvarchar(30)  NULL,
-    FLW_ASSIGNMNT nvarchar(30)  NULL,
+    FLW_ASSIGNMNT nvarchar(8)  NULL,
 	APPROVE_ASSIGNMNT nvarchar(8)  NULL,
     WAIT_CLS_ASSIGNMNT nvarchar(8)  NULL,
-	DFLT_RESP_DAYS numeric(10) NULL,
+	DFLT_RESP_DAYS numeric(10,0) NULL,
     ALW_VD_FROM_NEW nvarchar(1)  NOT NULL,
     ALW_VD_FROM_WCA nvarchar(1)  NOT NULL,
     ALW_VD_FROM_WA nvarchar(1)  NOT NULL,
     ALW_VD_FROM_WFL nvarchar(1)  NOT NULL,
+	ALW_VD_FROM_WCL nvarchar(1)  NOT NULL,
     ALW_VD_FROM_CLS nvarchar(1)  NOT NULL,
 	PN_VALIDATE nvarchar(1) NULL,
 	CONTRACT_VALIDATE nvarchar(1) NULL,
@@ -253,7 +254,7 @@ Begin
     RSK_TYPE_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
     CONSTRAINT RSK_TYPE_HIST_PK PRIMARY KEY (RSK_TYPE_HIST_PK)
     );
-    CREATE UNIQUE INDEX RSK_TYPE_HIST001 ON RSK_TYPE_HIST (  TYPE, TYPE_REV , BUSINESS_UNIT );
+    CREATE UNIQUE INDEX RSK_TYPE_HIST001 ON RSK_TYPE_HIST ( [TYPE], TYPE_REV , BUSINESS_UNIT );
 	end;
 
 	-- ----------------------------------------------------------------------
