@@ -94,11 +94,19 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
-                "dataField": 'timeSpent',
-                "caption":   lang.PERCENTAGE_CONSUMED
+                "dataField": 'timeSpentPercentage',
+                "caption":   lang.PERCENTAGE_CONSUMED,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.timeSpentPercentage;
+                    if (options.data.timeSpentPercentage > '100') {
+                        container.addClass('tip-red-background');
+                    } else if (options.data.timeSpentPercentage > '90') {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.timeSpentPercentage <= 80 ) {
+                        container.addClass('tip-green-background');
+                    }
             }
-
-
+         }
         ];
         return columns;
     }
