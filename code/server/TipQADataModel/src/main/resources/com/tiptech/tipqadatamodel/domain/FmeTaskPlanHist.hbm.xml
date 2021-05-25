@@ -97,7 +97,7 @@
             </column>
         </property>
         <property name="caRequired" type="string">
-            <column name="CA_REQUIRED" length="1" not-null="true" default="F">
+            <column name="CA_REQUIRED" length="1" not-null="true" default="'F'">
                 <comment>A T/F field referring to CA Required</comment>
             </column>
         </property>
@@ -137,7 +137,7 @@
             </column>
         </property>
         <property name="taskComplete" type="string">
-            <column name="TASK_COMPLETE" length="1" not-null="true">
+            <column name="TASK_COMPLETE" length="1" not-null="true" default="'F'">
                 <comment>Task Complete: When set (T)rue this field indicates that the task is completed.</comment>
             </column>
         </property>
@@ -201,11 +201,6 @@
                 <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>
             </column>
         </property>
-<!--        <property name="daysRequired" type="long">-->
-<!--            <column name="DAYS_REQUIRED" precision="4" scale="0">-->
-<!--                <comment>A numeric field refering to Days Required .</comment>-->
-<!--            </column>-->
-<!--        </property>-->
         <property name="taskSequence" type="java.lang.Long">
             <column name="TASK_SEQUENCE" precision="10" scale="0">
                 <comment>The numeric sequence (sort order) of tasks in an FME Task Plan.</comment>

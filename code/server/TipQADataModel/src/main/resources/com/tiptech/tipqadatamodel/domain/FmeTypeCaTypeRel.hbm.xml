@@ -39,7 +39,7 @@
     </database-object>
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "FME_TASK_PLAN001" ON "FME_TASK_PLAN" ("TPSN", "BUSINESS_UNIT")
+            CREATE UNIQUE INDEX "FME_TYPE_CA_TYPE_REL001" ON "FME_TYPE_CA_TYPE_REL" ("FME_TYPE", "CA_TYPE", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>
