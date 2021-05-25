@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
@@ -20,6 +21,8 @@ import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
@@ -109,6 +112,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     private StgRoutingDAO stgRoutingDAO;
 
+    @Autowired
+    private StgBomDAO stgBomDAO;
+
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
 
@@ -144,6 +150,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 break;
             case WORK_CENTER:
                 agentUrl = "etworkcenterSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
+                break;
+            case BOM:
+                agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Stlan eq '%bomId%' &$expand=BOMHearderToItem&";
                 break;
             default:
                 break;
@@ -1035,5 +1044,157 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             return date1;
         }
         return date1.after(date2) ? date1 : date2;
+    }
+
+    @Override
+    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            if(isNullorEmpty(sapOptions.plantCodes)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Bom agent Error: 'Plant Code' is empty");
+                return false;
+            }
+            String [] plantCodes = sapOptions.plantCodes.split(";");
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.BOM);
+            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            try {
+                for(String plantCode : plantCodes) {
+                    String url = originalUrl.replace("%plantCode%", plantCode);
+                    url = url.replace("%bomId%", "1");
+                    Date maxDateForCurrentPlantCode = lastRan;
+                    ArrayNode hostBomUpperList = getHostRecords(restService, url, agentInfo, logId, logs);
+                    for (JsonNode bomUpper : hostBomUpperList) {
+
+                        StgBomUpper stgBomUpper = populateBomUpperFromJSON(bomUpper, agentInfo);
+                        stgBomUpper.setHostOrganization(plantCode);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Bom record: " + stgBomUpper.getBomUpperId(), logs);
+                        response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+
+                        JsonNode bomLowerNode = bomUpper.get("BOMHearderToItem");
+                        saveStgBomLower(bomLowerNode, agentInfo, logId, logs, stgBomUpper.getBomUpperId());
+                        Date hostRecordDate = stgBomUpper.getHostLastModifiedDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
+                    }
+
+                }
+            } finally {
+                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processAgentBom Exception: " + ex.getMessage(), logs, stackTrace);
+            logger.error("InterfaceSAPToTipQaService.processAgentBom Exception ", ex);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+        }
+        return response;
+    }
+
+    private void saveStgBomLower(JsonNode bomLowerNode, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, Long upperBomId) throws Exception {
+        ArrayNode bomLowerList = (ArrayNode) bomLowerNode.get("results");
+        for (JsonNode bomLower : bomLowerList) {
+            StgBomLower stgBomLower = populateBomLowerFromJSON(bomLower, agentInfo, upperBomId);
+            stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+        }
+    }
+
+    public StgBomLower populateBomLowerFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo, Long upperBomId) {
+        StgBomLower stgBomLower = new StgBomLower();
+        BigDecimal componentConfigId = convertLongToBigDecimal(lowerBomObject.get("Stlkn").asLong());
+        BigDecimal llOrder = BigDecimal.ZERO;
+
+        if (componentConfigId != null) {
+            String llComponentBomConfigId = componentConfigId.toString();
+            stgBomLower.setLlComponentBomConfigId(llComponentBomConfigId);
+
+            if (llComponentBomConfigId.length()>7) {
+                llComponentBomConfigId = llComponentBomConfigId.substring(0, 7) + "." + llComponentBomConfigId.substring(7, Math.min(13, llComponentBomConfigId.length()));
+            }
+            llOrder = new BigDecimal(llComponentBomConfigId);
+        }
+
+        stgBomLower.setBomUpperId(upperBomId);
+        stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgBomLower.setLlOrder(llOrder);
+        stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
+        stgBomLower.setLlPartRev(null); // TODO depend on Feedback.
+        stgBomLower.setLlQuantity(null); // TODO depend on Feedback.
+        stgBomLower.setLlComponentFindNumber(null); // TODO depend on Feedback.
+        String llComments = null;
+        stgBomLower.setLlRefDesignator(null); // TODO depend on Feedback.
+        stgBomLower.setLlQtyType(null); // TODO depend on Feedback.
+        stgBomLower.setLlComponentReleaseDate(null); // TODO depend on Feedback.
+        stgBomLower.setLlEffectStartDate(new Date(lowerBomObject.get("Datuv").asLong()));
+        stgBomLower.setLlEffectEndDate(null); // TODO depend on Feedback.
+        stgBomLower.setLlSupplyType(null); // TODO depend on Feedback.
+        setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
+
+        if(true){
+            Long value = 1L;
+            stgBomLower.setStepOrder(null);
+        }
+
+        /*
+        if (llComments != null) {
+            ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
+            long mtsn = zNextIdForMemoText.getNextId();
+            mtsn = memosDAO.updateMemo("SN", llComments, agentInfo.getBusinessUnit() , mtsn);
+            stgBomLower.setLlCustMtsn(mtsn);
+        } */
+        // TODO depend on feedback
+        return stgBomLower;
+    }
+
+    private void setDefaultValuesForBomLowerLevel(StgBomLower stgBomLower, AgentInfoDTO agentInfo) {
+        stgBomLower.setTraceBySerialNumber("F");
+        stgBomLower.setTraceByLotCode("F");
+        stgBomLower.setTraceByDateCode("F");
+        stgBomLower.setTraceByReceiverNumber("F");
+        stgBomLower.setLlComponentRelease("T");
+        stgBomLower.setTraceByUid("F");
+        stgBomLower.setTraceByHeatCode("F");
+        stgBomLower.setTraceByWorkOrder("F");
+        stgBomLower.setTraceByShelfLife("F");
+        stgBomLower.setTimeControlledItem("F");
+        stgBomLower.setSoftwareRequired("F");
+        stgBomLower.setItemType("F");
+        stgBomLower.setSoftwareType("F");
+        stgBomLower.setAttachmentGrp(0);
+        stgBomLower.generateDefaultValues(agentInfo);
+    }
+
+    private StgBomUpper populateBomUpperFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo) throws Exception {
+        StgBomUpper stgBomUpper = new StgBomUpper();
+        stgBomUpper.setBomUpperId(lowerBomObject.get("Stlnr").asLong());
+        stgBomUpper.generateDefaultValues(agentInfo);
+        stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
+        stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
+        stgBomUpper.setUlPartRev(lowerBomObject.get("Revlv").asText());
+        stgBomUpper.setTransType(getTransType(lowerBomObject.get("Lkenz").asText()));
+        stgBomUpper.setWorkOrder("N/A");
+        stgBomUpper.setUlBomMtsn(0L);
+        stgBomUpper.setAttachmentGrp(0L);
+        stgBomUpper.setAlternate(lowerBomObject.get("Stlal").asText());
+        Date hostLastCreatedDate = parseDateFromJSON(lowerBomObject.get("Andat").asText());
+        Date hostLastUpdateDate = parseDateFromJSON(lowerBomObject.get("Aedat").asText());
+        stgBomUpper.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate,hostLastUpdateDate));
+        //stgBomUpper.setBomConfigId(null); // TODO Wating for feedback
+        return stgBomUpper;
     }
 }
