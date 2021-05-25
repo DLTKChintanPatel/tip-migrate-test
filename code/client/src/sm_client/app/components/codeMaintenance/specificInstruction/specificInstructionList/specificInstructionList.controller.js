@@ -1,4 +1,4 @@
-// LINT_TAG BD1A2BE9CD9BA3155D740EE3F1EAEF49B6F5730EB773DB3F4E42B55C502843BA
+// LINT_TAG C99D51DD694A4943E61FC97120D7C28A4E308F3984CA93EA19FBE3E8D2A34399
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -390,15 +390,12 @@ class SpecificInstructionListController extends SpecificInstructionController {
     }
 
     processToDeleteSpcificIns() {
-        let params = {};
-        params =  {
-            "isSpecificInstructionDetailUpdated":  true,
-            "isSpecificInstructionCommentUpdated": false,
-            "snSpecificInstruction":               this.specificInstructionRecord
+        let params = {
+            "specInstructions": this.specificInstructionRecord,
         };
-        this.specificInstructionListService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+        this.dataService.deletespecificinstructiondata(params).then( data =>{
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element( "#specificInstructionWarningModal" ).modal( "show" );
             } else {
                 let rowIndex = this.specificInstructionGridData.findIndex(rec => {
