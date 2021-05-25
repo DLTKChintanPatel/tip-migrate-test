@@ -84,8 +84,8 @@ public class SFEDashboardDAO extends BaseDAO {
 //        try {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT DISTINCT SFC.LOGINID, SFC.OPERATION_CODE,SFC.WORK_ORDER, \n");
-        sql.append("SFC.CLOCK_IN_OUT_TIME \n");
+        sql.append("SELECT DISTINCT SFC.LOGINID, SFC.OPERATION_CODE, \n");
+        sql.append("SFC.CLOCK_IN_OUT_TIME,SFC.WORK_ORDER \n");
         sql.append("FROM SFE_CLOCK SFC \n");
         sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = SFC.OPERATION_CODE AND WOS.WORK_ORDER = SFC.WORK_ORDER \n");
         sql.append("WHERE SFC.LOGINID=:loginId \n");
