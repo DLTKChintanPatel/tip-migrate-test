@@ -1,4 +1,4 @@
-// LINT_TAG 531DF2AE8A858835A43D6433DACFDC9265C3A54D41EC961AA288B6B65C2403A9
+// LINT_TAG 101AA9F3396244536229C69BE756B4F636D87AB0BF78C7C90C2D45D3FB5C694A
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.domain.GCritAttach;
@@ -134,7 +134,7 @@ public class ConvertRiResult {
         if(!riSrcResultAudits.isEmpty()) {
             RiSrcResultAudit first = riSrcResultAudits.get(0);
             if (first.getResultAttachmentGrp() != 0) {
-                System.out.println("Converting Source Receiver Number: " + riRecord.getReceiverNum() + " Source RISN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
+                System.out.println("Converting Source Receiver Number: " + riRecord.getReceiverNum() + " Source SN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
                 List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
                 RiSrcResultAudit last = riSrcResultAudits.get(riSrcResultAudits.size() - 1);
                 long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
