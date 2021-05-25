@@ -1,4 +1,4 @@
-// LINT_TAG 6DA5ED9BE955D90E1DF77E01BB862E1B520A08E16D58F8D43CB7420FA7A11AD5
+// LINT_TAG 20C88600DDF9398113A0282DAC27959C8DCE42AAB8F1F2EF5A6C147A18886034
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -600,6 +600,11 @@ class ncClosureController extends NonconformanceController {
         } else {
             let self = this;
             this.updateMemosTextForLetter();
+            if (this.isPhysicalQtyGreaterThanNcQty()) {
+                let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             this.ncClosureService.saveNcClosure( params ).then( data => {
                 let dataaaaa = angular.copy(data);
                 $log.info( 'Received: ', dataaaaa );
@@ -623,7 +628,7 @@ class ncClosureController extends NonconformanceController {
                         if (!self.processClick) {
                             self.checkFromState();
                             let isAutoDisplayPopup67 = self.ncType ? (self.ncType.frcDsplyClsPop == 'T' && self.ncRecord.ncStatus == 'WCL' && self.ncType.typeClsPopup == 67) : false;
-                            if(isAutoDisplayPopup67 && self.ncLineItem.popupComplete == 'F') {
+                            if (isAutoDisplayPopup67 && self.ncLineItem.popupComplete == 'F') {
                                 self.openPopup67();
                             }
                         }
@@ -638,6 +643,17 @@ class ncClosureController extends NonconformanceController {
             } );
         }
         return deferred.promise;
+    }
+
+    isPhysicalQtyGreaterThanNcQty() {
+        let physicalQty = 0;
+        for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if (physicalQty > this.ncRecord.ncQtyNc) {
+            return true;
+        }
+        return false;
     }
 
     checkFromState () {

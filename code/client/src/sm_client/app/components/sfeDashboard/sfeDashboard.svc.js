@@ -11,24 +11,24 @@ class SfeDashboardService  {
         return this.dataService.getOperatorStatus(params).then(result => result.data);
     }
 
-    getOperatorRecentActivity(loginId) {
-        return this.dataService.getOperatorRecentActivity(loginId).then(result => result.data);
+    getOperatorRecentActivity(params) {
+        return this.dataService.getOperatorRecentActivity(params).then(result => result.data);
     }
 
-    reorderDashboardRecentActivityRows(loginId) {
-        return this.dataService.getOperatorRecentActivity(loginId).then(result => result.data);
+    reorderDashboardRecentActivityRows(params) {
+        return this.dataService.getOperatorRecentActivity(params).then(result => result.data);
     }
 
-    getOperatorNcActivity(loginId) {
-        return this.dataService.getOperatorNcActivity(loginId).then(result => result.data);
+    getOperatorNcActivity(params) {
+        return this.dataService.getOperatorNcActivity(params).then(result => result.data);
     }
 
-    getOperatorSkills(loginId) {
-        return this.dataService.getOperatorSkills(loginId).then(result => result.data);
+    getOperatorSkills(params) {
+        return this.dataService.getOperatorSkills(params).then(result => result.data);
     }
 
-    getUnassignedOperations(loginId) {
-        return this.dataService.getUnassignedOperations(loginId).then(result => result.data);
+    getUnassignedOperations(params) {
+        return this.dataService.getUnassignedOperations(params).then(result => result.data);
     }
 
     saveSfeOperator(request) {
@@ -94,11 +94,22 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
-                "dataField": 'timeSpent',
-                "caption":   lang.PERCENTAGE_CONSUMED
+                "dataField": 'timeSpentPercentage',
+                "caption":   lang.PERCENTAGE_CONSUMED,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.timeSpentPercentage;
+                    if (options.data.timeSpentPercentage > '100') {
+                        container.addClass('tip-red-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage > '90') {
+                        container.addClass('tip-yellow-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage <= 80 ) {
+                        container.addClass('tip-green-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    }
             }
-
-
+         }
         ];
         return columns;
     }
@@ -107,6 +118,11 @@ class SfeDashboardService  {
         var lang = self.vari[0];
         let thisSvc = this;
         let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption":   lang.OPERATOR_NAME
+            },
             {
                 "alignment": 'center',
                 "dataField": 'operatorCode',
@@ -128,20 +144,9 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment": 'center',
-                "dataField": 'duration',
-                "caption":   lang.DURATION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'standard',
-                "caption":   lang.STANDARD
-            },
-
-            {
-                "alignment": 'center',
-                "dataField": 'timeSpent',
-                "caption":   lang.PERCENTAGE_CONSUMED
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER
             }
 
         ];

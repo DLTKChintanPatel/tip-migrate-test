@@ -50,7 +50,7 @@
                     </div>
                     <div class="col-sm-5">
                         <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.typeSpecTitle" name="none" autocomplete="off"
+                        ng-model="vm.domain.currentSelectedRecord.typeSpecTitle" name="none" autocomplete="off" maxlength="70"
                         ng-focus="vm.helpModalListener(vm.vari[0].REPORT_TITLE, 'Report_Title', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:4')" >
                     </div>
                 </div>
@@ -286,7 +286,7 @@
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.chTypeExt.notiTempltReassigned"
-                                       ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                                       ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" maxlength="100"
                                        ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:26')"/>
                                 <span ng-click="vm.openNotificationTemplateFindForm()"
                                       ng-hide="vm.domain.isScreenReadOnly"

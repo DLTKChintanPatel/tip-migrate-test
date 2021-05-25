@@ -1,4 +1,4 @@
-// LINT_TAG 69E51050A720ED953EED6FECBB6A3D9F196299B5B2A20FFCAADFE61BB9075C8B
+// LINT_TAG B8B28637BB65311C8E1D4132C9DE47FA77E667CEF7BFB4F9C1B8E419705FC5A2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1677,11 +1677,11 @@ class ncDispositionController extends NonconformanceController {
                         this.ncData.nclinesCls = data.ncLineCls;
                         this.domain.lineItemUpdated = true;
                     }
-                    
-                    if(autoDisplayPopup) {
+
+                    if (autoDisplayPopup) {
                         this.openPopup67();
                     }
-                    
+
                     this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
                         this.ncData.nclinesD = data.ncLineDList;
                         this.resetMemoTextFlags();
@@ -2843,7 +2843,7 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    setActiveRecord ( index , autoDisplayPopup) {
+    setActiveRecord ( index, autoDisplayPopup) {
         $log.info( 'setActiveRecord' );
         this.userClickedOkayForNcInvestWarning = [];
         if ( !this.isNullOrEmpty( this.ncData.nclinesD ) && index != this.scope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length ) {
@@ -6143,7 +6143,6 @@ class ncDispositionController extends NonconformanceController {
 
         return false;
     }
-
 }
 
 export default ncDispositionController;

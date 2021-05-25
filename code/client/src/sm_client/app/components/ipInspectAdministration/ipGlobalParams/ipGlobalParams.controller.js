@@ -1,4 +1,4 @@
-// LINT_TAG 4BA894873D0B61E8C1CCE8333D00D824F9EFDA7811DEFD671E310080CE4BB171
+// LINT_TAG D7E694DEA7E93B4A2CD30D62E2AA26162333A484C58F3569F603652F48F62884
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -242,6 +242,7 @@ class IpGlobalParamsController extends ComponentController {
                     this.cancelEdit();
                 } else {
                     //data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
+                    this.domain.originalRecord.isActive = 'F';
                     this.domain.globalParamsGridData[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
                     this.domain.globalParamsGridData.unshift( data.data.ipSetup );
                     this.domain.currentIpGlobalParamsRecordIndex = 0;
