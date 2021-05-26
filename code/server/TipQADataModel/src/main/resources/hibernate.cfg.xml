@@ -885,7 +885,5 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/DataSegmentSupOverride.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypeHist.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypeExt.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypeExtHist.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
