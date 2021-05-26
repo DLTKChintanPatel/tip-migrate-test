@@ -5,7 +5,7 @@
    date: 05/26/2021
    versions: 10.0.0.16
    issue: TWJ-5314
-   desc:  Added new column FORCE_RE_AUTHENTICATION_FOR_APPROVAL to G_BUSINESS_UNIT to table 
+   desc:  Added new column FORCE_REAUTH_FOR_APPR to G_BUSINESS_UNIT to table 
 */
 
 DECLARE 
@@ -30,7 +30,7 @@ BEGIN
 	  
 	  BEGIN
 		Execute Immediate
-		'ALTER TABLE G_BUSINESS_UNIT ADD FORCE_RE_AUTHENTICATION_FOR_APPROVAL VARCHAR2(1 CHAR) DEFAULT ''F''';  
+		'ALTER TABLE G_BUSINESS_UNIT ADD FORCE_REAUTH_FOR_APPR VARCHAR2(1 CHAR) DEFAULT ''T''';  
       EXCEPTION
       WHEN column_exists THEN
         NULL;

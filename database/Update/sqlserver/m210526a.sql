@@ -5,7 +5,7 @@
    date: 05/26/2021
    versions: 10.0.0.16
    issue: TWJ-5314
-   desc:  Added new column FORCE_RE_AUTHENTICATION_FOR_APPROVAL to G_BUSINESS_UNIT to table 
+   desc:  Added new column FORCE_REAUTH_FOR_APPR to G_BUSINESS_UNIT to table 
 */
 
 DECLARE @filename varchar(10)
@@ -27,10 +27,10 @@ Begin
 	-- ----------------------------------------------------------------------	
 
 	
-	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'FORCE_RE_AUTHENTICATION_FOR_APPROVAL');
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'FORCE_REAUTH_FOR_APPR');
     if @ex < 1
     begin
-        ALTER TABLE G_BUSINESS_UNIT ADD FORCE_RE_AUTHENTICATION_FOR_APPROVAL nvarchar(1) DEFAULT 'T';
+        ALTER TABLE G_BUSINESS_UNIT ADD FORCE_REAUTH_FOR_APPR nvarchar(1) DEFAULT 'T';
     end;
 	
 	-- ----------------------------------------------------------------------
