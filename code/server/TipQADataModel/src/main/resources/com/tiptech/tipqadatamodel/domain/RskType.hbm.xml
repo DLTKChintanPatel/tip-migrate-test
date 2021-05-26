@@ -23,7 +23,7 @@
     </property>
     <property name="typeDesc" type="string">
       <column length="30" name="TYPE_DESC">
-        <comment>Corrective Action Type Code Description.</comment>
+        <comment>Risk Management Type Code Description.</comment>
       </column>
     </property>
     <property name="flwAssignmnt" type="string">
@@ -61,7 +61,7 @@
     <property name="alwVdFromWca" type="string">
       <column length="1" name="ALW_VD_FROM_WCA" not-null="true">
         <comment>Allow Void Action From WCA: Sets up the system to allow this type of RSK document to be voided by authorized users even after it has been:WCA (Waiting
-                Corrective Action)</comment>
+                Risk Management)</comment>
       </column>
     </property>
     <property name="alwVdFromWa" type="string">
@@ -132,7 +132,7 @@
     <property name="alwRvrsFromCls" type="string">
       <column length="1" name="ALW_RVRS_FROM_CLS" not-null="true">
         <comment>Allow Reverse from Close: When checked (true) this type of document can be reversed once it has been completely closed out. This is helpful if the user
-                community wishes to reopen a closed Corrective Action in order to document the same problem and keep a full history of the causes and actions which addressed the
+                community wishes to reopen a closed Risk Management in order to document the same problem and keep a full history of the causes and actions which addressed the
                 problem.</comment>
       </column>
     </property>
@@ -155,7 +155,7 @@
     </property>
     <property name="allowCaInSrRpt" type="string">
       <column length="1" name="ALLOW_RSK_IN_SR_RPT" not-null="true">
-        <comment>Allow RSK in SR Letters: When checked (true), indicates this type of Corrective Action Document that should appear in any applicable Supplier Rating
+        <comment>Allow RSK in SR Letters: When checked (true), indicates this type of Risk Management Document that should appear in any applicable Supplier Rating
                 Letter.</comment>
       </column>
     </property>
@@ -175,7 +175,7 @@
     </property>
     <property name="wcaAssignmnt" type="string">
       <column length="8" name="WCA_ASSIGNMNT">
-        <comment>Waiting Corrective Action: Action Input of a Login ID or an Approval Group code will automatically route and assign this document type to the person or
+        <comment>Waiting Risk Management: Action Input of a Login ID or an Approval Group code will automatically route and assign this document type to the person or
                 group indicated (when it is processed to a status of WCA). Leaving the field blank causes the assignment to default to the last assignee of the document.</comment>
       </column>
     </property>
@@ -224,8 +224,8 @@
     </property>
     <property name="useRskToCa" type="string">
       <column length="1" name="USE_RSK_TO_CA" not-null="true">
-        <comment>Use RSK Type to Corrective Action: When checked (true), this parameter indicates that there will be a relationship established of Corrective Action Codes
-                to the RSK document type(s). If checked (true) and no relationship(s) is established, when doing the WCA screen, the user will not see a list of Corrective Action
+        <comment>Use RSK Type to Risk Management: When checked (true), this parameter indicates that there will be a relationship established of Risk Management Codes
+                to the RSK document type(s). If checked (true) and no relationship(s) is established, when doing the WCA screen, the user will not see a list of Risk Management
                 codes in the appropriate pull down menu.</comment>
       </column>
     </property>
@@ -238,19 +238,19 @@
     </property>
     <property name="typeRskPopup" type="java.lang.Long">
       <column name="TYPE_RSK_POPUP" precision="10" scale="0">
-        <comment>Pop Up for Identification, Create/Disposition, Corrective Action, Disposition, Discrepancy; Closure , Purchasing Closure or Follow Up: Displays the Pop up
+        <comment>Pop Up for Identification, Create/Disposition, Risk Management, Disposition, Discrepancy; Closure , Purchasing Closure or Follow Up: Displays the Pop up
                 selected for the specific RSK or NC Type established.</comment>
       </column>
     </property>
     <property name="frcDsplyRskPop" type="string">
       <column length="1" name="FRC_DSPLY_RSK_POP" not-null="true">
-        <comment>Automatically Display Corrective Action Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at
+        <comment>Automatically Display Risk Management Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at
                 the selected status to the user as soon as the Post Edit button is pressed.</comment>
       </column>
     </property>
     <property name="frcCmpltRskPop" type="string">
       <column length="1" name="FRC_CMPLT_RSK_POP" not-null="true">
-        <comment>Complete Corrective Action Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design
+        <comment>Complete Risk Management Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design
                 specified required data fields before processing to the next status.</comment>
       </column>
     </property>
@@ -355,8 +355,8 @@
     </property>
     <property name="rskShowRskDesc" type="string">
       <column length="1" name="RSK_SHOW_RSK_DESC" not-null="true">
-        <comment>Auto Fill Corrective Action: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text
-                description of the Corrective Action Code.</comment>
+        <comment>Auto Fill Risk Management: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text
+                description of the Risk Management Code.</comment>
       </column>
     </property>
     <property name="rskShowCcDesc" type="string">
@@ -397,7 +397,7 @@
     </property>
     <property name="typeFlwPopup" type="java.lang.Long">
       <column name="TYPE_FLW_POPUP" precision="10" scale="0">
-        <comment>Pop Up for Identification, Create/Disposition, Corrective Action, Disposition, Discrepancy; Closure , Purchasing Closure or Follow Up: Displays the Pop up
+        <comment>Pop Up for Identification, Create/Disposition, Risk Management, Disposition, Discrepancy; Closure , Purchasing Closure or Follow Up: Displays the Pop up
                 selected for the specific RSK or NC Type established.</comment>
       </column>
     </property>
@@ -447,7 +447,7 @@
     </property>
     <property name="printRskPopup" type="string">
       <column length="1" name="PRINT_RSK_POPUP" not-null="true">
-        <comment>Print Pop Up: When checked, sets the system to print the Corrective Action pop up</comment>
+        <comment>Print Pop Up: When checked, sets the system to print the Risk Management pop up</comment>
       </column>
     </property>
     <property name="printDisPopup" type="string">
@@ -485,21 +485,21 @@
     </property>
     <property name="lockCaLotQty" type="string">
       <column length="1" name="LOCK_RSK_LOT_QTY" not-null="true">
-        <comment>Lock Corrective Action Lot Quanitity Field: When checked (true), this parameter prevents changes to the Lot Quanitity field within TIPQA(TM). Generally,
+        <comment>Lock Risk Management Lot Quanitity Field: When checked (true), this parameter prevents changes to the Lot Quanitity field within TIPQA(TM). Generally,
                 this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in
                 sync.</comment>
       </column>
     </property>
     <property name="lockCaQtyInsp" type="string">
       <column length="1" name="LOCK_RSK_QTY_INSP" not-null="true">
-        <comment>Lock Corrective Action Quanitity Inspected Field: When checked (true), this parameter prevents changes to the Quanitity Inspected field within TIPQA(TM).
+        <comment>Lock Risk Management Quanitity Inspected Field: When checked (true), this parameter prevents changes to the Quanitity Inspected field within TIPQA(TM).
                 Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
                 systems in sync.</comment>
       </column>
     </property>
     <property name="lockCaQtyNc" type="string">
       <column length="1" name="LOCK_RSK_QTY_NC" not-null="true">
-        <comment>Lock Corrective Action Quantity Nonconforming Field: When checked (true), this parameter prevents changes to the Quantity Nonconforming field within
+        <comment>Lock Risk Management Quantity Nonconforming Field: When checked (true), this parameter prevents changes to the Quantity Nonconforming field within
                 TIPQA(TM). Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps
                 the two systems in sync.</comment>
       </column>
@@ -516,7 +516,7 @@
     </property>
     <property name="lockCustomerNumber" type="string">
       <column length="1" name="LOCK_CUSTOMER_NUMBER" not-null="true">
-        <comment>Lock Corrective Action Customer Number Field: When checked (true), this parameter prevents changes to theCustomer Number field within TIPQA(TM).
+        <comment>Lock Risk Management Customer Number Field: When checked (true), this parameter prevents changes to theCustomer Number field within TIPQA(TM).
                 Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
                 systems in sync.</comment>
       </column>
@@ -580,7 +580,7 @@
     </property>
     <property name="fillCaWca" type="string">
       <column length="1" name="FILL_RSK_WCA" not-null="true">
-        <comment>Status WCA CA: When this box is checked (true), it means the Corrective Action Code must be present before processing can proceed beyond the status of
+        <comment>Status WCA CA: When this box is checked (true), it means the Risk Management Code must be present before processing can proceed beyond the status of
                 WCA. However, unless the corresponding Status Activation step of WCA is also checked this parameter cannot be enforced.</comment>
       </column>
     </property>
@@ -603,7 +603,7 @@
     </property>
     <property name="mustEnterCaDesc" type="string">
       <column length="1" name="MUST_ENTER_RSK_DESC" not-null="true">
-        <comment>User Must Enter a Corrective Action Description. This parameter controls whether the system forces the user to enter in a Corrective Action Description on
+        <comment>User Must Enter a Risk Management Description. This parameter controls whether the system forces the user to enter in a Risk Management Description on
                 the Task Planning screen.Choices areN = No action if the user didn't enter a description.M = Message the user.P = Prevent the user from continuing until a
                 description has been entered.</comment>
       </column>
@@ -617,7 +617,7 @@
     </property>
     <property name="forceCaSummary" type="string">
       <column length="1" name="FORCE_RSK_SUMMARY" not-null="true">
-        <comment>Force Corrective Action Summary. When checked (T) True, the user is required to enter text into the RSK Summary.</comment>
+        <comment>Force Risk Management Summary. When checked (T) True, the user is required to enter text into the RSK Summary.</comment>
       </column>
     </property>
     <property name="commentsMtsn" type="java.lang.Long">
@@ -662,7 +662,7 @@
     </property>
     <property name="wcaAssignmntCc" type="string">
       <column length="8" name="WCA_ASSIGNMNT_CC">
-        <comment>Waiting Corrective Action CC Email: Login ID to CC Email when a document is assgined to a Loginid or Approval Group. (when it is processed to a status of
+        <comment>Waiting Risk Management CC Email: Login ID to CC Email when a document is assgined to a Loginid or Approval Group. (when it is processed to a status of
                 WCA).</comment>
       </column>
     </property>
@@ -1109,12 +1109,12 @@
     </property>
     <property name="editCaOnCauseTab" type="string">
       <column length="1" name="EDIT_RSK_ON_CAUSE_TAB" not-null="true">
-        <comment>Edit Corrective Action on Cause Tab: When checked (true), this allows editing of the Corrective Action Code without reversing. Default is False.</comment>
+        <comment>Edit Risk Management on Cause Tab: When checked (true), this allows editing of the Risk Management Code without reversing. Default is False.</comment>
       </column>
     </property>
     <property name="editCaDescOnCauseTab" type="string">
       <column length="1" name="EDIT_RSK_DESC_ON_CAUSE_TAB" not-null="true">
-        <comment>Edit Corrective Action Description on Cause Tab: When checked (true), this allows editing of the Corrective Action Description without reversing. Default
+        <comment>Edit Risk Management Description on Cause Tab: When checked (true), this allows editing of the Risk Management Description without reversing. Default
                 is False.</comment>
       </column>
     </property>
