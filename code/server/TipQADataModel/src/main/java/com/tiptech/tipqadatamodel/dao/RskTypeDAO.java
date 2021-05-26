@@ -5,8 +5,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskTypeExt;
-import com.tiptech.tipqadatamodel.domain.RskTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
@@ -330,21 +328,6 @@ public class RskTypeDAO extends BaseDAO {
         } else {
             session.update(rskType);
         }
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(rskType.getBusinessUnit());
-        RskType rskTypeNew = getRskType(businessUnits, rskType.getType());
-        if(isNull(rskTypeNew)) {
-            rskTypeNew = new RskType();
-            rskTypeNew.setRskTypePk(rskType.getRskTypePk());
-        }
-        String[] excluded = {"rskTypePk"};
-        BeanUtils.copyProperties(rskType, rskTypeNew, excluded);
-        RskTypeHist rskTypeHist = new RskTypeHist();
-        RskTypeExtHist rskTypeExtHist = new RskTypeExtHist();
-        BeanUtils.copyProperties(rskTypeNew, rskTypeHist);
-     // rskTypeHist.setRskTypeExt(rskTypeExtHist);
-     // rskTypeExtHist.setRskTypeHist(rskTypeHist);
-     //   session.save(rskTypeHist);
     }
 
     public RskType getRskType(List<String> businessUnitList, String type ){
