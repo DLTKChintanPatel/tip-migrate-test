@@ -693,6 +693,11 @@
                 <comment>Purge db records older than days specified in this field</comment>
             </column>
         </property>
+        <property name="forceReAuthenticationForApproval" type="string">
+            <column length="1" name="FORCE_RE_AUTHENTICATION_FOR_APPROVAL" default="'T'">
+                <comment>Force Re-authentication for Approvals and Override Transactions</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
