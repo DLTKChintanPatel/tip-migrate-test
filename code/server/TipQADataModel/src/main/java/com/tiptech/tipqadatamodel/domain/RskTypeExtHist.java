@@ -12,11 +12,11 @@ public class RskTypeExtHist {
     private long rskTypeHistPk;
     private String businessUnit;
     private String typeCode;
+    private long typeRev;
     private String useEmailForCa;
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private String notiTempltEscalation;
-    private long typeRev;
     private String reqTaskActionDueDate;
     private String statusForTaskEmail;
     private String sendTaskEmailAssigned;
