@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-// LINT_TAG 48BC4668B105D416444A6748C0F7ECE2269E7CCC5C1E15D76650F6E3D6D7B3B1
-=======
 // LINT_TAG ECCB02E1D6050B4EEB5671351AE1842D2BB34ABC285FF8BFB6E9AA8367EF0C67
->>>>>>> ip_type_ui_config_fix
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
