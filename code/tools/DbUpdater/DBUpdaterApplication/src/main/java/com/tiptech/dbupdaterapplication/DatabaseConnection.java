@@ -291,6 +291,8 @@ public class DatabaseConnection {
             prop.setProperty("hibernate.hikari.idleTimeout", Settings.hibernateHikariIdleTimeout);
         }
 
+        System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
+
         SessionFactory sessionFactoryHost = new Configuration().configure("hibernate.cfg.xml")
                 .addPackage("com.tiptech.dbupdaterapplication")
                 .addProperties(prop)
