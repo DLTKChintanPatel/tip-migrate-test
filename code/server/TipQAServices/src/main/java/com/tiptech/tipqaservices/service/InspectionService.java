@@ -1,4 +1,4 @@
-// LINT_TAG 2BECF3C714DDB7A896CC7A6605B3A97F347D79EAC4DDA98A1600E746113F2F2E
+// LINT_TAG C81F3BB8B1D84C011BED46D4160822A1373D35E5DB5D1528762600CBD9266C27
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4630,7 +4630,6 @@ public class InspectionService {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         String businessUnit = rec.getBusinessUnit();
-        List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
         if ( warningsAccepted == null ) {
             warningsAccepted = new ArrayList<>();
         }
@@ -5254,7 +5253,8 @@ public class InspectionService {
     
     public void deleteIpCommonCriteria(IpCommonCriteriaBaseRequestDTO request) throws Exception{
         IpCommCrit iprecord = inspectionDAO.getIpCommonCriteriaByCritCode(request.getCritCode(), request.getBusinessUnit());
-        inspectionDAO.deleteIpCommonCriteria(iprecord);
+        List<IpCritRequiredTools> ipCritRequiredTools = inspectionDAO.getIpCriteriaReqToolList(iprecord.getCritCode(), iprecord.getCritRev(), 0L, iprecord.getBusinessUnit());
+        inspectionDAO.deleteIpCommonCriteria(iprecord, ipCritRequiredTools);
     }
     
     public IpGetDefaultCritResponseDTO getDefaultCriteria(GetDefaultCritRequestDTO req) {

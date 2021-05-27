@@ -37,7 +37,12 @@
         </create>
         <drop></drop>
     </database-object>
-
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "FME_TYPE_CA_TYPE_REL001" ON "FME_TYPE_CA_TYPE_REL" ("FME_TYPE", "CA_TYPE", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
     <database-object>
         <create>
             CREATE SEQUENCE  "FME_TYPE_CA_TYPE_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION

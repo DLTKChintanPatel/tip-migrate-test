@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 
 public class RskTypeTaskPlanTempRelDTO extends BaseDTO {
     private long rskTypeTaskPlanTmpltPk;
-    private String apqType;
+    private String rskType;
     private String templateName;
     private String templateDesc;
     private String businessUnit;
@@ -16,27 +16,27 @@ public class RskTypeTaskPlanTempRelDTO extends BaseDTO {
 
     public RskTypeTaskPlanTempRelDTO(Object[] element) {
         int i = 0;
-        this.apqType = (String) element[i++];
+        this.rskType = (String) element[i++];
         this.templateName = (String) element[i++];
         this.templateDesc = (String) element[i++];
         this.businessUnit = (String) element[i++];
         this.rskTypeTaskPlanTmpltPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
     }
 
-    public long getApqTypeTaskPlanTmpltPk() {
+    public long getRskTypeTaskPlanTmpltPk() {
         return rskTypeTaskPlanTmpltPk;
     }
 
-    public void setApqTypeTaskPlanTmpltPk(long apqTypeTaskPlanTmpltPk) {
-        this.rskTypeTaskPlanTmpltPk = apqTypeTaskPlanTmpltPk;
+    public void setRskTypeTaskPlanTmpltPk(long rskTypeTaskPlanTmpltPk) {
+        this.rskTypeTaskPlanTmpltPk = rskTypeTaskPlanTmpltPk;
     }
 
-    public String getApqType() {
-        return apqType;
+    public String getRskType() {
+        return rskType;
     }
 
-    public void setApqType(String apqType) {
-        this.apqType = apqType;
+    public void setRskType(String rskType) {
+        this.rskType = rskType;
     }
 
     public String getTemplateName() {
