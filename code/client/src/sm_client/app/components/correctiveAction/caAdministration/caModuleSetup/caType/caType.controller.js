@@ -1,4 +1,4 @@
-// LINT_TAG A73E1DC3276A8A908931163F4577E5EC1E98F502286CAC1F70BAD77B8C0189CA
+// LINT_TAG 1F45C07743CB7A4C5C989A52A08DDD941FB3565D384C3DCBAC81C748DB82CB8A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -104,6 +104,18 @@ class CaTypeController extends ComponentController {
             this.domain.currentRecordIndex = this.domain.caTypeGridResults.length - 1;
             this.setRecord(this.domain.caTypeGridResults[this.domain.currentRecordIndex]);
         }
+    }
+
+    allowNext() {
+        return this.allowNavigation() && this.domain.currentRecordIndex < ( this.domain.caTypeGridResults.length - 1 );
+    }
+
+    allowPrev() {
+        return this.allowNavigation() && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNavigation() {
+        return this.domain.caTypeGridResults && this.domain.caTypeGridResults.length > 1 && !this.domain.recordEdited && this.domain.saveDataDisable && !this.domain.relationDataEdited;
     }
 
     createNewCaType() {
