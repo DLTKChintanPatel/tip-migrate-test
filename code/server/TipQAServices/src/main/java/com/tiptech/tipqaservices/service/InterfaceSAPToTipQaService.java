@@ -142,7 +142,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
                 break;
             case VENDOR:
-                agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%po%' and Ekorg eq '%companyCode%' &";
+                agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%purchasingOrganization%' and Ekorg eq '%companyCode%' &";
                 break;
             case PO_LINE:
                 agentUrl = "etpoitemmasterSet?$filter= Bukrs eq '%plantCode%' and Eindt eq datetime'%lastRanDate%'&";
@@ -610,7 +610,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(sapOptions.vendorOrganizationLists.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Organization mapping' is Empty");
+                        "Vendor agent Error: 'Host Organization mapping' is Empty");
                 return false;
             }
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
@@ -661,11 +661,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         try {
             StgVendorSites stgVendorSites = populateVendorSitesFromJSON(vendorSitesObject, agentInfo);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "Vendor Sites record: " + stgVendorSites.getvNumber(), logs);
+                    "Vendor Sites record: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode(), logs);
             response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logId, agentInfo, logs);
         } catch (Exception ex) {
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceSAPToTipQaService.processSubAgentVendorSites Exception: " + stackTrace, logs);
             throw ex;
         }
