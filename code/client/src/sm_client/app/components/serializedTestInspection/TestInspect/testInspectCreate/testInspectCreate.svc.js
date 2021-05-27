@@ -1,4 +1,4 @@
-// LINT_TAG 6F7E69BF3A31598A1D2CE2EE69A2671CEF6007F0056E788147DF7FC2D39C4AB4
+// LINT_TAG 38D7C8782F7F4C699717549AE85540A9C33328F417AA66E025C42F911D06E783
 'use strict';
 
 class TestInspectCreateService {
@@ -197,7 +197,7 @@ class TestInspectCreateService {
         };
     }
 
-    getAttachSettings() {
+    getAttachSettings(isViewOnly) {
         return {
             "instructionAttachSettings": {
                 "isViewOnly":          true,
@@ -211,7 +211,7 @@ class TestInspectCreateService {
                 "viewingDoc":          false
             },
             "resultAttachSettings": {
-                "isViewOnly":              false,
+                "isViewOnly":              isViewOnly,
                 "moduleType":              "SN",
                 "canInsertAttachment":     true,
                 "maxAttachmentSize":       0,

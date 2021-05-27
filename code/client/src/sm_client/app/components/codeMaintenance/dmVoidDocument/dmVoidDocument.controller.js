@@ -1,4 +1,4 @@
-// LINT_TAG CA2BCE296A05BDC214174DD427723946FD67C4C5E0F529D95AD58156BC51DC28
+// LINT_TAG CC456DFC55C4A10C778EB901F0E1B10735D0BF3741000D51FC7DFB1C357B8FB7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,8 @@ class DMVoidDocumentController extends ComponentController {
                 this.domain.viewOnly = true;
                 this.domain.createNewDisable = true;
             }
+        } else {
+            this.$state.go("error", { "data": this.getVariMessage("NOT_AUTHORIZED") });
         }
     }
     saveVoidDocumentData() {
@@ -31,7 +33,7 @@ class DMVoidDocumentController extends ComponentController {
     rowCancelChanges() {
         this.Scope.$broadcast('CANCEL_ESCALATION_UPDATE');
     }
-    
+
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
