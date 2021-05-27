@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -722,10 +723,8 @@ public class InterfaceService {
                 }
                 break;
             case "Inventory":
-                columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransactions.class,"snTransactions");
-                columnsSet2 = getAgentMaintenanceGridColumns(StgLotTransactions.class, "lotTransactions");
+                columnsSet1 = getAgentMaintenanceGridColumns(STGInventoryTransaction.class,"inventory");
                 classes.add(columnsSet1);
-                classes.add(columnsSet2);
                 break;
             case "Personnel":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgPersonnel.class, "personnel");
@@ -1557,6 +1556,14 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "inventory":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("stgInvTransactionId");
+                        add("hostMrpType");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1831,23 +1838,13 @@ public class InterfaceService {
                     }
                     break;
                 case "Inventory":
-                    if (!StringHelper.isNullorEmpty(request.getParentTable()) && "snTransactions".equals(request.getParentTable())) {
-                        List<StgSnTransactions> stgSnTransactionsData;
-                        AgentMaintenanceGridDataQueryDTO<StgSnTransactions> snTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSnTransactions.class, request, true);
-                        stgSnTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(snTransactionGridDataQueryDTO);
-                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snTransactionGridDataQueryDTO));
-                        }
-                        gridResults.setStgSnTransactionsData(stgSnTransactionsData);
-                    } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "lotTransactions".equals(request.getParentTable())) {
-                        List<StgLotTransactions> stgLotTransactionsData;
-                        AgentMaintenanceGridDataQueryDTO<StgLotTransactions> lotTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgLotTransactions.class, request, true);
-                        stgLotTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(lotTransactionGridDataQueryDTO);
-                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(lotTransactionGridDataQueryDTO));
-                        }
-                        gridResults.setStgLotTransactionsData(stgLotTransactionsData);
+                    List<STGInventoryTransaction> stgInvTransactionData;
+                    AgentMaintenanceGridDataQueryDTO<STGInventoryTransaction> invTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(STGInventoryTransaction.class, request, true);
+                    stgInvTransactionData = interfaceDAO.getStgGridDataByBuAndHostMrpType(invTransactionGridDataQueryDTO);
+                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(invTransactionGridDataQueryDTO));
                     }
+                    gridResults.setStgInvTransactionData(stgInvTransactionData);
                     break;
                 case "Personnel":
                     List<StgPersonnel> stgPersonnelData;
