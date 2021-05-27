@@ -15,7 +15,7 @@ import rskTypeList from './rskTypeList/rskTypeList';
 import rskTypeActivation from './rskTypeActivation/rskTypeActivation';
 import rskTypeIntegration from './rskTypeIntegration/rskTypeIntegration';
 import uiConfig from './uiConfig/uiConfig';
-import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
+import rskTypeVoidRevisionReassignment from './rskTypeVoidRevisionReassignment/rskTypeVoidRevisionReassignment';
 import rskTypeRelations from './rskTypeRelations/rskTypeRelations';
 import rskTypeRelApprovalGroup from './rskTypeRelations/rskTypeRelApprovalGroup/rskTypeRelApprovalGroup';
 import rskTypeRelCauseCode from './rskTypeRelations/rskTypeRelCauseCode/rskTypeRelCauseCode';
@@ -37,7 +37,7 @@ let rskType = angular.module('app.rskType', [
     rskTypeList.name,
     rskTypeActivation.name,
     rskTypeIntegration.name,
-    voidRevisionReassignment.name,
+    rskTypeVoidRevisionReassignment.name,
     uiConfig.name,
     rskTypeRelations.name,
     rskTypeRelApprovalGroup.name,
