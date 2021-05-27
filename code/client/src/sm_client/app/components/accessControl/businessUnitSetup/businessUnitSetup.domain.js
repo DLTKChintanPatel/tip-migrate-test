@@ -214,7 +214,7 @@ class BusinessUnitSetupDomain {
             "escLimitExcContact":          null,
             "mrpDispositionCode":          'Accept',
             "purgeDbRecordsOlderThan":     0,
-            "forceReAuthenticationForApproval": 'T'
+            "forceReauthForAppr": 'T'
         };
         this.dataModified = true;
         this.newRec = true;
