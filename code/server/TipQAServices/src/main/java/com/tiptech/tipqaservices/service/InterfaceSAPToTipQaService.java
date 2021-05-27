@@ -423,8 +423,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 for(String companyCode : companyCodeList) {
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostCustomer = getHostRecords(restService, url, agentInfo, logId, logs);
-                    Date maxDateForCurrentPlantCode = lastRan;
-                    for (JsonNode customer : hostCustomer) {
+                    List<JsonNode> hostCustomerList = sortJSONByDate(hostCustomer, "Updat", null);
+                    Date maxDateForCurrentCompanyCode = lastRan;
+                    for (JsonNode customer : hostCustomerList) {
                         StgCustomer stgCustomer = populateCustomerFromJSON(customer, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + stgCustomer.getCustomerNumber(), logs);
@@ -437,12 +438,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         response = processSubAgentCustomerSiteContacts(customerSiteContacts, agentInfo, logId, logs, customerSite.get("Adrnr").asText());
 
                         Date hostRecordDate = stgCustomer.getHostLastModifiedDate();
-                        if (hostRecordDate != null) { /// Todo When New field Erdat will be added remove null checking and take max betn Update and Insert.
-                            maxDateForCurrentPlantCode = hostRecordDate;
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentCompanyCode = hostRecordDate;
                         }
                     }
-                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
-                        currentDate = maxDateForCurrentPlantCode;
+                    if(currentDate == null || maxDateForCurrentCompanyCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentCompanyCode;
                     }
                 }
             } finally {
@@ -497,9 +498,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgCustomer.generateDefaultValues(agentInfo);
         stgCustomer.setCustomerNumber(customerObject.get("Kunnr").asText());
         stgCustomer.setCustomerName(customerObject.get("Name1").asText());
-        stgCustomer.setHostCustomerId(customerObject.get("Hostcustomerid").asText());
+        stgCustomer.setHostCustomerId(customerObject.get("Kunnr").asText());
         stgCustomer.setTransType(getTransType(customerObject.get("Loevm").asText()));
-        stgCustomer.setHostLastModifiedDate(parseDateFromJSON(customerObject.get("Updat").asText())); // Todo when Json is available it will be update to max value of two
+        stgCustomer.setHostLastModifiedDate(parseDateFromJSON(customerObject.get("Updat").asText()));
         stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
 
         return stgCustomer;
@@ -512,7 +513,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgCustomerSites populateCustomerSitesFromJSON(JsonNode customerSiteObject, AgentInfoDTO agentInfo) {
         StgCustomerSites stgCustomerSites = new StgCustomerSites();
         stgCustomerSites.generateDefaultValues(agentInfo);
-        stgCustomerSites.setCustomerNumber(customerSiteObject.get("CustomerNumber").asText()); // ToDO Replace with "Kunner" when Json is updated.
+        stgCustomerSites.setCustomerNumber(customerSiteObject.get("Kunnr").asText());
         stgCustomerSites.setHostAddressId(customerSiteObject.get("Adrnr").asText());
         stgCustomerSites.setAddress1(customerSiteObject.get("Address1").asText());
         stgCustomerSites.setAddress2(customerSiteObject.get("Address2").asText());
@@ -539,7 +540,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgCustomerSiteContacts populateCustomerSiteContactsFromJSON(JsonNode customerSiteConObj, AgentInfoDTO agentInfo, String hostAddress) {
         StgCustomerSiteContacts stgCustSiteContacts = new StgCustomerSiteContacts();
         stgCustSiteContacts.generateDefaultValues(agentInfo);
-        stgCustSiteContacts.setCustomerNumber(customerSiteConObj.get("CustomerNumber").asText());
+        stgCustSiteContacts.setCustomerNumber(customerSiteConObj.get("Kunnr").asText());
         stgCustSiteContacts.setHostAddressId(hostAddress);
         stgCustSiteContacts.setHostContactId(customerSiteConObj.get("Parnr").asText());
         String lastName = customerSiteConObj.get("Name1").asText();
