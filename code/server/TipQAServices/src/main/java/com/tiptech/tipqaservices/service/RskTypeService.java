@@ -8,39 +8,37 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
-import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
-import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskTypeExt;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
-//import com.tiptech.tipqadatamodel.dto.RskTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.RskType;
+import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+//import com.tiptech.tipqadatamodel.dto.RskTypeFactoryCdRelDTO;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCaCdRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCategoryCdRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCcCdRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeDefectLocationRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeFactoryCodeRel;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 //import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.RskTypeExt;
 //import com.tiptech.tipqadatamodel.domain.RskTypeStdLnRel;
-import com.tiptech.tipqadatamodel.domain.RskTypeExtHist;
-import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeTaskPlanTemplate;
 //import com.tiptech.tipqadatamodel.dto.RskTypeCategoryCdRelDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeCauseCdRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeCorrectCdRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeDefectLocRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeStdLnRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 //import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
@@ -66,12 +64,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeStdLnRelListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeStdLnRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeStdLnRelUpdateSaveRequestDTO;
@@ -80,23 +76,6 @@ import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-
-import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
 
 /**
  *
@@ -137,21 +116,21 @@ public class RskTypeService {
             rskTypeList = rskTypeDAO.getRskTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk());
         }
         if(rskTypeList != null) {
-            for (RskType rskType : rskTypeList) {
-                if (rskType.getRskTypeExt() == null) {
-                    RskTypeExt rskTypeExt = new RskTypeExt();
-                    rskTypeExt.setUseEmailForRsk(gBusinessUnit.getUseEmailForCa());
-                    rskTypeExt.setNotiTempltEscalation("Default RSK Escalation Template");
-                    rskTypeExt.setNotiTempltReassigned("Default RSK Notification Template");
-                    rskTypeExt.setNotiTempltWarnUser("Default RSK Escalation Template");
-                    rskType.setRskTypeExt(rskTypeExt);
-                } else {
-                    rskType.getRskTypeExt().setRskType(null);
-                    if (rskType.getRskTypeExt().getUseEmailForRsk() == null) {
-                        rskType.getRskTypeExt().setUseEmailForRsk(gBusinessUnit.getUseEmailForCa());
-                    }
-                }
-            }
+//            for (RskType rskType : rskTypeList) {
+//                if (rskType.getRskTypeExt() == null) {
+//                    RskTypeExt rskTypeExt = new RskTypeExt();
+//                    rskTypeExt.setUseEmailForRsk(gBusinessUnit.getUseEmailForCa());
+//                    rskTypeExt.setNotiTempltEscalation("Default RSK Escalation Template");
+//                    rskTypeExt.setNotiTempltReassigned("Default RSK Notification Template");
+//                    rskTypeExt.setNotiTempltWarnUser("Default RSK Escalation Template");
+//                    rskType.setRskTypeExt(rskTypeExt);
+//                } else {
+//                    rskType.getRskTypeExt().setRskType(null);
+//                    if (rskType.getRskTypeExt().getUseEmailForRsk() == null) {
+//                        rskType.getRskTypeExt().setUseEmailForRsk(gBusinessUnit.getUseEmailForCa());
+//                    }
+//                }
+//            }
         }
         response.setRskTypeList(rskTypeList);
         return response;
@@ -183,59 +162,59 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-     public RskTypeUpdateSaveResponseDTO updateSaveRskTypeRecord(RskTypeUpdateSaveRequestDTO request) {
-        RskTypeUpdateSaveResponseDTO response = new RskTypeUpdateSaveResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeRecord().getBusinessUnit());
-        RskType rskTypeRecord = rskTypeDAO.getRskType(businessUnits, request.getRskTypeRecord().getType());
-        if(!isNull(rskTypeRecord) && request.isIsNew()) {
-            response.setMessage("DUPLICATE_RSK_TYPE");
-            return response;
-        }
-        RskType newRskTypeRecord = new RskType();
-        if(request.isIsNew()) {
-            RskTypeHist rskTypeHist = rskTypeDAO.getRskTypeHist(request.getRskTypeRecord().getType(), null, businessUnits);
-            if (request.getUseHistory() == null) {
-                if (!isNull(rskTypeHist) && isNull(rskTypeRecord)) {
-                    response.setMessage("DUPLICATE_RSK_TYPE_USE_HISTORY");
-                    return response;
-                }
-                BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
-            } else {
-                if(!isNull(rskTypeHist) && isNull(rskTypeRecord)){
-                    String[] excluded = {"rskTypePk"};
-                    rskTypeRecord = new RskType();
-                    rskTypeRecord.setRskTypeExt(new RskTypeExt());
-                    BeanUtils.copyProperties(rskTypeHist, rskTypeRecord, excluded);
-                    BeanUtils.copyProperties(rskTypeHist.getRskTypeExt(), rskTypeRecord.getRskTypeExt(), excluded);
-                }
-                if (!request.getUseHistory()) {
-                    BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
-                    newRskTypeRecord.setTypeRev(rskTypeRecord.getTypeRev());
-                } else {
-                    BeanUtils.copyProperties(rskTypeRecord, newRskTypeRecord);
-                }
-            }
-        } else if (!isNull(rskTypeRecord)) {
-            BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
-        } else {
-            response.setMessage("RSK_TYPE_NOT_FOUND");
-            return response;
-        }
-        newRskTypeRecord.setTypeRev(newRskTypeRecord.getTypeRev() + 1);
-        newRskTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
-        newRskTypeRecord.setWhoModified(userInfo.getLoginId());
-        if(request.getRskTypeRecord().isRskTypeCommentsUpdated() && (request.getUseHistory() == null || !request.getUseHistory())) {
-            newRskTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newRskTypeRecord.getBusinessUnit(), request.getRskTypeRecord().getRskTypeCommentsText(), 0L));
-        }
-        newRskTypeRecord.getRskTypeExt().setRskType(newRskTypeRecord);
-        newRskTypeRecord.getRskTypeExt().setBusinessUnit(newRskTypeRecord.getBusinessUnit());
-        newRskTypeRecord.getRskTypeExt().setTypeCode(newRskTypeRecord.getType());
-        newRskTypeRecord.getRskTypeExt().setTypeRev(newRskTypeRecord.getTypeRev());
-        rskTypeDAO.updateSaveRskTypeRecord(newRskTypeRecord, request.isIsNew());
-        rskTypeRecord = rskTypeDAO.getRskType(businessUnits, request.getRskTypeRecord().getType());
-        response.setRskTypeRecord(rskTypeRecord);
-        return response;
-    }
+//     public RskTypeUpdateSaveResponseDTO updateSaveRskTypeRecord(RskTypeUpdateSaveRequestDTO request) {
+//        RskTypeUpdateSaveResponseDTO response = new RskTypeUpdateSaveResponseDTO();
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRskTypeRecord().getBusinessUnit());
+//        RskType rskTypeRecord = rskTypeDAO.getRskType(businessUnits, request.getRskTypeRecord().getType());
+//        if(!isNull(rskTypeRecord) && request.isIsNew()) {
+//            response.setMessage("DUPLICATE_RSK_TYPE");
+//            return response;
+//        }
+//        RskType newRskTypeRecord = new RskType();
+//        if(request.isIsNew()) {
+//            RskTypeHist rskTypeHist = rskTypeDAO.getRskTypeHist(request.getRskTypeRecord().getType(), null, businessUnits);
+//            if (request.getUseHistory() == null) {
+//                if (!isNull(rskTypeHist) && isNull(rskTypeRecord)) {
+//                    response.setMessage("DUPLICATE_RSK_TYPE_USE_HISTORY");
+//                    return response;
+//                }
+//                BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
+//            } else {
+//                if(!isNull(rskTypeHist) && isNull(rskTypeRecord)){
+//                    String[] excluded = {"rskTypePk"};
+//                    rskTypeRecord = new RskType();
+//                    rskTypeRecord.setRskTypeExt(new RskTypeExt());
+//                    BeanUtils.copyProperties(rskTypeHist, rskTypeRecord, excluded);
+//                    BeanUtils.copyProperties(rskTypeHist.getRskTypeExt(), rskTypeRecord.getRskTypeExt(), excluded);
+//                }
+//                if (!request.getUseHistory()) {
+//                    BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
+//                    newRskTypeRecord.setTypeRev(rskTypeRecord.getTypeRev());
+//                } else {
+//                    BeanUtils.copyProperties(rskTypeRecord, newRskTypeRecord);
+//                }
+//            }
+//        } else if (!isNull(rskTypeRecord)) {
+//            BeanUtils.copyProperties(request.getRskTypeRecord(), newRskTypeRecord);
+//        } else {
+//            response.setMessage("RSK_TYPE_NOT_FOUND");
+//            return response;
+//        }
+//        newRskTypeRecord.setTypeRev(newRskTypeRecord.getTypeRev() + 1);
+//        newRskTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
+//        newRskTypeRecord.setWhoModified(userInfo.getLoginId());
+//        if(request.getRskTypeRecord().isRskTypeCommentsUpdated() && (request.getUseHistory() == null || !request.getUseHistory())) {
+//            newRskTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newRskTypeRecord.getBusinessUnit(), request.getRskTypeRecord().getRskTypeCommentsText(), 0L));
+//        }
+//        newRskTypeRecord.getRskTypeExt().setRskType(newRskTypeRecord);
+//        newRskTypeRecord.getRskTypeExt().setBusinessUnit(newRskTypeRecord.getBusinessUnit());
+//        newRskTypeRecord.getRskTypeExt().setTypeCode(newRskTypeRecord.getType());
+//        newRskTypeRecord.getRskTypeExt().setTypeRev(newRskTypeRecord.getTypeRev());
+//        rskTypeDAO.updateSaveRskTypeRecord(newRskTypeRecord, request.isIsNew());
+//        rskTypeRecord = rskTypeDAO.getRskType(businessUnits, request.getRskTypeRecord().getType());
+//        response.setRskTypeRecord(rskTypeRecord);
+//        return response;
+//    }
 //
 //    public BaseDTO deleteRskTypeRecord(RskTypeRequestDTO request) throws Exception {
 //        BaseDTO response = new BaseDTO();
