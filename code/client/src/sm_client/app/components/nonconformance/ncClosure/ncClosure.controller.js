@@ -1,4 +1,4 @@
-// LINT_TAG 20C88600DDF9398113A0282DAC27959C8DCE42AAB8F1F2EF5A6C147A18886034
+// LINT_TAG 17C0CD0F5D6439988653444DB9674AA0CF950411E8784DE793C19207289D3FB0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -378,6 +378,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "ngBlurEventName":   "positiveValue",
                 "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
         ];
@@ -601,8 +602,10 @@ class ncClosureController extends NonconformanceController {
             let self = this;
             this.updateMemosTextForLetter();
             if (this.isPhysicalQtyGreaterThanNcQty()) {
+                this.focusId = 'physicalQty';
                 let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.doFocus();
                 return;
             }
             this.ncClosureService.saveNcClosure( params ).then( data => {
@@ -1835,6 +1838,22 @@ class ncClosureController extends NonconformanceController {
                     this.showNextWarningMessage();
                 }
             }
+        }
+    }
+
+    positiveValue() {
+        if (this.ncData.nclinesCls[this.scope.currentNumber].physicalQty < 0) {
+            this.focusId = 'physicalQty';
+            let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus();
+        }
+    }
+
+    doFocus() {
+        if (this.focusId) { //set focus for validation.
+            $('#' + this.focusId).focus();
+            this.focusId = "";
         }
     }
 }
