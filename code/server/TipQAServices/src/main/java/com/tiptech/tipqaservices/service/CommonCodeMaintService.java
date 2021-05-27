@@ -1,4 +1,4 @@
-// LINT_TAG 7C749F5B394DBB6F9E7EDBA8E3864DC305F60401B15DDC335ABFBE9481A5D54E
+// LINT_TAG 5663039E46A1FE4AE58BFE8796471FB16FAB6E4A1C60B35708335D79DBE76F7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4338,7 +4338,7 @@ public class CommonCodeMaintService {
     public GtRepairResponseDTO saveOrUpdateToolRepair(GtRepairRequestDTO req) throws Exception {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         GtRepair gtRepair = null;
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), req.getGtype(), req.getStockRoom());
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum(),null);
         if(gtMaster == null) {
             response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
             return response;

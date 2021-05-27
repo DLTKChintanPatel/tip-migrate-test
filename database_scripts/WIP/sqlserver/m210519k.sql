@@ -50,7 +50,6 @@ Begin
       CONSTRAINT RSK_CUSTOM_DATA_PK PRIMARY KEY (RSK_CUSTOM_DATA_PK)
     );
 	end;
-
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

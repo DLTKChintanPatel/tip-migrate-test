@@ -209,17 +209,17 @@
             </column>
         </property>
         <property name="reqTaskActionDueDate" type="string">
-            <column name="REQ_TASK_ACTION_DUE_DATE" length="1" not-null="true" default="T">
+            <column name="REQ_TASK_ACTION_DUE_DATE" length="1" not-null="true" default="'T'">
                 <comment>When true, an action due date is required for any task assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
         <property name="sendTaskEmailAssigned" type="string">
-            <column name="SEND_TASK_EMAIL_ASSIGNED" length="1" not-null="true" default="T">
+            <column name="SEND_TASK_EMAIL_ASSIGNED" length="1" not-null="true" default="'T'">
                 <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
         <property name="sendTaskEmailPrior" type="string">
-            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true" default="F">
+            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true" default="'F'">
                 <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
             </column>
         </property>
@@ -458,22 +458,22 @@
             </column>
         </property>
         <property name="riskPriorityLowCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="F">
+            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="'F'">
                 <comment>The parameter indicates whether a CA is required for Risk Priority Low.</comment>
             </column>
         </property>
         <property name="riskPriorityMedCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="F">
+            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="'F'">
                 <comment>The parameter indicates whether a CA is required for Risk Priority Medium.</comment>
             </column>
         </property>
         <property name="riskPriorityHighCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="T">
+            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="'T'">
                 <comment>The parameter indicates whether a CA is required for Risk Priority High.</comment>
             </column>
         </property>
         <property name="riskPriorityExtrCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="T">
+            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="'T'">
                 <comment>The parameter indicates whether a CA is required for Risk Priority Extreme.</comment>
             </column>
         </property>
@@ -488,42 +488,42 @@
             </column>
         </property>
         <property name="reqAllLinkedCaCls" type="string">
-            <column length="1" name="REQ_ALL_LINKED_CA_CLS" not-null="true" default="F">
+            <column length="1" name="REQ_ALL_LINKED_CA_CLS" not-null="true" default="'F'">
                 <comment>The parameter indicates whether all linked CA's are required to be Closed before completing an FME Record.</comment>
             </column>
         </property>
         <property name="alwTaskPlanCompleteWoCa" type="string">
-            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="N">
+            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="'N'">
                 <comment>The parameter indicates an NMP value for whether to allow individual FME Task Plan Records to be Completed when a Record Requires a CA and no CA has been Created.</comment>
             </column>
         </property>
         <property name="reqClsCaForTaskPlanComp" type="string">
-            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="N">
+            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="'N'">
                 <comment>The parameter indicates an NMP value for whether to require a linked CA to be Closed when Completing an Individual Task Plan Record.</comment>
             </column>
         </property>
         <property name="transferTextForCa" type="string">
-            <column length="1" name="TRANSFER_TEXT_FOR_CA" not-null="true" default="T">
+            <column length="1" name="TRANSFER_TEXT_FOR_CA" not-null="true" default="'T'">
                 <comment>The parameter indicates whether to Transfer Text when Generating a Corrective Action.</comment>
             </column>
         </property>
         <property name="useFmeTypeToCaTypeRel" type="string">
-            <column length="1" name="USE_FME_TYPE_TO_CA_TYPE_REL" not-null="true" default="F">
+            <column length="1" name="USE_FME_TYPE_TO_CA_TYPE_REL" not-null="true" default="'F'">
                 <comment>The parameter indicates whether to use the FME Type to CA Type Relation.</comment>
             </column>
         </property>
         <property name="detectionControlVal" type="string">
-            <column length="1" name="DETECTION_CONTROL_VAL" not-null="true" default="O">
+            <column length="1" name="DETECTION_CONTROL_VAL" not-null="true" default="'O'">
                 <comment>The parameter indicates an OLVN value for whether to validate Detection Control records.</comment>
             </column>
         </property>
         <property name="preventionControlVal" type="string">
-            <column length="1" name="PREVENTION_CONTROL_VAL" not-null="true" default="O">
+            <column length="1" name="PREVENTION_CONTROL_VAL" not-null="true" default="'O'">
                 <comment>The parameter indicates an OLVN value for whether to validate Prevention Control records.</comment>
             </column>
         </property>
         <property name="failureModeVal" type="string">
-            <column length="1" name="FAILURE_MODE_VAL" not-null="true" default="O">
+            <column length="1" name="FAILURE_MODE_VAL" not-null="true" default="'O'">
                 <comment>The parameter indicates an OLVN value for whether to validate Failure Mode records.</comment>
             </column>
         </property>
