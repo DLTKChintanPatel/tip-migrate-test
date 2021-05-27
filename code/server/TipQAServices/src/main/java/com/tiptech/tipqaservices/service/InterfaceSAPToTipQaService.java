@@ -694,19 +694,25 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgPoLineItem stgPoLineItem = new StgPoLineItem();
         stgPoLineItem.generateDefaultValues(agentInfo);
         stgPoLineItem.setPoNumber(poLineObject.get("Ebeln").asText());
-       // stgPoLineItem.setReleaseNum(); @TODO populate when requirement is available
+        stgPoLineItem.setReleaseNum(1L);
         stgPoLineItem.setPoLine(poLineObject.get("Ebelp").asLong());
-        //stgPoLineItem.setShipmentNum(); @TODO populate when requirement is available
+        stgPoLineItem.setShipmentNum(1L);
+        stgPoLineItem.setShipmentQty(poLineObject.get("Meins").asLong());
         stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
+        stgPoLineItem.setDateMrpNeeded(new Date(poLineObject.get("Slfdt").asLong()));
+        stgPoLineItem.setDateOrgPromised(new Date(poLineObject.get("Eindt").asLong()));
         stgPoLineItem.setPartNumber(poLineObject.get("Ematn").asText());
         stgPoLineItem.setPartRevision(poLineObject.get("Revlv").asText());
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
         stgPoLineItem.setInspRequired("X".equalsIgnoreCase(poLineObject.get("Insmk").asText()) ? "T" : "F");
-       // stgPoLineItem.setPoLineStatus();  @TODO populate when requirement is available
+        stgPoLineItem.setPoLineStatus("O");
         stgPoLineItem.setHostOrganization(poLineObject.get("Bukrs").asText());
         stgPoLineItem.setPurchaseHeaderText(poLineObject.get("Hdrtxt").asText());
         stgPoLineItem.setPurchaseText(poLineObject.get("Itmtxt").asText());
+        stgPoLineItem.setTransType(getTransType(poLineObject.get("Loekz").asText()));
         stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPoLineItem.setHostLastModifiedDate(new Date(poLineObject.get("Aedat").asLong()));
+        stgPoLineItem.setProcessDate(new Date(poLineObject.get("Bedat").asLong()));
         return stgPoLineItem;
     }
 
@@ -740,7 +746,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "POLine record: " + stgPoLineItem.getPoNumber(), logs);
                         response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
-                        Date hostRecordDate = stgPoLineItem.getHostLastImportDate(); //TODO remove when actual requirement available
+                        Date hostRecordDate = stgPoLineItem.getHostLastImportDate();
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
                         }

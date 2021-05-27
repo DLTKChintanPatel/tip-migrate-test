@@ -1,4 +1,4 @@
-// LINT_TAG A6D97DFEF00BFDC486FE71A3DA9556E49061A8A82659289B6E0EF62EAA399994
+// LINT_TAG 989DA4535B1B82C3AF302971D66B0BE8F89A95D1B839C9E413BF1FE814449585
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,4 +49,7 @@ public class SAPOptions {
 
     @JsonProperty("companyCodes")
     public String companyCodes;
+
+    @JsonProperty("purchaseType")
+    public String purchaseType;
 }
