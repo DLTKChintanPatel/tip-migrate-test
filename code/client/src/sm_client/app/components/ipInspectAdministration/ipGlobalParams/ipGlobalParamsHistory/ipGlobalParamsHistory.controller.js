@@ -1,4 +1,4 @@
-// LINT_TAG 8AB63764D1B30BF45DB1687592AD80234E1BF68430B92BB65C37F9DDFFA37F5B
+// LINT_TAG 245567834B20F137C6C67A03C385D979BD108E750F005FF2D1FDD77D8A7866DC
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -71,7 +71,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
 
     loadListData() {
         if (this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.$state.previousState.name.includes("ipglobalparams")) {
-            this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? this.domain.globalParamsGridData : [];
+            this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? angular.copy(this.domain.globalParamsGridData) : [];
             this.resetGridSettings();
         } else {
             let params = {
@@ -86,7 +86,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                         item.aqlDflt = `${item.aqlDflt}`;
                     }
                     this.domain.globalParamsGridData = data.ipSetupList;
-                    this.ipGlobalParamsHistory = this.domain.globalParamsGridData;
+                    this.ipGlobalParamsHistory = angular.copy(this.domain.globalParamsGridData);
                     this.resetGridSettings();
                 }
             });
