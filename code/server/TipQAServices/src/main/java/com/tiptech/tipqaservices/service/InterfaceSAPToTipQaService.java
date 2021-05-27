@@ -1239,38 +1239,19 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             }
             String[] plantCodes = sapOptions.plantCodes.split(";");
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory");
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY_TRANSACTION");
-            Date lastRan = hostDateObj.getDateModified();
-            Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.INVENTORY);
-//            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
-            try {
-                Date maxDateForCurrentPlantCode = null;
-                for (String plantCode : plantCodes) {
-                    maxDateForCurrentPlantCode = lastRan;
-                    String url = originalUrl.replace("%plantCode%", plantCode);
-                    ArrayNode hostInventoryTrans = getHostRecords(restService, url, agentInfo, logId, logs);
-//                    List<JsonNode> hostItemMasterList = sortJSONByDate(hostInventoryTrans, "Laeda", "Ersda");
-                    for (JsonNode inventoryObject : hostInventoryTrans) {
-                        STGInventoryTransaction stgInventory = populateInventoryFromJSON(inventoryObject, agentInfo);
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode, logs);
-                        stgInventory.setHostOrganization(plantCode);
-                        response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logs);
-                        Date hostRecordDate = stgInventory.getHostLastModifiedDate();
-                        if (hostRecordDate != null) {
-                            maxDateForCurrentPlantCode = hostRecordDate;
-                        }
-                    }
-                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
-                        currentDate = maxDateForCurrentPlantCode;
-                    }
+            for (String plantCode : plantCodes) {
+                String url = originalUrl.replace("%plantCode%", plantCode);
+                ArrayNode hostInventoryTrans = getHostRecords(restService, url, agentInfo, logId, logs);
+                for (JsonNode inventoryObject : hostInventoryTrans) {
+                    STGInventoryTransaction stgInventory = populateInventoryFromJSON(inventoryObject, agentInfo);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode, logs);
+                    stgInventory.setHostOrganization(plantCode);
+                    response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logs);
                 }
-            }  finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
-
         } catch (Exception ex) {
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
