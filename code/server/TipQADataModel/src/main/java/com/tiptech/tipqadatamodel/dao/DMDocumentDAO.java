@@ -1,4 +1,4 @@
-// LINT_TAG 6F90D9BED5E8BB7F8A80C93B5F2D6CA42056AEDC242BE7F25B1341693A287346
+// LINT_TAG 4261420286AF437A5900394D977A6DBE7DDA7B0CF377FE067B12FADE4F1C6272
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -398,7 +398,7 @@ public class DMDocumentDAO extends BaseDAO {
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
             sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
         } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()) )  {
-            sql.append(" AND (t.alw_view_superseded_doc <> 'P' OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n");
+            sql.append(" AND (t.alw_view_superseded_doc <> 'P' AND (r.doc_superseded = 'T')) \n");
         } else if (!"T".equals(req.getIsForAttachmentBar())) {
             sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
         } else {
@@ -420,7 +420,7 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        if ("T".equals(req.getIsForAttachmentBar())) {
+        if ("T".equals(req.getIsForAttachmentBar()) || ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
             sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
