@@ -27,19 +27,6 @@
                 <comment>Adv. Product Quality Type Code Description.</comment>
             </column>
         </property>
-<!--        <property name="approveAssignmnt" type="string">-->
-<!--            <column name="APPROVE_ASSIGNMNT" length="8">-->
-<!--                <comment>Automatically Reassign Document to Author when Status Equals: Waiting Approval</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="waitClsAssignmnt" type="string">-->
-<!--            <column name="WAIT_CLS_ASSIGNMNT" length="8">-->
-<!--                <comment>Waiting Close: Input of a Login ID or an Approval Group code will automatically route and assign this document type to the person or group indicated, when-->
-<!--                    it is processed to a status of Waiting Close (CLS). Leaving the field blank causes the assignment to default to the last assignee of the document, unless the-->
-<!--                    document type has been established with an approval relationship. If so, the document would remain assigned to the last approval relationship when it goes to the-->
-<!--                    status of CLS.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
         <property name="alwVdFromNew" type="string">
             <column name="ALW_VD_FROM_NEW" length="1" not-null="true">
                 <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>
@@ -232,7 +219,7 @@
             </column>
         </property>
         <property name="sendTaskEmailPrior" type="string">
-            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true" default="F">
+            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true" default="'F'">
                 <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
             </column>
         </property>
@@ -476,12 +463,12 @@
             </column>
         </property>
         <property name="riskPriorityLowCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="F">
+            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="'F'">
                 <comment>The parameter indicates whether a CA is required for Risk Priority Low.</comment>
             </column>
         </property>
         <property name="riskPriorityMedCaReq" type="string">
-            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="F">
+            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="'F'">
                 <comment>The parameter indicates whether a CA is required for Risk Priority Medium.</comment>
             </column>
         </property>
