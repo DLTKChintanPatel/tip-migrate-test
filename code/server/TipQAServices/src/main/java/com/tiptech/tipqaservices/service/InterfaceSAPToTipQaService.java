@@ -616,13 +616,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
             Date lastRan = hostDateObj.getDateModified();
             Date hostRecordDate = null;
-            Date currentDate = lastRan;
+            Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             try {
+                Date maxDateForCurrentVendorOrg = null;
                 for(VendorOrganizationList vendorOrganizationItem : sapOptions.vendorOrganizationLists) {
-                    String url = originalUrl.replace("%po%", vendorOrganizationItem.purchasingOrganization);
+                    maxDateForCurrentVendorOrg = lastRan;
+                    String url = originalUrl.replace("%purchasingOrganization%", vendorOrganizationItem.purchasingOrganization);
                     url = url.replace("%companyCode%", vendorOrganizationItem.companyCode);
                     ArrayNode hostVendors = getHostRecords(restService, url, agentInfo, logId, logs);
                     List<JsonNode> hostVendorList = sortJSONByDate(hostVendors, "Updat", "Erdat");
@@ -636,9 +638,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         JsonNode vendorSite = vendor.get("Etvaddress");
                         response = processSubAgentVendorSites(vendorSite, agentInfo, logId, logs);
                         hostRecordDate = stgVendor.getHostLastModifiedDate();
-                        if (hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentVendorOrg = hostRecordDate;
                         }
+                    }
+                    if(currentDate == null || maxDateForCurrentVendorOrg.before(currentDate)) {
+                        currentDate = maxDateForCurrentVendorOrg;
                     }
                 }
             }  finally {
