@@ -1,4 +1,4 @@
-// LINT_TAG 25E13901484120CFEC86EA394FA653CE2DB236A1CD915F44EDBAE780DE761058
+// LINT_TAG BD8363336FF5AE16B10829C2FCF64728FF25F50076BEA2759B4E55AF4A9ACCAD
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -430,7 +430,13 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
                             let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
                             let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
-                            if (qlotComplete >= qlotReq && lotsSkipped < skipLots) {
+                            let dateInspected = this.domain.skipMaster.lastInspection ? this.domain.skipMaster.lastInspection : null;
+                            let currentDate = new Date();
+                            let differenceInTime = dateInspected ? (currentDate.getTime() - new Date(dateInspected).getTime()) : 0;
+                            let differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
+                            let overrideDays = this.domain.skipMaster.overrideDays ? this.domain.skipMaster.overrideDays : 0;
+
+                            if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
                                 // show skip lot screen
                                 this.openSkipLotModal();
                             // } else if (qlotComplete < qlotReq) {
@@ -1558,6 +1564,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDateDetailed(currentDate);
+        return currentDate;
     }
 }
 

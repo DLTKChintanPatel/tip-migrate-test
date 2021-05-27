@@ -719,7 +719,7 @@
                         <div class="row">
                             <div class="col-xs-12">
                                 <input type="text" class="form-control" ng-model="vm.ratingAlertUser" maxlength="8" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_RECIPIENT_LOGINID, 'Login_ID', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:86')"/>
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"  ng-click="vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isSrSetupReadOnly" ng-click="!vm.domain.isSrSetupReadOnly && vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 5A4B0ACC1A13D1E54470664334506E4B81CECE89A8BD4E21FC4DD08A08B61077
+// LINT_TAG B8B28637BB65311C8E1D4132C9DE47FA77E667CEF7BFB4F9C1B8E419705FC5A2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1463,6 +1463,14 @@ class ncDispositionController extends NonconformanceController {
                 deferred.reject('nclines not valid');
                 return;
             }
+            if (this.ncType.frcCmpltDisPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+                this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
+                //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                this.displayErrorMessage(this.warningMessage);
+                this.checkModifyNclineD();
+                deferred.reject('nclines not valid');
+                return;
+            }
 
             if ((this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[index].lineQty))) {
                 this.lookUpUIElementById.lineQty.drawRedBorder = true;
@@ -1635,7 +1643,7 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    saveDispositionData() {
+    saveDispositionData(autoDisplayPopup) {
         return this.$q((resolve, reject) => {
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
@@ -1669,6 +1677,11 @@ class ncDispositionController extends NonconformanceController {
                         this.ncData.nclinesCls = data.ncLineCls;
                         this.domain.lineItemUpdated = true;
                     }
+
+                    if (autoDisplayPopup) {
+                        this.openPopup67();
+                    }
+
                     this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
                         this.ncData.nclinesD = data.ncLineDList;
                         this.resetMemoTextFlags();
@@ -1718,7 +1731,7 @@ class ncDispositionController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend( true, {}, this.domain.ncLineItemSaved );
     }
 
-    saveData(cleanup, doValidateBOM = true) {
+    saveData(cleanup, doValidateBOM = true, autoDisplayPopup) {
         let promise1;
         return this.$q((resolve, reject) => {
             let promise;
@@ -1785,7 +1798,7 @@ class ncDispositionController extends NonconformanceController {
                                     this.processChildNc();
                                     resolve([]);
                                 } else {
-                                    this.saveDispositionData().then( () => {
+                                    this.saveDispositionData(autoDisplayPopup).then( () => {
                                         resolve([]);
                                     });
                                 }
@@ -2830,7 +2843,7 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    setActiveRecord ( index ) {
+    setActiveRecord ( index, autoDisplayPopup) {
         $log.info( 'setActiveRecord' );
         this.userClickedOkayForNcInvestWarning = [];
         if ( !this.isNullOrEmpty( this.ncData.nclinesD ) && index != this.scope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length ) {
@@ -2846,7 +2859,7 @@ class ncDispositionController extends NonconformanceController {
                 this.getChildNc();
                 this.updateViews();
             } else {
-                this.saveData().then( () => {
+                this.saveData(false, true, autoDisplayPopup).then( () => {
                     this.ncLineItem = this.getNCLine( index );
                     this.populateCodes();
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
@@ -3020,7 +3033,8 @@ class ncDispositionController extends NonconformanceController {
             if (this.shouldLoadDefaultDispositionText()) {
                 this.handleDefaultDispositionDesc(this.ncType.dispositionDesc);
             } else {
-                this.handleNcLineLoad();
+                let isAutoDisplayPopup67 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncRecord.ncStatus == 'WD' && this.ncType.typeDisPopup == 67) : false;
+                this.handleNcLineLoad(isAutoDisplayPopup67);
                 this.finishedLoadingDefDispDesc = true;
             }
         });
@@ -3030,7 +3044,7 @@ class ncDispositionController extends NonconformanceController {
         return this.ncType && this.ncType.dispositionDesc;
     }
 
-    handleNcLineLoad() {
+    handleNcLineLoad(autoDisplayPopup) {
         if (this.ncData.nclinesD && this.ncData.nclinesD == 0) {
             this.ncData.nclinesD.push(this.ncLineItem);
         } else {
@@ -3046,7 +3060,7 @@ class ncDispositionController extends NonconformanceController {
         // this.scope.letterHighest = this.ncLineItem.ncLetter;
         this.scope.highestLine = this.getHighestLine();
         let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
-        this.setActiveRecord(index);
+        this.setActiveRecord(index, autoDisplayPopup);
 
         if (this.ncLineItem.lineNumber > 0) {
             this.isPrefillComment = true;

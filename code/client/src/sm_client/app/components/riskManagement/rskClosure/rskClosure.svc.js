@@ -2,27 +2,27 @@
 'use strict';
 import $log from 'hlog';
 
-class caClosureService {
+class rskClosureService {
     constructor(dataService) {
         this.dataService = dataService;
     }
 
-    saveCaRecord ( caRecord ) {
-        return this.dataService.saveCaIdentification( caRecord ).then( result => result.data );
+    saveRskRecord ( rskRecord ) {
+        return this.dataService.saveRskIdentification( rskRecord ).then( result => result.data );
     }
 
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    saveCaClosure(request) {
-        return this.dataService.saveCaClosure(request).then(result => result.data);
+    saveRskClosure(request) {
+        return this.dataService.saveRskClosure(request).then(result => result.data);
     }
 
     static factory(dataService) {
-        return new caClosureService(dataService);
+        return new rskClosureService(dataService);
     }
 }
 
-caClosureService.factory.$inject = [ 'dataService' ];
-export default caClosureService;
+rskClosureService.factory.$inject = [ 'dataService' ];
+export default rskClosureService;

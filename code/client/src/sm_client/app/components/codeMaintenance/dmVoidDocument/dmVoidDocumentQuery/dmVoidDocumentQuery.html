@@ -7,7 +7,7 @@
                 </div>
                 <div class="row no-gutters col-sm-12 col-md-12">
                     <div class="col-xs-8 col-sm-8 col-lg-4 col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.queryData.dmsn" name="none" autocomplete="off"
+                        <input type="text" validate-number min="0" max="9999999999" class="form-control" ng-model="vm.domain.queryData.dmsn" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].DM_NUMBER, 'DM_Number', '8f28c533d57a34c227b4a32f22e1045c5d6643827fde881535715874ee47afc3:0')">
                         <span ng-click="vm.openDMNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 54px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>

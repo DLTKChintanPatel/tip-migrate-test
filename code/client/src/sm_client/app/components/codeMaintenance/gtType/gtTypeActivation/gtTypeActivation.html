@@ -251,11 +251,6 @@
                                         ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F' || vm.domain.screenIsViewOnly" capitalize="true" name="toolNumPrefix" autocomplete="off"
                                         ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER_PREFIX, 'Asset_Number_Prefix', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:12')" />
                                 </div>
-                                <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_PREFIX}"> 
-                                        <input type="text" maxlength="5" id="toolNumPrefix" class="form-control" ng-model="vm.domain.gtType.toolNumPrefix"
-                                        ng-change="vm.domain.setRecordEdited()" capitalize="true" name="toolNumPrefix" autocomplete="off">
-                                        {{vm.vari[0].ASSET_NUMBER_PREFIX}}</label></div> -->
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-xs-7 col-sm-7 col-md-7 col-lg-7">
@@ -263,14 +258,9 @@
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                         <input type="text" validate-number id="toolNumIndex" class="form-control" ng-model="vm.domain.gtType.toolNumIndex"
-                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F' || vm.domain.screenIsViewOnly" capitalize="true" name="toolNumIndex" autocomplete="off"
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F' || vm.domain.screenIsViewOnly" name="toolNumIndex" autocomplete="off"
                                         ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED, 'Asset_Number_Sequence_Last_Used', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:13')" />
                                 </div>
-                                <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}"> 
-                                        <input type="text" maxlength="5" id="category" class="form-control" ng-model="vm.domain.gtType.category"
-                                        ng-change="vm.domain.setRecordEdited()" capitalize="true" name="category" autocomplete="off"> {{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}}</label> <br>
-                                </div> -->
                             </div>
                         </div>
                 </div>
