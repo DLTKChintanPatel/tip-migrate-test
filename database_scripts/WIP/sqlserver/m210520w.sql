@@ -39,6 +39,13 @@ Begin
 		);
 	end;
 	
+	set @ex = dbo.indexExists('FME_TYPE_CA_TYPE_REL', 'FME_TYPE_CA_TYPE_REL001');
+	if @ex < 1
+	begin
+		CREATE UNIQUE INDEX FME_TYPE_CA_TYPE_REL001 ON FME_TYPE_CA_TYPE_REL (FME_TYPE, CA_TYPE, BUSINESS_UNIT);
+	end;
+
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

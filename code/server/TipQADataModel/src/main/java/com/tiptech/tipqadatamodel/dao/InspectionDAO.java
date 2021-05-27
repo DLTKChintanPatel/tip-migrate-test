@@ -1,4 +1,4 @@
-// LINT_TAG 98BC5A3257FD8DD9A4A23C4589C9E81DB9D700DC451E54D2ECAA449768902547
+// LINT_TAG C1B3C00F4834A596BF92746D63E6F6B3BCB74110465232CAF94879C0C6BD6D30
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3063,7 +3063,7 @@ public class InspectionDAO extends BaseDAO {
         return critRecord;
     }
     
-    public void deleteIpCommonCriteria ( IpCommCrit ipCommonCriteria ) throws Exception {
+    public void deleteIpCommonCriteria ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> ipCritRequiredTools) throws Exception {
         if ( ipCommonCriteria != null ) {
             Transaction tx = null;
             Session session = sessionFactory.openSession();
@@ -3079,6 +3079,12 @@ public class InspectionDAO extends BaseDAO {
                 query.setParameter( "businessUnit", ipCommonCriteria.getBusinessUnit() );
                 query.setParameter( "critCode", ipCommonCriteria.getCritCode() );
                 query.executeUpdate();
+
+                if (!isNull(ipCritRequiredTools) && !ipCritRequiredTools.isEmpty()) {
+                    for(IpCritRequiredTools ipCritRequiredTool : ipCritRequiredTools) {
+                        session.delete(ipCritRequiredTool);
+                    }
+                }
                 
                 tx.commit();
                 session.close();

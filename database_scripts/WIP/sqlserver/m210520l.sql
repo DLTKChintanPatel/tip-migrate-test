@@ -33,7 +33,7 @@ Begin
 	        FME_PREVENTION_CONTROL_PK numeric(10, 0) IDENTITY(1, 1) NOT NULL,
 	        PREVENTION_CONTROL nvarchar(255) NOT NULL,
 	        R_STATUS nvarchar(1) NOT NULL,
-	        BuSINESS_UNIT nvarchar(3) NOT NULL,
+	        BUSINESS_UNIT nvarchar(3) NOT NULL,
 	        REVISED_BY nvarchar(8) NULL,
 	        DATE_REVISED datetime NULL,
 	        CONSTRAINT FME_PREVENTION_CONTROL_PK PRIMARY KEY (FME_PREVENTION_CONTROL_PK)

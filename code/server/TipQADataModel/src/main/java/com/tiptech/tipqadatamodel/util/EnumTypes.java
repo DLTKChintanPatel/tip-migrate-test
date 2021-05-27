@@ -830,4 +830,21 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public enum SAP_MSGFN {
+        DELETE("003"),
+        CHANGE("004"),
+        REPLACE("005"),
+        ORIGINAL("009");
+
+        private final String value;
+
+        SAP_MSGFN(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
 }

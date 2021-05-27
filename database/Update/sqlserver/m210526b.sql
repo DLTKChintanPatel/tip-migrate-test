@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Selva
-       date: 04/14/2021
+   mods by: Chintan
+   date: 05/26/2021
    versions: 10.0.0.16
-      issue: TWJ-860
-       desc: Add columns RSK_ACCESS column in AC_IDS_BUM_EXT and AC_IDS_BUM_AUDIT_EXT table
+   issue: TWJ-5314
+   desc: Setting FORCE_REAUTH_FOR_APPR default value for existing business units
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm_ac_ids_bum'
+select @filename = 'm210526b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
-  PRINT 'skipped ' + @filename
+  PRINT 'skipped ' + @filename 
   RETURN
 End
 Else
@@ -24,21 +24,13 @@ Begin
 	PRINT 'execute ' + @filename
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
-	-- ----------------------------------------------------------------------
+	-- ----------------------------------------------------------------------	
 
-	set @ex = dbo.columnExists('AC_IDS_BUM_EXT', 'RSK_ACCESS');
-	if @ex < 1
-	begin
-		ALTER TABLE AC_IDS_BUM_EXT ADD RSK_ACCESS NVARCHAR(1) DEFAULT 'F' NOT NULL;
-	end;
-
-	set @ex = dbo.columnExists('AC_IDS_BUM_AUDIT_EXT', 'RSK_ACCESS');
-	if @ex < 1
-	begin
-		ALTER TABLE AC_IDS_BUM_AUDIT_EXT ADD RSK_ACCESS NVARCHAR(1) DEFAULT 'F' NOT NULL;
-	end;
-
-
+	UPDATE G_BUSINESS_UNIT
+	SET G_BUSINESS_UNIT.FORCE_REAUTH_FOR_APPR = 'T'
+	WHERE G_BUSINESS_UNIT.FORCE_REAUTH_FOR_APPR IS NULL
+	
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

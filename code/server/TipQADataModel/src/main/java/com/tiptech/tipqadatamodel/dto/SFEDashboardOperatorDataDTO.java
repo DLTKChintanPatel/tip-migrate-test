@@ -11,8 +11,8 @@ public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable
     private String partNumber;
     private Long stepOrder;
     private Long stepOrderSub;
-    private Long standard;
-    private Integer timeSpent;
+    private BigDecimal standard;
+    private BigDecimal timeSpentPercentage;
 
     public SFEDashboardOperatorDataDTO() {
     }
@@ -24,8 +24,8 @@ public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable
         this.partNumber = (String) element[3];
         this.stepOrder = (element[4] != null) ? ((BigDecimal) element[4]).longValue() : 0;
         this.stepOrderSub = (element[5] != null) ? ((BigDecimal) element[5]).longValue() : 0;
-        this.standard = (element[6] != null) ? ((BigDecimal) element[6]).longValue() : 0;
-        this.timeSpent = (Integer) element[7];
+        this.standard = ( element[6] != null ) ? (BigDecimal) element[6] : BigDecimal.ZERO;
+        this.timeSpentPercentage =( element[7] != null ) ? (BigDecimal) element[7] : BigDecimal.ZERO;
     }
 
     public String getOperator() {
@@ -76,19 +76,19 @@ public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable
         this.stepOrderSub = stepOrderSub;
     }
 
-    public Long getStandard() {
+    public BigDecimal getStandard() {
         return standard;
     }
 
-    public void setStandard(Long standard) {
+    public void setStandard(BigDecimal standard) {
         this.standard = standard;
     }
 
-    public Integer getTimeSpent() {
-        return timeSpent;
+    public BigDecimal getTimeSpentPercentage() {
+        return timeSpentPercentage;
     }
 
-    public void setTimeSpent(Integer timeSpent) {
-        this.timeSpent = timeSpent;
+    public void setTimeSpentPercentage(BigDecimal timeSpentPercentage) {
+        this.timeSpentPercentage = timeSpentPercentage;
     }
 }

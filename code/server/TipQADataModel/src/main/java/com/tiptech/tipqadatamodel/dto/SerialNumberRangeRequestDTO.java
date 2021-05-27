@@ -1,0 +1,112 @@
+// LINT_TAG FCCC37795AA41E1B0DCF7D4E59DEB19751BD2D42D1E0BA59A6165E521826C33C
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author Rich
+ */
+public class SerialNumberRangeRequestDTO {
+    private String startingSerial;
+    private String endingSerial;
+    private String serialPattern;
+    private Integer quantity;
+    private String businessUnit;
+    private String moduleType;
+    private String checkDupPnSn;
+    private String snUniqueOrSnPn;
+    private String partNumber;
+    private boolean removeStarting;
+
+    public String getStartingSerial() {
+        return startingSerial;
+    }
+
+    public void setStartingSerial(String startingSerial) {
+        this.startingSerial = startingSerial;
+    }
+
+    public String getEndingSerial() {
+        return endingSerial;
+    }
+
+    public void setEndingSerial(String endingSerial) {
+        this.endingSerial = endingSerial;
+    }
+
+    public String getSerialPattern() {
+        return serialPattern;
+    }
+
+    public void setSerialPattern(String serialPattern) {
+        this.serialPattern = serialPattern;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getModuleType() {
+        return moduleType;
+    }
+
+    public void setModuleType(String moduleType) {
+        this.moduleType = moduleType;
+    }
+
+    public String getCheckDupPnSn() {
+        return checkDupPnSn;
+    }
+
+    public void setCheckDupPnSn(String checkDupPnSn) {
+        this.checkDupPnSn = checkDupPnSn;
+    }
+
+    public boolean isRemoveStarting() {
+        return removeStarting;
+    }
+
+    public void setRemoveStarting(boolean removeStarting) {
+        this.removeStarting = removeStarting;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getStartingSerial() == null) { // || this.getEndingSerial() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nStarting Serial Number : " + getStartingSerial()
+                    + ":\nEnding Serial Number : " + getEndingSerial();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
+    public String getSnUniqueOrSnPn() {
+        return snUniqueOrSnPn;
+    }
+
+    public void setSnUniqueOrSnPn(String snUniqueOrSnPn) {
+        this.snUniqueOrSnPn = snUniqueOrSnPn;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+}
