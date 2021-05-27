@@ -1,4 +1,4 @@
-// LINT_TAG 5221897D29EA7938B4E7D627E834E71BCCCAC424B5EB1879D4AEF00ADC932B27
+// LINT_TAG C941322F5E46DEEF5272B15388BDA735CAB68D5CE2558C12717468EFD85A52D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1112,8 +1112,10 @@ public class ComplaintHandlingService {
         userInfo.setAllowDenyMap(allowDenyMap);
 
         List<String> chTypesToCreate = allowDenyMap.get("CHTypesCreate");
-
-        List<ChType> chTypeList = chTypeDAO.getChTypesToCreate(chTypesToCreate, businessUnitList);
+        List<ChType> chTypeList = new ArrayList<>();
+        if (!isNull(chTypesToCreate) && !chTypesToCreate.isEmpty()) {
+            chTypeList = chTypeDAO.getChTypesToCreate(chTypesToCreate, businessUnitList);
+        }
         response.setChTypeList(chTypeList);
         return response;
     }
