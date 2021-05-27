@@ -1,4 +1,4 @@
-// LINT_TAG 248DA72C0BB819FEE748B8D4A147CCF592A7324BE30B4F934CFD7D08631CC442
+// LINT_TAG 9C1824028B4B51D8D3CB8871B2AB21DEC7273B998E0EC295A537D5F9AD67D1D
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -376,21 +376,13 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Inventory":
                 agent = {
-                    "grid": "snTransactions"
+                    "grid": "inventory"
                 };
                 this.agentGrids.push(agent);
                 this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].SERIAL_TRANSACTIONS;
-                agent = {
-                    "grid": "lotTransactions"
-                };
-                this.agentGrids.push(agent);
-                this.agentParentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].LOT_TRANSACTIONS;
+                this.gridLabel[agent.grid] = this.vari[0].INVENTORY;
                 break;
             case "Personnel":
                 agent = {
