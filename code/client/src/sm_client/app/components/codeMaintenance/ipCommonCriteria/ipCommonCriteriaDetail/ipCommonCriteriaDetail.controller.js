@@ -1,4 +1,4 @@
-// LINT_TAG BFB7BAF95E8AF98DF72F4E6264B62F6AE4EC8E95F9EA9B3E24F7F294061A798D
+// LINT_TAG F2AFD8356C303B3E81FE2D1BEFB02CB922F523A947B343A0951FE8DFB4F1675B
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -119,8 +119,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         // } );
 
         $( '#minimumDecimalPrecision' ).on( 'input', function () {
-            var value = $( this ).val();
-            if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
+            let value = $( this ).val();
+            if (!isNaN(value) && ( value !== '' ) && ( value.indexOf( '.' ) === -1 )) {
                 $( this ).val( Math.max( Math.min( value, 6 ), 1 ) );
                 self.dataChanged();
             }
