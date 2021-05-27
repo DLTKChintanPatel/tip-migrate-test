@@ -307,7 +307,8 @@ class SfeDashboardController extends ComponentController {
             datagrid.byKey(key).then(data => {
                 setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
                     let params = {
-                        "loginid": data[operator]
+                        "loginid": data[operator],
+                        "businessUnit": this.userData.businessUnit
                     };
                     //Load operator related grids one by one
                     let promise1 = this.getOperatorRecentActivity(params);

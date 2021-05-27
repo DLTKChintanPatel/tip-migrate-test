@@ -303,6 +303,13 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             this.visibleAttachmentSettings.attachmentGrpList = specInsData.attachmentGrpViewableList;
             this.snSpecInstText = specInsData.snSpecTextHtml;
             this.customDataCaptureInstView = specInsData.elements;
+            this.customRecordDetail = specInsData.customRecordDetail;
+            // Set ModuleFk and ModuleRev
+            if (this.customRecordDetail) {
+                this.setHasCustomElementData(this.customRecordDetail.moduleFk, this.customRecordDetail.moduleRev, this.customRecordDetail.moduleName);
+            } else {
+                this.setHasCustomElementData(0, 0, "SNS"); // No custom Element
+            }
             this.getSavedElementsInstData(this.record.snsn);
         }
     }
@@ -713,7 +720,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     }
                 }
                 if (element.defaultSelectedOption) {
-                    this.customElementData[element.bindValue] = element.defaultSelectedOption;
+                    this.customElementInstData[element.bindValue] = element.defaultSelectedOption;
                 }
                 if (element.maxLimitTc) {
                     element.minLimitTc = element.minLimitTc ? element.minLimitTc : 0;
@@ -815,6 +822,97 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     this.numOfCustomRows[element.id] = this.currentCustomGrid[element.id].length;
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
+                }
+                if (element.elementType === 'recordAsset') {
+                    let getAssetSpecParam = {
+                        "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
+                        "GUiElementsId":      element.elementId,
+                        "screenName":         "specificInstructions",
+                        "businessUnit":       this.userData.businessUnit
+                    };
+                    this.dataService.getGUiAssetSpecData(getAssetSpecParam).then(data => {
+                        if (data.data.message) {
+                            let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.groupNoToAssetVal = [];
+                            this.groupToRequiredAssetValMap = {};
+                            if (data.data.assetSpecData && data.data.assetSpecData.length > 0) {
+                                this.domain.recordAssetGroupsGridData = data.data.assetSpecData;
+                            } else {
+                                this.domain.recordAssetGroupsGridData = element.recordAssetGroupsGrid ? element.recordAssetGroupsGrid : [];
+                            }
+                            let subElements = [];
+                            if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
+                                let groupNames = [];
+                                let groupsToShow = [];
+                                this.domain.recordAssetGroupsGridData.forEach(record => {
+                                    if (!groupNames.includes(record.groupName)) {
+                                        this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
+                                        groupNames.push(record.groupName);
+                                        groupsToShow.push(record);
+                                    } else {
+                                        if (this.isNullOrUndefined(this.groupToRequiredAssetValMap[record.groupNo])) {
+                                            this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        }
+                                        this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
+                                    }
+                                });
+                                for (let j = 0; j < groupsToShow.length; j++) {
+                                    let elem = angular.copy(element);
+                                    elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
+                                    element.isRequired = element.isRequired || elem.required;
+                                    elem.drawRedBorder = elem.required;
+                                    let label;
+                                    if (element.assetInputType == 'assetNumber') {
+                                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                    } else if (element.assetInputType == 'assetFamily') {
+                                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                    }
+                                    elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                    elem.id = element.id + "-" + j;
+                                    elem.ngBlurEventName = 'assetNumberLostFocus';
+                                    elem.ngfocusEventName = 'assetNumberGotFocus';
+                                    elem.maxlength = 32;
+                                    elem.hasValidInput = true;
+                                    elem.labelOrig = elem.label;
+                                    elem.groupNo = groupsToShow[j].groupNo;
+                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo);
+                                    subElements.push(elem);
+                                }
+                            } else {
+                                let elem = angular.copy(element);
+                                elem.required = element.required == 'T';
+                                elem.label = '""';
+                                subElements.push(element);
+                            }
+                            this.assignUILayoutDataSources(subElements);
+                            element.subElements = subElements;
+                        }
+                    });
+                    // element.ngBlurEventName = 'assetNumberLostFocus';
+                    // element.ngfocusEventName = 'assetNumberGotFocus';
+                    // element.maxlength = 32;
+                    // element.hasValidInput = true;
+                    // element.labelOrig = element.label;
+                    // let label = "";
+                    // let spec = '';
+                    // if (element.assetInputType === "assetNumber" ) {
+                    //     element.assetNumber = element.assetNumber || element.elementSpecInputValue || '';
+                    //     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
+                    //     spec = '-an-' + element.assetNumber;
+                    // } else if (element.assetInputType === 'assetFamily') {
+                    //     element.assetFamily = element.assetFamily || element.elementSpecInputValue || '';
+                    //     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                    //     spec = '-af-' + element.assetFamily;
+                    // } else {
+                    //     label = '""';
+                    // }
+                    // element.label = label;
+                    // if (!isNaN(element.id)) {
+                    //     element.id = element.id + spec;
+                    // }
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -1123,6 +1221,10 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         // this.customDataCaptureInstView = data.customElementsData;
+                        if (data.assetCustomData && data.assetCustomData.length > 0) {
+                            this.domain.recordAssetSavedData = data.assetCustomData;
+                        }
+                        this.customElementInstData = {};
                         this.buildCustomDataElements();
                         this.updateInstView(data.customElementsData);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
@@ -1149,7 +1251,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     updateInstView(dataFromDb) {
-        this.customElementInstData = {};
+        // this.customElementInstData = {};
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
@@ -1222,6 +1324,18 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                             case 'customDataCalculation': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb[i].elementId]].gridGenerated = true;
+                                break;
+                            }
+                            case 'recordAsset': {
+                                if (this.domain.recordAssetSavedData && this.domain.recordAssetSavedData.length > 0) {
+                                    let recordAssetSavedData = this.domain.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
+                                    if (recordAssetSavedData) {
+                                        recordAssetSavedData.forEach(row => {
+                                            let key = this.formKeyForRecordAssetDataSegment(dataFromDb[i].elementId, row.groupNo);
+                                            this.customElementInstData[key] = row.assetValue;
+                                        });
+                                    }
+                                }
                                 break;
                             }
                             default: {
@@ -1526,6 +1640,22 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             };
             showInfoDrilldown(this, caption, params);
         }
+    }
+
+    formKeyForRecordAssetDataSegment(elementId, groupNo) {
+        let key = {
+            "elementId": elementId,
+            "groupNo":   groupNo
+        };
+        return JSON.stringify(key);
+    }
+
+    setHasCustomElementData(moduleFk, moduleRev, moduleName) {
+        this.domain.hasCustomElement = {
+            "moduleFk":   moduleFk,
+            "moduleRev":  moduleRev,
+            "moduleName": moduleName
+        };
     }
 }
 
