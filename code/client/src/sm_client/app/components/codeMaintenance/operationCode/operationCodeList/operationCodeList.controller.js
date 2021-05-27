@@ -1,4 +1,4 @@
-// LINT_TAG E8FCFB1DEB711BFCE0752F0898998C2E7723DBACE1C4C931A2D8D94701DED975
+// LINT_TAG 48936FF443288033943804CBBCE2A34B829EFD0F4DED9C2328AD747DB116ADD3
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -19,7 +19,6 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridContainer = this.enums.OPERATION_CODE_LIST_GRID_CONTAINER;
         this.operationCodeListGenericName = this.enums.OPERATION_CODE_LIST_GENERIC_NAME;
         this.operationCodeListGridCanEdit = false;
-        this.operationCodeListGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
         let self1 = this;
@@ -69,13 +68,9 @@ class OperationCodeListController extends OperationCodeController {
         if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             if (this.domain.operationCodeGridData && this.domain.operationCodeGridData.length < 1) {
                 this.getOperationCodeForPlan();
-            } else {
-                this.operationCodeListGridData = this.domain.operationCodeGridData;
             }
-        } else if (this.domain.operationCodeGridData) {
-            this.operationCodeListGridData = this.domain.operationCodeGridData;
-        } else {
-            this.operationCodeListGridData = [];
+        } else if (!this.domain.operationCodeGridData) {
+            this.domain.operationCodeGridData = [];
         }
 
         this.operationCodeListGridConfig = this.listGetGridConfig(this);
@@ -102,7 +97,6 @@ class OperationCodeListController extends OperationCodeController {
                     "store":    this.domain.operationCodeGridData,
                     "paginate": false
                 });
-                this.operationCodeListGridData = this.domain.operationCodeGridData;
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
             }
@@ -126,14 +120,16 @@ class OperationCodeListController extends OperationCodeController {
         };
 
         gridConfig['paging'] = {
-            "pageSize": 10
+            "enabled":  false,
+            "pageSize": 8
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             e.component.beginUpdate();
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
             if (self.domain.operationCodeGridData && self.domain.operationCodeGridData.length > 0) {
                 if (self.domain.firstLoad) {
@@ -235,10 +231,9 @@ class OperationCodeListController extends OperationCodeController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.operationCodeListGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedOperationRecord, false);
-        this.timeout(()=> {
+        dataGrid.selectRows(this.domain.currentSelectedOperationRecord, false).then(() => {
             scrollToSelectedListRowByPageIndex(dataGrid, this.domain.currentRecordIndex);
-        }, 300);
+        });
     }
 
     filterChange(self) {
