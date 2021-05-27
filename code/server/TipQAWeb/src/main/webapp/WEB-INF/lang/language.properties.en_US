@@ -10613,3 +10613,4 @@ ALLOW_EDIT_OF_PART_NUMBER = Allow Edit of Part Number
 MENU_ITEM_ACCESS_REPORT=Menu Item Access Report
 NC_CLOSURE_QTY_VALIDATION = Total Closure Quantity must be less than or equal to Quantity Nonconforming.
 FORCE_RE_AUTHENTICATION_FOR_APPROVAL = Force Re-authentication for Approvals and Override Transactions
+ONLY_POSITIVE_VALUES_ARE_ALLOWED = Only Positive Values are allowed
