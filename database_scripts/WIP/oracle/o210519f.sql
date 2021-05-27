@@ -10,15 +10,6 @@
 
 DECLARE
     filename            varchar(10);
-    res                 NUMBER;
-    menuid              NUMBER;
-    menu_seq            NUMBER;
-    process_menuid      NUMBER;
-    reports_menuid       NUMBER;
-    admin_menuid        NUMBER;
-    code_maint_menuid   NUMBER;
-    general_menuid      NUMBER;
-    module_setup_menuid NUMBER;
 BEGIN
     filename := 'o210519f';
     res := update_begin_step(filename, '10.0.0.16');
