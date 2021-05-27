@@ -478,7 +478,7 @@
             </column>
         </property>
         <property name="limitTaskPlanComplete" type="string">
-            <column length="1" name="LIMIT_TASK_PLAN_COMPLETE" not-null="true" default="N">
+            <column length="1" name="LIMIT_TASK_PLAN_COMPLETE" not-null="true" default="'N'">
                 <comment>The parameter indicates an NMP value for whether to prevent Task Plan Row Completion when the Re-Evaluation RPN value is Greater Than Specified.</comment>
             </column>
         </property>

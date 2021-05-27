@@ -859,7 +859,7 @@ Begin
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(@currId, 'CATEGORY_CODE', 'FME_PROCESSING_GROUP', 'scheduleStatus', 'FME_RECORD.SCHEDULE_STATUS', 'F');
+            VALUES(@currId, 'SCHEDULE_STATUS', 'FME_PROCESSING_GROUP', 'scheduleStatus', 'FME_RECORD.SCHEDULE_STATUS', 'F');
         END;
 
         select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = @currId;
