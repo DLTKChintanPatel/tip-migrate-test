@@ -12,8 +12,8 @@ import rskTypeComponent from './rskType.component';
 import rskTypeService from './rskType.svc';
 import rskTypeDomain from './rskType.domain';
 import rskTypeList from './rskTypeList/rskTypeList';
-import activation from './activation/activation';
-import integration from './integration/integration';
+import rskTypeActivation from './rskTypeActivation/rskTypeActivation';
+import rskTypeIntegration from './rskTypeIntegration/rskTypeIntegration';
 import uiConfig from './uiConfig/uiConfig';
 import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
 import rskTypeRelations from './rskTypeRelations/rskTypeRelations';
@@ -29,14 +29,14 @@ import rskTypeRelReportType from './rskTypeRelations/rskTypeRelReportType/rskTyp
 import rskTypeComments from './rskTypeComments/rskTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
-import rskNotifications from './rskNotifications/rskNotifications';
+import rskTypeNotifications from './rskTypeNotifications/rskTypeNotifications';
 
 let rskType = angular.module('app.rskType', [
     'ui.router',
     'ui.bootstrap',
     rskTypeList.name,
-    activation.name,
-    integration.name,
+    rskTypeActivation.name,
+    rskTypeIntegration.name,
     voidRevisionReassignment.name,
     uiConfig.name,
     rskTypeRelations.name,
@@ -52,7 +52,7 @@ let rskType = angular.module('app.rskType', [
     messageDialogBox.name,
     notificationTemplateFindForm.name,
     rskTypeRelReportType.name,
-    rskNotifications.name
+    rskTypeNotifications.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

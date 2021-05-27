@@ -4,13 +4,13 @@ import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
 import { openNotificationTemplateFindForm } from '../../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
-class EscalationController extends RskTypeController {
-    constructor(escalationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
-        super("escalation", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class RskEscalationController extends RskTypeController {
+    constructor(rskEscalationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskEscalation", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;
         this.timeout = $timeout;
-        this.escalationService = escalationService;
+        this.rskEscalationService = rskEscalationService;
     }
 
     openNotificationTemplateFindForm(dataField) {
@@ -26,4 +26,4 @@ class EscalationController extends RskTypeController {
     }
 }
 
-export default EscalationController;
+export default RskEscalationController;

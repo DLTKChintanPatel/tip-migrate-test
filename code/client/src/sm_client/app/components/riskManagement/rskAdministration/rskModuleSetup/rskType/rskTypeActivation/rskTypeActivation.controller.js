@@ -6,14 +6,14 @@ import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/login
 import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openNotificationTemplateFindForm } from '../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
-class ActivationController extends RskTypeController {
-    constructor(activationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
+class RskTypeActivationController extends RskTypeController {
+    constructor(rskActivationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
         super("activation", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.timeout = $timeout;
-        this.activationService = activationService;
+        this.rskActivationService = rskActivationService;
         this.parentScope = $scope.$parent.$parent;
         this.messageDialogBoxService = messageDialogBoxService;
         this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
@@ -130,4 +130,4 @@ class ActivationController extends RskTypeController {
     }
 }
 
-export default ActivationController;
+export default RskTypeActivationController;
