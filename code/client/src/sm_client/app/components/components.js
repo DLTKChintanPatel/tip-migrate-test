@@ -180,7 +180,6 @@ import './ipInspect/ipReport/ipFai/ipFai';
 import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import './receivingInspection/riReports/riFaiReport/riFaiReport';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
-
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
@@ -200,6 +199,9 @@ import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqE
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfedashboard/sfedashboard';
 import './riskManagement/riskManagement';
+import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
+// import rskVoid from './codeMaintenance/rskVoid/rskVoid';
+import rskReports from './riskManagement/rskReports/rskReports';
 import './dataSegmentExport/dataSegmentExport';
 
 export default angular.module('app.components', [
@@ -395,7 +397,9 @@ export default angular.module('app.components', [
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
-
+    rskType.name,
+    // rskVoid.name,
+    rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     lotCertificationLetter.name,
