@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
+import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
@@ -124,6 +126,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private StgAltItemDAO stgAltItemDAO;
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
@@ -368,6 +373,36 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             completeAgentLogForAgent("Item Master", agentInfo, logId, logs);
         }
         return response;
+    }
+
+    // Alt Item sub agent WIP
+    private Boolean processSubAgentAltItem(JsonNode altItemObject, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        Boolean response = true;
+        try {
+            StgAltItem stgAltItem = populateAltItemFromJSON(altItemObject, agentInfo);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Alternate Item: Part Number: " + stgAltItem.getPartNumber() + "; Sequence: " + stgAltItem.getAltPartSeqNo() +
+                            "; Mfg. PN: " + stgAltItem.getMfgPartNumber() + "; Mfg PN Rev: " + stgAltItem.getMfgPartRev(), logs);
+            response = stgAltItemDAO.saveAltItem(stgAltItem, true, logId, agentInfo, logs);
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentVendorSites", agentInfo, logId, logs);
+            throw ex;
+        }
+        return response;
+    }
+
+    private StgAltItem populateAltItemFromJSON(JsonNode altItemObject, AgentInfoDTO agentInfo) {
+        StgAltItem stgAltItem = new StgAltItem();
+        stgAltItem.generateDefaultValues(agentInfo);
+        stgAltItem.setPartNumber(altItemObject.get("Bmatn").asText());
+        stgAltItem.setMfgPartNumber(altItemObject.get("MfgPartNumber").asText());
+        stgAltItem.setMfgPartRev(altItemObject.get("Revlv").asText());
+        stgAltItem.setManufacturer(altItemObject.get("Mfrnr").asText());
+        stgAltItem.setPreferredPart("T"); // Default value
+//        stgAltItem.setAltPartSeqNo(); // Not nullable value, Default value needed, awaiting feedback
+        stgAltItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        
+        return stgAltItem;
     }
 
     private StgCommCode populateCommodityFromJSON(JsonNode commodityObject, AgentInfoDTO agentInfo) {
