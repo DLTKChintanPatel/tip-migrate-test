@@ -6,12 +6,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import activationComponent from './activation.component';
-import activationService from './activation.svc';
+import rskTypeActivationComponent from './rskTypeActivation.component';
+import rskTypeActivationService from './rskTypeActivation.svc';
 import loginIdFindForm from '../../../../../common/loginIdFindForm/loginIdFindForm';
 import reassigneeFindForm from '../../../../../common/reassigneeFindForm/reassigneeFindForm';
 
-let activation = angular.module('activation', [
+let rskTypeActivation = angular.module('rskTypeActivation', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     loginIdFindForm.name, reassigneeFindForm.name
 ])
@@ -19,12 +19,12 @@ let activation = angular.module('activation', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.activation', {
-                "url":      '/activation',
-                "template": '<activation></activation>'
+            .state('app.rsktype.rsktypeactivation', {
+                "url":      '/rsktypeactivation',
+                "template": '<rsktypeactivation></rsktypeactivation>'
             });
     })
-    .directive('activation', activationComponent)
-    .factory('activationService', activationService.factory);
+    .directive('rsktypeactivation', rskTypeActivationComponent)
+    .factory('rskTypeActivationService', rskTypeActivationService.factory);
 
-export default activation;
+export default rskTypeActivation;

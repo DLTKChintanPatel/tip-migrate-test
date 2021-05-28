@@ -1,4 +1,4 @@
-// LINT_TAG C05A61C009CADEC5A93EB51E368D74310E96F2D1FFA07B39A730225CC11F707D
+// LINT_TAG 2BB51280CBAEF9A8EC3263912CEDF9A762A3F718D3718EEDF863E5EF0173A640
 'use strict';
 import $log from 'hlog';
 
@@ -85,17 +85,29 @@ class optionsService {
         return columns;
     }
 
-    getSAPVendorGridColumns(lang) {
+    getSAPVendorGridColumns(lang, self) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'purchasingOrganization',
-                "caption":   lang.PURCHASING_ORGANIZATION
+                "alignment":       'center',
+                "dataField":       'purchasingOrganization',
+                "caption":         lang.PURCHASING_ORGANIZATION,
+                "validationRules": [
+                    {
+                        "type":               'custom',
+                        "context":            self,
+                        "validationCallback": self.validateSAPVendorOptionPurchasingOrg
+                    } ],
             },
             {
-                "alignment": 'center',
-                "dataField": 'companyCode',
-                "caption":   lang.COMPANY_CODE
+                "alignment":       'center',
+                "dataField":       'companyCode',
+                "caption":         lang.COMPANY_CODE,
+                "validationRules": [
+                    {
+                        "type":               'custom',
+                        "context":            self,
+                        "validationCallback": self.validateSAPVendorOptionCompanyCode
+                    } ],
             },
         ];
         return columns;
