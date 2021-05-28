@@ -1,4 +1,4 @@
-// LINT_TAG F01F28C5F45E94CF8BF9799BC7BB7BCBF66BFCDDD6B60009E1294974F9A6432B
+// LINT_TAG 97441EE4B9116E0B211988D9CC9782205B64972D0E58F14BF68DC57763654AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -731,33 +731,46 @@ class SupplierCategoryController extends ComponentController {
         poGridConfig['editing'] = {
             "mode": 'row'
         };
+
         poGridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
+
         poGridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", false);
         };
+
         poGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             this.isPoScaleUpdating = true;
+            this.updateField();
         };
+
         poGridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.srCategory = angular.uppercase(this.srCategory);
         };
+
         poGridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-            this.poDeliveryScaleData.length == 0 ? this.poDeliveryScaleData.push(e.data) : this.poDeliveryScaleData;
         };
+
         poGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.isPoScaleUpdating = true;
+            this.updateField();
+        };
+
+        poGridConfig['onRowRemoved'] = (e) => {
+            $log.info('onRowRemoved', e);
+            this.isPoScaleUpdating = true;
+            this.updateField();
         };
 
         let self = this;
