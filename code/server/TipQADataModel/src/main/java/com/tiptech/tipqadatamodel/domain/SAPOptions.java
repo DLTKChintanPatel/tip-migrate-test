@@ -1,4 +1,4 @@
-// LINT_TAG 989DA4535B1B82C3AF302971D66B0BE8F89A95D1B839C9E413BF1FE814449585
+// LINT_TAG 3AA5AE30EF33E9046FE959CDF343C46C7AE3168E5A060EC70806A0A68D0889A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,4 +52,7 @@ public class SAPOptions {
 
     @JsonProperty("purchaseType")
     public String purchaseType;
+
+    @JsonProperty("bomCategoryTypes")
+    public String bomCategoryTypes;
 }
