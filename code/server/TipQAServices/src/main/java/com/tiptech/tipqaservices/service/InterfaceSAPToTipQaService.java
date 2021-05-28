@@ -625,8 +625,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostRecordDate = null;
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR, lastRan);
             try {
                 Date maxDateForCurrentVendorOrg = null;
                 for(VendorOrganizationList vendorOrganizationItem : sapOptions.vendorOrganizationLists) {
@@ -657,13 +656,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentVendor Exception: " + ex.getMessage() , stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentVendor Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentVendor", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
+            completeAgentLogForAgent("Vendor", agentInfo, logId, logs);
         }
         return response;
     }
@@ -676,9 +671,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     "Vendor Sites record: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode(), logs);
             response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logId, agentInfo, logs);
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processSubAgentVendorSites Exception: " + stackTrace, logs);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentVendorSites", agentInfo, logId, logs);
             throw ex;
         }
         return response;
@@ -899,8 +892,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PROJECT);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PROJECT, lastRan);
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
@@ -933,15 +925,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentProject Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentProject Exception ", ex);
-
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentProject", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
-
+            completeAgentLogForAgent("Project", agentInfo, logId, logs);
         }
         return response;
     }
@@ -1279,13 +1265,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 }
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentInventory Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentInventory Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentInventory", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Inventory");
+            completeAgentLogForAgent("Inventory", agentInfo, logId, logs);
         }
         return response;
     }
