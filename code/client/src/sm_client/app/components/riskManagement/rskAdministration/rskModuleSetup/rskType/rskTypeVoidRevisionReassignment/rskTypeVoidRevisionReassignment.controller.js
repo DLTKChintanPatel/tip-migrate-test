@@ -3,13 +3,13 @@
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
 
-class VoidRevisionReassignmentController extends RskTypeController {
-    constructor(voidRevisionReassignmentService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("voidRevisionReassignment", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class RskTypeVoidRevisionReassignmentController extends RskTypeController {
+    constructor(rskTypeVoidRevisionReassignmentService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeVoidRevisionReassignment", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
-        this.voidRevisionReassignmentService = voidRevisionReassignmentService;
+        this.rskTypeVoidRevisionReassignmentService = rskTypeVoidRevisionReassignmentService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
     }
@@ -21,4 +21,4 @@ class VoidRevisionReassignmentController extends RskTypeController {
     }
 }
 
-export default VoidRevisionReassignmentController;
+export default RskTypeVoidRevisionReassignmentController;

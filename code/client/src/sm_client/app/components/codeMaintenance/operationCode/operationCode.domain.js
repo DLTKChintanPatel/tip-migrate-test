@@ -1,4 +1,4 @@
-// LINT_TAG AF553BBFF6175D6CE462F69C5FFF88FDD5C290894C81B80A482B2165A8BA3E2D
+// LINT_TAG 4E88097745808FA4C60EEE49E164181AAE40BD46F51C701D1BEC902E5C164E93
 
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class OperationCodeDomain {
         this.accessType = "";
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
+        this.gridSettings = null;
     }
 
     clearDomain() {
