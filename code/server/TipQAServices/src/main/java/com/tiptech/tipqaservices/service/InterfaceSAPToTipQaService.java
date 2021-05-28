@@ -129,6 +129,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
+        return  getUrlForSAPAgent(agentName, "");
+    }
+
+    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, String addAdditionalParameter) {
         String urlPrefix = "TIP/TIPQADATA_SRV_01/";
         String agentUrl = "";
         switch (agentName) {
@@ -145,7 +149,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%purchasingOrganization%' and Ekorg eq '%companyCode%' &";
                 break;
             case PO_LINE:
-                agentUrl = "etpoitemmasterSet?$filter= Bukrs eq '%plantCode%' and Eindt eq datetime'%lastRanDate%'&";
+                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%'" + addAdditionalParameter + "and Eindt eq datetime'%lastRanDate%'&";
                 break;
             case PROJECT:
                 agentUrl = "etprojectorderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
@@ -698,25 +702,43 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoLineItem.setReleaseNum(1L);
         stgPoLineItem.setPoLine(poLineObject.get("Ebelp").asLong());
         stgPoLineItem.setShipmentNum(1L);
-        stgPoLineItem.setShipmentQty(poLineObject.get("Meins").asLong());
+        stgPoLineItem.setShipmentQty(poLineObject.get("Menge").asLong());
         stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
-        stgPoLineItem.setDateMrpNeeded(new Date(poLineObject.get("Slfdt").asLong()));
-        stgPoLineItem.setDateOrgPromised(new Date(poLineObject.get("Eindt").asLong()));
+        stgPoLineItem.setDateMrpNeeded(parseDateFromJSON(poLineObject.get("Slfdt").asText()));
+        stgPoLineItem.setDateOrgPromised(parseDateFromJSON(poLineObject.get("Eindt").asText()));
         stgPoLineItem.setPartNumber(poLineObject.get("Ematn").asText());
         stgPoLineItem.setPartRevision(poLineObject.get("Revlv").asText());
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
         stgPoLineItem.setInspRequired("X".equalsIgnoreCase(poLineObject.get("Insmk").asText()) ? "T" : "F");
+        stgPoLineItem.setPurchaseType(poLineObject.get("Bsart").asText());
+        stgPoLineItem.setContractHeader(poLineObject.get("Konnr").asText());
+        stgPoLineItem.setContractLineItem(poLineObject.get("Ktpnr").asLong());
         stgPoLineItem.setPoLineStatus("O");
-        stgPoLineItem.setHostOrganization(poLineObject.get("Bukrs").asText());
+        stgPoLineItem.setHostOrganization(poLineObject.get("Werks").asText());
         stgPoLineItem.setPurchaseHeaderText(poLineObject.get("Hdrtxt").asText());
         stgPoLineItem.setPurchaseText(poLineObject.get("Itmtxt").asText());
         stgPoLineItem.setTransType(getTransType(poLineObject.get("Loekz").asText()));
         stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
-        stgPoLineItem.setHostLastModifiedDate(new Date(poLineObject.get("Aedat").asLong()));
-        stgPoLineItem.setProcessDate(new Date(poLineObject.get("Bedat").asLong()));
+        stgPoLineItem.setHostLastModifiedDate(parseDateFromJSON(poLineObject.get("Aedat").asText()));
+        stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText()));
         return stgPoLineItem;
     }
 
+    String getParamForAgentForRequestUrl(String fieldName, String[] listOfInputValues) {
+        StringBuilder newUrlPram = new StringBuilder();
+        newUrlPram.append(" and (");
+        String baseString = " " + fieldName + " eq " + "'%s%'" + " ";
+        boolean addOr = false;
+        for(String input: listOfInputValues){
+            if(addOr) {
+               newUrlPram.append("or");
+            }
+            newUrlPram.append(baseString.replace("%s%", input));
+            addOr = true;
+        }
+        newUrlPram .append(") ");
+        return newUrlPram.toString();
+    }
 
     @Override
     Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -730,12 +752,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 return false;
             }
             String [] plantCodes = sapOptions.plantCodes.split(";");
+            String [] purchaseType = sapOptions.purchaseType.split(";");
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE);
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, getParamForAgentForRequestUrl("Bsart", purchaseType));
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             try{
                 for(String plantCode: plantCodes) {
