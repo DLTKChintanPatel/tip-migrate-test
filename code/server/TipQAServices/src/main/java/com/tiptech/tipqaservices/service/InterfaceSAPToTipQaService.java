@@ -166,11 +166,20 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             case INVENTORY:
                 agentUrl = "etbatchinventorySet?$filter= Werks eq '1000'&";
                 break;
-            default:
+            case RECEIVER:
+                agentUrl = "etreceivermaster1Set?$filter= Werks eq '%plantCode%' and Bldat eq datetime'%lastRanDate%'&";
+        	break;    
+	    default:
                 break;
         }
         return urlPrefix + agentUrl;
     }
+
+    private String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, Date lastRanDate) {
+        String url = getUrlForSAPAgent(agentName);
+        return url.replace("%lastRanDate%", dateFormatter.format(lastRanDate));
+    }
+
 
     public List<JsonNode> sortJSONByDate(ArrayNode jsonArray, String dateField1, String dateField2) {
         List<JsonNode> jsonNodeList = new ArrayList<>();
@@ -322,8 +331,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER, lastRan);
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
@@ -333,9 +341,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     List<JsonNode> hostItemMasterList = sortJSONByDate(hostItemMasters, "Laeda", "Ersda");
                     for (JsonNode itemMasterObject : hostItemMasterList) {
                         StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, agentInfo);
+                        stgItemMaster.setHostOrganization(plantCode);
+
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "ItemMaster record: " + stgItemMaster.getPartNumber() + "; Plant Code : " + plantCode, logs);
-                        stgItemMaster.setHostOrganization(plantCode);
+
                         response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
                         Date hostRecordDate = stgItemMaster.getHostLastModifiedDate();
                         if (hostRecordDate != null) {
@@ -351,13 +361,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             }
 
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentItemMaster Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentItemMaster Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentItemMaster", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+            completeAgentLogForAgent("Item Master", agentInfo, logId, logs);
         }
         return response;
     }
@@ -388,18 +394,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             ArrayNode hostCommodity = getHostRecords(restService, url, agentInfo, logId, logs);
             for(JsonNode commodityObject : hostCommodity) {
                 StgCommCode stgCommCode = populateCommodityFromJSON(commodityObject, agentInfo);
+
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Commodity record: " + stgCommCode.getCommRefNum(), logs);
+
                 response = stgCommCodeDAO.saveCommodityCode(stgCommCode, true, logId, agentInfo, logs);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentCommodity Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentCommodity Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentCommodity", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+            completeAgentLogForAgent("Commodity", agentInfo, logId, logs);
         }
         return response;
     }
