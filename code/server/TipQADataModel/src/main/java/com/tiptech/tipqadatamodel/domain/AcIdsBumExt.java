@@ -26,7 +26,7 @@ public class AcIdsBumExt extends DomainBase {
         this.tcmAccess = "F";
         this.apqAccess = "F";
         this.dmViewerOnly = "F";
-        this.rskAccess = "F";
+        this.rskAccess = "T";
     }
 
 //    public long getAcIdsBumExtPk() {

@@ -58,7 +58,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "RSK_APPROVALS001" ON "RSK_APPROVALS" ("RSK_APPROVALS_PK")
+            CREATE UNIQUE INDEX "RSK_APPROVALS001" ON "RSK_APPROVALS" ("RSK_TYPE","GROUP_ID","LOCATE_CODE","BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

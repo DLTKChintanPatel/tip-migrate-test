@@ -4,24 +4,24 @@ package com.tiptech.tipqadatamodel.domain;
 
 public class RskTaskPlanTmplt extends DomainBase {
     private long rskTypeTaskPlanTmpltPk;
-    private String apqType;
+    private String rskType;
     private String templateName;
     private String businessUnit;
 
-    public long getApqTypeTaskPlanTmpltPk() {
+    public long getRskTypeTaskPlanTmpltPk() {
         return rskTypeTaskPlanTmpltPk;
     }
 
-    public void setApqTypeTaskPlanTmpltPk(long apqTypeTaskPlanTmpltPk) {
-        this.rskTypeTaskPlanTmpltPk = apqTypeTaskPlanTmpltPk;
+    public void setRskTypeTaskPlanTmpltPk(long rskTypeTaskPlanTmpltPk) {
+        this.rskTypeTaskPlanTmpltPk = rskTypeTaskPlanTmpltPk;
     }
 
-    public String getApqType() {
-        return apqType;
+    public String getRskType() {
+        return rskType;
     }
 
-    public void setApqType(String apqType) {
-        this.apqType = apqType;
+    public void setRskType(String rskType) {
+        this.rskType = rskType;
     }
 
     public String getTemplateName() {
