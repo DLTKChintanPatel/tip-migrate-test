@@ -8,8 +8,10 @@ import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
+import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
@@ -20,6 +22,9 @@ import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
@@ -109,6 +114,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     private StgRoutingDAO stgRoutingDAO;
 
+    @Autowired
+    private StgBomDAO stgBomDAO;
+
+    @Autowired
+    private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
+
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
 
@@ -118,6 +129,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
+        return  getUrlForSAPAgent(agentName, "");
+    }
+
+    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, String addAdditionalParameter) {
         String urlPrefix = "TIP/TIPQADATA_SRV_01/";
         String agentUrl = "";
         switch (agentName) {
@@ -131,10 +146,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
                 break;
             case VENDOR:
-                agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%po%' and Ekorg eq '%companyCode%' &$expand=etvendoraddressSet&";
+                agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%purchasingOrganization%' and Ekorg eq '%companyCode%' &";
                 break;
             case PO_LINE:
-                agentUrl = "etpoitemmasterSet?$filter= Bukrs eq '%plantCode%' and Eindt eq datetime'%lastRanDate%'&";
+                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%'" + addAdditionalParameter + "and Eindt eq datetime'%lastRanDate%'&";
                 break;
             case PROJECT:
                 agentUrl = "etprojectorderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
@@ -145,11 +160,26 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             case WORK_CENTER:
                 agentUrl = "etworkcenterSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
                 break;
-            default:
+            case BOM:
+                agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Stlan eq '%bomId%' &$expand=BOMHearderToItem&";
+                break;
+            case INVENTORY:
+                agentUrl = "etbatchinventorySet?$filter= Werks eq '1000'&";
+                break;
+            case RECEIVER:
+                agentUrl = "etreceivermaster1Set?$filter= Werks eq '%plantCode%' and Bldat eq datetime'%lastRanDate%'&";
+        	break;    
+	    default:
                 break;
         }
         return urlPrefix + agentUrl;
     }
+
+    private String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, Date lastRanDate) {
+        String url = getUrlForSAPAgent(agentName);
+        return url.replace("%lastRanDate%", dateFormatter.format(lastRanDate));
+    }
+
 
     public List<JsonNode> sortJSONByDate(ArrayNode jsonArray, String dateField1, String dateField2) {
         List<JsonNode> jsonNodeList = new ArrayList<>();
@@ -301,8 +331,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER, lastRan);
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
@@ -312,9 +341,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     List<JsonNode> hostItemMasterList = sortJSONByDate(hostItemMasters, "Laeda", "Ersda");
                     for (JsonNode itemMasterObject : hostItemMasterList) {
                         StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, agentInfo);
+                        stgItemMaster.setHostOrganization(plantCode);
+
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "ItemMaster record: " + stgItemMaster.getPartNumber() + "; Plant Code : " + plantCode, logs);
-                        stgItemMaster.setHostOrganization(plantCode);
+
                         response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
                         Date hostRecordDate = stgItemMaster.getHostLastModifiedDate();
                         if (hostRecordDate != null) {
@@ -330,13 +361,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             }
 
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentItemMaster Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentItemMaster Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentItemMaster", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+            completeAgentLogForAgent("Item Master", agentInfo, logId, logs);
         }
         return response;
     }
@@ -367,18 +394,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             ArrayNode hostCommodity = getHostRecords(restService, url, agentInfo, logId, logs);
             for(JsonNode commodityObject : hostCommodity) {
                 StgCommCode stgCommCode = populateCommodityFromJSON(commodityObject, agentInfo);
+
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Commodity record: " + stgCommCode.getCommRefNum(), logs);
+
                 response = stgCommCodeDAO.saveCommodityCode(stgCommCode, true, logId, agentInfo, logs);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentCommodity Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentCommodity Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentCommodity", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+            completeAgentLogForAgent("Commodity", agentInfo, logId, logs);
         }
         return response;
     }
@@ -398,8 +423,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             }
             String[] companyCodeList = sapOptions.companyCodes.split(";");
             Date lastRan = hostDateObj.getDateModified();
-            Date hostRecordDate = null;
-            Date currentDate = lastRan;
+            Date currentDate = null;
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             InterfaceRestService restService = getSAPRestService(agentInfo);
@@ -407,7 +431,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 for(String companyCode : companyCodeList) {
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostCustomer = getHostRecords(restService, url, agentInfo, logId, logs);
-                    for (JsonNode customer : hostCustomer) {
+                    List<JsonNode> hostCustomerList = sortJSONByDate(hostCustomer, "Updat", null);
+                    Date maxDateForCurrentCompanyCode = lastRan;
+                    for (JsonNode customer : hostCustomerList) {
                         StgCustomer stgCustomer = populateCustomerFromJSON(customer, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + stgCustomer.getCustomerNumber(), logs);
@@ -419,10 +445,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         JsonNode customerSiteContacts = customer.get("Customercnct");
                         response = processSubAgentCustomerSiteContacts(customerSiteContacts, agentInfo, logId, logs, customerSite.get("Adrnr").asText());
 
-                        hostRecordDate = stgCustomer.getHostLastModifiedDate();
-                        if (hostRecordDate != null && hostRecordDate.after(currentDate)) { /// Todo When New field Erdat will be added remove null checking and take max betn Update and Insert.
-                            currentDate = hostRecordDate;
+                        Date hostRecordDate = stgCustomer.getHostLastModifiedDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentCompanyCode = hostRecordDate;
                         }
+                    }
+                    if(currentDate == null || maxDateForCurrentCompanyCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentCompanyCode;
                     }
                 }
             } finally {
@@ -477,9 +506,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgCustomer.generateDefaultValues(agentInfo);
         stgCustomer.setCustomerNumber(customerObject.get("Kunnr").asText());
         stgCustomer.setCustomerName(customerObject.get("Name1").asText());
-        stgCustomer.setHostCustomerId(customerObject.get("Hostcustomerid").asText());
+        stgCustomer.setHostCustomerId(customerObject.get("Kunnr").asText());
         stgCustomer.setTransType(getTransType(customerObject.get("Loevm").asText()));
-        stgCustomer.setHostLastModifiedDate(parseDateFromJSON(customerObject.get("Updat").asText())); // Todo when Json is available it will be update to max value of two
+        stgCustomer.setHostLastModifiedDate(parseDateFromJSON(customerObject.get("Updat").asText()));
         stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
 
         return stgCustomer;
@@ -492,7 +521,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgCustomerSites populateCustomerSitesFromJSON(JsonNode customerSiteObject, AgentInfoDTO agentInfo) {
         StgCustomerSites stgCustomerSites = new StgCustomerSites();
         stgCustomerSites.generateDefaultValues(agentInfo);
-        stgCustomerSites.setCustomerNumber(customerSiteObject.get("CustomerNumber").asText()); // ToDO Replace with "Kunner" when Json is updated.
+        stgCustomerSites.setCustomerNumber(customerSiteObject.get("Kunnr").asText());
         stgCustomerSites.setHostAddressId(customerSiteObject.get("Adrnr").asText());
         stgCustomerSites.setAddress1(customerSiteObject.get("Address1").asText());
         stgCustomerSites.setAddress2(customerSiteObject.get("Address2").asText());
@@ -519,7 +548,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgCustomerSiteContacts populateCustomerSiteContactsFromJSON(JsonNode customerSiteConObj, AgentInfoDTO agentInfo, String hostAddress) {
         StgCustomerSiteContacts stgCustSiteContacts = new StgCustomerSiteContacts();
         stgCustSiteContacts.generateDefaultValues(agentInfo);
-        stgCustSiteContacts.setCustomerNumber(customerSiteConObj.get("CustomerNumber").asText());
+        stgCustSiteContacts.setCustomerNumber(customerSiteConObj.get("Kunnr").asText());
         stgCustSiteContacts.setHostAddressId(hostAddress);
         stgCustSiteContacts.setHostContactId(customerSiteConObj.get("Parnr").asText());
         String lastName = customerSiteConObj.get("Name1").asText();
@@ -544,9 +573,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendor.setSubtierType("P"); //default value
         stgVendor.setVType(vendorObject.get("Ktokk").asText());
         stgVendor.setTransType(getTransType(vendorObject.get("Loevm").asText()));
-        Date hostLastCreatedDate = parseDateFromJSON(vendorObject.get("Erdat").asText());
-        Date hostLastUpdateDate = parseDateFromJSON(vendorObject.get("Updat").asText());
-        stgVendor.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate, hostLastUpdateDate));
+        stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("hostLastModifiedDate").asLong()));
         stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
         return stgVendor;
     }
@@ -592,22 +619,25 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(sapOptions.vendorOrganizationLists.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Organization mapping' is Empty");
+                        "Vendor agent Error: 'Host Organization mapping' is Empty");
                 return false;
             }
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
             Date lastRan = hostDateObj.getDateModified();
             Date hostRecordDate = null;
-            Date currentDate = lastRan;
+            Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             try {
+                Date maxDateForCurrentVendorOrg = null;
                 for(VendorOrganizationList vendorOrganizationItem : sapOptions.vendorOrganizationLists) {
-                    String url = originalUrl.replace("%po%", vendorOrganizationItem.purchasingOrganization);
+                    maxDateForCurrentVendorOrg = lastRan;
+                    String url = originalUrl.replace("%purchasingOrganization%", vendorOrganizationItem.purchasingOrganization);
                     url = url.replace("%companyCode%", vendorOrganizationItem.companyCode);
                     ArrayNode hostVendors = getHostRecords(restService, url, agentInfo, logId, logs);
-                    for (JsonNode vendor : hostVendors) {
+                    List<JsonNode> hostVendorList = sortJSONByDate(hostVendors, "Updat", "Erdat");
+                    for (JsonNode vendor : hostVendorList) {
                         StgVendor stgVendor = populateVendorFromJSON(vendor, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor record: " + stgVendor.getVNumber(), logs);
@@ -617,9 +647,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         JsonNode vendorSite = vendor.get("Etvaddress");
                         response = processSubAgentVendorSites(vendorSite, agentInfo, logId, logs);
                         hostRecordDate = stgVendor.getHostLastModifiedDate();
-                        if (hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentVendorOrg = hostRecordDate;
                         }
+                    }
+                    if(currentDate == null || maxDateForCurrentVendorOrg.before(currentDate)) {
+                        currentDate = maxDateForCurrentVendorOrg;
                     }
                 }
             }  finally {
@@ -642,11 +675,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         try {
             StgVendorSites stgVendorSites = populateVendorSitesFromJSON(vendorSitesObject, agentInfo);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "Vendor Sites record: " + stgVendorSites.getvNumber(), logs);
+                    "Vendor Sites record: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode(), logs);
             response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logId, agentInfo, logs);
         } catch (Exception ex) {
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceSAPToTipQaService.processSubAgentVendorSites Exception: " + stackTrace, logs);
             throw ex;
         }
@@ -670,22 +703,46 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgPoLineItem stgPoLineItem = new StgPoLineItem();
         stgPoLineItem.generateDefaultValues(agentInfo);
         stgPoLineItem.setPoNumber(poLineObject.get("Ebeln").asText());
-       // stgPoLineItem.setReleaseNum(); @TODO populate when requirement is available
+        stgPoLineItem.setReleaseNum(1L);
         stgPoLineItem.setPoLine(poLineObject.get("Ebelp").asLong());
-        //stgPoLineItem.setShipmentNum(); @TODO populate when requirement is available
+        stgPoLineItem.setShipmentNum(1L);
+        stgPoLineItem.setShipmentQty(poLineObject.get("Menge").asLong());
         stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
+        stgPoLineItem.setDateMrpNeeded(parseDateFromJSON(poLineObject.get("Slfdt").asText()));
+        stgPoLineItem.setDateOrgPromised(parseDateFromJSON(poLineObject.get("Eindt").asText()));
         stgPoLineItem.setPartNumber(poLineObject.get("Ematn").asText());
         stgPoLineItem.setPartRevision(poLineObject.get("Revlv").asText());
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
         stgPoLineItem.setInspRequired("X".equalsIgnoreCase(poLineObject.get("Insmk").asText()) ? "T" : "F");
-       // stgPoLineItem.setPoLineStatus();  @TODO populate when requirement is available
-        stgPoLineItem.setHostOrganization(poLineObject.get("Bukrs").asText());
+        stgPoLineItem.setPurchaseType(poLineObject.get("Bsart").asText());
+        stgPoLineItem.setContractHeader(poLineObject.get("Konnr").asText());
+        stgPoLineItem.setContractLineItem(poLineObject.get("Ktpnr").asLong());
+        stgPoLineItem.setPoLineStatus("O");
+        stgPoLineItem.setHostOrganization(poLineObject.get("Werks").asText());
         stgPoLineItem.setPurchaseHeaderText(poLineObject.get("Hdrtxt").asText());
         stgPoLineItem.setPurchaseText(poLineObject.get("Itmtxt").asText());
+        stgPoLineItem.setTransType(getTransType(poLineObject.get("Loekz").asText()));
         stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPoLineItem.setHostLastModifiedDate(parseDateFromJSON(poLineObject.get("Aedat").asText()));
+        stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText()));
         return stgPoLineItem;
     }
 
+    String getParamForAgentForRequestUrl(String fieldName, String[] listOfInputValues) {
+        StringBuilder newUrlPram = new StringBuilder();
+        newUrlPram.append(" and (");
+        String baseString = " " + fieldName + " eq " + "'%s%'" + " ";
+        boolean addOr = false;
+        for(String input: listOfInputValues){
+            if(addOr) {
+               newUrlPram.append("or");
+            }
+            newUrlPram.append(baseString.replace("%s%", input));
+            addOr = true;
+        }
+        newUrlPram .append(") ");
+        return newUrlPram.toString();
+    }
 
     @Override
     Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -699,24 +756,31 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 return false;
             }
             String [] plantCodes = sapOptions.plantCodes.split(";");
+            String [] purchaseType = sapOptions.purchaseType.split(";");
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER");
             Date lastRan = hostDateObj.getDateModified();
-            Date currentDate = lastRan;
+            Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE);
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, getParamForAgentForRequestUrl("Bsart", purchaseType));
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             try{
                 for(String plantCode: plantCodes) {
+                    Date maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, agentInfo, logId, logs);
-                    List<JsonNode> hostPoLines = sortJSONByDate(hostPoLineItems, "Eindt", null);
-                    for(JsonNode hostPoLineObject : hostPoLines) {
+                    for(JsonNode hostPoLineObject : hostPoLineItems) {
                         StgPoLineItem stgPoLineItem = populatePoLineItemFormJSON(hostPoLineObject, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "POLine record: " + stgPoLineItem.getPoNumber(), logs);
                         response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
-                        currentDate = stgPoLineItem.getHostLastImportDate(); //TODO remove when actual requirement available
+                        Date hostRecordDate = stgPoLineItem.getHostLastImportDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
                     }
                 }
             } finally {
@@ -1036,5 +1100,210 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             return date1;
         }
         return date1.after(date2) ? date1 : date2;
+    }
+
+    @Override
+    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            if(isNullorEmpty(sapOptions.plantCodes)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Bom agent Error: 'Plant Code' is empty");
+                return false;
+            }
+            String [] plantCodes = sapOptions.plantCodes.split(";");
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.BOM);
+            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            try {
+                for(String plantCode : plantCodes) {
+                    String url = originalUrl.replace("%plantCode%", plantCode);
+                    url = url.replace("%bomId%", "1");
+                    Date maxDateForCurrentPlantCode = lastRan;
+                    ArrayNode hostBomUpperList = getHostRecords(restService, url, agentInfo, logId, logs);
+                    for (JsonNode bomUpper : hostBomUpperList) {
+
+                        StgBomUpper stgBomUpper = populateBomUpperFromJSON(bomUpper, agentInfo);
+                        stgBomUpper.setHostOrganization(plantCode);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Bom record: " + stgBomUpper.getBomUpperId(), logs);
+                        response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+
+                        JsonNode bomLowerNode = bomUpper.get("BOMHearderToItem");
+                        saveStgBomLower(bomLowerNode, agentInfo, logId, logs, stgBomUpper.getBomUpperId());
+                        Date hostRecordDate = stgBomUpper.getHostLastModifiedDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
+                        currentDate = maxDateForCurrentPlantCode;
+                    }
+
+                }
+            } finally {
+                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processAgentBom Exception: " + ex.getMessage(), logs, stackTrace);
+            logger.error("InterfaceSAPToTipQaService.processAgentBom Exception ", ex);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+        }
+        return response;
+    }
+
+    private void saveStgBomLower(JsonNode bomLowerNode, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, Long upperBomId) throws Exception {
+        ArrayNode bomLowerList = (ArrayNode) bomLowerNode.get("results");
+        for (JsonNode bomLower : bomLowerList) {
+            StgBomLower stgBomLower = populateBomLowerFromJSON(bomLower, agentInfo, upperBomId);
+            stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+        }
+    }
+
+    public StgBomLower populateBomLowerFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo, Long upperBomId) {
+        StgBomLower stgBomLower = new StgBomLower();
+        BigDecimal componentConfigId = convertLongToBigDecimal(lowerBomObject.get("Stlkn").asLong());
+        BigDecimal llOrder = BigDecimal.ZERO;
+
+        if (componentConfigId != null) {
+            String llComponentBomConfigId = componentConfigId.toString();
+            stgBomLower.setLlComponentBomConfigId(llComponentBomConfigId);
+
+            if (llComponentBomConfigId.length()>7) {
+                llComponentBomConfigId = llComponentBomConfigId.substring(0, 7) + "." + llComponentBomConfigId.substring(7, Math.min(13, llComponentBomConfigId.length()));
+            }
+            llOrder = new BigDecimal(llComponentBomConfigId);
+        }
+
+        stgBomLower.setBomUpperId(upperBomId);
+        stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgBomLower.setLlOrder(llOrder);
+        stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
+        stgBomLower.setLlPartRev(null); // TODO depend on Feedback.
+        stgBomLower.setLlQuantity(null); // TODO depend on Feedback.
+        stgBomLower.setLlComponentFindNumber(null); // TODO depend on Feedback.
+        String llComments = null;
+        stgBomLower.setLlRefDesignator(null); // TODO depend on Feedback.
+        stgBomLower.setLlQtyType(null); // TODO depend on Feedback.
+        stgBomLower.setLlComponentReleaseDate(null); // TODO depend on Feedback.
+        stgBomLower.setLlEffectStartDate(new Date(lowerBomObject.get("Datuv").asLong()));
+        stgBomLower.setLlEffectEndDate(null); // TODO depend on Feedback.
+        stgBomLower.setLlSupplyType(null); // TODO depend on Feedback.
+        setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
+
+        if(true){
+            Long value = 1L;
+            stgBomLower.setStepOrder(null);
+        }
+
+        /*
+        if (llComments != null) {
+            ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
+            long mtsn = zNextIdForMemoText.getNextId();
+            mtsn = memosDAO.updateMemo("SN", llComments, agentInfo.getBusinessUnit() , mtsn);
+            stgBomLower.setLlCustMtsn(mtsn);
+        } */
+        // TODO depend on feedback
+        return stgBomLower;
+    }
+
+    private void setDefaultValuesForBomLowerLevel(StgBomLower stgBomLower, AgentInfoDTO agentInfo) {
+        stgBomLower.setTraceBySerialNumber("F");
+        stgBomLower.setTraceByLotCode("F");
+        stgBomLower.setTraceByDateCode("F");
+        stgBomLower.setTraceByReceiverNumber("F");
+        stgBomLower.setLlComponentRelease("T");
+        stgBomLower.setTraceByUid("F");
+        stgBomLower.setTraceByHeatCode("F");
+        stgBomLower.setTraceByWorkOrder("F");
+        stgBomLower.setTraceByShelfLife("F");
+        stgBomLower.setTimeControlledItem("F");
+        stgBomLower.setSoftwareRequired("F");
+        stgBomLower.setItemType("F");
+        stgBomLower.setSoftwareType("F");
+        stgBomLower.setAttachmentGrp(0);
+        stgBomLower.generateDefaultValues(agentInfo);
+    }
+
+    private StgBomUpper populateBomUpperFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo) throws Exception {
+        StgBomUpper stgBomUpper = new StgBomUpper();
+        stgBomUpper.setBomUpperId(lowerBomObject.get("Stlnr").asLong());
+        stgBomUpper.generateDefaultValues(agentInfo);
+        stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
+        stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
+        stgBomUpper.setUlPartRev(lowerBomObject.get("Revlv").asText());
+        stgBomUpper.setTransType(getTransType(lowerBomObject.get("Lkenz").asText()));
+        stgBomUpper.setWorkOrder("N/A");
+        stgBomUpper.setUlBomMtsn(0L);
+        stgBomUpper.setAttachmentGrp(0L);
+        stgBomUpper.setAlternate(lowerBomObject.get("Stlal").asText());
+        Date hostLastCreatedDate = parseDateFromJSON(lowerBomObject.get("Andat").asText());
+        Date hostLastUpdateDate = parseDateFromJSON(lowerBomObject.get("Aedat").asText());
+        stgBomUpper.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate,hostLastUpdateDate));
+        //stgBomUpper.setBomConfigId(null); // TODO Wating for feedback
+        return stgBomUpper;
+    }
+
+    @Override
+    Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            if(isNullorEmpty(sapOptions.plantCodes)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Inventory agent Error: 'Plant Code' is empty");
+                return false;
+            }
+            String[] plantCodes = sapOptions.plantCodes.split(";");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory");
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.INVENTORY);
+            for (String plantCode : plantCodes) {
+                String url = originalUrl.replace("%plantCode%", plantCode);
+                ArrayNode hostInventoryTrans = getHostRecords(restService, url, agentInfo, logId, logs);
+                for (JsonNode inventoryObject : hostInventoryTrans) {
+                    STGInventoryTransaction stgInventory = populateInventoryFromJSON(inventoryObject, agentInfo);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode, logs);
+                    stgInventory.setHostOrganization(plantCode);
+                    response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logs);
+                }
+            }
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processAgentInventory Exception: " + ex.getMessage(), logs, stackTrace);
+            logger.error("InterfaceSAPToTipQaService.processAgentInventory Exception ", ex);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Inventory");
+        }
+        return response;
+    }
+
+    private STGInventoryTransaction populateInventoryFromJSON(JsonNode inventoryObject, AgentInfoDTO agentInfo) throws Exception {
+        STGInventoryTransaction inventory = new STGInventoryTransaction();
+        inventory.generateDefaultValues(agentInfo);
+        inventory.setWarehouse(inventoryObject.get("Lgnum").asText());
+        inventory.setPartNumber(inventoryObject.get("Matnr").asText());
+        inventory.setPartDescription(inventoryObject.get("Maktx").asText());
+        inventory.setUnitOfMeasure(inventoryObject.get("Meins").asText());
+        inventory.setPartRevision(inventoryObject.get("Revision").asText());
+        inventory.setLocatorId(inventoryObject.get("Lgort").asLong());
+        inventory.setLocationDescription(inventoryObject.get("Lgort1").asText());
+        inventory.setLotNumber(inventoryObject.get("Charg").asText());
+        inventory.setHostLastImportDate(dateUtils.getDateTime());
+        return inventory;
     }
 }
