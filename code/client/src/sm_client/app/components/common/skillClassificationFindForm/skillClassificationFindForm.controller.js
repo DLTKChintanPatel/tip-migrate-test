@@ -1,4 +1,4 @@
-// LINT_TAG 40D5667193A2D1B01CCD0A870A32F5140CF11E7399B4590585BB1B47A32B2AFE
+// LINT_TAG E381FF7AC52412B4BB14311884BD9035DBA07551D910BDF4608C3C1D42332B50
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -45,9 +45,9 @@ class SkillClassificationFindFormController {
 
         this.skillClassificationListGridData = [];
         let params = {
-            "skillClass":   this.findForm.skillClass,
-            "skillDesc":    this.findForm.skillClassDesc,
-            "businessUnit": this.userData.businessUnit
+            "skillClass":     this.findForm.skillClass,
+            "skillClassDesc": this.findForm.skillClassDesc,
+            "businessUnit":   this.userData.businessUnit
         };
 
         this.dataService.getTmSkillClassificationList(params).then(data =>{
