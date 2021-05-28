@@ -1176,9 +1176,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setLlOrder(new BigDecimal(lowerBomObject.get("Stlkn").asLong()));
         stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
         stgBomLower.setLlQuantity(lowerBomObject.get("Menge").decimalValue());
-        stgBomLower.setLlComponentReleaseDate(null); // TODO depend on Feedback.
+        stgBomLower.setLlQtyType("A");
         stgBomLower.setLlEffectStartDate(new Date(lowerBomObject.get("Datuv").asLong()));
         stgBomLower.setLlEffectEndDate(null); // TODO depend on Feedback. Will be added They said
+        stgBomLower.setLlComponentReleaseDate(stgBomLower.getLlEffectStartDate());
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
         stgBomLower.setEcpNumber(lowerBomObject.get("Aennr").asText());
 
@@ -1221,7 +1222,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private StgBomUpper populateBomUpperFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo) throws Exception {
         StgBomUpper stgBomUpper = new StgBomUpper();
-        stgBomUpper.setBomUpperId(lowerBomObject.get("Stlnr").asLong());
         stgBomUpper.generateDefaultValues(agentInfo);
         stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
         stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
@@ -1234,7 +1234,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Date hostLastCreatedDate = parseDateFromJSON(lowerBomObject.get("Andat").asText());
         Date hostLastUpdateDate = parseDateFromJSON(lowerBomObject.get("Aedat").asText());
         stgBomUpper.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate,hostLastUpdateDate));
-        stgBomUpper.setBomConfigId(null); // TODO Confirm
+        stgBomUpper.setBomConfigId(lowerBomObject.get("Stlnr").asLong());
         return stgBomUpper;
     }
 

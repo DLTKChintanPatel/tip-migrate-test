@@ -1,4 +1,4 @@
-// LINT_TAG E4695AB382DE8B6D089176C011FEBB691BADDA3E040A0CD068449C7D4350BC60
+// LINT_TAG 3CDF2BFF4B03D43EBBD2B20266B9CA7AE46E0C5F825165DC710389E2BCD4525F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -362,11 +362,22 @@ public class StgBomDAO {
         return stgBomLower;
     }
 
+    public String getMakeBuyValue(GItemMaster itemMaster) {
+        if("T".equals(itemMaster.getItemMake())) {
+            return "M";
+        }
+        if("T".equals(itemMaster.getItemBuy())) {
+            return "B";
+        }
+        return null;
+    }
+
     public SnBomLower setAdditionalLowerBomValueFromItemMaster(SnBomLower snBomLower, GItemMaster itemMaster) {
         snBomLower.setSoftwareRequired(itemMaster.getSoftwareRequired());
         snBomLower.setTimeControlledItem(itemMaster.getTimeControlledItem());
         snBomLower.setItemType(itemMaster.getItemType());
         snBomLower.setSoftwareType(itemMaster.getSoftwareType());
+        snBomLower.setLlMakeBuy(getMakeBuyValue(itemMaster));
         return  snBomLower;
     }
 
