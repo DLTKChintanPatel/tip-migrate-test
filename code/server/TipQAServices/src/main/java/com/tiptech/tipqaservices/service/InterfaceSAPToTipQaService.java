@@ -128,11 +128,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return super.processAgentOnce(request);
     }
 
-    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
-        return  getUrlForSAPAgent(agentName, "");
-    }
 
-    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, String addAdditionalParameter) {
+    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
         String urlPrefix = "TIP/TIPQADATA_SRV_01/";
         String agentUrl = "";
         switch (agentName) {
@@ -149,7 +146,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%purchasingOrganization%' and Ekorg eq '%companyCode%' &";
                 break;
             case PO_LINE:
-                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%'" + addAdditionalParameter + "and Eindt eq datetime'%lastRanDate%'&";
+                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
                 break;
             case PROJECT:
                 agentUrl = "etprojectorderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
@@ -724,20 +721,20 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgPoLineItem;
     }
 
-    String getParamForAgentForRequestUrl(String fieldName, String[] listOfInputValues) {
-        StringBuilder newUrlPram = new StringBuilder();
-        newUrlPram.append(" and (");
+    String getMultiOrConditionalParamForAgentsRequestUrl(String fieldName, String[] listOfInputValues) {
+        StringBuilder newUrlParam = new StringBuilder();
+        newUrlParam.append(" and (");
         String baseString = " " + fieldName + " eq " + "'%s%'" + " ";
         boolean addOr = false;
         for(String input: listOfInputValues){
             if(addOr) {
-               newUrlPram.append("or");
+                newUrlParam.append("or");
             }
-            newUrlPram.append(baseString.replace("%s%", input));
+            newUrlParam.append(baseString.replace("%s%", input));
             addOr = true;
         }
-        newUrlPram .append(") ");
-        return newUrlPram.toString();
+        newUrlParam .append(") ");
+        return newUrlParam.toString();
     }
 
     @Override
@@ -751,6 +748,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         "PO Line agent Error: 'Plant Code' is empty");
                 return false;
             }
+
+            if(isNullorEmpty(sapOptions.purchaseType)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "PO Line agent Error: 'Purchase Type' is empty");
+                return false;
+            }
+
             String [] plantCodes = sapOptions.plantCodes.split(";");
             String [] purchaseType = sapOptions.purchaseType.split(";");
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
@@ -758,8 +762,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, getParamForAgentForRequestUrl("Bsart", purchaseType));
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, lastRan);
+            originalUrl = originalUrl.replace("%purchaseTypeParam%", getMultiOrConditionalParamForAgentsRequestUrl("Bsart" ,purchaseType));
             try{
                 for(String plantCode: plantCodes) {
                     Date maxDateForCurrentPlantCode = lastRan;
@@ -783,13 +787,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentPoLine Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentPoLine Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentPoLine", agentInfo, logId, logs);
+
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line");
+            completeAgentLogForAgent("PoLine", agentInfo, logId, logs);
         }
         return response;
     }
