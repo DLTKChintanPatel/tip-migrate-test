@@ -1,4 +1,4 @@
-// LINT_TAG 8BD1747AE8252462A31B035C13D3EDA1DE4FD9259ADC868EA59A4C4612DA76DD
+// LINT_TAG FD1F2D917127CC27402286C510A668193D837658EF482D02A43D093582115EA1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,7 @@ public class StgBase extends DomainBase {
                         "NULL value not allowed for property: " + propName, currentTime));
             } else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
-                response = value.substring(0, length - 1);
+                response = value.substring(0, length);
                 list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
                         String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response),
                         currentTime));
