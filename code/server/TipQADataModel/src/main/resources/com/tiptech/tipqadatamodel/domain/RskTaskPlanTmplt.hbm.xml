@@ -4,13 +4,13 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt" optimistic-lock="version" table="RSK_TYPE_TASK_PLAN_TMPLT">
         <comment>RSK Type to RSK Task Plan Template Relation table.</comment>
-        <id name="apqTypeTaskPlanTmpltPk" type="long">
+        <id name="rskTypeTaskPlanTmpltPk" type="long">
             <column name="RSK_TYPE_TASK_PLAN_TMPLT_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">RSK_TYPE_TASK_PLAN_TMPLT_SEQ</param>
             </generator>
         </id>
-        <property name="apqType" type="string">
+        <property name="rskType" type="string">
             <column name="RSK_TYPE" length="2" not-null="true">
                 <comment>RSK Type which is related to a Task Plan Template.</comment>
             </column>
@@ -31,7 +31,14 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "RSK_TYPE_TASK_PLAN_TMPLT001" ON "RSK_TYPE_TASK_PLAN_TMPLT" ("RSK_TYPE_TASK_PLAN_TMPLT_PK")
+            CREATE UNIQUE INDEX "RSK_TYPE_TASK_PLAN_TMPLT_PK" ON "RSK_TYPE_TASK_PLAN_TMPLT" ("RSK_TYPE_TASK_PLAN_TMPLT_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "RSK_TYPE_TASK_PLAN_TMPLT001" ON "RSK_TYPE_TASK_PLAN_TMPLT" ("RSK_TYPE","TEMPLATE_NAME","BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>
