@@ -4,14 +4,14 @@
 import RskTypeController from '../../rskType.controller';
 import { openNotificationTemplateFindForm } from '../../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
-class notificationController extends RskTypeController {
-    constructor(notificationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("notification", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class rskNotificationController extends RskTypeController {
+    constructor(rskNotificationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskNotification", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.timeout = $timeout;
-        this.notificationService = notificationService;
+        this.rskNotificationService = rskNotificationService;
     }
 
     openNotificationTemplateFindForm(dataField) {
@@ -27,4 +27,4 @@ class notificationController extends RskTypeController {
     }
 }
 
-export default notificationController;
+export default rskNotificationController;

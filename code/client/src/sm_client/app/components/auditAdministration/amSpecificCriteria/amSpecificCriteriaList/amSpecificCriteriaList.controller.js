@@ -1,4 +1,4 @@
-// LINT_TAG 404D93296F6BBEF8BA3BADB6FCEF4D3BEA48368A34139CDCB59B0D4853D5612C
+// LINT_TAG 8F219698C48F6E7B3A11C43FCDA77C4CF70C228D0229DE0D6B00A9CFFE842781
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -238,17 +238,17 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'scoringMinimum',
+                "dataField": 'minScore',
                 "caption":   lang.MINIMUM
             },
             {
                 "alignment": 'center',
-                "dataField": 'scoringMaximum',
+                "dataField": 'maxScore',
                 "caption":   lang.MAXIMUM
             },
             {
                 "alignment": 'center',
-                "dataField": 'scoringWeight',
+                "dataField": 'weight',
                 "caption":   lang.WEIGHT
             },
             {

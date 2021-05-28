@@ -1,4 +1,4 @@
-// LINT_TAG 40B86B9E8487405CC34954E6E9826EB35B5FBBE0741D37E5F8B6253508977FB1
+// LINT_TAG BD123FBAEABE1A11565108A4707BBDB9B4E4D7B38CAB99F40EF49A84A2A1CDC1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3114,6 +3114,12 @@ class ComplaintHandlingController extends ComponentController {
         if (!this.chSubscriptionModified && this.isNullOrUndefined(this.chSubscriptionSavedRow)) {
             this.chSubscriptionSavedRow = angular.copy(row);
         }
+    }
+
+    disableChTypeModalOk() {
+        let dataGrid = getGridInstance(this.chTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        return !selectedRows || selectedRows.length == 0;
     }
 }
 
