@@ -310,7 +310,7 @@
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
                             <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TEST_NAME, 'TEST_NAME', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:27')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].TEST_NAME, 'TEST_NAME', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:27')" maxlength="40"/>
                         </div>
                     </div>
                     <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
@@ -337,7 +337,7 @@
                     <div>
                         <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
                         <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:31')"/>
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:31')" maxlength="40"/>
                     </div>
                 </div>
             </div>
@@ -578,7 +578,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                                <input type="text" ng-model="vm.critRecord.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;"
+                                <input type="text" ng-model="vm.critRecord.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" maxlength="30"
                                 ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none"
                                 autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:57')" /> 
                             </div>
@@ -587,7 +587,7 @@
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
                                 <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2"
-                                class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
+                                class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off" maxlength="4"
                                 ng-focus="vm.helpModalListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:58')" /> 
                             </div>
                         </div>

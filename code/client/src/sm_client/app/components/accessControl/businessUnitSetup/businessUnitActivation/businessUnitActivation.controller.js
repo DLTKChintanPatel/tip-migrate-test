@@ -51,7 +51,7 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         if (!this.domain.currentBuRecord.escLevelLimit || this.domain.currentBuRecord.escLevelLimit < 0) {
             this.domain.currentBuRecord.escLevelLimit = 0;
         }
-        if(this.domain.currentBuRecord && this.domain.currentBuRecord.forceReAuthenticationForApproval == 'F') {
+        if(this.domain.currentBuRecord && this.domain.currentBuRecord.forceReauthForAppr == 'F') {
             this.domain.currentBuRecord.activateOpWitness = 'F';
         }
     }

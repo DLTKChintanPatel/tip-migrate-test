@@ -6,22 +6,22 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import escalationComponent from './escalation.component';
-import escalationService from './escalation.svc';
+import rskEscalationComponent from './rskEscalation.component';
+import rskEscalationService from './rskEscalation.svc';
 
-let escalation = angular.module('escalation', [
+let rskEscalation = angular.module('rskEscalation', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsknotifications.escalation', {
-                url: '/escalation',
-                template: '<escalation></escalation>'
+            .state('app.rsktype.rsktypenotifications.rskescalation', {
+                url: '/rskescalation',
+                template: '<rskescalation></rskescalation>'
             });
     })
-    .directive('escalation', escalationComponent)
-    .factory('escalationService', escalationService.factory);
+    .directive('rskescalation', rskEscalationComponent)
+    .factory('rskEscalationService', rskEscalationService.factory);
 
-export default escalation;
+export default rskEscalation;
