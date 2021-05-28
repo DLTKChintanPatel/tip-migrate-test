@@ -424,8 +424,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             String[] companyCodeList = sapOptions.companyCodes.split(";");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER, lastRan);
             InterfaceRestService restService = getSAPRestService(agentInfo);
             try {
                 for(String companyCode : companyCodeList) {
@@ -458,13 +457,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentCustomer Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentCustomer Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentCustomer", agentInfo, logId, logs);
+
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer");
+            completeAgentLogForAgent("Customer", agentInfo, logId, logs);
         }
         return response;
     }
