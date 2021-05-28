@@ -1,4 +1,4 @@
-// LINT_TAG 12FC505E9A34ABA8A2CAED371E1AD12AAD904B286608862487B111839389FA13
+// LINT_TAG A9A55D13038387017C1693F933464823E30E362647594CA872C7AFA453786381
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -540,6 +540,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     cancelChanges () {
         this.operationRecord = angular.copy(this.originalOperationRecord);
         this.domain.currentSelectedOperationRecord = this.operationRecord;
+        this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
         this.domain.deleteDisable = false;

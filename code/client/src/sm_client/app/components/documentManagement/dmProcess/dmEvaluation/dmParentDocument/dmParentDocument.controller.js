@@ -697,73 +697,75 @@ class DmParentDocumentController extends dmEvaluationController {
             params.dmsn = 0;
         }
         params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
-        if (this.validateFields()) {
-            let uploadPromise = Promise.resolve(true);
-            if (params.dmsn == 0 && this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
-                let uploadedFile = this.domain.dmData.attachedDocuments.slice(0, 1)[0].file;
-                uploadPromise = this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.domain.dmData.attachedDocuments.slice(0, 1)).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
-                    if (uploadedAttachmentList && uploadedAttachmentList.length) {
-                        this.domain.dmData.attachedDocuments = uploadedAttachmentList;
-                        params.uploadedAttachment = this.domain.dmData.attachedDocuments[0];
-                        params.filename = this.domain.dmData.attachedDocuments[0].filename;
-                        return true;
+        this.validateFields().then(success => {
+            if (success) {
+                let uploadPromise = Promise.resolve(true);
+                if (params.dmsn == 0 && this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
+                    let uploadedFile = this.domain.dmData.attachedDocuments.slice(0, 1)[0].file;
+                    uploadPromise = this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.domain.dmData.attachedDocuments.slice(0, 1)).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
+                        if (uploadedAttachmentList && uploadedAttachmentList.length) {
+                            this.domain.dmData.attachedDocuments = uploadedAttachmentList;
+                            params.uploadedAttachment = this.domain.dmData.attachedDocuments[0];
+                            params.filename = this.domain.dmData.attachedDocuments[0].filename;
+                            return true;
+                        } else {
+                            this.showUploadErrorMessage(errorUploadingFiles);
+                            return false;
+                        }
+                    });
+                }
+                uploadPromise.then(uploadSuccessful => {
+                    if (uploadSuccessful) {
+                        params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
+                        this.dataService.saveOrUpdateDmDocument(params).then(data => {
+                            if (data.data.message && data.data.message != "AUTO_PROCESS") {
+                                this.handleValidationErrors(data.data.message);
+                            } else if (data.data.dmDocument) {
+                                if (!this.domain.dmData.dmRecord.dmsn) {
+                                    this.domain.dmResults.push(data.data.dmDocument);
+                                    this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                                    this.domain.selectedListRow = data.data.dmDocument;
+                                }
+                                this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
+                                    data.data.dmDocument);
+                                this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
+                                //Original copy for use
+                                this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
+                                this.domain.createNewDisable = false;
+                                this.domain.deleteDisable = false;
+                                this.domain.saveDataDisable = true;
+                                this.dropAutoLink = false;
+                                if (this.domain.dmData.dmRecord.risn) {
+                                    //link to risn. link document with RI;
+                                    let dmToRiAttachmentUpdateParams = {
+                                        'risn':       this.domain.dmData.dmRecord.risn,
+                                        'dmDocument': {
+                                            ...this.domain.dmData.dmRecord,
+                                            'dmrsn': params.uploadedAttachment.dmrsn
+                                        },
+                                        'businessUnit': this.userData.businessUnit,
+                                    };
+                                    this.dataService.linkDmAttachmentToRi(dmToRiAttachmentUpdateParams);
+                                }
+                                if (!doNotUnlock && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
+                                    this.unlockDocument(this.domain.dmData.dmRecord.dmsn);
+                                }
+                                // TODO: shouldn't we clean this.domain.dmData.attachments?
+                                this.domain.makeDmCopy();
+                                this.createdNcsn = null;
+                                this.saveCustomElementsData();
+                                if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                                    this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+                                }
+                            }
+                        });
                     } else {
-                        this.showUploadErrorMessage(errorUploadingFiles);
-                        return false;
+                        //TODO: show warn
                     }
                 });
             }
-            uploadPromise.then(uploadSuccessful => {
-                if (uploadSuccessful) {
-                    params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
-                    this.dataService.saveOrUpdateDmDocument(params).then(data => {
-                        if (data.data.message && data.data.message != "AUTO_PROCESS") {
-                            this.handleValidationErrors(data.data.message);
-                        } else if (data.data.dmDocument) {
-                            if (!this.domain.dmData.dmRecord.dmsn) {
-                                this.domain.dmResults.push(data.data.dmDocument);
-                                this.domain.getCurrentGridResults().push(data.data.dmDocument);
-                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-                                this.domain.selectedListRow = data.data.dmDocument;
-                            }
-                            this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
-                                data.data.dmDocument);
-                            this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
-                            //Original copy for use
-                            this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
-                            this.domain.createNewDisable = false;
-                            this.domain.deleteDisable = false;
-                            this.domain.saveDataDisable = true;
-                            this.dropAutoLink = false;
-                            if (this.domain.dmData.dmRecord.risn) {
-                                //link to risn. link document with RI;
-                                let dmToRiAttachmentUpdateParams = {
-                                    'risn':       this.domain.dmData.dmRecord.risn,
-                                    'dmDocument': {
-                                        ...this.domain.dmData.dmRecord,
-                                        'dmrsn': params.uploadedAttachment.dmrsn
-                                    },
-                                    'businessUnit': this.userData.businessUnit,
-                                };
-                                this.dataService.linkDmAttachmentToRi(dmToRiAttachmentUpdateParams);
-                            }
-                            if (!doNotUnlock && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
-                                this.unlockDocument(this.domain.dmData.dmRecord.dmsn);
-                            }
-                            // TODO: shouldn't we clean this.domain.dmData.attachments?
-                            this.domain.makeDmCopy();
-                            this.createdNcsn = null;
-                            this.saveCustomElementsData();
-                            if (data.data.message && data.data.message === "AUTO_PROCESS") {
-                                this.scope.$emit("PROCESS_DM", "PROCESS_DM");
-                            }
-                        }
-                    });
-                } else {
-                    //TODO: show warn
-                }
-            });
-        }
+        });
     }
 
     handleValidationErrors(message) {
@@ -2159,12 +2161,12 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.lookUpUIElementById["18"].isRequired = true;
                 }
             }
-            if (this.lookUpUIElementById["5"]) {
-                this.lookUpUIElementById["5"].isRequired = true;
-            }
-            if (this.lookUpUIElementById["7"]) {
-                this.lookUpUIElementById["7"].isRequired = true;
-            }
+        }
+        if (this.lookUpUIElementById["5"]) {
+            this.lookUpUIElementById["5"].isRequired = true;
+        }
+        if (this.lookUpUIElementById["7"]) {
+            this.lookUpUIElementById["7"].isRequired = true;
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F84742E94FE224DA462B9797893D2EDA88543CDBAF43993665330FF357A31B2B
+// LINT_TAG BD123FBAEABE1A11565108A4707BBDB9B4E4D7B38CAB99F40EF49A84A2A1CDC1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -811,7 +811,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     allowSubscription() {
-        return this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return  this.domain.userHasEditAccess && this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     allowNcCreate() {
@@ -3114,6 +3114,12 @@ class ComplaintHandlingController extends ComponentController {
         if (!this.chSubscriptionModified && this.isNullOrUndefined(this.chSubscriptionSavedRow)) {
             this.chSubscriptionSavedRow = angular.copy(row);
         }
+    }
+
+    disableChTypeModalOk() {
+        let dataGrid = getGridInstance(this.chTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        return !selectedRows || selectedRows.length == 0;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9C2A6107CE66339E9AFBB2C8C0B0CE51BA045579F86C8587BE0ACF725A3CCEA4
+// LINT_TAG 1C436D98B75B1E08809C714F4D47239068AD061A7FE8108B47CC07BCC96FC87B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -84,7 +84,7 @@ class WorkShiftFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'workShift',
-                "caption":   lang.SECURITY_GROUP,
+                "caption":   lang.WORK_SHIFT,
             },
             {
                 "alignment": 'center',

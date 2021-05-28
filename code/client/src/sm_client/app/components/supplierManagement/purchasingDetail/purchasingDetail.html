@@ -17,7 +17,7 @@
             ng-disabled="!vm.reprocessPoLineAllowed() || !vm.pdService.userCanEdit || vm.pdService.canSave"
             ng-click="vm.reprocessPoLine()">{{vm.vari[0].REPROCESS_LINE_ITEM}}
         </button>
-        <button class="btn" title="{{vm.vari[0].REACTIVATE}}" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-show="!vm.pdService.currentlyActive" ng-click="vm.reactivatePO()"><div class="fixed-length" style="width: 86px;">{{vm.vari[0].REACTIVATE}}</div></button>
+        <button class="btn" title="{{vm.vari[0].REACTIVATE}}" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-disabled = "!vm.pdService.userCanEdit" ng-show="!vm.pdService.currentlyActive" ng-click="vm.reactivatePO()"><div class="fixed-length" style="width: 86px;">{{vm.vari[0].REACTIVATE}}</div></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowPrev()" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowPrev()" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowNext()" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>

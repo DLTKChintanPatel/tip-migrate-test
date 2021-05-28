@@ -19,6 +19,8 @@ import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
+import { openPartGroupFindForm } from '../common/partGroupFindForm/partGroupFindForm.controller';
+import { openCommodityFindForm } from '../common/commodityFindForm/commodityFindForm.controller';
 import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
@@ -1686,7 +1688,11 @@ class IpInspectController extends ComponentController {
             }
         }
         this.setConditionalValues();
-        this.domain.ipDto.processCodeList = processCodeList;
+        if(this.domain.ipDto.ipRec.autoCreateIp) {
+            this.domain.ipDto.processCodeList = this.domain.ipDto.ipRec.processCodes;
+        } else {
+            this.domain.ipDto.processCodeList = processCodeList;
+        }
         this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true : false;
         this.domain.ipDto.isInitiating = this.isInitiating;
         this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType.typeRev;//for auto creation
@@ -2618,16 +2624,17 @@ class IpInspectController extends ComponentController {
                 }
             } else {
                 this.domain.ipDto.serialList = [];
-                if (this.unassigned && this.unassigned.length) {
-                    for ( let i = 0 ; i < this.unassigned.length ; i++ ) {
+                if(this.newRec.serialList && this.newRec.serialList.length) {
+                    this.newRec.serialList.forEach(serial => {
                         let obj = {
-                            "serialNum": this.unassigned[i],
-                            "quantity":  1
+                            "serialNum": serial,
+                            "quantity":  1,
+                            "lotCode":   this.newRec.lotNumber
                         };
                         this.domain.ipDto.serialList.push( obj );
-                    }
+                    });
                 }
-                this.newRec.lotQty = this.unassigned.length;
+                //this.newRec.lotQty = this.unassigned.length;
                 this.checkSaveRecord();
             }
         } );
@@ -2677,13 +2684,6 @@ class IpInspectController extends ComponentController {
             this.newRec.startedBy = this.userData.loginId;
             this.newRec.inspBy = this.userData.loginId;
             this.newRec.businessUnit = this.userData.businessUnit;
-            if(!this.objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
-                for (let key in this.userData.userParameters) {
-                    this.newRec[key] = this.userData.userParameters[key];
-                }
-                this.userData.userParameters = {};
-                this.newRec.autoCreateIp = true; //creation from external system
-            }
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
@@ -2691,11 +2691,30 @@ class IpInspectController extends ComponentController {
             this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
-                let ipType = this.getIPType( this.newRec.typeCode );
-                if ( ipType ) {
-                    this.newRec.iptype = ipType.dfltNewInspType;
-                }
             }
+            
+            if(!this.objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
+                for (let key in this.userData.userParameters) {
+                    if(key == 'serials') {
+                        this.newRec.serialList = this.userData.userParameters[key].split(";");
+                    } else if (key == 'processCodes') {
+                        this.newRec.processCodes = this.userData.userParameters[key].split(";");
+                    } else {
+                        this.newRec[key] = this.userData.userParameters[key]
+                    }
+                }
+                if(this.newRec.serialList && this.newRec.serialList.length) {
+                    this.newRec.lotQty = this.newRec.serialList.length;
+                }
+                this.userData.userParameters = {};
+                this.newRec.autoCreateIp = true; //creation from external system
+            }
+
+            let ipType = this.getIPType( this.newRec.typeCode );
+            if ( ipType ) {
+                this.newRec.iptype = ipType.dfltNewInspType;
+            }
+            
         }
         let pnProm = null;
         if (this.newRec.partNumber) {
@@ -3478,10 +3497,34 @@ class IpInspectController extends ComponentController {
         angular.element('#warehouseQuery').modal('show');
     }
 
+    openPartGroupFind() {
+        openPartGroupFindForm(this);
+        angular.element('#partGroupQuery').modal('show');
+    }
+
+    openCommodityFind() {
+        openCommodityFindForm(this);
+        angular.element('#commodityQuery').modal('show');
+    }
+
     warehouseFindFormGridClickOK(rowData) {
         angular.element('#warehouseQuery').modal('hide');
         if (rowData) {
             this.newRec.warehouse = rowData.warehouse;
+        }
+    }
+
+    partGroupFindFormGridClickOK(rowData) {
+        angular.element('#partGroupQuery').modal('hide');
+        if (rowData) {
+            this.newRec.partGroup = rowData[0].partGroup;
+        }
+    }
+
+    commodityFindFormGridClickOK(rowData) {
+        angular.element('#commodityQuery').modal('hide');
+        if (rowData) {
+            this.newRec.commRefNum = rowData[0].commRefNum;
         }
     }
 
