@@ -1,4 +1,4 @@
-// LINT_TAG CC449827D94BB6B52404E6C0B33D21F771D8175CD865D8784510BE3B2B651F10
+// LINT_TAG 95C1C7252E82DE4EC595FF837BEB6E31764C1B6D569F06E20F4778A9274FC5A7
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -325,6 +325,16 @@ class AssetTransactionGridViewController extends AssetTransactionController {
                 "alignment": 'center',
                 "dataField": 'poNumber',
                 "caption":   lang.PO_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.PO_LINE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'relaseNum',
+                "caption":   lang.PO_RELEASE_NUMBER
             },
             {
                 "alignment": 'center',
