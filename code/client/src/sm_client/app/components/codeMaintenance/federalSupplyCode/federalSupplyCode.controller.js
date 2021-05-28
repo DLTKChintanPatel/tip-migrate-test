@@ -1,4 +1,4 @@
-// LINT_TAG 2CD50B7B393B9429F2958FF9DCC8B48BD4751AAF69A53588FD9446F395A361F0
+// LINT_TAG 442196B5897875D6D62C29F5761B7126BA200F9B9E76A2F78D47BCF63061296C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -78,6 +78,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
                     this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
                     this.domain.saveCancel();
+                    this.domain.createMapSource();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
@@ -139,6 +140,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
+                        this.domain.createMapSource();
                         this.navToQueryTab();
                     }
                 }
@@ -174,6 +176,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
+                        this.domain.createMapSource();
                         this.navToQueryTab();
                     }
                 }
@@ -181,30 +184,30 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -214,11 +217,11 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridDataResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

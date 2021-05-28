@@ -1,4 +1,4 @@
-// LINT_TAG E05F99E1EDF43126EF75D5090D04F752789EE981E5930A0B1960D9E2DDBF93D5
+// LINT_TAG 94F00494557D84FD7F773CB33F65E2687C59F96259E478128D5A389796A9C1E0
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -21,6 +21,7 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -41,6 +42,8 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
                     this.domain.originalGridData = data.gtFedSupplyCodeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = null;
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             } );
