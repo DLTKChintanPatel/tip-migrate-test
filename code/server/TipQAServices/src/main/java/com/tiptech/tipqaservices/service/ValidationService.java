@@ -1,4 +1,4 @@
-// LINT_TAG D1E4B0613028DB4B0F27242F936F9454C1D17A82DAAF512F7A2DA880AB2BE331
+// LINT_TAG 74BCDA3F23D0E2C0016539731381E4D4FDDE65105B673B6B16D91E18768911C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1499,16 +1499,16 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validatePoNumberSupplierCombination(String poNumber, Long poLineNumber, String supplier, String businessUnit, ValidationType aValidationType) {
+    public ResultAndMessage validatePoNumberSupplierCombination(String poNumber, Long poLineNumber, Long poReleaseNum, String supplier, String businessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         }
-        else if(poLineNumber == null){
+        else if(poLineNumber == null || poReleaseNum == null) {
             resultPair.isSuccessful = false;
             resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);
-        }else {
-            RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPOWithSupplier(businessUnit, poNumber, poLineNumber.longValue(), supplier);
+        } else {
+            RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPOWithSupplier(businessUnit, poNumber, poLineNumber.longValue(), poReleaseNum.longValue(), supplier);
             resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);

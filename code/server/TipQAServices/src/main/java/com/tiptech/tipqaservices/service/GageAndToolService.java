@@ -1,4 +1,4 @@
-// LINT_TAG 2349F78817D2416ADB03977824502DD66447977C1039F54EDFF24F66B23CF46D
+// LINT_TAG 5F5B9FC29E6E4D6DF1AD192096596332950193D3C966DDAE2CF1EC130B5FF513
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1454,7 +1454,7 @@ public class GageAndToolService {
                 && ("V".equals(gtType.getPoValidate()) || "L".equals(gtType.getPoValidate()))) {
             // TODO validate without Sup
             validation = ValidationType.fromString(gtType.getPoValidate());
-            resultPair = validationService.validatePoNumberSupplierCombination(commonData.getPoNumber(), commonData.getPoLineNumber(), commonData.getSupplier(), businessUnit, validation);
+            resultPair = validationService.validatePoNumberSupplierCombination(commonData.getPoNumber(), commonData.getPoLineNumber(), commonData.getPoReleaseNum(), commonData.getSupplier(), businessUnit, validation);
             if (addThisFailure(resultPair, validation, false)) {
                 fails.put("supplierAndPoNum", validation.getText());
             }
