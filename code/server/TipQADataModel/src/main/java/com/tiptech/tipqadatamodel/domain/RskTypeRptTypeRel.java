@@ -3,8 +3,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 public class RskTypeRptTypeRel extends DomainBase {
     private long rskTypeRptTypeRelPk;
-    private String apqType;
-    private String apqRptType;
+    private String rskType;
+    private String rskRptType;
     private String businessUnit;
 
     public long getRskTypeRptTypeRelPk() {
@@ -15,20 +15,20 @@ public class RskTypeRptTypeRel extends DomainBase {
         this.rskTypeRptTypeRelPk = rskTypeRptTypeRelPk;
     }
 
-    public String getApqType() {
-        return apqType;
+    public String getRskType() {
+        return rskType;
     }
 
-    public void setApqType(String apqType) {
-        this.apqType = apqType;
+    public void setRskType(String rskType) {
+        this.rskType = rskType;
     }
 
-    public String getApqRptType() {
-        return apqRptType;
+    public String getRskRptType() {
+        return rskRptType;
     }
 
-    public void setApqRptType(String apqRptType) {
-        this.apqRptType = apqRptType;
+    public void setRskRptType(String rskRptType) {
+        this.rskRptType = rskRptType;
     }
 
     public String getBusinessUnit() {

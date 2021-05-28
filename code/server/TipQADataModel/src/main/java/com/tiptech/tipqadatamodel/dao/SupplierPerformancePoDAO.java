@@ -1,4 +1,4 @@
-// LINT_TAG CC804FD5D679EBCE77946E817BD01B1E41F4F61BC4C7631943D06B5DA37B499F
+// LINT_TAG DC3B5001F098A27AF9E8C891BACF0298A58E38720DCE5A318F4160E8BF3DB342
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierPORecord;
 import com.tiptech.tipqadatamodel.dto.PoDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
@@ -15,6 +16,8 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -423,8 +426,24 @@ public class SupplierPerformancePoDAO {
         }
         return resultList;
     }
+
+    public boolean isValidReceiverRecForLetterDistReport(PoDetailsDTO poDetails, SrVendorLetter reportSetup) {
+        boolean validRecord = false;
+        BigDecimal lowerPoint = new BigDecimal("0.00");
+        if(reportSetup == null) {
+            return true;
+        }
+        if((lowerPoint.compareTo(poDetails.getDaysEarly()) != 0 && "T".equals(reportSetup.getShowEarly())) ||
+                (lowerPoint.compareTo(poDetails.getDaysLate()) != 0 && "T".equals(reportSetup.getShowLate())) ||
+                    ((lowerPoint.compareTo(poDetails.getDaysLate()) == 0 && lowerPoint.compareTo(poDetails.getDaysEarly()) == 0)
+                            && "T".equals(reportSetup.getShowOntime()))) {
+            validRecord = true;
+        }
+
+        return validRecord;
+    }
     
-    public List<PoDetailsDTO> getPoDetailsForReport(String supplier, String siteCode, List<String> businessUnits, boolean bySiteCode, Date fromDate, Date toDate){
+    public List<PoDetailsDTO> getPoDetailsForReport(String supplier, String siteCode, List<String> businessUnits, boolean bySiteCode, Date fromDate, Date toDate, SrVendorLetter reportSetup){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT RI_RECORD.po_number         AS po_number,\n" +
                     "         RI_RECORD.line_number       AS po_line,\n" +
@@ -478,7 +497,9 @@ public class SupplierPerformancePoDAO {
         
          for(Object[] item: qryResponse){
             PoDetailsDTO dto = new PoDetailsDTO(item);
-            resultList.add(dto);
+            if(isValidReceiverRecForLetterDistReport(dto, reportSetup)) {
+                resultList.add(dto);
+            }
         }
         
         return resultList;

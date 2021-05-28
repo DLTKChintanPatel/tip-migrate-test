@@ -930,7 +930,7 @@ BEGIN
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currId, 'CATEGORY_CODE', 'FME_PROCESSING_GROUP', 'scheduleStatus', 'FME_RECORD.SCHEDULE_STATUS', 'F');
+            VALUES(currId, 'SCHEDULE_STATUS', 'FME_PROCESSING_GROUP', 'scheduleStatus', 'FME_RECORD.SCHEDULE_STATUS', 'F');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1595,52 +1595,6 @@ BEGIN
 		  NULL;
         END;
 
---         currId := currId + 1;
---         qbOrder := qbOrder + 1;
---
--- 	  	BEGIN
---             INSERT INTO Q_FIELD
---             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
---             VALUES(currId, 'LAST_ESCALATION_ID', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.LAST_ESC_LOGINID', 'F');
---         EXCEPTION
--- 		WHEN DUP_VAL_ON_INDEX THEN
--- 		  NULL;
---         END;
---
---         BEGIN
---             INSERT INTO Q_TYPE_FIELDS
---             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
---             VALUES('FME', currId, qbOrder, 'FME_TASK_GROUP', 'textfind', NULL, 'loginIdFindForm');
---         EXCEPTION
--- 		WHEN DUP_VAL_ON_INDEX THEN
--- 		  NULL;
---         END;
---
---         currId := currId + 1;
---         qbOrder := qbOrder + 1;
---
--- 	  	BEGIN
---             INSERT INTO Q_FIELD
---             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
---             VALUES(currId, 'COMPLETED_BY', 'FME_TASK_GROUP', 'text', 'FME_TASK_PLAN.COMPLETED_BY', 'F');
---         EXCEPTION
--- 		WHEN DUP_VAL_ON_INDEX THEN
--- 		  NULL;
---         END;
---
---         BEGIN
---             INSERT INTO Q_TYPE_FIELDS
---             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
---             VALUES('FME', currId, qbOrder, 'FME_TASK_GROUP', 'textfind', NULL, 'loginIdFindForm');
---         EXCEPTION
--- 		WHEN DUP_VAL_ON_INDEX THEN
--- 		  NULL;
---         END;
---
---         currId := currId + 1;
---         qbOrder := qbOrder + 1;
-
-
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
@@ -2150,29 +2104,6 @@ BEGIN
 			  NULL;
         End;
 
---         qOpId := qOpId + 1;
---
---
---         BEGIN
---             INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
---             (qOpId, 'WHICH_IS_BLANK', 'fmeRiskLevel', '(col is null or col = '''')', 'text', 'F');
---         EXCEPTION
--- 			WHEN DUP_VAL_ON_INDEX THEN
--- 			  NULL;
---         End;
---
---
---         qOpId := qOpId + 1;
---
---
---         BEGIN
---             INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES
---             (qOpId, 'TEXT_CONTAINED_IN_LIST', 'fmeRiskLevel', 'col in (snip)', 'choicemulti', 'T');
---         EXCEPTION
--- 			WHEN DUP_VAL_ON_INDEX THEN
--- 			  NULL;
---         End;
-
         -- Enter new op groups in Q_OP_GROUP
 
         BEGIN
@@ -2210,13 +2141,6 @@ BEGIN
 			WHEN DUP_VAL_ON_INDEX THEN
 			  NULL;
         End;
-        
---         BEGIN
---             INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('fmeRiskLevel', 'select RISK_ASSESSMENT_LEVEL as "VAL" from G_RISK_ASSESSMENT_LEVEL where business_unit in ( :buList ) order by DISPLAY_ORDER, RISK_ASSESSMENT_LEVEL');
---         EXCEPTION
--- 			WHEN DUP_VAL_ON_INDEX THEN
--- 			  NULL;
---         End;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

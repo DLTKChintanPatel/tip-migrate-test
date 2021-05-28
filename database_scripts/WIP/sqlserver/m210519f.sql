@@ -48,7 +48,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (1098, 'RSK', 103, 0, 'M', '', 'PROCESS');
+        (@@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'PROCESS');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -60,7 +60,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM,MENU_ITEM_DESC)
          VALUES
-        (1099, 'RSK', 104, 1098, 'F', 'frmRskProcess', 'RISK_MANAGEMENT');
+        (@@menu_id, 'RSK', @menu_seq, @process_menu_id, 'F', 'frmRskProcess', 'RISK_MANAGEMENT');
     End;
 
 	set @menu_id = @menu_id + 1;
@@ -74,7 +74,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2000, 'RSK', 105, 0, 'M', '', 'REPORTS');
+        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'REPORTS');
     End;
 
 	set @menu_id = @menu_id + 1;
@@ -86,7 +86,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2001, 'RSK', 106, 2000, 'F', 'frmRiskTracking', 'RISK_TRACKING');
+        (@menu_id, 'RSK', @menu_seq, @reports_menu_id, 'F', 'frmRiskTracking', 'RISK_TRACKING');
     End;
 
 
@@ -101,7 +101,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2002, 'RSK', 107, 0, 'M', '', 'ADMINISTRATION');
+        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'ADMINISTRATION');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -115,7 +115,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2003, 'RSK', 108, 2002, 'M', '', 'CODE_MAINTENANCE');
+        (@menu_id, 'RSK', @menu_seq, @admin_menu_id, 'M', '', 'CODE_MAINTENANCE');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -127,7 +127,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2004, 'RSK', 109, 2003, 'F', 'frmRskPotentialAreasOfImpact', 'POTENTIAL_AREAS_OF_IMPACT');
+        (@menu_id, 'RSK', @menu_seq, @code_maint_menu_id, 'F', 'frmRskPotentialAreasOfImpact', 'POTENTIAL_AREAS_OF_IMPACT');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -141,7 +141,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2005, 'RSK', 110, 0, 'M', '', 'GENERAL');
+        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'GENERAL');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -153,7 +153,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2006, 'RSK', 111, 2005, 'F', 'frmRskEscalation', 'ESCALATION');
+        (@menu_id, 'RSK', @menu_seq, @general_menu_id, 'F', 'frmRskEscalation', 'ESCALATION');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -165,7 +165,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2007, 'RSK', 112, 2005, 'F', 'frmRskVoid', 'VOID_RSK');
+        (@menu_id, 'RSK', @menu_seq, @general_menu_id, 'F', 'frmRskVoid', 'VOID_RSK');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -179,7 +179,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2008, 'RSK', 113, 0, 'M', '', 'MODULE_SETUP');
+        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'MODULE_SETUP');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -191,7 +191,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2009, 'RSK', 114, 2008, 'F', 'frmRskProcessReportType', 'RSK_PROCESS_REPORT_TYPE');
+        (@menu_id, 'RSK', @menu_seq, @module_setup_menu_id, 'F', 'frmRskProcessReportType', 'RSK_PROCESS_REPORT_TYPE');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -203,7 +203,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (2010, 'RSK', 115, 2008, 'F', 'frmRskType', 'RSK_TYPE');
+        (@menu_id, 'RSK', @menu_seq, @module_setup_menu_id, 'F', 'frmRskType', 'RSK_TYPE');
     End;
 
 	-- ----------------------------------------------------------------------

@@ -65,6 +65,7 @@ Begin
             DATE_EXTENDED datetime,
             EXTENDED_BY nvarchar(8),
             NEXT_ESC_DATE datetime,
+			LAST_ESC_DATE datetime,
             LAST_ESC_LOGINID nvarchar(8),
             TASK_SEQUENCE numeric(10, 0),
             ESCSN numeric(10, 0),
