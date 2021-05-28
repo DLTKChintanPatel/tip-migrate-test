@@ -1,4 +1,4 @@
-// LINT_TAG 3C016647CE2FB517519328420DFAAF82AB45DAA18164493ECC17B865F5B357F8
+// LINT_TAG BD43F216E6FA01E745E6A6FB7735064F1070573C6787F369F3752365EB38F21C
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -25,6 +25,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.clickedHeaderValuesYes = false;
+        this.attachmentToSave = null;
 
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
@@ -45,6 +46,12 @@ class RiSpecificCriteriaController extends ComponentController {
             getGridInstance(self.newSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0], self.showError));
             getGridInstance(self.prevSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0]));
         });
+
+        $scope.$on('SET_ATTACHMENT_TO_SAVE', (event, arg) => {
+            self.attachmentToSave = arg;
+        });
+
+        $scope.$emit('SET_ATTACHMENT_TO_SAVE', null);
 
         this.lookupObj = {
             "partNumber":    "PART_NUMBER",
@@ -503,55 +510,69 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    saveDataToDb() {
-        $log.info("saveDataToDb");
-        this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
-        let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
-            "requiredToolsList":    this.domain.requiredToolsList,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           (this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
-            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
-        };
+    saveAttachments () {
+        if (this.attachmentToSave) {
+            let deferred = this.$q.defer();
+            this.attachmentToSave.uploadedSavedFiles = () => {
+                deferred.resolve([]);
+            };
+            this.attachmentToSave.uploadSavedFiles = true;
+            return deferred.promise;
+        } else {
+            this.$q.resolve([]);
+        }
+    }
 
-        return this.dataService.saveRiCriteriaRecord( params ).then( data =>{
-            $log.info( "saveDataToDb result: ", data );
-            let isSuccess = false;
-            if ( data.data.message ) {
-                if ( data.data.message == "RI_CRIT_EXIST" ) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element("#specCriteriaParentWarningModal").modal("show");
-                } else if (data.data.message == "RI_CRIT_NOT_FOUND") {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element("#specCriteriaParentWarningModal").modal("show");
+    saveDataToDb() {
+        this.saveAttachments().then(() => {
+            this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
+            let params = {
+                "critRecord":           this.domain.modifiedCritRecord,
+                "requiredToolsList":    this.domain.requiredToolsList,
+                "businessUnit":         this.userData.businessUnit,
+                "isCreating":           (this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0) ? false : true,
+                "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
+                "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+                "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
+            };
+
+            return this.dataService.saveRiCriteriaRecord( params ).then( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                let isSuccess = false;
+                if ( data.data.message ) {
+                    if ( data.data.message == "RI_CRIT_EXIST" ) {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element("#specCriteriaParentWarningModal").modal("show");
+                    } else if (data.data.message == "RI_CRIT_NOT_FOUND") {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element("#specCriteriaParentWarningModal").modal("show");
+                    } else {
+                        this.saveFunc = this.saveDataToDb;
+                        this.handleValidationErrors(data.data.message);
+                    }
                 } else {
-                    this.saveFunc = this.saveDataToDb;
-                    this.handleValidationErrors(data.data.message);
+                    isSuccess = true;
+                    // this.domain.modifiedCritRecord = null;
+                    if (params.isUpdating) {
+                        this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    } else {
+                        this.domain.currentGridResults.push(data.data.critRecord);
+                        this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                        // this.domain.criteriaGridData.push( data.data.critRecord );
+                        // this.domain.headerDisable = false
+                    }
+                    // if ( params.isUpdating ) {
+                    //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    // } else {
+                    //     this.domain.criteriaGridData.push( data.data.critRecord );
+                    //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                    //     this.domain.criteriaGridData.push(data.data.critRecord);
+                    // }
+                    this.setRecord(data.data.critRecord, this.Scope);
                 }
-            } else {
-                isSuccess = true;
-                // this.domain.modifiedCritRecord = null;
-                if (params.isUpdating) {
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                } else {
-                    this.domain.currentGridResults.push(data.data.critRecord);
-                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                    // this.domain.criteriaGridData.push( data.data.critRecord );
-                    // this.domain.headerDisable = false
-                }
-                // if ( params.isUpdating ) {
-                //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                // } else {
-                //     this.domain.criteriaGridData.push( data.data.critRecord );
-                //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
-                //     this.domain.criteriaGridData.push(data.data.critRecord);
-                // }
-                this.setRecord(data.data.critRecord, this.Scope);
-            }
-            return isSuccess;
-        } );
+                return isSuccess;
+            });
+        });
     }
 
     getRequiredToolsGridList(record) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2C2269D843DF71D72CE8B38E3B6C07AC177987A91880249E54A20D3B35973262
+// LINT_TAG AE5DA8A9097D9D6EBA242DCAD27276057E65FDE488E9E4C5375446E52758FEC9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -35,6 +35,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.holdDmDocumentOpen = false;
     thisScope.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     thisScope.dataService = dataService;
+    dataService.savedFiles = dataService.savedFiles || [];
+    dataService.directoryHandle = dataService.directoryHandle || null;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
     if (dataService.getUser()) {
@@ -56,6 +58,19 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     function ( newValue, oldValue, scope ) {
         scope.hasAttachments = ( newValue.length > 0 );
     } );
+
+    thisScope.$watch(scope => {
+        return scope.settings.uploadSavedFiles;
+    }, (newValue, oldValue, scope) => {
+        if (newValue && !oldValue) {
+            scope.settings.uploadSavedFiles = false;
+            thisScope.uploadSavedFiles().then(() => {
+                if (scope.settings.uploadedSavedFiles) {
+                    scope.settings.uploadedSavedFiles();
+                }
+            });
+        }
+    });
 
     var attachmentUploadDTO = {
         "moduleType":       "",
@@ -219,7 +234,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
-    var  uploadFile = function () {
+    var uploadFile = function () {
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
         attachmentUploadDTO.filename = fileName;
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
@@ -254,35 +269,36 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     showModal( modalSettings );
                 }
             });
+    };
 
-        //var jsonData = JSON.stringify(attachmentUploadDTO);
-        // var jsonData = angular.toJson( attachmentUploadDTO );
+    thisScope.updateFile = function (aFile) {
+        return aFile.fileHandle.getFile().then(file => {
+            attachmentUploadDTO = angular.copy(aFile);
+            attachmentUploadDTO.updateKind = "Update";
+            attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
+            attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
+            attachmentUploadDTO.filename = fileName;
+            attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
+            attachmentUploadDTO.storeFile = "T";
+            attachmentUploadDTO.storeDoc = "F";
+            attachmentUploadDTO.dmsn = 0;
+            attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
+            attachmentUploadDTO.isDmTemplate = false;
+            attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
+            attachmentUploadDTO.docViewed = "F";
+            attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
 
-        // var url = API_BASE_URL + "updateAttachment";
-
-        // $http.put( url, jsonData )
-        //     .then( function ( response ) {
-        //         if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
-        //             thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
-        //                 { "filename": '!' + attachmentUploadDTO.filename } );
-
-        //             attachmentUploadDTO.atSn = response.data.atSn;
-        //             attachmentUploadDTO.atRev = response.data.atRev;
-        //             thisScope.attachments.push( Object.assign({}, attachmentUploadDTO) );
-        //             thisScope.settings.attachmentGrp = response.data.attachmentGrp;
-        //             thisScope.attachments.forEach( function ( element, index, array ) {
-        //                 element.attachmentGrp = response.data.attachmentGrp;
-        //             }, this );
-        //             // $scope.response = response.data;
-        //             thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
-        //         } else {
-        //             var modalSettings = getDefaultModalSettings();
-        //             modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
-        //             modalSettings.modalMessage = response.data.message;
-
-        //             showModal( modalSettings );
-        //         }
-        //     }, function ( response ) { } );
+            return thisScope.dataService.updateAttachmentWithMultipart(file, attachmentUploadDTO).then(response => {
+                thisScope.settings.attachmentGrp = response.attachmentGrp;
+                thisScope.attachments.forEach(item => {
+                    if (item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit) {
+                        item.atSn = response.atSn;
+                        item.atRev = response.atRev;
+                    }
+                });
+                file.close();
+            });
+        });
     };
 
     var linkUrl = function (params) {
@@ -879,6 +895,175 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         showModal(modalSettings);
     };
 
+    thisScope.saveFileToDirectory = (aFile, blob) => {
+        dataService.directoryHandle.getFileHandle(aFile.filename, { "create": true }).then(fileHandle => {
+            fileHandle.createWritable({ "keepExistingData": false }).then(stream => {
+                stream.truncate(0).then(() => {
+                    stream.write(blob).then(() => {
+                        stream.close().then(() => {
+                            let thisFile = {
+                                ...aFile,
+                                "fileHandle": fileHandle
+                            };
+                            dataService.savedFiles.push(thisFile);
+                        });
+                    });
+                });
+            });
+        });
+    };
+
+    thisScope.uploadSavedFiles = () => {
+        if (dataService.directoryHandle) {
+            let promises = savedFiles.map(aFile => thisScope.updateFile(aFile));
+            return $q.all(promises).then(() => thisScope.deleteFilesFromDirectory());
+        } else {
+            return $q.resolve([]);
+        }
+    };
+
+    thisScope.deleteFilesFromDirectory = () => {
+        if (dataService.directoryHandle && dataService.savedFiles && dataService.savedFiles.length > 0) {
+            let savedFiles = dataService.savedFiles;
+            dataService.savedFiles = [];
+            let modalSettings = getDefaultModalSettings();
+            modalSettings.modalHeader = thisScope.vari[0].DELETING_DOWNLOADED_FILES;
+            modalSettings.modalMessage = thisScope.vari[0].DO_YOU_WISH_TO_DELETE_DOWNLOADED_FILES.replace('%1%', savedFiles.map(item => item.filename).join(', '));
+            modalSettings.canShowCancel = true;
+            modalSettings.modalOkText = thisScope.vari[0].YES;
+            modalSettings.modalCancelText = thisScope.vari[0].NO;
+            modalSettings.size = 'md';
+            return showModal(modalSettings).result.then(() => {
+                return $q.all(savedFiles.map(item => dataService.directoryHandle.removeEntry(item.filename)));
+            }, () => {
+                return;
+            });
+        } else {
+            return $q.resolve([]);
+        }
+    };
+
+    thisScope.downloadFileToDirectory = (aFile) => {
+        let index = dataService.savedFiles.findIndex(item => item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit);
+        if (index != -1) {
+            let modalSettings = getDefaultModalSettings();
+            modalSettings.modalHeader = thisScope.vari[0].FILE_ALREADY_DOWNLOADED;
+            modalSettings.modalMessage = thisScope.vari[0].THE_FILE_HAS_ALREADY_BEEN_DOWNLOADED.replace('%1%', aFile.filename);
+            modalSettings.canShowCancel = false;
+            modalSettings.modalOkText = thisScope.vari[0].OK;
+            modalSettings.size = 'md';
+            showModal(modalSettings);
+        } else {
+            let modalSettings = getDefaultModalSettings();
+            modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_FILE_FOR_EDITING;
+            modalSettings.modalMessage = thisScope.vari[0].THE_FILE_IS_BEING_DOWNLOADED_FOR_EDITING.replace('%1%', aFile.filename);
+            modalSettings.canShowCancel = false;
+            modalSettings.modalOkText = thisScope.vari[0].OK;
+            modalSettings.size = 'md';
+            showModal(modalSettings);
+            let data = `moduleType=${thisScope.settings.moduleType}`;
+            data = data + `&atSn=${aFile.atSn}`;
+            data = data + `&atRev=${aFile.atRev}`;
+            data = data + `&businessUnit=${aFile.businessUnit}`;
+            data = data + `&dmsn=${aFile.dmsn ? aFile.dmsn : 0}`;
+            data = data + `&dotRev=${aFile.docRev}`;
+            data = data + `&dmsnBusinessUnit=${aFile.dmsnBusinessUnit}`;
+
+            return $http({
+                "method":  'POST',
+                "url":     API_BASE_URL + "downloadAttachment",
+                "data":    data,
+                "headers": {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    'Accept':       'text/html, */*'
+                },
+                "responseType": 'arrayBuffer'
+            }).then((resp, status) => {
+                dataService.updateReponses(false);
+                thisScope.settings.viewingDoc = true;
+                let blob = new Blob([ resp.data ], { "type": 'application/octet-stream' });
+                thisScope.saveFileToDirectory(aFile, blob);
+                thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
+            });
+        }
+    };
+
+    thisScope.downloadFileAsLegacy = (aFile) => {
+        let url = API_BASE_URL + "downloadAttachment";
+
+        if (aFile.page != null) {
+            url = url + `#page=${aFile.page}`;
+        }
+
+        thisScope.settings.viewingDoc = true;
+
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        if (aFile.page != null) {
+            form.target = "_blank";
+        }
+
+        var hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "moduleType");
+        hiddenField.setAttribute("value", thisScope.settings.moduleType);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "atSn");
+        hiddenField.setAttribute("value", aFile.atSn);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "atRev");
+        hiddenField.setAttribute("value", aFile.atRev);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "businessUnit");
+        hiddenField.setAttribute("value", aFile.businessUnit);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "dmsn");
+        if (!aFile.dmsn) {
+            aFile.dmsn = 0;
+        }
+        hiddenField.setAttribute("value", aFile.dmsn);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "docRev");
+        hiddenField.setAttribute("value", aFile.docRev);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "dmsnBusinessUnit");
+        hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
+        form.appendChild(hiddenField);
+
+        if (aFile.page != null) {
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "page");
+            hiddenField.setAttribute("value", aFile.page);
+            form.appendChild(hiddenField);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+    };
+
     thisScope.downloadFile = function(aFile) {
         if (aFile.storeFile != 'T' && aFile.storeDoc != 'T' && !aFile.dmsn) {
             if (aFile.filename.indexOf('http://') === 0 || aFile.filename.indexOf('https://') === 0 || aFile.filename.indexOf('ftp://') === 0) {
@@ -886,79 +1071,20 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }
         } else {
             let downloadFile = function () {
-                var url = API_BASE_URL + "downloadAttachment";
-
-                if (aFile.page != null) {
-                    url = url + `#page=${aFile.page}`;
+                if (!thisScope.settings.isViewOnly && !aFile.page && window.showDirectoryPicker) {
+                    if (dataService.directoryHandle) {
+                        thisScope.downloadFileToDirectory(aFile);
+                    } else {
+                        window.showDirectoryPicker().then(directoryHandle => {
+                            directoryHandle.requestPermission({ "mode": 'readwrite' }).then(() => {
+                                dataService.directoryHandle = directoryHandle;
+                                thisScope.downloadFileToDirectory(aFile);
+                            });
+                        });
+                    }
+                } else {
+                    thisScope.downloadFileAsLegacy(aFile);
                 }
-
-                thisScope.settings.viewingDoc = true;
-
-                var form = document.createElement("form");
-                form.method = "POST";
-                form.action = url;
-                form.encoding = "application/x-www-form-urlencoded";
-
-                if (aFile.page != null) {
-                    form.target = "_blank";
-                }
-
-                var hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", "moduleType");
-                hiddenField.setAttribute("value", thisScope.settings.moduleType);
-                form.appendChild(hiddenField);
-
-                hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", "atSn");
-                hiddenField.setAttribute("value", aFile.atSn);
-                form.appendChild(hiddenField);
-
-                hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", "atRev");
-                hiddenField.setAttribute("value", aFile.atRev);
-                form.appendChild(hiddenField);
-
-                hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", "businessUnit");
-                hiddenField.setAttribute("value", aFile.businessUnit);
-                form.appendChild(hiddenField);
-
-                hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", "dmsn");
-                if (!aFile.dmsn) {
-                    aFile.dmsn = 0;
-                }
-                hiddenField.setAttribute("value", aFile.dmsn);
-                form.appendChild(hiddenField);
-
-                hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", "docRev");
-                hiddenField.setAttribute("value", aFile.docRev);
-                form.appendChild(hiddenField);
-
-                hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", "dmsnBusinessUnit");
-                hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
-                form.appendChild(hiddenField);
-
-                if (aFile.page != null) {
-                    hiddenField = document.createElement("input");
-                    hiddenField.setAttribute("type", "hidden");
-                    hiddenField.setAttribute("name", "page");
-                    hiddenField.setAttribute("value", aFile.page);
-                    form.appendChild(hiddenField);
-                }
-
-                document.body.appendChild(form);
-                form.submit();
-                document.body.removeChild(form);
             };
             let doDownloadFile = function () {
                 if (aFile.storeDoc != 'T' || !aFile.isDmTemplate || dmTemplateWarningIssued) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8D4F4BE96320722192A1D6D3A3B7264B3780FAD8AC823FFF69EDDF408BD07F3D
+// LINT_TAG 1FFCF3E5E328AE11292472980BC8BBE3EE2F3D1D61370595FD7CA5C8A148AFDF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -41,6 +41,9 @@ class DataService {
         this.activityCheckInterval = 20; //In minutes
         this.sessionTimeout = {};
         this.pollForLoggedInUsersTimeout = null;
+
+        this.directoryHandle = null;
+        this.savedFiles = [];
     }
 
     getUserActivityCheckInterval() {
