@@ -2543,7 +2543,7 @@ public class ReceivingInspectionService {
                     }
                 }
 
-                if(req.isCheckForAutomation()) {
+                if(req.isCheckForAutomation() && !"S".equals(riRecord.getInspOrigin())) {
                     boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
                     if(!isFaiRequired) {
                         //Check for automated completion using certified supplier and part
