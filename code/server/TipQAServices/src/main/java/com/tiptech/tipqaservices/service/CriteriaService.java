@@ -1,9 +1,29 @@
-// LINT_TAG BCF722B6A46A9082455DBE557DD7DD642C66C99C39B7AC5145F1E971AE93C13A
+// LINT_TAG 20D8A026DBE4883E55AB6F6B4B113FB9F106BCB92D4C6723049A11437A4031B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
+import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
+import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
+import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
+import com.tiptech.tipqadatamodel.domain.RiCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
+import com.tiptech.tipqadatamodel.domain.RiCommToCritExt;
+import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.RiPgrpToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CreateOrUpdateIPCommonDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
@@ -364,7 +384,9 @@ public class CriteriaService {
             throw new IllegalStateException("Bad data in the database. The criteria already exists for the business unit multiple times.");
         }
         if("I".equals(request.getrStatus())) {
-            inspectionDAO.deleteIpCommonCriteria(ipCommonCriteria);
+            List<IpCritRequiredTools> ipCritRequiredTools = inspectionDAO.getIpCriteriaReqToolList(ipCommonCriteria.getCritCode(),
+                    ipCommonCriteria.getCritRev(), 0L, ipCommonCriteria.getBusinessUnit());
+            inspectionDAO.deleteIpCommonCriteria(ipCommonCriteria, ipCritRequiredTools);
         } else {
             updateAndSaveIpCommonCriteria(request, ipCommonCriteria);
         }

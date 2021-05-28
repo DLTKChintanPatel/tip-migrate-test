@@ -26,15 +26,13 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('APQ_TYPE_HIST');
+	set @ex = dbo.tableExists('FME_TYPE_HIST');
 	if @ex < 1
 	begin
-		CREATE TABLE APQ_TYPE_HIST (
+		CREATE TABLE FME_TYPE_HIST (
       [TYPE] nvarchar(2)  NOT NULL,
       TYPE_REV numeric(10,0) NOT NULL,
       TYPE_DESC nvarchar(30)  NULL,
---       APPROVE_ASSIGNMNT nvarchar(8)  NULL,
---       WAIT_CLS_ASSIGNMNT nvarchar(8)  NULL,
       ALW_VD_FROM_NEW nvarchar(1)  NOT NULL,
       ALW_VD_FROM_WP nvarchar(1)  NOT NULL,
       ALW_VD_FROM_WA nvarchar(1)  NOT NULL,
@@ -69,7 +67,7 @@ Begin
       NOTIFI_TEMPLT_TASK_COMPLETED nvarchar(100) NULL,
       COMMENTS_MTSN numeric(10,0) NULL,
       ATTACHMENT_GRP numeric(10,0) NOT NULL,
-      FORCE_APQ_SUMMARY nvarchar(1)  NOT NULL,
+      FORCE_FME_SUMMARY nvarchar(1)  NOT NULL,
       LOCK_SUPPLIER_FLD nvarchar(1)   NOT NULL,
       LOCK_PN_FLD nvarchar(1)   NOT NULL,
       LOCK_CONTRACT_FLD nvarchar(1)   NOT NULL,
@@ -111,16 +109,17 @@ Begin
       SPECIFIED_RPN numeric(10, 0) NOT NULL DEFAULT 0,
       REQ_ALL_LINKED_CA_CLS nvarchar(1) NOT NULL DEFAULT 'F',
       ALW_TASK_PLAN_COMPLETE_WO_CA nvarchar(1) NOT NULL DEFAULT 'N',
+	  REQ_CLS_CA_FOR_TASK_PLAN_COMP nvarchar(1) NOT NULL DEFAULT 'N',
       TRANSFER_TEXT_FOR_CA nvarchar(1) NOT NULL DEFAULT 'T',
       USE_FME_TYPE_TO_CA_TYPE_REL nvarchar(1) NOT NULL DEFAULT 'F',
       DETECTION_CONTROL_VAL nvarchar(1) NOT NULL DEFAULT 'O',
       PREVENTION_CONTROL_VAL nvarchar(1) NOT NULL DEFAULT 'O',
       FAILURE_MODE_VAL nvarchar(1) NOT NULL DEFAULT 'O',
-      APQ_TYPE_PK numeric(10,0) NOT NULL,
-      APQ_TYPE_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
-      CONSTRAINT APQ_TYPE_HIST_PK PRIMARY KEY (APQ_TYPE_HIST_PK)
+      FME_TYPE_PK numeric(10,0) NOT NULL,
+      FME_TYPE_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+      CONSTRAINT FME_TYPE_HIST_PK PRIMARY KEY (FME_TYPE_HIST_PK)
     );
-    CREATE UNIQUE INDEX APQ_TYPE_HIST001 ON APQ_TYPE_HIST (  [TYPE], TYPE_REV , BUSINESS_UNIT );
+    CREATE UNIQUE INDEX FME_TYPE_HIST001 ON FME_TYPE_HIST (  [TYPE], TYPE_REV , BUSINESS_UNIT );
 	end;
 
 	-- ----------------------------------------------------------------------

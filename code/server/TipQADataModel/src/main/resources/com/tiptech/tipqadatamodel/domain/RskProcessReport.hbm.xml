@@ -168,7 +168,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "RSK_PROCESS_REPORT1" ON "RSK_PROCESS_REPORT" ("RSK_RPT_TYPE", "BUSINESS_UNIT")
+            CREATE UNIQUE INDEX "RSK_PROCESS_REPORT001" ON "RSK_PROCESS_REPORT" ("RSK_RPT_TYPE", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

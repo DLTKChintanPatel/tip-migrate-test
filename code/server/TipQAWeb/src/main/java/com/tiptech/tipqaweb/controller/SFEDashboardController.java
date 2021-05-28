@@ -56,25 +56,25 @@ public class SFEDashboardController {
         }
         return response;
     }
-    @RequestMapping(value = "SFEDashboard/getUnassignedOperations", method = RequestMethod.PUT)
-    public @ResponseBody
-    SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
-        SFEDashboardUnassignedOperationsResponseDTO response = null;
-        try{
-            //if (req != null && req.validate()) {
-            if (req != null) {
-                response = sfeDashboardService.getUnassignedOperations(req);
-            } else if (req == null) {
-                response = new SFEDashboardUnassignedOperationsResponseDTO();
-                response.setMessage("No request information received.");
-            }
-        } catch (Throwable e) {
-            LOGGER.error(e.getMessage(), e);
-            response = new SFEDashboardUnassignedOperationsResponseDTO();
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
+//    @RequestMapping(value = "SFEDashboard/getUnassignedOperations", method = RequestMethod.PUT)
+//    public @ResponseBody
+//    SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
+//        SFEDashboardUnassignedOperationsResponseDTO response = null;
+//        try{
+//            //if (req != null && req.validate()) {
+//            if (req != null) {
+//                response = sfeDashboardService.getUnassignedOperations(req);
+//            } else if (req == null) {
+//                response = new SFEDashboardUnassignedOperationsResponseDTO();
+//                response.setMessage("No request information received.");
+//            }
+//        } catch (Throwable e) {
+//            LOGGER.error(e.getMessage(), e);
+//            response = new SFEDashboardUnassignedOperationsResponseDTO();
+//            response.setMessage(e.getMessage());
+//        }
+//        return response;
+//    }
 
     @RequestMapping(value = "SFEDashboard/getOperatorRecentActivity", method = RequestMethod.PUT)
     public @ResponseBody

@@ -24,7 +24,7 @@
             <column name="UNIT_OF_MEASURE" length="10"/>
         </property>
         <property name="inventoryItemId" type="string">
-            <column name="INVENTORY_ITEM_ID" length="50" not-null="true"/>
+            <column name="INVENTORY_ITEM_ID" length="50"/>
         </property>
         <property name="partDescription" type="string">
             <column name="PART_DESCRIPTION" length="240"/>

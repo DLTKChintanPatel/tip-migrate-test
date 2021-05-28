@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'g_category';
+  filename := 'o210519p';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,7 +29,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	BEGIN
-	  Execute Immediate 'ALTER TABLE G_CATEGORY ADD APPLIES_TO_RSK VARCHAR(1 CHAR) NULL';
+	  Execute Immediate 'ALTER TABLE G_CATEGORY ADD APPLIES_TO_RSK VARCHAR(1 CHAR) DEFAULT ''F'' NOT NULL';
+
 	EXCEPTION
 	  WHEN column_exists THEN
 		NULL;
