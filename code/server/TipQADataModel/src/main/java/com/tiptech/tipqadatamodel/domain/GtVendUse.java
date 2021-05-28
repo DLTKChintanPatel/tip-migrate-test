@@ -1,4 +1,4 @@
-// LINT_TAG DB3A7607190626CD9EF6BC2E2F9B134CE600A11E04CF2E4B6DEF1FB157077FC2
+// LINT_TAG 1846373DD468F4D095A745725E47D9F43395757C713087A51FC42157E503CF02
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,6 +51,7 @@ public class GtVendUse  extends DomainBase {
      private String outSecondaryGtLocContact;
      private String outAlternateGtLocContact;
      private Long vendUseOutMtsn;
+     private Long relaseNum;
 
     public GtVendUse() {
     }
@@ -383,5 +384,13 @@ public class GtVendUse  extends DomainBase {
 
     public void setVendUseOutMtsn(Long vendUseOutMtsn) {
         this.vendUseOutMtsn = vendUseOutMtsn;
+    }
+
+    public Long getRelaseNum() {
+        return relaseNum;
+    }
+
+    public void setRelaseNum(Long relaseNum) {
+        this.relaseNum = relaseNum;
     }
 }
