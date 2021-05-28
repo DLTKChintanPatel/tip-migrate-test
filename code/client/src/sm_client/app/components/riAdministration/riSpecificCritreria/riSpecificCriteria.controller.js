@@ -1,4 +1,4 @@
-// LINT_TAG BD43F216E6FA01E745E6A6FB7735064F1070573C6787F369F3752365EB38F21C
+// LINT_TAG 699176E86A0DD4FCC2EAE2B9A19B92A6363488415A2AFFB7761E5F52724D46FF
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -8,6 +8,7 @@ import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLev
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import ComponentController from '../../components.controller';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var inputElem = null;
 
@@ -25,7 +26,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.clickedHeaderValuesYes = false;
-        this.attachmentToSave = null;
+        this.attachmentBarsToSave = [];
 
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
@@ -47,11 +48,11 @@ class RiSpecificCriteriaController extends ComponentController {
             getGridInstance(self.prevSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0]));
         });
 
-        $scope.$on('SET_ATTACHMENT_TO_SAVE', (event, arg) => {
-            self.attachmentToSave = arg;
+        $scope.$on('SET_ATTACHMENT_BARS_TO_SAVE', (event, arg) => {
+            self.attachmentBarsToSave = arg;
         });
 
-        $scope.$emit('SET_ATTACHMENT_TO_SAVE', null);
+        $scope.$emit('SET_ATTACHMENT_BARS_TO_SAVE', []);
 
         this.lookupObj = {
             "partNumber":    "PART_NUMBER",
@@ -510,21 +511,8 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    saveAttachments () {
-        if (this.attachmentToSave) {
-            let deferred = this.$q.defer();
-            this.attachmentToSave.uploadedSavedFiles = () => {
-                deferred.resolve([]);
-            };
-            this.attachmentToSave.uploadSavedFiles = true;
-            return deferred.promise;
-        } else {
-            this.$q.resolve([]);
-        }
-    }
-
     saveDataToDb() {
-        this.saveAttachments().then(() => {
+        saveAttachmentBars(this.attachmentBarsToSave).then(() => {
             this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
             let params = {
                 "critRecord":           this.domain.modifiedCritRecord,

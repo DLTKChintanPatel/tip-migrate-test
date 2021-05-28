@@ -1,4 +1,4 @@
-// LINT_TAG AE5DA8A9097D9D6EBA242DCAD27276057E65FDE488E9E4C5375446E52758FEC9
+// LINT_TAG 7FB39580C9DE8AAB7CB73BECF0F0DB5866F853B0D5736967CAA0F666862EFB8A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -35,7 +35,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.holdDmDocumentOpen = false;
     thisScope.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     thisScope.dataService = dataService;
-    dataService.savedFiles = dataService.savedFiles || [];
+    thisScope.savedFiles = thisScope.savedFiles || [];
     dataService.directoryHandle = dataService.directoryHandle || null;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
@@ -64,9 +64,27 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     }, (newValue, oldValue, scope) => {
         if (newValue && !oldValue) {
             scope.settings.uploadSavedFiles = false;
-            thisScope.uploadSavedFiles().then(() => {
+            $q.all(thisScope.savedFiles.map(aFile => thisScope.updateFile(aFile))).then(() => {
+                thisScope.savedFiles = [];
                 if (scope.settings.uploadedSavedFiles) {
-                    scope.settings.uploadedSavedFiles();
+                    $timeout(() => {
+                        scope.settings.uploadedSavedFiles();
+                    }, 0);
+                }
+            });
+        }
+    });
+
+    thisScope.$watch(scope => {
+        return scope.settings.deleteFilesFromDirectory;
+    }, (newValue, oldValue, scope) => {
+        if (newValue && !oldValue) {
+            scope.settings.deleteFiledFromDirectories = false;
+            thisScope.deleteFilesFromDirectory().then(() => {
+                if (scope.settings.deletedFiledFromDirectories) {
+                    $timeout(() => {
+                        scope.settings.deletedFiledFromDirectories();
+                    }, 0);
                 }
             });
         }
@@ -274,10 +292,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.updateFile = function (aFile) {
         return aFile.fileHandle.getFile().then(file => {
             attachmentUploadDTO = angular.copy(aFile);
+            delete attachmentUploadDTO.fileHandle;
             attachmentUploadDTO.updateKind = "Update";
             attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
             attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
-            attachmentUploadDTO.filename = fileName;
             attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
             attachmentUploadDTO.storeFile = "T";
             attachmentUploadDTO.storeDoc = "F";
@@ -287,16 +305,16 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
             attachmentUploadDTO.docViewed = "F";
             attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
-
-            return thisScope.dataService.updateAttachmentWithMultipart(file, attachmentUploadDTO).then(response => {
-                thisScope.settings.attachmentGrp = response.attachmentGrp;
-                thisScope.attachments.forEach(item => {
-                    if (item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit) {
-                        item.atSn = response.atSn;
-                        item.atRev = response.atRev;
-                    }
+            return file.arrayBuffer().then(buffer => {
+                return thisScope.dataService.updateAttachmentWithMultipart(buffer, attachmentUploadDTO).then(response => {
+                    thisScope.settings.attachmentGrp = response.attachmentGrp;
+                    thisScope.attachments.forEach(item => {
+                        if (item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit) {
+                            item.atSn = response.atSn;
+                            item.atRev = response.atRev;
+                        }
+                    });
                 });
-                file.close();
             });
         });
     };
@@ -899,27 +917,21 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         dataService.directoryHandle.getFileHandle(aFile.filename, { "create": true }).then(fileHandle => {
             fileHandle.createWritable({ "keepExistingData": false }).then(stream => {
                 stream.truncate(0).then(() => {
-                    stream.write(blob).then(() => {
-                        stream.close().then(() => {
-                            let thisFile = {
-                                ...aFile,
-                                "fileHandle": fileHandle
-                            };
-                            dataService.savedFiles.push(thisFile);
+                    blob.arrayBuffer().then(buffer => {
+                        stream.write(buffer).then(() => {
+                            stream.close().then(() => {
+                                let thisFile = {
+                                    ...aFile,
+                                    "fileHandle": fileHandle
+                                };
+                                thisScope.savedFiles.push(thisFile);
+                                dataService.savedFiles.push(thisFile);
+                            });
                         });
                     });
                 });
             });
         });
-    };
-
-    thisScope.uploadSavedFiles = () => {
-        if (dataService.directoryHandle) {
-            let promises = savedFiles.map(aFile => thisScope.updateFile(aFile));
-            return $q.all(promises).then(() => thisScope.deleteFilesFromDirectory());
-        } else {
-            return $q.resolve([]);
-        }
     };
 
     thisScope.deleteFilesFromDirectory = () => {
@@ -944,7 +956,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     thisScope.downloadFileToDirectory = (aFile) => {
-        let index = dataService.savedFiles.findIndex(item => item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit);
+        let index = thisScope.savedFiles.findIndex(item => item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit);
         if (index != -1) {
             let modalSettings = getDefaultModalSettings();
             modalSettings.modalHeader = thisScope.vari[0].FILE_ALREADY_DOWNLOADED;
@@ -1680,5 +1692,32 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         };
     } )
 ;
+
+export function saveAttachmentBars (attachmentBarsToSave) {
+    if (attachmentBarsToSave && attachmentBarsToSave.length > 0) {
+        return new Promise((resolve, reject) => {
+            attachmentBarsToSave = attachmentBarsToSave.slice();
+            firstAttachmentBar = attachmentBarsToSave[0];
+            let saveAttachmentBar = () => {
+                let attachmentBar = attachmentBarsToSave[0];
+                attachmentBarsToSave.shift();
+                attachmentBar.uploadedSavedFiles = () => {
+                    if (attachmentsToSave.length > 0) {
+                        saveAttachmentBar();
+                    } else {
+                        firstAttachmentBar.deletedFilesFromDirectory = () => {
+                            resolve([]);
+                        };
+                        firstAttachmentBar.deleteFilesFromDirectory = true;
+                    }
+                };
+                attachmentBar.uploadSavedFiles = true;
+            };
+            saveAttachmentBar();
+        });
+    } else {
+        return Promise.resolve([]);
+    }
+}
 
 export default attachmentBarModule;

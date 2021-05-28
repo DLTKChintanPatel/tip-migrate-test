@@ -1,4 +1,4 @@
-// LINT_TAG 42FA1F45572E6AD7C2E66D74E0AF85D71277009425B9F9C1762F71B145C42FAE
+// LINT_TAG CFB6E0E43627294908E38E1CAB2F76387B3105AEC44D36BB605635496118789D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -217,7 +217,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
 
-        this.scope.$emit('SET_ATTACHMENT_TO_SAVE', this.instructionAttachSettings);
+        this.scope.$emit('SET_ATTACHMENT_BARS_TO_SAVE', [ this.dmTemplateAttachmentSettings, this.visibleAttachmentSettings, this.instructionAttachSettings ]);
     }
 
     loadDataOnScreen () {
