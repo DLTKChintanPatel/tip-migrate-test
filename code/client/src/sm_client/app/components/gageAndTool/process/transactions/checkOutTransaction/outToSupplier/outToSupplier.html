@@ -86,10 +86,18 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
+                        <label>{{vm.vari[0].PO_RELEASE_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-8 ">
+                        <input type="number" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poReleaseNum" ng-change="" ng-disabled="">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
                         <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
-                        <input type="text" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled=""
+                        <input type="number" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled=""
                         ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:4')" >
                     </div>
                 </div>
