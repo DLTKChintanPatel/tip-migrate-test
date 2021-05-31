@@ -196,6 +196,7 @@ public class GBusinessUnit  extends DomainBase {
     private String escLimitExcContact;
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
+    private String forceReauthForAppr;
      
      //Non DB
      private String isCommentRevised;
@@ -1420,5 +1421,13 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setPurgeDbRecordsOlderThan(Long purgeDbRecordsOlderThan) {
         this.purgeDbRecordsOlderThan = purgeDbRecordsOlderThan;
+    }
+
+    public String getForceReauthForAppr() {
+        return forceReauthForAppr;
+    }
+
+    public void setForceReauthForAppr(String forceReauthForAppr) {
+        this.forceReauthForAppr = forceReauthForAppr;
     }
 }

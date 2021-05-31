@@ -46,9 +46,9 @@
                 <comment>An alphanumeric field referring to the Requirements.</comment>
             </column>
         </property>
-        <property name="failureMode" type="string">
-            <column name="FAILURE_MODE" length="255">
-                <comment>An alphanumeric field referring to the Failure Mode.</comment>
+        <property name="riskManagement" type="string">
+            <column name="RISK_MANAGEMENT" length="255">
+                <comment>An alphanumeric field referring to the Risk Management.</comment>
             </column>
         </property>
         <property name="effects" type="string">
@@ -91,14 +91,14 @@
                 <comment>A 1-10 numeric field referring to Detection.</comment>
             </column>
         </property>
-        <property name="caRequired" type="string">
-            <column name="CA_REQUIRED" length="1" not-null="true" default="F">
-                <comment>A T/F field referring to CA Required</comment>
+        <property name="rskRequired" type="string">
+            <column name="RSK_REQUIRED" length="1" not-null="true" default="F">
+                <comment>A T/F field referring to RSK Required</comment>
             </column>
         </property>
-        <property name="canumber" type="string">
-            <column name="CANUMBER" length="10">
-                <comment>An alphanumeric field referring to the linked CA number</comment>
+        <property name="rskNumber" type="string">
+            <column name="RSKNUMBER" length="10">
+                <comment>An alphanumeric field referring to the linked RSK number</comment>
             </column>
         </property>
         <property name="rpn" type="java.lang.Long">
@@ -196,11 +196,6 @@
                 <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>
             </column>
         </property>
-<!--        <property name="daysRequired" type="long">-->
-<!--            <column name="DAYS_REQUIRED" precision="4" scale="0">-->
-<!--                <comment>A numeric field refering to Days Required .</comment>-->
-<!--            </column>-->
-<!--        </property>-->
         <property name="taskSequence" type="java.lang.Long">
             <column name="TASK_SEQUENCE" precision="10" scale="0">
                 <comment>The numeric sequence (sort order) of tasks in an RSK Task Plan.</comment>
@@ -213,7 +208,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "RSK_TASK_PLAN_PK" ON "RSK_TASK_PLAN" ("RSK_TASK_PLAN_PK")
+            CREATE UNIQUE INDEX "RSK_TASK_PLAN001" ON "RSK_TASK_PLAN" ("TPSN","BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>

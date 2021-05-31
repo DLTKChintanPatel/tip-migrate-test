@@ -30,13 +30,13 @@
         </property>
 
     </class>
-
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "RSK_TYPE_CA_TYPE_REL_PK" ON "RSK_TYPE_CA_TYPE_REL" ("RSK_TYPE_CA_TYPE_REL_PK")
+            CREATE UNIQUE INDEX "RSK_TYPE_CA_TYPE_REL001" ON "RSK_TYPE_CA_TYPE_REL" ("RSK_TYPE", "CA_TYPE", "BUSINESS_UNIT")
         </create>
         <drop></drop>
     </database-object>
+
 
     <database-object>
         <create>
