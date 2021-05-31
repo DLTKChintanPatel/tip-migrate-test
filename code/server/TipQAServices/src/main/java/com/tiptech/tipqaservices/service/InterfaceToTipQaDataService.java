@@ -1,4 +1,4 @@
-// LINT_TAG E938DD17DC3DE3ADB70A36EC771A0830A7F0FA1C0B57455F8F6D0AD42B7690D6
+// LINT_TAG 45CC586CE202F8C658FBD0C7C0D73845EE28224CF236774B3FE90BB2F0F5496B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1269,6 +1269,10 @@ public class InterfaceToTipQaDataService {
             if (shouldProcessSnLower) {
                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                 snBomLowerExt = stgBomDAO.setBomLowerExtFromItemMasterExt(snBomLowerExt, stgBomlower.getBusinessUnit(), stgBomlower.getLlPartNumber());
+                if(EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                    snBomLower = stgBomDAO.setAdditionalLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
+                }
+
                 snBomLower.setLlUlsn(snBomUpper.getUlsn());
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 snBomLower.setWorkOrder(snBomUpper.getWorkOrder());

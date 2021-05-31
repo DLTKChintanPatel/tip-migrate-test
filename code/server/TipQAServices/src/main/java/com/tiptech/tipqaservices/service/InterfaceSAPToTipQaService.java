@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
@@ -38,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.VendorOrganizationList;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -120,6 +122,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
 
+    @Autowired
+    private MemosDAO memosDAO;
+
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
 
@@ -128,11 +133,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return super.processAgentOnce(request);
     }
 
-    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
-        return  getUrlForSAPAgent(agentName, "");
-    }
 
-    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, String addAdditionalParameter) {
+    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
         String urlPrefix = "TIP/TIPQADATA_SRV_01/";
         String agentUrl = "";
         switch (agentName) {
@@ -149,7 +151,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%purchasingOrganization%' and Ekorg eq '%companyCode%' &";
                 break;
             case PO_LINE:
-                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%'" + addAdditionalParameter + "and Eindt eq datetime'%lastRanDate%'&";
+                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
                 break;
             case PROJECT:
                 agentUrl = "etprojectorderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
@@ -161,7 +163,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentUrl = "etworkcenterSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
                 break;
             case BOM:
-                agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Stlan eq '%bomId%' &$expand=BOMHearderToItem&";
+                agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
                 break;
             case INVENTORY:
                 agentUrl = "etbatchinventorySet?$filter= Werks eq '1000'&";
@@ -424,8 +426,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             String[] companyCodeList = sapOptions.companyCodes.split(";");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER, lastRan);
             InterfaceRestService restService = getSAPRestService(agentInfo);
             try {
                 for(String companyCode : companyCodeList) {
@@ -458,13 +459,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentCustomer Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentCustomer Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentCustomer", agentInfo, logId, logs);
+
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer");
+            completeAgentLogForAgent("Customer", agentInfo, logId, logs);
         }
         return response;
     }
@@ -627,8 +625,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostRecordDate = null;
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR, lastRan);
             try {
                 Date maxDateForCurrentVendorOrg = null;
                 for(VendorOrganizationList vendorOrganizationItem : sapOptions.vendorOrganizationLists) {
@@ -659,13 +656,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentVendor Exception: " + ex.getMessage() , stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentVendor Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentVendor", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
+            completeAgentLogForAgent("Vendor", agentInfo, logId, logs);
         }
         return response;
     }
@@ -678,9 +671,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     "Vendor Sites record: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode(), logs);
             response = stgVendorDAO.saveVendorSites(stgVendorSites, true, logId, agentInfo, logs);
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processSubAgentVendorSites Exception: " + stackTrace, logs);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentVendorSites", agentInfo, logId, logs);
             throw ex;
         }
         return response;
@@ -728,20 +719,20 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgPoLineItem;
     }
 
-    String getParamForAgentForRequestUrl(String fieldName, String[] listOfInputValues) {
-        StringBuilder newUrlPram = new StringBuilder();
-        newUrlPram.append(" and (");
+    String getMultiOrConditionalParamForAgentsRequestUrl(String fieldName, String[] listOfInputValues) {
+        StringBuilder newUrlParam = new StringBuilder();
+        newUrlParam.append(" and (");
         String baseString = " " + fieldName + " eq " + "'%s%'" + " ";
         boolean addOr = false;
         for(String input: listOfInputValues){
             if(addOr) {
-               newUrlPram.append("or");
+                newUrlParam.append("or");
             }
-            newUrlPram.append(baseString.replace("%s%", input));
+            newUrlParam.append(baseString.replace("%s%", input));
             addOr = true;
         }
-        newUrlPram .append(") ");
-        return newUrlPram.toString();
+        newUrlParam .append(") ");
+        return newUrlParam.toString();
     }
 
     @Override
@@ -755,6 +746,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         "PO Line agent Error: 'Plant Code' is empty");
                 return false;
             }
+
+            if(isNullorEmpty(sapOptions.purchaseType)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "PO Line agent Error: 'Purchase Type' is empty");
+                return false;
+            }
+
             String [] plantCodes = sapOptions.plantCodes.split(";");
             String [] purchaseType = sapOptions.purchaseType.split(";");
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
@@ -762,8 +760,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, getParamForAgentForRequestUrl("Bsart", purchaseType));
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, lastRan);
+            originalUrl = originalUrl.replace("%purchaseTypeParam%", getMultiOrConditionalParamForAgentsRequestUrl("Bsart" ,purchaseType));
             try{
                 for(String plantCode: plantCodes) {
                     Date maxDateForCurrentPlantCode = lastRan;
@@ -787,13 +785,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentPoLine Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentPoLine Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentPoLine", agentInfo, logId, logs);
+
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line");
+            completeAgentLogForAgent("PoLine", agentInfo, logId, logs);
         }
         return response;
     }
@@ -897,8 +892,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PROJECT);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PROJECT, lastRan);
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
@@ -931,15 +925,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentProject Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentProject Exception ", ex);
-
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentProject", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
-
+            completeAgentLogForAgent("Project", agentInfo, logId, logs);
         }
         return response;
     }
@@ -1115,16 +1103,23 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         "Bom agent Error: 'Plant Code' is empty");
                 return false;
             }
+
+            if(isNullorEmpty(sapOptions.bomCategoryTypes)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Bom agent Error: 'Bom Category Types' is empty");
+                return false;
+            }
+
             String [] plantCodes = sapOptions.plantCodes.split(";");
+            String [] bomCategoryTypes = sapOptions.bomCategoryTypes.split(";");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.BOM);
-            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.BOM, lastRan);
+            originalUrl = originalUrl.replace("%bomCategoryTypes%", getMultiOrConditionalParamForAgentsRequestUrl("Stlan", bomCategoryTypes));
             InterfaceRestService restService = getSAPRestService(agentInfo);
             try {
                 for(String plantCode : plantCodes) {
                     String url = originalUrl.replace("%plantCode%", plantCode);
-                    url = url.replace("%bomId%", "1");
                     Date maxDateForCurrentPlantCode = lastRan;
                     ArrayNode hostBomUpperList = getHostRecords(restService, url, agentInfo, logId, logs);
                     for (JsonNode bomUpper : hostBomUpperList) {
@@ -1151,13 +1146,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                  interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentBom Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentBom Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentBom", agentInfo, logId, logs);
+
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+            completeAgentLogForAgent("Bom", agentInfo, logId, logs);
         }
         return response;
     }
@@ -1173,48 +1165,41 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     public StgBomLower populateBomLowerFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo, Long upperBomId) {
         StgBomLower stgBomLower = new StgBomLower();
         BigDecimal componentConfigId = convertLongToBigDecimal(lowerBomObject.get("Stlkn").asLong());
-        BigDecimal llOrder = BigDecimal.ZERO;
 
         if (componentConfigId != null) {
             String llComponentBomConfigId = componentConfigId.toString();
             stgBomLower.setLlComponentBomConfigId(llComponentBomConfigId);
-
-            if (llComponentBomConfigId.length()>7) {
-                llComponentBomConfigId = llComponentBomConfigId.substring(0, 7) + "." + llComponentBomConfigId.substring(7, Math.min(13, llComponentBomConfigId.length()));
-            }
-            llOrder = new BigDecimal(llComponentBomConfigId);
         }
 
         stgBomLower.setBomUpperId(upperBomId);
         stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgBomLower.setLlOrder(llOrder);
+        stgBomLower.setLlOrder(new BigDecimal(lowerBomObject.get("Stlkn").asLong()));
         stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
-        stgBomLower.setLlPartRev(null); // TODO depend on Feedback.
-        stgBomLower.setLlQuantity(null); // TODO depend on Feedback.
-        stgBomLower.setLlComponentFindNumber(null); // TODO depend on Feedback.
-        String llComments = null;
-        stgBomLower.setLlRefDesignator(null); // TODO depend on Feedback.
-        stgBomLower.setLlQtyType(null); // TODO depend on Feedback.
-        stgBomLower.setLlComponentReleaseDate(null); // TODO depend on Feedback.
+        stgBomLower.setLlQuantity(lowerBomObject.get("Menge").decimalValue());
+        stgBomLower.setLlQtyType("A");
         stgBomLower.setLlEffectStartDate(new Date(lowerBomObject.get("Datuv").asLong()));
-        stgBomLower.setLlEffectEndDate(null); // TODO depend on Feedback.
-        stgBomLower.setLlSupplyType(null); // TODO depend on Feedback.
+        stgBomLower.setLlEffectEndDate(null); // TODO depend on Feedback. Will be added They said
+        stgBomLower.setLlComponentReleaseDate(stgBomLower.getLlEffectStartDate());
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
+        stgBomLower.setEcpNumber(lowerBomObject.get("Aennr").asText());
 
-        if(true){
-            Long value = 1L;
-            stgBomLower.setStepOrder(null);
-        }
-
-        /*
+        String llComments = lowerBomComment(lowerBomObject);
         if (llComments != null) {
             ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
             long mtsn = zNextIdForMemoText.getNextId();
             mtsn = memosDAO.updateMemo("SN", llComments, agentInfo.getBusinessUnit() , mtsn);
             stgBomLower.setLlCustMtsn(mtsn);
-        } */
-        // TODO depend on feedback
+        }
         return stgBomLower;
+    }
+
+    String lowerBomComment(JsonNode lowerBomObject) {
+        String llComments = lowerBomObject.get("Potx1").asText();
+        String llCommentSecondPart = lowerBomObject.get("Potx2").asText();
+        if(!isNullorEmpty(llCommentSecondPart)) {
+            llComments = llComments + "-" + llCommentSecondPart;
+        }
+        return  llComments;
     }
 
     private void setDefaultValuesForBomLowerLevel(StgBomLower stgBomLower, AgentInfoDTO agentInfo) {
@@ -1237,7 +1222,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private StgBomUpper populateBomUpperFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo) throws Exception {
         StgBomUpper stgBomUpper = new StgBomUpper();
-        stgBomUpper.setBomUpperId(lowerBomObject.get("Stlnr").asLong());
         stgBomUpper.generateDefaultValues(agentInfo);
         stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
         stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
@@ -1250,7 +1234,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Date hostLastCreatedDate = parseDateFromJSON(lowerBomObject.get("Andat").asText());
         Date hostLastUpdateDate = parseDateFromJSON(lowerBomObject.get("Aedat").asText());
         stgBomUpper.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate,hostLastUpdateDate));
-        //stgBomUpper.setBomConfigId(null); // TODO Wating for feedback
+        stgBomUpper.setBomConfigId(lowerBomObject.get("Stlnr").asLong());
         return stgBomUpper;
     }
 
@@ -1281,13 +1265,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 }
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processAgentInventory Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceSAPToTipQaService.processAgentInventory Exception ", ex);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentInventory", agentInfo, logId, logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Inventory");
+            completeAgentLogForAgent("Inventory", agentInfo, logId, logs);
         }
         return response;
     }
