@@ -1296,9 +1296,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     Date maxDateForCurrentPlantCode = lastRan;
                     ArrayNode hostBomUpperList = getHostRecords(restService, url, agentInfo, logId, logs);
+                    Date hostLastImportDate = dateUtils.getDateTime();
                     for (JsonNode bomUpper : hostBomUpperList) {
 
-                        StgBomUpper stgBomUpper = populateBomUpperFromJSON(bomUpper, agentInfo);
+                        StgBomUpper stgBomUpper = populateBomUpperFromJSON(bomUpper, agentInfo, hostLastImportDate);
                         stgBomUpper.setHostOrganization(plantCode);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Bom record: " + stgBomUpper.getBomUpperId(), logs);
@@ -1352,9 +1353,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setLlQuantity(lowerBomObject.get("Menge").decimalValue());
         stgBomLower.setLlQtyType("A");
         stgBomLower.setLlEffectStartDate(new Date(lowerBomObject.get("Datuv").asLong()));
-        stgBomLower.setLlEffectEndDate(null); // TODO depend on Feedback. Will be added They said
+        stgBomLower.setLlEffectEndDate(parseDateFromJSON(lowerBomObject.get("Datub").asText()));
         stgBomLower.setLlComponentReleaseDate(stgBomLower.getLlEffectStartDate());
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
+        stgBomLower.setPhantomNextAssembly(lowerBomObject.get("Dumps").asText());
         stgBomLower.setEcpNumber(lowerBomObject.get("Aennr").asText());
 
         String llComments = lowerBomComment(lowerBomObject);
@@ -1394,10 +1396,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.generateDefaultValues(agentInfo);
     }
 
-    private StgBomUpper populateBomUpperFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo) throws Exception {
+    private StgBomUpper populateBomUpperFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo, Date hostLastImportDate) throws Exception {
         StgBomUpper stgBomUpper = new StgBomUpper();
         stgBomUpper.generateDefaultValues(agentInfo);
-        stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
+        stgBomUpper.setHostLastImportDate(hostLastImportDate);
         stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
         stgBomUpper.setUlPartRev(lowerBomObject.get("Revlv").asText());
         stgBomUpper.setTransType(getTransType(lowerBomObject.get("Lkenz").asText()));
