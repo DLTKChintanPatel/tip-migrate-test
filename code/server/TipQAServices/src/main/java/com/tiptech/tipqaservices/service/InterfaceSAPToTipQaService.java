@@ -469,8 +469,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostCustomer = getHostRecords(restService, url, agentInfo, logId, logs);
                     List<JsonNode> hostCustomerList = sortJSONByDate(hostCustomer, "Updat", null);
                     Date maxDateForCurrentCompanyCode = lastRan;
+                    Date hostLastImportDate = dateUtils.getCurrentDBDate();
                     for (JsonNode customer : hostCustomerList) {
-                        StgCustomer stgCustomer = populateCustomerFromJSON(customer, agentInfo);
+                        StgCustomer stgCustomer = populateCustomerFromJSON(customer, agentInfo, hostLastImportDate);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + stgCustomer.getCustomerNumber(), logs);
                         response = stgCustomerDAO.saveCustomer(stgCustomer, true, logId, agentInfo, logs);
@@ -510,9 +511,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     "Customer Sites record: " + stgCustomerSites.getCustomerNumber(), logs);
             response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processSubAgentCustomerSites Exception: " + stackTrace, logs);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentCustomerSites", agentInfo, logId, logs);
             throw ex;
         }
         return response;
@@ -526,15 +525,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     "Customer Sites record: " + stgCustomerSitesContacts.getCustomerNumber(), logs);
             response = stgCustomerDAO.saveCustomerSiteContacts(stgCustomerSitesContacts, true, logId, agentInfo, logs);
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaService.processSubAgentCustomerSiteContacts Exception: " + stackTrace, logs);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentCustomerSiteContacts", agentInfo, logId, logs);
             throw ex;
         }
         return response;
     }
 
-    private StgCustomer populateCustomerFromJSON(JsonNode customerObject , AgentInfoDTO agentInfo) {
+    private StgCustomer populateCustomerFromJSON(JsonNode customerObject , AgentInfoDTO agentInfo, Date hostLastImportDate) {
         StgCustomer stgCustomer = new StgCustomer();
         stgCustomer.generateDefaultValues(agentInfo);
         stgCustomer.setCustomerNumber(customerObject.get("Kunnr").asText());
@@ -542,7 +539,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgCustomer.setHostCustomerId(customerObject.get("Kunnr").asText());
         stgCustomer.setTransType(getTransType(customerObject.get("Loevm").asText()));
         stgCustomer.setHostLastModifiedDate(parseDateFromJSON(customerObject.get("Updat").asText()));
-        stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgCustomer.setHostLastImportDate(hostLastImportDate);
 
         return stgCustomer;
     }
