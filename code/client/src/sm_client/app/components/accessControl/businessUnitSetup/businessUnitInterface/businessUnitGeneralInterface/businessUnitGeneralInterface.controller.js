@@ -565,7 +565,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "webServiceUrl": this.queryData.dbConnUrl,
             "username":      this.queryData.schemaName,
             "password":      this.queryData.schemaPassword,
-            "testUrl":       "TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '1' and Werks eq '0001'&"
+            "testUrl":       "TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '43' and Werks eq '0001' &$expand=NavItemPartNo&"
         };
 
         this.dataService.testRestConnection(params).then(data => {
