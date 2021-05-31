@@ -4,7 +4,7 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SrPCodesHist" optimistic-lock="version" table="SR_P_CODES_HIST">
     <comment>Supplier to Process Code Relationship History Table. Each Supplier revision can be associated to multiple Process Codes.</comment>
-    <id name="srPCodesPk" type="long">
+    <id name="srPCodesHistPk" type="long">
       <column name="SR_P_CODES_HIST_PK" precision="10" scale="0"/>
       <generator class="native">
         <param name="sequence">SR_P_CODES_HIST_SEQ</param>

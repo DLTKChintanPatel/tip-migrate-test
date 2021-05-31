@@ -10618,3 +10618,5 @@ BLANK_PURCHASING_ORGANIZATION = Purchasing Organization cannot be blank
 BLANK_COMPANY_CODE = Company Code cannot be blank
 DUPLICATE_SAP_VENDOR_OPTION = Duplicate Purchasing Organization and Company Code
 ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLNR)
+SUPPLIER_MASTER_HISTORY = Supplier Master History
+REVISION_LAST_UPDATED = Revision Last Updated

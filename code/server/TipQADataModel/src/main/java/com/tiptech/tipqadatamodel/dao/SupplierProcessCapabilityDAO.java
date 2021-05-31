@@ -1,4 +1,4 @@
-// LINT_TAG FDDE44620687703934691319C5B175058BC45F353D0412085A4577982DB690F2
+// LINT_TAG 441C4C3A7CE115B25AAB11ECA3D4C43318280E0AAB9523F68EAEBBF7600C5EEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
+import com.tiptech.tipqadatamodel.domain.SrPCodesHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -257,16 +258,29 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         } 
         return isSuccess;
     }
+
+    private SrPCodesHist makeHistoryObjectForSrPCodes(SrPCodes srPCodes, long supplierRevision, boolean delete) {
+        SrPCodesHist srPCodesHist = new SrPCodesHist();
+        BeanUtils.copyProperties(srPCodes, srPCodesHist);
+        srPCodesHist.setSupplierRevision(supplierRevision);
+        srPCodesHist.setSrPCodesHistPk(0);
+        if(delete) {
+            srPCodesHist.setRStatus("I");
+        }
+        return srPCodesHist;
+    }
     
-    public Boolean updateSupplierProcessCapability(SrPCodes srPCodes){
+    public Boolean updateSupplierProcessCapability(SrPCodes srPCodes, long supplierRevision){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            session.saveOrUpdate(srPCodes); 
-            tx.commit(); 
+            session.saveOrUpdate(srPCodes);
+            SrPCodesHist srPCodesHist = makeHistoryObjectForSrPCodes(srPCodes, supplierRevision, false);
+            session.save(srPCodesHist);
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
@@ -280,13 +294,15 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return isSuccess;
     }
     
-     public Boolean deleteProcessCapability(SrPCodes srPCodes) throws Exception{
+     public Boolean deleteProcessCapability(SrPCodes srPCodes, long supplierRevision) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+            tx.setTimeout(1000);
+            SrPCodesHist srPCodesHist = makeHistoryObjectForSrPCodes(srPCodes, supplierRevision, true);
+            session.save(srPCodesHist);
             session.delete(srPCodes);
             tx.commit(); 
             session.close(); 
