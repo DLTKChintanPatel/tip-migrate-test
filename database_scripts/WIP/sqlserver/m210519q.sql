@@ -42,13 +42,7 @@ Begin
 	set @ex = dbo.indexExists('RSK_TYPE_CA_TYPE_REL', 'RSK_TYPE_CA_TYPE_REL001');
 	if @ex < 1
 	begin
-		CREATE UNIQUE INDEX RSK_TYPE_CA_TYPE_REL001 ON RSK_TYPE_CA_TYPE_REL (RSK_TYPE_CA_TYPE_REL_PK);
-	end;
-
-	set @ex1 = dbo.indexExists('RSK_TYPE_CA_TYPE_REL', 'RSK_TYPE_CA_TYPE_REL1');
-	if @ex1 < 1
-	begin
-		CREATE UNIQUE INDEX RSK_TYPE_CA_TYPE_REL1 ON RSK_TYPE_CA_TYPE_REL (RSK_TYPE, CA_TYPE, BUSINESS_UNIT);
+		CREATE UNIQUE INDEX RSK_TYPE_CA_TYPE_REL001 ON RSK_TYPE_CA_TYPE_REL (RSK_TYPE, CA_TYPE, BUSINESS_UNIT);
 	end;
 
 	-- ----------------------------------------------------------------------

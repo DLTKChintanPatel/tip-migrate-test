@@ -44,8 +44,6 @@ Begin
 	begin
 		CREATE UNIQUE INDEX RSK_TYPE_TASK_PLAN_TMPLT001 ON RSK_TYPE_TASK_PLAN_TMPLT (RSK_TYPE,TEMPLATE_NAME,BUSINESS_UNIT);
 	end;
-
-
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

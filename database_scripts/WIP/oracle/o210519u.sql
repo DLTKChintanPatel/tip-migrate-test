@@ -1,7 +1,7 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: tab
+    mods by: selva
        date: 05/19/2021
    versions: 10.0.0.16
       issue: TWJ-860
@@ -44,6 +44,7 @@ BEGIN
       RSK_CRIT_ATTACH_PK NUMBER(10,0) NOT NULL,
       DOC_REV VARCHAR2(5 CHAR) NULL,
       DOC_VIEWED VARCHAR2(1 CHAR) NOT NULL,
+      PAGE NUMBER(10,0) NULL,
       CONSTRAINT RSK_CRIT_ATTACH_PK PRIMARY KEY (RSK_CRIT_ATTACH_PK)
     )';
 	EXCEPTION
@@ -52,7 +53,7 @@ BEGIN
 	END;
 	BEGIN
 	  Execute Immediate
-		'CREATE  UNIQUE INDEX RSK_CRIT_ATTACH001 ON RSK_CRIT_ATTACH (  AT_SN , AT_REV , BUSINESS_UNIT )';
+		'CREATE  UNIQUE INDEX RSK_CRIT_ATTACH001 ON RSK_CRIT_ATTACH (AT_SN,AT_REV,BUSINESS_UNIT )';
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
