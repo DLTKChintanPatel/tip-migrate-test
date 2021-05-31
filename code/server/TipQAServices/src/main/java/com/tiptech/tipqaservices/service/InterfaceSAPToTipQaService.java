@@ -722,7 +722,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return date;
     }
 
-    private StgPoLineItem populatePoLineItemFormJSON(JsonNode poLineObject, AgentInfoDTO agentInfo) throws Exception {
+    private StgPoLineItem populatePoLineItemFormJSON(JsonNode poLineObject, AgentInfoDTO agentInfo, Date hostLastImportDate) throws Exception {
         StgPoLineItem stgPoLineItem = new StgPoLineItem();
         stgPoLineItem.generateDefaultValues(agentInfo);
         stgPoLineItem.setPoNumber(poLineObject.get("Ebeln").asText());
@@ -745,7 +745,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoLineItem.setPurchaseHeaderText(poLineObject.get("Hdrtxt").asText());
         stgPoLineItem.setPurchaseText(poLineObject.get("Itmtxt").asText());
         stgPoLineItem.setTransType(getTransType(poLineObject.get("Loekz").asText()));
-        stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPoLineItem.setHostLastImportDate(hostLastImportDate);
         stgPoLineItem.setHostLastModifiedDate(parseDateFromJSON(poLineObject.get("Aedat").asText()));
         stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText()));
         return stgPoLineItem;
@@ -799,12 +799,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     Date maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, agentInfo, logId, logs);
+                    Date hostLastImportDate = dateUtils.getCurrentDBDate();
                     for(JsonNode hostPoLineObject : hostPoLineItems) {
-                        StgPoLineItem stgPoLineItem = populatePoLineItemFormJSON(hostPoLineObject, agentInfo);
+                        StgPoLineItem stgPoLineItem = populatePoLineItemFormJSON(hostPoLineObject, agentInfo, hostLastImportDate);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "POLine record: " + stgPoLineItem.getPoNumber(), logs);
                         response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
-                        Date hostRecordDate = stgPoLineItem.getHostLastImportDate();
+                        Date hostRecordDate = stgPoLineItem.getHostLastModifiedDate();
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
                         }
