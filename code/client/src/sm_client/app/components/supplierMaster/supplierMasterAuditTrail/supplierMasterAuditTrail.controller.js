@@ -23,6 +23,7 @@ const TAB_NAME = {
     "ASSOCIATED_SUBTIERS":  "associatedSubtiers",
     "STATUS_UPDATE":        "statusUpdate",
 };
+const DATE_TIME_FORMAT_FOR_GRID = "MM/dd/yyyy hh:mm:ss a";
 
 class SupplierMasterAuditTrailController {
     constructor($scope, $compile, $timeout, dataService, messageDialogBoxService) {
@@ -292,41 +293,61 @@ class SupplierMasterAuditTrailController {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.lowerListGridData = data.historyRecordList;
-                this.currentSelectedLowerRow = lowerList[0];
+                this.currentSelectedLowerRow = this.lowerListGridData[0];
                 this.loadMemoAndAttachmentForLowerRecord();
             }
         });
     }
 
     getColumns(tabName) {
+        let columns = [];
         switch (tabName) {
             case TAB_NAME.GENERAL:
-                return this.getGeneralTabColumns();
+                columns = this.getGeneralTabColumns();
+                break;
             case TAB_NAME.ADDRESS:
-                return this.getAddressTabColumns();
+                columns = this.getAddressTabColumns();
+                break;
             case TAB_NAME.SURVEY_RESULTS:
-                return this.getSurveyTabColumns();
+                columns = this.getSurveyTabColumns();
+                break;
             case TAB_NAME.REPORT_SETUP:
-                return this.getReportSetupTabColumns();
+                columns = this.getReportSetupTabColumns();
+                break;
             case TAB_NAME.PROCESS_CAPABILITIES:
-                return this.getProcessCapabilitiesColumns();
+                columns = this.getProcessCapabilitiesColumns();
+                break;
             case TAB_NAME.CURRENT_RATING:
-                return this.getCurrentRatingColumns();
+                columns = this.getCurrentRatingColumns();
+                break;
             case TAB_NAME.PART_CERTIFICATION:
-                return this.getPnCertificationColumns();
+                columns = this.getPnCertificationColumns();
+                break;
             case TAB_NAME.PART_STATUS:
-                return this.getPartStatusColumns();
+                columns = this.getPartStatusColumns();
+                break;
             case TAB_NAME.COMMODITY:
-                return this.getCommodityColumns();
+                columns = this.getCommodityColumns();
+                break;
             case TAB_NAME.ASSOCIATED_DOCUMENTS:
-                return this.getAssociatedDocColumns();
+                columns = this.getAssociatedDocColumns();
+                break;
             case TAB_NAME.ASSOCIATED_SUBTIERS:
-                return this.getAssociatedSubtiersColumns();
+                columns = this.getAssociatedSubtiersColumns();
+                break;
             case TAB_NAME.STATUS_UPDATE:
-                return this.getStatusUpdateColumns();
+                columns = this.getStatusUpdateColumns();
+                break;
             default:
-                return [];
+                columns = [];
+                break;
         }
+        columns.push({
+            "alignment": 'center',
+            "dataField": 'supplierRevision',
+            "caption":   this.vari[0].REVISION_LAST_UPDATED
+        });
+        return columns;
     }
 
     loadTab(tab, force) {
@@ -451,13 +472,15 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'vlastRec',
-            "dataType":  'date',
+            "dataType":       'datetime',
+            "format":         DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.LAST_RECEIPT
         },
         {
             "alignment": 'center',
             "dataField": 'dateLastLogin',
-            "dataType":  'date',
+            "dataType":       'datetime',
+            "format":         DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.SM_DATE_SUPPLIER_LAST_LOGGED_IN
         },
         ];
@@ -520,7 +543,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "caption":   lang.SEND_RATING_ALERT_NOTIFICATION,
             "dataField": "alertRatingPercnt",
-        }
+        },
         ];
     }
 
@@ -690,7 +713,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "caption":   lang.PERCENT_QUANTITY_PASSED,
             "dataField": "pcntPassed",
-        }
+        },
         ];
     }
 
@@ -899,6 +922,8 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'addDate',
+            "dataType":       'datetime',
+            "format":         DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.DATE_REVISED
         },
         {
@@ -910,7 +935,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'hostOrganization',
             "caption":   lang.HOST_ORGANIZATION
-        }
+        },
         ];
     }
 
@@ -968,7 +993,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang.BUSINESS_UNIT
-        }
+        },
         ];
     }
 
@@ -1039,7 +1064,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'usesSubTierSuppliers',
             "caption":   lang.USES_SUB_TIER_SUPPLIERS,
-        }
+        },
         ];
     }
 
@@ -1075,7 +1100,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang.BUSINESS_UNIT
-        }
+        },
         ];
     }
 
@@ -1146,7 +1171,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'docReviewDate',
             "caption":   lang.DATE_PERIODIC_REVIEW_DUE
-        }
+        },
         ];
     }
 
@@ -1211,7 +1236,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'supplierType',
             "caption":   lang.SUPPLIER_TYPE
-        }
+        },
         ];
     }
 
@@ -1262,7 +1287,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang.BUSINESS_UNIT
-        }
+        },
         ];
     }
 
