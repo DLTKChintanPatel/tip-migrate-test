@@ -1,4 +1,4 @@
-// LINT_TAG 1B57BF641F21A757E36D193F2BC70048377A8F04B0F50AD882DB8CAD1F32089F
+// LINT_TAG CDCEF47134674D1ECADD60B5AB9D6CACD828F456BBBE56B5B21277CBD1980A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16629,6 +16629,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onKeyDown = (e) => {
+            if (e.jQueryEvent) {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch (e.jQueryEvent.key) {
                 case "Enter":
@@ -16651,6 +16652,7 @@ class ShopFloorExecutionController extends ComponentController {
                         getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
                     }
                     break;
+            }
             }
         };
 
