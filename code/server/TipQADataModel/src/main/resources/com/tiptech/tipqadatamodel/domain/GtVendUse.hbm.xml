@@ -183,7 +183,7 @@
       <column name="VEND_USE_OUT_MTSN" precision="10" scale="0"/>
     </property>
     <property name="relaseNum" type="java.lang.Long">
-      <column name="RELEASE_NUMBER" precision="10" scale="0">
+      <column name="RELEASE_NUM" precision="10" scale="0">
         <comment>PO Release Number: The number of the purchase order release.</comment>
       </column>
     </property>
