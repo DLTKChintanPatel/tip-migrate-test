@@ -10126,6 +10126,14 @@ class DataService {
         return this.doPut('ac/getMenuItemAccessReport', params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getSupplierProcessCapabilitiesForHist(params) {
+        return this.doPut('sm/supplierProcessCapability/history', params);
+    }
+
+    getSupplierAuditList(params) {
+        return this.doPut('sm/supplierHistory', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
