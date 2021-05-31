@@ -2714,6 +2714,11 @@ $screen-md-min: 992px !default;
   color: red;
 }
 
+.required-button {
+  border-color: red !important;
+  border-width: 2px !important;
+}
+
 .required-field {
   border-color: red !important;
   border-width: 1px !important;

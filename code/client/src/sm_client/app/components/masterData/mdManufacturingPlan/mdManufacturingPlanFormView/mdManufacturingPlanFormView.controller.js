@@ -1,11 +1,13 @@
-// LINT_TAG C99F50C354DAC7A388B3818089F5F26C2E38664BB494FDC55B436A0042A7FC2A
+// LINT_TAG A3F995F19D20442FD18E8AA28D3997758585E9D978DC338D77C3284D3F03DB44
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
-    gridDoubleClick
+    gridDoubleClick,
+    initGridStateStoring,
+    getToolBarConfig
 } from '../../../grid/grid.controller';
 import {
     openPartNumberFindForm
@@ -32,6 +34,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
         this.manufacturingPlanListGridData = [];
         this.gridListContainer = 'gridListContainer';
+
+        this.summaryChangeGridContainer = this.enums.MD_SUMMARY_CHANGE_GRID_CONTAINER;
+        this.summaryChangeGridGenericName = this.enums.MD_SUMMARY_CHANGE_GRID_GENERIC_NAME;
+
         this.gridListConfig = this.getListGridConfigs(this);
 
         this.mdManufacturingPlanAuditTrailListGridContainer = this.enums.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_CONTAINER;
@@ -258,6 +264,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             });
         };
 
+        gridConfig.stateStoring = initGridStateStoring(self, self.summaryChangeGridContainer, self.summaryChangeGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.summaryChangeGridContainer, self.summaryChangeGridGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -521,6 +531,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "mode": 'virtual'
         };
         gridConfig.height = 500;
+        gridConfig.stateStoring = initGridStateStoring(self, self.mdManufacturingPlanAuditTrailListGridContainer, self.mdManufacturingPlanAuditTrailListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.mdManufacturingPlanAuditTrailListGridContainer, self.mdManufacturingPlanAuditTrailListGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 }

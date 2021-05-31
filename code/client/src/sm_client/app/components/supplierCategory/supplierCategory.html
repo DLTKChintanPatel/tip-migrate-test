@@ -148,7 +148,7 @@
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}" >{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
-                            <input type="text" validate-number class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A, 'Consider_a_supplier_dormant', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:4')">
+                            <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A, 'Consider_a_supplier_dormant', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:4')">
                         </div>
                     </div>
                     <div>
@@ -210,11 +210,11 @@
                             <hr class="sqm-hr">
                             <div class="">
                                 <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}" >{{vm.vari[0].DOLLAR_AMOUNT}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DOLLAR_AMOUNT, 'Credit_Dollar', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:11')">
+                                <input type="text" validate-number max="99999999.99" min="-99999999.99" class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DOLLAR_AMOUNT, 'Credit_Dollar', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:11')">
                             </div>
                             <div >
                                 <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}" >{{vm.vari[0].PERCENTAGE}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PERCENTAGE, 'Credit_Percentage', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:12')">
+                                <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PERCENTAGE, 'Credit_Percentage', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:12')">
                             </div>
                         </div>
                     </div>
@@ -283,7 +283,7 @@
                         </label><br/>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
-                            <input type="text" validate-number class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipLotRequiredRating" ng-change="vm.updateField()"
+                            <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipLotRequiredRating" ng-change="vm.updateField()"
                             ng-focus="vm.helpModalListener(vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING, 'RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:25')"/>
                         </div>
                     </div>
@@ -301,15 +301,15 @@
                             <hr class="sqm-hr">
                             <div>   
                                 <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px" >{{vm.vari[0].SKIP_LOTS}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SKIP_LOTS, 'Skip_Lots', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:28')">
+                                <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SKIP_LOTS, 'Skip_Lots', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:28')">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px" >{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:29')">
+                                <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:29')">
                             </div>
                             <div >
                                 <label ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px" >{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:30')">
+                                <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:30')">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
@@ -340,15 +340,15 @@
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED, 'Points_Subtracted_for_CAs_Gen', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:33')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control" ng-model="vm.caPoints" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED, 'Points_Subtracted_for_CAs_Gen', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:33')">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Response', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:34')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99"  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Response', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:34')">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:440px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Action', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:35')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Action', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:35')">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
@@ -432,11 +432,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:50px" >{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Quality_Weighting_Pieces', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:49')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.riWeightPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Quality_Weighting_Pieces', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:49')">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:50px" >{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Quality_Weighting_Lots', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:50')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.riWeightLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Quality_Weighting_Lots', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:50')">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
@@ -458,11 +458,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:205px" >{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Delivery_Weighting_Pieces', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:53')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.riDelivPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Delivery_Weighting_Pieces', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:53')">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:205px" >{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Delivery_Weighting_Lots', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:54')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.riDelivLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Delivery_Weighting_Lots', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:54')">
                                     </div>
                                 </div>
                             </div>    
@@ -476,13 +476,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" class="wrap-lablel" style="width:145px" >{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.earlyShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:555')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.earlyShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:555')">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" class="wrap-lablel" style="width:105px" >{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.lateShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:56')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.lateShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:56')">
                                     </div>
                             </div> 
                         </div>
@@ -539,12 +539,12 @@
                     <hr class="sqm-hr">
                     <div class="form-inline" style="margin:10px 0">
                         <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.ncWeightPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
+                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.ncWeightPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
                         ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'PIECES', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:59')">
                     </div>
                     <div class="form-inline" style="margin:10px 0;">
                         <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.ncWeightLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
+                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.ncWeightLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
                         ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'LOTS', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:60')">
                     </div>
                 </div>
@@ -568,12 +568,12 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size"  ng-model="vm.receivingDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control custom-input-size"  ng-model="vm.receivingDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
                         ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:61')" >
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"
                         ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:62')" >
                     </div>
                     <div class="equal-margin">
@@ -587,19 +587,19 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" >{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:64')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:64')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" >{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qriQual" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:65')">
+                        <input type="text" validate-number max="999999" min="-999999" class="form-control custom-input-size" ng-model="vm.qriQual" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:65')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:66')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control custom-input-size" ng-model="vm.finalNcRatingWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:66')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qca" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:67')">
+                        <input type="text" validate-number max="999999" min="-999999" class="form-control custom-input-size" ng-model="vm.qca" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:67')">
                     </div>
                     <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:230px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
@@ -615,27 +615,27 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}" >{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriDel" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:70')">
+                        <input type="text" validate-number max="999999" min="-999999" class="form-control custom-input-size" ng-model="vm.rriDel" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:70')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}" >{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:71')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:71')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:225px"  ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" >{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:72')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:72')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" >{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriQual" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:73')">
+                        <input type="text" validate-number max="999999" min="-999999" class="form-control custom-input-size" ng-model="vm.rriQual" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:73')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:74')">
+                        <input type="text" validate-number max="9999.99" min="-9999.99" class="form-control custom-input-size" ng-model="vm.finalNcRatingWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:74')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rca" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:75')">
+                        <input type="text" validate-number max="999999" min="-999999" class="form-control custom-input-size" ng-model="vm.rca" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:75')">
                     </div>
                     <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
@@ -719,7 +719,7 @@
                         <div class="row">
                             <div class="col-xs-12">
                                 <input type="text" class="form-control" ng-model="vm.ratingAlertUser" maxlength="8" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_RECIPIENT_LOGINID, 'Login_ID', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:86')"/>
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"  ng-click="vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isSrSetupReadOnly" ng-click="!vm.domain.isSrSetupReadOnly && vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
@@ -738,11 +738,11 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:155px;" ng-attr-title="{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}" >{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_DELIVERY_TARGET, 'Del_Perf_Target', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:89')">
+                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_DELIVERY_TARGET, 'Del_Perf_Target', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:89')">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}" >{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_PERFORMANCE_TARGET, 'Qual_Perf_Target', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:90')">
+                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_PERFORMANCE_TARGET, 'Qual_Perf_Target', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:90')">
                     </div>
                 </div>
             </div>
@@ -833,13 +833,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" >{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:100')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:100')">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" >{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:101')">
+                                        <input type="text" validate-number max="9999999999" min="-9999999999" class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:101')">
                                     </div>
                             </div> 
                         </div>

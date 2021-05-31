@@ -29,7 +29,7 @@
         <div class="col-sm-12">
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="partnumber" placeholder="" ng-model="vm.partNumber" ng-disabled="vm.isBidCalcViewOnly" ng-blur="vm.findPart()" capitalize="true" name="partnumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:0')">
-                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" ng-hide="vm.isBidCalcViewOnly"
                     ng-click="vm.loadPartNumber()"><i class="fa fa-ellipsis-v" /></span>
             </div>
             <div class="col-sm-4">
