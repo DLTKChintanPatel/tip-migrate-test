@@ -1,10 +1,14 @@
-// LINT_TAG 2417481A06924B119F82B47DB077842846B9B0F69E13FA9624FCA815B956B3AE
+// LINT_TAG 869DCE11DA59BA826966F34DE4CC5F3C97D6B09DFC0F228CC63A4ED715FE3A14
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class IntervalTypeDomain {
     constructor () {
+        this.clear();
+    }
+
+    clear () {
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
@@ -14,32 +18,37 @@ class IntervalTypeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSelectedRecord = {};
+        this.originalGridDataResults = [];
+        this.gridSettings = null;
     }
 
-    createRecord(){
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
     }
 
-    clear () {
-        AP.set( this, {} );
-    }
-
     dumpToLog () {
         $log.info( 'IntervalTypeDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new IntervalTypeDomain();
