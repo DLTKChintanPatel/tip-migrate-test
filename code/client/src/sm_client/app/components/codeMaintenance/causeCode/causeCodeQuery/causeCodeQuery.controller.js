@@ -14,6 +14,7 @@ class CauseCodeQueryController extends CauseCodeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.causeCodeService = causecodeservice;
         this.domain = causecodedomain;
+        this.domain.queryData.preventClosureIfUsed = "";
 
         let self = this;
 
@@ -25,6 +26,7 @@ class CauseCodeQueryController extends CauseCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.queryData.preventClosureIfUsed = "";
     }
 
     queryData() {
