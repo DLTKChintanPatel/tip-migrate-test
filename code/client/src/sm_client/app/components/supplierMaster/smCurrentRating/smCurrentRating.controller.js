@@ -1,4 +1,4 @@
-// LINT_TAG A908BA0926FABF0F841ACD498787BC1E0CD2CD6C2B5DAAFFB2BA8556D01234CE
+// LINT_TAG BAAAF6E001DA1337C1F28E2C60FB6F195FA525B3DACF9B945B6FBEF8872889E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -494,6 +494,8 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "id":                "VNumberGoal",
                 "elementType":       "number",
                 "displayLabelID":    "NUMERIC",
+                "integerLen":        10,
+                "floatLen":          2,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -507,6 +509,8 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "id":                "VPercentGoal",
                 "elementType":       "number",
                 "displayLabelID":    "PCT_IMPROVEMENT",
+                "integerLen":        10,
+                "floatLen":          2,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,

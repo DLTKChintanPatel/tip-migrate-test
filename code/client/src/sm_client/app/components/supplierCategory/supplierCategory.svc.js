@@ -1,4 +1,4 @@
-// LINT_TAG 2D14D6A74C60900B71F8B037BC93CB9C6297FB7DC0337F9F2618D60FDFAA48FB
+// LINT_TAG 16FFC1DC23D77E145269A57B5851B088E9BEF9A1E2712B922CAA5D0468777717
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,7 +33,11 @@ class SupplierCategoryService {
                 "validationRules": [ {
                     "type": 'required'
                 } ],
-                "caption": lang.NC_SCALE_FACTOR //'Scale Factor'
+                "caption":       lang.NC_SCALE_FACTOR, //'Scale Factor'
+                "editorOptions": {
+                    "min": -9999.99,
+                    "max": 9999.99
+                }
             }
         ];
         return columns;
@@ -103,6 +107,10 @@ class SupplierCategoryService {
                     "validationCallback": checkForDups
                 }
                 ],
+                "editorOptions": {
+                    "min": -9999999999,
+                    "max": 9999999999
+                }
             },
             {
                 "alignment":       'center',
@@ -113,6 +121,10 @@ class SupplierCategoryService {
                 "validationRules": [ {
                     "type": 'required'
                 } ],
+                "editorOptions": {
+                    "min": -9999.99,
+                    "max": 9999.99
+                }
             }
         ];
         return columns;
@@ -133,6 +145,10 @@ class SupplierCategoryService {
                     "type":               'custom',
                     "validationCallback": checkForDups
                 } ],
+                "editorOptions": {
+                    "min": -9999999999,
+                    "max": 9999999999
+                }
             },
             {
                 "alignment":       'center',
@@ -143,6 +159,10 @@ class SupplierCategoryService {
                 "validationRules": [ {
                     "type": 'required'
                 } ],
+                "editorOptions": {
+                    "min": -9999.99,
+                    "max": 9999.99
+                }
             }
         ];
         return columns;
@@ -888,6 +908,10 @@ class SupplierCategoryService {
                 "validationRules": [ {
                     "type": 'required'
                 } ],
+                "editorOptions": {
+                    "min": -9999999999,
+                    "max": 9999999999
+                }
             }
         ];
         return columns;
