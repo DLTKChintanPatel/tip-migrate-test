@@ -1,4 +1,4 @@
-// LINT_TAG FDB4994AFF2A6A06F5D70CABDD4992606E45067A0DA45CDFC62D088B5558A51F
+// LINT_TAG 704BB0EE171206444D8D7610992C999D9CF25FC30E51DEC3F28FE7D34D9C3684
 'use strict';
 
 class Enums {
@@ -1599,6 +1599,12 @@ class Enums {
         // Generic Approvals
         this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
         this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
+
+        //Ip inspection maintenance
+        this.IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer';
+        this.IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName';
+        this.IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer';
+        this.IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName';
     }
 }
 
