@@ -208,6 +208,13 @@
 
     <database-object>
         <create>
+        CREATE UNIQUE INDEX "RSK_TASK_PLAN_PK" ON "RSK_TASK_PLAN" ("RSK_TASK_PLAN_PK") 
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
             CREATE UNIQUE INDEX "RSK_TASK_PLAN001" ON "RSK_TASK_PLAN" ("TPSN","BUSINESS_UNIT")
         </create>
         <drop></drop>

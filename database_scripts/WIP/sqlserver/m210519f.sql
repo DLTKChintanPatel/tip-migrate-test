@@ -37,7 +37,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    set @menu_id = 1098;
+    set @menu_id = 1114;
     set @menu_seq = 103;
 
     set @process_menu_id = @menu_id;
@@ -48,7 +48,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
          VALUES
-        (@@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'PROCESS');
+        (@menu_id, 'RSK', @menu_seq, 0, 'M', '', 'PROCESS');
     End;
 
     set @menu_id = @menu_id + 1;
@@ -60,7 +60,7 @@ Begin
         INSERT INTO AC_MENU_WEB
         (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM,MENU_ITEM_DESC)
          VALUES
-        (@@menu_id, 'RSK', @menu_seq, @process_menu_id, 'F', 'frmRskProcess', 'RISK_MANAGEMENT');
+        (@menu_id, 'RSK', @menu_seq, @process_menu_id, 'F', 'frmRskProcess', 'RISK_MANAGEMENT');
     End;
 
 	set @menu_id = @menu_id + 1;
