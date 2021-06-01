@@ -1,4 +1,4 @@
-// LINT_TAG C1B3C00F4834A596BF92746D63E6F6B3BCB74110465232CAF94879C0C6BD6D30
+// LINT_TAG B2951EF0296E7332C7551652D14B27E88CB2E3A55AE1A8CB57F0D3CF740B3EC9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1445,7 +1445,7 @@ public class InspectionDAO extends BaseDAO {
         return openInspectionCount;
     }
 
-    public IpRecord getIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder ) {
+    public List<IpRecord> getIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecord.class
         );
@@ -1457,11 +1457,7 @@ public class InspectionDAO extends BaseDAO {
 
         List<IpRecord> ipRecordList = cr.list();
 
-        if(!ipRecordList.isEmpty()) {
-            return ipRecordList.get(0);
-        } else {
-            return null;
-        }
+        return ipRecordList;
     }
 
     public IpRecord getOneIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {

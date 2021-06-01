@@ -1,4 +1,4 @@
-// LINT_TAG 1C2A559D69D1197A76395F78518CDEB929D9F089911818FC26A69BA43EB9CDE7
+// LINT_TAG 3600469CEE22ABE72DD5667849C6C33AA909FCE557869650E87E3E6B9EA67C0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -337,6 +337,26 @@ public class LoginController {
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
+
+            System.out.println("userParams: " + userParams);
+            Map<String, String> userParamsResp = new HashMap<>();
+            if(!isNullorEmpty(userParams)) {
+                String[] userParamTokens = userParams.split("\\?");
+                for (String token : userParamTokens) {
+                    if(token.contains("=")) {
+                        String[] keyValue = token.split("=");
+                        if (keyValue.length > 1) {
+                            userParamsResp.put(keyValue[0], keyValue[1]);
+                        }
+                    }
+                }
+                response.setUserParameters(userParamsResp);
+            }
+
+            if(!isNullorEmpty(userParamsResp.get("businessUnit"))) {
+                requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
+            }
+
             //If module id doesn't work in request then default it to SQM for now
             if(applicationId != null && "SFE".equals(applicationId)) {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
@@ -349,18 +369,7 @@ public class LoginController {
             }
 
             System.out.println("userParams: " + userParams);
-
             if(!isNullorEmpty(userParams)) {
-                Map<String, String> userParamsResp = new HashMap<>();
-                String[] userParamTokens = userParams.split("\\?");
-                for (String token : userParamTokens) {
-                    if(token.contains("=")) {
-                        String[] keyValue = token.split("=");
-                        if (keyValue.length > 1) {
-                            userParamsResp.put(keyValue[0], keyValue[1]);
-                        }
-                    }
-                }
                 response.setUserParameters(userParamsResp);
             }
 

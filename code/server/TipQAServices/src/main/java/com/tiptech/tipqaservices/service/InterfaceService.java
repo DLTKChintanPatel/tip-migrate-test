@@ -1,4 +1,4 @@
-// LINT_TAG A5CE38943805BB61D9CE6D9B462A3C999851C322A6E43C2EE787D57E128AE8ED
+// LINT_TAG E3D4FE47ED1E0EE246DD47D4F4F31A9B273E18DA3FB6BC180CAC37A60C8139B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -62,7 +63,6 @@ import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
 import com.tiptech.tipqadatamodel.domain.StgNcHeader;
 import com.tiptech.tipqadatamodel.domain.StgNcSerial;
@@ -80,7 +80,6 @@ import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnConfig;
-import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -112,10 +111,11 @@ import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
@@ -131,25 +131,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
-
-import java.io.IOException;
-import java.net.UnknownHostException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
 import com.tiptech.tipqaservices.util.AgentUtil;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -164,6 +146,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.naming.NamingException;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.UnknownHostException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -722,10 +718,8 @@ public class InterfaceService {
                 }
                 break;
             case "Inventory":
-                columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransactions.class,"snTransactions");
-                columnsSet2 = getAgentMaintenanceGridColumns(StgLotTransactions.class, "lotTransactions");
+                columnsSet1 = getAgentMaintenanceGridColumns(STGInventoryTransaction.class,"inventory");
                 classes.add(columnsSet1);
-                classes.add(columnsSet2);
                 break;
             case "Personnel":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgPersonnel.class, "personnel");
@@ -1557,6 +1551,14 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "inventory":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("stgInvTransactionId");
+                        add("hostMrpType");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1831,23 +1833,13 @@ public class InterfaceService {
                     }
                     break;
                 case "Inventory":
-                    if (!StringHelper.isNullorEmpty(request.getParentTable()) && "snTransactions".equals(request.getParentTable())) {
-                        List<StgSnTransactions> stgSnTransactionsData;
-                        AgentMaintenanceGridDataQueryDTO<StgSnTransactions> snTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSnTransactions.class, request, true);
-                        stgSnTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(snTransactionGridDataQueryDTO);
-                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snTransactionGridDataQueryDTO));
-                        }
-                        gridResults.setStgSnTransactionsData(stgSnTransactionsData);
-                    } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "lotTransactions".equals(request.getParentTable())) {
-                        List<StgLotTransactions> stgLotTransactionsData;
-                        AgentMaintenanceGridDataQueryDTO<StgLotTransactions> lotTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgLotTransactions.class, request, true);
-                        stgLotTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(lotTransactionGridDataQueryDTO);
-                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(lotTransactionGridDataQueryDTO));
-                        }
-                        gridResults.setStgLotTransactionsData(stgLotTransactionsData);
+                    List<STGInventoryTransaction> stgInvTransactionData;
+                    AgentMaintenanceGridDataQueryDTO<STGInventoryTransaction> invTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(STGInventoryTransaction.class, request, true);
+                    stgInvTransactionData = interfaceDAO.getStgGridDataByBuAndHostMrpType(invTransactionGridDataQueryDTO);
+                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(invTransactionGridDataQueryDTO));
                     }
+                    gridResults.setStgInvTransactionData(stgInvTransactionData);
                     break;
                 case "Personnel":
                     List<StgPersonnel> stgPersonnelData;
@@ -2929,6 +2921,9 @@ public class InterfaceService {
             case ORACLE:
                 missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" ,
                         "SUBTIER_TYPE"};
+                break;
+            case SAP:
+                missingColumns = new String[]{"PARENT_V_NUMBER" , "SUBTIER_TYPE"};
                 break;
             default:
                 break;

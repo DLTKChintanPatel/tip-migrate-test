@@ -1,4 +1,4 @@
-// LINT_TAG F1944C658F7C6E7C4B3186D73B4B2EB7FF57E0D1036F8BCAECAE6D46F5A2B78F
+// LINT_TAG 11AC97B3E293598C160FA70ABE14CA0E5A17C6C91F30E7325B35EF91D1DB32B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,16 +91,16 @@ public class RskTypeService {
     private RskTypeDAO rskTypeDAO;
     
     @Autowired
-    private UtilDAO utilDAO;
+    private UtilDAO utilDAO; //NOPMD
 
     @Autowired
-    private UserInfo userInfo;
+    private UserInfo userInfo; //NOPMD
 
     @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
-    private MemoService memoService;
+    private MemoService memoService; //NOPMD
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -108,7 +108,7 @@ public class RskTypeService {
     public RskTypeListResponseDTO getRskTypeList(RskTypeRequestDTO request) {
         RskTypeListResponseDTO response = new RskTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()); //NOPMD
         List<RskType> rskTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {
             rskTypeList = rskTypeDAO.getRskTypeList(request.getType(), businessUnitList);

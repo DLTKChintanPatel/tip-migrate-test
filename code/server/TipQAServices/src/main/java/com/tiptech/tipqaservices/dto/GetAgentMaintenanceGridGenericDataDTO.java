@@ -1,4 +1,4 @@
-// LINT_TAG 644B44F92C4F7DD9B544FDF71A42D90ED71ED5B57BB6DD75AB1F8C5CEAC64C23
+// LINT_TAG E8970BF1BFAD5C21D5AC282B57CE71376D3BDE7985957C52A3DA8EE5B83A7A47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
@@ -111,6 +112,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     private List<StgClauseCode> stgClauseCodeData;
     private List<StgAltItem> stgAltItemData;
+    private List<STGInventoryTransaction> stgInvTransactionData;
 
 
     public List<StgNcHeader> getStgNcHeaderData() {
@@ -530,5 +532,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgAltItemData(List<StgAltItem> stgAltItemData) {
         this.stgAltItemData = stgAltItemData;
+    }
+
+    public List<STGInventoryTransaction> getStgInvTransactionData() {
+        return stgInvTransactionData;
+    }
+
+    public void setStgInvTransactionData(List<STGInventoryTransaction> stgInvTransactionData) {
+        this.stgInvTransactionData = stgInvTransactionData;
     }
 }

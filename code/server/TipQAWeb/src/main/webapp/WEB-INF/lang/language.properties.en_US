@@ -10620,3 +10620,7 @@ DOWNLOADING_FILE_FOR_EDITING=Downloading File for Editing
 THE_FILE_IS_BEING_DOWNLOADED_FOR_EDITING=The File (%1%) is being downloaded for editing; it will be re-uploaded when the users saves.
 FILE_ALREADY_DOWNLOADED=File Already Downloaded
 THE_FILE_HAS_ALREADY_BEEN_DOWNLOADED=The File (%1%) has already been downloaded.
+BLANK_PURCHASING_ORGANIZATION = Purchasing Organization cannot be blank
+BLANK_COMPANY_CODE = Company Code cannot be blank
+DUPLICATE_SAP_VENDOR_OPTION = Duplicate Purchasing Organization and Company Code
+ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLNR)

@@ -1,4 +1,4 @@
-// LINT_TAG C81F3BB8B1D84C011BED46D4160822A1373D35E5DB5D1528762600CBD9266C27
+// LINT_TAG EFC97DB66F7F35C5D3FF293A8D5143C45FEF1772F1AF1BC18123A3232B314EC8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -976,15 +976,35 @@ public class InspectionService {
         if(req.isAutoCreateIp()) {
             //Only applicable for auto creation of IP from external system
             //Need to open existing IP if there is one already
-            IpRecord ipRecord = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
-            if (ipRecord != null) {
-                IPInspectRecord ipRecResp = new IPInspectRecord();
-                BeanUtils.copyProperties(ipRecResp, ipRecord);
-                response.setIpRec(ipRecResp);
-                response.setAutoCreateIp(req.isAutoCreateIp());
-                response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
-                return response;
+            if(req.getSerialList() != null && !req.getSerialList().isEmpty()) { //NOPMD
+                List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
+                if (ipRecordList != null) {
+                    Map<Long, IpRecord> ipByIpsn = new HashMap<>();
+                    List<Long> ipRecordsSn = new ArrayList<>();
+                    for (IpRecord ip : ipRecordList) {
+                        ipRecordsSn.add(ip.getIpsn());
+                        ipByIpsn.put(ip.getIpsn(), ip);
+                    }
+                    List<String> buList = new ArrayList<>();
+                    buList.add(req.getIpRec().getBusinessUnit());
+                    List<IpTransact> ipTransacts = inspectionDAO.getIpTransactionData(buList, ipRecordsSn);
+                    if(!ipTransacts.isEmpty()) {
+                        for (IpTransact ipTransact : ipTransacts) {
+                            for (SerialDTO serial : req.getSerialList()) {
+                                if(ipTransact.getSerialNum().equals(serial.getSerialNum()) && ipByIpsn.get(ipTransact.getIpsn()) != null) {
+                                    IPInspectRecord ipRecResp = new IPInspectRecord();
+                                    BeanUtils.copyProperties(ipRecResp, ipByIpsn.get(ipTransact.getIpsn()));
+                                    response.setIpRec(ipRecResp);
+                                    response.setAutoCreateIp(req.isAutoCreateIp());
+                                    response.setMessage("EXISTING_IP_AVAILABLE_TO_OPEN");
+                                    return response;
+                                }
+                            }
+                        }
+                    }
+                }
             }
+
         }
 
         if(!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNull(req.getSerialList()) && req.getSerialList().size() > 0){
