@@ -1,4 +1,4 @@
-// LINT_TAG 6D170DD9FE116B733DE3C8FA0648989337DDD3410B0704538FB3DC71D9D71E1F
+// LINT_TAG 5E46BB78DAF0878FBA415DB8CB22C5D70E45DBE63A77AD334F29B6FD37E07095
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -678,6 +678,36 @@ public class GageAndToolService {
                     sql.append("(");
                     if("GT_VEND_USE".equals(tableName)) {
                         sql.append(queryService.processSpecific("GT_VEND_USE.V_NUMBER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
+                    } else {
+                        sql.append(queryService.queryNOP(curr.getRelation()));
+                    }
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_GTAT_PO_NUMBER":
+                    sql.append("(");
+                    if("GT_VEND_USE".equals(tableName)) {
+                        sql.append(queryService.processSpecific("GT_VEND_USE.PO_NUMBER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
+                    } else {
+                        sql.append(queryService.queryNOP(curr.getRelation()));
+                    }
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_GTAT_PO_LINE_NUMBER":
+                    sql.append("(");
+                    if("GT_VEND_USE".equals(tableName)) {
+                        sql.append(queryService.processSpecific("GT_VEND_USE.LINE_NUMBER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
+                    } else {
+                        sql.append(queryService.queryNOP(curr.getRelation()));
+                    }
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_GTAT_PO_RELEASE_NUM":
+                    sql.append("(");
+                    if("GT_VEND_USE".equals(tableName)) {
+                        sql.append(queryService.processSpecific("GT_VEND_USE.RELEASE_NUM", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
                     }
