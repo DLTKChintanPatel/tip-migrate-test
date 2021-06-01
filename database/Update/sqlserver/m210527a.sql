@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: selva
-       date: 05/19/2021
+   mods by: Enosis
+   date: 05/27/2021
    versions: 10.0.0.16
-      issue: TWJ-860
-       desc: Add RSK_TYPE_CA_TYPE_REL Table
+   issue: TWJ-1890
+   desc: Make INVENTORY_ITEM_ID nullable in STG_INV_TRANSACTIONS
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @ex int
-select @filename = 'm210519q'
+select @filename = 'm210527a'
+
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
-  PRINT 'skipped ' + @filename
+  PRINT 'skipped ' + @filename 
   RETURN
 End
 Else
@@ -25,23 +25,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	set @ex = dbo.tableExists('RSK_TYPE_CA_TYPE_REL');
-	if @ex < 1
+	
+	set @res = dbo.columnExists('STG_INV_TRANSACTIONS', 'INVENTORY_ITEM_ID');
+	if @res > 0
 	begin
-
-        CREATE TABLE RSK_TYPE_CA_TYPE_REL (
-			RSK_TYPE_CA_TYPE_REL_PK numeric(10,0) NOT NULL IDENTITY(1,1),
-			RSK_TYPE nvarchar(2) NOT NULL,
-			CA_TYPE nvarchar(2) NOT NULL,
-			BUSINESS_UNIT nvarchar(3) NOT NULL,
-			CONSTRAINT RSK_TYPE_CA_TYPE_REL_PK PRIMARY KEY (RSK_TYPE_CA_TYPE_REL_PK)
-		);
+		ALTER TABLE STG_INV_TRANSACTIONS ALTER COLUMN INVENTORY_ITEM_ID NVARCHAR(50) NULL;
 	end;
-
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
+    execute update_end_step @p_update_filename = @filename;
 end
 go

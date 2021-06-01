@@ -47,7 +47,7 @@
 						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textFieldExpression><![CDATA["  " + String.valueOf($F{partNumber}) + "  " + String.valueOf($F{partDesc})]]></textFieldExpression>
+					<textFieldExpression><![CDATA["  " + String.valueOf($F{partNumber}==null ? "" : $F{partNumber}) + "  " + String.valueOf($F{partDesc}==null ? "" : $F{partDesc})]]></textFieldExpression>
 					<anchorNameExpression><![CDATA[String.valueOf($F{partNumber})]]></anchorNameExpression>
 				</textField>
 				<staticText>

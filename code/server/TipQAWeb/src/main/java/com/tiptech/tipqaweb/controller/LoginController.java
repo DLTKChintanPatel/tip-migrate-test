@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
@@ -337,6 +338,26 @@ public class LoginController {
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
+
+            System.out.println("userParams: " + userParams);
+            Map<String, String> userParamsResp = new HashMap<>();
+            if(!isNullorEmpty(userParams)) {
+                String[] userParamTokens = userParams.split("\\?");
+                for (String token : userParamTokens) {
+                    if(token.contains("=")) {
+                        String[] keyValue = token.split("=");
+                        if (keyValue.length > 1) {
+                            userParamsResp.put(keyValue[0], keyValue[1]);
+                        }
+                    }
+                }
+                response.setUserParameters(userParamsResp);
+            }
+
+            if(!StringHelper.isNullorEmpty(userParamsResp.get("businessUnit"))) {
+                requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
+            }
+
             //If module id doesn't work in request then default it to SQM for now
             if(applicationId != null && "SFE".equals(applicationId)) {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
@@ -349,18 +370,7 @@ public class LoginController {
             }
 
             System.out.println("userParams: " + userParams);
-
             if(!isNullorEmpty(userParams)) {
-                Map<String, String> userParamsResp = new HashMap<>();
-                String[] userParamTokens = userParams.split("\\?");
-                for (String token : userParamTokens) {
-                    if(token.contains("=")) {
-                        String[] keyValue = token.split("=");
-                        if (keyValue.length > 1) {
-                            userParamsResp.put(keyValue[0], keyValue[1]);
-                        }
-                    }
-                }
                 response.setUserParameters(userParamsResp);
             }
 

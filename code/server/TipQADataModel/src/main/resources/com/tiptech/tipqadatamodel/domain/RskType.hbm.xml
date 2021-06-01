@@ -822,8 +822,8 @@
         <comment>Force Date Identified. When checked (T) True, the user is required to enter a date into the Date Identified field.</comment>
       </column>
     </property>
-    <property name="requireCanumber" type="string">
-      <column length="1" name="REQUIRE_CANUMBER" not-null="true"/>
+    <property name="requireRskNumber" type="string">
+      <column length="1" name="REQUIRE_RSKNUMBER" not-null="true"/>
     </property>
     <property name="useRskToProcess" type="string">
       <column length="1" name="USE_RSK_TO_PROCESS" not-null="true">

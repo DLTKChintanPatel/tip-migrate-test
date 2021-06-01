@@ -40,7 +40,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "RSK_TYPE_RPT_TYPE_REL1" ON "RSK_TYPE_RPT_TYPE_REL" ("RSK_TYPE", "RSK_RPT_TYPE", "BUSINESS_UNIT")
+      CREATE UNIQUE INDEX "RSK_TYPE_RPT_TYPE_REL001" ON "RSK_TYPE_RPT_TYPE_REL" ("RSK_TYPE", "RSK_RPT_TYPE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
