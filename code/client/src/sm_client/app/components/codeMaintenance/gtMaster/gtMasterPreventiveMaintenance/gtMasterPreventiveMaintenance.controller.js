@@ -1,4 +1,4 @@
-// LINT_TAG 3CB120F7B3DCBA6FEE194DCCA9DB8E77A33F7E27031FEDA48083088B33919B0C
+// LINT_TAG 15A354468C731A572689194E843373BD95DACF87B2AA674DBBFE0A1FB016628A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -799,20 +799,16 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             "businessUnit": this.currentSelectedRecord.businessUnit,
             "isNew":        this.currentSelectedRecord.isNew ? this.currentSelectedRecord.isNew : false
         };
-
-        // for (var i = 0; i < data.length; i++) {
+        if (!this.preventiveMaintenanceNewRecord && this.preventiveMaintenanceListGridData.length > 0) {
+            this.gridDataCopyBeforeInserting = angular.copy(this.preventiveMaintenanceListGridData);
+        }
         let data = this.currentSelectedRecord;
         let exists = false;
         if (data.pmType) {
             if (this.gridDataCopyBeforeInserting) {
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
-                    exists = false;
-
-                    if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType) && this.gridDataCopyBeforeInserting[j].pmType != 'Interval') {
-                        exists = true;
-                        break;
-                    }
-                }
+                this.gridDataCopyBeforeInserting.forEach(gridData => {
+                    exists |= this.isDuplicatePM(gridData, data);
+                });
             }
             if (!exists) {
                 params.pmType =  data.pmType;
@@ -874,6 +870,15 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 }
             });
         }
+    }
+
+    isDuplicatePM(gridData, data) {
+        return gridData.pmType
+            && gridData.pmType == data.pmType
+            && gridData.intervalType == data.intervalType
+            && gridData.commRefNum == data.commRefNum
+            && gridData.maintainedIntOrExt == data.maintainedIntOrExt
+            && gridData.gtPreventMaintenancePk != data.gtPreventMaintenancePk;
     }
 
     openSupplierFindForm () {
