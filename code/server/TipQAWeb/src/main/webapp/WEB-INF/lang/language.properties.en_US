@@ -10619,4 +10619,5 @@ BLANK_COMPANY_CODE = Company Code cannot be blank
 DUPLICATE_SAP_VENDOR_OPTION = Duplicate Purchasing Organization and Company Code
 ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLAN)
 SAP_ALLOWABLE_PlANTS = Allowable Plants:(WERKS)
-SAP_ALLOWABLE_MATERIAL_GROUPS = Allowable Material Groups:: (MATKL)
+SAP_ALLOWABLE_COMPANY_CODES = Allowable Company Codes: (BUKRS)
+SAP_ALLOWABLE_PURCHASING_ORGANIZATION = Allowable Purchasing Organization: (EKORG)

@@ -1,4 +1,4 @@
-// LINT_TAG 1FDBBE0DAA1E2AD998EF983E303AECA39726B108027B2D2CDF0551F8CF56C947
+// LINT_TAG 99A65AC4CE6CF65FDA3126C9A4884D58BF523C1CADD0F4D15A2E7DBD3DFFB566
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,9 +62,25 @@ public class SAPOptions {
     @JsonProperty("workCenterAllowablePlants")
     public String workCenterAllowablePlants;
 
-    @JsonProperty("commodityAllowableMaterialGroups")
-    public String commodityAllowableMaterialGroups;
-
     @JsonProperty("poLineAllowablePlants")
     public String poLineAllowablePlants;
+
+    @JsonProperty("vendorPurchasingOrganization")
+    public String vendorPurchasingOrganization;
+
+    @JsonProperty("vendorAllowableCompanyCodes")
+    public String vendorAllowableCompanyCodes;
+
+    @JsonProperty("customerAllowableCompanyCodes")
+    public String customerAllowableCompanyCodes;
+
+    @JsonProperty("projectAllowablePlants")
+    public String projectAllowablePlants;
+
+    @JsonProperty("bomAllowablePlants")
+    public String bomAllowablePlants;
+
+    @JsonProperty("receiverAllowablePlants")
+    public String receiverAllowablePlants;
+
 }
