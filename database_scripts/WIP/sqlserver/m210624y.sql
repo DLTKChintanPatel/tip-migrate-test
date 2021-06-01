@@ -5,7 +5,7 @@
        date: 09/23/2020
    versions: 10.0.0.15
       issue: TWJ-1016
-       desc: Migrate SR_P_CODES records to SR_P_CODES_HIST
+       desc: Migrate main table records to history table: SR_P_CODES_HIST
 */
 
 DECLARE @filename varchar(10)

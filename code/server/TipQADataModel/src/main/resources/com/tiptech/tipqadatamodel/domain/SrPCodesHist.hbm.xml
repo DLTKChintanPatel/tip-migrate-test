@@ -82,7 +82,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "SR_P_CODES_HIST002" ON "SR_P_CODES_HIST" ("SUPPLIER_NUMBER", "SITE_CODE", "BUSINESS_UNIT", "SUPPLIER_REVISION")
+      CREATE INDEX "SR_P_CODES_HIST001" ON "SR_P_CODES_HIST" ("SUPPLIER_NUMBER", "SITE_CODE", "BUSINESS_UNIT", "SUPPLIER_REVISION")
     </create>
     <drop></drop>
   </database-object>

@@ -5,7 +5,7 @@
        date: 09/23/2020
    versions: 10.0.0.15
       issue: TWJ-1016
-       desc: New History Table SR_P_CODES_HIST
+       desc: Create new history extension table SR_PART_NUM_STATUS_AUDIT_EXT
 */
 
 DECLARE @filename varchar(10)
@@ -26,28 +26,17 @@ Begin
   --			Put all SQL statements here
   -- ----------------------------------------------------------------------
 
-  set @ex = dbo.tableExists('SR_P_CODES_HIST');
+  set @ex = dbo.tableExists('SR_PART_NUM_STATUS_AUDIT_EXT');
   if @ex < 1
 	begin
-    CREATE TABLE dbo.SR_P_CODES_HIST
-    (
-      PROCESS_CODE nvarchar(20) NOT NULL,
-      SUPPLIER_NUMBER nvarchar(30) NOT NULL,
-      ADD_DATE datetime NULL,
-      STATUS nvarchar(6) NULL,
-      LOGIN_ID nvarchar(8) NULL,
-      R_STATUS nvarchar(1) NOT NULL,
-      BUSINESS_UNIT nvarchar(3) NOT NULL,
-      SITE_CODE nvarchar(15) NOT NULL,
-      PROCESS_MTSN numeric(10,0) NULL,
-      ATTACHMENT_GRP numeric(10,0) NOT NULL,
-      ORIG_BUSINESS_UNIT nvarchar(3) NOT NULL,
-      SR_P_CODES_PK numeric(10,0) NOT NULL,
-      SR_P_CODES_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
-      SUPPLIER_REVISION numeric(10,0) NOT NULL,
-      CONSTRAINT SR_P_CODES_HIST_PK PRIMARY KEY (SR_P_CODES_HIST_PK)
-    );
-    CREATE INDEX SR_P_CODES_HIST002 ON SR_P_CODES_HIST (SUPPLIER_NUMBER, SITE_CODE, BUSINESS_UNIT, SR_P_CODES_PK, SUPPLIER_REVISION);
+    CREATE TABLE dbo.SR_PART_NUM_STATUS_AUDIT_EXT (
+			SR_PART_NUMBER_STATUS_PK NUMERIC(10,0) NOT NULL,
+			SR_PART_NUM_STATUS_AUDIT_PK NUMERIC(10,0) NOT NULL,
+      SUPPLIER_REVISION NUMERIC(10,0) NOT NULL,
+      USES_SUB_TIER_SUPPLIERS NVARCHAR(1),
+			CONSTRAINT SR_PART_NUM_STAT_AUDIT_EXT_PK PRIMARY KEY (SR_PART_NUM_STATUS_AUDIT_PK)
+		);
+    CREATE INDEX SR_PART_NUM_STATUS_AUDIT_EXT01 ON SR_PART_NUM_STATUS_AUDIT_EXT (SR_PART_NUMBER_STATUS_PK, SUPPLIER_REVISION);
   end;
 
   -- ----------------------------------------------------------------------
