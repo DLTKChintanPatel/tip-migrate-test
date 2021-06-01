@@ -1,4 +1,4 @@
-// LINT_TAG DD349449A0D42FA9F69B926D74B9C6F51CC7DE77517C0DA67218670E6820162
+// LINT_TAG 399CF368A55DE7D7D9CD510DE38D581A5484676602FC67FA3FE6DAC0FAEC6C3E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -24,8 +24,8 @@ class CAHumanFactoryCategoryController extends ComponentController {
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
-            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
+        if (this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168) {
+            if (this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
             }

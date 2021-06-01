@@ -1,4 +1,4 @@
-// LINT_TAG C99D51DD694A4943E61FC97120D7C28A4E308F3984CA93EA19FBE3E8D2A34399
+// LINT_TAG 2CEF0FE063BC4EEEC77EAC191F394B223BC37EFF21EB0DCB8A24FAD9AE055BB
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -347,7 +347,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
                 (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null) &&
-                (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub));
+                (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub) && record.planNumber == this.domain.selectedStep.planNumber && record.planRevision == this.domain.selectedStep.planRevision);
 
             if (this.specificInstructionGridData.length == 0 && this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
                 this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record => (
