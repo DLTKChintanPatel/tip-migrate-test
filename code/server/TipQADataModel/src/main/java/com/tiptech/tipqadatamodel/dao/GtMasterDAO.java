@@ -570,7 +570,7 @@ public class GtMasterDAO extends BaseDAO {
         idx++;
         obj.setCalGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
         idx++;
-        obj.setCalIntOrExt((String)item[idx]);
+        obj.setCalIntOrExt(item[idx] != null ? (String)item[idx].toString() : null);
         idx++;
         obj.setCalStandard((String)item[idx]);
         idx++;
