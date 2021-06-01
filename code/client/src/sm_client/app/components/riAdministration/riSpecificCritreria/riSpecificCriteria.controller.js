@@ -1,4 +1,4 @@
-// LINT_TAG 699176E86A0DD4FCC2EAE2B9A19B92A6363488415A2AFFB7761E5F52724D46FF
+// LINT_TAG 8E50434C69FE485F2F18171C69172DD9D1AFDC7CB228E6B7E878A5B84B660E3E
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -8,7 +8,7 @@ import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLev
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import ComponentController from '../../components.controller';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import { saveAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var inputElem = null;
 
@@ -386,6 +386,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
         this.domain.headerData = {};
+        cancelAttachmentBars(this.attachmentBarsToSave);
         this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
