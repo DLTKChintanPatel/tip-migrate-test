@@ -1,4 +1,4 @@
-// LINT_TAG 5F5B9FC29E6E4D6DF1AD192096596332950193D3C966DDAE2CF1EC130B5FF513
+// LINT_TAG 6D170DD9FE116B733DE3C8FA0648989337DDD3410B0704538FB3DC71D9D71E1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2057,6 +2057,7 @@ public class GageAndToolService {
         gtVendUse.setVNumber(request.getSupplierScreenInfo().getSupplier());
         gtVendUse.setPoNumber(request.getSupplierScreenInfo().getPoNumber());
         gtVendUse.setLineNumber(request.getSupplierScreenInfo().getPoLineNumber());
+        gtVendUse.setRelaseNum(request.getSupplierScreenInfo().getPoReleaseNum());
         gtVendUse.setOutEmployee(request.getEmployee());
         gtVendUse.setOutDate(request.getSupplierScreenInfo().getDateSent() == null ? currentDbDate : request.getSupplierScreenInfo().getDateSent());
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
