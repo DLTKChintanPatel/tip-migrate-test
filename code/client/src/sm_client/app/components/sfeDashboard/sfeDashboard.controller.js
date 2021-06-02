@@ -281,11 +281,82 @@ class SfeDashboardController extends ComponentController {
         });
     }
 
+    showLast8Hours() {
+        var self = this;
+        let params = {
+            "loginid": this.userData.loginId,
+            "businessUnit" : this.userData.businessUnit,
+            "interval" : "8H"
+        };
+        this.sfedashboardService.getOperatorStatus(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.sfeOperatorDataList) {
+                self.operatorGridData = data.sfeOperatorDataList;
+            }
+        });
+    }
+    showLast24Hours() {
+        var self = this;
+        let params = {
+            "loginid": this.userData.loginId,
+            "businessUnit" : this.userData.businessUnit,
+            "interval" : "24H"
+        };
+        this.sfedashboardService.getOperatorStatus(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.sfeOperatorDataList) {
+                self.operatorGridData = data.sfeOperatorDataList;
+            }
+        });
+    }
+
+
+    showLastThreeMonths() {
+        var self = this;
+        let params = {
+            "loginid": this.userData.loginId,
+            "businessUnit" : this.userData.businessUnit,
+            "interval" : "3M"
+        };
+        this.sfedashboardService.getOperatorStatus(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.sfeOperatorDataList) {
+                self.operatorGridData = data.sfeOperatorDataList;
+            }
+        });
+     }
+
+     showLastSevenDays() {
+        var self = this;
+        let params = {
+            "loginid": this.userData.loginId,
+            "businessUnit" : this.userData.businessUnit,
+            "interval" : "7D"
+        };
+        this.sfedashboardService.getOperatorStatus(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.sfeOperatorDataList) {
+                self.operatorGridData = data.sfeOperatorDataList;
+            }
+        });
+
+     }
+
+
     loadOperatorStatusGrid() {
         var self = this;
         let params = {
             "loginid":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "interval" : "3M"
         };
         self.operatorClicked = true;
         this.sfedashboardService.getOperatorStatus(params).then(data => {
