@@ -1,4 +1,4 @@
-// LINT_TAG 190199741C059CEF3E10B68FFF28F2A15B5955E3EBEACDE8E1DB02264F37F953
+// LINT_TAG 78E69154B6212860E99E1BE2F6D506981A18E65AB06B1DBF50D12E8AAEAC3339
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -137,7 +137,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.initializeUILayout();
             }
         });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.isReadOnlyInspectionRecord();
     }
 
     formatDate(riRecord) {
