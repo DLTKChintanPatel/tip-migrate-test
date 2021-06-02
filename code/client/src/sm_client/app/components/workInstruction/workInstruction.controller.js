@@ -1,4 +1,4 @@
-// LINT_TAG 9339E0205DDD719AF43725F844B791211B797C56ACCAC84B1BE5E0C7D9C2A916
+// LINT_TAG C62E544CFEC20A7C77AEDADFB71134D883E8D99B3C763F404EAF2706553F8846
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -162,7 +162,11 @@ class WorkInstructionController extends ComponentController {
         } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation")) {
             this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
         } else if (this.$state.current.name.includes("app.workinstruction.workinstructionlist")) {
-            this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            if (this.domain.workInstructions.queryType == "routing") {
+                this.$state.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+            } else {
+                this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            }
         }
     }
 
@@ -1058,6 +1062,20 @@ class WorkInstructionController extends ComponentController {
             (operationStep.stepOrder < holdStepOrder ||
                 (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub < holdStepOrderSub)
             );
+    }
+
+    headerPartNumberChanged() {
+        let params = {
+            "partNumber":   this.domain.workInstructions.header.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.workInstructionService.getPartNumberList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.gItemMasterList && data.gItemMasterList.length > 0) {
+                this.domain.workInstructions.header.partRevision = data.gItemMasterList[0].partRevision;
+            }
+        });
     }
 }
 
