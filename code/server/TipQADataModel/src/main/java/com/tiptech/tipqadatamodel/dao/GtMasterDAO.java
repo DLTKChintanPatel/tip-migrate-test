@@ -570,7 +570,10 @@ public class GtMasterDAO extends BaseDAO {
         idx++;
         obj.setCalGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
         idx++;
-        obj.setCalIntOrExt((String)item[idx]);
+        /* For oracle when query based on Calibration Internal or External, calIntOrExt filed get value as Character type.
+        * Currently Hibernate supports a kind of "automagic" mapping from SQL types to Hibernate/Java types.
+        * https://stackoverflow.com/questions/4873201/hibernate-native-query-char3-column */
+        obj.setCalIntOrExt(item[idx] != null ? (String)item[idx].toString() : null);
         idx++;
         obj.setCalStandard((String)item[idx]);
         idx++;
