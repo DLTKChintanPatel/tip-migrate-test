@@ -2184,7 +2184,6 @@ public class ReceivingInspectionService {
                 && !"N".equals(riSetup.getInvokeTraceControl())
                 && !isNull(itemMaster)) { //Do not check traceability for Source Inspection
 
-            logger.error(" BAE temp logs : getRiCriteriaList(), Warehouse value "+ riRecord.getWarehouse());
             String fkey = validateByPartTrace(
                     req.getSerialList(),
                     getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster));
@@ -4733,7 +4732,7 @@ public class ReceivingInspectionService {
         if(!"N".equals(riSetup.getInvokeTraceControl()) && !req.isSerialOnly() && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
-            logger.error(" BAE temp logs : saveRiTransactList(), Warehouse value "+ riRecord.getWarehouse());
+
             String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part));
 
             if(fkey.length() > 0) {
@@ -8604,10 +8603,8 @@ public class ReceivingInspectionService {
         GItemMaster traceabilityInformation = new GItemMaster();
         GWarehouseToItemRel warehouseItemRelation = gWarehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, partNumber, warehouse, null);
         if("F".equals(gBusinessUnit.getEnableWarehouseItemRel()) || warehouseItemRelation == null){
-            logger.error(" BAE temp logs : Used ItemMaster tracebility");
             traceabilityInformation = itemMaster;
         }else{
-            logger.error(" BAE temp logs : Used warehouse tracebility");
             copyProperties(warehouseItemRelation, traceabilityInformation);
         }
         return traceabilityInformation;

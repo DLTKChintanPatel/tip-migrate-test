@@ -3036,15 +3036,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
             Long transactionOwner = getTransactionOwner(agentInfo);
             boolean tableExists = isRCVSerialsInterfaceExist(agentInfo, session, logId, logs);
-            logger.error("BAE temp logs 8 : Serial Transaction, Rcv Table exists " + tableExists );
 
             nextSequence =  getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
             if(tableExists) {
                 insertIntoRCVSerialNumbersInterface(session, gHostTrans, gHostTransDisp, tx, nextSequence, agentInfo);
-                logger.error("BAE temp logs 9 : Serial Transaction, Insert into APPS.RCV_SERIALS_INTERFACE " );
             } else {
-                logger.error("BAE temp logs 10 : Serial Transaction, Insert Into APPS.MTL_SERIAL_NUMBERS_INTERFACE" );
                 sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE ( ");
                 sql.append(" TRANSACTION_INTERFACE_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, ");
                 sql.append(" CREATED_BY, LAST_UPDATE_LOGIN, PRODUCT_CODE, PRODUCT_TRANSACTION_ID, ");
@@ -3098,7 +3095,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String sendReceiverNumberAsLotCode = gBusinessUnit.getReceiverAsLotCode();
             Long transactionOwner = getTransactionOwner(agentInfo);
             boolean tableExists = isRCVLotsInterfaceExist(agentInfo, session, logId, logs);
-            logger.error("BAE temp logs 5 : LOT Transaction, Rcv Table exists " + tableExists);
 
             if ("LOT".equals(traceFromHost) && "F".equals(sendReceiverNumberAsLotCode)) {
                 return response;
@@ -3113,9 +3109,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             if(tableExists) {
                 insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, tx, nextSequence, agentInfo);
-                logger.error("BAE temp logs 6 : Inserting data into APPS.RCV_LOTS_INTERFACE  ");
             } else {
-                logger.error("BAE temp logs 7: Inserting data into APPS.MTL_TRANSACTION_LOTS_INTERFACE  ");
 
                 sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE ( ");
                 sql.append(" TRANSACTION_INTERFACE_ID, SERIAL_TRANSACTION_TEMP_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, ");
@@ -3251,24 +3245,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                         if (useReceiverNumberAsLotCode) {
                             traceByLotCode = (notNull(gHostTransDisp.getQaOrderNumber())) ? (gHostTransDisp.getQaOrderNumber()) : null;
-                            logger.error("BAE temp logs 1 : Use Receiver Number As Lot Code , traceByLotCode" + traceByLotCode);
                         } else {
                             if (containsLotCode) {
                                 Object resultField = getFieldFromTipQaItemMasterVByGHostTrans(agentInfo, "TRACE_BY_LOT_CODE", gHostTrans, orgId,
                                         sessionFactoryORA, logId, logs);
                                 traceByLotCode = (notNull(resultField)) ? ((String) resultField) : null;
-                                logger.error("BAE temp logs 2 : Use Receiver Number As Lot Code , traceByLotCode" + traceByLotCode);
                             }
                         }
                         if (!notNull(traceByLotCode) || ("F").equals(traceByLotCode)) {
                             insertLotNumber = false;
-                            logger.error("BAE temp logs 3[3259] : traceByLotCode " + traceByLotCode);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     gHostTrans.getPartNumber() + " is not Lot Code Traceable in Oracle Inventory Organization " + gHostTrans.getWarehouse()
                                             + ". Lot Code supressed for " + gHostTransDisp.getQaOrderNumber(), logs);
                             gHostTransDispSuccess = false;
                         }
-                        logger.error("BAE temp logs 4[3266] : insertLotNumber " + insertLotNumber);
 
                         if (insertLotNumber) {
                             gHostTransDispSuccess &= performLotCodeDeliverTransaction(agentInfo, insertLotNumber, insertLotExpirationDate, gHostTrans, gHostTransDisp, orgId,
@@ -3876,7 +3866,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             for (GHostTrans gHostTransItem : gHostTrans) {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getHostOrganization(), logId, logs);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BAE temp logs 4[3874] : orgId " + orgId, logs);
                 List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
                 gHostTransCurrentItem.addAll(gHostTransCurrentItemList);
                 
