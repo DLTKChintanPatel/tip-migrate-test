@@ -10620,7 +10620,7 @@ DUPLICATE_SAP_VENDOR_OPTION = Duplicate Purchasing Organization and Company Code
 ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLAN)
 SAP_ALLOWABLE_PlANTS = Allowable Plants:(WERKS)
 SAP_ALLOWABLE_MATERIAL_GROUPS = Allowable Material Groups:: (MATKL)
-ALLOW_USER_TO_EDIT_SOURCE_INSPECTION = Allow user to edit Source InspectionOPERATOR_ID=Operator Id
+OPERATOR_ID=Operator Id
 LAST_3_MONTHS = Last 3 Months
 LAST_7_DAYS = Last 7 Days
 LAST_24_HOURS = Last 24 Hours
@@ -10631,3 +10631,4 @@ TASK_DATE_COMPLETED = Task Date Completed
 TASK_RISK_ASSESSMENT_LEVEL = Risk Assessment Level
 SAP_ALLOWABLE_COMPANY_CODES = Allowable Company Codes: (BUKRS)
 SAP_ALLOWABLE_PURCHASING_ORGANIZATION = Allowable Purchasing Organization: (EKORG)
+ALLOW_USER_TO_EDIT_SOURCE_INSPECTION = Allow user to edit Source Inspection

@@ -2,20 +2,25 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 01/06/2021
+   date: 03/06/2021
    versions: 10.0.0.16
    issue: TWJ-1695
-   desc:  Create new table RI_PWADMIN_EXT
+   desc:  Create Missing RI_PWADMIN_EXT records 
 */
 
 
 DECLARE 
-  filename varchar(10);
-  res NUMBER;
-  object_exists EXCEPTION;
+	filename varchar(10);
+	res NUMBER;
+	object_exists EXCEPTION;
+	RiPwadminPk NUMBER(10,0);
+	BusinessUnit VARCHAR2(3 CHAR);
+	SecurityGroup VARCHAR(10 CHAR);
+	CURSOR RiPwadminCursor IS
+	SELECT RI_PWADMIN_PK, BUSINESS_UNIT, SECURITY_GROUP FROM RI_PWADMIN;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210601a';
+  filename := 'o210603b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,21 +34,19 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	BEGIN
-	  Execute Immediate
-		'CREATE TABLE RI_PWADMIN_EXT (
-			RI_PWADMIN_PK NUMBER(10,0) NOT NULL,
-			BUSINESS_UNIT VARCHAR2(3 CHAR) NOT NULL,
-			SECURITY_GROUP VARCHAR2(10 CHAR)  NOT NULL,
-			ALLOW_USER_TO_EDIT_SRC_INSP VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL,
-			CONSTRAINT RI_PWADMIN_EXT_PRIMARY PRIMARY KEY (RI_PWADMIN_PK)
-		)';
-	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
-	END;
-	
-
+		OPEN RiPwadminCursor;
+		LOOP
+			FETCH RiPwadminCursor INTO RiPwadminPk, BusinessUnit, SecurityGroup;
+			EXIT WHEN RiPwadminCursor%notfound;    
+			DECLARE record_exists number := 0;
+			BEGIN
+				SELECT COUNT(*) INTO record_exists FROM RI_PWADMIN_EXT WHERE RI_PWADMIN_PK = RiPwadminPk;
+				IF(record_exists = 0) THEN
+					INSERT INTO RI_PWADMIN_EXT VALUES(RiPwadminPk, BusinessUnit, SecurityGroup, 'T');
+				END IF;
+			END;
+		END LOOP;
+		CLOSE RiPwadminCursor; 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
