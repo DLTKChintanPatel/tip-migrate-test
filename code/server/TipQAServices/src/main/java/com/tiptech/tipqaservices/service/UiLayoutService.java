@@ -1,4 +1,4 @@
-// LINT_TAG 5BBAD4451092EB74E2AE5759FFE86781DBEEAC5C9819CAA8969F2B5E45366B91
+// LINT_TAG 4DE9B0623BCD2194B8100AE2867DE8CA4189793FEF155648FD6621ECD04D4905
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.util.List;
 
 /**
  *
@@ -35,6 +36,9 @@ public class UiLayoutService {
     
     @Autowired
     private UiLayoutDAO uiLayoutDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
         
      public LoadLayoutResponseDTO loadUILayout(LoadLayoutRequestDTO request) throws Exception{
         String loginId = request.getLoginId();
@@ -42,9 +46,9 @@ public class UiLayoutService {
         String typeCode =  request.getTypeCode();
         long typeRev = request.getTypeRev();
         String businessUnit =  request.getBusinessUnit();
-        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         LoadLayoutResponseDTO response = new LoadLayoutResponseDTO();
-        GUiLayout temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, typeRev, businessUnit);// change Object to hibernate name
+        GUiLayout temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, typeRev, businessUnitList);// change Object to hibernate name
         if(temp !=null){
             Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
             String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
@@ -63,7 +67,8 @@ public class UiLayoutService {
      public LayoutObjectDTO loadLayoutObject(Session session, String screenName, String typeCode, long typeRev, String businessUnit) {
          LayoutObjectDTO layoutObject = null;
          try {
-             GUiLayout temp = uiLayoutDAO.loadUILayout(session, null, screenName, typeCode, typeRev, businessUnit);// change Object to hibernate name
+             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+             GUiLayout temp = uiLayoutDAO.loadUILayout(session, null, screenName, typeCode, typeRev, businessUnitList);// change Object to hibernate name
              if (temp != null) {
                  Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
                  String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
