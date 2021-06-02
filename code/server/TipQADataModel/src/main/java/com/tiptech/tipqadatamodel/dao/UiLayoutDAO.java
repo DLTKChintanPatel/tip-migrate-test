@@ -1,4 +1,4 @@
-// LINT_TAG 9C44B16070CB58803195C095203825BE7EF4B5D7954040ABC26D525A8CBE893C
+// LINT_TAG 8E2C09368E8F4A423AF6F1121BC4D11F0CA146808117FD35AFFE05BC9FB9BEFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.util.List;
 
 /**
  *
@@ -31,25 +32,25 @@ public class UiLayoutDAO extends BaseDAO{
 //    @Autowired
 //    private BusinessUnitDAO businessUnitDAO; // Change the class name to proper table name once table is created
 
-    public GUiLayout loadUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
+    public GUiLayout loadUILayout(String loginId, String screenName, String typeCode, long typeRev, List<String> businessUnit){
         Session session = sessionFactory.getCurrentSession();
         return loadUILayout(session, loginId, screenName, typeCode, typeRev, businessUnit);
     }
     
-    public GUiLayout loadUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
+    public GUiLayout loadUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, List<String> businessUnit){
 
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiLayout.class);
         Projection proj = Projections.max("typeRev");
         maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
         maxRevisionQuery.add(Restrictions.eq("typeCode", typeCode));
         maxRevisionQuery.add(Restrictions.le("typeRev", typeRev));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.in("businessUnit", businessUnit));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(GUiLayout.class);
         cr.add(Restrictions.eq("screenName", screenName));
         cr.add(Restrictions.eq("typeCode", typeCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.add(Subqueries.propertyEq("typeRev", maxRevisionQuery));
         GUiLayout gUILayout = (GUiLayout) cr.uniqueResult();
         return gUILayout;
