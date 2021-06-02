@@ -1,4 +1,4 @@
-// LINT_TAG 4B3BDB6EAB26EFE66EBC97424658D92E07E004E00A59659F134032A74319937C
+// LINT_TAG 25352DA143A21EEFF984AB8B4FB3323A6D8AE8A98C977F4CE1C5F80A1A8D3A80
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -93,7 +93,7 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.selectedListRow && this.domain.dataChanged ) {
+                if (this.domain.selectedListRow && this.domain.dataChanged && (super.getGoingToState().includes("snprocreporttypelist") || !super.getGoingToState().includes("snprocreporttype"))) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#snProcReportTypeBodyWarningModal' ).modal( 'show' );

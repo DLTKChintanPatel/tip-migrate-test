@@ -43,7 +43,7 @@ class SfeDashboardService  {
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.OPERATOR_NAME,
+                "caption":   lang.OPERATOR_ID,
                 "cellTemplate": (container, options) => {
                    let operator = options.data.operator;
                    if(operator === null) {
@@ -56,6 +56,11 @@ class SfeDashboardService  {
                         container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
                     }
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operatorName',
+                "caption":   lang.OPERATOR_NAME
             },
 
             {
@@ -75,7 +80,11 @@ class SfeDashboardService  {
                 "dataField":    'partNumber',
                 "caption":      lang.PART_NUMBER,
             },
-
+            {
+                "alignment":    'center',
+                "dataField":    'clockOn',
+                "caption":      lang.CLOCK_ON,
+            },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
