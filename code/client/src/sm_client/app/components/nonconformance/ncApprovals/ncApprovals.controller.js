@@ -785,7 +785,8 @@ class NcApprovalsController extends NonconformanceController {
                                 //alert('Admin as approver');
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T' ) {
                                     window.localStorage.setItem('ncType', this.ncType.typeCode);
                                     window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -803,6 +804,10 @@ class NcApprovalsController extends NonconformanceController {
         
                                     window.open("../saml/login", '_blank');
                                     $('#newuserDetectMessage').modal('show');
+                                } else {
+                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                                    angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                                }
                             } else {
                                 //alert('Tip Authentication Approval');
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -996,7 +1001,8 @@ class NcApprovalsController extends NonconformanceController {
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsReject' ).modal( 'show' );
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T' ) {
                                     window.localStorage.setItem('ncType', this.ncType.typeCode);
                                     window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -1013,6 +1019,10 @@ class NcApprovalsController extends NonconformanceController {
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                     window.open("../saml/login", '_blank');
                                     $('#newuserDetectMessage').modal('show');
+                                } else {
+                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                                    angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                                }
                             } else {
                                 angular.element( '#changeRejectModel' ).modal( 'show' );
                             }
