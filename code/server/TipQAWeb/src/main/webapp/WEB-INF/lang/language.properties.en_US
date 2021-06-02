@@ -10620,3 +10620,5 @@ DUPLICATE_SAP_VENDOR_OPTION = Duplicate Purchasing Organization and Company Code
 ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLNR)
 SAP_ALLOWABLE_PlANTS = Allowable Plants:(WERKS)
 SAP_ALLOWABLE_MATERIAL_GROUPS = Allowable Material Groups:: (MATKL)
+TRACEABLE_RESULTS = Traceable Results
+NONTRACEABLE_RESULTS = NonTraceable Results
