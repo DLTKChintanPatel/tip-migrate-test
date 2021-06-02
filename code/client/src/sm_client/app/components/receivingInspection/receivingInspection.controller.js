@@ -1,4 +1,4 @@
-// LINT_TAG 27EFE72114EF25D5B0AEFA183385E90638C588DBE66DA83903B5605E62247A31
+// LINT_TAG C3BC318E6544B30A8C0E0CBAA55DABEB99DD8E848307AF8154CE444A9D4966B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -627,6 +627,26 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             return null;
         }
+    }
+
+    notAllowedInitForSrcInspRec() {
+        if (this.domain.currentSelectedRI) {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
+                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    isReadOnlyInspectionRecord() {
+        if (this.domain.currentSelectedRI) {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus != "W"
+                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                return true;
+            }
+        }
+        return false;
     }
 
     checkNavigationValidity() {

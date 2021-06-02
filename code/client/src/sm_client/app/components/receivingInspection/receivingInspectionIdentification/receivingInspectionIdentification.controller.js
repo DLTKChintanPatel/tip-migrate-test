@@ -1,4 +1,4 @@
-// LINT_TAG F8974BFB977FBCC5DDE5C6F8934A9E821465D1A80AB4D59EC2290A413A00F339
+// LINT_TAG 190199741C059CEF3E10B68FFF28F2A15B5955E3EBEACDE8E1DB02264F37F953
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -70,8 +70,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup;
-
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.isReadOnlyInspectionRecord();
         let self = this;
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
