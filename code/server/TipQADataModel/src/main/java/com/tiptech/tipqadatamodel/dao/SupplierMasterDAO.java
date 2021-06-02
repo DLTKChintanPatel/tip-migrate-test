@@ -1077,6 +1077,7 @@ public class SupplierMasterDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES_HIST", "SUPPLIER_NUMBER", true);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES", "SUPPLIER_NUMBER", true);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_STAT_CHANGE", "V_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_SURVEY", "SUPPLIER", false);

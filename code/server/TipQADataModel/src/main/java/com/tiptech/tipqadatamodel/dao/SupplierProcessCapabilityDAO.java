@@ -1,4 +1,4 @@
-// LINT_TAG 51A8FB9690D9AE347421DA6341A34ABF5A9EC527987286DE926F1A3D04B90929
+// LINT_TAG 580CD4A4E04DCE37775F6C9C5B5428064F81E94DBBD1CCB866516DA64680C95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -353,25 +353,6 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
             throw e;
         }
         return response;
-    }
-    
-    /**
-     *DELETE FROM SR_P_CODES
-     *  BUSINESS_UNIT = 'DEM'
-     *   AND SITE_CODE = DEFAULT_SITE_CODE
-     *   AND R_STATUS = 'A'
-     *   AND SUPPLIER_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = 'DEM') AND (SITE_CODE <> DEFAULT_SITE_CODE));
-     */ 
-    public void deleteCapabalityCodes(Session session, String defaultSiteCode, String businessUnit) {
-        String sql = "delete from SR_P_CODES "
-                + " where BUSINESS_UNIT = :businessUnit "
-                + " and SITE_CODE = :defaultSiteCode "
-                + " and R_STATUS = 'A' "
-                + " and SUPPLIER_NUMBER in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))"; 
-        SQLQuery query = session.createSQLQuery(sql);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("defaultSiteCode", defaultSiteCode);
-        query.executeUpdate();
     }
     
     public GHostVendorProcess getGHostVendorProcess(String supplierNumber, String processCode, String businessUnit){
