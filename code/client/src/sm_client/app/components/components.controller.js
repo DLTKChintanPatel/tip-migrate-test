@@ -1,4 +1,4 @@
-// LINT_TAG DB5B78C58A8854BB162246C1D8401FCF93CD69971EB44555148A169B654A86BD
+// LINT_TAG 1D8C0C9B0443A580CF6BA8907F95FAEC4D790B91497D5BE2270F4DF51BE21A6A
 /**
  * Base controller class
  */
@@ -1548,6 +1548,24 @@ class ComponentController {
             }
             angular.element('#auditTrailGrid').modal('show');
             this.allAuditTrails = response.auditTrailRecords;
+
+            if (this.allAuditTrails && moduleName === 'CA') {
+                for (let tableIndex = 0; tableIndex < this.allAuditTrails.length; ++tableIndex) {
+                    if (this.allAuditTrails[tableIndex].tableName === 'CorrectHist') {
+                        for (let columnIndex = 0; columnIndex < this.allAuditTrails[tableIndex].columnNames.length; ++columnIndex) {
+                            if (this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField === 'canumber') {
+                                this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField = 'caNumber';
+                                break;
+                            }
+                        }
+                        this.allAuditTrails[tableIndex].rowData.forEach((row, rowIndex) => {
+                            this.allAuditTrails[tableIndex].rowData[rowIndex].caNumber = row.canumber;
+                        });
+                        break;
+                    }
+                }
+            }
+
             //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
             $('#auditTrailGrid').on('shown.bs.collapse', '.panel', (e) => {
                 this.refreshGrids();
