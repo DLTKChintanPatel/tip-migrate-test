@@ -83,4 +83,6 @@ public class SAPOptions {
     @JsonProperty("receiverAllowablePlants")
     public String receiverAllowablePlants;
 
+    @JsonProperty("inventoryAllowablePlants")
+    public String inventoryAllowablePlants;
 }
