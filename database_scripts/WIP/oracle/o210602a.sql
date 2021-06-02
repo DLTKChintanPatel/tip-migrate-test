@@ -5,7 +5,7 @@
        date: 06/02/2021
    versions: 10.0.0.16
       issue: TWJ-2513
-       desc: Adding Percent Complete and Risk Assesement Level in APQ Fast Find dropdown.
+       desc: Adding Percent Complete and Risk Assessment Level in APQ Fast Find dropdown and renaming fields in Dashboard's APQ Dataset.
 */
 
 DECLARE 
