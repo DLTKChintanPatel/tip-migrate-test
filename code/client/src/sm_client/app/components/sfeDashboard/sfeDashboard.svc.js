@@ -98,6 +98,11 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
+                "dataField": 'duration',
+                "caption":   lang.DURATION
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'standard',
                 "caption":   lang.STANDARD
             },
@@ -156,7 +161,35 @@ class SfeDashboardService  {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'duration',
+                "caption":   lang.DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'standard',
+                "caption":   lang.STANDARD
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'timeSpentPercentage',
+                "caption":   lang.PERCENTAGE_CONSUMED,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.timeSpentPercentage;
+                    if (options.data.timeSpentPercentage > '100') {
+                        container.addClass('tip-red-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage > '90') {
+                        container.addClass('tip-yellow-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage <= 80 ) {
+                        container.addClass('tip-green-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    }
             }
+         }
 
         ];
         return columns;
