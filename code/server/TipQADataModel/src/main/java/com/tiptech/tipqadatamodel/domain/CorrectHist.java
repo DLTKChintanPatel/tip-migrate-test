@@ -1,4 +1,4 @@
-// LINT_TAG 3E2DD75724DD86192B1A9E395872658F2DFF3BE483203FF66591A68299E897F5
+// LINT_TAG C551B236DDA0EC07A9E796B29A16532D5DDC3259017752AA98ED690C3CE83314
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -20,7 +20,7 @@ public class CorrectHist  extends DomainBase {
 
      private long correctHistPk;
      private long casn;
-     private String caNumber;
+     private String canumber;
      private String caStatus;
      private String caPn;
      private String caSupplier;
@@ -198,7 +198,7 @@ public class CorrectHist  extends DomainBase {
     public CorrectHist(long correctHistPk, long casn, String canumber, String businessUnit, long revision, long attachGrpAppr, String taskPlanComplete, String isIdentPopupRevised, String isFollowupPopupRevised, String isFollowupAttachmentRevised, String isApprovalTextRevised, String isApprovalAttachmentRevised, String effectVerified, long effectAttachmentGrp, String isEffectTextRevised, String isEffectAttachmentRevised, String pcaEffectivityVerified, String repeatDiscrepancy, String firstPassYield) {
         this.correctHistPk = correctHistPk;
         this.casn = casn;
-        this.caNumber = canumber;
+        this.canumber = canumber;
         this.businessUnit = businessUnit;
         this.revision = revision;
         this.attachGrpAppr = attachGrpAppr;
@@ -219,7 +219,7 @@ public class CorrectHist  extends DomainBase {
     public CorrectHist(long correctHistPk, long casn, String canumber, String caStatus, String caPn, String caSupplier, String caWhoResp, String caDeptResp, String caSummary, BigDecimal caPnCost, BigDecimal caQtyNc, BigDecimal caLotQty, BigDecimal caQtyInsp, Date caDateCreat, String caPo, Long caLn, String caRecNum, String caInspector, String caSupPn, String caDrawNum, String caDrawRev, Date caDateReq, Date caDateEff, Date caDAnswer, Date caFlwActionDue, String caType, String caActionReq, String caBuyer, String caCommodity, String caContract, String caProject, String caPriority, String caPoOrMo, String caRev, String caRefNcr, Date caActionBy, Date caEffectivity, String caEffectUnit, BigDecimal caEffectQty, BigDecimal caReinOh, BigDecimal caReinAcc, BigDecimal caReinDiscr, String caFlwOk, Date caFlwDate, String caFlwWho, Long followupMtsn, Date caExtension, String caNcrFlag, String caNcnumber, String factoryCode, String caFactoryCode, String caLocation, String caPnRev, String caProgramcode, Long typeRev, String whoModified, Date dateModified, String flwWhoModified, Date flwDateModified, Date processDateDis, Date processDateCca, Date processDateAppr, Date processDateFlw, Date processDateCls, String modLinkFrom, Long modLinkSn, Date nextEscDate, String lastEscLoginid, String planner, Long attachGrpFlw, String popupCompleteIdn, String popupCompleteFlw, Date dateIdentified, String businessUnit, long revision, String isFollowupTextRevised, String caEndItemSn, String customerNumber, Long approvalMtsn, long attachGrpAppr, String lotNumber, String taskPlanComplete, String workOrder, String caModelNumber, String workCenter, String fracasIdentifier, Date dateResponseReceived, String isIdentPopupRevised, String isFollowupPopupRevised, String isFollowupAttachmentRevised, String isApprovalTextRevised, String isApprovalAttachmentRevised, String pcaVerifiedBy, Date datePcaVerified, String effectVerified, String effectVerifiedBy, Date dateEffectVerified, Long effectMtsn, long effectAttachmentGrp, String isEffectTextRevised, String isEffectAttachmentRevised, String pcaEffectivityVerified, String siteCode, String repeatDiscrepancy, String customerCanumber, String caPartCriticality, String mfgPartNumber, Date customerDueDate, Date dateSubmitToCust, String productGroup, String productSubgroup, Long escsn, String firstPassYield, Date firstPassApprovalDate, String workSupervisor, String caDocumentPriority, String salesOrderNumber, String salesOrderLineNumber, Long correctPk) {
        this.correctHistPk = correctHistPk;
        this.casn = casn;
-       this.caNumber = canumber;
+       this.canumber = canumber;
        this.caStatus = caStatus;
        this.caPn = caPn;
        this.caSupplier = caSupplier;
@@ -368,15 +368,13 @@ public class CorrectHist  extends DomainBase {
     public void setCasn(long casn) {
         this.casn = casn;
     }
-
-    public String getCaNumber() {
-        return caNumber;
+    public String getCanumber() {
+        return this.canumber;
     }
-
-    public void setCaNumber(String caNumber) {
-        this.caNumber = caNumber;
+    
+    public void setCanumber(String canumber) {
+        this.canumber = canumber;
     }
-
     public String getCaStatus() {
         return this.caStatus;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B2889FAFF6B7B2FE9F0626671BB1CDED9830643D56A0F7DDECB26D124B685B1C
+// LINT_TAG F4922471248AABFC3BEEFA67EB5B9FF7E0AD0489FE607B9AACAD12CEB6F3AED6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1297,6 +1297,7 @@ public class AdvProductQualityService extends BaseDAO {
         boolean headerSave = false;
         List <ApqTaskPlan> planListToSave = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentDBDate();
+        boolean childTaskPlanDateNotCompleted = false;
 
         for (ApqTaskPlanDTO taskPlanFromReq : apqTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
@@ -1334,7 +1335,13 @@ public class AdvProductQualityService extends BaseDAO {
                 notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
             }
 
+            if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100))) {
+                taskPlanToSave.setPercentComplete(BigDecimal.valueOf(100));
+                canSave = true;
+            }
+
             if("T".equals(taskPlanToSave.getIsHeader())) {
+                headerSave = modifyHeaderTaskPlan(headerTaskPlan, currentDate, childTaskPlanDateNotCompleted);
                 if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
                     headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
                     planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
@@ -1343,9 +1350,13 @@ public class AdvProductQualityService extends BaseDAO {
                 headerTaskPlan = taskPlanToSave;
                 headerSave = canSave;
                 headerTaskPlanStatus.setLength(0);
-            } else if (canSave) {
-                planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate,
-                        apqRecord, apqType));
+                childTaskPlanDateNotCompleted = false;
+            } else {
+                childTaskPlanDateNotCompleted |= isNull(taskPlanToSave.getDateCompleted());
+                if (canSave) {
+                    planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate,
+                            apqRecord, apqType));
+                }
             }
 
             priorTaskCompleted = taskComplete;
@@ -1353,6 +1364,7 @@ public class AdvProductQualityService extends BaseDAO {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
+        headerSave = modifyHeaderTaskPlan(headerTaskPlan, currentDate, childTaskPlanDateNotCompleted);
         if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
             headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
             planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
@@ -1370,6 +1382,22 @@ public class AdvProductQualityService extends BaseDAO {
 
         response.setApqTaskPlanList(responseTaskPlanList);
         return response;
+    }
+
+    private boolean modifyHeaderTaskPlan(ApqTaskPlan headerTaskPlan, Date currentDate, boolean childTaskPlanDateNotCompleted) {
+        if (!isNull(headerTaskPlan)) {
+            if (childTaskPlanDateNotCompleted) {
+                if (!isNull(headerTaskPlan.getDateCompleted())) {
+                    headerTaskPlan.setDateCompleted(null);
+                    return true;
+                }
+            } else if (isNull(headerTaskPlan.getDateCompleted())) {
+                headerTaskPlan.setDateCompleted(currentDate);
+                headerTaskPlan.setPercentComplete(BigDecimal.valueOf(100));
+                return true;
+            }
+        }
+        return false;
     }
 
     private void updateTaskPlan(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan taskPlanOrig, ApqTypeHist apqType, String loginId,

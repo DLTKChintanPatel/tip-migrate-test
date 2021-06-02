@@ -3865,7 +3865,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentRecordProcessCount = gHostTrans.size();
             }
             for (GHostTrans gHostTransItem : gHostTrans) {
-                Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
+                Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getHostOrganization(), logId, logs);
                 List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
                 gHostTransCurrentItem.addAll(gHostTransCurrentItemList);
                 
