@@ -1,4 +1,4 @@
-// LINT_TAG D84902CD7970A6083D5C337EF8B62654FC39F1F32DA6927B49D2807C20F82166
+// LINT_TAG C9D3F8E804756D7DE830C9061A89C5716ACCDD14BF0335213BDB520D7B2F12DD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -343,7 +343,8 @@ public class IPInspectionListingService {
 
         if (ipPwadmin == null || !"T".equals(ipPwadmin.getAllowViewEditInspections())) {
             StringBuilder sb = new StringBuilder();
-            sb.append("AND (IP_RECORD.STARTED_BY = ");
+            sb.append("AND (IP_RECORD.INSP_STATUS = 'W' ");
+            sb.append(" OR IP_RECORD.STARTED_BY = ");
             sb.append(StringHelper.stringToSQLString(userInfo.getLoginId()));
             sb.append(" OR IP_RECORD.INSP_BY = ");
             sb.append(StringHelper.stringToSQLString(userInfo.getLoginId()));
