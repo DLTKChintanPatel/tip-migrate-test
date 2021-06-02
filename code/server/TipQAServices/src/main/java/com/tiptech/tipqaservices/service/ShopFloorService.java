@@ -1,4 +1,4 @@
-// LINT_TAG 4E0281CA96B9BFD9DF2D9AE7E9C2332005D2056E90124D21B2FC0E88A0FB4FBC
+// LINT_TAG A950DD5F772C89D0548CD6A6C166D4386C3048601701ACA7E6FC1F5A1C9BB27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5374,6 +5374,7 @@ public class ShopFloorService {
                             GItemMaster partDetail = itemDAO.getItemMaster(workOrderData.getPartNumber(), workOrderData.getBusinessUnit());
                             GItemMasterExt partDetailExt = partDetail != null ? itemDAO.getItemMasterExtByPk(partDetail.getGItemMasterPk()) :  null;
                             OperationStepBatchDTO batchDto = new OperationStepBatchDTO();
+                            BeanUtils.copyProperties(operationStep, batchDto);
                             batchDto.setWorkOrder(workOrderData.getWorkOrder());
                             batchDto.setPartNumber(workOrderData.getPartNumber());
                             batchDto.setPlanNumber(workOrderData.getPlanNumber());
@@ -5385,7 +5386,6 @@ public class ShopFloorService {
                             batchDto.setTemplateRouteNumberUsed(workOrderData.getTemplateRouteNumberUsed());
                             batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());
                             batchDto.setTemplateRouteRevUsed(workOrderData.getTemplateRouteRevUsed());
-                            BeanUtils.copyProperties(operationStep, batchDto);
                             batchDto.setOpenNcCount(workOrderDAO.getOpenNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
                                     operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit()));
                             batchDto.setClosedNcCount(workOrderDAO.getClosedNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
