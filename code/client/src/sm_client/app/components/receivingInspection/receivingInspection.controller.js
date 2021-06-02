@@ -1,4 +1,4 @@
-// LINT_TAG 27EFE72114EF25D5B0AEFA183385E90638C588DBE66DA83903B5605E62247A31
+// LINT_TAG 35B96B68A6B4AAC63AF03586656B3B5463E75D73E1C518F6B427686A9E518E31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -181,6 +181,13 @@ class ReceivingInspectionController extends ComponentController {
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    if (this.name == "receivingInspectionIdentification") {
+                        this.updateRIIdentification(this);
+                    } else if (this.name == "nonTraceableResultRI") {
+                        this.updateRINonTraceResult(this);
+                    } else if (this.name == "traceableResultRI") {
+                        this.updateRITraceResult(this);
+                    }
                 }
             }
         }

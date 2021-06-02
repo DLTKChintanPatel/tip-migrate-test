@@ -43,7 +43,7 @@ class SfeDashboardService  {
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.OPERATOR_NAME,
+                "caption":   lang.OPERATOR_ID,
                 "cellTemplate": (container, options) => {
                    let operator = options.data.operator;
                    if(operator === null) {
@@ -56,6 +56,11 @@ class SfeDashboardService  {
                         container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
                     }
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operatorName',
+                "caption":   lang.OPERATOR_NAME
             },
 
             {
@@ -75,7 +80,11 @@ class SfeDashboardService  {
                 "dataField":    'partNumber',
                 "caption":      lang.PART_NUMBER,
             },
-
+            {
+                "alignment":    'center',
+                "dataField":    'clockOn',
+                "caption":      lang.CLOCK_ON,
+            },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
@@ -86,6 +95,11 @@ class SfeDashboardService  {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
                 "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'duration',
+                "caption":   lang.DURATION
             },
             {
                 "alignment": 'center',
@@ -147,7 +161,35 @@ class SfeDashboardService  {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'duration',
+                "caption":   lang.DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'standard',
+                "caption":   lang.STANDARD
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'timeSpentPercentage',
+                "caption":   lang.PERCENTAGE_CONSUMED,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.timeSpentPercentage;
+                    if (options.data.timeSpentPercentage > '100') {
+                        container.addClass('tip-red-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage > '90') {
+                        container.addClass('tip-yellow-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage <= 80 ) {
+                        container.addClass('tip-green-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    }
             }
+         }
 
         ];
         return columns;
