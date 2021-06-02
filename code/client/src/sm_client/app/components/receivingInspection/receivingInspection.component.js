@@ -1,17 +1,17 @@
-// LINT_TAG E20C7F620E8415988F3703AAB3E0677E9BEE71E36537344C386138BE1761B062
+// LINT_TAG 282F06EA92EFE1E86FB6053E6D09BD46DF08115F5D531A153C350122824C0D7
 'use strict';
 import template from './receivingInspection.html!text';
 import controller from './receivingInspectionState.controller';
 
-let receivingInspectionComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let receivingInspectionComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default receivingInspectionComponent;
