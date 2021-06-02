@@ -1,13 +1,13 @@
-// LINT_TAG 2925D46B67381C01C756C15705BAEF4A655A89E468F0DCB196C729E9DCCBEF8B
+// LINT_TAG BBD535980895AFBFF95DF8941330BE26119CDC1CC9B66989F45298F03B96F0EC
 'use strict';
 
-class rskIdentificationService {
+class caIdentificationService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
-    saveCaIdentification ( rskIdntificationData ) {
-        return this.dataService.saveCaIdentification( rskIdntificationData ).then( result => result.data );
+    saveCaIdentification ( caIdntificationData ) {
+        return this.dataService.saveCaIdentification( caIdntificationData ).then( result => result.data );
     }
 
     validatePO ( params ) {
@@ -22,27 +22,27 @@ class rskIdentificationService {
         return this.dataService.getLocationCodeList( params ).then( result => result.data );
     }
 
-    getRskFactoryCodes ( params ) {
-        return this.dataService.getRskFactoryCodes( params ).then( result => result.data );
+    getCaFactoryCodes ( params ) {
+        return this.dataService.getCaFactoryCodes( params ).then( result => result.data );
     }
 
-    getRskData ( data ) {
+    getCaData ( data ) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "supplierNumber": userData.restrictSupplier,
             "siteCode":       data.siteCode,
             "businessUnit":   userData.businessUnit,
-            "rsksn":           data.rsksn,
+            "casn":           data.casn,
             "typeRev":        data.typeRev,
-            "rskType":         data.rskType,
+            "caType":         data.caType,
             "loginId":        userData.loginId,
-            "isRskViewOnly":   data.isRskViewOnly
+            "isCaViewOnly":   data.isCaViewOnly
         };
-        return this.dataService.getRskRecord( request ).then( result => result.data );
+        return this.dataService.getCaRecord( request ).then( result => result.data );
     }
 
-    getRskLinkedDocumentList ( params ) {
-        return this.dataService.getRskLinkedDocumentList( params ).then( result => result.data );
+    getCaLinkedDocumentList ( params ) {
+        return this.dataService.getCaLinkedDocumentList( params ).then( result => result.data );
     }
 
     updateSaveCaLinkedDocument ( params ) {
@@ -69,7 +69,7 @@ class rskIdentificationService {
         return this.dataService.getNcRecord(params).then(result => result.data);
     }
 
-    getRskLinkedDocumentGridColumns (lang) {
+    getCaLinkedDocumentGridColumns (lang) {
         return [
             {
                 "alignment": 'center',
@@ -93,7 +93,7 @@ class rskIdentificationService {
         ];
     }
 
-    getRskTypeListGridColumns ( lang ) {
+    getCaTypeListGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -123,12 +123,12 @@ class rskIdentificationService {
         return columns;
     }
 
-    getRskTypeList () {
+    getCaTypeList () {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit
         };
-        return this.dataService.getRskTypeList( request ).then( result => result.data );
+        return this.dataService.getCaTypeList( request ).then( result => result.data );
     }
 
     getAssociatedPartNumbersColumns(lang, self) {
@@ -137,7 +137,7 @@ class rskIdentificationService {
                 "alignment":    'center',
                 "dataField":    'caAssociatedParts.partNumber',
                 "caption":      lang.PART_NUMBER,
-                "allowEditing": self.caRecord && (self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess
+                "allowEditing": self.caRecord && self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess
             },
             {
                 "alignment":    'center',
@@ -155,8 +155,8 @@ class rskIdentificationService {
         return columns;
     }
 
-    getRskAssociatedPartNumbersList(params) {
-        return this.dataService.getRskAssociatedPartNumbersList(params).then(result => result.data);
+    getCaAssociatedPartNumbersList(params) {
+        return this.dataService.getCaAssociatedPartNumbersList(params).then(result => result.data);
     }
 
     saveCaAssociatedPartNumber(params) {
@@ -172,9 +172,9 @@ class rskIdentificationService {
     }
 
     static factory ( dataService ) {
-        return new rskIdentificationService( dataService );
+        return new caIdentificationService( dataService );
     }
 }
 
-rskIdentificationService.factory.$inject = [ 'dataService' ];
-export default rskIdentificationService;
+caIdentificationService.factory.$inject = [ 'dataService' ];
+export default caIdentificationService;

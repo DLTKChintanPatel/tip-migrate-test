@@ -42,8 +42,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
         }
         this.isSmProcessViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmProcessViewOnly;
-        this.initAttachmentBars();
         this.loadCapabilityList();
+        this.initAttachmentBars();
         this.activate();
 
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
@@ -452,7 +452,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" || this.userData.menuAccessMap.SRtsProcessCapability7.accessType == "V") {
             this.setScreenViewOnly();
         }
     }

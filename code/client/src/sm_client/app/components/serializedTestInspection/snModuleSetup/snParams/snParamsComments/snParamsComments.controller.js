@@ -1,4 +1,4 @@
-// LINT_TAG 2907FB8E10CC5BD8076F96C6FDDACA620AC3BCFE5E3BF1C5736D38E50F31C8FE
+// LINT_TAG D8A14836A4CBA08811D9F3A6783E70E11A88A911F060D29DF0B196B91D90B5B5
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -69,13 +69,18 @@ class SnParamsCommentsController extends SnParamsController {
         if (this.domain.selectedListRow) {
             this.snParamsAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.snParamsAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
+
+            if (this.domain.selectedListRow.isCommentRevised == 'T' && this.domain.dataChanged == true) {
+                this.snComments = this.domain.selectedListRow.commentsText;
+                return ;
+            }
+
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
-
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 return this.snParamsCommentsService.getMemoText(memoTextReqDto)
                     .then(data => {
