@@ -12,7 +12,13 @@
         <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
             <div class="white-bk">
                 <div class="row">
-                </br>
+                    <div class="form-horizontal">
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLastThreeMonths();">{{vm.vari[0].LAST_3_MONTHS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLastSevenDays();">{{vm.vari[0].LAST_7_DAYS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLast24Hours();">{{vm.vari[0].LAST_24_HOURS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLast8Hours();">{{vm.vari[0].LAST_8_HOURS}}</button>
+                    </div>
+                    <br/>
                 <div class="col-sm-12">
                     <label>{{vm.vari[0].OPERATORS_STATUS}}</label>
                 </div>
@@ -140,5 +146,4 @@
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operator"></tipreassigneefindform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-
+<!-- <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> -->
