@@ -1,4 +1,4 @@
-// LINT_TAG BF9DBDD9A83EA0F6E2CE9191667AF50AF98608D4F82722D7963FE9C1C7C96F9D
+// LINT_TAG 986889C9DF815196D508C41F8EC7A1273CDF9103D694B8C757B99F0F6D5B7723
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -11,6 +11,11 @@ public class RiPwadminExt extends DomainBase {
 
     @JsonIgnore
     private RiPwadmin riPwadmin;
+
+    //set default values
+    public RiPwadminExt() {
+        this.allowUserToEditSrcInsp = "T";
+    }
 
     public long getRiPwadminPk() {
         return riPwadminPk;
