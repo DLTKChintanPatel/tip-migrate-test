@@ -635,7 +635,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendor.setVType(vendorObject.get("Ktokk").asText());
         stgVendor.setTransType(getTransType(vendorObject.get("Loevm").asText()));
         stgVendor.setHostLastModifiedDate(new Date(vendorObject.get("hostLastModifiedDate").asLong()));
-        stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
         return stgVendor;
     }
 
@@ -716,6 +715,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
                         JsonNode vendorSite = vendor.get("Etvaddress");
                         response = processSubAgentVendorSites(vendorSite, agentInfo, logId, logs);
+
                         hostRecordDate = stgVendor.getHostLastModifiedDate();
                         if (hostRecordDate != null) {
                             maxDateForCurrentVendorOrg = hostRecordDate;
@@ -1064,7 +1064,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgProject.setContract(projectObject.get("Pspnr").asText());
         stgProject.setUseProjMrbAppr("F");
         stgProject.setHostLastModifiedDate(new Date(projectObject.get("hostLastModifiedDate").asLong()));
-        stgProject.setHostLastImportDate(dateUtils.getCurrentDBDate());
         stgProject.setHostProjectId(projectObject.get("Pspnr").asLong());
         String msgfn = projectObject.get("Msgfn").asText();
         stgProject.setTransType(convertMsgfnToTransType(msgfn));
@@ -1459,12 +1458,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(sapOptions.plantCodes)) {
+            if(isNullorEmpty(sapOptions.inventoryAllowablePlants)) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Inventory agent Error: 'Plant Code' is empty");
                 return false;
             }
-            String[] plantCodes = sapOptions.plantCodes.split(";");
+            String[] plantCodes = sapOptions.inventoryAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory");
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.INVENTORY);
@@ -1473,9 +1472,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 ArrayNode hostInventoryTrans = getHostRecords(restService, url, agentInfo, logId, logs);
                 for (JsonNode inventoryObject : hostInventoryTrans) {
                     STGInventoryTransaction stgInventory = populateInventoryFromJSON(inventoryObject, agentInfo);
+                    stgInventory.setHostOrganization(plantCode);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode, logs);
-                    stgInventory.setHostOrganization(plantCode);
                     response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logs);
                 }
             }
