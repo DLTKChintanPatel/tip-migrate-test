@@ -1,97 +1,122 @@
 // LINT_TAG FEB4ECB65767E0B263D67478A56DFC7B401A7965C83A8D1B91EB192782A3964B
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.Date;
 
-public class SFEDashboardOperatorDataDTO {
-    private Long loginId;
-    private String supervisor;
-    private Long partNumber;
-    private Long workOrder;
-    private Long clock_In_Out_Time;
-    private Long operator;
-    private Long operatorCode;
-    private Long operationStatus;
-    private Long duration;
-    private Long standard;
+public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable {
+    private String operator;
+    private String operatorName;
+    private String operatorCode;
+    private String workOrder;
+    private String partNumber;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date clockOn;
+    private Long stepOrder;
+    private Long stepOrderSub;
+    private BigDecimal standard;
+    private BigDecimal timeSpentPercentage;
 
-    public Long getLoginId() {
-        return loginId;
+    public SFEDashboardOperatorDataDTO() {
     }
 
-    public void setLoginId(Long loginId) {
-        this.loginId = loginId;
+    public SFEDashboardOperatorDataDTO(Object[] element) {
+        this.operator = (String) element[0];
+        this.operatorName = (String) element[1];
+        this.operatorCode = (String) element[2];
+        this.workOrder = (String) element[3];
+        this.partNumber = (String) element[4];
+        this.clockOn = (Date) element[5];
+        this.stepOrder = (element[6] != null) ? ((BigDecimal) element[6]).longValue() : 0;
+        this.stepOrderSub = (element[7] != null) ? ((BigDecimal) element[7]).longValue() : 0;
+        this.standard = ( element[8] != null ) ? (BigDecimal) element[8] : BigDecimal.ZERO;
+        this.timeSpentPercentage =( element[9] != null ) ? (BigDecimal) element[9] : BigDecimal.ZERO;
     }
 
-    public String getSupervisor() {
-        return supervisor;
-    }
-
-    public void setSupervisor(String supervisor) {
-        this.supervisor = supervisor;
-    }
-
-    public Long getPartNumber() {
-        return partNumber;
-    }
-
-    public void setPartNumber(Long partNumber) {
-        this.partNumber = partNumber;
-    }
-
-    public Long getWorkOrder() {
-        return workOrder;
-    }
-
-    public void setWorkOrder(Long workOrder) {
-        this.workOrder = workOrder;
-    }
-
-    public Long getClock_In_Out_Time() {
-        return clock_In_Out_Time;
-    }
-
-    public void setClock_In_Out_Time(Long clock_In_Out_Time) {
-        this.clock_In_Out_Time = clock_In_Out_Time;
-    }
-
-    public Long getOperator() {
+    public String getOperator() {
         return operator;
     }
 
-    public void setOperator(Long operator) {
+    public void setOperator(String operator) {
         this.operator = operator;
     }
 
-    public Long getOperatorCode() {
+    public String getOperatorName() {
+        return operatorName;
+    }
+
+    public void setOperatorName(String operatorName) {
+        this.operatorName = operatorName;
+    }
+
+    public String getOperatorCode() {
         return operatorCode;
     }
 
-    public void setOperatorCode(Long operatorCode) {
+    public void setOperatorCode(String operatorCode) {
         this.operatorCode = operatorCode;
     }
 
-    public Long getOperationStatus() {
-        return operationStatus;
+    public String getWorkOrder() {
+        return workOrder;
     }
 
-    public void setOperationStatus(Long operationStatus) {
-        this.operationStatus = operationStatus;
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
     }
 
-    public Long getDuration() {
-        return duration;
+    public String getPartNumber() {
+        return partNumber;
     }
 
-    public void setDuration(Long duration) {
-        this.duration = duration;
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 
-    public Long getStandard() {
+    public Date getClockOn() {
+        return clockOn;
+    }
+
+    public void setClockOn(Date clockOn) {
+        this.clockOn = clockOn;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public BigDecimal getStandard() {
         return standard;
     }
 
-    public void setStandard(Long standard) {
+    public void setStandard(BigDecimal standard) {
         this.standard = standard;
+    }
+
+    public BigDecimal getTimeSpentPercentage() {
+        return timeSpentPercentage;
+    }
+
+    public void setTimeSpentPercentage(BigDecimal timeSpentPercentage) {
+        this.timeSpentPercentage = timeSpentPercentage;
     }
 }

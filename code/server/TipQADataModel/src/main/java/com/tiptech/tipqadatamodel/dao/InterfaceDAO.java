@@ -1084,7 +1084,7 @@ public class InterfaceDAO {
                 tableName = "REPAIR_ORDER";
                 break;
             case "Inventory":
-                tableName = "LOT_TRANSACTION";
+                tableName = "INVENTORY_TRANSACTION";
                 break;
             case "Department":
                 tableName = "DEPARTMENT";
@@ -1103,6 +1103,9 @@ public class InterfaceDAO {
                 break;
             case "SNAssign":
                 tableName = "SNAssign";
+                break;
+            case "Contract":
+                tableName = "PROJECT";
                 break;
             default:
                 break;

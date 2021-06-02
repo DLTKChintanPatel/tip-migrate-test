@@ -1121,6 +1121,7 @@ public class TestInspectService {
             }
             CustomElementGetResponseDTO customElementData =  customdataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(record.getSnSpecInstructionsPk(), record.getSpecInstRev(), record.getBusinessUnit(), "SNS", "specificInstructions"));
             response.addElements(customElementData.getElements());
+            response.setCustomRecordDetail(customElementData.getCustomRecordDetail());
         }
         response.setSnSpecInstructionsList(snSpecInstructionsList);
         response.setAttachmentGrpList(attachmentGrpList);

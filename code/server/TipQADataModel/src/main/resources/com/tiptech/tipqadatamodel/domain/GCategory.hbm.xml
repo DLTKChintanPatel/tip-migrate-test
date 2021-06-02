@@ -36,7 +36,7 @@
             <column name="APPLIES_TO_APQ" length="1" not-null="true"></column>
         </property>
         <property name="appliesToFme" type="string">
-            <column name="APPLIES_TO_FME" length="1"></column>
+            <column name="APPLIES_TO_FME" length="1" not-null="true" default="'F'"></column>
         </property>
 
     </class>

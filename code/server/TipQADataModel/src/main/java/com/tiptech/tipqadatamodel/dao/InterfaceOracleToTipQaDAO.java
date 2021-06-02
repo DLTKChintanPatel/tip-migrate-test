@@ -1,4 +1,4 @@
-// LINT_TAG 208E51C10AE7C58D574D05667C7B471FAB3465BDC0EA26017052D58449C08490
+// LINT_TAG 2CD4B042A2BF417BF22A70853B6051A5171742C4041585084550E70815E1BA3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
+import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.SNAssignTransTypeList;
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -50,6 +51,8 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessSubAgentDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberRangeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TipqaHostSerialNumberDTO;
 import com.tiptech.tipqadatamodel.dto.TipqaInternalRcvrTransactDTO;
 import com.tiptech.tipqadatamodel.dto.TipqaRcvrTransactDTO;
@@ -60,6 +63,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -70,6 +75,7 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
@@ -77,8 +83,18 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -191,6 +207,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgInventoryTransactionsDAO stgInventoryTransactionsDAO;
+
+    @Autowired
+    private RiSerialsDAO riSerialsDAO;
+
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -1794,11 +1816,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             startingSn = itemFamily.getStartingSerialNumber();
         }
 
-        String endingSn = StringHelper.isNullorEmpty(itemFamily.getEndingSerialNumber()) ? "" : itemFamily.getEndingSerialNumber();
-
         Integer quantity = 1;
 
-        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity + (lastSerialNumberExist ? 1 : 0));
+        List<String> autoAssignSerials = autoGenerateSerialNumber(itemMaster, quantity, workOrder.getWorkOrder(), logId, agentInfo);
         // we need quantity number of serials after the lastSn; so we are taking one extra and will ignore the lastSn while saving
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
@@ -1876,11 +1896,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             startingSn = itemFamily.getStartingSerialNumber();
         }
 
-        String endingSn = StringHelper.isNullorEmpty(itemMaster.getEndingSerialNumber()) ? "" : itemFamily.getEndingSerialNumber();
-
         Integer quantity = orderQty - totalSn;
 
-        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity + (lastSerialNumberExist ? 1 : 0));
+        List<String> autoAssignSerials = autoGenerateSerialNumber(itemMaster, quantity, workOrder.getWorkOrder(), logId, agentInfo);
         // we need quantity number of serials after the lastSn; so we are taking one extra and will ignore the lastSn while saving
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
@@ -1922,168 +1940,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         itemFamily.setLastSerialNumberUsed(lastSn);
         businessUnitDAO.saveOrUpdateObject(itemFamily);
         return true;
-    }
-
-    // Code from serialNumberRangeService, since we cannot import service into dao
-    private List<String> getSerialWithPattern(String snPattern, String startingSn, String endingSn, Integer quantity) {
-        List<String> serials = new ArrayList<>();
-        String prefix;
-        String suffix;
-        String midstr;
-        int s;
-        int e = 0;
-        boolean intRange = false;
-
-        if (!StringHelper.isNullorEmpty(startingSn) && !serialPatternMatch(snPattern, startingSn)) {
-            return serials;
-        }
-
-        if (!StringHelper.isNullorEmpty(endingSn) && !serialPatternMatch(snPattern, endingSn)) {
-            return serials;
-        }
-
-        if (!StringHelper.isNullorEmpty(startingSn) && StringHelper.isNullorEmpty(endingSn) && quantity <= 0) {
-            // Only Stargin SN and pattern passed, return the SN
-            serials.add(startingSn);
-        } else if (StringHelper.isNullorEmpty(startingSn) && !StringHelper.isNullorEmpty(endingSn)) {
-            // Only Ending SN and pattern passed, ignore qty and return the SN
-            serials.add(endingSn);
-        } else {
-            s = snPattern.indexOf("?");
-            if (s > -1) {
-                e = (startingSn.length() - snPattern.length()) + (s + 1); // SN could be longer than pattern, need the offset
-                intRange = true;
-            } else {
-                Matcher matcher = Pattern.compile("[\\^#]").matcher(snPattern);
-                while (matcher.find()) {
-                    s = (s > -1) ? Integer.min(s, matcher.start()) : matcher.start();
-                    e = Integer.max(s, matcher.end());
-                }
-            }
-
-            prefix = startingSn.substring(0, s);
-            suffix = startingSn.substring(e, startingSn.length());
-            midstr = startingSn.substring(s, e);
-            serials = getSerialNumbers(midstr, endingSn, quantity, prefix, suffix, intRange);
-
-            String lastSn = serials.get(serials.size() - 1);
-            if(endingSn == null || endingSn.isEmpty()) {
-                endingSn = lastSn;
-            }
-            if (!StringHelper.isNullorEmpty(endingSn) && ((quantity > 0 && serials.size() != quantity) || lastSn.compareTo(endingSn) > 0)) {
-                serials.clear();
-            }
-        }
-
-        return serials;
-    }
-
-    public boolean serialPatternMatch(String snPattern, String serialNumber) {
-        boolean serialPassed = true;
-        int pos = 0;
-        char[] pattern = snPattern.toUpperCase().toCharArray();
-        char[] serial = serialNumber.toUpperCase().toCharArray();
-
-        if (serialNumber.length() != snPattern.length() && !snPattern.contains("?")) { // DDD: might need refactoring. Do not have time to do that 9/21/18
-            serialPassed = false;
-        } else {
-            OUTER:
-            for (int i = 0; i <= pattern.length - 1; i++) {
-                if (serial.length < pos) {
-                    serialPassed = false;
-                    break;
-                }
-
-                switch (pattern[i]) {
-                    case '#': // numeric character expected
-                        if (!Character.isDigit(serial[pos])) {
-                            serialPassed = false;
-                            break OUTER;
-                        }
-                        break;
-                    case '^': // alpha character expected
-                        if (!Character.isLetter(serial[pos])) {
-                            serialPassed = false;
-                            break OUTER;
-                        }
-                        break;
-                    case '?': // numeric range 1-n expected
-                        if (!Character.isDigit(serial[pos])) {
-                            serialPassed = false;
-                            break OUTER;
-                        } else {
-                            for (int x = pos; x <= serial.length - 1; x++) {
-                                if ((serial.length <= pos + 1) || !Character.isDigit(serial[pos + 1])) {
-                                    break;
-                                }
-                                pos++;
-                            }
-                        }
-                        break;
-                    default: // liternal match expected
-                        if (pattern[i] != serial[pos]) {
-                            serialPassed = false;
-                            break OUTER;
-                        }
-                        break;
-                }
-                pos++;
-            }
-        }
-        return serialPassed;
-    }
-
-    private List<String> getSerialNumbers(String startingSn, String endingSn, Integer quantity, String prefix, String suffix, boolean useIntRange) {
-        List<String> response = new ArrayList<>();
-        String nextSn = startingSn;
-        int i;
-
-        if (quantity > 0) {
-            for (i = 0; i < quantity; i++) {
-                response.add(prefix + nextSn + suffix);
-                nextSn = increment(nextSn, useIntRange);
-            }
-        } else if (!"".equals(endingSn)) {
-            String thisSn = "";
-            for (i = 0; i < 1000; i++) {  // Sanity check so we don't go into an infinite loop if ending SN will never match due to a pattern issue
-                thisSn = prefix + nextSn + suffix;
-                response.add(thisSn);
-                nextSn = increment(nextSn, useIntRange);
-                if (thisSn.equals(endingSn)) {
-                    break;
-                }
-            }
-        }
-
-        return response;
-    }
-
-    private String increment(String number, boolean useIntRange) {
-        if (useIntRange) {
-            // should be safe to cast as int, we've already verified from pattern that it's a number
-            int s = Integer.parseInt(number);
-            return Integer.toString(s + 1);
-        } else {
-            char[] cars = number.toUpperCase().toCharArray();
-            OUTER:
-            for (int i = cars.length - 1; i >= 0; i--) {
-                switch (cars[i]) {
-                    case 'Z':
-                        cars[i] = 'A';
-                        break;
-                    case '9':
-                        cars[i] = '0';
-                        break;
-                    default:
-                        if (Character.isLetterOrDigit(cars[i])) {
-                            cars[i]++;
-                            break OUTER;
-                        }
-                        break;
-                }
-            }
-            return String.valueOf(cars);
-        }
     }
 
     public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
@@ -4736,7 +4592,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     BigDecimal hostOrderNumber = (BigDecimal) queryResult[8 - salesOrderIndex];
                     stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
-                    stgReceiver.setInspectionStatusCode((String) queryResult[13]);
+                    stgReceiver.setInspectionStatusCode((String) queryResult[13 - salesOrderIndex] );
 
                     String hostOrganizationID =  queryResult[12 - salesOrderIndex].toString();
                     String wareHouse = stgReceiver.getWarehouse();
@@ -5822,5 +5678,661 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             logger.error("InterfaceOracleToTipQaDAO.processAgentPoClause Exception ", e);
         }
         return response;
+    }
+
+    public List<String> autoGenerateSerialNumber(GItemMaster itemMasterForGeneration, int targetNumberOfSerials,
+                                                 String workOrder, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        List<String> serialList = new ArrayList<>();
+        boolean removeStarting = false;
+        String startingSerial = "";
+
+        if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getLastSerialNumberUsed())) {
+            startingSerial = itemMasterForGeneration.getLastSerialNumberUsed();
+            removeStarting = true;
+            targetNumberOfSerials += 1;
+        } else if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
+            startingSerial = itemMasterForGeneration.getStartingSerialNumber();
+        }
+
+        if(serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
+            SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
+            serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
+            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
+                serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
+            }
+            serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
+            serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
+            serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());
+            serialNumberRangeRequestDTO.setQuantity(targetNumberOfSerials);
+            serialNumberRangeRequestDTO.setRemoveStarting(removeStarting);
+            serialNumberRangeRequestDTO.setCheckDupPnSn("P");
+            serialNumberRangeRequestDTO.setModuleType("G");
+            serialNumberRangeRequestDTO.setSnUniqueOrSnPn("P");
+
+            SerialNumberRangeResponseDTO responseDTO = getSerialNumberRangeAuto(serialNumberRangeRequestDTO);
+            if(!StringHelper.isNullorEmpty(responseDTO.getMessage())){
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Unable to auto assign work order serial numbers because %s",
+                                workOrder, responseDTO.getMessage()));
+            }else{
+                serialList = responseDTO.getSerialNumbers();
+            }
+        }
+        return serialList;
+    }
+
+    //The serial number generation methods below are originally added from SerialNumberRangeService for usage purpose. If the oracle
+    //erp is moved to service then these codes can be removed from here. A similar implementation  exists for Deltek ERP
+    //We will not need to pass the variables: boolean[] isSuccessful, String[] errMessage, Integer[] messageCode, String[] messageText
+    //These variables are global in SerialNumberRangeService
+
+    public boolean serialPatternMatch ( String snPattern, String serialNumber ) {
+        boolean serialPassed = true;
+        int pos = 0;
+        char[] pattern = snPattern.toUpperCase().toCharArray();
+        char[] serial = serialNumber.toUpperCase().toCharArray();
+
+        if(serialNumber.length() != snPattern.length() && !snPattern.contains("?") && !snPattern.contains("\\")) {
+            serialPassed = false;
+        }
+        else{
+            OUTER:
+            for ( int i = 0; i <= pattern.length - 1; i++ ) {
+                if ( serial.length < pos ) {
+                    serialPassed = false;
+                    break;
+                }
+
+                switch ( pattern[i] ) {
+                    case '#': // numeric character expected
+                        if ( !Character.isDigit( serial[pos] ) ) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                    case '^': // alpha character expected
+                        if ( !Character.isLetter( serial[pos] ) ) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                    case '?': // numeric range 1-n expected
+                        if ( !Character.isDigit( serial[pos] ) ) {
+                            serialPassed = false;
+                            break OUTER;
+                        } else {
+                            for ( int x = pos; x <= serial.length - 1; x++ ) {
+                                if ( ( serial.length <= pos + 1 ) || !Character.isDigit( serial[pos + 1] ) ) {
+                                    break;
+                                }
+                                pos++;
+                            }
+                        }
+                        break;
+                    case '\\':
+                        if (i + 2 < pattern.length) {
+                            if (pos + 1 >= serial.length) {
+                                serialPassed = false;
+                                break OUTER;
+                            }
+                            if (pattern[i + 1] == 'M' && pattern[i + 2] == 'M') {
+                                if(serial[pos] == '0') {
+                                    if(serial[pos + 1] == '0' || !Character.isDigit(serial[pos + 1])) {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    } else {
+                                        pos++;
+                                        i += 2;
+                                    }
+                                } else if(serial[pos] == '1') {
+                                    if(serial[pos + 1] != '0' && serial[pos + 1] != '1' && serial[pos + 1] != '2') {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    } else {
+                                        pos++;
+                                        i += 2;
+                                    }
+                                } else {
+                                    serialPassed = false;
+                                    break OUTER;
+                                }
+                            } else if (pattern[i + 1] == 'Y' && pattern[i + 2] == 'Y') {
+                                if(i + 4 < pattern.length) {
+                                    if(pos + 3 >= serial.length) {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    }
+                                    if (pattern[i + 3] == 'Y' && pattern[i + 4] == 'Y') {
+                                        if (Character.isDigit(serial[pos]) && serial[pos] != '0' &&
+                                                Character.isDigit(serial[pos + 1]) &&
+                                                Character.isDigit(serial[pos + 2]) &&
+                                                Character.isDigit(serial[pos + 3])) {
+                                            pos += 3;
+                                            i += 4;
+                                        }
+                                    } else {
+                                        if(Character.isDigit(serial[pos]) && Character.isDigit(serial[pos + 1])) {
+                                            pos++;
+                                            i += 2;
+                                        } else {
+                                            serialPassed = false;
+                                            break OUTER;
+                                        }
+                                    }
+                                } else {
+                                    if(Character.isDigit(serial[pos]) && Character.isDigit(serial[pos + 1])) {
+                                        pos++;
+                                        i += 2;
+                                    } else {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    }
+                                }
+                            } else {
+                                if ( pattern[i] != serial[pos] ) {
+                                    serialPassed = false;
+                                    break OUTER;
+                                }
+                            }
+                        } else {
+                            if ( pattern[i] != serial[pos] ) {
+                                serialPassed = false;
+                                break OUTER;
+                            }
+                        }
+                        break;
+                    default: // liternal match expected
+                        if ( pattern[i] != serial[pos] ) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                }
+                pos++;
+            }
+        }
+
+
+
+        return serialPassed;
+    }
+
+    @Transactional
+    public SerialNumberRangeResponseDTO getSerialNumberRangeAuto ( SerialNumberRangeRequestDTO requestDTO ) {
+        Session session = null;
+        try{
+            session = sessionFactory.openSession();
+            return getSerialNumberRange(session, requestDTO, true);
+        }catch (Exception e){
+            throw e;
+        }finally {
+            if(session != null){
+                session.close();
+            }
+        }
+    }
+
+    public SerialNumberRangeResponseDTO getSerialNumberRange ( Session session, SerialNumberRangeRequestDTO requestDTO, boolean isAutoGenerateSerial ) {
+        boolean [] isSuccessful = new boolean[]{true};
+        String[] errMessage = new String[]{""};
+        Integer[] messageCode = new Integer[]{0};
+        String[] messageText = new String[]{""};
+
+        List<String> serials = new ArrayList<>();
+        SerialNumberRangeResponseDTO responseDTO = new SerialNumberRangeResponseDTO();
+
+        // get special character handling, if any
+        String busUnit = requestDTO.getBusinessUnit();
+        GBusinessUnit gBusUnit = null;
+        if ( businessUnitDAO != null ) {
+            gBusUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
+        }
+        Pattern specialPat = null;
+        String specialChars = null;
+
+        if ( gBusUnit != null && "T".equals( gBusUnit.getActivateSnSpecialChars() ) && org.apache.commons.lang3.StringUtils.isNotEmpty( gBusUnit.getSpecialCharacters() ) ) {
+            boolean specialCheck = true;
+            if ( org.apache.commons.lang3.StringUtils.isNotEmpty( requestDTO.getPartNumber() ) ) {
+                List<String> buList = businessUnitDAO.getChildBusinessUnits( session, busUnit );
+                GItemMaster part = itemDAO.getItemMaster( requestDTO.getPartNumber(), buList, session );
+                if ( part != null && "T".equals( part.getAllowSnSpecialChars() ) ) {
+                    specialCheck = false;
+                }
+            }
+            if ( specialCheck ) {
+                specialChars = gBusUnit.getSpecialCharacters();
+                specialPat = getRegexFromCommaString( specialChars );
+            }
+        }
+
+        //
+        if ( StringHelper.isNullorEmpty( requestDTO.getStartingSerial() ) && StringHelper.isNullorEmpty( requestDTO.getEndingSerial() ) ) {
+            isSuccessful[0] = false;
+            messageCode[0] = 5;
+            errMessage[0] = "Invalid SerialRange request : no Starting or Ending Serial";
+        } else {
+            getUniqueSerials(session, serials, requestDTO, specialPat, isAutoGenerateSerial,
+                    isSuccessful, errMessage, messageCode, messageText);
+        }
+
+        if ( isSuccessful[0] ) {
+            responseDTO.setSerialNumbers( serials );
+        } else {
+            responseDTO.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+            responseDTO.setMessage( errMessage[0] );
+            responseDTO.setMessageCode( messageCode[0] );
+            responseDTO.setMessageText( messageText[0] );
+        }
+
+        return responseDTO;
+    }
+
+    public void getUniqueSerials(Session session, List<String> serials, SerialNumberRangeRequestDTO requestDTO,
+                                 Pattern specialPat, boolean isAutoGenerateSerial,
+                                 boolean[] isSuccessful, String[] errMessage, Integer[] messageCode, String[] messageText) {
+        if ( StringHelper.isNullorEmpty( requestDTO.getSerialPattern() ) ) {
+            List<String> tempSerials = getSerialNoPattern( requestDTO.getStartingSerial(), requestDTO.getEndingSerial(),
+                    requestDTO.getQuantity(), isSuccessful, errMessage, messageCode, messageText );
+            serials.addAll(tempSerials);
+        } else {
+            List<String> tempSerials = getSerialWithPattern( requestDTO.getSerialPattern(), requestDTO.getStartingSerial(),
+                    requestDTO.getEndingSerial(), requestDTO.getQuantity(), isSuccessful, errMessage, messageCode, messageText );
+            serials.addAll(tempSerials);
+        }
+
+        // serial special char check
+        if ( specialPat != null ) {
+            List<String> res = checkSpecialCharacters( specialPat, serials );
+            if ( !res.isEmpty() ) {
+                for ( String s : res ) {
+                    serials.remove( s );
+                }
+            }
+        }
+
+        if (serials.size() > 1 && requestDTO.isRemoveStarting()) {
+            serials.remove(0);
+        }
+
+        if ( isSuccessful[0] && !"N".equals( requestDTO.getCheckDupPnSn() ) && !StringHelper.isNullorEmpty( requestDTO.getModuleType() ) ) {
+            List<String> duplicateSerials = new ArrayList<>();
+            validateDuplicateSerial( session, serials, requestDTO, duplicateSerials,
+                    isSuccessful, errMessage, messageCode );
+
+            if(isAutoGenerateSerial && !duplicateSerials.isEmpty()) {
+                requestDTO.setStartingSerial(serials.get(serials.size() - 1));
+                requestDTO.setRemoveStarting(true);
+                requestDTO.setQuantity(duplicateSerials.size()+1);
+
+                serials.removeAll(duplicateSerials);
+                List<String> newSerialsToReplace = new ArrayList<>();
+
+                isSuccessful[0] = true;
+                errMessage[0] = "";
+                messageCode[0] = 0;
+                messageText[0] = "";
+                getUniqueSerials(session, newSerialsToReplace, requestDTO, specialPat, isAutoGenerateSerial,
+                        isSuccessful, errMessage, messageCode, messageText);
+                serials.addAll(newSerialsToReplace);
+            }
+
+        }
+    }
+
+    public Pattern getRegexFromCommaString ( String cs ) {
+        if ( org.apache.commons.lang.StringUtils.isEmpty( cs ) ) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder( 100 );
+        String arr[] = cs.split( "," );
+        for ( String item : arr ) {
+            if ( sb.length() > 0 ) {
+                sb.append( "|" );
+            }
+            sb.append( Pattern.quote( item ) );
+        }
+        Pattern pat = Pattern.compile( sb.toString() );
+        logger.debug( "getSerialDisallowRegex :" + pat.pattern() + ":" );
+        return pat;
+    }
+
+    public List<String> checkSpecialCharacters( Pattern specialPat, List<String> serials ) {
+        List<String> rejects = new ArrayList<>();
+        for ( String sn : serials ) {
+            Matcher m = specialPat.matcher( sn );
+            if ( m.find() ) {
+                rejects.add(sn);
+            }
+        }
+        return rejects;
+    }
+
+    private void validateDuplicateSerial ( Session session, List<String> serials, SerialNumberRangeRequestDTO requestDTO, List<String> duplicateSerials,
+                                           boolean[] isSuccessful, String[] errMessage, Integer[] messageCode ) {
+
+        boolean serialExists;
+        Set<String> newSerials = new HashSet<>( serials );
+
+        List<String> buList = getRelatedBusinessUnits(session, requestDTO.getBusinessUnit());
+
+        switch ( requestDTO.getModuleType() ) {
+            case "SI":
+                List<RiSerial> riSerials = riSerialsDAO.getRiSerialsByBU( session, requestDTO.getBusinessUnit() );
+                for ( RiSerial serial : riSerials ) {
+                    serialExists = newSerials.contains( serial );
+                    if ( serialExists ) {
+                        isSuccessful[0] = false;
+                        messageCode[0] = 4;
+                        errMessage[0] = "Duplicate serial number.";
+                        return;
+                    }
+                }
+                break;
+            case "G":
+                List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
+                duplicateSerials.addAll(duplicateSerialTemp);
+                if ( !duplicateSerials.isEmpty() ) {
+                    isSuccessful[0] = false;
+                    messageCode[0] = 4;
+                    errMessage[0] = "SERIAL_ALREADY_EXISTS";
+                    return;
+                }
+                break;
+            case "GCUST":
+                serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), buList );
+            default:
+                break;
+        }
+    }
+
+    public List<String> getRelatedBusinessUnits(Session session, String businessUnit) {
+        Set<String> bus = new HashSet<>();
+
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(businessUnit, session);
+
+
+        if(bu != null) {
+            bus.add(bu.getBusinessUnit());
+            List<String> res = businessUnitDAO.getChildBusinessUnits(session, businessUnit);
+            bus.addAll(res);
+            String parent = bu.getParentBu();
+            if(StringUtils.isNotEmpty(parent) ) {
+                res = businessUnitDAO.getChildBusinessUnits(session, parent);
+                bus.addAll(res);
+            }
+        }
+
+        List<String> response = new ArrayList<>();
+        response.addAll(bus);
+
+        return response;
+    }
+
+
+    private List<String> getSerialNoPattern ( String startingSn, String endingSn, Integer quantity,
+                                              boolean[] isSuccessful, String[] errMessage, Integer[] messageCode, String[] messageText) {
+        List<String> serials = new ArrayList<>();
+        StringBuilder patternEnd = new StringBuilder();
+        char s;
+
+        // Only 1 SN and no pattern, ignore qty and return the SN
+        if ( org.apache.commons.lang3.StringUtils.isNotEmpty( startingSn ) && org.apache.commons.lang3.StringUtils.isEmpty( endingSn ) ) {
+            serials.add( startingSn );
+        } else if ( org.apache.commons.lang3.StringUtils.isEmpty( startingSn ) && org.apache.commons.lang3.StringUtils.isNotEmpty( endingSn ) ) {
+            serials.add(endingSn);
+        } else if (startingSn.length() != endingSn.length()) {
+            errMessage[0] = "START_END_SERIAL_LENGTH_NOT_MATCH";
+            isSuccessful[0] = false;
+            messageCode[0] = 0;
+        } else {
+            // We need to figure out ending commonality and create a psuedo pattern to increment numeric
+            for ( int i = startingSn.length() - 1; i > 0; i-- ) {
+                s = startingSn.charAt( i );
+                if ( s == endingSn.charAt( i ) && !Character.isDigit( s ) ) {
+                    patternEnd.insert( 0, s );
+                } else {
+                    break;
+                }
+            }
+
+            if ( patternEnd.length() > 0 ) {
+                startingSn = startingSn.substring( 0, ( startingSn.length() - patternEnd.length() ) );
+            }
+
+            boolean intRange = false;
+            if ( StringHelper.isValidInteger(startingSn) && StringHelper.isValidInteger(endingSn) && startingSn.length() != endingSn.length()) {
+                intRange = true;
+            }
+
+            serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), intRange );
+
+            String lastSn = serials.get( serials.size() - 1 );
+            if (!StringHelper.isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
+                isSuccessful[0] = false;
+                if ( serials.size() == 1000) {
+                    errMessage[0] = "START_END_SERIAL_INVALID";
+                    messageCode[0] = 0;
+                } else {
+                    messageCode[0] = 1;
+                    messageText[0] = lastSn;
+                    errMessage[0] = "Ending Serial Number does not match expected value of " + lastSn;
+                }
+                serials.clear();
+            }
+        }
+
+        return serials;
+    }
+
+    private List<String> getSerialWithPattern ( String snPattern, String startingSn, String endingSn, Integer quantity,
+                                                boolean[] isSuccessful, String[] errMessage, Integer[] messageCode, String[] messageText) {
+        List<String> serials = new ArrayList<>();
+        String prefix;
+        String suffix;
+        String midstr;
+        int s;
+        int e = 0;
+        boolean intRange = false;
+
+        if ( !StringHelper.isNullorEmpty( startingSn ) && !serialPatternMatch( snPattern, startingSn ) ) {
+            isSuccessful[0] = false;
+            messageCode[0] = 2;
+            errMessage[0] = "Starting Serial does not match pattern. ";
+            return serials;
+        }
+
+        if ( !StringHelper.isNullorEmpty( endingSn ) && !serialPatternMatch( snPattern, endingSn ) ) {
+            isSuccessful[0] = false;
+            messageCode[0] = 3;
+            errMessage[0] = "Ending Serial does not match pattern. ";
+            return serials;
+        }
+
+        if ( !StringHelper.isNullorEmpty( startingSn ) && StringHelper.isNullorEmpty( endingSn ) && quantity <= 0 ) {
+            // Only Stargin SN and pattern passed, return the SN
+            serials.add( startingSn );
+        } else if ( StringHelper.isNullorEmpty( startingSn ) && !StringHelper.isNullorEmpty( endingSn ) ) {
+            // Only Ending SN and pattern passed, ignore qty and return the SN
+            serials.add( endingSn );
+        } else {
+            // We need to remove pattern prefix & suffix, and increment remainder
+            //  To do this we need to:
+            //   - find the 1st and last instance of pattern variables,
+            //   - remove the prefix & suffix from the starting serial
+            //   - increment the remaining value
+            //   - add prefix & suffix back to the range of SN's
+            //   - compare # returned to ensure we found the correct quantity
+//            System.out.println(" Search: " + snPattern);
+
+            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentDBDate());
+            snPattern = snPatternAndSns.getLeft();
+            startingSn = snPatternAndSns.getMiddle();
+            endingSn = snPatternAndSns.getRight();
+
+            // need to deal with the ? pattern, which means a range of numbers.. ie. ? = 1 to 999 etc
+            // if found we can exclude other items. using variable length numbers makes the rest of the pattern options useless
+            s = snPattern.indexOf( "?" );
+            if ( s > -1 ) {
+                e = ( startingSn.length() - snPattern.length() ) + ( s + 1 ); // SN could be longer than pattern, need the offset
+                intRange = true;
+            } else {
+                Matcher matcher = Pattern.compile( "[\\^#]" ).matcher( snPattern );
+                while ( matcher.find() ) {
+                    s = ( s > -1 ) ? Integer.min( s, matcher.start() ) : matcher.start();
+                    e = Integer.max( s, matcher.end() );
+                }
+            }
+
+            prefix = startingSn.substring( 0, s );
+            suffix = startingSn.substring( e, startingSn.length() );
+            midstr = startingSn.substring( s, e );
+
+            serials = getSerialNumbers( midstr, endingSn, quantity, prefix, suffix, intRange );
+
+            String lastSn = serials.get( serials.size() - 1 );
+            if ( !StringHelper.isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
+                serials.clear();
+                isSuccessful[0] = false;
+                messageCode[0] = 1;
+                messageText[0] = lastSn;
+                errMessage[0] = "Ending Serial Number does not match expected value of " + lastSn;
+            }
+        }
+
+        return serials;
+    }
+
+    private List<String> getSerialNumbers ( String startingSn, String endingSn, Integer quantity, String prefix, String suffix, boolean useIntRange ) {
+        List<String> response = new ArrayList<>();
+        String nextSn = startingSn;
+        String thisSn = "";
+        int i;
+
+        if ( quantity > 0 ) {
+            for ( i = 0; i < quantity; i++ ) {
+                thisSn = prefix + nextSn + suffix;
+                response.add( thisSn );
+                nextSn = increment( nextSn, useIntRange );
+                if ( thisSn.equals( endingSn ) ) {
+                    break;
+                }
+            }
+        } else if ( !"".equals( endingSn ) ) {
+            for ( i = 0; i < 1000; i++ ) {  // Sanity check so we don't go into an infinite loop if ending SN will never match due to a pattern issue
+                thisSn = prefix + nextSn + suffix;
+                response.add( thisSn );
+                nextSn = increment( nextSn, useIntRange );
+                if ( thisSn.equals( endingSn ) ) {
+                    break;
+                }
+            }
+        }
+
+        return response;
+    }
+
+    private String increment ( String number, boolean useIntRange ) {
+        if ( useIntRange ) {
+            // should be safe to cast as int, we've already verified from pattern that it's a number
+            int s = Integer.parseInt( number );
+            return Integer.toString( s + 1 );
+        } else {
+            char[] cars = number.toUpperCase().toCharArray();
+            OUTER:
+            for ( int i = cars.length - 1; i >= 0; i-- ) {
+                switch ( cars[i] ) {
+                    case 'Z':
+                        cars[i] = 'A';
+                        break;
+                    case '9':
+                        cars[i] = '0';
+                        break;
+                    default:
+                        if ( Character.isLetterOrDigit( cars[i] ) ) {
+                            cars[i]++;
+                            break OUTER;
+                        }
+                        break;
+                }
+            }
+            return String.valueOf( cars );
+        }
+    }
+
+    public Triple<String, String, String> insertDates(String snPattern, String startingSn, String endingSn, Date now) {
+        StringBuilder sbSnPattern = new StringBuilder();
+        StringBuilder sbStartingSn = new StringBuilder();
+        StringBuilder sbEndingSn = !isNull(endingSn) ? new StringBuilder() : null;
+        int index;
+        while((index = snPattern.indexOf("\\")) != -1) {
+            if (index > startingSn.length() || (!isNull(endingSn) && index > endingSn.length())) {
+                break;
+            }
+            sbSnPattern.append(snPattern.substring(0, index));
+            sbStartingSn.append(startingSn.substring(0, index));
+            snPattern = snPattern.substring(index);
+            startingSn = startingSn.substring(index);
+            if(!isNull(endingSn)) {
+                sbEndingSn.append(endingSn.substring(0, index));
+                endingSn = endingSn.substring(index);
+            }
+            boolean found = false;
+            if(snPattern.length() >= 5 && "\\YYYY".equals(snPattern.substring(0, 5))) {
+                DateFormat df = new SimpleDateFormat("yyyy");
+                String year = df.format(now);
+                sbSnPattern.append(year);
+                sbStartingSn.append(year);
+                snPattern = snPattern.substring(5);
+                startingSn = startingSn.substring(4);
+                if(!isNull(endingSn)) {
+                    sbEndingSn.append(year);
+                    endingSn = endingSn.substring(4);
+                }
+                found = true;
+            }
+            if(!found && snPattern.length() >= 3) {
+                if("\\YY".equals(snPattern.substring(0, 3))) {
+                    DateFormat df = new SimpleDateFormat("yy");
+                    String year = df.format(now);
+                    sbSnPattern.append(year);
+                    sbStartingSn.append(year);
+                    snPattern = snPattern.substring(3);
+                    startingSn = startingSn.substring(2);
+                    if(!isNull(endingSn)) {
+                        sbEndingSn.append(year);
+                        endingSn = endingSn.substring(2);
+                    }
+                    found = true;
+                } else if("\\MM".equals(snPattern.substring(0, 3))) {
+                    DateFormat df = new SimpleDateFormat("MM");
+                    String month = df.format(now);
+                    sbSnPattern.append(month);
+                    sbStartingSn.append(month);
+                    snPattern = snPattern.substring(3);
+                    startingSn = startingSn.substring(2);
+                    if(!isNull(endingSn)) {
+                        sbEndingSn.append(month);
+                        endingSn = endingSn.substring(2);
+                    }
+                    found = true;
+                }
+            }
+            if(!found) {
+                sbSnPattern.append("\\");
+                sbStartingSn.append("\\");
+                snPattern = snPattern.substring(1);
+                startingSn = startingSn.substring(1);
+                if(!isNull(endingSn)) {
+                    sbEndingSn.append("\\");
+                    endingSn = endingSn.substring(1);
+                }
+            }
+        }
+        sbSnPattern.append(snPattern);
+        sbStartingSn.append(startingSn);
+        if(!isNull(endingSn)) {
+            sbEndingSn.append(endingSn);
+        }
+        return new ImmutableTriple<String, String, String>(sbSnPattern.toString(), sbStartingSn.toString(), !isNull(sbEndingSn) ? sbEndingSn.toString() : null);
     }
 }

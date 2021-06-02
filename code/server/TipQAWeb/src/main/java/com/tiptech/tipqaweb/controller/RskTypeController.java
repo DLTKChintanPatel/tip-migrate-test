@@ -95,20 +95,20 @@ public class RskTypeController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/updateSaveRskTypeRecord", method = RequestMethod.PUT)
-    public @ResponseBody
-    RskTypeUpdateSaveResponseDTO updateSaveRskTypeRecord(@RequestBody RskTypeUpdateSaveRequestDTO request){
-        RskTypeUpdateSaveResponseDTO response = null;
-        try {
-            response = rskTypeService.updateSaveRskTypeRecord(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new RskTypeUpdateSaveResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+//    @RequestMapping(value = "rsk/updateSaveRskTypeRecord", method = RequestMethod.PUT)
+//    public @ResponseBody
+//    RskTypeUpdateSaveResponseDTO updateSaveRskTypeRecord(@RequestBody RskTypeUpdateSaveRequestDTO request){
+//        RskTypeUpdateSaveResponseDTO response = null;
+//        try {
+//            response = rskTypeService.updateSaveRskTypeRecord(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new RskTypeUpdateSaveResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 
 
 //    @RequestMapping(value = "ca/getCaTypeHistList", method = RequestMethod.PUT)

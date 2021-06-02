@@ -1,4 +1,4 @@
-// LINT_TAG 24E962410728DEB9F1887EB9FEE6E5CF12F7FA81665EECCB5C406EB6587E0F59
+// LINT_TAG 45CC586CE202F8C658FBD0C7C0D73845EE28224CF236774B3FE90BB2F0F5496B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1269,6 +1269,10 @@ public class InterfaceToTipQaDataService {
             if (shouldProcessSnLower) {
                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                 snBomLowerExt = stgBomDAO.setBomLowerExtFromItemMasterExt(snBomLowerExt, stgBomlower.getBusinessUnit(), stgBomlower.getLlPartNumber());
+                if(EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                    snBomLower = stgBomDAO.setAdditionalLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
+                }
+
                 snBomLower.setLlUlsn(snBomUpper.getUlsn());
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
@@ -5326,6 +5330,7 @@ public class InterfaceToTipQaDataService {
                 isRouteRevisionChanged = false;
                 long newRouteRevision = 0;
                 long prevRouteRevision = 0;
+                Date currentDate = dateUtils.getCurrentDBDate();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Routing record: " + stgRouting.getOperationCode(), logs);
@@ -5398,6 +5403,8 @@ public class InterfaceToTipQaDataService {
                             if (gRouting.getWorkOrder() == null) {
                                 gRouting.setWorkOrder("N/A");
                             }
+                            gRouting.setDateModified(currentDate);
+                            gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             Boolean saveResult = true;
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
@@ -5486,6 +5493,8 @@ public class InterfaceToTipQaDataService {
                         if (!newRecord) {
                             // inactive RC with max rev
                             gRouting.setRStatus("I");
+                            gRouting.setDateModified(currentDate);
+                            gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, false);
 
                             prevRouteRevision = gRouting.getRouteRev();
@@ -5495,6 +5504,8 @@ public class InterfaceToTipQaDataService {
                             newRouteRevision = gRouting.getRouteRev();
                             isRouteRevisionChanged = true;
                             gRouting.setRStatus("A");
+                            gRouting.setDateModified(currentDate);
+                            gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, true);
                             } catch (Exception ex) {
@@ -6033,7 +6044,21 @@ public class InterfaceToTipQaDataService {
                         if (riPoDistributions != null) {
                             riPoDistributions.setQtyCorrected((
                                     (riPoDistributions.getQtyCorrected() != null) ? riPoDistributions.getQtyCorrected().add(quantity) : quantity));
+                            BigDecimal newOpenQty = riPoDistributions.getQtyOpen().add(quantity.abs());
+                            riPoDistributions.setQtyOpen(newOpenQty);
                             riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+
+                            //update open Qty in remaining riPoDistribution records with same distribution ID(For ASN Type Receiver we need to update all records with same distribution ID)
+                            List<RiPoDistributions> riPoDistributionsbyPoDistIdList = riPoDistributionsDAO.getRiPodistributionsByPoDistIdList(
+                                    riPoDistributions.getBusinessUnit(), riPoDistributions.getPoDistributionId(), riPoDistributions.getReceiverNum());
+                            if (riPoDistributionsbyPoDistIdList != null && riPoDistributionsbyPoDistIdList.size() > 0) {
+                                for (RiPoDistributions riPoDistRecord : riPoDistributionsbyPoDistIdList) {
+                                    if (riPoDistRecord.getRiPoDistributionsPk() != riPoDistributions.getRiPoDistributionsPk()) {
+                                        riPoDistRecord.setQtyOpen(riPoDistributions.getQtyOpen());
+                                        riPoDistributionsDAO.savePoDistribution(riPoDistRecord);
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -6560,7 +6585,7 @@ public class InterfaceToTipQaDataService {
 
                 String receiptNumParam = stgReceiver.getReceiptNum();
                 if (prefixReceiver) {
-                    receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
+                    receiptNumParam = stgReceiver.getHostOrganization() + "-" + receiptNumParam;
                 }
 
                 if(isCombined) {

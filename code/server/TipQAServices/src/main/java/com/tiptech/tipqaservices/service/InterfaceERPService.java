@@ -1,4 +1,4 @@
-// LINT_TAG E10AF716FF48D98BE82C101F98772DC0B91F9A49C9A05B433AC1C73F5EBE73B6
+// LINT_TAG 4DD7A8CA4679173754B1AE5B98C5AC334109A091609DFEC612565C65FA66BF44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -178,7 +179,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
         if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
-            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '1' and Werks eq '0001'&"); //todo ASk question about test URL
+            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '43' and Werks eq '0001' &$expand=NavItemPartNo&"); //todo ASk question about test URL
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {
@@ -556,6 +557,18 @@ public class InterfaceERPService extends BaseBackgroundService {
                     "InterfaceERPService.purgeInterfaceRecords Exception: " + e.getMessage());
             logger.error("InterfaceERPService.purgeInterfaceRecords Exception ", e);
         }
+    }
+
+    public void logExceptionForAgent(Exception ex, String functionName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                functionName + " Exception: " + ex.getMessage(), logs, stackTrace);
+        logger.error(functionName + " Exception: ", ex);
+    }
+
+    public void completeAgentLogForAgent(String AgentName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        agentLog.pushAgentLog(logs, true);
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
     }
 
 

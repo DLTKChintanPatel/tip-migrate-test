@@ -1930,11 +1930,19 @@ public class ReceivingInspectionService {
         return sb.toString();
     }
 
-    private String validateByPartTrace(List<RiTransact> tList, GItemMaster part) {
+    private String validateByPartTrace(List<RiTransact> tList, GItemMaster part, BigDecimal receiverQty) {
         StringBuilder fkey = new StringBuilder(256);
         boolean found = true;
         tList = !isNull(tList) ? tList : new ArrayList<>();
         if(part != null) {
+            BigDecimal recordedQty = BigDecimal.ZERO;
+            if(!tList.isEmpty()) {
+                for(RiTransact rt : tList) {
+                    if(rt.getQtySn() != null) {
+                        recordedQty = recordedQty.add(rt.getQtySn());
+                    }
+                }
+            }
             if("T".equals(part.getTraceBySerialNumber())) {
                 found = true;
                 for(RiTransact rt : tList) {
@@ -1944,6 +1952,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -1960,6 +1970,8 @@ public class ReceivingInspectionService {
                 }
                 if(tList == null || tList.isEmpty()) {
                     found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
@@ -1974,6 +1986,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -1990,6 +2004,8 @@ public class ReceivingInspectionService {
                 }
                 if(tList == null || tList.isEmpty()) {
                     found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
@@ -2004,6 +2020,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -2020,6 +2038,8 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(tList == null || tList.isEmpty()) {
+                    found = false;
+                } else if(recordedQty.compareTo(receiverQty) < 0){
                     found = false;
                 }
                 if(!found) {
@@ -2186,7 +2206,7 @@ public class ReceivingInspectionService {
 
             String fkey = validateByPartTrace(
                     req.getSerialList(),
-                    getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
+                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster), riRecord.getLotQty());
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -2543,7 +2563,7 @@ public class ReceivingInspectionService {
                     }
                 }
 
-                if(req.isCheckForAutomation()) {
+                if(req.isCheckForAutomation() && !"S".equals(riRecord.getInspOrigin())) {
                     boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
                     if(!isFaiRequired) {
                         //Check for automated completion using certified supplier and part
@@ -4733,7 +4753,7 @@ public class ReceivingInspectionService {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part));
+            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part), riRecord.getLotQty());
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -6436,7 +6456,7 @@ public class ReceivingInspectionService {
 
                 GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-                String fkey = validateByPartTrace(req.getTransactList(), part);
+                String fkey = validateByPartTrace(req.getTransactList(), part, riRecord.getLotQty());
                 //If autocompleting because of certified supplier/part or matching completed source inspection than User must have accepted all warnings earlier. hence we don't need to warn again. For skip lot completion default behaviour will continue
                 if(fkey.length() > 0 && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                     ResultAndMessage resultPair = new ResultAndMessage();
@@ -8948,7 +8968,10 @@ public class ReceivingInspectionService {
             Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
             Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
             Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
-            if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Long numberOfDays = riMaster.getLastInspection() != null ? dateUtils.differenceInDays(riMaster.getLastInspection(), currentDate) : 0;
+
+            if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots && (riMaster.getLastInspection() == null || riMaster.getOverrideDays() == null || riMaster.getOverrideDays() == 0 || (numberOfDays <= riMaster.getOverrideDays()))) {
                 //Close RI after all conditions are met for completion
                 boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT", isFromInterface);
 

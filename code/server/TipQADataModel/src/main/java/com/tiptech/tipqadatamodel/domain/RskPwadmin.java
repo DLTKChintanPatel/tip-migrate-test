@@ -23,9 +23,9 @@ public class RskPwadmin extends DomainBase implements Pwadmin {
      private String allowProcWcl;
      private String allowSubscribeOwnLogin;
      private String allowSubscribeAllLogin;
-     private String alwUserToOverrideRiskTypeCa;
+     private String alwReassignEmailCc;
 
-    public void update(long rskPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin,String alwUserToOverrideRiskTypeCa) {
+    public void update(long rskPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin,String alwReassignEmailCc) {
         this.rskPwadminPk = rskPwadminPk;
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;
@@ -41,7 +41,7 @@ public class RskPwadmin extends DomainBase implements Pwadmin {
         this.allowProcWcl = allowProcWcl;
         this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
-        this.alwUserToOverrideRiskTypeCa = alwUserToOverrideRiskTypeCa;
+        this.alwReassignEmailCc = alwReassignEmailCc;
     }
 
     public long getRskPwadminPk() {
@@ -168,12 +168,12 @@ public class RskPwadmin extends DomainBase implements Pwadmin {
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
     }
 
-    public String getAlwUserToOverrideRiskTypeCa() {
-        return alwUserToOverrideRiskTypeCa;
+    public String getAlwReassignEmailCc() {
+        return alwReassignEmailCc;
     }
 
-    public void setAlwUserToOverrideRiskTypeCa(String alwUserToOverrideRiskTypeCa) {
-        this.alwUserToOverrideRiskTypeCa = alwUserToOverrideRiskTypeCa;
+    public void setAlwReassignEmailCc(String alwReassignEmailCc) {
+        this.alwReassignEmailCc = alwReassignEmailCc;
     }
 }
 

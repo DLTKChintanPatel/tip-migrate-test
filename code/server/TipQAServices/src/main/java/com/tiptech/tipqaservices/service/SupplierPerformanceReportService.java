@@ -293,7 +293,7 @@ public class SupplierPerformanceReportService {
         cal.set(endYearNcDetails, endMonthNcDetails-1, 1); //Year, month and day of month
         Date fromDateNcDetails = cal.getTime();
 
-        List<PoDetailsDTO> poDetailsData =  supplierPerformancePoDAO.getPoDetailsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDatePoDetails, toDate);
+        List<PoDetailsDTO> poDetailsData =  supplierPerformancePoDAO.getPoDetailsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDatePoDetails, toDate, reportSetup);
         JRBeanCollectionDataSource dataSource6 = new JRBeanCollectionDataSource(poDetailsData);
         List<Correct> caDetailsData = supplierPerformanceCaDAO.getSupplierCaRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDateCaDetails, toDate);
         JRBeanCollectionDataSource dataSource7 = new JRBeanCollectionDataSource(caDetailsData);
