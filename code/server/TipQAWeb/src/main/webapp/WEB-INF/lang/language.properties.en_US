@@ -10625,3 +10625,7 @@ LAST_3_MONTHS = Last 3 Months
 LAST_7_DAYS = Last 7 Days
 LAST_24_HOURS = Last 24 Hours
 LAST_8_HOURS = Last 8 Hours
+TASK_PERCENT_COMPLETE = Task % Complete
+TASK_DATE_EXTENDED = Task Date Extended
+TASK_DATE_COMPLETED = Task Date Completed
+TASK_RISK_ASSESSMENT_LEVEL = Risk Assessment Level
