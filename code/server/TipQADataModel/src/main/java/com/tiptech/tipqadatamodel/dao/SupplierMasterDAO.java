@@ -1001,7 +1001,8 @@ public class SupplierMasterDAO {
                         String defaultSiteCode,
                         String vendorNum,
                         String siteCode,
-                        SupplierSiteDataMigrationDTO ssdmDTO) {
+                        SupplierSiteDataMigrationDTO ssdmDTO,
+                       long latestSupplierRevision) {
         
         boolean response = false; 
         Transaction tx = null;
@@ -1012,7 +1013,7 @@ public class SupplierMasterDAO {
             response = supplierPartCertificationsDAO.migratePnCerts(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getPnCerts(), ssdmDTO.getPnListForCerts());
             
             if (response) {
-                response = supplierProcessCapabilityDAO.migrateCapabalityCodes(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getProcessCapabilityCodes(), ssdmDTO.getProcessCodeList());
+                response = supplierProcessCapabilityDAO.migrateCapabalityCodes(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getProcessCapabilityCodes(), ssdmDTO.getProcessCodeList(), latestSupplierRevision);
             }
 
             if (response) {

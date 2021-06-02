@@ -1,4 +1,4 @@
-// LINT_TAG 441C4C3A7CE115B25AAB11ECA3D4C43318280E0AAB9523F68EAEBBF7600C5EEE
+// LINT_TAG 51A8FB9690D9AE347421DA6341A34ABF5A9EC527987286DE926F1A3D04B90929
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,7 +330,8 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return response;
     }
     
-    public boolean migrateCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPCodes> processCapabilityCodes, List<String> processCodeList) {
+    public boolean migrateCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPCodes> processCapabilityCodes, List<String> processCodeList,
+                                          long latestSupplierRevision) {
         
         boolean response = false;
         try {
@@ -341,6 +342,8 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
                     BeanUtils.copyProperties(pCode, pCodeWithSite); 
                     pCodeWithSite.setSiteCode(siteCode);
                     session.save(pCodeWithSite);
+                    SrPCodesHist hist = makeHistoryObjectForSrPCodes(pCodeWithSite, latestSupplierRevision, false);
+                    session.save(hist);
                 }
             }
             response = true;
