@@ -1390,7 +1390,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
         stgBomLower.setLlQuantity(lowerBomObject.get("Menge").decimalValue());
         stgBomLower.setLlQtyType("A");
-        stgBomLower.setLlEffectStartDate(new Date(lowerBomObject.get("Datuv").asLong()));
+        stgBomLower.setLlEffectStartDate(parseDateFromJSON(lowerBomObject.get("Datuv").asText()));
         stgBomLower.setLlEffectEndDate(parseDateFromJSON(lowerBomObject.get("Datub").asText()));
         stgBomLower.setLlComponentReleaseDate(stgBomLower.getLlEffectStartDate());
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
