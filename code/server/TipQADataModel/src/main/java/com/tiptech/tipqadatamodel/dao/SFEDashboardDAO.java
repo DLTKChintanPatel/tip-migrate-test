@@ -44,8 +44,10 @@ public class SFEDashboardDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         String Interval = interval;
 
-        sql.append(" SELECT DISTINCT  I.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,I.OPERATION_CODE,G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,I.CLOCK_IN_OUT_TIME,\n");
-        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
+        sql.append("SELECT DISTINCT  I.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,I.OPERATION_CODE,G_WORK_ORDERS.WORK_ORDER, \n");
+        sql.append("G_WORK_ORDERS.PART_NUMBER,I.CLOCK_IN_OUT_TIME,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,\n");
+        sql.append("(DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
+        sql.append("WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
         sql.append("CAST((((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(WOS.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
         sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
@@ -79,7 +81,6 @@ public class SFEDashboardDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
-
         List<Object[]> queryResult = query.list();
         operatorList = new ArrayList<>();
 
@@ -99,20 +100,23 @@ public class SFEDashboardDAO extends BaseDAO {
         List<SFEDashboardRecentActivityDataDTO> recentActivityList = null;
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, I.CLOCK_IN_OUT_TIME,G_WORK_ORDERS.WORK_ORDER\n");
+        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, I.CLOCK_IN_OUT_TIME,G_WORK_ORDERS.WORK_ORDER,\n");
+        sql.append("(DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
+        sql.append("WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
+        sql.append("CAST((((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(WOS.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
         sql.append("LEFT JOIN SFE_CLOCK I ON I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
         sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
         sql.append(" WHERE I.LOGINID = :loginId AND I.BUSINESS_UNIT=:businessUnit \n");
         sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-        sql.append(" AND NOT EXISTS ( \n");
-        sql.append(" SELECT 1 \n");
-        sql.append("FROM SFE_CLOCK O \n");
-        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
-        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
-        sql.append("AND TRANSACT_TYPE = 'O' \n");
-        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-        sql.append(") \n");
+//        sql.append(" AND NOT EXISTS ( \n");
+//        sql.append(" SELECT 1 \n");
+//        sql.append("FROM SFE_CLOCK O \n");
+//        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
+//        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
+//        sql.append("AND TRANSACT_TYPE = 'O' \n");
+//        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
+//        sql.append(") \n");
         sql.append(" ORDER BY I.CLOCK_IN_OUT_TIME DESC \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -134,10 +138,9 @@ public class SFEDashboardDAO extends BaseDAO {
 //        try {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT distinct NONCONFORM.NCNUMBER,NONCONFORM.OPERATION_CODE,NC_PN AS PART_NUMBER,NC_INSPECTOR AS AUTHOR, \n");
-        sql.append("NC_WHO_RESP AS RESPONSIBLE,NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER \n");
-        sql.append("FROM NONCONFORM  INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = NONCONFORM.OPERATION_CODE \n");
-        sql.append(" AND WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
+        sql.append("SELECT distinct NONCONFORM.NCNUMBER,NONCONFORM.OPERATION_CODE,NONCONFORM.NC_PN AS PART_NUMBER,NONCONFORM.NC_INSPECTOR AS AUTHOR, \n");
+        sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER \n");
+        sql.append("FROM NONCONFORM  INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
         sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND  NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
