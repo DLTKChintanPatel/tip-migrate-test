@@ -1,4 +1,4 @@
-// LINT_TAG 45CC586CE202F8C658FBD0C7C0D73845EE28224CF236774B3FE90BB2F0F5496B
+// LINT_TAG 622F5CDDA5C03F774AB9F0F6FAFE37841B1B8117CD9C521698A5D93E2A53351C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9631,7 +9631,7 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private boolean shouldProcessAltItem(AgentInfoDTO agentInfo) {
-        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue());
+        return !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
     }
 
     private Boolean processSubAgentAltItem(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
