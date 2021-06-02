@@ -37,28 +37,44 @@ public class SFEDashboardDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
 
-    public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit) {
+    public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit,String interval) {
         List<SFEDashboardOperatorDataDTO> operatorList = null;
 //        try {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
+        String Interval = interval;
 
-        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,\n");
-        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS AS STANDARD,\n");
-        sql.append("(((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/WOS.OPERATION_HOURS) * 100) AS TIME_SPENT_PERCENTAGE \n");
+        sql.append(" SELECT DISTINCT  I.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,I.OPERATION_CODE,G_WORK_ORDERS.WORK_ORDER,G_WORK_ORDERS.PART_NUMBER,I.CLOCK_IN_OUT_TIME,\n");
+        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
+        sql.append("CAST((((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(WOS.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
         sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
         sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
         sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =I.LOGINID \n");
+        sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
         sql.append(" WHERE AC_IDS_BUM.SUPERVISOR = :loginId AND WOS.BUSINESS_UNIT=:businessUnit \n");
-        sql.append(" AND NOT EXISTS ( \n");
-        sql.append(" SELECT 1 \n");
-        sql.append("FROM SFE_CLOCK O \n");
-        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
-        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
-        sql.append("AND TRANSACT_TYPE = 'O' \n");
-        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-        sql.append("); \n");
+        if ( "3M".equals( Interval ) ) {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+        } else if("7D".equals( Interval ))
+        {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
+        } else if("24H".equals( Interval )) {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
+       } else if("8H".equals( Interval )) {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
+       }else {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+        }
+          sql.append("ORDER BY I.CLOCK_IN_OUT_TIME DESC \n");
+//        sql.append(" AND NOT EXISTS ( \n");
+//        sql.append(" SELECT 1 \n");
+//        sql.append("FROM SFE_CLOCK O \n");
+//        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
+//        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
+//        sql.append("AND O.LOGINID = I.LOGINID \n");
+//        sql.append("AND TRANSACT_TYPE = 'O' \n");
+//        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
+//        sql.append(") \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -78,40 +94,30 @@ public class SFEDashboardDAO extends BaseDAO {
         return operatorList;
     }
 
-    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId) {
+    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId,String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardRecentActivityDataDTO> recentActivityList = null;
-//        try {
+
         StringBuilder sql = new StringBuilder(2048);
-
-        sql.append("SELECT DISTINCT SFC.LOGINID, SFC.OPERATION_CODE, \n");
-        sql.append("SFC.CLOCK_IN_OUT_TIME,SFC.WORK_ORDER \n");
-        sql.append("FROM SFE_CLOCK SFC \n");
-        sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = SFC.OPERATION_CODE AND WOS.WORK_ORDER = SFC.WORK_ORDER \n");
-        sql.append("WHERE SFC.LOGINID=:loginId \n");
-
-
-
-
-//        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, G_WORK_ORDERS.WORK_ORDER\n");
-//        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS AS STANDARD,\n");
-//        sql.append("DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()) AS 'TIME_SPENT' \n");
-//        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-//        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
-//        sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
-//        sql.append(" WHERE I.LOGINID = :loginId AND I.BUSINESS_UNIT=:businessUnit \n");
-//        sql.append(" AND NOT EXISTS ( \n");
-//        sql.append(" SELECT 1 \n");
-//        sql.append("FROM SFE_CLOCK O \n");
-//        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
-//        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
-//        sql.append("AND TRANSACT_TYPE = 'O' \n");
-//        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-//        sql.append("); \n");
+        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, I.CLOCK_IN_OUT_TIME,G_WORK_ORDERS.WORK_ORDER\n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
+        sql.append("LEFT JOIN SFE_CLOCK I ON I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
+        sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
+        sql.append(" WHERE I.LOGINID = :loginId AND I.BUSINESS_UNIT=:businessUnit \n");
+        sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+        sql.append(" AND NOT EXISTS ( \n");
+        sql.append(" SELECT 1 \n");
+        sql.append("FROM SFE_CLOCK O \n");
+        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
+        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
+        sql.append("AND TRANSACT_TYPE = 'O' \n");
+        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
+        sql.append(") \n");
+        sql.append(" ORDER BY I.CLOCK_IN_OUT_TIME DESC \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
-        // query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
 
         List<Object[]> queryResult = query.list();
         recentActivityList = new ArrayList<>();
@@ -120,13 +126,9 @@ public class SFEDashboardDAO extends BaseDAO {
             SFEDashboardRecentActivityDataDTO record = new SFEDashboardRecentActivityDataDTO(element);
             recentActivityList.add(record);
         }
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//            throw ex;
-//        }
         return recentActivityList;
     }
-    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId) {
+    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId,String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardNcActivityDataDTO> recentNcActivityList = null;
 //        try {
@@ -136,11 +138,11 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("NC_WHO_RESP AS RESPONSIBLE,NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER \n");
         sql.append("FROM NONCONFORM  INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.OPERATION_CODE = NONCONFORM.OPERATION_CODE \n");
         sql.append(" AND WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
-        sql.append(" WHERE NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId \n");
+        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND  NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
-        // query.setParameter("businessUnit", businessUnit);
+         query.setParameter("businessUnit", businessUnit);
 
         List<Object[]> queryResult = query.list();
         recentNcActivityList = new ArrayList<>();
@@ -156,7 +158,7 @@ public class SFEDashboardDAO extends BaseDAO {
         return recentNcActivityList;
     }
 
-    public List<SFEDashboardSkillsDataDTO> getSFEDashboardSkillsList(String loginId) {
+    public List<SFEDashboardSkillsDataDTO> getSFEDashboardSkillsList(String loginId,String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardSkillsDataDTO> recentSkillsList = null;
 //        try {
@@ -165,11 +167,11 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("SELECT DISTINCT GKE.SKILL_LEVEL AS SKILL,GKE.DATE_SKILL_OBTAINED AS DATE_OBTAINED,GKE.DATE_SKILL_EXPIRES AS DATE_EXPIRES, \n");
         sql.append("TP.NEXT_ASSESSMENT_DATE FROM TM_PERSONNEL TP \n");
         sql.append("LEFT JOIN G_SKILLS_TO_EMP GKE ON GKE.LOGINID = TP.LOGINID \n");
-        sql.append("WHERE TP.LOGINID = :loginId \n");
+        sql.append("WHERE TP.LOGINID = :loginId and GKE.BUSINESS_UNIT=:businessUnit   \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
-        // query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
 
         List<Object[]> queryResult = query.list();
         recentSkillsList = new ArrayList<>();

@@ -1,4 +1,4 @@
-// LINT_TAG 7C749F5B394DBB6F9E7EDBA8E3864DC305F60401B15DDC335ABFBE9481A5D54E
+// LINT_TAG E937467A789A2AD667E274380ADCBEF01716EDE5BF1B1AA47C70E2E02F7343B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4338,7 +4338,7 @@ public class CommonCodeMaintService {
     public GtRepairResponseDTO saveOrUpdateToolRepair(GtRepairRequestDTO req) throws Exception {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         GtRepair gtRepair = null;
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), req.getGtype(), req.getStockRoom());
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum(),null);
         if(gtMaster == null) {
             response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
             return response;
@@ -4528,7 +4528,7 @@ public class CommonCodeMaintService {
         }
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if (req.isIsDeleted()) {
-            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
+            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType(), req.getGtPmSn());
         } else { //Means new or Update to existing record
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());

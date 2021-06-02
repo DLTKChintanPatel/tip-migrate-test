@@ -1,4 +1,4 @@
-// LINT_TAG D06B237DE21456161653C4C5850046EE358E07DFAD1DCCB79D3202CBD1891DB
+// LINT_TAG 4DD7A8CA4679173754B1AE5B98C5AC334109A091609DFEC612565C65FA66BF44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -556,6 +557,18 @@ public class InterfaceERPService extends BaseBackgroundService {
                     "InterfaceERPService.purgeInterfaceRecords Exception: " + e.getMessage());
             logger.error("InterfaceERPService.purgeInterfaceRecords Exception ", e);
         }
+    }
+
+    public void logExceptionForAgent(Exception ex, String functionName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                functionName + " Exception: " + ex.getMessage(), logs, stackTrace);
+        logger.error(functionName + " Exception: ", ex);
+    }
+
+    public void completeAgentLogForAgent(String AgentName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        agentLog.pushAgentLog(logs, true);
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
     }
 
 

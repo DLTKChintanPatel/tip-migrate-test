@@ -72,32 +72,32 @@ public class SFEDashboardService {
 
     public SFEDashboardOperatorResponseDTO getOperatorStatus(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardOperatorResponseDTO response = new SFEDashboardOperatorResponseDTO();
-        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit()));
+        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit(),request.getInterval()));
         return response;
     }
     public SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardRecentActivityResponseDTO response = new SFEDashboardRecentActivityResponseDTO();
-        response.setSfeRecentActivityDataList(sfeDashboardDAO.getSFEDashboardRecentActivityList(request.getLoginid()));
+        response.setSfeRecentActivityDataList(sfeDashboardDAO.getSFEDashboardRecentActivityList(request.getLoginid(),request.getBusinessUnit()));
         return response;
     }
 
     public SFEDashboardNcActivityResponseDTO getOperatorNcActivity(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardNcActivityResponseDTO response = new SFEDashboardNcActivityResponseDTO();
-        response.setSfeNcActivityDataList(sfeDashboardDAO.getSFEDashboardNcActivityList(request.getLoginid()));
+        response.setSfeNcActivityDataList(sfeDashboardDAO.getSFEDashboardNcActivityList(request.getLoginid(),request.getBusinessUnit()));
         return response;
     }
 
     public SFEDashboardSkillsResponseDTO getOperatorSkills(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardSkillsResponseDTO response = new SFEDashboardSkillsResponseDTO();
-        response.setSfeSkillsDataList(sfeDashboardDAO.getSFEDashboardSkillsList(request.getLoginid()));
+        response.setSfeSkillsDataList(sfeDashboardDAO.getSFEDashboardSkillsList(request.getLoginid(),request.getBusinessUnit()));
         return response;
     }
 
-    public SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(SFEDashboardRecentActivityRequestDTO request) {
-        SFEDashboardUnassignedOperationsResponseDTO response = new SFEDashboardUnassignedOperationsResponseDTO();
-        response.setSfeUnassignedOperationsDataList(sfeDashboardDAO.getSFEDashboardUnAssignedList(request.getLoginid()));
-        return response;
-    }
+//    public SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(SFEDashboardRecentActivityRequestDTO request) {
+//        SFEDashboardUnassignedOperationsResponseDTO response = new SFEDashboardUnassignedOperationsResponseDTO();
+//        response.setSfeUnassignedOperationsDataList(sfeDashboardDAO.getSFEDashboardUnAssignedList(request.getLoginid(),request.getBusinessUnit()));
+//        return response;
+//    }
 
 //    public boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request, Session session) throws SQLException {
 //        boolean success = false;
