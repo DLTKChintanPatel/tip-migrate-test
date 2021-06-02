@@ -10630,3 +10630,4 @@ TASK_DATE_COMPLETED = Task Date Completed
 TASK_RISK_ASSESSMENT_LEVEL = Risk Assessment Level
 SAP_ALLOWABLE_COMPANY_CODES = Allowable Company Codes: (BUKRS)
 SAP_ALLOWABLE_PURCHASING_ORGANIZATION = Allowable Purchasing Organization: (EKORG)
+SAP_ALLOWABLE_ORDER_TYPES = Allowable Order Types: (AUART)
