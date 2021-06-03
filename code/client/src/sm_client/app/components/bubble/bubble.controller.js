@@ -1,4 +1,4 @@
-// LINT_TAG 3D98476A45CF69895D2230783F6A97E7D27C694162A1CBF84F508BDB9715933D
+// LINT_TAG BC82AC3F0B58532D23617D1ABFDEC23AD419508163C2D32BE52C1EC4830182B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -33,7 +33,7 @@ class DashboardController extends ComponentController {
         });
 
         this.worker = Tesseract.createWorker({
-            "langPath": './langs',
+            "langPath": './src/sm_client/app/components/bubble/langs',
             "gzip":     false,
             "logger":   m => console.log(m)
         });
