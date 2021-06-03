@@ -1,4 +1,4 @@
-// LINT_TAG 4DD7A8CA4679173754B1AE5B98C5AC334109A091609DFEC612565C65FA66BF44
+// LINT_TAG BA4D41048A9F0285344B7E95F1F42D12BEC0DD30140447618D72A62A6D6DD617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,9 +12,9 @@ import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -559,16 +559,16 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
     }
 
-    public void logExceptionForAgent(Exception ex, String functionName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+    public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception{
         String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                functionName + " Exception: " + ex.getMessage(), logs, stackTrace);
+        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                functionName + " Exception: " + ex.getMessage() +"\n" + stackTrace);
         logger.error(functionName + " Exception: ", ex);
     }
 
-    public void completeAgentLogForAgent(String AgentName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
-        agentLog.pushAgentLog(logs, true);
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
+    public void completeAgentLogForAgent(String AgentName, InterfaceAgentLogDTO logDTO) throws Exception {
+        agentLog.pushAgentLog(logDTO.getLogs(), true);
+        agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
     }
 
 
