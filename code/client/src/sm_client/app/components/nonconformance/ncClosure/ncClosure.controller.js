@@ -1,4 +1,4 @@
-// LINT_TAG 17C0CD0F5D6439988653444DB9674AA0CF950411E8784DE793C19207289D3FB0
+// LINT_TAG 143A7581D8D94A07740F83AA7A535492367731F72CF87AA31760D117B7255A26
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -378,7 +378,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "ngBlurEventName":   "positiveValue",
+                "ngBlurEventName":   "isPhysicalQtyPositive",
                 "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
         ];
@@ -602,10 +602,9 @@ class ncClosureController extends NonconformanceController {
             let self = this;
             this.updateMemosTextForLetter();
             if (this.isPhysicalQtyGreaterThanNcQty()) {
-                this.focusId = 'physicalQty';
                 let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.doFocus();
+                this.doFocus("physicalQty");
                 return;
             }
             this.ncClosureService.saveNcClosure( params ).then( data => {
@@ -1841,19 +1840,11 @@ class ncClosureController extends NonconformanceController {
         }
     }
 
-    positiveValue() {
+    isPhysicalQtyPositive() {
         if (this.ncData.nclinesCls[this.scope.currentNumber].physicalQty < 0) {
-            this.focusId = 'physicalQty';
             let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.doFocus();
-        }
-    }
-
-    doFocus() {
-        if (this.focusId) { //set focus for validation.
-            $('#' + this.focusId).focus();
-            this.focusId = "";
+            this.doFocus("physicalQty");
         }
     }
 }
