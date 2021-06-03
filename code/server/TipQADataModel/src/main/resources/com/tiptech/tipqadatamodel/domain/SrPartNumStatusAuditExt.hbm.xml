@@ -16,11 +16,6 @@
         <comment>Pk of main record for which history is being created</comment>
       </column>
     </property>
-    <property name="srPartNumStatusAuditPk" type="long">
-      <column name="SR_PART_NUMBER_STATUS_PK" precision="10" scale="0">
-        <comment>Pk of history record for which this extension is created</comment>
-      </column>
-    </property>
     <property name="supplierRevision" type="long">
       <column name="SUPPLIER_REVISION" precision="10" scale="0" not-null="true">
         <comment>The supplier revision on which this record was modified</comment>

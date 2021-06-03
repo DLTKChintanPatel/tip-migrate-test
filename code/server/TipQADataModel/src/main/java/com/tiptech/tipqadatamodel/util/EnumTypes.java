@@ -1,4 +1,4 @@
-// LINT_TAG 794973B7A3AB11202F6F73D08C2BEDBAA828848F43FAD715A3A8F5F2E8CFF291
+// LINT_TAG DE40104A4A26E8B35387B6D9F739DF24F7C366CBCF4A831005E8AD71F4EB2F4D
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -840,6 +840,22 @@ public final class EnumTypes {
         private final String value;
 
         SAP_MSGFN(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum SR_PART_STAT_RECORD_STATUS {
+        ADDED("ADDED"),
+        UPDATED("UPDATED"),
+        DELETED("DELETED");
+
+        private final String value;
+
+        SR_PART_STAT_RECORD_STATUS(String value) {
             this.value = value;
         }
 

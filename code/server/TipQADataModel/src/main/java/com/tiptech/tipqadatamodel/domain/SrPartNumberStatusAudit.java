@@ -1,4 +1,4 @@
-// LINT_TAG 1B251D1039955BC08C9C392343CE208C5C7F191BCB38A3CA1C69784AD1550778
+// LINT_TAG 246DDF782E15E5FEE1B21A4FB95EAFDC2F8D7ADE552E709A570213CE05DDC083
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,7 @@ public class SrPartNumberStatusAudit extends DomainBase {
      private String businessUnit;
      private Date effectiveFrom;
      private Date effectiveTo;
+     private String updateType;
      private SrPartNumStatusAuditExt srPartNumStatusAuditExt;
 
     public SrPartNumberStatusAudit() {
@@ -128,6 +129,14 @@ public class SrPartNumberStatusAudit extends DomainBase {
 
     public void setSrPartNumStatusAuditExt(SrPartNumStatusAuditExt srPartNumStatusAuditExt) {
         this.srPartNumStatusAuditExt = srPartNumStatusAuditExt;
+    }
+
+    public String getUpdateType() {
+        return updateType;
+    }
+
+    public void setUpdateType(String updateType) {
+        this.updateType = updateType;
     }
 }
 

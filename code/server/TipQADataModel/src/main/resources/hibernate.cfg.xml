@@ -887,5 +887,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypeHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrPCodesHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SrPartNumberStatusAudit.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SrPartNumStatusAuditExt.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

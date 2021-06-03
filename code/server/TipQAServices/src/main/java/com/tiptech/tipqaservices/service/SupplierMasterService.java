@@ -1,4 +1,4 @@
-// LINT_TAG C195E4189C8D67D190FB2A242FEA9B5C984C4304FDC889514BDAA1CF1B245A28
+// LINT_TAG 496559780220279CCCF6A21AD5489EB1B4BF37D96F59F439E808D362C4B56B55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,7 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
@@ -1569,8 +1570,8 @@ public class SupplierMasterService {
         // set who and date
         partStatus.setWhoModified( userId );
         partStatus.setDateModified( now );
-
-        boolean success = srPartNumberStatusDAO.updateSmRecord( partStatus );
+        long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
+        boolean success = srPartNumberStatusDAO.updateSmRecord( partStatus, supplierRevision);
         response.setIsSuccess( success );
         response.setSmRecord( partStatus );
         return response;
@@ -1610,7 +1611,8 @@ public class SupplierMasterService {
                 req.getSiteCode(),
                 req.getBusinessUnit(),
                 req.getHostOrganization() );
-        boolean response = supplierMasterDAO.deletePartStatus( partStatus.getSrPartNumberStatusPk() );
+        long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
+        boolean response = srPartNumberStatusDAO.deletePartNumberStatus(partStatus, supplierRevision);
         if ( response ) {
             this.updateGHostPartStatus( req, true );
         }
@@ -2667,6 +2669,16 @@ public class SupplierMasterService {
                 req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(),
                 businessUnitService.getBusinessUnitList(req.getBusinessUnit()));
         for(SmProcessCapabilityHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getPartStatusBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmPartStatusHistory> historyList = supplierMasterHistDAO.getPartStatusHistory(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmPartStatusHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }
         return response;

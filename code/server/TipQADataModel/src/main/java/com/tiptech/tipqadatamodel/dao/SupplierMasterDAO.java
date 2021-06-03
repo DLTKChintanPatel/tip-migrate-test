@@ -1,4 +1,4 @@
-// LINT_TAG 355A06C85CCDDBB55B59076426DEAF9C6FA3CB228F0FC954744979B9E7EEF4AE
+// LINT_TAG A889D2717291B0F989A6B60233A9F4D9EF7EBD23F9553C503FD0C8F0A303027B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,55 +120,55 @@ public class SupplierMasterDAO {
         response.setParentBU((String)temp.get(0)[2]);
         return response;
     }
-    
-    private void getRatingInfo(SupplierListResultDTO supplier, SupplierBySiteCodeDTO buInfo) {
-        StringBuilder sql = new StringBuilder(8192);
-        sql.append("select vr.overall, \n"); 
-        sql.append("       vr.o_3_month,  \n");
-        sql.append("       vr.o_6_month,  \n");
-        sql.append("       vr.o_12_month,  \n");
-        sql.append("       vr.q_overall,  \n");
-        sql.append("       vr.q_3_month,  \n");
-        sql.append("       vr.q_6_month,  \n");
-        sql.append("       vr.q_12_month,  \n");
-        sql.append("       vrqm.delivery_1_month,  \n");
-        sql.append("       vrqm.delivery_3_month,  \n");
-        sql.append("       vrqm.delivery_6_month,  \n");
-        sql.append("       vrqm.delivery_12_month  \n");
-        sql.append("from sr_vendor_rate vr  \n");
-        sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
-        sql.append("where vr.v_number = :supplier \n");
-        sql.append("and vr.business_unit = :bu \n");
-        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
-            sql.append("and vr.site_code = :site \n");
-        }
-        sql.append("order by vr.r_yr desc, vr.r_mnt desc\n");
-        
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("bu", supplier.getBusinessUnit());
-        query.setParameter("supplier", supplier.getSupplier());
-        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
-            query.setParameter("site", supplier.getSiteCode());
-        }
-        List<Object[]> queryResponse = query.list();
-        if ( queryResponse.size() > 0 ) {
-            Object[] item = queryResponse.get(0);
-            supplier.setOverall1Month((item[0] != null)?((BigDecimal)item[0]) : null);
-            supplier.setOverall3Month((item[1] != null)?((BigDecimal)item[1]) : null);
-            supplier.setOverall6Month((item[2] != null)?((BigDecimal)item[2]) : null);
-            supplier.setOverall12Month((item[3] != null)?((BigDecimal)item[3]) : null);
-            supplier.setQuality1Month((item[4] != null)?((BigDecimal)item[4]) : null);
-            supplier.setQuality3Month((item[5] != null)?((BigDecimal)item[5]) : null);
-            supplier.setQuality6Month((item[6] != null)?((BigDecimal)item[6]) : null);
-            supplier.setQuality12Month((item[7] != null)?((BigDecimal)item[7]) : null);
-            supplier.setDelivery1Month((item[8] != null)?((BigDecimal)item[8]) : null);
-            supplier.setDelivery3Month((item[9] != null)?((BigDecimal)item[9]) : null);
-            supplier.setDelivery6Month((item[10] != null)?((BigDecimal)item[10]) : null);
-            supplier.setDelivery12Month((item[11] != null)?((BigDecimal)item[11]) : null);
-        }
-        
-    }
+//    Commenting this function for now to solve lint issue
+//    private void getRatingInfo(SupplierListResultDTO supplier, SupplierBySiteCodeDTO buInfo) {
+//        StringBuilder sql = new StringBuilder(8192);
+//        sql.append("select vr.overall, \n");
+//        sql.append("       vr.o_3_month,  \n");
+//        sql.append("       vr.o_6_month,  \n");
+//        sql.append("       vr.o_12_month,  \n");
+//        sql.append("       vr.q_overall,  \n");
+//        sql.append("       vr.q_3_month,  \n");
+//        sql.append("       vr.q_6_month,  \n");
+//        sql.append("       vr.q_12_month,  \n");
+//        sql.append("       vrqm.delivery_1_month,  \n");
+//        sql.append("       vrqm.delivery_3_month,  \n");
+//        sql.append("       vrqm.delivery_6_month,  \n");
+//        sql.append("       vrqm.delivery_12_month  \n");
+//        sql.append("from sr_vendor_rate vr  \n");
+//        sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
+//        sql.append("where vr.v_number = :supplier \n");
+//        sql.append("and vr.business_unit = :bu \n");
+//        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
+//            sql.append("and vr.site_code = :site \n");
+//        }
+//        sql.append("order by vr.r_yr desc, vr.r_mnt desc\n");
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        query.setParameter("bu", supplier.getBusinessUnit());
+//        query.setParameter("supplier", supplier.getSupplier());
+//        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
+//            query.setParameter("site", supplier.getSiteCode());
+//        }
+//        List<Object[]> queryResponse = query.list();
+//        if ( queryResponse.size() > 0 ) {
+//            Object[] item = queryResponse.get(0);
+//            supplier.setOverall1Month((item[0] != null)?((BigDecimal)item[0]) : null);
+//            supplier.setOverall3Month((item[1] != null)?((BigDecimal)item[1]) : null);
+//            supplier.setOverall6Month((item[2] != null)?((BigDecimal)item[2]) : null);
+//            supplier.setOverall12Month((item[3] != null)?((BigDecimal)item[3]) : null);
+//            supplier.setQuality1Month((item[4] != null)?((BigDecimal)item[4]) : null);
+//            supplier.setQuality3Month((item[5] != null)?((BigDecimal)item[5]) : null);
+//            supplier.setQuality6Month((item[6] != null)?((BigDecimal)item[6]) : null);
+//            supplier.setQuality12Month((item[7] != null)?((BigDecimal)item[7]) : null);
+//            supplier.setDelivery1Month((item[8] != null)?((BigDecimal)item[8]) : null);
+//            supplier.setDelivery3Month((item[9] != null)?((BigDecimal)item[9]) : null);
+//            supplier.setDelivery6Month((item[10] != null)?((BigDecimal)item[10]) : null);
+//            supplier.setDelivery12Month((item[11] != null)?((BigDecimal)item[11]) : null);
+//        }
+//
+//    }
     
     public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req){
         
@@ -599,7 +599,7 @@ public class SupplierMasterDAO {
         return siteDetails;
         }
     }
-    
+
     public List<PartStatusResponseDTO> getPartStatusList(String businessUnit, String supplierNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(1024);
@@ -737,18 +737,6 @@ public class SupplierMasterDAO {
         response.setEffectiveToFlag((String)item[1]);
         
         return response;    
-    }
-    
-        public Boolean deletePartStatus(Long srPartNumberStatusPk){
-        Session session = sessionFactory.getCurrentSession();
-        
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM SR_PART_NUMBER_STATUS \n" +
-                    "WHERE SR_PART_NUMBER_STATUS_PK= :SR_PART_NUMBER_STATUS_PK");     
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("SR_PART_NUMBER_STATUS_PK", srPartNumberStatusPk);
-        query.executeUpdate();
-        return true;
     }
     
     public Boolean deleteCommodityStatus(Long srCommodityStatusPk){
@@ -1033,7 +1021,7 @@ public class SupplierMasterDAO {
             }
                     
             if (response) {
-             response = srPartNumberStatusDAO.migratePnStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getPnStatuses(), ssdmDTO.getPnListForStatuses());
+             response = srPartNumberStatusDAO.migratePnStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getPnStatuses(), ssdmDTO.getPnListForStatuses(), latestSupplierRevision);
             }
             
             if (response) {
@@ -1083,6 +1071,8 @@ public class SupplierMasterDAO {
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_SURVEY", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_REPORT_SETUP", "SUPPLIER", true);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_COMMODITY_STATUS", "SUPPLIER_NUMBER", false);
+            deleteDefaultExtRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS_AUDIT", "SUPPLIER_NUMBER", false, "SR_PART_NUM_STATUS_AUDIT_EXT", "SR_PART_NUM_STATUS_AUDIT_PK");
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL", "SUPPLIER", false);
@@ -1118,6 +1108,25 @@ public class SupplierMasterDAO {
                 + (activeRecord ? " and (R_STATUS = 'A') " : "")
                 + " and %s in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))"; 
         NativeQuery query = session.createNativeQuery(String.format(sql, tableName, supplierField));
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("defaultSiteCode", defaultSiteCode);
+        query.executeUpdate();
+    }
+
+    private void deleteDefaultExtRecords(Session session, String defaultSiteCode, String businessUnit,
+                                         String mainTableName, String supplierField, boolean activeRecord,
+                                         String extTableName, String foreignKeyName
+                                         ) {
+        StringBuilder foreignKeySb = new StringBuilder();
+        foreignKeySb.append("SELECT ").append(foreignKeyName).append(" from ").append(mainTableName)
+                .append(" where (BUSINESS_UNIT = :businessUnit) ")
+                .append(" and (SITE_CODE = :defaultSiteCode) ")
+                .append((activeRecord ? " and (R_STATUS = 'A') " : ""))
+                .append(" and ").append(supplierField).append(" in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))");
+        StringBuilder deleteSb = new StringBuilder();
+        deleteSb.append("delete from ").append(extTableName)
+                .append(" where ").append(foreignKeyName).append(" IN (").append(foreignKeySb.toString()).append(" )");
+        NativeQuery query = session.createNativeQuery(deleteSb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("defaultSiteCode", defaultSiteCode);
         query.executeUpdate();

@@ -1,9 +1,12 @@
-// LINT_TAG 9A8232E641E901A6E16F61400E6643D838EF30B76B6CE1913DFCBA0971DCA033
+// LINT_TAG 8160D99F09DEE98E0ACA9720D967462BE4DE6D190F51952D4F93791C934CDDA0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
+import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -49,6 +52,28 @@ public class SupplierMasterHistDAO extends BaseDAO {
                 .append(String.format("AND %s <= %s\n", supplierRevision.getLeft(), supplierRevision.getRight()))
                 .append("GROUP BY ").append(mainTableIdentityColumn)
                 .append(")\n");
+        return sb.toString();
+    }
+
+    public String getHistPkConditionForSupplierChildWithExt(String tableName,
+                                                     Pair<String, String> supplier,
+                                                     Pair<String, String> siteCode,
+                                                     Pair<String, String> businessUnit,
+                                                     Pair<String, String> supplierRevision,
+                                                     String mainTableIdentityColumn,
+                                                     String histTableIdentityColumn,
+                                                     String extensionHistTableName) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(" (")
+                .append(String.format("SELECT MAX(%s.%s) FROM %s \n", tableName, histTableIdentityColumn, tableName))
+                .append(String.format("INNER JOIN %s ON %s.%s = %s.%s \n", extensionHistTableName, tableName, histTableIdentityColumn, extensionHistTableName, histTableIdentityColumn))
+                .append(String.format("WHERE %s.%s = %s\n", tableName, supplier.getLeft(), supplier.getRight()))
+                .append(String.format("AND %s.%s = %s\n", tableName, siteCode.getLeft(), siteCode.getRight()))
+                .append(String.format("AND %s.%s = %s\n", tableName, businessUnit.getLeft(), businessUnit.getRight()))
+                .append(String.format("AND %s.%s <= %s\n", extensionHistTableName, supplierRevision.getLeft(), supplierRevision.getRight()))
+                .append(String.format("AND %s.%s IS NOT NULL\n", extensionHistTableName, mainTableIdentityColumn))
+                .append(String.format("GROUP BY %s.%s", extensionHistTableName, mainTableIdentityColumn))
+                .append(" )\n");
         return sb.toString();
     }
 
@@ -121,5 +146,79 @@ public class SupplierMasterHistDAO extends BaseDAO {
             processCapability.add(capability);
         }
         return processCapability;
+    }
+
+    public List<SmPartStatusHistory> getPartStatusHistory(String supplierNumber, String siteCode, long supplierRevision, String businessUnit){
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT S.SUPPLIER_NUMBER, \n");             // 0
+        sql.append("       S.PART_NUMBER, \n");                 // 1
+        sql.append("       S.SUPPLIER_STATUS, \n");             // 2
+        sql.append("       S.SITE_CODE, \n");                   // 3
+        sql.append("       S.WHO_MODIFIED, \n");                // 4
+        sql.append("       S.DATE_MODIFIED,"); // 5
+        sql.append("       S.HOST_MRP_TYPE, \n");               // 6
+        sql.append("       S.HOST_ORGANIZATION, \n");           // 7
+        sql.append("       S.HOST_LAST_IMPORT_DATE, ");   // 8
+        sql.append("       S.BUSINESS_UNIT, \n");               // 9
+        sql.append("       S.EFFECTIVE_FROM, \n"); // 10
+        sql.append("       S.EFFECTIVE_TO, \n"); // 11
+        sql.append("       ext.SR_PART_NUMBER_STATUS_PK, \n");    // 12
+        sql.append("       G_ITEM_MASTER.PART_DESC, \n");       // 13
+        sql.append("       G_ITEM_MASTER.COMM_REF_NUM, \n");     // 14
+        sql.append("       ext.USES_SUB_TIER_SUPPLIERS,  \n");     //15
+        sql.append("       S.UPDATE_TYPE,  \n");     //16
+        sql.append("       S.SR_PART_NUM_STATUS_AUDIT_PK,  \n");     //17
+        sql.append("       ext.SUPPLIER_REVISION  \n");     //18
+        sql.append("FROM SR_PART_NUMBER_STATUS_AUDIT S \n");
+        sql.append("LEFT JOIN SR_PART_NUM_STATUS_AUDIT_EXT ext ON S.SR_PART_NUM_STATUS_AUDIT_PK = ext.SR_PART_NUM_STATUS_AUDIT_PK \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON S.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
+        sql.append("WHERE S.UPDATE_TYPE != :UPDATE_TYPE  \n");
+        sql.append("AND S.SR_PART_NUM_STATUS_AUDIT_PK IN ").append(getHistPkConditionForSupplierChildWithExt(
+                "SR_PART_NUMBER_STATUS_AUDIT",
+                new Pair<>("SUPPLIER_NUMBER", ":SUPPLIER"),
+                new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                "SR_PART_NUMBER_STATUS_PK",
+                "SR_PART_NUM_STATUS_AUDIT_PK",
+                "SR_PART_NUM_STATUS_AUDIT_EXT"
+        ));
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("UPDATE_TYPE", EnumTypes.SR_PART_STAT_RECORD_STATUS.DELETED.getValue());
+        List<Object[]> queryResponse = query.list();
+        List<SmPartStatusHistory> response = new ArrayList();
+        for(Object item[] : queryResponse){
+            SmPartStatusHistory partStatus = new SmPartStatusHistory();
+            partStatus.setSupplierNumber(StringHelper.getStringValueFromQueryResult(item[0]));
+            partStatus.setPartNumber(StringHelper.getStringValueFromQueryResult(item[1]));
+            partStatus.setSupplierStatus(StringHelper.getStringValueFromQueryResult(item[2]));
+            partStatus.setSiteCode(StringHelper.getStringValueFromQueryResult(item[3]));
+            partStatus.setWhoModified(StringHelper.getStringValueFromQueryResult(item[4]));
+            partStatus.setDateModified(item[5] == null ? null : (Date) item[5]);
+            partStatus.setHostMrpType(StringHelper.getStringValueFromQueryResult(item[6]));
+            partStatus.setHostOrganization(StringHelper.getStringValueFromQueryResult(item[7]));
+            partStatus.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[9]));
+            partStatus.setEffectiveFrom((item[10] == null ? null : (Date) item[10]));
+            partStatus.setEffectiveFrom((item[11] == null ? null : (Date) item[11]));
+            partStatus.setSrPartNumberStatusPk(item[12] == null ? 0L : (((BigDecimal)item[12]).longValueExact()));
+            partStatus.setPartDesc(StringHelper.getStringValueFromQueryResult(item[13]));
+            partStatus.setCommRefNum(StringHelper.getStringValueFromQueryResult(item[14]));
+            partStatus.setUsesSubTierSuppliers(StringHelper.getStringValueFromQueryResult(item[15]));
+            partStatus.setUpdateType(StringHelper.getStringValueFromQueryResult(item[16]));
+            partStatus.setSrPartNumStatusAuditPk(((BigDecimal)item[17]).longValueExact());
+            partStatus.setSupplierRevision(item[18] == null ? 0L : (((BigDecimal)item[18]).longValueExact()));
+            response.add(partStatus);
+        }
+
+        return response;
     }
 }
