@@ -142,6 +142,7 @@
     <property name="alwUnapproveInsp" type="string">
       <column length="1" name="ALW_UNAPPROVE_INSP" default="'F'"/>
     </property>
+    <one-to-one name="riPwadminExt" cascade="all" />
   </class>
 
   <database-object>

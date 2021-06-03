@@ -1,4 +1,4 @@
-// LINT_TAG DF1F5872A0916A6E2F4D27DF5E159008C11227D0B778AA128866DA466810C77F
+// LINT_TAG ECC497A5799011E29B010FD5AB425E9E524F2BBCF1BE650873F2F216CD846911
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.RiPwadminExt;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -286,6 +287,13 @@ public class SecurityGroupService {
         BeanUtils.copyProperties(ncPwadmin, ncPwadminExt);
         ncPwadminExt.setNcPwadmin(ncPwadmin);
         ncPwadmin.setNcPwadminExt(ncPwadminExt);
+
+        //setExtension table for RiPwadmin
+        RiPwadminExt riPwadminExt = new RiPwadminExt();
+        BeanUtils.copyProperties(riPwadmin, riPwadminExt);
+        riPwadminExt.setRiPwadmin(riPwadmin);
+        riPwadmin.setRiPwadminExt(riPwadminExt);
+
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
