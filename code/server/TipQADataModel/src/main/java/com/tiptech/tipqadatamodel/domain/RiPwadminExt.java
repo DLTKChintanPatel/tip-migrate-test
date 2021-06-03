@@ -1,9 +1,9 @@
-// LINT_TAG 986889C9DF815196D508C41F8EC7A1273CDF9103D694B8C757B99F0F6D5B7723
+// LINT_TAG 4ECE8BAE3EC64614CBAF194D3BC136ADECFDD9248800BFC19A85C07F78BEBD4
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-public class RiPwadminExt extends DomainBase {
+public class RiPwadminExt {
     private long riPwadminPk;
     private String businessUnit;
     private String securityGroup;

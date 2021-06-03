@@ -6,10 +6,9 @@
         <id name="riPwadminPk" type="long">
             <column name="RI_PWADMIN_PK" precision="10" scale="0"/>
             <generator class="foreign">
-                <param name="property">riPwAdmin</param>
+                <param name="property">riPwadmin</param>
             </generator>
         </id>
-        <one-to-one name="riPwadmin" class="com.tiptech.tipqadatamodel.domain.RiPwadmin" constrained="true"/>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
@@ -21,11 +20,12 @@
                 <comment>True value of this params will allow to initiate/Edit Src Inspection Value Depending on status.</comment>
             </column>
         </property>
+        <one-to-one name="riPwadmin" constrained="true"/>
     </class>
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX "RI_PWADMIN_EXT_PK" ON "RI_PWADMIN_EXT" ("RI_PWADMIN_PK")
+            CREATE UNIQUE INDEX "RI_PWADMIN_EXT_PRIMARY" ON "RI_PWADMIN_EXT" ("RI_PWADMIN_PK")
         </create>
         <drop></drop>
     </database-object>
