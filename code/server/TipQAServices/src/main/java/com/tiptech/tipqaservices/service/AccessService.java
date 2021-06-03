@@ -172,12 +172,12 @@ public class AccessService {
     public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
 
-        RiPwadminExt riPwadminExt = request.getRiPwadmin().getRiPwadminExt();
-        if(riPwadminExt == null) {
-            riPwadminExt = new RiPwadminExt();
-        }
-        riPwadminExt.setRiPwadmin(request.getRiPwadmin());
-        request.getRiPwadmin().setRiPwadminExt(riPwadminExt);
+//        RiPwadminExt riPwadminExt = request.getRiPwadmin().getRiPwadminExt();
+//        if(riPwadminExt == null) {
+//            riPwadminExt = new RiPwadminExt();
+//        }
+//        riPwadminExt.setRiPwadmin(request.getRiPwadmin());
+        //request.getRiPwadmin().setRiPwadminExt(riPwadminExt);
 
         securityDAO.saveOrUpdate(request.getRiPwadmin());
         response.setRiPwadmin(securityDAO.getReceivingInspectionModuleData(request.getRiPwadmin().getSecurityGroup(), request.getRiPwadmin().getBusinessUnit()));

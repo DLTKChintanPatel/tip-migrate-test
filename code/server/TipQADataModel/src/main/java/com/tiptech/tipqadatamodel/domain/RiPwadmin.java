@@ -43,7 +43,6 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
      private String allowMassUpdateRi;
      private String alwApproveInsp;
     private String alwUnapproveInsp;
-    private RiPwadminExt riPwadminExt;
 
     public RiPwadmin() {
         super();
@@ -301,13 +300,6 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
         this.alwUnapproveInsp = alwUnapproveInsp;
     }
 
-    public RiPwadminExt getRiPwadminExt() {
-        return riPwadminExt;
-    }
-
-    public void setRiPwadminExt(RiPwadminExt riPwadminExt) {
-        this.riPwadminExt = riPwadminExt;
-    }
 }
 
 
