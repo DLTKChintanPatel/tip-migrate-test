@@ -6,7 +6,7 @@
             <label style="font-family: verisurfgdt;" id="instruction" > Choose a pdf file. </label>
         </div>
         <div  class="row" style="margin-top: 10px;">
-            <button id="resetButton" ng-click="vm.reset()">Reset</button>
+            <button id="resetButton" ng-click="vm.reset()" ng-disabled="vm.autoScanOngoing">Reset</button>
             <button id="saveButton" ng-click="vm.save()" style="visibility: hidden;">Save</button>
             <button id="restoreButton" ng-click="vm.restore()" style="visibility: hidden;">Restore</button>
             <button id="autoScan" ng-click="vm.autoscan()">Auto Scan</button>
@@ -22,7 +22,7 @@
             </ul>
         </div>
         <div class="row" style="overflow: hidden;">
-            <canvas class="pan" id="demoCanvas" style="overflow: hidden; z-index: -100;"></canvas>
+            <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
         </div>
         <br>
         <div>

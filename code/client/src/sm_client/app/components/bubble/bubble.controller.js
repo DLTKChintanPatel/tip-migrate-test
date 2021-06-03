@@ -1,8 +1,9 @@
-// LINT_TAG F945723F14D8A1FB65FA13B776E097E9BCD62BCE7307F9F3F0A6DCF226C5C668
+// LINT_TAG 3D98476A45CF69895D2230783F6A97E7D27C694162A1CBF84F508BDB9715933D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import panzoom from 'panzoom';
+import smRatingHistory from '../supplierMaster/smRatingHistory/smRatingHistory';
 
 class DashboardController extends ComponentController {
     constructor (dataService, BubbleService, $state, $q, $scope, $localStorage, BubbleDomain) {
@@ -14,6 +15,7 @@ class DashboardController extends ComponentController {
         this.dataService = dataService;
         this.$scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
+        this.initEventListeners();
         this.initBubble();
 
         $scope.$on('tip:logout', (event) => {
@@ -31,9 +33,9 @@ class DashboardController extends ComponentController {
         });
 
         this.worker = Tesseract.createWorker({
-            langPath: './langs',
-            gzip: false,
-            logger: m => console.log(m)
+            "langPath": './langs',
+            "gzip":     false,
+            "logger":   m => console.log(m)
         });
         (async () => {
             await this.worker.load();
@@ -41,21 +43,45 @@ class DashboardController extends ComponentController {
             await this.worker.initialize('gdt_model_12');
         })();
     }
-    
+
+    initEventListeners() {
+        let self = this;
+        this.listElement = document.getElementById("list");
+        this.listElement.style.display = "none";
+
+        this.canvas = document.getElementById("demoCanvas");
+        this.imageRoad = new MarvinImage();
+
+        this.listElement.addEventListener("contextmenu", (event) => {
+            event.stopPropagation();
+            event.preventDefault();
+        });
+
+        this.listElement.addEventListener("mousedown", (event) => {
+            self.bubbleClicked = true;
+        });
+
+        $("#fileInput").on("change", function(evt) {
+            self.fileChanged(self, evt);
+        });
+
+        document.addEventListener('contextmenu', event => event.preventDefault());
+    }
+
     initBubble() {
         let self = this;
         this.zoomElement = document.querySelector(".pan");
         this.instance = panzoom(this.zoomElement, {
-            bounds: true,
-            boundsPadding: 0.1,
-            maxZoom: 1,
-            minZoom: 0.25,
-            initialX: 0,
-            initialY: 0,
-            initialZoom: 0.5,
-            zoomDoubleClickSpeed: 1,
-            zoomSpeed: 0.050,
-            beforeMouseDown: function(e) {
+            "bounds":               true,
+            "boundsPadding":        0.1,
+            "maxZoom":              1,
+            "minZoom":              0.25,
+            "initialX":             0,
+            "initialY":             0,
+            "initialZoom":          0.5,
+            "zoomDoubleClickSpeed": 1,
+            "zoomSpeed":            0.050,
+            "beforeMouseDown":      function(e) {
                 if (self.bubbleRightClicked) {
                     self.bubbleRightClicked = false;
                     self.listElement.style.display = "block";
@@ -67,19 +93,11 @@ class DashboardController extends ComponentController {
                 return ignore;
             }
         });
-
-        this.update = true;
-        this.stage;
-        this.panStage;
-        this.canvas = document.getElementById("demoCanvas");
         // canvas.height = 800;
         // canvas.width = 1300;
         this.scale = 2.5;
         this.font = '17px "verisurfgdt"';
-        this.imgHeight;
-        this.imgWidth;
-        this.savedBlob;
-        this.closeButtons = [...document.getElementsByClassName("close")];
+        this.savedBlob = {};
         this.balloons = [];
         this.balloonCnt = 0;
         this.fileName = "";
@@ -91,49 +109,19 @@ class DashboardController extends ComponentController {
         this.bubblesToCombine = [];
         this.greyScaleParam = 100;
         this.whiteSpaceParam = 20;
-        this.manualMode = false;  
-        this.autoScanOngoing = false;    
-        this.startX = 0;
-        this.startY = 0;
-        this.zoomScale = 1;    
+        this.manualMode = false;
+        this.autoScanOngoing = false;
         this.bubbleRightClicked = false;
         this.bubbleClicked = false;
         this.transform = {};
-        this.cornerScale = .1;
-        this.panRectangleCommand;
+        this.cornerScale = .08;
+        this.panRectangleCommand = null;
 
-        this.listElement = document.getElementById("list");
-        this.listElement.style.display = "none";   
-
-        this.canvas1 = document.getElementById("demoCanvas"); 
-        this.canvas2 = document.getElementById("canvas_2");
-        this.imageRoad = new MarvinImage(); 
-
-        this.listElement.addEventListener("contextmenu", (event) => {
-            event.stopPropagation();
-            event.preventDefault()
-        });
-
-        this.listElement.addEventListener("mousedown", (event) => {
-            self.bubbleClicked = true;
-        });
-
-        $("#fileInput").on("change", function(){ self.fileChanged(self); })
-
-        this.closeButtons.forEach(button => {
-            button.onclick = function() {
-                
-            }
-        });
-
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        
-        
         this.instance.on('transform', function(e) {
             if (self.panRectangleCommand) {
                 let transform = e.getTransform();
-                self.panRectangleCommand.h = (screen.availHeight - 60) * self.cornerScale / transform.scale;
-                self.panRectangleCommand.w = screen.availWidth * self.cornerScale / transform.scale;
+                self.panRectangleCommand.h = (screen.availHeight - 240) * self.cornerScale / transform.scale;
+                self.panRectangleCommand.w = (screen.availWidth - 240) * self.cornerScale / transform.scale;
                 self.panRectangleCommand.x = (-transform.x) * self.cornerScale;
                 self.panRectangleCommand.y = (-transform.y) * self.cornerScale;
                 self.panStage.update();
@@ -149,16 +137,16 @@ class DashboardController extends ComponentController {
         diagram.src = originalCanvas.toDataURL('image/png');
         stageCanvas.height = originalCanvas.height;
         stageCanvas.width = originalCanvas.width;
-        
-        diagram.onload = function(){
+
+        diagram.onload = function() {
             self.stage = new createjs.Stage("demoCanvas");
             let bitmap = new createjs.Bitmap(originalCanvas);
             self.stage.addChild(bitmap);
             let x, y, width, height, selectCommand;
             let rectangle;
 
-            const mousedownFunc = function(event){
-                if(event.nativeEvent.button == 0) {
+            const mousedownFunc = function(event) {
+                if (event.nativeEvent.button == 0) {
                     if (self.listElement.style.display != "none") {
                         self.listElement.style.display = "none";
                     }
@@ -170,17 +158,17 @@ class DashboardController extends ComponentController {
                         rectangle.graphics.beginStroke("black").setStrokeStyle(2);
                         rectangle.alpha = .05;
                         rectangle.graphics.beginFill('#EBBB39');
-                        selectCommand = rectangle.graphics.
-                            drawRect(x-1, y-1, 0+1, 0+1).command;
+                        selectCommand = rectangle.graphics
+                            .drawRect(x - 1, y - 1, 0 + 1, 0 + 1).command;
                         self.stage.addChild(rectangle);
                         self.stage.update();
-                    } 
+                    }
                 }
-            }
+            };
 
             bitmap.addEventListener('mousedown', mousedownFunc);
 
-            const pressMoveFunc = function (event){
+            const pressMoveFunc = function (event) {
                 width = event.stageX - x;
                 height = event.stageY - y;
                 if (self.manualMode) {
@@ -188,32 +176,32 @@ class DashboardController extends ComponentController {
                     selectCommand.w  = width;
                     self.stage.update();
                 }
-            }
+            };
 
-            bitmap.addEventListener('pressmove',pressMoveFunc);
+            bitmap.addEventListener('pressmove', pressMoveFunc);
 
-            self.stage.on('pressup',function(event){
+            self.stage.on('pressup', function(event) {
                 if (self.manualMode) {
                     if (Math.abs(width) > 5 || Math.abs(height) > 5) {
                         self.cropAndDetect(x, y, height, width, rectangle, selectCommand);
                     } else {
                         self.removeRectangle(rectangle);
                     }
-                } 
+                }
                 width = 0;
                 height = 0;
             });
             self.stage.update();
 
             let instruction = document.getElementById("instruction");
-            instruction.innerHTML = ""; 
+            instruction.innerHTML = "";
 
             // if (balloons.length > 0) {
             //     putSavedBalloons(0, 0, 1);
             // }
 
             // autoscan();
-        }
+        };
     }
 
     cropAndDetect(x, y, height, width, rectangle, selectCommand) {
@@ -223,9 +211,10 @@ class DashboardController extends ComponentController {
             y = scan.y;
             height = scan.height;
             width = scan.width;
-        } else if (!x){
+        } else if (!x) {
             this.autoScanOngoing = false;
             document.getElementById("autoScan").innerText = "Auto Scan";
+            this.$scope.$apply();
             return;
         }
         let bufferCanvas = document.getElementById('cropped');
@@ -237,39 +226,39 @@ class DashboardController extends ComponentController {
         x = width >= 0 ? x : x + width;
         y = height >= 0 ? y : y + height;
         width = Math.abs(width);
-        height = Math.abs(height)
-        bufferContext.drawImage(originalCanvas, x - 1 , y - 1, 
-            width + 1, height + 1, 0, 0, (width+ 1), (height + 1));
-        
+        height = Math.abs(height);
+        bufferContext.drawImage(originalCanvas, x - 1, y - 1,
+            width + 1, height + 1, 0, 0, (width + 1), (height + 1));
+
         this.detectionParams = {
-            "x": x,
-            "y": y,
-            "height": height,
-            "width": width,
-            "rectangle": rectangle,
+            "x":             x,
+            "y":             y,
+            "height":        height,
+            "width":         width,
+            "rectangle":     rectangle,
             "selectCommand": selectCommand
-        }   
-        
+        };
+
         this.detect();
     }
 
     detect() {
         let bufferCanvas = document.getElementById('cropped');
         this.worker.recognize(bufferCanvas.toDataURL())
-                .then(({ data: { text } }) => {
-                    if (text && text.length > 2) {
-                        text = text.replaceAll("À", ":");
-                        text = this.replaceSymbolChar(text);
-                        this.postDetection(text);
-                    } else {
-                        if (this.detectionParams.rectangle) {
-                            this.removeRectangle(this.detectionParams.rectangle);
-                        }
-                        this.detectionParams = {};
-                        if (this.autoScans.length > 0) {
-                            this.cropAndDetect();
-                        }
+            .then(({ "data": { text } }) => {
+                if (text && text.length > 2) {
+                    text = text.replaceAll("À", ":");
+                    text = this.replaceSymbolChar(text);
+                    this.postDetection(text);
+                } else {
+                    if (this.detectionParams.rectangle) {
+                        this.removeRectangle(this.detectionParams.rectangle);
                     }
+                    this.detectionParams = {};
+                    if (this.autoScans.length > 0) {
+                        this.cropAndDetect();
+                    }
+                }
             })
             .catch((error) => {
                 alert("Not recognized: " + error );
@@ -280,20 +269,20 @@ class DashboardController extends ComponentController {
                 if (this.autoScans.length > 0) {
                     this.cropAndDetect();
                 }
-            })
+            });
     }
 
     postDetection(text) {
         // let text = document.getElementById("recognizedText").value;
-        let rectText = this.prepareText(text, this.detectionParams.x + this.detectionParams.width/2, 
-            this.detectionParams.y + this.detectionParams.height/2, '#000000', 'bottom');
+        let rectText = this.prepareText(text, this.detectionParams.x + this.detectionParams.width / 2,
+            this.detectionParams.y + this.detectionParams.height / 2, '#000000', 'bottom');
         let newRectangle = new createjs.Shape();
         this.removeRectangle(this.detectionParams.rectangle);
         newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
         newRectangle.alpha = .1;
         newRectangle.graphics.beginFill('#EBBB39');
         newRectangle.text = text;
-        this.detectionParams.selectCommand = newRectangle.graphics.drawRect(this.detectionParams.x, 
+        this.detectionParams.selectCommand = newRectangle.graphics.drawRect(this.detectionParams.x,
             this.detectionParams.y, this.detectionParams.width, this.detectionParams.height).command;
         this.detectionParams.selectCommand.alpha = .1;
         let container = new createjs.Container();
@@ -314,7 +303,7 @@ class DashboardController extends ComponentController {
         circle.aplha = .2;
         circle.x = bx;
         circle.y = by;
-    
+
         this.balloonCnt += 1;
         let container = new createjs.Container();
         container.x = 0;
@@ -323,23 +312,22 @@ class DashboardController extends ComponentController {
         let text = this.prepareText(this.balloonCnt, bx, by, '#ffffff', 'middle');
         container.addChild(text);
         this.stage.addChild(container);
-        this.balloons.push(
-            {'id':      this.balloonCnt, 
-            'value':    textVal,
-            'container':container,
-            'circle':   circle,
-            'text':     text,
-            'rectangle': rectangle,
-            'rectText': rectText,
+        this.balloons.push({ 'id':              this.balloonCnt,
+            'value':           textVal,
+            'container':       container,
+            'circle':          circle,
+            'text':            text,
+            'rectangle':       rectangle,
+            'rectText':        rectText,
             'detectionParams': this.detectionParams
-            });
+        });
         this.stage.addChild(container);
         this.stage.update();
         this.detectionParams = {};
         let id = this.balloons.length - 1;
         container.on("mousedown", function (evt) {
             self.bubbleClicked = true;
-            if(evt.nativeEvent.button == 0) {
+            if (evt.nativeEvent.button == 0) {
                 if (self.combineMode) {
                     let index = self.bubblesToCombine.findIndex(rec => rec == id);
                     if (index == -1) {
@@ -353,7 +341,7 @@ class DashboardController extends ComponentController {
                 } else {
                     angular.element("#myModal").modal("show");
                     let modalText = document.getElementById("modalText");
-                    modalText.value = self.balloons[id].value; 
+                    modalText.value = self.balloons[id].value;
                     self.currentBalloon = id;
                 }
             } else {
@@ -365,18 +353,19 @@ class DashboardController extends ComponentController {
             // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
             angular.element("#myModal").modal("show");
             let modalText = document.getElementById("modalText");
-            modalText.value = balloons[id].value; 
+            modalText.value = balloons[id].value;
             self.currentBalloon = id;
         });
         if (self.autoScans.length > 0)  {
             if (!self.autoScanOngoing) {
                 self.autoScans = [];
             } else {
-                self.cropAndDetect(); 
+                self.cropAndDetect();
             }
         } else if (self.autoScanOngoing) {
             self.autoScanOngoing = false;
             document.getElementById("autoScan").innerText = "Auto Scan";
+            this.$scope.$apply();
         }
     }
 
@@ -389,43 +378,46 @@ class DashboardController extends ComponentController {
         this.stage.removeChild(balloon.rectangle);
         this.stage.removeChild(balloon.container);
         for (let i = id + 1; i < this.balloons.length; i++) {
-            this.balloons[i].id = balloons[i].id - 1;
-            this.balloons[i].text.text = balloons[i].id;
+            this.balloons[i].id = this.balloons[i].id - 1;
+            this.balloons[i].text.text = this.balloons[i].id;
         }
         this.balloonCnt--;
         this.stage.update();
     }
 
-    fileChanged(self) {
-        let value = document.getElementById("fileInput").value;
-        let files = value.split("\\");
-        self.fileName = "./src/sm_client/app/components/bubble/test_images/" + files[files.length - 1];
-        if (self.fileName.endsWith("pdf")) {
-            self.isPdf = true;
-            self.renderPdf();
+    fileChanged(self, evt) {
+        var file = evt.target.files[0];
+
+        if (file.name.endsWith("pdf")) {
+            var fileReader = new FileReader();
+            fileReader.onload = function() {
+                var typedarray = new Uint8Array(this.result);
+                self.renderPdf(typedarray);
+            };
+            fileReader.readAsArrayBuffer(file);
         } else {
-            self.isPdf = false;
-            self.renderImage();
+            self.renderImage(window.URL.createObjectURL(file));
         }
     }
 
-    renderImage() {
+    renderImage(url) {
+        let self = this;
         var image = new Image();
-        image.src = this.fileName;
+        image.src = url;
         let originalCanvas = document.getElementById('original');
         let originalContext = originalCanvas.getContext('2d');
-        image.onload = function(){
+        image.onload = function() {
             originalCanvas.height = 768;
             originalCanvas.width = 1024;
             // originalCanvas.height = image.height;
             // originalCanvas.width = image.width;
             originalContext.drawImage(image, 0, 0, originalCanvas.width, originalCanvas.height);
-            this.prepareEaselCanvas();
-        }
+            self.initPanCanvas();
+            self.prepareEaselCanvas();
+        };
     }
 
-    renderPdf() {
-        let url = this.fileName;
+    renderPdf(typedarray) {
         let self = this;
 
         // Loaded via <script> tag, create shortcut to access PDF.js exports.
@@ -435,15 +427,15 @@ class DashboardController extends ComponentController {
         pdfjsLib.GlobalWorkerOptions.workerSrc = '../../scripts/pdf.worker.min.js';
 
         // Asynchronous download of PDF
-        let loadingTask = pdfjsLib.getDocument(url);
+        let loadingTask = pdfjsLib.getDocument(typedarray);
         loadingTask.promise.then(function(pdf) {
             console.log('PDF loaded');
-            
+
             // Fetch the first page
             let pageNumber = 1;
             pdf.getPage(pageNumber).then(function(page) {
                 console.log('Page loaded');
-                self.scale = 3000/page.getViewport().viewBox[3];
+                self.scale = 3000 / page.getViewport().viewBox[3];
 
                 if (self.scale < 2) {
                     self.greyScaleParam = 200;
@@ -451,8 +443,8 @@ class DashboardController extends ComponentController {
                 } else {
                     self.scale = 2.5;
                 }
-                
-                let viewport = page.getViewport({scale: self.scale});
+
+                let viewport = page.getViewport({ "scale": self.scale });
 
                 // Prepare canvas using PDF page dimensions
                 let original = document.getElementById('original');
@@ -462,15 +454,15 @@ class DashboardController extends ComponentController {
 
                 // Render PDF page into canvas context
                 let renderContext = {
-                    canvasContext: context,
-                    viewport: viewport
+                    "canvasContext": context,
+                    "viewport":      viewport
                 };
                 let renderTask = page.render(renderContext);
 
                 renderTask.promise.then(function () {
                     console.log('Page rendered');
                     //preparing easel canvus when pdf render complete
-                    
+
                     self.initPanCanvas();
 
                     self.prepareEaselCanvas();
@@ -482,14 +474,9 @@ class DashboardController extends ComponentController {
     }
 
     reset(onlyStage) {
-        this.update = true;
-        this.stage.clear();
+        this.initBubble();
         this.panStage.clear();
-        this.savedBlob = {};
-        this.balloons = [];
-        this.balloonCnt = 0;
-        this.fileName = "";
-        this.currentBalloon = -1;
+        this.stage.clear();
         if (!onlyStage) {
             let canvas = document.getElementById("demoCanvas");
             const ctx1 = canvas.getContext('2d');
@@ -500,9 +487,12 @@ class DashboardController extends ComponentController {
             canvas = document.getElementById("original");
             const ctx3 = canvas.getContext('2d');
             ctx3.clearRect(0, 0, canvas.width, canvas.height);
+            canvas = document.getElementById("cornerPan");
+            const ctx4 = canvas.getContext('2d');
+            ctx4.clearRect(0, 0, canvas.width, canvas.height);
             document.getElementById("fileInput").value = "";
             let instruction = document.getElementById("instruction");
-            instruction.innerHTML = "Choose a pdf file."; 
+            instruction.innerHTML = "Choose a pdf file.";
         }
     }
 
@@ -515,7 +505,7 @@ class DashboardController extends ComponentController {
     //         bufferContext.clearRect(0,0,image.width,image.height);
     //         bufferContext.save();
     //         bufferContext.translate(image.width/2, image.height/2); // sets scale and origin
-    //         bufferContext.rotate(degrees*Math.PI / 180);
+    //         bufferContext.rotate(degrees*Math.PI / 240);
     //         bufferContext.drawImage(image, -image.width / 2, -image.height / 2);
     //         bufferContext.restore();
     //     }
@@ -556,54 +546,57 @@ class DashboardController extends ComponentController {
 
     prepareText(textData, bx, by, color) {
         let textHandler = function (text) {
-                text.textAlign = 'center';
-                text.textBaseline = "middle";
-                text.x = bx;
-                text.y = by;}
+            text.textAlign = 'center';
+            text.textBaseline = "middle";
+            text.x = bx;
+            text.y = by;
+        };
         let text = new createjs.Text();
         text.text = textData;
         text.color = color;
         text.font = this.font;
-        textHandler.apply(this, [text]);
+        textHandler.apply(this, [ text ]);
         return text;
     }
 
-     autoscan() {
+    autoscan() {
         let self = this;
         if (this.autoScanOngoing) {
             this.autoScanOngoing = false;
             document.getElementById("autoScan").innerText = "Auto Scan";
+            this.$scope.$apply();
         } else {
             this.autoScanOngoing = true;
             document.getElementById("autoScan").innerText = "Stop Scan";
             let originalCanvas = document.getElementById('original');
-            // imageRoad.load("test_images/1676806_REV_C.jpg", imageRoadLoaded); 
-            this.imageRoad.load(originalCanvas.toDataURL('image/png'), function(){ self.imageRoadLoaded(self);}); 
+            // imageRoad.load("test_images/1676806_REV_C.jpg", imageRoadLoaded);
+            this.imageRoad.load(originalCanvas.toDataURL('image/png'), function() {
+                self.imageRoadLoaded(self);
+            });
         }
     }
 
-        // Find Text regions in the road image 
-    imageRoadLoaded(){ 
-        let segments = Marvin.findTextRegions(this.imageRoad, this.whiteSpaceParam, 10, 40, this.greyScaleParam); 
-        // var segments = Marvin.findTextRegions(imageRoad, 35, 10, 40, 200); 
-        this.drawSegments(segments); 
-        imageRoad.draw(this.canvas1); 
-    } 
+    // Find Text regions in the road image
+    imageRoadLoaded() {
+        let segments = Marvin.findTextRegions(this.imageRoad, this.whiteSpaceParam, 10, 40, this.greyScaleParam);
+        // var segments = Marvin.findTextRegions(imageRoad, 35, 10, 40, 200);
+        this.drawSegments(segments);
+    }
 
-    drawSegments(segments){ 
-        if(this.autoScans.length >0) {
+    drawSegments(segments) {
+        if (this.autoScans.length > 0) {
             return;
         }
-        for(let i in segments){ 
+        for (let i in segments) {
             let seg = segments[i];
-        // Skip segments that are too small
-            if(seg.height >= 12){ 
+            // Skip segments that are too small
+            if (seg.height >= 12) {
                 let newSeg = {
-                    "x": seg.x1 - 3,
-                    "y": seg.y1 - 2,
-                    "height": seg.height + 5,
-                    "width": seg.width - 12,
-                    "rectangle": null,
+                    "x":             seg.x1 - 3,
+                    "y":             seg.y1 - 2,
+                    "height":        seg.height + 5,
+                    "width":         seg.width - 12,
+                    "rectangle":     null,
                     "selectCommand": null
                 };
                 let merged = false;
@@ -611,7 +604,7 @@ class DashboardController extends ComponentController {
                     let existingSeg = this.autoScans[j];
                     if (this.checkIfOverlap(existingSeg, newSeg) || this.checkIfOverlap(newSeg, existingSeg)) {
                         let newx = Math.min(existingSeg.x, newSeg.x);
-                        let newy = Math.min(existingSeg.y, newSeg.y)
+                        let newy = Math.min(existingSeg.y, newSeg.y);
                         existingSeg.width =  Math.max(existingSeg.x + existingSeg.width, newSeg.x + newSeg.width) - newx;
                         existingSeg.height = Math.max(existingSeg.y + existingSeg.height, newSeg.y + newSeg.height) - newy;
                         existingSeg.x = newx;
@@ -623,28 +616,30 @@ class DashboardController extends ComponentController {
                 if (!merged) {
                     this.autoScans.push(newSeg);
                 }
-            } 
+            }
         }
-        this.cropAndDetect(); 
+        this.cropAndDetect();
     }
-    
+
     checkIfOverlap(seg1, seg2) {
-        return this.checkPointInside(seg1, seg2.x, seg2.y) || 
+        return this.checkPointInside(seg1, seg2.x, seg2.y) ||
             this.checkPointInside(seg1, seg2.x + seg2.width, seg2.y) ||
-            this.checkPointInside(seg1, seg2.x, seg2.y + seg2.height) || 
+            this.checkPointInside(seg1, seg2.x, seg2.y + seg2.height) ||
             this.checkPointInside(seg1, seg2.x + seg2.width, seg2.y + seg2.height);
     }
 
     checkPointInside(seg1, px, py) {
-        if (seg1.x <= px && seg1.x + seg1.width >= px && 
+        if (seg1.x <= px && seg1.x + seg1.width >= px &&
             seg1.y <= py && seg1.y + seg1.height >= py) {
-                return true;
-            }
+            return true;
+        }
         return false;
     }
 
     combineBubbles() {
-        this.bubblesToCombine.sort(function(a, b){return b-a}); 
+        this.bubblesToCombine.sort(function(a, b) {
+            return b - a;
+        });
         let combinedText = "";
         let combinedX = this.balloons[this.bubblesToCombine[0]].detectionParams.x;
         let combinedY = this.balloons[this.bubblesToCombine[0]].detectionParams.y;
@@ -682,22 +677,22 @@ class DashboardController extends ComponentController {
             this.removeBaloon(this.bubblesToCombine[i]);
         }
         this.detectionParams = {
-            "x": combinedX,
-            "y": combinedY,
-            "height": combinedHeight,
-            "width": combinedWidth,
-            "rectangle": null,
+            "x":             combinedX,
+            "y":             combinedY,
+            "height":        combinedHeight,
+            "width":         combinedWidth,
+            "rectangle":     null,
             "selectCommand": null
-        }  
+        };
         this.bubblesToCombine = [];
-        this.postDetection(combinedText)
+        this.postDetection(combinedText);
     }
 
     changeCombineMode() {
         if (this.combineMode) {
             this.combineMode = false;
             let mergeLabel = document.getElementById("mergeLabel");
-            mergeLabel.innerText = "Merge" 
+            mergeLabel.innerText = "Merge";
             this.combineBubbles();
         } else {
             this.bubblesToCombine.push(this.currentBalloon);
@@ -705,14 +700,14 @@ class DashboardController extends ComponentController {
             this.stage.update();
             this.combineMode = true;
             let mergeLabel = document.getElementById("mergeLabel");
-            mergeLabel.innerText = "Merge all selected" 
+            mergeLabel.innerText = "Merge all selected";
         }
         this.listElement.style.display = "none";
     }
 
     replaceSymbolChar(text) {
-        let gdt = ["~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
-        let subst = ["Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
+        let gdt = [ "~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
+        let subst = [ "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
 
         for (let i = 0; i < gdt.length; i++) {
             if (text.includes(subst[i])) {
@@ -726,18 +721,19 @@ class DashboardController extends ComponentController {
         if (this.manualMode) {
             this.manualMode = false;
             document.getElementById("manualScan").innerText = "Manual Scan: Start";
-            // instance.resume(); 
+            // instance.resume();
         } else {
             this.manualMode = true;
             document.getElementById("manualScan").innerText = "Manual Scan: End";
-            // instance.pause(); 
+            // instance.pause();
         }
     }
 
     initPanCanvas() {
+        let self = this;
         let panCanvas = document.getElementById('cornerPan');
-        panCanvas.width = original.width*this.cornerScale;
-        panCanvas.height = original.height*this.cornerScale;
+        panCanvas.width = original.width * this.cornerScale;
+        panCanvas.height = original.height * this.cornerScale;
 
         this.panStage = new createjs.Stage("cornerPan");
         let image = new createjs.Bitmap(original);
@@ -752,43 +748,41 @@ class DashboardController extends ComponentController {
         let transform = this.instance.getTransform();
         let panRectangle = new createjs.Shape();
         panRectangle.graphics.beginStroke("#FF7E82").setStrokeStyle(2);
-        let rectHeight = (screen.availHeight - 150) * this.cornerScale / transform.scale;
-        let rectWidth = (screen.availWidth - 140) * this.cornerScale / transform.scale;
+        let rectHeight = (screen.availHeight - 240) * this.cornerScale / transform.scale;
+        let rectWidth = (screen.availWidth - 240) * this.cornerScale / transform.scale;
         panRectangle.alpha = .3;
         panRectangle.graphics.beginFill('#FF7E82');
         this.panRectangleCommand = panRectangle.graphics.drawRect(0, 0, rectWidth, rectHeight).command;
-        let x, y, startX, startY;
+        let x, y;
 
-        const mousedownFunc = function(event){
-            if(event.nativeEvent.button == 0) {
-                if (this.listElement.style.display != "none") {
-                    this.listElement.style.display = "none";
+        const mousedownFunc = function(event) {
+            if (event.nativeEvent.button == 0) {
+                if (self.listElement.style.display != "none") {
+                    self.listElement.style.display = "none";
                 }
                 x = event.stageX;
                 y = event.stageY;
-                startX = x;
-                startY = y;  
             }
-        }
+        };
 
         panRectangle.addEventListener('mousedown', mousedownFunc);
 
-        const pressMoveFunc = function (event){
-            let width = (event.stageX - x) / this.cornerScale;
-            let height = (event.stageY - y) / this.cornerScale;
-            transform = this.instance.getTransform();
-            this.instance.smoothMoveTo(transform.x - width, transform.y - height);
-        }
+        const pressMoveFunc = function (event) {
+            let width = (event.stageX - x) / self.cornerScale;
+            let height = (event.stageY - y) / self.cornerScale;
+            transform = self.instance.getTransform();
+            self.instance.smoothMoveTo(transform.x - width, transform.y - height);
+        };
 
-        panRectangle.addEventListener('pressmove',pressMoveFunc);
-        
+        panRectangle.addEventListener('pressmove', pressMoveFunc);
+
         this.panStage.addChild(panRectangle);
         this.panStage.update();
     }
 
     modalOkClicked() {
         var modalText = document.getElementById("modalText");
-        if(modalText) {
+        if (modalText) {
             if (modalText.value != this.balloons[this.currentBalloon].value) {
                 this.balloons[this.currentBalloon].rectText.text = modalText.value;
                 this.balloons[this.currentBalloon].value = modalText.value;
