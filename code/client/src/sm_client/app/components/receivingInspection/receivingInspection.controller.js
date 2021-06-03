@@ -1,4 +1,4 @@
-// LINT_TAG C3BC318E6544B30A8C0E0CBAA55DABEB99DD8E848307AF8154CE444A9D4966B2
+// LINT_TAG C296735C69660921A01CE486CC8FD5FD8C986AE06981D91F5CB57A8BBAC0AAF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -213,11 +213,11 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -294,7 +294,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements ( ) {
+    loadCustomElements ( isFieldReadOnly = false ) {
         let params = {
             "moduleFk":     1,
             "moduleRev":    this.domain.riSetup.risetupSn,
@@ -317,7 +317,7 @@ class ReceivingInspectionController extends ComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
+                            this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
                             this.RIDrawerView.push(data.elements[i]);
                         }
                     }

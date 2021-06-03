@@ -1,4 +1,4 @@
-// LINT_TAG 78E69154B6212860E99E1BE2F6D506981A18E65AB06B1DBF50D12E8AAEAC3339
+// LINT_TAG 5ACD7BF2A1DC975DEE14BFCBAC9A41E0316330DC74FD4020D81BAB4A0EF7BCC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -310,7 +310,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             });
         }
         return this.$q((resolve, reject) => {
-            this.loadCustomElements().then(() => {
+            this.loadCustomElements(this.isFieldsReadOnly).then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
