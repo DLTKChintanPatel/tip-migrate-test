@@ -1,4 +1,4 @@
-// LINT_TAG 633B16AD9822F69B51DF5A7F5F0AE3295978078C76F6354DD8042A665E63538B
+// LINT_TAG F812D0F0713DCB9F3B90D51989A81B92C2BD7EE770E7636A6FAFA73C2873FDB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2961,6 +2961,9 @@ public class InterfaceService {
             case ORACLE:
                 missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP" };
                 break;
+            case SAP:
+                missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP", "WORK_ORDER"};
+                break;
             default:
                 break;
         }
@@ -2981,6 +2984,13 @@ public class InterfaceService {
                         "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE", "TRACE_BY_SHELF_LIFE",
                         "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER", "LL_COMPONENT_RELEASE",
                         "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB"};
+                break;
+            case SAP:
+                missingColumns = new String[]{ "LL_PART_REV" ,"STEP_ORDER", "LIFE_CYCLE_DURATION", "LL_CUST_CODE", "LL_REF_DESIGNATOR",
+                        "LL_COMPONENT_FIND_NUMBER", "LL_COMPONENT_LN_NUMBER", "LL_COMPONENT_RELEASE","LL_COMPONENT_TYPE", "LL_COMPONENT_BOM_CONFIG_ID",
+                        "LL_MAKE_BUY", "ITEM_TYPE", "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE",
+                        "TRACE_BY_SHELF_LIFE", "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER",
+                        "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB", "LL_QTY_TYPE", "ATTACHMENT_GRP"};
                 break;
             default:
                 break;

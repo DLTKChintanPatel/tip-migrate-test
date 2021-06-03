@@ -226,13 +226,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate", gHostTrans.getDateCompleted());
+            query.setParameter("creationDate", gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             if (insertLotNumber) {
                 query.setParameter("lotNumber", gHostTransDisp.getLotCode());
             }
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
+            query.setParameter("transactionDate", gHostTrans.getDateModified());
             if (insertLotExpirationDate) {
                 query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             }
@@ -311,10 +311,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
+            query.setParameter("creationDate",gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             query.setParameter("lastUpdateLogin", transactionOwner);
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
+            query.setParameter("transactionDate", gHostTrans.getDateModified());
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
             query.executeUpdate();
@@ -1817,11 +1817,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     sql.append(" )");
 
                     SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+                    logger.error("BAE temp logs 1820 : INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE: " + sql.toString());
                     sqlQuery.executeUpdate();
 
                     tx.commit();
                     response = nextSequence;
                 //}
+                logger.error("BAE temp logs 1825 Locator value before inserting data: " + locatorFields[1] );
                 String project = riPoDistribution != null? riPoDistribution.getProject() : null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Delivering Transaction: " + record.getQaOrderNumber()+ ", Qty: " + deliveryQty + ", To the following Location: " + locatorFields[2]
@@ -2149,17 +2151,22 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         //getting subinventoryList
         //object[0] = SECONDARY_INVENTORY_NAME
         //object[1] = ORGANIZATION_ID
+        logger.error("BAE temp logs 2153 : orgID for getSubInventoryList : " + orgId );
         List<Object[]> subInventoryList = getSubInventoryList(session, orgId, now);
         GWarehouse warehouse = getWarehouse(gHostTrans, logId, logs);
+        logger.error("BAE temp logs 2156 : getLocatorFields warehouse: " + warehouse.getWarehouse() );
         String wareHouseInvField = getSubInventory(warehouse, iteratorNo);
+        logger.error("BAE temp logs 2158 : Initial wareHouseInvField after query of gWareHouse : " + wareHouseInvField );
         for(Object[] subInventoryQueryResult : subInventoryList) {
             if(subInventoryQueryResult[0] != null && subInventoryQueryResult[0].toString().equalsIgnoreCase(wareHouseInvField)) {
                 subInvLoc = subInventoryQueryResult[0].toString();
+                logger.error("BAE temp logs 2162 : subInventoryQueryResult equals wareHouseInvField : " + subInvLoc );
                 break;
             }
         }
+        logger.error("BAE temp logs 2165 : Initial subInvLoc: " + subInvLoc );
         String subInventoryLocBin = getSubInventoryLoc(gHostTrans, iteratorNo);
-
+        logger.error("BAE temp logs 2167 : Initial subInventoryLocBin after query of gHostTrans: " + subInventoryLocBin );
         // Validating Locations and Bin Locations
         if(     isNullorEmpty(gHostTrans.getLocationReject()) ||
                 isNullorEmpty(gHostTrans.getLocationScrap()) ||
@@ -2172,10 +2179,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             throw new Exception(logTrace);
         }
         boolean locationEnteredInWarehouse = "ACCEPT".equalsIgnoreCase(acceptRejectType) && !isNullorEmpty(gHostTrans.getLocationAccept());
+        logger.error("BAE temp logs 2180: location Entered In Warehouse: " + locationEnteredInWarehouse + " locator  " + locator);
         String dfltSubInvAcceptLoc = null;
 
         if("ACCEPT".equalsIgnoreCase(acceptRejectType)) {
             restrictedSubInventoryExists = checkForRestrictedSubInventory(session, orgId, gHostTrans.getPartNumber(), now);
+            logger.error("BAE temp logs 2185 : restrictedSubInventory exists if ACCEPT: " + restrictedSubInventoryExists );
         }
         List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
         Object [] locationControlRecord = locationControlList.get(0);
@@ -2189,8 +2198,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             restrictedLocator = ((BigDecimal) locationControlRecord[17]).longValue();
         }
 
+        logger.error("BAE temp logs 2199 : locationControlRecord: " + Arrays.toString(locationControlRecord));
+
         if(("ACCEPT".equalsIgnoreCase(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists) {
             //List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
+            logger.error("BAE temp logs 2203 : Accept & no ware house || restrictedSubInventoryExists:  " + restrictedSubInventoryExists + " locator:  " + locator);
             if(locationControlList.isEmpty()) {
                 String logTrace = "The Subinventory and/or Locator could not be found in Oracle ERP for Part Number "+ gHostTrans.getPartNumber() +
                         " and Organization ID "+ orgId +".";
@@ -2215,6 +2227,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
             }
             locator = locatorBuilder.toString();
+            logger.error("BAE temp logs 2228 : locator value inside function : " + locator);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Part Number : " + gHostTrans.getPartNumber() +"; Location Control Code : "+ locationControlCode +
                             "; Sub Inventory Code Sub : " + locationControlRecord[1] + "; Sub Inventory Code of : " + locationControlRecord[3]  +
@@ -2285,7 +2298,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<Object[]> baseSubInvList = getBaseSubInvList(session, segments, orgId, now, subInvLoc, riPoDistrbutions);
             if(!baseSubInvList.isEmpty()) {
                 baseSubInv = baseSubInvList.get(0);
+                logger.error("BAE temp logs 2299 : baseSubInv:  " + Arrays.toString(baseSubInv));
                 locatorId =  baseSubInv[0] == null ? null : ((BigDecimal) baseSubInv[0]).longValue();
+                logger.error("BAE temp logs 2301 : locatorId:  " + locatorId + " locator:  " + locator);
                 if(!isProjectAndTaskAvailable && (locatorId == null || locatorId == 0)) {
                     String logTrace = "Cannot send Transaction "+ gHostTrans.getQaOrderNumber() +", Part "+  gHostTrans.getPartNumber() +". " +
                             "The Base INVENTORY_LOCATION_ID (INV.MTL_ITEM_LOCATIONS) could not be found in Oracle ERP for SUBINVENTORY_CODE " + dfltSubInvAcceptLoc +
@@ -2313,6 +2328,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     throw new Exception(logTrace);
                 } else {
                     subInventory = dfltSubInvAcceptLoc;
+                    logger.error("BAE temp logs 2329 : subInventory:  " + subInventory + " locator : " + locator);
                 }
             }
         } else {
@@ -2320,6 +2336,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 dfltSubInvAcceptLoc = subInvLoc;
             }
             boolean useLocationControlRecord = ("ACCEPT".equalsIgnoreCase(acceptRejectType) && !locationEnteredInWarehouse) || restrictedSubInventoryExists;
+            logger.error("BAE temp logs 2337 : useLocationControlRecord:  " + useLocationControlRecord + " locator  " + locator);
                 Long locatorIdForProject = populateTaskProjectLocator(
                         session,
                         locationControlRecord,
@@ -2328,7 +2345,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         subInvLoc, useProjectTask,
                         baseSubInv, riPoDistrbutions, subInventoryLocBin, useLocationControlRecord,
                         orgId, agentInfo, logId, logs);
-
+            logger.error("BAE temp logs 2346 : locatorIdForProject:  " + locatorIdForProject);
             if(locatorIdForProject != null && locatorIdForProject <= 0L) {
                 locatorIdForProject = getLocatorId(agentInfo, gHostTrans, dfltSubInvAcceptLoc, subInventoryLocBin, riPoDistrbutions,orgId, "", session, logId, logs);
             }
@@ -2338,17 +2355,21 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
 
             locator = "";
+            logger.error("BAE temp logs 2356 : dfltSubInvAcceptLoc:  " + dfltSubInvAcceptLoc);
             subInventory = dfltSubInvAcceptLoc;
         }
         if (restrictedSubInventoryExists) {
             locator = null;
         }
         if (isNullorEmpty(subInventory)) {
+            logger.error("BAE temp logs 2363 : If subInventory null then use subInvLoc:  " + subInventory + "; subInventory " + subInventory);
             subInventory = subInvLoc;
         }
+        logger.error("BAE temp logs 2366 : final subInventory : " + subInventory);
         Object[]  responseObject = new Object[3];
 //        responseObject[0] = (locationControlCode == 1) ? null : locatorId;
 //        responseObject[1] = (locationControlCode == 1) ? null : locator;
+        logger.error("BAE temp logs 2370 : final locator:  " + locator);
         responseObject[0] = locatorId;
         responseObject[1] = locator;
         responseObject[2] = subInventory;
@@ -2788,7 +2809,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         sql.append((record.getQtyMrb()!=null && record.getQtyMrb().longValue() > 0L) ? comments : "NULL ");
                     }
                     sql.append(")");
-
+                    logger.error("BAE temp logs 2811 : INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE " + sql.toString());
                     sqlQuery = session.createSQLQuery(sql.toString());
                     sqlQuery.executeUpdate();
 
@@ -3036,12 +3057,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
             Long transactionOwner = getTransactionOwner(agentInfo);
             boolean tableExists = isRCVSerialsInterfaceExist(agentInfo, session, logId, logs);
+            logger.error("BAE temp logs 3048 : Serial Transaction, Rcv Table exists: " + tableExists );
 
             nextSequence =  getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
             if(tableExists) {
                 insertIntoRCVSerialNumbersInterface(session, gHostTrans, gHostTransDisp, tx, nextSequence, agentInfo);
+                logger.error("BAE temp logs 3065 : Serial Transaction, Insert into APPS.RCV_SERIALS_INTERFACE " );
             } else {
+                logger.error("BAE temp logs 3067 : Serial Transaction, Insert Into APPS.MTL_SERIAL_NUMBERS_INTERFACE" );
                 sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE ( ");
                 sql.append(" TRANSACTION_INTERFACE_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, ");
                 sql.append(" CREATED_BY, LAST_UPDATE_LOGIN, PRODUCT_CODE, PRODUCT_TRANSACTION_ID, ");
@@ -3095,6 +3119,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String sendReceiverNumberAsLotCode = gBusinessUnit.getReceiverAsLotCode();
             Long transactionOwner = getTransactionOwner(agentInfo);
             boolean tableExists = isRCVLotsInterfaceExist(agentInfo, session, logId, logs);
+            logger.error("BAE temp logs 3121 : LOT Transaction, Rcv Table exists " + tableExists);
 
             if ("LOT".equals(traceFromHost) && "F".equals(sendReceiverNumberAsLotCode)) {
                 return response;
@@ -3109,8 +3134,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             if(tableExists) {
                 insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, tx, nextSequence, agentInfo);
+                logger.error("BAE temp logs 3136 : Inserting data into APPS.RCV_LOTS_INTERFACE  ");
             } else {
-
+                logger.error("BAE temp logs 3138: Inserting data into APPS.MTL_TRANSACTION_LOTS_INTERFACE  ");
                 sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE ( ");
                 sql.append(" TRANSACTION_INTERFACE_ID, SERIAL_TRANSACTION_TEMP_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, ");
                 sql.append(" CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_QUANTITY, PRIMARY_QUANTITY, ");
@@ -3151,6 +3177,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" )");
 
                 SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+                logger.error("BAE temp logs 3179 : INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE  " + sql.toString());
                 sqlQuery.executeUpdate();
             }
 
@@ -3206,6 +3233,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         boolean containsSerialNumber = !isNullorEmpty(gHostTransDisp.getSerialNum());
                         boolean containsExpirationDate = gHostTransDisp.getShelfLifeExpire() != null;
                         boolean containsLotCode = !isNullorEmpty(gHostTransDisp.getLotCode());
+                        logger.error("BAE temp logs 3235 :containsSerialNumber " + containsSerialNumber + ", containsExpirationDate" + containsExpirationDate + ", containsLotCode" + containsLotCode);
 
                         if (containsSerialNumber) {
                             Object resultField = getFieldFromTipQaItemMasterVByGHostTrans(agentInfo, "SERIAL_NUMBER_CONTROL_CODE", gHostTrans,
@@ -3226,11 +3254,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         Boolean insertLotExpirationDate = true;
 
                         String traceByShelfLife = null;
-
+                        logger.error("BAE temp logs 3256 :containsExpirationDate " + containsExpirationDate);
                         if (containsExpirationDate) {
                             Object resultField = getFieldFromTipQaItemMasterVByGHostTrans(agentInfo, "TRACE_BY_SHELF_LIFE", gHostTrans, orgId,
                                     sessionFactoryORA, logId, logs);
                             traceByShelfLife = (notNull(resultField)) ? ((String) resultField) : null;
+                            logger.error("BAE temp logs 3261 :traceByShelfLife " + traceByShelfLife);
 
                         }
                         if (!notNull(traceByShelfLife) || ("F").equals(traceByShelfLife)) {
@@ -3245,21 +3274,24 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                         if (useReceiverNumberAsLotCode) {
                             traceByLotCode = (notNull(gHostTransDisp.getQaOrderNumber())) ? (gHostTransDisp.getQaOrderNumber()) : null;
+                            logger.error("BAE temp logs 3276 : Use Receiver Number As Lot Code , traceByLotCode" + traceByLotCode);
                         } else {
                             if (containsLotCode) {
                                 Object resultField = getFieldFromTipQaItemMasterVByGHostTrans(agentInfo, "TRACE_BY_LOT_CODE", gHostTrans, orgId,
                                         sessionFactoryORA, logId, logs);
                                 traceByLotCode = (notNull(resultField)) ? ((String) resultField) : null;
+                                logger.error("BAE temp logs 3282 : Use Receiver Number As Lot Code , traceByLotCode" + traceByLotCode);
                             }
                         }
                         if (!notNull(traceByLotCode) || ("F").equals(traceByLotCode)) {
                             insertLotNumber = false;
+                            logger.error("BAE temp logs 3287 : traceByLotCode " + traceByLotCode);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     gHostTrans.getPartNumber() + " is not Lot Code Traceable in Oracle Inventory Organization " + gHostTrans.getWarehouse()
                                             + ". Lot Code supressed for " + gHostTransDisp.getQaOrderNumber(), logs);
                             gHostTransDispSuccess = false;
                         }
-
+                        logger.error("BAE temp logs 3293 : insertLotNumber " + insertLotNumber + "insertLotExpirationDate " +insertLotExpirationDate );
                         if (insertLotNumber) {
                             gHostTransDispSuccess &= performLotCodeDeliverTransaction(agentInfo, insertLotNumber, insertLotExpirationDate, gHostTrans, gHostTransDisp, orgId,
                                     (containsLotCode && containsSerialNumber && transactionInterfaceId != 0L) ? transactionInterfaceId : null,
