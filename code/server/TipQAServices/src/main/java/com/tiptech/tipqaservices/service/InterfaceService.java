@@ -1,4 +1,4 @@
-// LINT_TAG DAA7E527B4F7E8744EBED7099DEAF6AEA881860C972729C8D5E5F53258CEC03F
+// LINT_TAG F812D0F0713DCB9F3B90D51989A81B92C2BD7EE770E7636A6FAFA73C2873FDB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2963,6 +2963,7 @@ public class InterfaceService {
                 break;
             case SAP:
                 missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP", "WORK_ORDER"};
+                break;
             default:
                 break;
         }
