@@ -8,7 +8,7 @@ import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardUnassignedOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorStatusDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
@@ -56,25 +56,25 @@ public class SFEDashboardController {
         }
         return response;
     }
-//    @RequestMapping(value = "SFEDashboard/getUnassignedOperations", method = RequestMethod.PUT)
-//    public @ResponseBody
-//    SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
-//        SFEDashboardUnassignedOperationsResponseDTO response = null;
-//        try{
-//            //if (req != null && req.validate()) {
-//            if (req != null) {
-//                response = sfeDashboardService.getUnassignedOperations(req);
-//            } else if (req == null) {
-//                response = new SFEDashboardUnassignedOperationsResponseDTO();
-//                response.setMessage("No request information received.");
-//            }
-//        } catch (Throwable e) {
-//            LOGGER.error(e.getMessage(), e);
-//            response = new SFEDashboardUnassignedOperationsResponseDTO();
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "SFEDashboard/getWorkAssignments", method = RequestMethod.PUT)
+    public @ResponseBody
+    SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
+        SFEDashboardWorkAssignmentsResponseDTO response = null;
+        try{
+            //if (req != null && req.validate()) {
+            if (req != null) {
+                response = sfeDashboardService.getWorkAssignments(req);
+            } else if (req == null) {
+                response = new SFEDashboardWorkAssignmentsResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new SFEDashboardWorkAssignmentsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "SFEDashboard/getOperatorRecentActivity", method = RequestMethod.PUT)
     public @ResponseBody

@@ -10633,3 +10633,7 @@ SAP_ALLOWABLE_PURCHASING_ORGANIZATION = Allowable Purchasing Organization: (EKOR
 SAP_ALLOWABLE_MATERIAL_GROUPS = Allowable Material Groups:: (MATKL)
 TRACEABLE_RESULTS = Traceable Results
 NONTRACEABLE_RESULTS = NonTraceable Results
+STEP_ORDER_DESC = Step Order Description
+STEP_ORDER = Step Order
+STEP_ORDER_SUB = Step Order Sub
+WORK_ASSIGNMENTS = Work Assignments
