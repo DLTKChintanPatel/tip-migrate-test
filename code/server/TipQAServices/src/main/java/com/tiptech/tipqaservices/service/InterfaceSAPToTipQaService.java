@@ -1365,7 +1365,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setPhantomNextAssembly(lowerBomObject.get("Dumps").asText());
         stgBomLower.setEcpNumber(lowerBomObject.get("Aennr").asText());
 
-        String llComments = lowerBomComment(lowerBomObject);
+        String llComments = getLowerBomComment(lowerBomObject);
         if (llComments != null) {
             ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
             long mtsn = zNextIdForMemoText.getNextId();
@@ -1375,7 +1375,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgBomLower;
     }
 
-    String lowerBomComment(JsonNode lowerBomObject) {
+    String getLowerBomComment(JsonNode lowerBomObject) {
         String llComments = lowerBomObject.get("Potx1").asText();
         String llCommentSecondPart = lowerBomObject.get("Potx2").asText();
         if(!isNullorEmpty(llCommentSecondPart)) {
