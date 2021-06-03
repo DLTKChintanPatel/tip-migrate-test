@@ -10640,3 +10640,4 @@ WORK_ASSIGNMENTS = Work Assignments
 SAP_ALLOWABLE_ORDER_TYPES = Allowable Order Types: (AUART)
 ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLAN)
 ALLOW_USER_TO_EDIT_SOURCE_INSPECTION = Allow user to edit Source Inspection
+ONLY_POSITIVE_VALUES_ARE_ALLOWED = Only Positive Values are allowed

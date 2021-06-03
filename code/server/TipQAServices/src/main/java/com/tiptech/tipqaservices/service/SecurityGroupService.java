@@ -292,7 +292,7 @@ public class SecurityGroupService {
         RiPwadminExt riPwadminExt = new RiPwadminExt();
         BeanUtils.copyProperties(riPwadmin, riPwadminExt);
         riPwadminExt.setRiPwadmin(riPwadmin);
-        riPwadmin.setRiPwadminExt(riPwadminExt);
+        //riPwadmin.setRiPwadminExt(riPwadminExt);
 
     }
     

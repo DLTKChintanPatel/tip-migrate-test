@@ -523,7 +523,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineShipment.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiPriority.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiPwadmin.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/RiPwadminExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiReceiverClause.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecord.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecordAudit.hbm.xml"/>
