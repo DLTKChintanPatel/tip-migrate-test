@@ -33,7 +33,7 @@ class DashboardController extends ComponentController {
         });
 
         this.worker = Tesseract.createWorker({
-            "langPath": '../../../scripts',
+            "langPath": './scripts',
             "gzip":     false,
             "logger":   m => console.log(m)
         });
@@ -424,7 +424,7 @@ class DashboardController extends ComponentController {
         var pdfjsLib = window['pdfjs-dist/build/pdf'];
 
         // The workerSrc property shall be specified.
-        pdfjsLib.GlobalWorkerOptions.workerSrc = '../../scripts/pdf.worker.min.js';
+        pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.js';
 
         // Asynchronous download of PDF
         let loadingTask = pdfjsLib.getDocument(typedarray);
