@@ -59,10 +59,10 @@ class SfeDashboardController extends ComponentController {
         this.operatorSkillsGridCanEdit = true;
         this.operatorSkillsGridCanDelete = false;
 
-        this.unassignedOperationsGridContainter= 'sfeUnAssignedOperationsGridContainer';
-        this.unassignedOperationsGridGenericName = 'sfeUnAssignedOperationsGenericName'
-        this.unassignedOperationsGridCanEdit = true;
-        this.unassignedOperationsGridCanDelete = false;
+        this.workAssignmentsGridContainer= 'sfeGetWorkAssignmentsGridContainer';
+        this.workAssignmentsGridGenericName = 'sfeGetWorkAssignmentsGenericName'
+        this.workAssignmentsGridCanEdit = true;
+        this.workAssignmentsGridCanDelete = false;
 
 
         this.currentSelectedActionCountGridRow = null;
@@ -74,19 +74,20 @@ class SfeDashboardController extends ComponentController {
 
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
+            self.getWorkAssignmentsGridConfig = self.getWorkAssignmentsGridConfig(self);
             self.getOperatorStatusGridConfig = self.getOperatorStatusGridConfig(self);
             self.getRecentActivityGridConfig = self.getRecentActivityGridConfig(self);
             self.getNcActivityGridConfig = self.getNcActivityGridConfig(self);
             self.getOperatorSkillsGridConfig = self.getOperatorSkillsGridConfig(self);
-            //self.getUnassignedOperationsGridConfig = self.getUnassignedOperationsGridConfig(self);
         });
 
         if (self.vari) {
+            self.getWorkAssignmentsGridConfig = self.getWorkAssignmentsGridConfig(self);
             self.getOperatorStatusGridConfig = self.getOperatorStatusGridConfig(self);
             self.getRecentActivityGridConfig = self.getRecentActivityGridConfig(self);
             self.getNcActivityGridConfig = self.getNcActivityGridConfig(self);
             self.getOperatorSkillsGridConfig = self.getOperatorSkillsGridConfig(self);
-            //self.getUnassignedOperationsGridConfig = self.getUnassignedOperationsGridConfig(self);
+
         }
 
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -115,8 +116,9 @@ class SfeDashboardController extends ComponentController {
                 "dxDataGrid-noDataText":         "No data"
             }
         });
+        this.loadWorkAssignments();
         this.loadOperatorStatusGrid();
-        //this.loadUnassignedOperationsGrid();
+
     }
 
     Activate() {
@@ -242,9 +244,9 @@ class SfeDashboardController extends ComponentController {
         return gridConfig;
     }
 
-    getUnassignedOperationsGridConfig(self) {
+    getWorkAssignmentsGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.sfedashboardService.getUnassignedOperationsGridColumns(this.vari[0], self, this.scope, self.$compile);
+        gridConfig.columns = this.sfedashboardService.getWorkAssignmentsGridColumns(this.vari[0], self, this.scope, self.$compile);
 
         gridConfig.rowDragging = {
             "allowReordering": true,
@@ -258,9 +260,9 @@ class SfeDashboardController extends ComponentController {
             superOnContentReady(e);
         };
         gridConfig.height = 200;
-        gridConfig.stateStoring = initGridStateStoring(self, self.unassignedOperationsGridContainter, self.unassignedOperationsGridGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.unassignedOperationsGridContainter, self.unassignedOperationsGridGenericName, self.gridConfigList, self.vari[0] );
+            getToolBarConfig( e, self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName, self.gridConfigList, self.vari[0] );
         };
         return gridConfig;
     }
@@ -368,10 +370,30 @@ class SfeDashboardController extends ComponentController {
             }
         });
     }
+    loadWorkAssignments() {
+        var self = this;
+        this.scope.IsVisible = true;
+        let params = {
+            "loginid":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "interval" : "3M"
+        };
+        this.sfedashboardService.getWorkAssignments(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.sfeWorkAssignmentsDataList) {
+              //  this.operatorData.operatorPk = data.sfeWorkAssignmentsDataList.setWorkOrderOperationStepsPk;
+                self.workAssignmentsGridData = data.sfeWorkAssignmentsDataList;
+            }
+        });
+    }
+
+
 
     loadOperatorGrid(rowIndex,operator) {
         var self = this;
-        this.scope.IsVisible = true;
+       // this.scope.IsVisible = false;
         let datagrid = getGridInstance(this.sfeDashboardGridContainer);
         let key = datagrid.getKeyByRowIndex(rowIndex);
         if (key) {
@@ -385,7 +407,7 @@ class SfeDashboardController extends ComponentController {
                     let promise1 = this.getOperatorRecentActivity(params);
                     let promise2 = this.getOperatorNcActivity(params);
                     let promise3 = this.getOperatorSkills(params);
-                    //let promise4 = this.getUnassignedOperations(params);
+                    //let promise4 = this.getWorkAssignments(params);
 
                     Promise.all([promise1, promise2, promise3]).then(data => {
                         $log.info('Operator Dashboard Grid: ', data);
@@ -394,56 +416,47 @@ class SfeDashboardController extends ComponentController {
             });
         }
     }
+
     getOperatorRecentActivity(params) {
         var self = this;
-        this.scope.IsVisible = true;
+        this.scope.IsVisible = false;
         this.sfedashboardService.getOperatorRecentActivity(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeRecentActivityDataList) {
+                this.scope.IsVisible = true;
                 self.recentActivityGridData = data.sfeRecentActivityDataList;
             }
         });
     }
     getOperatorNcActivity(params) {
         var self = this;
-        this.scope.IsVisible = true;
+        this.scope.IsVisible = false;
         this.sfedashboardService.getOperatorNcActivity(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeNcActivityDataList) {
+                this.scope.IsVisible = true;
                 self.operatorNCGridData = data.sfeNcActivityDataList;
             }
             })
     }
     getOperatorSkills(params) {
         var self = this;
-        this.scope.IsVisible = true;
+        this.scope.IsVisible = false;
         this.sfedashboardService.getOperatorSkills(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeSkillsDataList) {
+                this.scope.IsVisible = true;
                 self.operatorSkillsGridData = data.sfeSkillsDataList;
             }
         });
     }
 
-    getUnassignedOperations(params) {
-        var self = this;
-        this.scope.IsVisible = true;
-        this.sfedashboardService.getUnassignedOperations(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
-            } else if (data.sfeUnassignedOperationsDataList) {
-                this.operatorData.operatorPk = data.sfeUnassignedOperationsDataList.setWorkOrderOperationStepsPk;
-                self.unassignedOperationsGridData = data.sfeUnassignedOperationsDataList;
-            }
-        });
-    }
 
     drilldownOperator() {
         this.findFormLoaded.infoDrillDown = true;
@@ -479,12 +492,12 @@ class SfeDashboardController extends ComponentController {
     loginIdFindFormGridClickOK(rows) {
          this.isModified = true;
          angular.element('#loginIdQuery').modal('hide');
-         let datagrid = getGridInstance(this.unassignedOperationsGridContainter);
+         let datagrid = getGridInstance(this.workAssignmentsGridContainer);
         let key = datagrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
         if (rows && rows[0]) {
-            let index = this.unassignedOperationsGridData.findIndex(row => key);
+            let index = this.workAssignmentsGridData.findIndex(row => key);
             if (index > -1) {
-                this.unassignedOperationsGridData[this.loginIdFindFormClickIndex].operator = rows[index].loginId;
+                this.workAssignmentsGridData[this.loginIdFindFormClickIndex].operator = rows[index].loginId;
             }
         }
         this.$state.go('app.sfedashboard');
@@ -510,26 +523,26 @@ class SfeDashboardController extends ComponentController {
             "whoModifiedStep": this.userData.loginId
         };
 
-        // let request = {
-        //     "operatorPk" :       this.unassignedOperationsGridData.setWorkOrderOperationStepsPk,
-        //     "loginId":            this.userData.loginId,
-        //     "businessUnit":       this.userData.businessUnit,
-        //     "operatorData":  this.unassignedOperationsGridData
-        //     };
+        let request = {
+            "operatorPk" :       this.workAssignmentsGridData.setWorkOrderOperationStepsPk,
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "operatorData":  this.workAssignmentsGridData
+            };
         this.sfedashboardService.saveSfeOperator(operatorRecord).then(data => {
         if (data.message) {
             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.resolve(false);
         } else {
             this.isModified = false;
-            this.unassignedOperationsGridData = data.sfeOperatorList ? data.sfeOperatorList : [];
+            this.workAssignmentsGridData = data.sfeOperatorList ? data.sfeOperatorList : [];
             deferred.resolve(true);        }
         });
         return deferred.promise;
     }
 
     saveAndNavBack() {
-        let dataGrid = getGridInstance(this.unassignedOperationsGridContainter);
+        let dataGrid = getGridInstance(this.workAssignmentsGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         dataGrid.saveEditData().then(() => {
             this.saveSfeOperator(selectedRows).then((data) => {

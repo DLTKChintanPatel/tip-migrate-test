@@ -27,8 +27,8 @@ class SfeDashboardService  {
         return this.dataService.getOperatorSkills(params).then(result => result.data);
     }
 
-    getUnassignedOperations(params) {
-        return this.dataService.getUnassignedOperations(params).then(result => result.data);
+    getWorkAssignments(params) {
+        return this.dataService.getWorkAssignments(params).then(result => result.data);
     }
 
     saveSfeOperator(request) {
@@ -273,7 +273,7 @@ class SfeDashboardService  {
         return columns;
     }
 
-    getUnassignedOperationsGridColumns(lang, self, $scope, $compile) {
+    getWorkAssignmentsGridColumns(lang, self, $scope, $compile) {
         var lang = self.vari[0];
         let thisSvc = this;
         let Operator;
@@ -296,7 +296,7 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
-                "dataField": 'operatorCode',
+                "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
             },
             {
@@ -337,9 +337,25 @@ class SfeDashboardService  {
             },
             {
                 "alignment":    'center',
-                "dataField":    'standardHours',
-                "caption":      lang.STANDARD_HOURS
+                "dataField":    'stepOrderDesc',
+                "caption":      lang.STEP_ORDER_DESC
             },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "caption":      lang.STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "caption":      lang.STEP_ORDER_SUB
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'prioritySequence',
+                "caption":      lang.PRIORITY_SEQUENCE
+            }
+
         ];
         return columns;
     }
