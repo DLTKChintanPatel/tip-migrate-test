@@ -1,4 +1,4 @@
-// LINT_TAG C296735C69660921A01CE486CC8FD5FD8C986AE06981D91F5CB57A8BBAC0AAF6
+// LINT_TAG C42B4DD29483DE6E11F51D96F025BE03B60E33A44E5678070FE5DB55330F7A9A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -639,7 +639,7 @@ class ReceivingInspectionController extends ComponentController {
     notAllowedInitForSrcInspRec() {
         if (this.domain.currentSelectedRI) {
             if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
-                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
                 return true;
             }
         }
@@ -649,7 +649,7 @@ class ReceivingInspectionController extends ComponentController {
     isReadOnlyInspectionRecord() {
         if (this.domain.currentSelectedRI) {
             if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus != "W"
-                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
                 return true;
             }
         }
