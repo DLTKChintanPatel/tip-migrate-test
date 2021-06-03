@@ -1,123 +1,135 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-7">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border"> {{vm.vari[0].DISPOSITION_QUANTITIES}} </legend>
-
-                <div class="row">
-                    <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                        <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.inspectedQuantityView">
-                            <div class="form-group col-xs-4" ng-repeat="element in vm.inspectedQuantityView">
-                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                        <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.quantityView">
-                            <div class="form-group col-xs-4" ng-repeat="element in vm.quantityView">
-                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="margin-top:5px; margin-bottom:5px;">
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-                            <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
-                            <!-- <textarea id="lotResult" ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText" class="form-control" style="height:83px"  ng-disabled="vm.fieldReadOnly" ></textarea> -->
-                            <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"
-                            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:0')" ></div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12" style="height:24px;">
-                            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:1')" >
-                            </attachmentbar>
-                        </div>
-                    </div>
-                </div>
-
-            </fieldset>
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="RINonTraceableResultParentId" class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromRiUIConfig"
+                    ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="vm.isFromRiUIConfig" ng-click="vm.viewAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+            </div>
         </div>
-        <div class="col-md-5">
+        <div class="row">
+            <div class="col-md-7">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"> {{vm.vari[0].DISPOSITION_QUANTITIES}} </legend>
+
+                    <div class="row">
+                        <div class="col-xs-12 col-md-12" style="padding-top:10px">
+                            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsInspQualityView" style="border:0px" ng-model="vm.inspectedQuantityView">
+                                <div class="form-group col-xs-4" ng-repeat="element in vm.inspectedQuantityView">
+                                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xs-12 col-md-12" style="padding-top:10px">
+                            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQualityView" style="border:0px" ng-model="vm.quantityView">
+                                <div class="form-group col-xs-4" ng-repeat="element in vm.quantityView">
+                                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:5px; margin-bottom:5px;">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
+                                <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
+                                <!-- <textarea id="lotResult" ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText" class="form-control" style="height:83px"  ng-disabled="vm.fieldReadOnly" ></textarea> -->
+                                <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:0')" ></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12" style="height:24px;">
+                                <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"
+                                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:1')" >
+                                </attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+            <div class="col-md-5">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tipgrid gridcontainer="vm.RINonTraceableResultGridContainer" gridconfig="vm.RINonTraceableResultGridConfig"
+                            results="vm.domain.RINonTraceableResultData" stategenericname="vm.RINonTraceableResultGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RINonTraceableResultGridContainer]"
+                            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            <div class="row" >
+                    <div class="col-xs-12 col-md-12" style="padding-top:10px">
+                        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" style="border:0px" ng-model="vm.criticalView">
+                            <div class="form-group col-xs-6" ng-repeat="element in vm.criticalView">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                        </div>
+                    </div>
+            </div>
             <div class="row">
-                <div class="col-xs-12">
-                    <tipgrid gridcontainer="vm.RINonTraceableResultGridContainer" gridconfig="vm.RINonTraceableResultGridConfig"
-                        results="vm.domain.RINonTraceableResultData" stategenericname="vm.RINonTraceableResultGenericName"
-                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RINonTraceableResultGridContainer]"
-                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
-                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                    </tipgrid>
-                </div>
-            </div>
-           <div class="row" >
-                <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.criticalView">
-                        <div class="form-group col-xs-6" ng-repeat="element in vm.criticalView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                        </div>
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
+                                        <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_APPROVED}} </button>
+                                    </div>
+                                    <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
+                                        <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwUnapproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_UNAPPROVED}} </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="equal-margin has-feedback">
+                                        <input type="checkbox" ng-disabled="true" ng-readonly="true"
+                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.riApproved"/>
+                                        {{vm.vari[0].INSPECTION_APPROVED}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="equal-margin has-feedback">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVED_BY}}">{{vm.vari[0].APPROVED_BY}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="equal-margin has-feedback">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_APPROVED}}">{{vm.vari[0].DATE_APPROVED}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
-           </div>
-           <div class="row">
-                <div class="col-sm-12">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
-                        <div class="row">
-                            <div class="col-md-5">
-                                <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
-                                    <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_APPROVED}} </button>
-                                </div>
-                                <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
-                                    <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwUnapproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_UNAPPROVED}} </button>
-                                </div>
-                            </div>
-                            <div class="col-md-7">
-                                <div class="equal-margin has-feedback">
-                                    <input type="checkbox" ng-disabled="true" ng-readonly="true"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.riApproved"/>
-                                    {{vm.vari[0].INSPECTION_APPROVED}}</label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="equal-margin has-feedback">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVED_BY}}">{{vm.vari[0].APPROVED_BY}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
-                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="equal-margin has-feedback">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_APPROVED}}">{{vm.vari[0].DATE_APPROVED}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
-                                </div>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
+            </div>
+            <tipadminuidrawer ng-show="vm.isFromRiUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsRIDrawer"
+                        elements-array="vm.RIDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        </div>
+        <div class="row" style="margin-top:5px; margin-bottom:5px;">
+            <div class="col-md-12">
+                <button type="button" class="btn btn-primary" ng-disabled="vm.isFromRiUIConfig || vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
+                <button type="button" class="btn btn-primary" ng-disabled="vm.isFromRiUIConfig || !vm.domain.riSetup.dispRiNcBthHst || vm.objectIsEmpty(vm.domain.modifiedRiIdentRec) || vm.domain.riSetup.dispRiNcBthHst == 'N'" ng-click="vm.openRiNcHistoryModal()"> {{vm.vari[0].RI_NC_HISTORY}} </button>
+                <button type="button" class="btn btn-primary" ng-disabled="vm.isFromRiUIConfig" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
+                <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="vm.isFromRiUIConfig || (vm.getInspStatus() != 'C' && vm.domain.riSetup.allowLblPrintingStarted != 'T')" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || vm.domain.riSetup.labelSn == 0">{{vm.vari[0].PRINT_LABEL}}</button>
+                <button type="button" class="btn btn-primary" ng-disabled="vm.isFromRiUIConfig || !vm.allowGenerateNc() || vm.fieldReadOnly" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
+                <button type="button" class="btn btn-primary" ng-disabled="vm.isFromRiUIConfig || vm.getInspStatus() != 'S' || vm.fieldReadOnly || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+                <button type="button" class="btn btn-primary" ng-disabled="vm.isFromRiUIConfig || vm.getInspStatus() != 'S' || vm.fieldReadOnly || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()" ng-disabled="vm.isFromRiUIConfig"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}" ng-click="vm.openRIAssociatedSubTierModal()" ng-disabled="vm.isFromRiUIConfig || vm.disableAddToSupplier() || vm.fieldReadOnly">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
             </div>
         </div>
-    </div>
-    <div class="row" style="margin-top:5px; margin-bottom:5px;">
-        <div class="col-md-12">
-            <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled=" !vm.domain.riSetup.dispRiNcBthHst || vm.objectIsEmpty(vm.domain.modifiedRiIdentRec) || vm.domain.riSetup.dispRiNcBthHst == 'N'" ng-click="vm.openRiNcHistoryModal()"> {{vm.vari[0].RI_NC_HISTORY}} </button>
-            <button type="button" class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
-            <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="vm.getInspStatus() != 'C' && vm.domain.riSetup.allowLblPrintingStarted != 'T'" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || vm.domain.riSetup.labelSn == 0">{{vm.vari[0].PRINT_LABEL}}</button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.fieldReadOnly" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
-            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}" ng-click="vm.openRIAssociatedSubTierModal()" ng-disabled="vm.disableAddToSupplier() || vm.fieldReadOnly">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
-        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromRiUIConfig && vm.userData.isWebAdmin"></div>
     </div>
 </div>
 <!-- FAI Completion Information-->
@@ -382,3 +394,5 @@
 </div>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

@@ -10014,8 +10014,8 @@ class DataService {
     getOperatorSkills(params) {
         return this.doPut('SFEDashboard/getOperatorSkills', params);
     }
-    getUnassignedOperations(params) {
-        return this.doPut('SFEDashboard/getUnassignedOperations', params);
+    getWorkAssignments(params) {
+        return this.doPut('SFEDashboard/getWorkAssignments', params);
     }
 
     saveSfeOperator(params) {

@@ -1,10 +1,10 @@
 // LINT_TAG C1E774FC15671B1221A3B009D1F132EB08DA036BC7DBAEAE53EF122EB5F39770
 'use strict';
 
-import template from './rskNotifications.html!text';
-import controller from './rskNotifications.controller';
+import template from './rskTypeNotifications.html!text';
+import controller from './rskTypeNotifications.controller';
 
-let rskNotificationsComponent = function() {
+let rskTypeNotificationsComponent = function() {
     return {
         template,
         controller,
@@ -15,4 +15,4 @@ let rskNotificationsComponent = function() {
     };
 };
 
-export default rskNotificationsComponent;
+export default rskTypeNotificationsComponent;

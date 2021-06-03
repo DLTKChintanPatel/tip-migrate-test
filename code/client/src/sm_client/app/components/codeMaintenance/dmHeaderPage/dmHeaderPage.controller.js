@@ -1,4 +1,4 @@
-// LINT_TAG 460D99A4FF741475F8040E47256895A03A984753274CAEEED0621E6D01A3B749
+// LINT_TAG C82293ACAAEAC0809FD4B028879A7080DED6FD6170A34EEE699D83845DA00463
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -92,6 +92,14 @@ class DmHeaderPageController extends ComponentController {
             this.domain.currentRecordIndex = this.domain.dmHeaderPageGridResults.length - 1;
             this.setRecord(this.domain.dmHeaderPageGridResults[this.domain.currentRecordIndex]);
         }
+    }
+
+    allowPrev() {
+        return this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.dmHeaderPageGridResults.length - 1;
     }
 
     createNewDmHeaderPage() {

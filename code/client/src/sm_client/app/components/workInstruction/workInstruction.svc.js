@@ -1,4 +1,4 @@
-// LINT_TAG 29828C78ABE7A15B744550830A2EE3E98800C9429B1A7B5ED634891EF5C2A104
+// LINT_TAG 7F6A5CDB9247B2345383093426AD7467DA884C7B0C0B457713FC344A9682D320
 'use strict';
 import $log from 'hlog';
 
@@ -315,6 +315,10 @@ class workInstructionService {
 
     getMemoText(params) {
         return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    getPartNumberList(params) {
+        return this.dataService.getPartNumberList(params).then(result => result.data);
     }
 
     static factory(dataService) {

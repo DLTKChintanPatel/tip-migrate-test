@@ -1,4 +1,4 @@
-// LINT_TAG FF9C42E1580142310213025D6669DD1E442654062E9501F4BF79BBEA23EB9B1A
+// LINT_TAG 33D8FE3B77C99830F0AFF68FED62E1C732A01ED44115C71685168720F3D08CFF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -50,6 +50,7 @@ let workInstructionQuery = angular.module('workinstructionquery', [
                 "template": '<workinstructionquery></workinstructionquery>',
                 "params":   {
                     "accessType": null,
+                    "data":       null
                 },
             });
     })
