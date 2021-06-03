@@ -1,4 +1,4 @@
-// LINT_TAG C90AC1F170E07D45B6BC1EE17338E8090116DB250FCDC238A5B62163E8E4AB68
+// LINT_TAG C499359101C95AA15166B9DEE0937D6A482C9C69E3FE2A9E712233F7306E7704
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -285,6 +285,9 @@ class SupplierMasterAuditTrailController {
             case TAB_NAME.PROCESS_CAPABILITIES:
                 dataPromise = this.dataService.getSupplierProcessCapabilitiesForHist(basicParams).then(result => result.data);
                 break;
+            case TAB_NAME.PART_STATUS:
+                dataPromise = this.dataService.getPartStatusBySupplierRevision(basicParams).then(result => result.data);
+                break;
             default:
                 break;
         }
@@ -472,15 +475,15 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'vlastRec',
-            "dataType":       'datetime',
-            "format":         DATE_TIME_FORMAT_FOR_GRID,
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.LAST_RECEIPT
         },
         {
             "alignment": 'center',
             "dataField": 'dateLastLogin',
-            "dataType":       'datetime',
-            "format":         DATE_TIME_FORMAT_FOR_GRID,
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.SM_DATE_SUPPLIER_LAST_LOGGED_IN
         },
         ];
@@ -922,8 +925,8 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'addDate',
-            "dataType":       'datetime',
-            "format":         DATE_TIME_FORMAT_FOR_GRID,
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.DATE_REVISED
         },
         {
@@ -1027,11 +1030,15 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'effectiveFrom',
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.PART_STATUS_EFFECTIVE_FROM
         },
         {
             "alignment": 'center',
             "dataField": 'effectiveTo',
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.PART_STATUS_EFFECTIVE_TO
         },
         {
@@ -1048,6 +1055,8 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'dateModified',
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.DATE_REVISED
         },
         {
