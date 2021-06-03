@@ -142,6 +142,11 @@
     <property name="alwUnapproveInsp" type="string">
       <column length="1" name="ALW_UNAPPROVE_INSP" default="'F'"/>
     </property>
+    <property name="allowUserToEditSrcInsp" type="string">
+      <column length="1" name="ALLOW_USER_TO_EDIT_SRC_INSP" default="'T'">
+        <comment>True value of this params will allow to initiate/Edit Src Inspection Value Depending on status.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
