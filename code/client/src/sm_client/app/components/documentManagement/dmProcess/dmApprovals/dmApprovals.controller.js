@@ -433,22 +433,27 @@ class DmApprovalsController extends dmProcessController {
                             this.clearChangeAppr();
                         };
                         angular.element('#warningMessYesNoDmAppr').modal('show');
-                    } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
-                                window.localStorage.setItem('dmApprPk', this.selectedRowData.dmApprPk);
-                                window.localStorage.setItem('moduleSn', this.domain.dmData.dmRecord.dmsn);
-                                window.localStorage.setItem('docRev', this.domain.dmData.dmRecord.docRev);
-                                window.localStorage.setItem('approvedBy', this.userData.loginId);
-                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                                window.localStorage.setItem('presp', this.selectedRowData.presp);
-                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
-                                window.localStorage.setItem('approvalStatus', 'ACC');
-                                window.localStorage.setItem('isNew', false);
-                                window.localStorage.setItem('moduleName', 'DM');
-                                window.localStorage.setItem('userChanged', true);
-                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                    } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                        if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            window.localStorage.setItem('dmApprPk', this.selectedRowData.dmApprPk);
+                            window.localStorage.setItem('moduleSn', this.domain.dmData.dmRecord.dmsn);
+                            window.localStorage.setItem('docRev', this.domain.dmData.dmRecord.docRev);
+                            window.localStorage.setItem('approvedBy', this.userData.loginId);
+                            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                            window.localStorage.setItem('presp', this.selectedRowData.presp);
+                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                            window.localStorage.setItem('approvalStatus', 'ACC');
+                            window.localStorage.setItem('isNew', false);
+                            window.localStorage.setItem('moduleName', 'DM');
+                            window.localStorage.setItem('userChanged', true);
+                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
 
-                                window.open("../saml/login", '_blank');
-                                $('#newuserDetectMessage').modal('show');
+                            window.open("../saml/login", '_blank');
+                            $('#newuserDetectMessage').modal('show');
+                        } else {
+                            this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                            angular.element('#warningMessDmAppr').modal('show');
+                        }
                     } else {
                         this.clearChangeAppr();
                         this.changeAppr.from = "APP";
@@ -485,22 +490,27 @@ class DmApprovalsController extends dmProcessController {
                             this.clearChangeAppr();
                         };
                         angular.element('#warningMessYesNoDmAppr').modal('show');
-                    } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
-                                window.localStorage.setItem('dmApprPk', this.selectedRowData.dmApprPk);
-                                window.localStorage.setItem('moduleSn', this.domain.dmData.dmRecord.dmsn);
-                                window.localStorage.setItem('docRev', this.domain.dmData.dmRecord.docRev);
-                                window.localStorage.setItem('approvedBy', this.userData.loginId);
-                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                                window.localStorage.setItem('presp', this.selectedRowData.presp);
-                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
-                                window.localStorage.setItem('approvalStatus', 'REJ');
-                                window.localStorage.setItem('isNew', false);
-                                window.localStorage.setItem('moduleName', 'DM');
-                                window.localStorage.setItem('userChanged', true);
-                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                    } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                        if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            window.localStorage.setItem('dmApprPk', this.selectedRowData.dmApprPk);
+                            window.localStorage.setItem('moduleSn', this.domain.dmData.dmRecord.dmsn);
+                            window.localStorage.setItem('docRev', this.domain.dmData.dmRecord.docRev);
+                            window.localStorage.setItem('approvedBy', this.userData.loginId);
+                            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                            window.localStorage.setItem('presp', this.selectedRowData.presp);
+                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                            window.localStorage.setItem('approvalStatus', 'REJ');
+                            window.localStorage.setItem('isNew', false);
+                            window.localStorage.setItem('moduleName', 'DM');
+                            window.localStorage.setItem('userChanged', true);
+                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
 
-                                window.open("../saml/login", '_blank');
-                                $('#newuserDetectMessage').modal('show');
+                            window.open("../saml/login", '_blank');
+                            $('#newuserDetectMessage').modal('show');
+                        } else {
+                            this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                            angular.element('#warningMessDmAppr').modal('show');
+                        }
                     } else {
                         this.clearChangeAppr();
                         this.changeAppr.from = "REJ";
