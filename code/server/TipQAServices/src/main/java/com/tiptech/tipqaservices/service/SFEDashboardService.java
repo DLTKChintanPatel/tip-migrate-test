@@ -93,9 +93,9 @@ public class SFEDashboardService {
         return response;
     }
 
-    public SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(SFEDashboardRecentActivityRequestDTO request) {
+    public SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardWorkAssignmentsResponseDTO response = new SFEDashboardWorkAssignmentsResponseDTO();
-        response.setSfeWorkAssignmentsDataList(sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit()));
+        response.setSfeWorkAssignmentsDataList(sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit(),request.getInterval()));
         return response;
     }
 

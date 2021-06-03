@@ -58,7 +58,7 @@ public class SFEDashboardController {
     }
     @RequestMapping(value = "SFEDashboard/getWorkAssignments", method = RequestMethod.PUT)
     public @ResponseBody
-    SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
+    SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(@RequestBody SFEDashboardOperatorRequestDTO req) {
         SFEDashboardWorkAssignmentsResponseDTO response = null;
         try{
             //if (req != null && req.validate()) {
