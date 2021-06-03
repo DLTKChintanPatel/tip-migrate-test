@@ -6333,6 +6333,7 @@ public class ReceivingInspectionService {
         if(gBusinessUnit.getParentBu() != null) {
             buList.add(gBusinessUnit.getParentBu());
         }
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
         riRequest.setBusinessUnit(req.getBusinessUnit());
@@ -6486,6 +6487,19 @@ public class ReceivingInspectionService {
         riRecord.setAttachmentGrp(attachGrp);
         if(req.getAttachmentGrp() != null && req.getAttachmentGrp() > 0) {
             riRecord.setHasInspectorAttach("T");
+        }
+
+        if(!isNull(itemMaster)) {
+            if(!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
+                riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
+            } else {
+                if (!isNullorEmpty(riRecord.getWarehouse())) {
+                    List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), buList);
+                    if ( warehouseList!= null && warehouseList.size()>0) {
+                        riRecord.setLocationAccept(warehouseList.get(0).getLocationAccept());
+                    }
+                }
+            }
         }
 
         receivingDAO.saveRiRecord(session, riRecord);
