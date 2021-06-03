@@ -181,6 +181,13 @@ class ReceivingInspectionController extends ComponentController {
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    if (this.name == "receivingInspectionIdentification") {
+                        this.updateRIIdentification(this);
+                    } else if (this.name == "nonTraceableResultRI") {
+                        this.updateRINonTraceResult(this);
+                    } else if (this.name == "traceableResultRI") {
+                        this.updateRITraceResult(this);
+                    }
                 }
             }
         }
