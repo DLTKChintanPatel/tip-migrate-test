@@ -1,4 +1,4 @@
-// LINT_TAG B4720C07E1CFF1C2F7E45135A6DDC314BB93DA75F95B9F5D2E78B120D7426295
+// LINT_TAG 4ACD17732EE69C4E323B22A5FF6870BDC12273FB6FE287B3039FA2D18A33CA18
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -9,7 +9,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AmSpecificCriteriaController extends ComponentController {
-    constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
         this.domain = amspecificcriteriadomain;
         this.amSpecificCriteriaService = amSpecificCriteriaService;
@@ -29,6 +29,7 @@ class AmSpecificCriteriaController extends ComponentController {
 
         this.domain.accessType = this.userData.menuAccessMap.AMfrmAmCriteria389.accessType;
         this.domain.isScreenReadOnly =  this.domain.accessType == 'E' ? false : true;
+        this.domain.messageDialogBoxService = messageDialogBoxService;
     }
 
     isReviewApprovalEnabled () {
@@ -323,6 +324,17 @@ class AmSpecificCriteriaController extends ComponentController {
                 this.setRecord( data.amCriteria, this.Scope );
             }
         } );
+    }
+
+    reactivateRecord () {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_CRITERIA);
+        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateCrit();
+                }
+            });
     }
 
     reactivateCrit () {

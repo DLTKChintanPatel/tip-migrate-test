@@ -1,4 +1,4 @@
-// LINT_TAG 146B8C88C5CDA3CE16BD769BDD3E91F51AA5A0B6E69FEC52CD6E4B71257CA4FA
+// LINT_TAG 9A388D7A392AA4D9F5B2AB65195645381F520F550583E305F36C615DBBBCCA96
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -8,8 +8,8 @@ import { openLocationFindForm } from '../../../common/locationFindForm/locationF
 import { openAuditTypeFindForm } from '../../../common/auditTypeFindForm/auditTypeFindForm.controller';
 
 class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
-    constructor ( amSpecificCriteriaService, dataService, amspecificcriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'amSpecificCriteriaQuery', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( amSpecificCriteriaService, dataService, amspecificcriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'amSpecificCriteriaQuery', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
 
         this.amSpecificCriteriaService = amSpecificCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
