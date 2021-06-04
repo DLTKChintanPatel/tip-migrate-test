@@ -1,4 +1,4 @@
-// LINT_TAG D80B94513F8EDF2888B391914796F12C24B662DC048330EC496980DDC3437636
+// LINT_TAG 72EEAB3A1E11874929240876EC99CB56DEE74516123F699067FA930439644997
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -197,9 +197,10 @@ class InventoryMasterListController extends InventoryMasterController {
                         this.domain.currentSelectedIM = inventoryMasterRowData;
                     }
                     this.domain.currentIMIndex = 0;
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
                 }
+                // else if (lastSelectedRow) {
+                //     this.changeSelectedRow();
+                // }
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
