@@ -12,7 +12,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.skillLevelValidationCancel()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()" ng-disabled="vm.screenIsViewOnly">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()" ng-disabled="vm.screenIsViewOnly || vm.disableSupervisorOverride">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
             </div>
         </div>
     </div>
