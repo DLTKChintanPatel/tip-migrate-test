@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -72,6 +73,9 @@ public class SupplierPartCertificationsService {
     
     @Autowired
     private ItemDAO itemDao;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
     
     public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aRequest) {
         List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest.getSupplier(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), aRequest.getActivateSupplierBySiteCode());       
@@ -124,7 +128,7 @@ public class SupplierPartCertificationsService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<SupplierPartCertificationDTO> pnCertificationFromDb = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits);       
         List<SupplierPartCertificationDTO> pnCertDto = req.getPartCertifications();
-        
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
         /** Delete part certification **/
         for(int j=0; j< pnCertificationFromDb.size(); j++){
             boolean found = false;
@@ -138,7 +142,7 @@ public class SupplierPartCertificationsService {
             if (!found) {
                 SrPnCert srPnCerts = new SrPnCert();
                 BeanUtils.copyProperties(pnCertificationFromDb.get(j), srPnCerts);
-                partCertificationsDAO.deletePnCert(srPnCerts);
+                partCertificationsDAO.deletePnCert(srPnCerts, latestSupplierRevision);
             }
         }
         
@@ -179,7 +183,7 @@ public class SupplierPartCertificationsService {
             
             if (canSave) {
                 this.updateSrPnCert(srPnCert, req);
-                boolean success = partCertificationsDAO.updatePartCertification(srPnCert);
+                boolean success = partCertificationsDAO.updatePartCertification(srPnCert, latestSupplierRevision);
                 if(success){
                     this.updateGHostVendorProcess(partCertification, req);
                     if(req.getUseInSkipLot().equalsIgnoreCase("T") && req.getSkipLotUseSupplier().equalsIgnoreCase("T")){

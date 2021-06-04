@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPncert;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrPnCertAudit;
+import com.tiptech.tipqadatamodel.domain.SrPnCertAuditExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
 import java.math.BigDecimal;
@@ -136,8 +137,17 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         
         return partCertification;
     }
+
+    private void setPnCertAuditExt(SrPnCert srPnCert, SrPnCertAudit audit, long supplierRevision) {
+        SrPnCertAuditExt ext = new SrPnCertAuditExt();
+        ext.setSrPnCertAuditPk(audit.getSrPnCertAuditPk());
+        ext.setSrPnCertPk(srPnCert.getSrPnCertPk());
+        ext.setSupplierRevision(supplierRevision);
+        audit.setSrPnCertAuditExt(ext);
+        ext.setSrPnCertAudit(audit);
+    }
     
-    public Boolean deletePnCert(SrPnCert srPnCert) throws Exception{
+    public Boolean deletePnCert(SrPnCert srPnCert, long supplierRevision) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -148,6 +158,7 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
             SrPnCertAudit srPnCertAudit = new SrPnCertAudit();
             BeanUtils.copyProperties(srPnCert, srPnCertAudit); 
             srPnCertAudit.setRecordStatus("REMOVED");
+            setPnCertAuditExt(srPnCert, srPnCertAudit, supplierRevision);
             session.delete(srPnCert);
             session.save(srPnCertAudit);
             tx.commit(); 
@@ -164,7 +175,7 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         return isSuccess;
     }
     
-    public Boolean updatePartCertification(SrPnCert srPnCert){
+    public Boolean updatePartCertification(SrPnCert srPnCert, long supplierRevision){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -173,11 +184,11 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             //Insert record in SR_PN_CENRT_AUDIT
+            session.saveOrUpdate(srPnCert);
             SrPnCertAudit srPnCertAudit = new SrPnCertAudit();
-            BeanUtils.copyProperties(srPnCert, srPnCertAudit); 
+            BeanUtils.copyProperties(srPnCert, srPnCertAudit);
             srPnCertAudit.setRecordStatus(recordStatus);
-            
-            session.saveOrUpdate(srPnCert); 
+            setPnCertAuditExt(srPnCert, srPnCertAudit, supplierRevision);
             session.save(srPnCertAudit);
             tx.commit(); 
             session.close(); 
@@ -193,7 +204,7 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         return isSuccess;
     }
     
-    public boolean migratePnCerts(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPnCert> pnCerts, List<String> pnListForCerts) {
+    public boolean migratePnCerts(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPnCert> pnCerts, List<String> pnListForCerts, long supplierRevision) {
         
         boolean response = false;
         try {
@@ -204,6 +215,11 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
                     BeanUtils.copyProperties(pnCert, pnCertWithSite); 
                     pnCertWithSite.setSiteCode(siteCode);
                     session.save(pnCertWithSite);
+                    SrPnCertAudit srPnCertAudit = new SrPnCertAudit();
+                    BeanUtils.copyProperties(pnCertWithSite, srPnCertAudit);
+                    srPnCertAudit.setRecordStatus("ADDED");
+                    setPnCertAuditExt(pnCertWithSite, srPnCertAudit, supplierRevision);
+                    session.save(srPnCertAudit);
                 }
             }
             response = true;
@@ -213,23 +229,6 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
             throw e;
         }
         return response;
-    }
-    
-    /**
-     *DELETE FROM SR_PN_CERT WHERE
-     *  BUSINESS_UNIT = 'DEM'
-     *   AND SITE_CODE = DEFAULT_SITE_CODE
-     *   AND SUPPLIER_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = 'DEM') AND (SITE_CODE <> DEFAULT_SITE_CODE));
-     */ 
-    public void deletePnCerts(Session session, String defaultSiteCode, String businessUnit) {
-        String sql = "delete from SR_PN_CERT "
-                + " where BUSINESS_UNIT = :businessUnit "
-                + " and SITE_CODE = :defaultSiteCode "
-                + " and SUPPLIER_NUMBER in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))"; 
-        SQLQuery query = session.createSQLQuery(sql);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("defaultSiteCode", defaultSiteCode);
-        query.executeUpdate();
     }
     
     public GHostVendorPncert getGHostVendorPnCert(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization){

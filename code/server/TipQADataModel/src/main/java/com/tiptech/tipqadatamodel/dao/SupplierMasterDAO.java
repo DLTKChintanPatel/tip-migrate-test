@@ -998,7 +998,7 @@ public class SupplierMasterDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            response = supplierPartCertificationsDAO.migratePnCerts(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getPnCerts(), ssdmDTO.getPnListForCerts());
+            response = supplierPartCertificationsDAO.migratePnCerts(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getPnCerts(), ssdmDTO.getPnListForCerts(), latestSupplierRevision);
             
             if (response) {
                 response = supplierProcessCapabilityDAO.migrateCapabalityCodes(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getProcessCapabilityCodes(), ssdmDTO.getProcessCodeList(), latestSupplierRevision);
@@ -1064,6 +1064,8 @@ public class SupplierMasterDAO {
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            deleteDefaultExtRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT_AUDIT", "SUPPLIER_NUMBER", false, "SR_PN_CERT_AUDIT_EXT", "SR_PN_CERT_AUDIT_PK");
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES_HIST", "SUPPLIER_NUMBER", true);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES", "SUPPLIER_NUMBER", true);

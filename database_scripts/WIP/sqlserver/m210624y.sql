@@ -5,7 +5,7 @@
        date: 09/23/2020
    versions: 10.0.0.15
       issue: TWJ-1016
-       desc: Migrate main table records to existing audit table and audit extension table: SR_PART_NUMBER_STATUS_AUDIT, SR_PART_NUM_STATUS_AUDIT_EXT
+       desc: Migrate main table records to existing audit table and audit extension table: SR_PART_NUMBER_STATUS_AUDIT, SR_PART_NUM_STATUS_AUDIT_EXT, SR_PN_CERT_AUDIT, SR_PN_CERT_AUDIT_EXT
 */
 
 DECLARE @filename varchar(10)
@@ -58,6 +58,36 @@ Begin
     WHERE ext.SUPPLIER_REVISION IS NULL;
   COMMIT TRAN [Tran1]
 
+  BEGIN TRAN [Tran2]
+    INSERT INTO dbo.SR_PN_CERT_AUDIT
+        (SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION)
+        SELECT SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, 'UPDATED', PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION
+        FROM SR_PN_CERT main_table
+        LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON main_table.SR_PN_CERT_PK = ext.SR_PN_CERT_PK 
+        WHERE ext.SR_PN_CERT_AUDIT_PK IS NULL;
+    
+    INSERT INTO dbo.SR_PN_CERT_AUDIT_EXT 
+      (SR_PN_CERT_PK , SR_PN_CERT_AUDIT_PK , SUPPLIER_REVISION)
+      SELECT
+        main_table.SR_PN_CERT_PK ,
+        audit.SR_PN_CERT_AUDIT_PK ,
+        COALESCE(LATEST_HIST.SUPPLIER_REVISION , '1') as SUPPLIER_REVISION
+      FROM SR_PN_CERT_AUDIT audit
+      LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON audit.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK 
+      INNER JOIN SR_PN_CERT main_table 
+        ON main_table.SUPPLIER_NUMBER = audit.SUPPLIER_NUMBER 
+        AND main_table.SITE_CODE = audit.SITE_CODE 
+        AND main_table.BUSINESS_UNIT = audit.BUSINESS_UNIT
+        AND main_table.PART_NUMBER = audit.PART_NUMBER 
+        AND (main_table.MFG_PART_NUMBER = audit.MFG_PART_NUMBER OR (main_table.MFG_PART_NUMBER IS NULL AND audit.MFG_PART_NUMBER IS NULL)) 
+        AND (main_table.HOST_ORGANIZATION = audit.HOST_ORGANIZATION OR (main_table.HOST_ORGANIZATION IS NULL AND audit.HOST_ORGANIZATION IS NULL)) 
+      LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) as SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT
+          FROM G_VENDOR_HIST
+          GROUP BY V_NUMBER , BUSINESS_UNIT) as LATEST_HIST 
+        ON LATEST_HIST.V_NUMBER = audit.SUPPLIER_NUMBER
+        AND LATEST_HIST.BUSINESS_UNIT = audit.BUSINESS_UNIT
+      WHERE ext.SUPPLIER_REVISION IS NULL;
+  COMMIT TRAN [Tran2]	 
   -- ----------------------------------------------------------------------
   -- This EXECUTE MUST be here to prevent this batch from running again
   -- ----------------------------------------------------------------------

@@ -1358,5 +1358,21 @@ public class SupplierMasterController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "sm/getPartCertificationBySupplierRevision", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getPartCertificationBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getPartCertificationBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

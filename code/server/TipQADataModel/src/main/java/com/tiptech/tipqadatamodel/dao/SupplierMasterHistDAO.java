@@ -2,15 +2,19 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
+import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
+import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -187,7 +191,6 @@ public class SupplierMasterHistDAO extends BaseDAO {
                 "SR_PART_NUM_STATUS_AUDIT_PK",
                 "SR_PART_NUM_STATUS_AUDIT_EXT"
         ));
-
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -407,5 +410,79 @@ public class SupplierMasterHistDAO extends BaseDAO {
             reportSetupHistoryList.add(reportSetupHistory);
         }
         return reportSetupHistoryList;
+    }
+
+    public List<SmPartCertificationHistory> getPartCertificationBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT PNCA.SUPPLIER_NUMBER,\n" );
+        sql.append("       PNCA.PART_NUMBER,\n" );
+        sql.append("       IM.PART_DESC,\n" );
+        sql.append("       PNCA.CERTIFICATION_FLAG,\n" );
+        sql.append("       PNCA.LOGIN_ID,\n" );
+        sql.append("       PNCA.CHANGE_DATE,\n" );
+        sql.append("       PNCA.BUSINESS_UNIT,\n" );
+        sql.append("       PNCA.SITE_CODE,\n" );
+        sql.append("       PNCA.PN_CERT_MTSN,\n" );
+        sql.append("       PNCA.PN_CERT_ATTACHMENT_GRP,\n" );
+        sql.append("       PNCA.PN_CERT_REV_CODE,\n" );
+        sql.append("       PNCA.SKIP_LOT_APPROVED,\n" );
+        sql.append("       PNCA.MFG_PART_NUMBER,\n" );
+        sql.append("       PNCA.HOST_ORGANIZATION,\n" );
+        sql.append("       ext.SR_PN_CERT_PK,\n" );
+        sql.append("       PNCA.SR_PN_CERT_AUDIT_PK,\n" );
+        sql.append("       ext.SUPPLIER_REVISION,\n" );
+        sql.append("       PNCA.RECORD_STATUS\n" );
+        sql.append("FROM SR_PN_CERT_AUDIT PNCA \n" );
+        sql.append("LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON PNCA.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER IM ON IM.PART_NUMBER = PNCA.PART_NUMBER \n");
+        sql.append("    AND IM.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
+        sql.append("    AND IM.R_STATUS = 'A' \n");
+        sql.append("WHERE PNCA.RECORD_STATUS != 'REMOVED'  \n");
+        sql.append("AND PNCA.SR_PN_CERT_AUDIT_PK IN ").append(getHistPkConditionForSupplierChildWithExt(
+                "SR_PN_CERT_AUDIT",
+                new Pair<>("SUPPLIER_NUMBER", ":SUPPLIER"),
+                new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                "SR_PN_CERT_PK",
+                "SR_PN_CERT_AUDIT_PK",
+                "SR_PN_CERT_AUDIT_EXT"
+        ));
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("BUSINESS_UNIT_LIST", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        List<SmPartCertificationHistory> response = new ArrayList();
+        for(Object item[] : queryResponse){
+            SmPartCertificationHistory pnCertHist = new SmPartCertificationHistory();
+            pnCertHist.setSupplierNumber(StringHelper.getStringValueFromQueryResult(item[0]));
+            pnCertHist.setPartNumber(StringHelper.getStringValueFromQueryResult(item[1]));
+            pnCertHist.setPartDescription(StringHelper.getStringValueFromQueryResult(item[2]));
+            pnCertHist.setCertificationFlag(StringHelper.getStringValueFromQueryResult(item[3]));
+            pnCertHist.setLoginId(StringHelper.getStringValueFromQueryResult(item[4]));
+            pnCertHist.setChangeDate((Date)item[5]);
+            pnCertHist.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[6]));
+            pnCertHist.setSiteCode(StringHelper.getStringValueFromQueryResult(item[7]));
+            pnCertHist.setPnCertMtsn((item[8] != null)? ((BigDecimal)item[8]).longValue() : 0);
+            pnCertHist.setPnCertAttachmentGrp((item[9] != null)? ((BigDecimal)item[9]).longValue() : 0);
+            pnCertHist.setPnCertRevCode(StringHelper.getStringValueFromQueryResult(item[10]));
+            pnCertHist.setSkipLotApproved(StringHelper.getStringValueFromQueryResult(item[11]));
+            pnCertHist.setMfgPartNumber(StringHelper.getStringValueFromQueryResult(item[12]));
+            pnCertHist.setHostOrganization(StringHelper.getStringValueFromQueryResult(item[13]));
+            pnCertHist.setSrPnCertPk(((item[14] != null)? ((BigDecimal)item[14]).longValue() : 0));
+            pnCertHist.setSrPnCertAuditPk(((item[15] != null)? ((BigDecimal)item[15]).longValue() : 0));
+            pnCertHist.setSupplierRevision(((item[16] != null)? ((BigDecimal)item[16]).longValue() : 0));
+            pnCertHist.setRecordStatus(StringHelper.getStringValueFromQueryResult(item[17]));
+            response.add(pnCertHist);
+        }
+
+        return response;
     }
 }

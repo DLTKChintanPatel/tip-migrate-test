@@ -103,6 +103,7 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
 import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
@@ -128,6 +129,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierHistory;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
@@ -365,8 +367,12 @@ public class SupplierMasterService {
     private InterfaceService interfaceService;
     @Autowired
     private SecurityDAO securityDAO;
+
     @Autowired
     private SupplierMasterHistDAO supplierMasterHistDAO;
+
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
 
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
@@ -2703,6 +2709,19 @@ public class SupplierMasterService {
                 req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
         for(SmReportSetupHistory hist: historyList) {
             response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getPartCertificationBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmPartCertificationHistory> historyList = supplierMasterHistDAO.getPartCertificationBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(),
+                businessUnitService.getBusinessUnitList(req.getBusinessUnit()));
+        for(SmPartCertificationHistory hist: historyList) {
+            if (!exportLicenseSvc.exportRestricted(hist.getPartNumber(), "", true)) {
+                response.addHistoryRecord(hist);
+            }
         }
         return response;
     }

@@ -891,5 +891,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrPartNumStatusAuditExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSitesHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorReportSetupHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SrPnCertAuditExt.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

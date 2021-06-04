@@ -50,7 +50,7 @@
     </property>
     <property name="updateType" type="string">
       <column length="10" name="UPDATE_TYPE" not-null="true">
-        <comment>Record Status: Record Status indicates if the associated record has been Added, Updated or Removed from the system for the purpose of an Audit Trial.</comment>
+        <comment>Record Status: Record Status indicates if the associated record has been Added, Updated or Deleted from the system for the purpose of an Audit Trial.</comment>
       </column>
     </property>
     <property name="businessUnit" type="string">
