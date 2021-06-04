@@ -5,7 +5,7 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, getKeyByRowIndex, gridDeleteRow } from '../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openSkillPersonnelFindForm,findSkillPersonnel }   from '../common/skillPersonnelFindForm/skillPersonnelFindForm.controller';
+import { openSkillPersonnelFindForm }   from '../common/skillPersonnelFindForm/skillPersonnelFindForm.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
@@ -390,8 +390,6 @@ class SfeDashboardController extends ComponentController {
         });
     }
 
-
-
     loadOperatorGrid(rowIndex,operator) {
         var self = this;
         this.scope.IsVisible = false;
@@ -482,14 +480,9 @@ class SfeDashboardController extends ComponentController {
        this.rowIndex = rowIndex;
        this.skillsRequired = this.workAssignmentsGridData[rowIndex].skillsRequired;
        this.businessUnit = this.userData.businessUnit;
-
-       var vm1 = this;
-       // openSkillPersonnelFindForm(this,this.rowIndex,this.skillsRequired);
-        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            findSkillPersonnel(vm1);
-            angular.element('#skillPersonnelQuery').modal('show');
-         },0);
-
+       this.timeout(() => {
+            openSkillPersonnelFindForm(this, this.skillsRequired,this.businessUnit);
+       }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {
