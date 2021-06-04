@@ -50,7 +50,7 @@
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-primary" type="button" name="button" ng-click="vm.reassignApqPrompt()" ng-disabled="!vm.canReassign()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseClicked()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.domain.userHasEditAccess || !vm.subscriptionEnabled() || !vm.domain.selectedApqListRow || vm.domain.getApqRecord().apqStatus == 'VD'" ng-click="vm.openSubscriptionPromp()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.subscriptionEnabled() || !vm.domain.selectedApqListRow || vm.domain.getApqRecord().apqStatus == 'VD'" ng-click="vm.openSubscriptionPromp()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-primary" type="button" name="button" ng-click="vm.processToNextStatus()" ng-disabled="!vm.canProcessApqRecord()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
             <button class="btn btn-primary btn-md" type="button" name="button" ng-attr-title="{{vm.vari[0].CHART}}"
                 ng-disabled="!vm.domain.headerInfo.hasTaskPlan" ng-click="vm.openPresentationModal()">{{vm.vari[0].CHART}}
