@@ -1,4 +1,4 @@
-// LINT_TAG 34F4D889CB82E4F1107750A19939E72ED1DCB6F9104732619CB577615FEEBF8E
+// LINT_TAG 7159387708F0EF058E8C9D91450BE5AD02854A96027523F22683DC857034236D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import static java.util.Objects.isNull;
+import com.tiptech.tipqadatamodel.domain.GVendorReportSetupHist;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -52,15 +53,17 @@ public class GVendorReportSetupDAO extends BaseDAO {
            return new GVendorReportSetup();
        }*/
     }
-    
-    public Boolean createOrUpdateVendorReportSetup(GVendorReportSetup gVendorReportSetup){
+
+    public Boolean createOrUpdateVendorReportSetup(GVendorReportSetup gVendorReportSetup, long latestSupplierRevision, boolean delete) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            session.saveOrUpdate(gVendorReportSetup); 
+            session.saveOrUpdate(gVendorReportSetup);
+            GVendorReportSetupHist hist = makeHistoryObjectForGVendorReportSetup(gVendorReportSetup, latestSupplierRevision, delete);
+            session.save(hist);
             tx.commit(); 
             isSuccess = true;
         } catch (Exception e) { 
@@ -89,7 +92,7 @@ public class GVendorReportSetupDAO extends BaseDAO {
     }
     
     public boolean migrateReportSetup(Session session, String vendorNum, String defaultSiteCode, 
-            String siteCode, String businessUnit, GVendorReportSetup reportSetup, GVendorReportSetup reportSetupWithSite) {
+            String siteCode, String businessUnit, GVendorReportSetup reportSetup, GVendorReportSetup reportSetupWithSite, long latestSupplierRevision) {
         
         boolean response = false;
         try {
@@ -98,6 +101,8 @@ public class GVendorReportSetupDAO extends BaseDAO {
                 BeanUtils.copyProperties(reportSetup, reportSetupNew); 
                 reportSetupNew.setSiteCode(siteCode);
                 session.save(reportSetupNew);
+                GVendorReportSetupHist hist = makeHistoryObjectForGVendorReportSetup(reportSetupNew, latestSupplierRevision, false);
+                session.save(hist);
             }    
             response = true;
         } catch (Throwable e) {
@@ -106,6 +111,17 @@ public class GVendorReportSetupDAO extends BaseDAO {
             throw e;
         }
         return response;
+    }
+
+    private GVendorReportSetupHist makeHistoryObjectForGVendorReportSetup(GVendorReportSetup gVendorReportSetup, long supplierRevision, boolean delete) {
+        GVendorReportSetupHist hist = new GVendorReportSetupHist();
+        BeanUtils.copyProperties(gVendorReportSetup, hist);
+        hist.setSupplierRevision(supplierRevision);
+        hist.setGVendorReportSetupHistPk(0);
+        if(delete) {
+            hist.setRStatus("I");
+        }
+        return hist;
     }
     
 }

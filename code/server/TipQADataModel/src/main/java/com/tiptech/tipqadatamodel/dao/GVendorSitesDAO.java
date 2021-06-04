@@ -1,4 +1,4 @@
-// LINT_TAG 8E81EBACFC3EB5242A3CFA77D9E0A21A8E20763B4540A025A727798D63BDFB2
+// LINT_TAG EAAA72DE90E49E3BE9F1F57DD6834C2BCFF50C22DB6BBD58A8A4A4366B57A0B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,14 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import com.tiptech.tipqadatamodel.domain.GVendorSitesHist;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +39,9 @@ public class GVendorSitesDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
     
     public GVendorSites getVendorDetails(long pk) {
         Session session = sessionFactory.getCurrentSession();
@@ -124,7 +129,11 @@ public class GVendorSitesDAO {
                 session.update(smRecord);  
             } else {
                 session.save(smRecord);
-            } 
+            }
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(session, smRecord.getVNumber(), smRecord.getBusinessUnit());
+            boolean isDelete = smRecord.getRStatus().equals("I");
+            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(smRecord, latestSupplierRevision, isDelete);
+            session.save(hist);
             tx.commit();
             session.close(); 
             isSuccess = true;
@@ -163,6 +172,10 @@ public class GVendorSitesDAO {
             gVendorSites.setBypassFaiManufacturing("F");
             gVendorSites.setBypassFaiRepair("F");
             session.saveOrUpdate(gVendorSites);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(session, gVendorSites.getVNumber(), gVendorSites.getBusinessUnit());
+            boolean isDelete = gVendorSites.getRStatus().equals("I");
+            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(gVendorSites, latestSupplierRevision, isDelete);
+            session.save(hist);
             tx.commit();
             isSuccess = true;
         } catch (Exception e) {
@@ -175,5 +188,16 @@ public class GVendorSitesDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    private GVendorSitesHist makeHistoryObjectForGVendorSites(GVendorSites gVendorSites, long supplierRevision, boolean delete) {
+        GVendorSitesHist hist = new GVendorSitesHist();
+        BeanUtils.copyProperties(gVendorSites, hist);
+        hist.setSupplierRevision(supplierRevision);
+        hist.setGVendorSitesHistPk(0);
+        if(delete) {
+            hist.setRStatus("I");
+        }
+        return hist;
     }
 }

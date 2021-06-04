@@ -1,10 +1,12 @@
-// LINT_TAG 8160D99F09DEE98E0ACA9720D967462BE4DE6D190F51952D4F93791C934CDDA0
+// LINT_TAG 4EE4F0A784465842219F9583F71E6CFA5316121FCFD326ABADCFD1F1111F70CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
+import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -220,5 +222,190 @@ public class SupplierMasterHistDAO extends BaseDAO {
         }
 
         return response;
+    }
+
+    public void getSelectPortionForAddresssHistory(StringBuilder sql) {
+        sql.append("SELECT ");
+        sql.append("G_VENDOR_SITES_HIST.G_VENDOR_SITES_HIST_PK, \n");
+        sql.append("G_VENDOR_SITES_HIST.SUPPLIER_REVISION, \n");
+        sql.append("G_VENDOR_SITES_HIST.G_VENDOR_SITES_PK, \n");
+        sql.append("G_VENDOR_SITES_HIST.V_NUMBER, \n");
+        sql.append("G_VENDOR_SITES_HIST.SITE_CODE, \n");
+        sql.append("G_VENDOR_SITES_HIST.DEFAULT_INTERNAL_CONTACT1, \n");
+        sql.append("G_VENDOR_SITES_HIST.DEFAULT_INTERNAL_CONTACT2, \n");
+        sql.append("G_VENDOR_SITES_HIST.HOST_SITE_ID, \n");
+        sql.append("G_VENDOR_SITES_HIST.PHONE, \n");
+        sql.append("G_VENDOR_SITES_HIST.ENTID_LD_DO_DAAC, \n");
+        sql.append("G_VENDOR_SITES_HIST.ADD1, \n");
+        sql.append("G_VENDOR_SITES_HIST.ADD2, \n");
+        sql.append("G_VENDOR_SITES_HIST.ADD3, \n");
+        sql.append("G_VENDOR_SITES_HIST.ADD4, \n");
+        sql.append("G_VENDOR_SITES_HIST.ADD5, \n");
+        sql.append("G_VENDOR_SITES_HIST.ADD6, \n");
+        sql.append("G_VENDOR_SITES_HIST.FAX, \n");
+        sql.append("G_VENDOR_SITES_HIST.ENTID_UN_DUNS, \n");
+        sql.append("G_VENDOR_SITES_HIST.CONTACT1, \n");
+        sql.append("G_VENDOR_SITES_HIST.ENTID_D_CAGE_CODE, \n");
+        sql.append("G_VENDOR_SITES_HIST.CONTACT1_PHONE, \n");
+        sql.append("G_VENDOR_SITES_HIST.CITY, \n");
+        sql.append("G_VENDOR_SITES_HIST.CONTACT1_EMAIL, \n");
+        sql.append("G_VENDOR_SITES_HIST.STATE, \n");
+        sql.append("G_VENDOR_SITES_HIST.CONTACT2, \n");
+        sql.append("G_VENDOR_SITES_HIST.COUNTY, \n");
+        sql.append("G_VENDOR_SITES_HIST.CONTACT2_PHONE, \n");
+        sql.append("G_VENDOR_SITES_HIST.ZIP, \n");
+        sql.append("G_VENDOR_SITES_HIST.CONTACT2_EMAIL, \n");
+        sql.append("G_VENDOR_SITES_HIST.PROVINCE, \n");
+        sql.append("G_VENDOR_SITES_HIST.COUNTRY, \n");
+        sql.append("G_VENDOR_SITES_HIST.WWW, \n");
+        sql.append("G_VENDOR_SITES_HIST.USE_FOR_REPORTS, \n");
+        sql.append("G_VENDOR_SITES_HIST.BUSINESS_UNIT, \n");
+        sql.append("G_VENDOR_SITES_HIST.R_STATUS \n");
+    }
+
+    public List<SmAddressHistory> getAddressesBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        getSelectPortionForAddresssHistory(sql);
+        sql.append("FROM G_VENDOR_SITES_HIST\n");
+        sql.append("WHERE G_VENDOR_SITES_HIST.R_STATUS = 'A' \n");
+        sql.append("AND G_VENDOR_SITES_HIST.G_VENDOR_SITES_HIST_PK IN ")
+                .append(getHistPkConditionForSupplierChild("G_VENDOR_SITES_HIST",
+                        new Pair<>("V_NUMBER", ":SUPPLIER"),
+                        new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                        new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                        new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                        "G_VENDOR_SITES_PK",
+                        "G_VENDOR_SITES_HIST_PK"
+                ));
+        sql.append("ORDER BY G_VENDOR_SITES_HIST.G_VENDOR_SITES_PK DESC");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> resultList = query.list();
+        List<SmAddressHistory> addressHistoryList = new ArrayList<>();
+        for (Object[] item : resultList) {
+            SmAddressHistory addressHistory = new SmAddressHistory();
+            int i = 0;
+            addressHistory.setGVendorSitesHistPk(((BigDecimal) item[i++]).longValueExact());
+            addressHistory.setSupplierRevision(((BigDecimal) item[i++]).longValueExact());
+            addressHistory.setGVendorSitesPk(((BigDecimal) item[i++]).longValueExact());
+            addressHistory.setVNumber((String) item[i++]);
+            addressHistory.setSiteCode((String) item[i++]);
+            addressHistory.setDefaultInternalContact1((String) item[i++]);
+            addressHistory.setDefaultInternalContact2((String) item[i++]);
+            addressHistory.setHostSiteId((String) item[i++]);
+            addressHistory.setPhone((String) item[i++]);
+            addressHistory.setEntidLdDoDaac((String) item[i++]);
+            addressHistory.setAdd1((String) item[i++]);
+            addressHistory.setAdd2((String) item[i++]);
+            addressHistory.setAdd3((String) item[i++]);
+            addressHistory.setAdd4((String) item[i++]);
+            addressHistory.setAdd5((String) item[i++]);
+            addressHistory.setAdd6((String) item[i++]);
+            addressHistory.setFax((String) item[i++]);
+            addressHistory.setEntidUnDuns((String) item[i++]);
+            addressHistory.setContact1((String) item[i++]);
+            addressHistory.setEntidDCageCode((String) item[i++]);
+            addressHistory.setContact1Phone((String) item[i++]);
+            addressHistory.setCity((String) item[i++]);
+            addressHistory.setContact1Email((String) item[i++]);
+            addressHistory.setState((String) item[i++]);
+            addressHistory.setContact2((String) item[i++]);
+            addressHistory.setCounty((String) item[i++]);
+            addressHistory.setContact2Phone((String) item[i++]);
+            addressHistory.setZip((String) item[i++]);
+            addressHistory.setContact2Email((String) item[i++]);
+            addressHistory.setProvince((String) item[i++]);
+            addressHistory.setCountry((String) item[i++]);
+            addressHistory.setWww((String) item[i++]);
+            addressHistory.setUseForReports((String) item[i++]);
+            addressHistory.setBusinessUnit((String) item[i++]);
+            addressHistory.setRStatus((String) item[i]);
+            addressHistoryList.add(addressHistory);
+        }
+        return addressHistoryList;
+    }
+
+    public void getSelectPortionForSupplierReportSetupHistory(StringBuilder sql) {
+        sql.append("SELECT ");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.G_VENDOR_REPORT_SETUP_HIST_PK, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.SUPPLIER_REVISION, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.G_VENDOR_REPORT_SETUP_PK, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.SUPPLIER, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.SITE_CODE, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.BUSINESS_UNIT, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.R_STATUS, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.V_QUAL_FIRST, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.V_QUAL_LAST, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.V_QUAL_EMAIL, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.DLVR_PRFM_TRGT, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.QLTY_PRFM_TRGT, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.LETTER_GROUP, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.DEST_BY_PRINTER, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.DEST_BY_EMAIL, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.DEST_BY_FAX, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.USE_ALERT_RATING, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.RATING_ALERT_USER, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.ALERT_RATING_PERCNT, \n");
+        sql.append("G_VENDOR_REPORT_SETUP_HIST.ALERT_USE_RATE \n");
+    }
+
+    public List<SmReportSetupHistory> getSupplierReportSetupBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        getSelectPortionForSupplierReportSetupHistory(sql);
+        sql.append("FROM G_VENDOR_REPORT_SETUP_HIST \n");
+        sql.append("WHERE G_VENDOR_REPORT_SETUP_HIST.R_STATUS = 'A' \n");
+        sql.append("AND G_VENDOR_REPORT_SETUP_HIST.G_VENDOR_REPORT_SETUP_HIST_PK IN ")
+                .append(getHistPkConditionForSupplierChild("G_VENDOR_REPORT_SETUP_HIST",
+                        new Pair<>("SUPPLIER", ":SUPPLIER"),
+                        new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                        new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                        new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                        "G_VENDOR_REPORT_SETUP_PK",
+                        "G_VENDOR_REPORT_SETUP_HIST_PK"
+                ));
+        sql.append("ORDER BY G_VENDOR_REPORT_SETUP_HIST.G_VENDOR_REPORT_SETUP_PK DESC");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> resultList = query.list();
+        List<SmReportSetupHistory> reportSetupHistoryList = new ArrayList<>();
+        for (Object[] item : resultList) {
+            SmReportSetupHistory reportSetupHistory = new SmReportSetupHistory();
+            int i = 0;
+            reportSetupHistory.setGVendorReportSetupHistPk(((BigDecimal) item[i++]).longValueExact());
+            reportSetupHistory.setSupplierRevision(((BigDecimal) item[i++]).longValueExact());
+            reportSetupHistory.setGVendorReportSetupPk(((BigDecimal) item[i++]).longValueExact());
+            reportSetupHistory.setSupplier((String) item[i++]);
+            reportSetupHistory.setSiteCode((String) item[i++]);
+            reportSetupHistory.setBusinessUnit((String) item[i++]);
+            reportSetupHistory.setRStatus((String) item[i++]);
+            reportSetupHistory.setVQualFirst((String) item[i++]);
+            reportSetupHistory.setVQualLast((String) item[i++]);
+            reportSetupHistory.setVQualEmail((String) item[i++]);
+            reportSetupHistory.setDlvrPrfmTrgt(item[i] != null ? (BigDecimal) item[i++] : null);
+            reportSetupHistory.setQltyPrfmTrgt(item[i] != null ? (BigDecimal) item[i++] : null);
+            reportSetupHistory.setLetterGroup((String) item[i++]);
+            reportSetupHistory.setDestByPrinter((String) item[i++]);
+            reportSetupHistory.setDestByEmail((String) item[i++]);
+            reportSetupHistory.setDestByFax((String) item[i++]);
+            reportSetupHistory.setUseAlertRating((String) item[i++]);
+            reportSetupHistory.setRatingAlertUser((String) item[i++]);
+            reportSetupHistory.setAlertRatingPercnt(item[i] != null ? (BigDecimal) item[i++] : null);
+            reportSetupHistory.setAlertUseRate((String) item[i]);
+
+            reportSetupHistoryList.add(reportSetupHistory);
+        }
+        return reportSetupHistoryList;
     }
 }

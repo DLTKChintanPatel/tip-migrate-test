@@ -1,4 +1,4 @@
-// LINT_TAG 496559780220279CCCF6A21AD5489EB1B4BF37D96F59F439E808D362C4B56B55
+// LINT_TAG B1B4FE2FB7EC6277A52AE6CBCE6A7B66B3DBAE00CD470553FE505CF98C9B931C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,10 +100,12 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
+import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
@@ -1320,7 +1322,8 @@ public class SupplierMasterService {
             }
             // Insert/updateRelation record into G_VENDOR_REPORT_SETUP table.
             if ( canSave ) {
-                isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup( smRecord );
+                long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smRecord.getSupplier(), smRecord.getBusinessUnit());
+                isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup( smRecord, latestSupplierRevision, smRecord.getRStatus().equals("I") );
                 if ( isSuccess ) {
                     response.setSmRecord( smRecord );
                 }
@@ -2679,6 +2682,26 @@ public class SupplierMasterService {
         List<SmPartStatusHistory> historyList = supplierMasterHistDAO.getPartStatusHistory(req.getSupplierNumber(),
                 req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
         for(SmPartStatusHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getAddressesBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmAddressHistory> historyList = supplierMasterHistDAO.getAddressesBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmAddressHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierReportSetupBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmReportSetupHistory> historyList = supplierMasterHistDAO.getSupplierReportSetupBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmReportSetupHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }
         return response;
