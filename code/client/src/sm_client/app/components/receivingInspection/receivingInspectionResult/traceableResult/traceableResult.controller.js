@@ -1,4 +1,4 @@
-// LINT_TAG 3E9A5911BEF84F521D117F143EA3A8EC69AFC40A155AD4E2E904F9547D30564D
+// LINT_TAG 46F1984A6B1A5B86C0BEAAC30DD8F19D028CCB023D1CFF79C09BBE4170C91D99
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -887,8 +887,8 @@ class TraceableResultController extends RIResultController {
             .then( data => {
                 $log.info( 'getSnPwAdmin: ', data.data );
                 if ( data.data.message ) {
-                    self.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    self.warningMessage = self.getVariMessage(data.data.message);
+                    self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.snPwadmin = data.data.snPwadmin;
                 }
@@ -1103,8 +1103,7 @@ class TraceableResultController extends RIResultController {
                     }
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                 } else {
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.createTCConfig();
@@ -1257,12 +1256,8 @@ class TraceableResultController extends RIResultController {
                         self.validationWarningMessage = self.validationWarningMessage.replace( "%2%", serial );
                         angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                     }
-                } else if ( self.vari[0][data.message] ) {
-                    self.warningMessage = self.vari[0][data.message];
-                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    self.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
@@ -1353,8 +1348,7 @@ class TraceableResultController extends RIResultController {
             $log.info( 'getSnSetup: ', data );
             let message = data.data.message;
             if ( message ) {
-                self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                self.messageDialogBoxService.show(self.getVariMessage(message), self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.snSetup = data.data.snSetup;
             }

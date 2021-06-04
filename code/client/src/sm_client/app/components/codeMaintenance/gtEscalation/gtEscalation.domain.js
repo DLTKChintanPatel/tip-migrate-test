@@ -1,4 +1,4 @@
-// LINT_TAG 2241BE5C209FC406371CD32A70D36896E0B514C4E6538C9D9283160DC6549E8C
+// LINT_TAG 73E486D321A673125BC55B5293C1D8920683E4B3A00651335BD89628676C608
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -7,7 +7,9 @@ const AP = new WeakMap();
 class gtEscalationDomain {
     constructor() {
         AP.set( this, {} );
-        this.EscalationList = {};
+        this.gridSettings = {};
+        this.escalationList = [];
+        this.escalationListGridData = [];
     }
 
     clear () {
