@@ -1,4 +1,4 @@
-// LINT_TAG 5F7943BDD29657C59FAF31A9CCEEF223F2A6CA0BCB10F0CFD11EFC1177DE6009
+// LINT_TAG 6A07A40E9756485828B3E3675645B637919A9A17A50592264FFAA87BD205796C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -320,8 +320,10 @@ public class AgentUtil {
             message =  "Started " + agentType + " Interface to Staging " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
             message =  "Started " + agentType + " Interface to Staging " ;
-        } else if((agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()))) {
+        } else if(agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
             message =  "Started " + agentType + " Interface to Staging " ;
+        } else if(agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
+            message =  "Started " + agentType + " TipQa to Interface " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
             message =  "Started " + agentType + " TipQa to Interface " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {
@@ -344,6 +346,8 @@ public class AgentUtil {
             message =  "Completed " + agentType + " Interface to Staging " ;       
         } else if(agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
             message =  "Completed " + agentType + " Interface to Staging " ;
+        } else if(agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
+            message =  "Completed " + agentType + " TipQa to Interface " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
             message =  "Completed " + agentType + " TipQa to Interface " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {

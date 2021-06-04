@@ -10636,6 +10636,7 @@ NONTRACEABLE_RESULTS = NonTraceable Results
 STEP_ORDER_DESC = Step Order Description
 STEP_ORDER = Step Order
 STEP_ORDER_SUB = Step Order Sub
+FIND_SKILL_PERSONNEL = Find Skill Personnel
 WORK_ASSIGNMENTS = Work Assignments
 SAP_ALLOWABLE_ORDER_TYPES = Allowable Order Types: (AUART)
 ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLAN)

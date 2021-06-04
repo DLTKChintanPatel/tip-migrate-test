@@ -1,16 +1,24 @@
-// LINT_TAG 4DC192B2CE0787992E98832FBDA4FD528F876D698833206621126FE1DF110EDC
+// LINT_TAG FD9414AAB7F08CA7B7827A3BBF00191A720511B116F641E4E738F8F5248F1BBD
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Repository(value = "gHostTransDeliverDAO")
 @Transactional
 public class GHostTransDeliverDAO {
+    final static Logger logger = LogManager.getLogger(GHostTransDeliverDAO.class);
+
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -28,4 +36,35 @@ public class GHostTransDeliverDAO {
 
         }
     }
+
+    public GHostTransDeliver getTransDeliverByGHostTrans(GHostTrans gHostTrans)  {
+        Session session = null;
+        GHostTransDeliver response = new GHostTransDeliver();
+        try {
+            session = sessionFactory.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'W' ");
+            sql.append(" AND PARENT_TRANSACTION_ID = :parentTransactionID");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit");
+
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            sqlQuery.setParameter("parentTransactionID", Long.parseLong(gHostTrans.getHostOrderNumber()));
+            sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
+            sqlQuery.addEntity(GHostTransDeliver.class);
+
+            List<GHostTransDeliver> queryResult = (List<GHostTransDeliver>) sqlQuery.list();
+            if (queryResult != null && queryResult.size() > 0) {
+                response = queryResult.get(0);
+            }
+        } catch (Exception ex) {
+            logger.error("GHostTransDeliverDAO.getTransDeliverByGHostTrans Exception ", ex);
+            throw ex;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+        return response;
+    }
+
 }

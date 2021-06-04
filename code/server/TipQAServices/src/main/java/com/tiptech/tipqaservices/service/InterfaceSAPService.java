@@ -1,13 +1,33 @@
-// LINT_TAG EBB45ABFCF28929DE7B06538E9AA345A6E8F110A19D377A6411DADEB49C43A7A
+// LINT_TAG 751504254AF9EB0F6E2AD235B76E630B782EBE11EADD72243AE48A310259ABA9
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Service(value="InterfaceSAPService")
 @Scope("singleton")
 public class InterfaceSAPService extends InterfaceERPService {
     final static Logger logger = LogManager.getLogger(InterfaceSAPService.class);
+
+    private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
+
+    public InterfaceRestService getSAPRestService(AgentInfoDTO agentInfo) {
+        if(!restServiceMap.containsKey(agentInfo.getBusinessUnit())) {
+            InterfaceRestService restService = new InterfaceRestService();
+            restServiceMap.put(agentInfo.getBusinessUnit(), restService);
+        }
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        InterfaceRestService restService = restServiceMap.get(agentInfo.getBusinessUnit());
+        restService.addBasicAuthentication(interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword()); // schemaName = username
+        restService.setHttpServer(interfaceProfile.getDbConnUrl()); //SAP connection URL is set as DbConnUrl in database
+        return restService;
+    }
 }
