@@ -1,4 +1,4 @@
-// LINT_TAG B4720C07E1CFF1C2F7E45135A6DDC314BB93DA75F95B9F5D2E78B120D7426295
+// LINT_TAG 613CAF16D4A3B3DCC0E82940FB7B08BFB02E21F24E34CF17A4C4474F6BA1529D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,10 @@ class AmSpecificCriteriaController extends ComponentController {
 
         this.domain.accessType = this.userData.menuAccessMap.AMfrmAmCriteria389.accessType;
         this.domain.isScreenReadOnly =  this.domain.accessType == 'E' ? false : true;
+    }
+
+    isViewOnly() {
+        return this.domain.isScreenReadOnly || this.domain.createNewDisable;
     }
 
     isReviewApprovalEnabled () {
@@ -510,10 +514,10 @@ class AmSpecificCriteriaController extends ComponentController {
     }
 
     updateButtons () {
-        $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
-        $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
-        $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
-        $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
+        // $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
+        // $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
+        // $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
+        // $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
     }
 
     checkGoingToStateToSaveModifiedData () {
