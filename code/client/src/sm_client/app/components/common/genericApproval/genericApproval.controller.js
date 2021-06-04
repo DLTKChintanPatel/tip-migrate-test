@@ -444,8 +444,13 @@ class GaApprovalsController extends ComponentController {
                     if (data.isValid == true) {
                         this.markApprovalAs(status);
                     } else {
-                        this.nextStatus = status;
-                        angular.element('#changeApprovalModel').modal('show');
+                        if ( this.userData.samlUser != true || (this.userData.samlUser == true && this.userData.setupObj.suppressSsoApproval != 'T')) {
+                            this.nextStatus = status;
+                            angular.element('#changeApprovalModel').modal('show');
+                        } else {
+                            let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;;
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        }
                     }
                 }
             });
