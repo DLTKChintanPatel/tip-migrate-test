@@ -1,4 +1,4 @@
-// LINT_TAG 3D99816000FB8B4E532C8D757703EEE1A968B53D64154A51CC31357AB6FCB794
+// LINT_TAG ACE4B2C24EF7F5006DABE4490434BDD17ED731339EA46816BC08EF8F7A00EA3C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3625,8 +3625,7 @@ public class CorrectiveActionService extends BaseDAO {
         BaseDTO response = new BaseDTO();
         String newCaStatus = req.getNewCaStatus();
         String businessUnit = req.getBusinessUnit();
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         Correct fetched = correctiveActionDAO.getCaRecords(businessUnit, req.getCasn());
         if (fetched == null) {
             response.setMessage(PropertyUtil.getString("CORRECTIVE_ACTION_NOT_FOUND"));

@@ -1,4 +1,4 @@
-// LINT_TAG 5ED78F0B90692A103697F281262BB4C1AE982468655914C29363106C96F4E820
+// LINT_TAG D12CA093A60524A175C128B6296FE2218C63070DA0C2AB40F1D94C0B86144FCD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -824,6 +824,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBum.setTcmAccess(acIdsBumExt.getTcmAccess());
             acIdsBum.setApqAccess(acIdsBumExt.getApqAccess());
             acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
+            acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
             acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
         }
 
@@ -965,6 +966,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
+            acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.update(acIdsBumExt);
         } else {
@@ -975,6 +977,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
+            acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.save(acIdsBumExt);
         }
@@ -988,6 +991,7 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setTcmAccess(acIdsBumAudit.getTcmAccess());
         bumAuditExt.setApqAccess(acIdsBumAudit.getApqAccess());
         bumAuditExt.setRskAccess(acIdsBumAudit.getRskAccess());
+        bumAuditExt.setFmeAccess(acIdsBumAudit.getFmeAccess());
         bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
