@@ -1,9 +1,9 @@
-// LINT_TAG B7CF553FAB7001DC7224F117348EE2217A5F1C41E58D5514F0D3FFD883863E26
+// LINT_TAG 336AE5830BBAC6BC970EAFE32026068AA44BF03A25D0A5C76AA7C1DD989ADC6
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class FederalSupplyCodeListController extends FederalSupplyCodeController {
     constructor(federalSupplyCodeListService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, $location, $timeout, federalsupplycodeservice) {
@@ -20,56 +20,108 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
         this.gridListContainer = this.enums.FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+        this.domain.firstLoad = true;
 
         let self = this;
-
-        this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
+            self.domain.createMapSource();
             self.updateGridRow();
         } );
+
+        this.domain.createMapSource();
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+            $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
+
+            if (self.domain.originalGridData && self.domain.originalGridData.length > 0) {
+                if (self.domain.firstLoad) {
+                    self.domain.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
+
+                    let keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && (self.domain.currentSelectedRecord == null || Object.keys(self.domain.currentSelectedRecord).length === 0) ) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedRecord = angular.copy(self.domain.originalGridDataResults[0]);
+                    } else  {
+                        self.domain.currentRecordIndex = self.domain.originalGridDataResults.findIndex(row => self.domain.currentSelectedRecord && row.fedSupplyCode == self.domain.currentSelectedRecord.fedSupplyCode && row.businessUnit == self.domain.currentSelectedRecord.businessUnit);
+                    }
+
+                    self.updateGridRow();
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.originalGridDataResults = self.domain.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.originalGridDataResults = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             }
+
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
+                self.domain.currentSelectedRecord = angular.copy(e.selectedRowsData[0]);
+                this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.fedSupplyCode == e.selectedRowsData[0].fedSupplyCode && row.businessUnit == e.selectedRowsData[0].businessUnit);
+            } else {
+                self.clearGridSelection();
+            }
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -78,7 +130,8 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
                     self.navToFormViewTab();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.fedSupplyCode == e.data.fedSupplyCode && row.businessUnit == e.data.businessUnit);
+                    this.updateGridRow();
                 }
             }
         };
@@ -124,6 +177,30 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
 
         ];
         return columns;
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => this.domain.currentSelectedRecord && row.fedSupplyCode == this.domain.currentSelectedRecord.fedSupplyCode && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.originalGridDataResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridDataResults[0]);
+            } else {
+                this.clearGridSelection();
+            }
+        }
+
+        this.updateGridRow();
     }
 }
 

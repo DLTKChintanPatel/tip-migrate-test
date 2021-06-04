@@ -5,7 +5,7 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, getKeyByRowIndex, gridDeleteRow } from '../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
+import { openSkillPersonnelFindForm,findSkillPersonnel }   from '../common/skillPersonnelFindForm/skillPersonnelFindForm.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
@@ -20,6 +20,7 @@ class SfeDashboardController extends ComponentController {
         this.dataService = dataService;
         this.$compile = $compile;
         this.scope = $scope;
+        this.findFormLoaded = {};
         this.vari = this.dataService.returnLanguage();
         //super.activate();
         $("#dashboard").addClass("active");
@@ -393,7 +394,7 @@ class SfeDashboardController extends ComponentController {
 
     loadOperatorGrid(rowIndex,operator) {
         var self = this;
-       // this.scope.IsVisible = false;
+        this.scope.IsVisible = false;
         let datagrid = getGridInstance(this.sfeDashboardGridContainer);
         let key = datagrid.getKeyByRowIndex(rowIndex);
         if (key) {
@@ -407,7 +408,6 @@ class SfeDashboardController extends ComponentController {
                     let promise1 = this.getOperatorRecentActivity(params);
                     let promise2 = this.getOperatorNcActivity(params);
                     let promise3 = this.getOperatorSkills(params);
-                    //let promise4 = this.getWorkAssignments(params);
 
                     Promise.all([promise1, promise2, promise3]).then(data => {
                         $log.info('Operator Dashboard Grid: ', data);
@@ -419,39 +419,36 @@ class SfeDashboardController extends ComponentController {
 
     getOperatorRecentActivity(params) {
         var self = this;
-        this.scope.IsVisible = false;
+        this.scope.IsVisible = true;
         this.sfedashboardService.getOperatorRecentActivity(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeRecentActivityDataList) {
-                this.scope.IsVisible = true;
                 self.recentActivityGridData = data.sfeRecentActivityDataList;
             }
         });
     }
     getOperatorNcActivity(params) {
         var self = this;
-        this.scope.IsVisible = false;
+        this.scope.IsVisible = true;
         this.sfedashboardService.getOperatorNcActivity(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeNcActivityDataList) {
-                this.scope.IsVisible = true;
                 self.operatorNCGridData = data.sfeNcActivityDataList;
             }
             })
     }
     getOperatorSkills(params) {
         var self = this;
-        this.scope.IsVisible = false;
+        this.scope.IsVisible = true;
         this.sfedashboardService.getOperatorSkills(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeSkillsDataList) {
-                this.scope.IsVisible = true;
                 self.operatorSkillsGridData = data.sfeSkillsDataList;
             }
         });
@@ -480,14 +477,20 @@ class SfeDashboardController extends ComponentController {
         }
     }
 
-    openLoginIdFindFormModal(index) {
-        this.loginIdFindFormClickIndex = index;
-        this.findFormLoaded.tiploginidfindform = true;
-         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
-         }, 0);
-     }
+    openSkillPersonnelFindFormModal(rowIndex) {
+       this.findFormLoaded.skillPersonnelFindForm = true;
+       this.rowIndex = rowIndex;
+       this.skillsRequired = this.workAssignmentsGridData[rowIndex].skillsRequired;
+       this.businessUnit = this.userData.businessUnit;
+
+       var vm1 = this;
+       // openSkillPersonnelFindForm(this,this.rowIndex,this.skillsRequired);
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            findSkillPersonnel(vm1);
+            angular.element('#skillPersonnelQuery').modal('show');
+         },0);
+
+    }
 
     loginIdFindFormGridClickOK(rows) {
          this.isModified = true;

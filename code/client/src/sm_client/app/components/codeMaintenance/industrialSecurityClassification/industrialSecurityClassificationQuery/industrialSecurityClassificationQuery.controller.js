@@ -1,7 +1,7 @@
-// LINT_TAG 480C231F99CAAC514DCE287A24E85F3091C0E532825B87A15F0ED0C4DA252DEE
+// LINT_TAG BE555EB2E55EB486330137D6BBC80AB20AE8405CF1CB1F14361C09C675316DAA
 'use strict';
 import $log from 'hlog';
-import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller'
+import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
 
 class IndustrialSecurityClassificationQueryController extends IndustrialSecurityClassificationController {
     constructor(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
@@ -17,20 +17,21 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            industrialSecClass: this.domain.queryData.industrialSecClass,
-            industrialSecClassDesc: this.domain.queryData.industrialSecClassDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-           
+            "industrialSecClass":     this.domain.queryData.industrialSecClass,
+            "industrialSecClassDesc": this.domain.queryData.industrialSecClassDesc,
+            "status":                 this.domain.active == true ? "A" : "I",
+            "businessUnit":           this.userData.businessUnit,
+
         };
         this.listIndustrialSecurityClassification( params )
             .then( data => {
@@ -42,6 +43,8 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
                     this.domain.originalGridData = data.gtIndustrialSecClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             } );

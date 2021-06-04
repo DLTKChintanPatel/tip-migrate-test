@@ -1,0 +1,26 @@
+<!-- skillPersonnel Code Find Form -->
+<div class="modal" id="skillPersonnelQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 90px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].FIND_SKILL_PERSONNEL}}</h5>
+                </div>
+                <div class="modal-body">
+                     <div id="findSkillPersonnelQueryResult" class="white-bk" ng-keyup="$event.keyCode == 13 && vm.skillPersonnelGridClickOK()">
+                        <div class="row margin-btn-rows">
+                            <div class="pull-right">
+                                <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.skillPersonnelGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+                                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.skillPersonnelGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.skillPersonnelListGridContainer" gridconfig="vm.skillPersonnelListGridConfig" results="vm.skillPersonnelListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+

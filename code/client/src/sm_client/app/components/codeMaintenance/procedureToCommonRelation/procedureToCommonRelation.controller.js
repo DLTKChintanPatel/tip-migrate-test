@@ -1,4 +1,4 @@
-// LINT_TAG A66B8D14EA434BFFAFFB61BDE2225A8F949CC68DBD4A8CB624F9647007DF6FF6
+// LINT_TAG 3B48DF5E19636A9CFDF8B91F7E4279222DCAE00E24DCDDAC5AF8F0B28A15A43D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -38,33 +38,33 @@ class ProcedureToCommonRelationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex > 0) {
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1 && this.domain.selectedProgramIndex > 0) {
             this.domain.selectedProgramIndex--;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     nextRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex < this.domain.programCodeList.length - 1) {
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1 && this.domain.selectedProgramIndex < this.domain.programCodeListGridData.length - 1) {
             this.domain.selectedProgramIndex++;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     firstRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1) {
             this.domain.selectedProgramIndex = 0;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     lastRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
-            this.domain.selectedProgramIndex = this.domain.programCodeList.length - 1;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1) {
+            this.domain.selectedProgramIndex = this.domain.programCodeListGridData.length - 1;
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
@@ -87,8 +87,8 @@ class ProcedureToCommonRelationController extends ComponentController {
 
     allowNext() {
         let result = false;
-        if (this.domain.programCodeList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programCodeList.length - 1) ? true : false);
+        if (this.domain.programCodeListGridData) {
+            result = (this.domain.selectedProgramIndex < (this.domain.programCodeListGridData.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
@@ -98,13 +98,21 @@ class ProcedureToCommonRelationController extends ComponentController {
 
     allowLast() {
         let result = false;
-        if (this.domain.programCodeList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programCodeList.length - 1) ? true : false);
+        if (this.domain.programCodeListGridData) {
+            result = (this.domain.selectedProgramIndex < (this.domain.programCodeListGridData.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
         }
         return result;
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.programCodeList.slice(),
+            "paginate": false
+        });
+        this.domain.programCodeListGridData = this.domain.mapSource.store()._array.slice();
     }
 }
 export default ProcedureToCommonRelationController;

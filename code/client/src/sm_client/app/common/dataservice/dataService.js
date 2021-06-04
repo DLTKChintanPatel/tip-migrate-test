@@ -4630,6 +4630,10 @@ class DataService {
         return this.doPut('find/getSkillLevel', params);
     }
 
+    findSkillPersonnelList(params) {
+        return this.doPut('find/getSkillPersonnel', params);
+    }
+
     findWarehouseList(params) {
         return this.doPut('find/getWarehouse', params);
     }

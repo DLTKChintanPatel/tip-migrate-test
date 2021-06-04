@@ -1,4 +1,4 @@
-// LINT_TAG E98DCE62B5069741918AB90B7F058D8F78BBB7B7255C6CEFB56B2E05CEBF3630
+// LINT_TAG C6BBDBEDFEB1D5EE670A20769BB82BA12BB4AA2727616FB4754C4869B6B4CAD3
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -78,8 +78,10 @@ class gtEscalationQueryController extends gtEscalationController {
                     this.warningMessage = data.data.message;
                     angular.element('#gtEscalationQueryWarningModal').modal('show');
                 } else {
-                    this.domain.EscalationList = data.data.gtMasterResponseList;
+                    this.domain.escalationList = data.data.gtMasterResponseList;
                     this.domain.selectedEscalation = null;
+                    this.domain.selectedEscalationIndex = -1;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });
