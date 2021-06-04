@@ -1,4 +1,4 @@
-// LINT_TAG C499359101C95AA15166B9DEE0937D6A482C9C69E3FE2A9E712233F7306E7704
+// LINT_TAG F4456905781ADF62B2663C12A9A3256665C0BC0D6083616436045F2EF1FFBFFE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -287,6 +287,12 @@ class SupplierMasterAuditTrailController {
                 break;
             case TAB_NAME.PART_STATUS:
                 dataPromise = this.dataService.getPartStatusBySupplierRevision(basicParams).then(result => result.data);
+                break;
+            case TAB_NAME.ADDRESS:
+                dataPromise = this.dataService.getSupplierAddressBySupplierRevision(basicParams).then(result => result.data);
+                break;
+            case TAB_NAME.REPORT_SETUP:
+                dataPromise = this.dataService.getSupplierReportSetupBySupplierRevision(basicParams).then(result => result.data);
                 break;
             default:
                 break;
