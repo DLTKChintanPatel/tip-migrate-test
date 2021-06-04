@@ -1,4 +1,4 @@
-// LINT_TAG 68CE50105B225D857B672A375B8263789BF3DBC935429C8B5C1FEDFB51A9F25E
+// LINT_TAG 605DAF5C76C9A7CF70FAD10801BE1AC021814BECB9735C3ABEB3158C76B53E9F
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -50,7 +50,7 @@ class caVoidFormController extends caVoidController {
                 "helpdoc_key": "CA_NUMBER"
             },
             {
-                "id":             "caNcnumber",
+                "id":             "ncNumber",
                 "elementType":    "input",
                 "displayLabelID": "NC_NUMBER",
                 "showLabel":      true,
@@ -60,7 +60,7 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "maxlength":      10,
-                "bindValue":      "caNcnumber",
+                "bindValue":      "ncNumber",
                 "helpdoc_key": "NC_NUMBER"
             },
             {
