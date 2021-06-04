@@ -1,4 +1,4 @@
-// LINT_TAG 443E05BEBD946A7BA87E84CAB19314280F7DC07E1374C8C61C831F200AF86491
+// LINT_TAG 72106E6283700097434B5B809BE2D80DCB12EDC1D6E6750FED942D52C199F44B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3079,11 +3079,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setCntDiscrep(((Number)item[53]).longValue());
             dto.setCntClose(((Number)item[54]).longValue());
             dto.setTypeRev(((Number) item[55]).longValue());
-            dto.setNcNumber((String)item[56]);
+            dto.setNcNumber(StringHelper.getStringValueFromQueryResult(item[56]));
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 55;
+                int i = 56;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
