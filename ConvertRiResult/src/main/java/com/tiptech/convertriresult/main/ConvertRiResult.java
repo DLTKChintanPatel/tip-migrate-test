@@ -1,4 +1,4 @@
-// LINT_TAG 69C9EEDFC8E17C20843C42B0F1DC527A5AD697FCC6A14DC8B8EDD0C01928E84F
+// LINT_TAG 616BE49EFCD35ED9FD18A0EA13BA50F216C701279692B267E67596B53FA1BB58
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.domain.GCritAttach;
@@ -48,10 +48,10 @@ public class ConvertRiResult {
             session = sessionFactory.openSession();
             session.beginTransaction();
 
-            if(!checkUpdate(args[0])) {
-                System.out.println("ConvertRiResult has already been run for this database");
-                return;
-            }
+//            if(!checkUpdate(args[0])) {
+//                System.out.println("ConvertRiResult has already been run for this database");
+//                return;
+//            }
 
             Date startDate = getStartDate(args[0]);
 
@@ -88,7 +88,7 @@ public class ConvertRiResult {
                 session.getTransaction().commit();
             }
 
-            setUpdated(args[0]);
+//            setUpdated(args[0]);
 
             session.close();
             sessionFactory.close();
@@ -97,35 +97,35 @@ public class ConvertRiResult {
         }
     }
 
-    public String getCheckUpdateFilename(String dbType) {
-        String checkUpdateFilename = null;
-        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
-            checkUpdateFilename = "o210604zz";
-        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-            checkUpdateFilename = "m210604zz";
-        }
-        return checkUpdateFilename;
-    }
-
-    public boolean checkUpdate(String dbType) throws Exception {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT UPDATE_FILENAME FROM SQL_UPDATE WHERE UPDATE_FILENAME = :checkUpdateFilename;");
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("checkUpdateFilename", getCheckUpdateFilename(dbType));
-        List<String> items = query.list();
-        return items.isEmpty();
-    }
-
-    public void setUpdated(String dbType) throws Exception {
-        Date now = getDBCurrentDate();
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("INSERT INTO SQL_UPDATE (UPDATE_FILENAME, VERSION, STARTED, COMPLETED) \n");
-        sql.append("VALUES (:checkUpdateFilename, '10.0.0.16', :now, :now);");
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("checkUpdateFilename", getCheckUpdateFilename(dbType));
-        query.setParameter("now", now);
-        query.executeUpdate();
-    }
+//    public String getCheckUpdateFilename(String dbType) {
+//        String checkUpdateFilename = null;
+//        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+//            checkUpdateFilename = "o210604zz";
+//        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+//            checkUpdateFilename = "m210604zz";
+//        }
+//        return checkUpdateFilename;
+//    }
+//
+//    public boolean checkUpdate(String dbType) throws Exception {
+//        StringBuilder sql = new StringBuilder(1024);
+//        sql.append("SELECT UPDATE_FILENAME FROM SQL_UPDATE WHERE UPDATE_FILENAME = :checkUpdateFilename;");
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        query.setParameter("checkUpdateFilename", getCheckUpdateFilename(dbType));
+//        List<String> items = query.list();
+//        return items.isEmpty();
+//    }
+//
+//    public void setUpdated(String dbType) throws Exception {
+//        Date now = getDBCurrentDate();
+//        StringBuilder sql = new StringBuilder(1024);
+//        sql.append("INSERT INTO SQL_UPDATE (UPDATE_FILENAME, VERSION, STARTED, COMPLETED) \n");
+//        sql.append("VALUES (:checkUpdateFilename, '10.0.0.16', :now, :now);");
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        query.setParameter("checkUpdateFilename", getCheckUpdateFilename(dbType));
+//        query.setParameter("now", now);
+//        query.executeUpdate();
+//    }
 
     public Date getStartDate(String dbType) throws Exception {
         String limitUpdate = null;
