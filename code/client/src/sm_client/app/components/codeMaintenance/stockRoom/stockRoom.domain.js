@@ -1,4 +1,4 @@
-// LINT_TAG BE6D322A7D01B41C91EDA59B340B2660C2B2C3181E1E4AC60BAA14F7ADEB51CF
+// LINT_TAG F921C8045DAD2656D782D005BE27E423B413CEE57373A1B350358579957167C7
 'use strict';
 import $log from 'hlog';
 
@@ -13,21 +13,23 @@ class StockRoomDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
-        this.currentSelectedRecord = [];
+        this.currentSelectedRecord = null;
+        this.gridSettings = {};
+        this.routingListGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -35,11 +37,12 @@ class StockRoomDomain {
 
     clear () {
         AP.set( this, {} );
+        this.active = true;
     }
 
     dumpToLog () {
         $log.info( 'StockRoomDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new StockRoomDomain();
