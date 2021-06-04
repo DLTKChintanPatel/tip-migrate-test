@@ -1,4 +1,4 @@
-// LINT_TAG 6FEE4B92AB350A3CA1B8B0F28D362772FAAC7C25DED5F5BFFD9834FBCC077241
+// LINT_TAG B7D27403115E1481B7BEA85FEDB954EABF5FCD34391B042460C9E4151CAB62C6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -65,7 +65,7 @@ import static java.util.Objects.isNull;
 @Scope("singleton")
 public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     final static Logger logger = LogManager.getLogger(InterfaceTipQaToDeltekService.class);
-    
+
     @Autowired
     InterfaceDAO interfaceDAO;
     
@@ -588,7 +588,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Trans Records.", logs);
-            List <GHostTrans> hostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo);
+            List <GHostTrans> hostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo, deltekOptions.companyID);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+ hostTransList.size() + " records.", logs);
 
             for(GHostTrans hostTrans: hostTransList) {
