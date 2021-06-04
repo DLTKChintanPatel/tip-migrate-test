@@ -50,14 +50,11 @@ import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -72,9 +69,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -148,7 +143,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
-    private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceSAPToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.SAP);
@@ -310,18 +304,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgItemMaster.setCotsItem("F");
         stgItemMaster.setExternallyManaged("F");
         stgItemMaster.generateDefaultValues(agentInfo);
-    }
-
-    private InterfaceRestService getSAPRestService(AgentInfoDTO agentInfo) {
-        if(!restServiceMap.containsKey(agentInfo.getBusinessUnit())) {
-            InterfaceRestService restService = new InterfaceRestService();
-            restServiceMap.put(agentInfo.getBusinessUnit(), restService);
-        }
-        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-        InterfaceRestService restService = restServiceMap.get(agentInfo.getBusinessUnit());
-        restService.addBasicAuthentication(interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword()); // schemaName = username
-        restService.setHttpServer(interfaceProfile.getDbConnUrl()); //SAP connection URL is set as DbConnUrl in database
-       return restService;
     }
 
 

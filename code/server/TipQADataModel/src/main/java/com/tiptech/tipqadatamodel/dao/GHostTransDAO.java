@@ -1,4 +1,4 @@
-// LINT_TAG 9F25812B362B2B4B08B8E35B875D9EB08FF1D88E86E9A3016EAF883598D05AA
+// LINT_TAG 12DBCF57AB3D23CB58310BE1CA7978815881D71D4832FEFC083DD8B29B8B1926
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -129,10 +129,10 @@ public class GHostTransDAO extends BaseDAO{
         }
         return response;
     }
-@Transactional
-    public List <GHostTrans> getGHostTransListForReceiver (AgentInfoDTO agentInfo) {
+
+    @Transactional
+    public List <GHostTrans> getGHostTransListForReceiver (AgentInfoDTO agentInfo, String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
-        String hostOrganization = agentInfo.getInterfaceOptions().qAToDeltekOptions.companyID;
         List<String> hostOrganizationList = new ArrayList<>();
         if(hostOrganization != null) {
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));

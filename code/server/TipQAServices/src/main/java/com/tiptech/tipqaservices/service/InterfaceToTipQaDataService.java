@@ -1,4 +1,4 @@
-// LINT_TAG 622F5CDDA5C03F774AB9F0F6FAFE37841B1B8117CD9C521698A5D93E2A53351C
+// LINT_TAG D612B1F8782B734CFB7673248EA56EB41A1ECAB2256A705B23A2170E899C3018
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5473,6 +5473,7 @@ public class InterfaceToTipQaDataService {
                             op.setHostOrganization(stgRouting.getHostOrganization());
                             op.setMrpRouteRev(stgRouting.getMrpRouteRev());
                             op.setAlternate(stgRouting.getAlternate());
+                            op.setWorkCenter(stgRouting.getWorkCenter());
 
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);

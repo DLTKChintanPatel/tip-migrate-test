@@ -1,4 +1,4 @@
-// LINT_TAG BA4D41048A9F0285344B7E95F1F42D12BEC0DD30140447618D72A62A6D6DD617
+// LINT_TAG D9B2687FAEADBFA009B1F3D9DC0581D0E0AEC798E2DE0811B51D063895DA4C9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,7 +149,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         int reConnectTry = 0;
         boolean canOpen = false;
         while (reConnectTry < 3) {
-            if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+            if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()) ||
+                    agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
                 canOpen = checkRestConnection(agentInfo);
             } else {
                 canOpen = checkDbConnection(agentInfo);
@@ -178,7 +179,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setUsername(interfaceProfile.getSchemaName());
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
-        if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+        if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()) || agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
             restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '43' and Werks eq '0001' &$expand=NavItemPartNo&"); //todo ASk question about test URL
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
