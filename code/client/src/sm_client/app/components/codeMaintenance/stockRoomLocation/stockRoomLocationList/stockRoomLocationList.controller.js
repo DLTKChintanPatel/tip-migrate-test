@@ -1,9 +1,9 @@
-// LINT_TAG 838485F1D06CE56DE50F6C40F819CDECA3C97817096C0A086366CE3427F6B954
+// LINT_TAG 31A0745ACEF3CD609D9B4A8D1D1BD39ADD9CA38825535F0149AF23B31E151AE5
 'use strict';
 import $log from 'hlog';
 import StockRoomLocationController from '../stockRoomLocation.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class StockRoomLocationListController extends StockRoomLocationController {
     constructor(stockRoomLocationListService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope, $location, $timeout, stockroomlocationservice) {
@@ -28,6 +28,7 @@ class StockRoomLocationListController extends StockRoomLocationController {
         });
 
         $scope.$on('DELETE_DATA', function() {
+            self.createMapSource();
             self.updateGridRow();
         });
 
@@ -53,7 +54,9 @@ class StockRoomLocationListController extends StockRoomLocationController {
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
         });
     }
 
@@ -80,7 +83,8 @@ class StockRoomLocationListController extends StockRoomLocationController {
             if (self.domain.originalGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    if (self.domain.gridSettings) {
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
@@ -94,7 +98,7 @@ class StockRoomLocationListController extends StockRoomLocationController {
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
 
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
@@ -128,10 +132,6 @@ class StockRoomLocationListController extends StockRoomLocationController {
             } else {
                 self.clearGridSelection();
             }
-            if (!self.domain.gridSettings) {
-                self.domain.gridSettings = {};
-            }
-            self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

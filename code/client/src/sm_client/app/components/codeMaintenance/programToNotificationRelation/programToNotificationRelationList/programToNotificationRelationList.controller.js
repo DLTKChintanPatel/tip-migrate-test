@@ -1,9 +1,9 @@
-// LINT_TAG D070AB45D2CAAB8282CC4A7093763134093C2B5D8481C63815888808E5D5C679
+// LINT_TAG A2AD092E44A5EC1FE0685A8DB8E79745A490643E09625FF8C4567B0BE1261FA3
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
 class programToNotificationRelationListController extends programToNotificationRelationController {
     constructor(programToNotificationRelationListService, dataService, $state, programtonotificationrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -50,8 +50,11 @@ class programToNotificationRelationListController extends programToNotificationR
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedProgram, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.selectedProgramIndex);
+        dataGrid.selectRows(this.domain.selectedProgram, false).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.selectedProgramIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs(self) {
@@ -79,7 +82,8 @@ class programToNotificationRelationListController extends programToNotificationR
             if (self.domain.programCodeList.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    if (self.domain.gridSettings) {
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
@@ -94,7 +98,7 @@ class programToNotificationRelationListController extends programToNotificationR
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
 
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
@@ -127,10 +131,6 @@ class programToNotificationRelationListController extends programToNotificationR
             } else {
                 self.clearGridSelection();
             }
-            if (!self.domain.gridSettings) {
-                self.domain.gridSettings = {};
-            }
-            self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

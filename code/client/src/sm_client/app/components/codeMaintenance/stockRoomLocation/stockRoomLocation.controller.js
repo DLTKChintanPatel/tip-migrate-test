@@ -1,4 +1,4 @@
-// LINT_TAG A1A8E8BEDC20260F5885969980F7A65CEED0065FB99D49C560A37DA599303761
+// LINT_TAG 38ADFE67B40B364E2D23C5EC4FF5D7E6C9789D15E43AB81F8E6F02CC88F0BA66
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -77,9 +77,12 @@ class StockRoomLocationController extends CodeMaintenanceController {
                         this.domain.routingListGridData.push(data);
                         this.domain.currentRecordIndex = this.domain.routingListGridData.length - 1;
                     } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        let index = this.domain.originalGridData.findIndex(row => row.location == this.domain.currentSelectedRecord.location &&
+                                                                                  row.gtype == this.domain.currentSelectedRecord.gtype &&
+                                                                                  row.stockRoom == this.domain.currentSelectedRecord.stockRoom &&
+                                                                                  row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
                         if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1, data);
+                            this.domain.originalGridData[index] = data;
                         }
                         this.domain.routingListGridData[this.domain.currentRecordIndex] = data;
                     }
@@ -135,25 +138,7 @@ class StockRoomLocationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
                 } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.routingListGridData.length > 0) {
-                        this.domain.routingListGridData.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.routingListGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.routingListGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
     }
@@ -176,27 +161,35 @@ class StockRoomLocationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
                 } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.routingListGridData.length > 0) {
-                        this.domain.routingListGridData.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.routingListGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.routingListGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
+    }
+
+    removeRecordFromGridList() {
+        let index = this.domain.originalGridData.findIndex(row => row.location == this.domain.currentSelectedRecord.location &&
+                                                                  row.gtype == this.domain.currentSelectedRecord.gtype &&
+                                                                  row.stockRoom == this.domain.currentSelectedRecord.stockRoom &&
+                                                                  row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.routingListGridData.length > 0) {
+            this.domain.routingListGridData.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex == 0) {
+                this.domain.currentSelectedRecord = this.domain.routingListGridData[this.domain.currentRecordIndex];
+            } else {
+                this.domain.currentRecordIndex--;
+                this.domain.currentSelectedRecord = this.domain.routingListGridData[this.domain.currentRecordIndex];
+            }
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
     }
 
     prevRecord() {

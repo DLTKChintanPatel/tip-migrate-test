@@ -1,9 +1,9 @@
-// LINT_TAG 1331D50E14512D773183B75901171432DFC78823F36372B3193D1D6685775528
+// LINT_TAG B11883689161CB3AB26CE668C2458EBB29A61377E5EFD9C452C96565E5C511B5
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class IntervalTypeListController extends IntervalTypeController {
     constructor(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
@@ -34,18 +34,20 @@ class IntervalTypeListController extends IntervalTypeController {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
+            self.domain.createMapSource();
             self.updateGridRow();
         } );
 
         this.domain.createMapSource();
-        if (!this.domain.gridSettings) {
-            this.domain.gridSettings = {};
-        }
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs (self) {
@@ -72,7 +74,8 @@ class IntervalTypeListController extends IntervalTypeController {
             if (self.domain.originalGridData && self.domain.originalGridData.length > 0) {
                 if (self.domain.firstLoad) {
                     self.domain.firstLoad = false;
-                    if (self.domain.gridSettings) {
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
@@ -85,11 +88,11 @@ class IntervalTypeListController extends IntervalTypeController {
                         self.domain.currentRecordIndex = self.domain.originalGridDataResults.findIndex(row => self.domain.currentSelectedRecord && row.gtIntervalPk == self.domain.currentSelectedRecord.gtIntervalPk);
                     }
 
-                    self.changeSelectedRow();
+                    self.updateGridRow();
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
                 if (isFilterOrSortChanged) {
@@ -121,7 +124,7 @@ class IntervalTypeListController extends IntervalTypeController {
                 self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
                 self.domain.currentSelectedRecord = angular.copy(e.selectedRowsData[0]);
                 this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.gtIntervalPk == e.selectedRowsData[0].gtIntervalPk);
-                this.changeSelectedRow();
+                this.updateGridRow();
             } else {
                 self.clearGridSelection();
             }
@@ -135,7 +138,7 @@ class IntervalTypeListController extends IntervalTypeController {
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.gtIntervalPk == e.data.gtIntervalPk);
-                    this.changeSelectedRow();
+                    this.updateGridRow();
                 }
             }
         };
@@ -202,14 +205,6 @@ class IntervalTypeListController extends IntervalTypeController {
         return columns;
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-        });
-    }
-
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedRecord = null;
@@ -231,7 +226,7 @@ class IntervalTypeListController extends IntervalTypeController {
             }
         }
 
-        this.changeSelectedRow();
+        this.updateGridRow();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 442196B5897875D6D62C29F5761B7126BA200F9B9E76A2F78D47BCF63061296C
+// LINT_TAG 81F662C90359231DB21468E4FDF654697F6FB00270E9159B7B617EBB29AE229
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -65,18 +65,17 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                        this.domain.currentSelectedRecord = data;
+                        this.domain.originalGridData.push(data);
+                        this.domain.originalGridDataResults.push(data);
+                        this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyCode = data.fedSupplyCode;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyCodeDesc = data.fedSupplyCodeDesc;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy = data.revisedBy;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised = data.dateRevised;
+                        let index = this.domain.originalGridData.findIndex(row => row.fedSupplyCode == this.domain.currentSelectedRecord.fedSupplyCode && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                        if (index != -1) {
+                            this.domain.originalGridData[index] = data;
+                        }
+                        this.domain.originalGridDataResults[this.domain.currentRecordIndex] = data;
                     }
-                    this.domain.currentSelectedRecord.fedSupplyCodeDesc = data.fedSupplyCodeDesc;
-                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord = data;
                     this.domain.saveCancel();
                     this.domain.createMapSource();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -127,22 +126,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.domain.createMapSource();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
     }
@@ -163,24 +147,32 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.domain.createMapSource();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
+    }
+
+    removeRecordFromGridList() {
+        let index = this.domain.originalGridData.findIndex(row => row.fedSupplyCode == this.domain.currentSelectedRecord.fedSupplyCode && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.originalGridDataResults.length > 0) {
+            this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex == 0) {
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            } else {
+                this.domain.currentRecordIndex--;
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            }
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
     }
 
     prevRecord() {

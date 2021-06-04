@@ -1,4 +1,4 @@
-// LINT_TAG 696BBC57909383D2578EBCB513F3E512E7ECBEF1DBF6A1B444944723032C80C3
+// LINT_TAG F2A0F6DDA963385273CC23D365A054CBAD9D0D83B6066C66D102A9832DEBBB56
 'use strict';
 import $log from 'hlog';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
@@ -44,7 +44,7 @@ class FederalSupplyClassificationQueryController extends FederalSupplyClassifica
                     this.domain.originalGridData = data.gtFedSupplyClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.domain.gridSettings = null;
+                    this.domain.gridSettings = {};
                     this.domain.createMapSource();
                     this.navToListTab();
                 }

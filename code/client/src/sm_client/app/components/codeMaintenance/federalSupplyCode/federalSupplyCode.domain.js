@@ -1,4 +1,4 @@
-// LINT_TAG 4B900B76AAB5DE8326FC10A57DE78C4475F29D973920FB0674A615095CC95A33
+// LINT_TAG 93F7CDC665FC96376344CE0F7A1327A595E29147B98B9EF0D72D3E4E70EE9EF5
 'use strict';
 import $log from 'hlog';
 
@@ -18,7 +18,7 @@ class FederalSupplyCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.gridSettings = null;
+        this.gridSettings = {};
     }
 
     createRecord() {

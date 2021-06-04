@@ -1,4 +1,4 @@
-// LINT_TAG F40844D72D37F88A2BBDC43455E9D4FCEFCD6A603F49F13499D96EE6D5536B68
+// LINT_TAG 4A8399C1BCC7040316681F410AA73E9A34B980EC11FA68D1203DF16BE68E2C0F
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -153,13 +153,18 @@ class gtEscalationResultController extends gtEscalationController {
                         angular.element('#gtEscalationWarningModal').modal('show');
                     }
                 } else {
-                    this.domain.escalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
-                    this.domain.escalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
-                    this.domain.escalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
-                    this.domain.escalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
+                    let index = this.domain.escalationList.findIndex(row => row.toolNum == this.domain.selectedEscalation.toolNum && row.businessUnit == this.domain.selectedEscalation.businessUnit);
+                    if (index != -1) {
+                        this.domain.escalationList[index] = data;
+                    }
+                    this.domain.escalationListGridData[this.domain.currentRecordIndex] = data;
+                    this.domain.selectedEscalation = data;
+
                     this.domain.escalationDataEdited = false;
                     this.domain.disabledNavigationBar = false;
                     this.escalationEdited = false;
+
+                    this.scope.$broadcast('GT_CHANGED');
                 }
             });
     }

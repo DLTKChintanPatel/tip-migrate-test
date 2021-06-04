@@ -1,9 +1,9 @@
-// LINT_TAG 79646C91F91BD5698EB2E3482EC15785A50A5A853526A52E3ED07582F6FEBFEC
+// LINT_TAG C9B63F0CBA3520298BA669D01D1550E8A84C647FF7BA0B0ADB6FB22782862F3F
 'use strict';
 import $log from 'hlog';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class FederalSupplyClassificationListController extends FederalSupplyClassificationController {
     constructor(federalSupplyClassificationListService, dataService, $state, federalsupplyclassificationdomain, $stateParams, $q, $scope, $location, $timeout, federalsupplyclassificationservice) {
@@ -28,18 +28,20 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
+            self.domain.createMapSource();
             self.updateGridRow();
         } );
 
         this.domain.createMapSource();
-        if (!this.domain.gridSettings) {
-            this.domain.gridSettings = {};
-        }
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs (self) {
@@ -66,7 +68,8 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
             if (self.domain.originalGridData && self.domain.originalGridData.length > 0) {
                 if (self.domain.firstLoad) {
                     self.domain.firstLoad = false;
-                    if (self.domain.gridSettings) {
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
@@ -79,11 +82,11 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
                         self.domain.currentRecordIndex = self.domain.originalGridDataResults.findIndex(row => self.domain.currentSelectedRecord && row.fedSupplyClass == self.domain.currentSelectedRecord.fedSupplyClass && row.businessUnit == self.domain.currentSelectedRecord.businessUnit);
                     }
 
-                    self.changeSelectedRow();
+                    self.updateGridRow();
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
                 if (isFilterOrSortChanged) {
@@ -128,7 +131,7 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.fedSupplyClass == e.data.fedSupplyClass && row.businessUnit == e.data.businessUnit);
-                    this.changeSelectedRow();
+                    this.updateGridRow();
                 }
             }
         };
@@ -175,14 +178,6 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
         return columns;
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        setTimeout(()=> {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-        }, 300);
-    }
-
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedRecord = null;
@@ -204,7 +199,7 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
             }
         }
 
-        this.changeSelectedRow();
+        this.updateGridRow();
     }
 }
 

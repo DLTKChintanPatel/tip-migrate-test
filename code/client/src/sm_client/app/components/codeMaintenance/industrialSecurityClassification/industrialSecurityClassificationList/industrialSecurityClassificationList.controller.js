@@ -1,9 +1,9 @@
-// LINT_TAG E85F6D2BD50D909BB4BF9CD2788D1ADC09800804A17456A7F5823C5067F0BEB5
+// LINT_TAG 49F999C3B7C35324C4F1588FFFCFAF92CBA6548130595649381BE8C61EC65F58
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class IndustrialSecurityClassificationListController extends IndustrialSecurityClassificationController {
     constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
@@ -28,18 +28,20 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
+            self.domain.createMapSource();
             self.updateGridRow();
         } );
 
         this.domain.createMapSource();
-        if (!this.domain.gridSettings) {
-            this.domain.gridSettings = {};
-        }
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs (self) {
@@ -66,7 +68,8 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
             if (self.domain.originalGridData && self.domain.originalGridData.length > 0) {
                 if (self.domain.firstLoad) {
                     self.domain.firstLoad = false;
-                    if (self.domain.gridSettings) {
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
@@ -79,11 +82,11 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
                         self.domain.currentRecordIndex = self.domain.originalGridDataResults.findIndex(row => self.domain.currentSelectedRecord && row.industrialSecClass == self.domain.currentSelectedRecord.industrialSecClass && row.businessUnit == self.domain.currentSelectedRecord.businessUnit);
                     }
 
-                    self.changeSelectedRow();
+                    self.updateGridRow();
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
                 if (isFilterOrSortChanged) {
@@ -128,7 +131,7 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.industrialSecClass == e.data.industrialSecClass && row.businessUnit == e.data.businessUnit);
-                    this.changeSelectedRow();
+                    this.updateGridRow();
                 }
             }
         };
@@ -175,14 +178,6 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
         return columns;
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        setTimeout(()=> {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-        }, 300);
-    }
-
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedRecord = null;
@@ -204,7 +199,7 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
             }
         }
 
-        this.changeSelectedRow();
+        this.updateGridRow();
     }
 }
 

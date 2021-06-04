@@ -1,9 +1,9 @@
-// LINT_TAG E2555E172C2C77CE96B5924055AE43D9FCD8B1EF620BD9A76F70CE5F537B0E27
+// LINT_TAG 1737BCE9F047B531C47E061C5D5BDCF072742ACBCCF860573F1E3E27BBCE7733
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class AssetRepairListController extends AssetRepairController {
     constructor(assetRepairListService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope, $location, $timeout, assetrepairservice) {
@@ -28,6 +28,7 @@ class AssetRepairListController extends AssetRepairController {
         });
 
         $scope.$on('DELETE_DATA', function () {
+            self.createMapSource();
             self.updateGridRow();
         });
 
@@ -50,7 +51,9 @@ class AssetRepairListController extends AssetRepairController {
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
         });
     }
 
@@ -67,7 +70,7 @@ class AssetRepairListController extends AssetRepairController {
         };
         gridConfig.paging = {
             "enabled":  false,
-            "pageSize": 8
+            "pageSize": 10
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -77,7 +80,8 @@ class AssetRepairListController extends AssetRepairController {
             if (self.domain.originalGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    if (self.domain.gridSettings) {
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
@@ -91,7 +95,7 @@ class AssetRepairListController extends AssetRepairController {
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
 
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
@@ -125,10 +129,6 @@ class AssetRepairListController extends AssetRepairController {
             } else {
                 self.clearGridSelection();
             }
-            if (!self.domain.gridSettings) {
-                self.domain.gridSettings = {};
-            }
-            self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

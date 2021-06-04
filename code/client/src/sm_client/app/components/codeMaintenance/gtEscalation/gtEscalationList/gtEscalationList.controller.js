@@ -1,10 +1,10 @@
-// LINT_TAG B780278AD1F4210515131BA0E36E828B41FD2D6E86B287DCBB78B65D145C1220
+// LINT_TAG 60B5A50589306C565D1F868E6E58E5B1A709E514116AB6F4F7AF37AF71592408
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig,
-    initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
+    initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
 class gtEscalationListController extends gtEscalationController {
     constructor(gtEscalationListService, dataService, $state, gtescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -53,8 +53,11 @@ class gtEscalationListController extends gtEscalationController {
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedEscalation, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.selectedEscalationIndex);
+        dataGrid.selectRows(this.domain.selectedEscalation, false).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.selectedEscalationIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs(self) {
@@ -86,7 +89,8 @@ class gtEscalationListController extends gtEscalationController {
             if (self.domain.escalationList.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    if (self.domain.gridSettings) {
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
@@ -100,7 +104,7 @@ class gtEscalationListController extends gtEscalationController {
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
 
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
@@ -135,10 +139,6 @@ class gtEscalationListController extends gtEscalationController {
             } else {
                 self.clearGridSelection();
             }
-            if (!self.domain.gridSettings) {
-                self.domain.gridSettings = {};
-            }
-            self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

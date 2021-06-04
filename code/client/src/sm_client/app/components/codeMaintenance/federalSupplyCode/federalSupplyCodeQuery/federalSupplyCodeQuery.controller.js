@@ -1,4 +1,4 @@
-// LINT_TAG 94F00494557D84FD7F773CB33F65E2687C59F96259E478128D5A389796A9C1E0
+// LINT_TAG 99BA1D0E47CFED066A6E87AE3A94DCB6A713A94EF216A88E9AF2B677ED2BDCA2
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -42,7 +42,7 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
                     this.domain.originalGridData = data.gtFedSupplyCodeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.domain.gridSettings = null;
+                    this.domain.gridSettings = {};
                     this.domain.createMapSource();
                     this.navToListTab();
                 }
