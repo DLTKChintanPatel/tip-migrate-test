@@ -1,4 +1,4 @@
-// LINT_TAG 4E5CAD17EAFADC28FFF2421178B7299B788DDF956136830BD4664862C4BEEE52
+// LINT_TAG E2BDBFEDDB8C07A13401D27F18E0E2EDB2096E9CF46D3C55C8A6238D662A7780
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -18,8 +18,9 @@ import { openLocationFindForm } from '../../../common/locationFindForm/locationF
 import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
-    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, restService, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
+    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, restService, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, riParametersDomain, notificationService) {
         super("nonTraceableResultRI", nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService, notificationService);
+        this.name = 'nonTraceableResultRI';
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -35,6 +36,13 @@ class NonTraceableResultController extends RIResultController {
         this.RINonTraceableResultGenericName = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         let self = this;
 
+        if (this.$state.current.name.includes('uiconfiguration')) {
+            this.isFromRiUIConfig = true;
+            this.domain.clear();
+            this.riParametersDomain = riParametersDomain;
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        }
+
         this.getAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
@@ -43,6 +51,25 @@ class NonTraceableResultController extends RIResultController {
             //     this.$state.go('app.receivinginspection.traceableresult');
             // }
         });
+
+        $scope.$on('RI_SETUP_LOADED', (event, saved) => {
+            self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
+            if (saved) {
+                self.saveConfiguration();
+            } else {
+                self.loadUILayout();
+            }
+        });
+        $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
+            self.domain.clear();
+            self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
+            self.loadUILayout();
+        });
+        $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
+            self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
+            self.loadUILayout();
+        });
+
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
             this.initializeRiIdentificationFields().then(() =>{
                 this.loadGridData(this);
@@ -51,6 +78,7 @@ class NonTraceableResultController extends RIResultController {
         } else {
             this.loadGridData();
         }
+        this.loadUILayout();
     }
 
     cancelChanges() {
@@ -221,7 +249,7 @@ class NonTraceableResultController extends RIResultController {
     }
 
     getUILayoutView() {
-        return [ this.inspectedQuantityView, this.quantityView, this.criticalView ];
+        return [ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ];
     }
 
     clearQuantities() {
@@ -256,6 +284,7 @@ class NonTraceableResultController extends RIResultController {
     }
 
     defaultUiFields() {
+        this.RIDrawerView = [];
         this.inspectedQuantityView = [ {
             "id":             "lotQty",
             "elementType":    "number",
@@ -542,16 +571,16 @@ class NonTraceableResultController extends RIResultController {
             "ngChangeEventName": "valueChanged",
             "helpdoc_key":       "ADDITIONAL_CHANGES"
         }, {
-            "id":                "acceptanceLocation",
-            "elementType":       "searchableinput",
-            "displayLabelID":    "ACCEPTANCE_LOCATION",
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly,
-            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
-            "isLookupIconVisible":      true,
-            "bindValue":         "locationAccept",
-            "ngChangeEventName": "valueChanged",
-            "ngClickEventName":  "openLocationCodeFindForm",
+            "id":                  "acceptanceLocation",
+            "elementType":         "searchableinput",
+            "displayLabelID":      "ACCEPTANCE_LOCATION",
+            "isVisible":           true,
+            "isReadOnly":          this.fieldReadOnly,
+            "dataSourceName":      "domain.modifiedRiIdentRec.riRecord",
+            "isLookupIconVisible": true,
+            "bindValue":           "locationAccept",
+            "ngChangeEventName":   "valueChanged",
+            "ngClickEventName":    "openLocationCodeFindForm",
         },
         ];
     }
@@ -798,7 +827,7 @@ class NonTraceableResultController extends RIResultController {
             openRiLabelModal();
         }, 0);
     }
-    
+
     openLocationCodeFindForm() {
         angular.element('#locationQuery').modal('show');
         let findFormParams = {};
@@ -812,6 +841,135 @@ class NonTraceableResultController extends RIResultController {
             this.domain.modifiedRiIdentRec.riRecord.locationAccept = selectedRows[0].locateCode;
             this.valueChanged();
         }
+    }
+
+    initUISortingOptions() {
+        let self = this;
+        this.sortableOptionsRIDrawer = {
+            "connectWith": '#RINonTraceableResultParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.RIDrawerView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRINonTraceResult(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionsCriticalView = {
+            "connectWith": '#RINonTraceableResultParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRINonTraceResult(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionsInspQualityView = {
+            "connectWith": '#RINonTraceableResultParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.inspectedQuantityView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRINonTraceResult(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionsQualityView = {
+            "connectWith": '#RINonTraceableResultParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.quantityView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRINonTraceResult(self);
+                }
+                this.updating = false;
+            }
+        };
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+            this.sortableOptionsRIDrawer = {
+                "disabled": true,
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+            this.sortableOptionsInspQualityView = {
+                "disabled": true,
+            };
+            this.sortableOptionsQualityView = {
+                "disabled": true,
+            };
+        }
+    }
+
+    updateRINonTraceResult(self) {
+        console.log('updateRiIdentifciation');
+
+        let uiLayout = this.getUILayoutView();
+        let uiLayoutString = angular.toJson(uiLayout);
+        self.riParametersDomain.nontraceableResultUILayout = uiLayoutString;
+        self.riParametersDomain.nontraceableResultUILayoutChanged = true;
+        self.riParametersDomain.recordIsEdited = true;
     }
 }
 

@@ -251,7 +251,7 @@ class AppController extends ComponentController {
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
-                //  self.isAPQEnabled = self.isModuleEnabled('APQ');
+                self.isAPQEnabled = self.isModuleEnabled('APQ');
                 self.isRSKEnabled = self.isModuleEnabled('RSK');
                 self.isCAEnabled = self.isModuleEnabled('CA');
                 self.isCHEnabled = self.isModuleEnabled('CH');
