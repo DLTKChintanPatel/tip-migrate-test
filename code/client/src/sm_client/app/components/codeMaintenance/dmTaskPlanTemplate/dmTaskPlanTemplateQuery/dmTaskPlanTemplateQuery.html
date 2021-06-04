@@ -17,13 +17,13 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}">{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
-                            <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.templateName" name="none" autocomplete="off" maxlength="10" 
+                            <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.templateName" name="none" autocomplete="off" maxlength="10"
                             ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:0')" >
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.queryData.templateDesc" name="none" autocomplete="off" maxlength="50" 
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.templateDesc" name="none" autocomplete="off" maxlength="50"
                             ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:1')" >
                             <div ng-show="vm.domain.fromModule == 'DM'" id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_DM}'
-                                class="dx-check-box-font-fix" ng-model="vm.domain.queryData.appliesToDM" ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_To', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:2)" ></div>
+                                class="dx-check-box-font-fix" ng-model="vm.domain.queryData.appliesToDM" ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_To', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:2')" ></div>
                             <div ng-show="vm.domain.fromModule == 'APQ'" id="appliesToAPQViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_APQ}'
                             class="dx-check-box-font-fix" ng-model="vm.domain.queryData.appliesToAPQ" ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_To', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:3')" ></div>
                         </div>
