@@ -1,4 +1,4 @@
-// LINT_TAG B7D27403115E1481B7BEA85FEDB954EABF5FCD34391B042460C9E4151CAB62C6
+// LINT_TAG EB2C66B38BD24F11AE9C01662EBB3680B000B1B858EB62A48CC8E5C9C403FFA0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -823,7 +823,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         receiverOutSoapRequestDTO.setInspId(hostTrans.getCostpointQcInspectId());
         receiverOutSoapRequestDTO.setInspDate(
                 getDateStringForDeltekOutbound(
-                        hostTrans.getDateCompleted() == null ? currentDate : hostTrans.getDateCompleted()
+                        hostTrans.getDateModified() == null ? currentDate : hostTrans.getDateModified()
                 )
         );
 //        if (receiverOutSoapRequestDTO.getTransType() == EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT) {

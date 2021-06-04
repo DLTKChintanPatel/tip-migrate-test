@@ -148,6 +148,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
@@ -968,6 +970,13 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null,null, businessUnits);
         response.setSkillLevelList(skillLevelList);
+        return response;
+    }
+
+    public FindFormSkillPersonnelResponseDTO getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) throws Exception {
+        FindFormSkillPersonnelResponseDTO response = new FindFormSkillPersonnelResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request.getSkillLevel(),request.getBusinessUnit()));
         return response;
     }
 

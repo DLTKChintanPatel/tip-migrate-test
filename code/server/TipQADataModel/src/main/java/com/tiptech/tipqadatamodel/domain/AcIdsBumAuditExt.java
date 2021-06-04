@@ -1,4 +1,5 @@
-// LINT_TAG 7AF3687577676FA1FD1F6AE3722597D8480094E6B6C8BA2FB2CB48DD0FEA4CE2
+
+// LINT_TAG A43FBD015356256962F8BC6769AB03ADEE7D3FACE692D0052874F4641764CCD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +21,7 @@ public class AcIdsBumAuditExt extends DomainBase {
     private String dmViewerOnly;
     private String apqAccess;
     private String rskAccess;
+    private String fmeAccess;
 
     public AcIdsBumAuditExt() {
         super();
@@ -28,6 +30,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         this.apqAccess = "F";
         this.dmViewerOnly = "F";
         this.rskAccess = "F";
+        this.fmeAccess = "F";
     }
 
 //    public long getAcIdsBumAuditExtPk() {
@@ -102,9 +105,17 @@ public class AcIdsBumAuditExt extends DomainBase {
         this.rskAccess = rskAccess;
     }
 
+    public String getFmeAccess() {
+        return fmeAccess;
+    }
+
+    public void setFmeAccess(String fmeAccess) {
+        this.fmeAccess = fmeAccess;
+    }
+
     @Override
     public String toString() {
-        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess + ", rskAccess=" + rskAccess + '}';
+        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess + ", rskAccess=" + rskAccess + ", fmeAccess=" + fmeAccess + '}';
     }
 
     @Override
@@ -117,6 +128,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         hash = 53 * hash + Objects.hashCode(this.tcmAccess);
         hash = 53 * hash + Objects.hashCode(this.apqAccess);
         hash = 53 * hash + Objects.hashCode(this.rskAccess);
+        hash = 53 * hash + Objects.hashCode(this.fmeAccess);
         return hash;
     }
 
@@ -148,6 +160,9 @@ public class AcIdsBumAuditExt extends DomainBase {
             return false;
         }
         if (!Objects.equals(this.rskAccess, other.rskAccess)) {
+            return false;
+        }
+        if (!Objects.equals(this.fmeAccess, other.fmeAccess)) {
             return false;
         }
         return true;
