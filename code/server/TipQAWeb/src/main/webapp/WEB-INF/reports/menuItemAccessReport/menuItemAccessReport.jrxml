@@ -21,7 +21,7 @@
 				<reportElement x="57" y="60" width="436" height="1" uuid="7f566188-c976-40f0-8f62-a0815dcdbeeb"/>
 			</line>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="208" y="22" width="139" height="25" uuid="c4fac320-701b-49ef-a3a2-090ac6e0bb3c">
+				<reportElement stretchType="ElementGroupHeight" x="126" y="22" width="302" height="25" uuid="c4fac320-701b-49ef-a3a2-090ac6e0bb3c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
