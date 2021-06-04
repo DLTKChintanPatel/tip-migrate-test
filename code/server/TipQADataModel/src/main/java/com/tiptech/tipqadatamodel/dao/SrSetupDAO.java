@@ -1,4 +1,4 @@
-// LINT_TAG C8003A597C359B5AE88981150DE5C8456F0ED12712F6177665D30053471D7A81
+// LINT_TAG 5EBAC9E0F600F85D39AF162705AB2FC48EB0ECB674903E4279B0D9B73A9F1FE1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -329,6 +329,34 @@ public class SrSetupDAO extends BaseDAO{
                 + "  'ADDED', "
                 + "  'F' "
                 + "  )";
+        String auditTrailExtensionPNCertSQL
+                = "insert into SR_PN_CERT_AUDIT_EXT \n" +
+                " (SR_PN_CERT_PK, SR_PN_CERT_AUDIT_PK, SUPPLIER_REVISION)\n" +
+                " SELECT \n" +
+                " audit.SR_PN_CERT_PK,\n" +
+                " audit.SR_PN_CERT_AUDIT_PK,\n" +
+                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , '1') as SUPPLIER_REVISION\n" +
+                " FROM (SELECT MAX(SR_PN_CERT_AUDIT_PK) as SR_PN_CERT_AUDIT_PK, main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK FROM SR_PN_CERT_AUDIT audit\n" +
+                " INNER JOIN  SR_PN_CERT main_table ON main_table.SUPPLIER_NUMBER = audit.SUPPLIER_NUMBER \n" +
+                "          AND main_table.SITE_CODE = audit.SITE_CODE \n" +
+                "          AND main_table.BUSINESS_UNIT = audit.BUSINESS_UNIT\n" +
+                "          AND main_table.PART_NUMBER = audit.PART_NUMBER \n" +
+                "          AND (main_table.MFG_PART_NUMBER = audit.MFG_PART_NUMBER OR (main_table.MFG_PART_NUMBER IS NULL AND audit.MFG_PART_NUMBER IS NULL)) \n" +
+                "          AND (main_table.HOST_ORGANIZATION = audit.HOST_ORGANIZATION OR (main_table.HOST_ORGANIZATION IS NULL AND audit.HOST_ORGANIZATION IS NULL))\n" +
+                "  WHERE main_table.SITE_CODE = :SITE_CODE\n" +
+                "  AND main_table.SUPPLIER_NUMBER = :SUPPLIER\n" +
+                "  AND main_table.BUSINESS_UNIT = :BUSINESS_UNIT\n" +
+                "  AND main_table.PART_NUMBER = :PART_NUMBER\n" +
+                "  AND main_table.MFG_PART_NUMBER IS NULL \n" +
+                "  AND main_table.HOST_ORGANIZATION IS NULL\n" +
+                "  GROUP BY main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK) as audit\n" +
+                " LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON audit.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK\n" +
+                " LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) as SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT\n" +
+                "            FROM G_VENDOR_HIST\n" +
+                "            GROUP BY V_NUMBER , BUSINESS_UNIT) as LATEST_HIST \n" +
+                "          ON LATEST_HIST.V_NUMBER = audit.SUPPLIER_NUMBER\n" +
+                "          AND LATEST_HIST.BUSINESS_UNIT = audit.BUSINESS_UNIT\n" +
+                " WHERE ext.SUPPLIER_REVISION IS NULL";
 
         Date date = dateUtils.getCurrentDBDate();
 
@@ -360,6 +388,14 @@ public class SrSetupDAO extends BaseDAO{
             auditTrailPNCert.setParameter("BUSINESS_UNIT", businessUnit);
             auditTrailPNCert.setParameter("DATE", date);
             auditTrailPNCert.executeUpdate();
+
+            //Write an audit trail for each insert
+            NativeQuery auditTrailExtensionPNCert = session.createNativeQuery(auditTrailExtensionPNCertSQL);
+            auditTrailExtensionPNCert.setParameter("SUPPLIER", supplier);
+            auditTrailExtensionPNCert.setParameter("PART_NUMBER", partNumber);
+            auditTrailExtensionPNCert.setParameter("SITE_CODE", siteCode);
+            auditTrailExtensionPNCert.setParameter("BUSINESS_UNIT", businessUnit);
+            auditTrailExtensionPNCert.executeUpdate();
         }
     }
     
@@ -393,10 +429,36 @@ public class SrSetupDAO extends BaseDAO{
         String insertPNCertAuditTrailSQL
                 = "insert into SR_PN_CERT_AUDIT "
                 + " (SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, "
-                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER)"
+                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION)"
                 + " select SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE,"
-                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, 'UPDATED', PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER"
+                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, 'UPDATED', PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION"
                 + " from SR_PN_CERT where SR_PN_CERT_PK = :PK";        
+        String insertPNCertAuditTrailExtSQL
+                = "insert into SR_PN_CERT_AUDIT_EXT \n" +
+                " (SR_PN_CERT_PK, SR_PN_CERT_AUDIT_PK, SUPPLIER_REVISION)\n" +
+                " SELECT \n" +
+                " :PK as SR_PN_CERT_PK,\n" +
+                " audit.SR_PN_CERT_AUDIT_PK,\n" +
+                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , '1') as SUPPLIER_REVISION\n" +
+                " FROM SR_PN_CERT_AUDIT audit\n" +
+                " LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON audit.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK\n" +
+                " LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) as SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT\n" +
+                "            FROM G_VENDOR_HIST\n" +
+                "            GROUP BY V_NUMBER , BUSINESS_UNIT) as LATEST_HIST \n" +
+                "          ON LATEST_HIST.V_NUMBER = audit.SUPPLIER_NUMBER\n" +
+                "          AND LATEST_HIST.BUSINESS_UNIT = audit.BUSINESS_UNIT\n" +
+                " WHERE audit.SR_PN_CERT_AUDIT_PK IN (\n" +
+                " SELECT MAX(SR_PN_CERT_AUDIT_PK) FROM SR_PN_CERT_AUDIT  audit\n" +
+                " LEFT JOIN  SR_PN_CERT main_table ON main_table.SUPPLIER_NUMBER = audit.SUPPLIER_NUMBER \n" +
+                "          AND main_table.SITE_CODE = audit.SITE_CODE \n" +
+                "          AND main_table.BUSINESS_UNIT = audit.BUSINESS_UNIT\n" +
+                "          AND main_table.PART_NUMBER = audit.PART_NUMBER \n" +
+                "          AND (main_table.MFG_PART_NUMBER = audit.MFG_PART_NUMBER OR (main_table.MFG_PART_NUMBER IS NULL AND audit.MFG_PART_NUMBER IS NULL)) \n" +
+                "          AND (main_table.HOST_ORGANIZATION = audit.HOST_ORGANIZATION OR (main_table.HOST_ORGANIZATION IS NULL AND audit.HOST_ORGANIZATION IS NULL))\n" +
+                "  WHERE main_table.SR_PN_CERT_PK = :PK\n" +
+                "  )\n" +
+                "  AND ext.SUPPLIER_REVISION IS NULL";
+
         String getRIMastersSQL
                 = "select R.RI_MASTER_PK"
                 + "  from RI_MASTER R, G_VENDOR V, SR_PN_CERT P"
@@ -476,6 +538,11 @@ public class SrSetupDAO extends BaseDAO{
                 NativeQuery insertPNCertAuditTrail = session.createNativeQuery(insertPNCertAuditTrailSQL);
                 insertPNCertAuditTrail.setParameter("PK", pnCertPK);
                 insertPNCertAuditTrail.executeUpdate();
+
+                //Write Audit Trail Ext
+                NativeQuery insertPNCertAuditTrailExt = session.createNativeQuery(insertPNCertAuditTrailExtSQL);
+                insertPNCertAuditTrailExt.setParameter("PK", pnCertPK);
+                insertPNCertAuditTrailExt.executeUpdate();
             }
         }
         
