@@ -1,4 +1,4 @@
-// LINT_TAG 3A970E40736D4240FD5BC84A5A334E889C6392B2B55DEF2E8F41F57EF8705805
+// LINT_TAG CB8DB8C8FEC77CC4747B0053B72FE3636F3595D80EEFC98880D3DFF9C9791CDB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,27 @@ class RIResultController extends ReceivingInspectionController {
             }
             isValid = false;
         }
+        //check for criterias which require tools but do not specify which ones.
+        if (this.riCriteriaRecordList.length > 0) {
+            let critCodes = [];
+            this.riCriteriaRecordList.forEach(item => {
+                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
+                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
+                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                    });
+                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
+                        critCodes.push(item.critCode);
+                    }
+                }
+            });
+            if (critCodes.length > 0) {
+                isValid = false;
+                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                warningMessage = warningMessage.replace("%1%", critCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+
         return isValid;
     }
 

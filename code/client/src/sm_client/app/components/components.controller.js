@@ -1,4 +1,4 @@
-// LINT_TAG 1D8C0C9B0443A580CF6BA8907F95FAEC4D790B91497D5BE2270F4DF51BE21A6A
+// LINT_TAG 9220ECFC6A053A07691D2727EE300E132536D8E3CBC4289CE3B2E8AE59D03F67
 /**
  * Base controller class
  */
@@ -2372,7 +2372,7 @@ class ComponentController {
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
-	getMenuAccess (match) {
+    getMenuAccess (match) {
         if (this.userData && this.userData.menuAccessMap) {
             let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
             if (key) {
@@ -2591,6 +2591,12 @@ class ComponentController {
         let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
         let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
         return isFilterChanged || isSortChanged;
+    }
+
+    doFocus(focusId) {
+        if (focusId) {
+            $('#' + focusId).focus();
+        }
     }
 }
 

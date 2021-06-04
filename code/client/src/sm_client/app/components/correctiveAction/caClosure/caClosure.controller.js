@@ -1,4 +1,4 @@
-// LINT_TAG D72B28EC00C3739788FC8325DAC0C95E45BDDEAB4568A57938D11E4346746864
+// LINT_TAG 3CBD10EF15BE9B4B9B675E485E31B462A515E860BA1495303B7E3C1DE7AB45D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1062,7 +1062,7 @@ class CaClosureController extends CorrectiveActionController {
                 "screenName":   this.name,
                 "typeCode":     this.caType ? this.caType.type : null,
                 "typeRev":      this.caType ? this.caType.typeRev : null,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.caType ? this.caType.businessUnit : null
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -1266,7 +1266,7 @@ class CaClosureController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     this.caType.type,
             "typeRev":      this.caType.typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
