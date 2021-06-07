@@ -6,8 +6,13 @@
 <!--<script src="./scripts/sortable.js"></script>-->
 <script>
         function makeValidFloatingPointData (arg, left, right) {
-            if (left != undefined && left != "" && right != undefined && right != "") {
+            if (left && right) {
                 let originalData = arg.value;
+                let negative = false;
+                if(originalData.startsWith('-')){
+                    negative = true;
+                    originalData = originalData.slice(1);
+                }
                 let integerVal = "", partialVal = "";
                 let indexOfPoint = originalData.indexOf(".");
                 let list = originalData.split(".");
@@ -18,6 +23,9 @@
                     partialVal = list[1].substr(0, Math.min(right, list[1].length));
                 }
                 let finalData = indexOfPoint != -1 ? integerVal + "." + partialVal : integerVal;
+                if (negative){
+                    finalData = "-" + finalData;
+                }
                 arg.value = finalData;
             }
         }

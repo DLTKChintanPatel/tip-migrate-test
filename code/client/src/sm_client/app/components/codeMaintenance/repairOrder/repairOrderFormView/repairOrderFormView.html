@@ -133,7 +133,7 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
-                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyReceived"
+                            <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyReceived"
                             ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_RECEIVED, 'Quantity_Received', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:13')" >
                         </div>
                     </div>
@@ -142,14 +142,14 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
-                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyShipped"
+                            <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyShipped"
                             ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_SHIPPED, 'Quantity_Shipped', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:14')" >
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
-                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyInWip"
+                            <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyInWip"
                             ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_IN_WIP, 'Quantity_WIP', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:15')" >
                         </div>
                     </div>
