@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class IndustrialSecurityClassificationListController extends IndustrialSecurityClassificationController {
-    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
-        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope);
+    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, industrialsecurityclassificationservice) {
+        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

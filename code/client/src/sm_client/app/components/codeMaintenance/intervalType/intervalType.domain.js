@@ -20,6 +20,7 @@ class IntervalTypeDomain {
         this.currentSelectedRecord = {};
         this.originalGridDataResults = [];
         this.gridSettings = {};
+        this.deleteOrReactivateDataFinished = false;
     }
 
     createMapSource() {
