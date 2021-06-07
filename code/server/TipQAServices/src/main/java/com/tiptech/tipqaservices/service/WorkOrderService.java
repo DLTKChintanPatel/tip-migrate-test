@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
@@ -79,6 +81,8 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnSpecInstructionsDTO;
@@ -126,6 +130,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -333,6 +338,9 @@ public class WorkOrderService {
 
     @Autowired
     private SpecInstructionService specInstructionService;
+
+    @Autowired
+    private SfeClockDAO sfeClockDAO;
 
     @Autowired
     private CustomElementDAO customElementDao;
@@ -1330,7 +1338,13 @@ public class WorkOrderService {
         List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
         long start = System.currentTimeMillis();
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
+        String reportName;
+        if(reportList != null && reportList.size() == 1) {
+            reportName = request.getWorkOrder() + " Traveler Report.pdf";
+        } else {
+            reportName = "Traveler Report.pdf";
+        }
+        reportService.exportToPdf(reportList, response, reportName);
         return response;
     }
 
@@ -1343,7 +1357,7 @@ public class WorkOrderService {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailList = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(),
                     workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = prepareWorkOrderTravelerDataForReport(workOrderTravelerDetailList,
-                    workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber());
+                    workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber(), request);
             List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
             List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             if (request.getSelectedWorkOrderSteps() != null) {
@@ -1372,6 +1386,7 @@ public class WorkOrderService {
             parameters.put("jobdate", workOrder.getJobdate());
             parameters.put("partRevision", workOrder.getPartRevision());
             parameters.put("project", workOrder.getProject());
+            parameters.put("contract", workOrder.getContract());
             parameters.put("partDesc", workOrder.getPartDesc());
             parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
             parameters.put("partCriticalityCode", workOrder.getPartCriticalityCode());
@@ -1415,6 +1430,10 @@ public class WorkOrderService {
                     }
                 }
             }
+        }
+        if(workOrderTravelerReportList.size() == 1) {
+            //Need this to set the file name
+            request.setWorkOrder(workOrderTravelerReportList.get(0).getWorkOrder());
         }
         return reportList;
     }
@@ -2343,7 +2362,7 @@ public class WorkOrderService {
     }
 
     private List<WorkOrderTravelerDetailReportDTO> prepareWorkOrderTravelerDataForReport(List<WorkOrderTravelerDetailReportDTO> travelerList,
-                                                                                         String workOrder, String businessUnit, String serialNumber) throws Exception {
+                                                                                         String workOrder, String businessUnit, String serialNumber, WorkOrderQueryRequestDTO request) throws Exception {
         List<WorkOrderTravelerDetailReportDTO> resultList = new ArrayList<>();
         for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
@@ -2362,11 +2381,21 @@ public class WorkOrderService {
                 Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial = procesInspectionList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerInProcessInspectionDTO::getSerialNumber));
                 detailReport.setProcesInspectionListBySerial(procesInspectionListBySerial);
             }
-            List<SnSpecInstructionsDTO> instructionList = getInstructionListForTravelerReport(detailReport, workOrder, businessUnit);
-            detailReport.setSpecInstructionList(instructionList);
 
-            List<ShopDataBatchForReportDTO> shopDataBatchList = getShopDataBatchListForTravelerReport(detailReport, businessUnit);
-            detailReport.setShopDataBatchList(shopDataBatchList);
+            if(request.isIncludeInstructions()) {
+                List<SnSpecInstructionsDTO> instructionList = getInstructionListForTravelerReport(detailReport, workOrder, businessUnit);
+                detailReport.setSpecInstructionList(instructionList);
+            }
+
+            if(request.isIncludeBatchData()) {
+                List<ShopDataBatchForReportDTO> shopDataBatchList = getShopDataBatchListForTravelerReport(detailReport, businessUnit);
+                detailReport.setShopDataBatchList(shopDataBatchList);
+            }
+
+            if(request.isIncludeTimeCharges()) {
+                List<SfeClockSubDTO> sfeClockList = sfeClockDAO.getSfeClockData(workOrder, businessUnit, detailReport.getStepOrder(), detailReport.getStepOrderSub());
+                detailReport.setSfeClockData( sfeClockList );
+            }
 
             resultList.add(detailReport);
         }
@@ -2552,7 +2581,7 @@ public class WorkOrderService {
                 }
 
                 return prepareShopDataSegmentsForReport(customElementList, customElementDataList, batchRecords, timeLapseDataList,
-                        operation.getGOperationPk(), layoutObject);
+                        operation.getGOperationPk(), layoutObject, detailReport.getOrderQty());
             }
         }
         return shopDataBatchList;
@@ -2562,10 +2591,13 @@ public class WorkOrderService {
                                                                              CustomElementGetSaveDataResponseDTO customElementDataList,
                                                                              List<SfeBatchRecords> batchRecords,
                                                                              TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList,
-                                                                             long operationPkForTimeLapse, String layoutObj) {
+                                                                             long operationPkForTimeLapse, String layoutObj, BigDecimal orderQty) {
         List<ShopDataBatchForReportDTO> shopDataBatchList = new ArrayList<>();
 
         for (SfeBatchRecords batchRecord : batchRecords) {
+            if(!"C".equals(batchRecord.getStatus())) {
+                continue;
+            }
             ShopDataBatchForReportDTO shopDataBatch = new ShopDataBatchForReportDTO();
             shopDataBatch.setBatchNumber(batchRecord.getBatchNumber());
             List<DataSegmentTypeReportDTO> dataSegmentTypesList = new ArrayList<>();
@@ -2612,6 +2644,23 @@ public class WorkOrderService {
                 }
             }
             shopDataBatch.setDataSegmentTypesDTO(dataSegmentTypesList);
+            List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(batchRecord.getSfeBatchRecordsPk());
+            List<Long> consumedSerialPks = new ArrayList<>();
+            if(serialNumsPerBatch != null && serialNumsPerBatch.size() > 0) {
+                consumedSerialPks.addAll(serialNumsPerBatch.stream().map(SfeBatchToSerialNums::getgSerialAssignPk).collect(Collectors.toList()));
+                List<GSerialAssign> assignedSerialObj = gSerialAssignDAO.getGSerialAssignRecordByPk(consumedSerialPks);
+                StringBuilder assignedSerialString = new StringBuilder();
+                for(GSerialAssign assignedSerial : assignedSerialObj) {
+                    if(!StringHelper.isNullorEmpty(assignedSerial.getSerialnum())) {
+                        assignedSerialString.append(assignedSerial.getSerialnum() + " ");
+                    }
+                }
+                if(assignedSerialString.length() > 0) {
+                    shopDataBatch.setBatchSerials(assignedSerialString.toString());
+                }
+            }
+            shopDataBatch.setQuantity(batchRecord.getQuantity());
+            shopDataBatch.setWorkorderQty(orderQty);
             shopDataBatchList.add(shopDataBatch);
         }
 

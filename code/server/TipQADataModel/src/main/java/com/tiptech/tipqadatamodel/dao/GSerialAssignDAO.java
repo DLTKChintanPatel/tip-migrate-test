@@ -549,6 +549,14 @@ public class GSerialAssignDAO extends BaseDAO {
         GSerialAssign record = (GSerialAssign) ca.uniqueResult();
         return record;
     }
+
+    public List<GSerialAssign> getGSerialAssignRecordByPk(List<Long> GSerialAssignPks){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSerialAssign.class);
+        ca.add(Restrictions.in("GSerialAssignPk", GSerialAssignPks));
+        List<GSerialAssign> record = ca.list();
+        return record;
+    }
     
     public void updateGSerialAssign(GSerialAssign gSerialAssign) throws Exception  {  
         Session session = sessionFactory.getCurrentSession();
