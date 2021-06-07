@@ -8,23 +8,36 @@ package com.tiptech.tipqadatamodel.dto;
 
 
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
 *
 * @author Selva
 */
 public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
-
+   private Long workOrderOperationStepsPk;
    private String operator;
-   private String operatorCode;
-   private String workOrder;
+   private String operationCode;
    private String partNumber;
+   private String workOrder;
+   private String skillLevel;
+   private String workCenter;
+   private String stepOrderDesc;
    private long stepOrder;
    private long stepOrderSub;
+   private long stepSn;
    private String businessUnit;
    private String whoModifiedStep;
 
-   public String getOperator() {
+    public Long getWorkOrderOperationStepsPk() {
+        return workOrderOperationStepsPk;
+    }
+
+    public void setWorkOrderOperationStepsPk(Long workOrderOperationStepsPk) {
+        this.workOrderOperationStepsPk = workOrderOperationStepsPk;
+    }
+
+    public String getOperator() {
        return operator;
    }
 
@@ -32,12 +45,12 @@ public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
        this.operator = operator;
    }
 
-    public String getOperatorCode() {
-        return operatorCode;
+    public String getOperationCode() {
+        return operationCode;
     }
 
-    public void setOperatorCode(String operatorCode) {
-        this.operatorCode = operatorCode;
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
     }
 
     @Override
@@ -82,15 +95,6 @@ public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
        this.stepOrderSub = stepOrderSub;
    }
 
-//    @Override
-//    public long getBusinessUnit() {
-//        return businessUnit;
-//    }
-//
-//    public void setBusinessUnit(long businessUnit) {
-//        this.businessUnit = businessUnit;
-//    }
-
    public String getWhoModifiedStep() {
        return whoModifiedStep;
    }
@@ -98,4 +102,36 @@ public class SFEDashboardSaveOperatorRequestDTO extends BaseRequestDTO{
    public void setWhoModifiedStep(String whoModifiedStep) {
        this.whoModifiedStep = whoModifiedStep;
    }
+
+    public String getSkillLevel() {
+        return skillLevel;
+    }
+
+    public void setSkillLevel(String skillLevel) {
+        this.skillLevel = skillLevel;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getStepOrderDesc() {
+        return stepOrderDesc;
+    }
+
+    public void setStepOrderDesc(String stepOrderDesc) {
+        this.stepOrderDesc = stepOrderDesc;
+    }
+
+    public long getStepSn() {
+        return stepSn;
+    }
+
+    public void setStepSn(long stepSn) {
+        this.stepSn = stepSn;
+    }
 }
