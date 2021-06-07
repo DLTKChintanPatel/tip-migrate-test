@@ -1,4 +1,4 @@
-// LINT_TAG 1CA330E8F91764C28F9C1E3A4C036A44766AD5A66A4C5E84FD3B09F98DF87FCC
+// LINT_TAG 58EA6C85DD50CDD944B6B7BE7F8A7B70EE5AB575C2288C92FC8C41A6F4313867
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -999,7 +999,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     handleSelection() {
         let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
         let selectedRowsData = dxdatagrid.getSelectedRowsData();
-        if (this.fieldReadOnly) {
+        if (!this.canEditCriteriaGridAndResults) {
+            if (this.domain.getFlagChange()) {
+                // This case will never arise but just to be safe we added it if data was edited by any means.
+                this.domain.cancelChanges();
+                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                }
+            }
             this.domain.currentSelectedRICriteria = selectedRowsData[0];
             this.loadInspectionData();
         } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {

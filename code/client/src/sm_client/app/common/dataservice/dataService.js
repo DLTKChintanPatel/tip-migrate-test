@@ -4630,6 +4630,10 @@ class DataService {
         return this.doPut('find/getSkillLevel', params);
     }
 
+    findSkillPersonnelList(params) {
+        return this.doPut('find/getSkillPersonnel', params);
+    }
+
     findWarehouseList(params) {
         return this.doPut('find/getWarehouse', params);
     }
@@ -10014,8 +10018,8 @@ class DataService {
     getOperatorSkills(params) {
         return this.doPut('SFEDashboard/getOperatorSkills', params);
     }
-    getUnassignedOperations(params) {
-        return this.doPut('SFEDashboard/getUnassignedOperations', params);
+    getWorkAssignments(params) {
+        return this.doPut('SFEDashboard/getWorkAssignments', params);
     }
 
     saveSfeOperator(params) {

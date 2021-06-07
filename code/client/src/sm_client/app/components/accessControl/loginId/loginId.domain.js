@@ -1,4 +1,4 @@
-// LINT_TAG A9E745119642414A51D977A7BDEE7353276480F4D32534730F02E4F6D347724C
+// LINT_TAG 5E5F53253C1A87E6D84C2BA0DE29D4D142BF446411A881853D0FA37F158F0557
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,10 @@ class LoginIdDomain {
     clear () {
         AP.set( this, {} );
         this.acPwAdmin = null;
+        this.clearNonSetupAttributes();
+    }
+
+    clearNonSetupAttributes() {
         this.loginIdGridData = [];
         this.currentLoginIdGridResults = [];
         this.loginIdCountryCodeGridData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG FED3B4239ECC848453D0681CD1532A13CBC4567BEF04DC6248F13267B10F16AB
+// LINT_TAG 62A85A61B3422F8E16309B15651DBCD4EBEAAE355B2C9201E4E49899306FC422
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -269,6 +269,7 @@ class LoginIdController extends ComponentController {
             "mdAccessValue":         false,
             "tcmAccessValue":        false,
             "apqAccessValue":        false,
+            "fmeAccessValue":        false,
             "dmViewerOnlyValue":     false,
         };
     }
@@ -369,7 +370,8 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.apqAccess = this.domain.currentBusinessUnitDetail.apqAccessValue == true ? 'T' : 'F';
-            this.domain.currentBusinessUnitDetail.rskAccess = this.domain.currentBusinessUnitDetail.apqAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.rskAccess = this.domain.currentBusinessUnitDetail.rskAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.fmeAccess = this.domain.currentBusinessUnitDetail.fmeAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
@@ -466,7 +468,7 @@ class LoginIdController extends ComponentController {
                         self.insertNewLoginIdIntoList(self);
                     }
                     if (self.domain.isCreatingNew) {
-                        if(!self.userData.samlUser || self.userData.samlUser != true) {
+                        if (!self.userData.samlUser || self.userData.samlUser != true) {
                             self.modifyPasswordOpen();
                         }
                         self.domain.isCreatingNew = false;
@@ -769,6 +771,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.tcmAccessValue = self.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.apqAccessValue = self.domain.currentBusinessUnitDetail.apqAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.fmeAccessValue = self.domain.currentBusinessUnitDetail.fmeAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
         }
     }

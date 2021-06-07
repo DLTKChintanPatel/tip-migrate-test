@@ -1,4 +1,4 @@
-// LINT_TAG FB4C219D226AC158BE7301EA8D4084C83D1517E040A09421A6FF2DD520838E
+// LINT_TAG 8F59621253AB2C1F7844837DC1AEE39671C46524645731AC03B505CBE2987C61
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -49,6 +49,8 @@ class programToNotificationRelationQueryController extends programToNotification
                 } else {
                     this.domain.programCodeList = data.data.programCodes;
                     this.domain.selectedProgram = null;
+                    this.domain.selectedProgramIndex = -1;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });

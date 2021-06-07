@@ -1,4 +1,4 @@
-// LINT_TAG D238F6EEAF76F914E3996BCE2A5987A67A26ECEE668B6778FA48CDDC32CEDBA0
+// LINT_TAG 968CA5B88F8BDF47C741812909E9AE49CF9F81EC213A34903F5166AA66E8DF1E
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,22 @@ class ProcedureCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.routingListGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +40,7 @@ class ProcedureCodeDomain {
 
     dumpToLog () {
         $log.info( 'ProcedureCodeDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new ProcedureCodeDomain();

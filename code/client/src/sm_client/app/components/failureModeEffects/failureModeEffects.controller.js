@@ -1,4 +1,4 @@
-// LINT_TAG 1B461C898E4593E08D9881EB6DF7585EF787939DCBCC9FDA9838F935CDC9E45A
+// LINT_TAG 37D24248F689F742240FBF047ED1DD7C20AE40EEA8E4E905B7D30D611594F974
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1371,7 +1371,12 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     isViewOnlyUIConfig() {
-        return lodash.get(this, 'userData.menuAccessMap.FMEfrmFmeType1080.accessType', null) != 'E';
+        let menuAccess = this.getMenuAccess('FMEfrmFmeType');
+        if (menuAccess != 'N') {
+            return menuAccess.accessType == 'E';
+        } else {
+            return false;
+        }
     }
 
     validateRequiredCustomFields(viewList = []) {

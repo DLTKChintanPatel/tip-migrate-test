@@ -1,4 +1,4 @@
-// LINT_TAG 7CFC76239D569DF4A9A5A14AD94995BFC48C194CB6030B744418349EA0565682
+// LINT_TAG BE1B658ACB79D75D139A214F554DE3D4C3AE626471AB8CB81A298C7441ABEB49
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7279,7 +7279,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isDueDateReadOnly() {
-        if (this.isShopFloorNcViewOnly()) {
+        if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
             return true;
         } else if (this.ncRecord && this.ncType) {
             if (this.ncType.editDateDueWoReverse == "F" && this.ncRecord.ncStatus != "NEW" && this.ncRecord.ncStatus != "SPR" && this.ncRecord.ncStatus != "WPD") {
@@ -7297,7 +7297,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isFieldReadOnly(field) {
-        if (this.isShopFloorNcViewOnly()) {
+        if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
             return true;
         } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
             let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;

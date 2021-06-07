@@ -1,4 +1,4 @@
-// LINT_TAG 47671A480FF9E8A648A929118B6581CF3567E2CFF1F275F32906547EDBFA0DF8
+// LINT_TAG DF4AECF38EE33A93C3EEBF4E3308C5B67A2334C7AFB9BD02CA293B6EAD8311C7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -10,6 +10,7 @@ class SnProcReportTypeController extends ComponentController {
         super( name, dataService, $state, $q, $scope );
         this.domain = snprocreporttypedomain;
         this.Scope = $scope.vm;
+        this.$state = $state;
         this.parentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -181,12 +182,6 @@ class SnProcReportTypeController extends ComponentController {
     }
 
     createNewRecord() {
-        this.domain.recordCreationInProcess = true;
-        this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
-        this.domain.dataChanged = true;
-
         this.domain.selectedListRow = {};
         this.domain.selectedListRow.snDevHistRptPk = 0;
         this.domain.selectedListRow.isTextRevised = "F";
@@ -203,7 +198,14 @@ class SnProcReportTypeController extends ComponentController {
         this.domain.selectedListRow.pageFooterMtsn = 0;
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        this.$state.go( "app.snprocreporttype.snprocreporttypegeneral", {},  { "reload": 'app.snprocreporttype.snprocreporttypegeneral' } );
+        if (!this.$state.current.name.includes("app.snprocreporttype.snprocreporttypegeneral"))
+            this.$state.go( "app.snprocreporttype.snprocreporttypegeneral", {},  { "reload": 'app.snprocreporttype.snprocreporttypegeneral' } );
+
+        this.domain.recordCreationInProcess = true;
+        this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.dataChanged = true;
     }
 
     cancelEdit () {
