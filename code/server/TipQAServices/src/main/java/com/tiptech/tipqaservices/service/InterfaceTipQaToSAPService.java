@@ -1,4 +1,4 @@
-// LINT_TAG 8DFD7598ECBCAB114B8A861A701D0D1D014B102C10B5E06BAF47B2EE819FD297
+// LINT_TAG 5E2AC221C3F1A0E4CE2378A44B806DF5FFDB49644ACAEAB315D7ABBF966AC0E0
 package com.tiptech.tipqaservices.service;
 
 
@@ -20,6 +20,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 
@@ -57,8 +59,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 return false;
             }
 
-//            InterfaceRestService restService = getSAPRestService(agentInfo);
-//            String url = ""; // getUrl();
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            //todo temporary url commit
+            String url = "http://sapdev.tip.tiptech.com:8080/sap/opu/odata/TIP/TIPQADATA_SRV_01/etreceivercreateSet";// getUrl();
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo, sapOptions.plantCodes);
             ObjectMapper objectMapper = new ObjectMapper();
@@ -83,14 +86,14 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
                 // System.out.println(rootNode.toString());
 
-//                ResponseEntity<String> restResponse = restService.post(url, rootNode.toString());
-//                HttpStatus responseStatus = restResponse.getStatusCode();
-//
-//                String transStat = responseStatus == HttpStatus.OK ? "C" : "E";
-//                gHostTrans.setTranstat(transStat);
-//                gHostTransDeliver.setTranstat(transStat);
-//                gHostTransDAO.saveOrUpdate(gHostTrans);
-//                gHostTransDeliverDAO.saveOrUpdateGHostTransDeliver(gHostTransDeliver, false);
+                ResponseEntity<String> restResponse = restService.post(url, rootNode.toString());
+                HttpStatus responseStatus = restResponse.getStatusCode();
+
+                String transStat = responseStatus == HttpStatus.OK ? "C" : "E";
+                gHostTrans.setTranstat(transStat);
+                //gHostTransDeliver.setTranstat(transStat);
+                gHostTransDAO.saveOrUpdate(gHostTrans);
+                //gHostTransDeliverDAO.saveOrUpdateGHostTransDeliver(gHostTransDeliver, false);
 //                for(GHostTransDisp gHostTransDisp : gHostTransDispList) {
 //                    gHostTransDisp.setTranstat(transStat);
 //                    gHostTransDAO.saveOrUpdate(gHostTransDisp);
