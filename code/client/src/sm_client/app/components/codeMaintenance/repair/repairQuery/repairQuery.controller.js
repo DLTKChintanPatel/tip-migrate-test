@@ -1,4 +1,4 @@
-// LINT_TAG 199441DA92D0641E3F2756EABAD0F5F1B2866E6B7DAC8FD3701A3E6AAEC23868
+// LINT_TAG 3A54D75255723B97904D7C7414B6827A7C3E8A2D9D94D14D81142AB25943A485
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
@@ -22,11 +22,13 @@ class RepairQueryController extends RepairController {
             this.showRecordsNotFoundWarning();
         }
     }
+
     showRecordsNotFoundWarning() {
         let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         this.domain.deleteOrReactivateDataFinished = false;
     }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

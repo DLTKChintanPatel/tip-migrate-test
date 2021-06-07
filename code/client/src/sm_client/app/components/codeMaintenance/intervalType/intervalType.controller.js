@@ -1,4 +1,4 @@
-// LINT_TAG 5DFEBC2F5EA33EAB76C5726DB9683D7AE67E5ED6BB11A4029906CD3392A88346
+// LINT_TAG E3473B3B83BA3624F2DC2E4F490AE632A565096AD74A9E36EE6EE61A8FC8FD20
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -112,13 +112,13 @@ class IntervalTypeController extends CodeMaintenanceController {
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment() {
+    deleteOrReactivateSegment(status) {
         let params = {
             "isNew":                    false,
             "businessUnit":             this.userData.businessUnit,
             "intervalType":             this.domain.currentSelectedRecord.intervalType,
             "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
-            "status":                   "I",
+            "status":                   status,
             "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
             "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         };
@@ -129,46 +129,6 @@ class IntervalTypeController extends CodeMaintenanceController {
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalTypeFormView').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length == 0) {
-                        this.domain.deleteOrReactivateDataFinished = true;
-                        this.navToQueryTab();
-                    }
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment() {
-        let params = {
-            "isNew":                    false,
-            "businessUnit":             this.userData.businessUnit,
-            "intervalType":             this.domain.currentSelectedRecord.intervalType,
-            "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
-            "status":                   "A",
-            "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
-            "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
-        };
-        this.deleteIntervalType(params)
-            .then( data => {
-                $log.info('deleteIntervalType: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalType').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                     if (this.domain.originalGridData.length == 0) {
@@ -270,7 +230,7 @@ class IntervalTypeController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reactivateSegment();
+                    this.deleteOrReactivateSegment('A');
                 }
             });
     }

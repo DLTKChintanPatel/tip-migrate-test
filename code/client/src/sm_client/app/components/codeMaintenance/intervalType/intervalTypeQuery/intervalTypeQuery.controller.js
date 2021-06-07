@@ -1,4 +1,4 @@
-// LINT_TAG 559D29B48A558B8F5C518897AADFF442782366A2AE733AAB4E0FA7F8D33B57B0
+// LINT_TAG 2EEF950A413A613EDBC859D8745522DBB5337C7ACFE4A9E5B2497C8D36CA6607
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -22,11 +22,13 @@ class IntervalTypeQueryController extends IntervalTypeController {
             this.showRecordsNotFoundWarning();
         }
     }
+
     showRecordsNotFoundWarning() {
         let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         this.domain.deleteOrReactivateDataFinished = false;
     }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

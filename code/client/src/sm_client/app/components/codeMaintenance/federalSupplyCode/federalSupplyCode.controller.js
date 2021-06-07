@@ -1,4 +1,4 @@
-// LINT_TAG 33B9510E06D783AD0A2E81A92C9F42C878A4905F4A6547F407A6D17EE319BF5B
+// LINT_TAG 6959541AB4C0160D6A7FCE42D7B6CF1A3897F92E5C6E8D28B451B22BC5E792E8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -110,54 +110,15 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment() {
+    deleteOrReactivateSegment(status) {
         let params = {
             "isNew":             false,
             "fedSupplyCode":     this.domain.currentSelectedRecord.fedSupplyCode,
             "fedSupplyCodeDesc": this.domain.currentSelectedRecord.fedSupplyCodeDesc,
-            "status":            "I",
+            "status":            status,
             "businessUnit":      this.userData.businessUnit
         };
 
-        this.deleteFederalSupplyCode( params )
-            .then( data => {
-                $log.info( 'deleteFederalSupplyCode: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length == 0) {
-                        this.domain.deleteOrReactivateDataFinished = true;
-                        this.navToQueryTab();
-                    }
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment() {
-        let params = {
-            "isNew":             false,
-            "fedSupplyCode":     this.domain.currentSelectedRecord.fedSupplyCode,
-            "fedSupplyCodeDesc": this.domain.currentSelectedRecord.fedSupplyCodeDesc,
-            "status":            "A",
-
-            "businessUnit": this.userData.businessUnit
-        };
         this.deleteFederalSupplyCode( params )
             .then( data => {
                 $log.info( 'deleteFederalSupplyCode: ', data );
@@ -264,7 +225,7 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reactivateSegment();
+                    this.deleteOrReactivateSegment('A');
                 }
             });
     }

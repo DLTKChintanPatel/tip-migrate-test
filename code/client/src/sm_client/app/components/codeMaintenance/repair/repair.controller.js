@@ -1,4 +1,4 @@
-// LINT_TAG FAD9871005DBF28DADB4BD3DFF8136AA4414CE5B390E3AAC395B3B2E5E34E658
+// LINT_TAG 157A29396E93659D2834BEAF60616CDD485798554308CAB68F3E59DA0F3577B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -111,52 +111,13 @@ class RepairController extends CodeMaintenanceController {
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment() {
+    deleteOrReactivateSegment(status) {
         let params = {
             "isNew":        false,
             "repairCode":   this.domain.currentSelectedRecord.repairCode,
             "repairDesc":   this.domain.currentSelectedRecord.repairDesc,
             "businessUnit": this.userData.businessUnit,
-            "status":       "I"
-        };
-
-        this.deleteRepair( params )
-            .then( data => {
-                $log.info( 'deleteRepair: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessrepairFormView').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length == 0) {
-                        this.domain.deleteOrReactivateDataFinished = true;
-                        this.navToQueryTab();
-                    }
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment() {
-        let params = {
-            "isNew":        false,
-            "repairCode":   this.domain.currentSelectedRecord.repairCode,
-            "repairDesc":   this.domain.currentSelectedRecord.repairDesc,
-            "businessUnit": this.userData.businessUnit,
-            "status":       "A"
+            "status":       status
         };
 
         this.deleteRepair( params )
@@ -265,7 +226,7 @@ class RepairController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reactivateSegment();
+                    this.deleteOrReactivateSegment('A');
                 }
             });
     }

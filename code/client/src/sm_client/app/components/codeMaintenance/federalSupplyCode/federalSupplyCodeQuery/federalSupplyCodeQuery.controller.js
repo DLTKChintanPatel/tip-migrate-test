@@ -1,4 +1,4 @@
-// LINT_TAG D9837B5B0C556A37B12357F2E1BB5C9D64A6E1ACEAF0925E118BB960B71E6658
+// LINT_TAG 75662E59E70E7C7B57973D1496353778074206F544F6A446A3481B8EBFBFC2F9
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -22,11 +22,13 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
             this.showRecordsNotFoundWarning();
         }
     }
+
     showRecordsNotFoundWarning() {
         let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         this.domain.deleteOrReactivateDataFinished = false;
     }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

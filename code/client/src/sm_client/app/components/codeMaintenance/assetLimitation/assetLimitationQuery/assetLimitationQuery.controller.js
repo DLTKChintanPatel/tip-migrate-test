@@ -1,4 +1,4 @@
-// LINT_TAG 4F27BA683CEB00FF7A0D40E488D8DBCD9E6186F998BF67AF1051EB6C9982F584
+// LINT_TAG 2869E52C113D5A433021719E0C12221EE57426E16D68EBF0A1FBC4635939C7CE
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -22,11 +22,13 @@ class AssetLimitationQueryController extends AssetLimitationController {
             this.showRecordsNotFoundWarning();
         }
     }
+
     showRecordsNotFoundWarning() {
         let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         this.domain.deleteOrReactivateDataFinished = false;
     }
+
     clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

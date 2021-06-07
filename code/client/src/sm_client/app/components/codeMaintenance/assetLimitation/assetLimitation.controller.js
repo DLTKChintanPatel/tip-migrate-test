@@ -1,4 +1,4 @@
-// LINT_TAG 5288BBEC7346231F552D4D0F2E1E02892FA3A8C7FA0FD40C5A060EB8E94E4A8A
+// LINT_TAG D7E3601D265B2B5A2783159AE16C48945F80F9A926B232A6959A4B37FCB52A25
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -111,13 +111,13 @@ class AssetLimitationController extends CodeMaintenanceController {
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment() {
+    deleteOrReactivateSegment(status) {
         let params = {
             "isNew":              false,
             "businessUnit":       this.userData.businessUnit,
             "toolLimitationCode": this.domain.currentSelectedRecord.toolLimitationCode,
             "toolLimitationDesc": this.domain.currentSelectedRecord.toolLimitationDesc,
-            "status":             "I"
+            "status":             status
         };
 
         this.deleteAssetLimitation(params)
@@ -126,48 +126,6 @@ class AssetLimitationController extends CodeMaintenanceController {
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitationFormView').modal('show');
-                } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.currentGridResults.length > 0) {
-                        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentGridResults.length == 0) {
-                            this.domain.deleteOrReactivateDataFinished = true;
-                            this.navToQueryTab();
-                        }
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment() {
-        let params = {
-            "isNew":              false,
-            "businessUnit":       this.userData.businessUnit,
-            "toolLimitationCode": this.domain.currentSelectedRecord.toolLimitationCode,
-            "toolLimitationDesc": this.domain.currentSelectedRecord.toolLimitationDesc,
-            "status":             "A"
-        };
-        this.deleteAssetLimitation(params)
-            .then( data => {
-                $log.info('deleteAssetLimitation: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetLimitation').modal('show');
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (index != -1) {
@@ -273,7 +231,7 @@ class AssetLimitationController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reactivateSegment();
+                    this.deleteOrReactivateSegment('A');
                 }
             });
     }

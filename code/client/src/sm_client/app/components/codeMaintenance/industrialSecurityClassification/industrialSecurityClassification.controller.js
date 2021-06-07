@@ -1,4 +1,4 @@
-// LINT_TAG 603C50DAE76F28BF6ABBEBFAE85FB66311C5F3B41233ABD2E42DEE0E65A82494
+// LINT_TAG 746009A9586B33620AE1057CE02322A4443024C1A405B134AB45AA7E15E8E4E0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -107,13 +107,13 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment() {
+    deleteOrReactivateSegment(status) {
         let params = {
             "isNew":                  false,
             "businessUnit":           this.userData.businessUnit,
             "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
             "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
-            "status":                 "I"
+            "status":                 status
         };
 
         this.deleteIndustrialSecurityClassification(params)
@@ -122,44 +122,6 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length == 0) {
-                        this.domain.deleteOrReactivateDataFinished = true;
-                        this.navToQueryTab();
-                    }
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment() {
-        let params = {
-            "isNew":                  false,
-            "businessUnit":           this.userData.businessUnit,
-            "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
-            "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
-            "status":                 "A"
-        };
-        this.deleteIndustrialSecurityClassification(params)
-            .then( data => {
-                $log.info('deleteIndustrialSecurityClassification: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIndustrialSecurityClassification').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                     if (this.domain.originalGridData.length == 0) {
@@ -261,7 +223,7 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reactivateSegment();
+                    this.deleteOrReactivateSegment('A');
                 }
             });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG DD417784AF4104C5E930A7723E10B0DB35A00F9D81DAA5CE5B3EE97A9C97DDF9
+// LINT_TAG 94E73665F1F1BF4761854E215C460101EC10C115C4E013743848A3C4F44AB496
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -127,18 +127,18 @@ class AssetStatusController extends CodeMaintenanceController {
         let self = this;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteSegment(self);
+                this.deleteOrReactivateSegment(self, 'I');
             }
         });
     }
 
-    deleteSegment(self) {
+    deleteOrReactivateSegment(self, status) {
         let params = {
             "isNew":                  false,
             "businessUnit":           self.userData.businessUnit,
             "gtStatusCode":           self.domain.currentSelectedRecord.gtStatusCode,
             "statusDesc":             self.domain.currentSelectedRecord.statusDesc,
-            "status":                 "I",
+            "status":                 status,
             "preventModUsage":        self.domain.currentSelectedRecord.preventModUsage,
             "preventTransChkOut":     self.domain.currentSelectedRecord.preventTransChkOut,
             "recalcCalDueChkOutEmp":  self.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
@@ -175,51 +175,6 @@ class AssetStatusController extends CodeMaintenanceController {
                     }
                 }
             } );
-    }
-
-    reactivateSegment() {
-        let params = {
-            "isNew":                  false,
-            "businessUnit":           this.userData.businessUnit,
-            "gtStatusCode":           this.domain.currentSelectedRecord.gtStatusCode,
-            "statusDesc":             this.domain.currentSelectedRecord.statusDesc,
-            "status":                 "A",
-            "preventModUsage":        this.domain.currentSelectedRecord.preventModUsage,
-            "preventTransChkOut":     this.domain.currentSelectedRecord.preventTransChkOut,
-            "recalcCalDueChkOutEmp":  this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
-            "recalcCalDueChkOutSup":  this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
-            "recalcCalDueTransOut":   this.domain.currentSelectedRecord.recalcCalDueTransOut,
-            "preventToolsFromReport": this.domain.currentSelectedRecord.preventToolsFromReport,
-            "preventCalib":           this.domain.currentSelectedRecord.preventCalib
-        };
-        let self = this;
-        this.deleteAssetStatusQueryScreen( params ).then( data => {
-            $log.info( 'deleteAssetStatusQueryScreen: ', data );
-            if ( data.message ) {
-                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.domain.originalGridData.splice(self.domain.currentRecordIndex, 1);
-                if (self.domain.originalGridData.length == 0) {
-                    this.domain.deleteOrReactivateDataFinished = true;
-                    this.navToQueryTab();
-                }
-                if (self.domain.originalGridData.length > 0) {
-                    if (self.domain.currentRecordIndex == 0) {
-                        self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
-                    } else {
-                        self.domain.currentRecordIndex--;
-                        self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
-                    }
-                    self.domain.saveCancel();
-                    self.segmentScope.$broadcast('DELETE_DATA');
-                } else {
-                    self.domain.currentSelectedRecord = null;
-                    self.domain.saveCancel();
-                    self.navToQueryTab();
-                }
-            }
-        } );
     }
 
     prevRecord() {
@@ -299,7 +254,7 @@ class AssetStatusController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reactivateSegment();
+                    this.deleteOrReactivateSegment(this, 'A');
                 }
             });
     }
