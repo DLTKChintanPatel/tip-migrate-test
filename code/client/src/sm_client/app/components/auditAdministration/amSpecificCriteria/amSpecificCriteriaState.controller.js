@@ -1,11 +1,11 @@
-// LINT_TAG F2CDF635BDAD8DA19087D10036CD23D576B7468394A2D2BAF71C32B279D787DF
+// LINT_TAG E0134AE7111B082BFC8ABE6D88FD048B36F59E380884CC331245981635CCF429
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from './amSpecificCriteria.controller';
 
 class AmSpecificCriteriaStateController extends AmSpecificCriteriaController {
-    constructor ( dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'amspecificcriteria', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'amspecificcriteria', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.activate();
     }
