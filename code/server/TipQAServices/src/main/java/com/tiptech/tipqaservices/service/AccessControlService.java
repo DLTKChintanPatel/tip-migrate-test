@@ -1,4 +1,4 @@
-// LINT_TAG C7F2A3AE69F62A808270FBEA4B12924A58D4F4621B3155CE309B83CACE9A4699
+// LINT_TAG 74189E522670AF612AECEB9814AFD3E07EA4D7F02036D4A003A83A9367665989
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
@@ -135,11 +136,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.inject.Singleton;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -224,6 +228,9 @@ public class AccessControlService {
 
     @Autowired
     private GtStockRoomDAO gtStockRoomDAO;
+
+    @Autowired
+    private UtilDAO utilDAO;
     
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -1272,6 +1279,32 @@ public class AccessControlService {
         }
         return response;
     }
+
+    public boolean hasExtensionTableOfPwadmin(Class pwadminClass,String extTableName) {
+        Field[] fields = pwadminClass.getDeclaredFields();
+        for (Field field : fields) {
+            if(extTableName.equals(field.getName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void processExtensionTableCopyForPwadmin(Class pwadminClass, Object sourcePwadmin, Object targetPwadmin,
+                                                        String extTableName,  String [] excludes) throws Exception {
+        if(isNull(sourcePwadmin) || isNull(targetPwadmin) || !hasExtensionTableOfPwadmin(pwadminClass, extTableName)) {
+            return;
+        }
+        Method sourceMethods[] = sourcePwadmin.getClass().getMethods();
+        List<String> sourceObjectProperties = new ArrayList<>();
+        sourceObjectProperties.add(extTableName);
+        Map<String, Method> mapSourcePropToGetterMethod = utilDAO.getPropToMethod(sourceObjectProperties, sourceMethods,
+                "get");
+
+        Object srcExt = mapSourcePropToGetterMethod.get(sourceObjectProperties.get(0)).invoke(sourcePwadmin);
+        Object tarExt = mapSourcePropToGetterMethod.get(sourceObjectProperties.get(0)).invoke(targetPwadmin);
+        PropertyHelper.copyProperties(srcExt, tarExt, excludes);
+    }
     
     @Transactional
     public SuccessDTO copyMenuItemAccess(CopyMenuItemAccessRequestDTO req) throws Exception {
@@ -1284,17 +1317,19 @@ public class AccessControlService {
             // copy pwadmin entries 
 //            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
             // removing ps_pwadmin - no domain item and no longer supported in web
-            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ","RSK" };
+            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ"};//,"RSK" };
 
-            String[] excludes = { "securityGroup", "businessUnit", "pkName" };
+            String[] excludes = { "securityGroup", "businessUnit", "pkName", "PwadminExt"};
             StringBuilder className = new StringBuilder(44);
             className.append("com.tiptech.tipqadatamodel.domain.");
                 
             for (int i = 0; i < modules.length ; i++) {
                 String module = modules[i];
                 String pkName = module.toLowerCase() + "PwadminPk";
+                String extTableName = module.toLowerCase() + "PwadminExt";
                 excludes[2] = pkName;
-                
+                excludes[3] = extTableName;
+
                 className.setLength(34);
                 className.append(module.substring(0, 1));
                 className.append(module.substring(1).toLowerCase());
@@ -1328,8 +1363,9 @@ public class AccessControlService {
                 } else {
                     tobj = tgt.get(0);
                 }
-                        
+
                 PropertyHelper.copyProperties(sobj, tobj, excludes);
+                processExtensionTableCopyForPwadmin(cls, sobj, tobj, extTableName, excludes);
                 if(isNew) {
                     session.save(tobj);
                 } else {

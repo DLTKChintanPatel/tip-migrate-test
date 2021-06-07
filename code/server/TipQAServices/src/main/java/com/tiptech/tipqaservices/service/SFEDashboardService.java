@@ -14,7 +14,7 @@ import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
 //import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardUnassignedOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorStatusDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
@@ -72,7 +72,7 @@ public class SFEDashboardService {
 
     public SFEDashboardOperatorResponseDTO getOperatorStatus(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardOperatorResponseDTO response = new SFEDashboardOperatorResponseDTO();
-        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit()));
+        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit(),request.getInterval()));
         return response;
     }
     public SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(SFEDashboardRecentActivityRequestDTO request) {
@@ -93,11 +93,11 @@ public class SFEDashboardService {
         return response;
     }
 
-//    public SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(SFEDashboardRecentActivityRequestDTO request) {
-//        SFEDashboardUnassignedOperationsResponseDTO response = new SFEDashboardUnassignedOperationsResponseDTO();
-//        response.setSfeUnassignedOperationsDataList(sfeDashboardDAO.getSFEDashboardUnAssignedList(request.getLoginid(),request.getBusinessUnit()));
-//        return response;
-//    }
+    public SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(SFEDashboardOperatorRequestDTO request) {
+        SFEDashboardWorkAssignmentsResponseDTO response = new SFEDashboardWorkAssignmentsResponseDTO();
+        response.setSfeWorkAssignmentsDataList(sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit(),request.getInterval()));
+        return response;
+    }
 
 //    public boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request, Session session) throws SQLException {
 //        boolean success = false;

@@ -1,20 +1,21 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-   mods by: Chintan
-   date: 05/26/2021
+   mods by: Enosis
+   date: 01/06/2021
    versions: 10.0.0.16
-   issue: TWJ-5314
-   desc:  Added new column FORCE_REAUTH_FOR_APPR to G_BUSINESS_UNIT to table 
+   issue: TWJ-1695
+   desc:  Create new table RI_PWADMIN_EXT
 */
+
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210526a';
+  filename := 'o210603a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -27,24 +28,30 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE G_BUSINESS_UNIT ADD FORCE_REAUTH_FOR_APPR VARCHAR2(1 CHAR) DEFAULT ''T''';  
-      EXCEPTION
-      WHEN column_exists THEN
-        NULL;
-      END;
-	  
+
+	BEGIN
+	  Execute Immediate
+		'CREATE TABLE RI_PWADMIN_EXT (
+			RI_PWADMIN_PK NUMBER(10,0) NOT NULL,
+			BUSINESS_UNIT VARCHAR2(3 CHAR) NOT NULL,
+			SECURITY_GROUP VARCHAR2(10 CHAR)  NOT NULL,
+			ALLOW_USER_TO_EDIT_SRC_INSP VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL,
+			CONSTRAINT RI_PWADMIN_EXT_PRIMARY PRIMARY KEY (RI_PWADMIN_PK)
+		)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
+	
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-	  commit;
-	  
+      commit;
+
     end;
-  End If;	 
+  End If;
 END;
 /
-
 Exit;

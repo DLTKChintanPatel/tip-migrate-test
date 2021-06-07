@@ -1,4 +1,4 @@
-// LINT_TAG D703079674AB5D3D18EF7103E9733FF64073979823C7D972E32DFF6E1DEB511
+// LINT_TAG C9368CD1E9A906AAF008F4F73F883799A80FF2615378F965386BE137B8ABDEB8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -56,6 +56,7 @@ public class AcIdsBumAudit extends DomainBase {
     private String dmViewerOnly;
     private String apqAccess;
     private String rskAccess;
+    private String fmeAccess;
 
     public AcIdsBumAudit() {
         super();
@@ -360,5 +361,13 @@ public class AcIdsBumAudit extends DomainBase {
 
     public void setRskAccess(String rskAccess) {
         this.rskAccess = rskAccess;
+    }
+
+    public String getFmeAccess() {
+        return fmeAccess;
+    }
+
+    public void setFmeAccess(String fmeAccess) {
+        this.fmeAccess = fmeAccess;
     }
 }
