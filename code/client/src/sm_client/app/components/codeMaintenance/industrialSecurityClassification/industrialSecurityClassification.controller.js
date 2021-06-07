@@ -1,4 +1,4 @@
-// LINT_TAG D4B70B4C739568A42F82DF98C87047CB030E0DB8CC1B43F749B85AE6F772B5D3
+// LINT_TAG F26E860D3C210DD2BEF7E04A0F1CC64ABA573EC28D1B68B4774102A21A0EABC1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -170,6 +170,7 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
+            this.domain.deleteOrReactivateDataFinished = true;
             this.navToQueryTab();
         }
     }
