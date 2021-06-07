@@ -1,4 +1,4 @@
-// LINT_TAG EAAA72DE90E49E3BE9F1F57DD6834C2BCFF50C22DB6BBD58A8A4A4366B57A0B1
+// LINT_TAG F49C309B04314D796B8F14C4EBC30405604626CA642439AEA4D0A043E30AB518
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,8 +131,7 @@ public class GVendorSitesDAO {
                 session.save(smRecord);
             }
             long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(session, smRecord.getVNumber(), smRecord.getBusinessUnit());
-            boolean isDelete = smRecord.getRStatus().equals("I");
-            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(smRecord, latestSupplierRevision, isDelete);
+            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(smRecord, latestSupplierRevision);
             session.save(hist);
             tx.commit();
             session.close(); 
@@ -173,8 +172,7 @@ public class GVendorSitesDAO {
             gVendorSites.setBypassFaiRepair("F");
             session.saveOrUpdate(gVendorSites);
             long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(session, gVendorSites.getVNumber(), gVendorSites.getBusinessUnit());
-            boolean isDelete = gVendorSites.getRStatus().equals("I");
-            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(gVendorSites, latestSupplierRevision, isDelete);
+            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(gVendorSites, latestSupplierRevision);
             session.save(hist);
             tx.commit();
             isSuccess = true;
@@ -190,14 +188,11 @@ public class GVendorSitesDAO {
         return isSuccess;
     }
 
-    private GVendorSitesHist makeHistoryObjectForGVendorSites(GVendorSites gVendorSites, long supplierRevision, boolean delete) {
+    private GVendorSitesHist makeHistoryObjectForGVendorSites(GVendorSites gVendorSites, long supplierRevision) {
         GVendorSitesHist hist = new GVendorSitesHist();
         BeanUtils.copyProperties(gVendorSites, hist);
         hist.setSupplierRevision(supplierRevision);
         hist.setGVendorSitesHistPk(0);
-        if(delete) {
-            hist.setRStatus("I");
-        }
         return hist;
     }
 }

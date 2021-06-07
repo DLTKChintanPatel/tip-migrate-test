@@ -1,4 +1,4 @@
-// LINT_TAG 74979BEC1A48358C7E54D57AD766B8C77B3DAEA7DF60FD43D5F5F2CF95B70EDD
+// LINT_TAG 3B6F2869D0318C292C6A156973A5AF882239E585548EBC412A66F55A084F769C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1329,7 +1329,7 @@ public class SupplierMasterService {
             // Insert/updateRelation record into G_VENDOR_REPORT_SETUP table.
             if ( canSave ) {
                 long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smRecord.getSupplier(), smRecord.getBusinessUnit());
-                isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup( smRecord, latestSupplierRevision, smRecord.getRStatus().equals("I") );
+                isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup( smRecord, latestSupplierRevision );
                 if ( isSuccess ) {
                     response.setSmRecord( smRecord );
                 }

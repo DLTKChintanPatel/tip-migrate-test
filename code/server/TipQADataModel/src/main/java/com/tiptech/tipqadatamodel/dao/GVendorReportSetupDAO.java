@@ -1,4 +1,4 @@
-// LINT_TAG 7159387708F0EF058E8C9D91450BE5AD02854A96027523F22683DC857034236D
+// LINT_TAG 5C676034C1ACCE3F21B2C72FCEC02519781A2CBE027588E792553B712CF9C018
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,7 +54,7 @@ public class GVendorReportSetupDAO extends BaseDAO {
        }*/
     }
 
-    public Boolean createOrUpdateVendorReportSetup(GVendorReportSetup gVendorReportSetup, long latestSupplierRevision, boolean delete) {
+    public Boolean createOrUpdateVendorReportSetup(GVendorReportSetup gVendorReportSetup, long latestSupplierRevision) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -62,7 +62,7 @@ public class GVendorReportSetupDAO extends BaseDAO {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(gVendorReportSetup);
-            GVendorReportSetupHist hist = makeHistoryObjectForGVendorReportSetup(gVendorReportSetup, latestSupplierRevision, delete);
+            GVendorReportSetupHist hist = makeHistoryObjectForGVendorReportSetup(gVendorReportSetup, latestSupplierRevision);
             session.save(hist);
             tx.commit(); 
             isSuccess = true;
@@ -101,7 +101,7 @@ public class GVendorReportSetupDAO extends BaseDAO {
                 BeanUtils.copyProperties(reportSetup, reportSetupNew); 
                 reportSetupNew.setSiteCode(siteCode);
                 session.save(reportSetupNew);
-                GVendorReportSetupHist hist = makeHistoryObjectForGVendorReportSetup(reportSetupNew, latestSupplierRevision, false);
+                GVendorReportSetupHist hist = makeHistoryObjectForGVendorReportSetup(reportSetupNew, latestSupplierRevision);
                 session.save(hist);
             }    
             response = true;
@@ -113,14 +113,11 @@ public class GVendorReportSetupDAO extends BaseDAO {
         return response;
     }
 
-    private GVendorReportSetupHist makeHistoryObjectForGVendorReportSetup(GVendorReportSetup gVendorReportSetup, long supplierRevision, boolean delete) {
+    private GVendorReportSetupHist makeHistoryObjectForGVendorReportSetup(GVendorReportSetup gVendorReportSetup, long supplierRevision) {
         GVendorReportSetupHist hist = new GVendorReportSetupHist();
         BeanUtils.copyProperties(gVendorReportSetup, hist);
         hist.setSupplierRevision(supplierRevision);
         hist.setGVendorReportSetupHistPk(0);
-        if(delete) {
-            hist.setRStatus("I");
-        }
         return hist;
     }
     

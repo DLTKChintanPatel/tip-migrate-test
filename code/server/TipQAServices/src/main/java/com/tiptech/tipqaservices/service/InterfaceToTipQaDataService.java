@@ -1,4 +1,4 @@
-// LINT_TAG D097A58DF3EB830C184C8CEFAF5A9C6ED9A2B64023B404CD9EF29CC1BD539860
+// LINT_TAG 50232355175CCDE98E6721E77EEDF0F25F190D1EFBCAD0142B25E7C51C632EC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -907,7 +907,7 @@ public class InterfaceToTipQaDataService {
             gVendorReportSetup.setUseAlertRating("F");
             gVendorReportSetup.setAlertUseRate("Q01");
             long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorReportSetup.getSupplier(), gVendorReportSetup.getBusinessUnit());
-            gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup, latestSupplierRevision, false);
+            gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup, latestSupplierRevision);
         }
 
         List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(srCategory, businessUnit, siteCode, vNumber);
