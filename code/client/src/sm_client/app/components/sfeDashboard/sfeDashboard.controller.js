@@ -583,7 +583,7 @@ class SfeDashboardController extends ComponentController {
         // };
 
         let request = {
-            "operatorPk" :        this.currentSelectedRecord.setWorkOrderOperationStepsPk,
+            "operatorPk" :        this.currentSelectedRecord.workOrderOperationStepsPk,
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "operator":           this.currentSelectedRecord.operator,
