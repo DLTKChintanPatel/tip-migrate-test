@@ -30,6 +30,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
         // this.tcIndenturedGridContainer = "tcIndenturedGridContainer";
         this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
+
+        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
+        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
+        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
+
         this.generateMap(this.tcIndenturedNodeList);
         this.treeListOptions = this.getTreeListGridConfig();
         this.nodeView = new NodeViewController();
@@ -264,7 +269,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.chartWidth = "col-md-4";
     }
 
-    printTraceableConfigReport() {
+    printTraceableConfigReport(optionSelected) {
+        if(!optionSelected) {
+            angular.element('#travelerReportOptionModal').modal('show');
+            return;
+        }
         if (this.disablePrintButton()) {
             return;
         }
@@ -278,7 +287,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "generateIP":                  this.printEvaluateFields.ip,
             "generateNC":                  this.printEvaluateFields.nc,
             "generateRI":                  this.printEvaluateFields.ri,
-            "businessUnit":                this.userData.businessUnit
+            "businessUnit":                this.userData.businessUnit,
+            "includeBatchData":            this.includeBatchData,
+            "includeInstructions":         this.includeInstructions,
+            "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false
         };
         this.dataService.traceableConfigurationPrintFunction(params)
             .then(result => {
@@ -305,6 +317,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
         //     dllink.click();
         //     document.body.removeChild(dllink);
         // });
+    }
+
+    updateLocalStorage() {
+        window.localStorage.setItem('includeBatchData', this.includeBatchData);
+        window.localStorage.setItem('includeInstructions', this.includeInstructions);
+        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges);
     }
 
     disablePrintButton() {
