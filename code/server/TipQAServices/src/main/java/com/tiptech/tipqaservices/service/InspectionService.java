@@ -978,7 +978,7 @@ public class InspectionService {
             //Need to open existing IP if there is one already
             if(req.getSerialList() != null && !req.getSerialList().isEmpty()) {
                 List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
-                if (ipRecordList != null) {
+                if (!ipRecordList.isEmpty()) {
                     Map<Long, IpRecord> ipByIpsn = new HashMap<>();
                     List<Long> ipRecordsSn = new ArrayList<>();
                     for (IpRecord ip : ipRecordList) {
