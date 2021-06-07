@@ -1,4 +1,4 @@
-// LINT_TAG E3473B3B83BA3624F2DC2E4F490AE632A565096AD74A9E36EE6EE61A8FC8FD20
+// LINT_TAG 84ED42F7A13E2115C00C343DD3B98E3FAD1BA6A97EE4EF982B69E5AA137E0120
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -66,6 +66,17 @@ class IntervalTypeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push(data);
+                        this.domain.originalGridDataResults.push(data);
+                        this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+                    } else {
+                        let index = this.domain.originalGridData.findIndex(row => row.intervalType == this.domain.currentSelectedRecord.intervalType && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                        if (index != -1) {
+                            this.domain.originalGridData[index] = data;
+                        }
+                        this.domain.originalGridDataResults[this.domain.currentRecordIndex] = data;
+                    }
                     this.domain.currentSelectedRecord = {};
                     this.domain.currentSelectedRecord.intervalType = data.intervalType;
                     this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
@@ -74,13 +85,8 @@ class IntervalTypeController extends CodeMaintenanceController {
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
                     this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? "T" : "F";
                     this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? "T" : "F";
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push(this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex]   = this.domain.currentSelectedRecord;
-                    }
                     this.domain.saveCancel();
+                    this.domain.createMapSource();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
@@ -112,13 +118,13 @@ class IntervalTypeController extends CodeMaintenanceController {
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteOrReactivateSegment(status) {
+    deleteSegment() {
         let params = {
             "isNew":                    false,
             "businessUnit":             this.userData.businessUnit,
             "intervalType":             this.domain.currentSelectedRecord.intervalType,
             "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
-            "status":                   status,
+            "status":                   "I",
             "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
             "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         };
@@ -130,54 +136,81 @@ class IntervalTypeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length == 0) {
-                        this.domain.deleteOrReactivateDataFinished = true;
-                        this.navToQueryTab();
-                    }
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
     }
 
+    reactivateSegment() {
+        let params = {
+            "isNew":                    false,
+            "businessUnit":             this.userData.businessUnit,
+            "intervalType":             this.domain.currentSelectedRecord.intervalType,
+            "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
+            "status":                   "A",
+            "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
+        };
+        this.deleteIntervalType(params)
+            .then( data => {
+                $log.info('deleteIntervalType: ', data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessIntervalType').modal('show');
+                } else {
+                    this.removeRecordFromGridList();
+                }
+            } );
+    }
+
+    removeRecordFromGridList() {
+        let index = this.domain.originalGridData.findIndex(row => row.intervalType == this.domain.currentSelectedRecord.intervalType && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.originalGridDataResults.length > 0) {
+            this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex == 0) {
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            } else {
+                this.domain.currentRecordIndex--;
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            }
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
+    }
+
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -187,11 +220,11 @@ class IntervalTypeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridDataResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {
@@ -230,7 +263,7 @@ class IntervalTypeController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSegment('A');
+                    this.reactivateSegment();
                 }
             });
     }

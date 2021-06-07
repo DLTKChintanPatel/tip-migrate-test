@@ -4,6 +4,8 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var skillParams = {};
+var skillInit;
 var moduleType = "";
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 var multipleSelect = false;
@@ -16,7 +18,7 @@ class SkillPersonnelFindFormController {
         this.skillPersonnelListGridContainer = 'skillPersonnelListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        skillInit = this;
     }
 
     initialize() {
@@ -31,7 +33,7 @@ class SkillPersonnelFindFormController {
         this.skillPersonnelListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-        //this.findSkillPersonnel();
+        this.findSkillPersonnel();
     }
 
     isNullOrEmpty(field) {
@@ -65,34 +67,6 @@ class SkillPersonnelFindFormController {
             });
         }
     }
-
-    // findSkillPersonnel(rowIndex, skillsRequired) {
-    //     var self = this;
-    //     //angular.element('#skillPersonnelListTab').trigger('click');
-    //     // let datagrid = getGridInstance(this.sfeDashboardGridContainer);
-    //     // let key = datagrid.getKeyByRowIndex(rowIndex);
-    //      this.skillPersonnelListGridData = [];
-    //      this.skillsRequired = skillsRequired;
-
-    //     // if (key) {
-    //     //     datagrid.byKey(key).then(data => {
-    //     //         setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
-    //                 let params = {
-    //                     "skillLevel": this.skillsRequired,
-    //                     "businessUnit": this.userData.businessUnit
-    //                 };
-    //                 this.dataService.findSkillPersonnelList(params).then(data =>{
-    //                     if (data.data.message) {
-    //                         this.warningMessage = data.data.message;
-    //                         angular.element('#warningMess').modal('show');
-    //                     } else {
-    //                         this.skillPersonnelListGridData = data.data.skillPersonnelList;
-    //                     }
-    //                 });
-    //     //         }, 0);
-    //     //     });
-    //     // }
-    // }
 
     getSkillPersonnelListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -198,43 +172,32 @@ class SkillPersonnelFindFormController {
         this.findForm.routingReleased = true;
         this.skillPersonnelRowData = {};
     }
-}
-
- export function findSkillPersonnel(pageScope) {
-    //  this.skillPersonnelListGridData = [{id:1}, {id:2}];
-    pageScope.skillPersonnelListGridData = [];
-     this.skillsRequired = pageScope.skillsRequired;
-     this.businessUnit = pageScope.businessUnit;
-
-                let params = {
-                    "skillLevel": this.skillsRequired,
-                    "businessUnit": this.businessUnit
-                };
-                pageScope.dataService.findSkillPersonnelList(params).then(data =>{
-                    if (data.data.message) {
-                        pageScope.warningMessage = data.data.message;
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        pageScope.skillPersonnelListGridData = data.data.skillPersonnelList;                    }
-                });
-}
-
-export function openSkillPersonnelFindForm(pageScope, type, selectionModeMultiple) {
-    self = this;
-    angular.element('#skillPersonnelQueryTab').trigger('click');
-    parentScope = pageScope;
-    this.rowIndex = type;
-    this.skillsRequired = selectionModeMultiple;
-    moduleType = type;
-    if ( selectionModeMultiple ) {
-        if ( selectionModeMultiple == true ) {
-            multipleSelect = true;
-        } else {
-            multipleSelect = false;
-        }
-    } else {
-        multipleSelect = false;
+    findSkillPersonnel() {
+        this.skillPersonnelListGridData = [];
+        let params = {
+            "skillLevel": skillParams.skillLevel,
+            "businessUnit": skillParams.businessUnit
+        };
+            this.dataService.findSkillPersonnelList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                        this.skillPersonnelListGridData = data.data.skillPersonnelList;
+                        angular.element('#skillPersonnelQuery').modal('show');
+                }
+            });
     }
+}
+
+export function openSkillPersonnelFindForm(pageScope, skillsRequired, businessUnit) {
+    self = this;
+    parentScope = pageScope;
+    skillParams = {
+        "skillLevel": skillsRequired,
+        "businessUnit": businessUnit
+    }
+    skillInit.initialize();
 }
 
 export default SkillPersonnelFindFormController;

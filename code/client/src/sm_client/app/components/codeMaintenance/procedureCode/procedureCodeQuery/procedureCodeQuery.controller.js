@@ -1,4 +1,4 @@
-// LINT_TAG BF048947763FBB0E4EE79F1D35CD69BC45B830CB20D04861262B1821FB20D5CE
+// LINT_TAG 5F83E2A059683E0D5112717981303B38D1C207610664A78C64FECE633D211817
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
@@ -42,7 +42,8 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
                     angular.element('#warningMesslistProcedureCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtCommCodeList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.gridSettings = {};
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }

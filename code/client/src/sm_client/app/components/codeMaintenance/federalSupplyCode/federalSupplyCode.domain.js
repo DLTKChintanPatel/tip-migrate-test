@@ -1,10 +1,14 @@
-// LINT_TAG BC1CA296DBBFA9B86A4EC5B7140ACE0A79FFB20CFD4AD0940E77CDAE54165960
+// LINT_TAG 93F7CDC665FC96376344CE0F7A1327A595E29147B98B9EF0D72D3E4E70EE9EF5
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class FederalSupplyCodeDomain {
     constructor () {
+        this.clear();
+    }
+
+    clear () {
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
@@ -13,6 +17,8 @@ class FederalSupplyCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.originalGridDataResults = [];
+        this.gridSettings = {};
         this.deleteOrReactivateDataFinished = false;
     }
 
@@ -22,7 +28,7 @@ class FederalSupplyCodeDomain {
         this.saveDataDisable = false;
     }
 
-    recordIsEdited() {
+    recordIsEdited(){
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
@@ -31,10 +37,6 @@ class FederalSupplyCodeDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-    }
-
-    clear () {
-        AP.set( this, {} );
     }
 
     dumpToLog () {

@@ -1,4 +1,4 @@
-// LINT_TAG 746009A9586B33620AE1057CE02322A4443024C1A405B134AB45AA7E15E8E4E0
+// LINT_TAG D4B70B4C739568A42F82DF98C87047CB030E0DB8CC1B43F749B85AE6F772B5D3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -66,16 +66,19 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     if ( this.domain.newRecord == true ) {
                         //this.domain.originalGridData.push(data.assetRecord);
                         this.domain.originalGridData.push(data);
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.originalGridDataResults.push(data);
+                        this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClass   = data.industrialSecClass;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClassDesc   = data.industrialSecClassDesc;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
+                        let index = this.domain.originalGridData.findIndex(row => row.industrialSecClass == this.domain.currentSelectedRecord.industrialSecClass && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                        if (index != -1) {
+                            this.domain.originalGridData[index] = data;
+                        }
+                        this.domain.originalGridDataResults[this.domain.currentRecordIndex] = data;
                     }
-                    this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                    this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
+                    this.domain.createMapSource();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
@@ -107,13 +110,13 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteOrReactivateSegment(status) {
+    deleteSegment() {
         let params = {
             "isNew":                  false,
             "businessUnit":           this.userData.businessUnit,
             "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
             "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
-            "status":                 status
+            "status":                 "I"
         };
 
         this.deleteIndustrialSecurityClassification(params)
@@ -123,54 +126,79 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length == 0) {
-                        this.domain.deleteOrReactivateDataFinished = true;
-                        this.navToQueryTab();
-                    }
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
     }
 
+    reactivateSegment() {
+        let params = {
+            "isNew":                  false,
+            "businessUnit":           this.userData.businessUnit,
+            "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
+            "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
+            "status":                 "A"
+        };
+        this.deleteIndustrialSecurityClassification(params)
+            .then( data => {
+                $log.info('deleteIndustrialSecurityClassification: ', data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessIndustrialSecurityClassification').modal('show');
+                } else {
+                    this.removeRecordFromGridList();
+                }
+            } );
+    }
+
+    removeRecordFromGridList() {
+        let index = this.domain.originalGridData.findIndex(row => row.industrialSecClass == this.domain.currentSelectedRecord.industrialSecClass && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.originalGridDataResults.length > 0) {
+            this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex == 0) {
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            } else {
+                this.domain.currentRecordIndex--;
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            }
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
+    }
+
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -180,11 +208,11 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridDataResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {
@@ -223,7 +251,7 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSegment('A');
+                    this.reactivateSegment();
                 }
             });
     }

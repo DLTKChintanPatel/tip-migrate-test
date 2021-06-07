@@ -1,4 +1,4 @@
-// LINT_TAG A00A00E0CA32A27216C4588136C625DA483218CF98341B1AEC32A6C13FD59A84
+// LINT_TAG BE555EB2E55EB486330137D6BBC80AB20AE8405CF1CB1F14361C09C675316DAA
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -32,6 +32,7 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -53,6 +54,8 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
                     this.domain.originalGridData = data.gtIndustrialSecClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             } );

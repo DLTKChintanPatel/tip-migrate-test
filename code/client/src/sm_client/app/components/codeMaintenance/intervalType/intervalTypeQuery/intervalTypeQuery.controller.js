@@ -1,4 +1,4 @@
-// LINT_TAG 2EEF950A413A613EDBC859D8745522DBB5337C7ACFE4A9E5B2497C8D36CA6607
+// LINT_TAG 399F76636B96724DC4C3D5E1D0609AC01721FE0E56703BA890DB7ACC1F27FD6D
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -32,6 +32,7 @@ class IntervalTypeQueryController extends IntervalTypeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -54,6 +55,8 @@ class IntervalTypeQueryController extends IntervalTypeController {
                     this.domain.originalGridData = data.gtIntervalList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             } );
