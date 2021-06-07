@@ -1,4 +1,4 @@
-// LINT_TAG D3308D70C172860DFD3F9A61B6D3A6AF4E66437F996503A179C48B73EB3FF223
+// LINT_TAG 837CBEA6CAA25F5D309B1193AF58CBB05EC15083640A91CD9A806BDD3C6DF748
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -42,8 +42,9 @@ class PartGroupQueryController extends PartGroupController {
                     angular.element('#warningMessPartGroupQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.partGroupList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

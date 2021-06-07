@@ -1,4 +1,4 @@
-// LINT_TAG ACCA4D500F9DD7606BE6953588A0182EDFA336C50679B46A24D145D2CCF8BB52
+// LINT_TAG 4E8682C8FCE821F8460B4AD5F14A186CEAC037AC21BD7759E81B0871D66EDBEF
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller';
@@ -43,8 +43,9 @@ class DesignAuthorityQueryController extends DesignAuthorityController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.designAuthorityList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

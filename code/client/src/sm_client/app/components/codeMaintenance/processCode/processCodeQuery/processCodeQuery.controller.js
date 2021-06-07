@@ -1,4 +1,4 @@
-// LINT_TAG AE7C8CD9806BCE0CA0149A0257D2124A05877932F44B3409D763CBD938370176
+// LINT_TAG A24DDB1ECF66EEB2FB6B35C1192BABF16B12561F82335F6882EC09AAE64C763
 'use strict';
 import $log from 'hlog';
 import ProcessCodeController from '../processCode.controller';
@@ -54,8 +54,9 @@ class ProcessCodeQueryController extends ProcessCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.processCodeList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

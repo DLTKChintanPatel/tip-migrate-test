@@ -1,4 +1,4 @@
-// LINT_TAG B15BC9B40D03DB767B6ECAB7E1E8ED0334C7DB41C19F9E72547414F3713BBB
+// LINT_TAG BF9082BA03D58C2B534DC12E8D35161EA476018DBF6FD9D5AC09DC3F26B82DC4
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -62,8 +62,9 @@ class CauseCodeQueryController extends CauseCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.causeRecordList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

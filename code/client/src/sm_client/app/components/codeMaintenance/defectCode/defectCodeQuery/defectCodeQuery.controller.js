@@ -1,4 +1,4 @@
-// LINT_TAG 470959F7993F901EB3DCC570F23EDB3110141080EC3CFF20FB6CF43E2192A2D
+// LINT_TAG C87888714EC65E2D447B302C2C8CACDCC3CAC859DF52BB492367B23DD0E571C4
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -58,8 +58,9 @@ class DefectCodeQueryController extends DefectCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.gDefectCodes;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

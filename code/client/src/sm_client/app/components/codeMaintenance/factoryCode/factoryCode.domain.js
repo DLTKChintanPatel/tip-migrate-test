@@ -1,4 +1,4 @@
-// LINT_TAG CFA9AD87CBCEA2B93935CDD1D7A32FD7DEEDFA357E1BC2E7CE23B2C3C9982204
+// LINT_TAG 37A5FAAC5DF06D795CB2766A3FD1809466B890A6029964FFB636B161B8DD6F02
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class FactoryCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

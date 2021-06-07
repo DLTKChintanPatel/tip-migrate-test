@@ -1,4 +1,4 @@
-// LINT_TAG FE99D8DF880C1707EDD3948D23297254534BF9A7CBF659305EFDFC2F381E490D
+// LINT_TAG 488A54335FC4E94E2F65F4E6284ADAC928BE6FE6419CF8B1EF0B69A66EFE4282
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -48,8 +48,9 @@ class CorrectiveActionCodeQueryController extends CorrectiveActionCodeController
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.correctiveRecordList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

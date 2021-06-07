@@ -1,4 +1,4 @@
-// LINT_TAG FDB4994AFF2A6A06F5D70CABDD4992606E45067A0DA45CDFC62D088B5558A51F
+// LINT_TAG 5C8EF52308FFA5334ACBE368965AA08BFCD46CF7789EF42C125A7DF8914BA79A
 'use strict';
 
 class Enums {
@@ -1599,6 +1599,54 @@ class Enums {
         // Generic Approvals
         this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
         this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
+
+        // MD Cause Code
+        this.MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer";
+        this.MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName";
+
+        // MD Complaint Code
+        this.MD_COMPLAINT_CODE_LIST_GRID_CONTAINER = "mdComplaintCodeGridContainer";
+        this.MD_COMPLAINT_CODE_LIST_GENERIC_NAME = "mdComplaintCodeGridGenericName";
+
+        // MD Corrective Action
+        this.MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER = "mdCorrectiveActionGridContainer";
+        this.MD_CORRECTIVE_ACTION_LIST_GENERIC_NAME = "mdCorrectiveActionGridGenericName";
+
+        // MD Defect Code
+        this.MD_DEFECT_CODE_LIST_GRID_CONTAINER = "mdDefectCodeGridContainer";
+        this.MD_DEFECT_CODE_LIST_GENERIC_NAME = "mdDefectCodeGridGenericName";
+
+        // MD Design Authority
+        this.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER = "mdDesignAuthorityGridContainer";
+        this.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME = "mdDesignAuthorityGridGenericName";
+
+        // MD Defect Location
+        this.MD_DEFECT_LOCATION_LIST_GRID_CONTAINER = "mdDefectLocationGridContainer";
+        this.MD_DEFECT_LOCATION_LIST_GENERIC_NAME = "mdDefectLocationGridGenericName";
+
+        // MD Fracas
+        this.MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer";
+        this.MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName";
+
+        // MD Location Code
+        this.MD_LOCATION_CODE_GRID_CONTAINER = "mdLocationCodeGridContainer";
+        this.MD_LOCATION_CODE_GENERIC_NAME = "mdLocationCodeGridGenericName";
+
+        // MD Process Code
+        this.MD_PROCESS_CODE_GRID_CONTAINER = "mdProcessCodeGridContainer";
+        this.MD_PROCESS_CODE_GENERIC_NAME = "mdProcessCodeGridGenericName";
+
+        // MD Product Group
+        this.MD_PRODUCT_GROUP_GRID_CONTAINER = "mdProductGroupGridContainer";
+        this.MD_PRODUCT_GROUP_GENERIC_NAME = "mdProductGroupGridGenericName";
+
+        // MD Product Subgroup
+        this.MD_PRODUCT_SUBGROUP_GRID_CONTAINER = "mdProductSubgroupGridContainer";
+        this.MD_PRODUCT_SUBGROUP_GENERIC_NAME = "mdProductSubgroupGridGenericName";
+
+        // MD Program Code
+        this.MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer";
+        this.MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7636504EFBEE3EF77E7AF2FEA2DCC89BF8DEF689D41D451BBA76BC2DC663A07B
+// LINT_TAG 2E2D6B7E2E0134A65C68D9E4D0CAAF485055DE24C355DFB0AA80833A3B850FC4
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class DefectLocationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +42,7 @@ class DefectLocationDomain {
 
     dumpToLog () {
         $log.info( 'DefectLocationDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new DefectLocationDomain();

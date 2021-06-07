@@ -1,4 +1,4 @@
-// LINT_TAG EE9D045D79093EF1990C9B2C440112581A4C872BA756D45C57A5A19431D9B0E1
+// LINT_TAG 26E2371E0136FF11DD881B809B38976422F75D57ABE29BF7DED9E6400FB5B597
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class CorrectiveActionCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +42,7 @@ class CorrectiveActionCodeDomain {
 
     dumpToLog () {
         $log.info( 'CorrectiveActionCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CorrectiveActionCodeDomain();

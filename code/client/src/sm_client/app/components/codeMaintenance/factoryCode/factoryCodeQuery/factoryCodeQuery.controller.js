@@ -1,4 +1,4 @@
-// LINT_TAG F3FC51D709F1F89D11B47096DD54AF16D7D3F69856CE13EC5519CFB9754C2D09
+// LINT_TAG 6B3B4EEDE5EE1325055B290D77438BECAE03C54AA3F3F08A3D0EBC97D6247CC7
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller';
@@ -45,8 +45,9 @@ class FactoryCodeQueryController extends FactoryCodeController {
                     angular.element('#warningMessFactoryCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gFactoryCodesList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             });

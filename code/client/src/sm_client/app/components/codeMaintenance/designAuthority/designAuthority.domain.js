@@ -1,4 +1,4 @@
-// LINT_TAG 6E77247E1BA96D8DC14145E1A135AFBA51242B4360F92145421EFA3F357F86A8
+// LINT_TAG 3D4446A8D8EA89FC22BD2BAB08834C6289A25AB92753B6347814A5A0DCE7FE99
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class DesignAuthorityDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +42,7 @@ class DesignAuthorityDomain {
 
     dumpToLog () {
         $log.info( 'DesignAuthorityDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new DesignAuthorityDomain();
