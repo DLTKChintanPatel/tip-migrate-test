@@ -1,4 +1,4 @@
-// LINT_TAG EBE985E4FF69C7C2B0D06C2853AABC6EC62B68A545B9D32286F3E78EF756FDAE
+// LINT_TAG ADF877E2ED1FE16DAF83CA1A82D8168217B8DFCAC3A4D47B8BFABEAB198F35CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10148,6 +10148,10 @@ class DataService {
 
     getSupplierReportSetupBySupplierRevision(params) {
         return this.doPut('sm/supplierReportSetup/history', params);
+    }
+
+    getSupplierStatusHistBySupplierRevision(params) {
+        return this.doPut('sm/supplierStatus/history', params);
     }
 
     static factory($q, $http, restService) {

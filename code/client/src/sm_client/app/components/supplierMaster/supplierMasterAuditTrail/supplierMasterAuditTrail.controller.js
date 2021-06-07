@@ -1,4 +1,4 @@
-// LINT_TAG F4456905781ADF62B2663C12A9A3256665C0BC0D6083616436045F2EF1FFBFFE
+// LINT_TAG 7D0E5455399D7B7C8DDAFEDD812C27AF19084738653B1546310B93CA0EC7C393
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -293,6 +293,9 @@ class SupplierMasterAuditTrailController {
                 break;
             case TAB_NAME.REPORT_SETUP:
                 dataPromise = this.dataService.getSupplierReportSetupBySupplierRevision(basicParams).then(result => result.data);
+                break;
+            case TAB_NAME.STATUS_UPDATE:
+                dataPromise = this.dataService.getSupplierStatusHistBySupplierRevision(basicParams).then(result => result.data);
                 break;
             default:
                 break;
@@ -1274,7 +1277,7 @@ class SupplierMasterAuditTrailController {
         },
         {
             "alignment": 'center',
-            "dataField": 'statusDescription',
+            "dataField": 'statusDesc',
             "caption":   lang.MRP_DESCRIPTION
         },
         {
@@ -1295,7 +1298,8 @@ class SupplierMasterAuditTrailController {
         },
         {
             "alignment": 'center',
-            "dataField": 'CDatetime',
+            "dataField": 'cdatetime',
+            "dataType":  'datetime',
             "caption":   lang.DATE_REVISED
         },
         {
