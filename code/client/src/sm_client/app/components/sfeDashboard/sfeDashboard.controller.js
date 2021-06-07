@@ -127,12 +127,12 @@ class SfeDashboardController extends ComponentController {
         this.operatorData = this.domain.operatorData;
     }
 
-    onWorkOrderClick(data) {
-        // if(this.mdSetup.alwEditWorkOrder == 'T'){
-        // pwadmin param is not needed, screen should decide if needed based on access params
-        this.$state.go('app.workinstruction.workinstructionquery', { "data": data } );
-        // }
-    }
+    // onWorkOrderClick(data) {
+    //     // if(this.mdSetup.alwEditWorkOrder == 'T'){
+    //     // pwadmin param is not needed, screen should decide if needed based on access params
+    //     this.$state.go('app.workinstruction.workinstructionquery', { "data": data } );
+    //     // }
+    // }
 
     getOperatorStatusGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -160,10 +160,10 @@ class SfeDashboardController extends ComponentController {
 
         gridConfig.onCellClick = (e) => {
             if ((e.data && e.data.operator != null)) {
-                self.disableDeleteButton = true;
+               // self.disableDeleteButton = true;
                 e.component.columnOption("operator", "allowEditing", true);
             } else {
-                self.disableDeleteButton = false;
+                //self.disableDeleteButton = false;
                 e.component.columnOption("operator", "allowEditing", false);
             }
            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
@@ -279,10 +279,10 @@ class SfeDashboardController extends ComponentController {
         };
         gridConfig.onCellClick = (e) => {
             if ((e.data && e.data.operator != null)) {
-                self.disableDeleteButton = true;
+                //self.disableDeleteButton = true;
                 e.component.columnOption("operator", "allowEditing", true);
             } else {
-                self.disableDeleteButton = false;
+                //self.disableDeleteButton = false;
                 e.component.columnOption("operator", "allowEditing", false);
             }
            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
@@ -400,7 +400,7 @@ class SfeDashboardController extends ComponentController {
     }
     loadWorkAssignments() {
         var self = this;
-        this.scope.IsVisible = true;
+        this.isGridDataModified = false;
         let params = {
             "loginid":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
@@ -411,6 +411,7 @@ class SfeDashboardController extends ComponentController {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeWorkAssignmentsDataList) {
+                this.isGridDataModified = false;
               //  this.operatorData.operatorPk = data.sfeWorkAssignmentsDataList.setWorkOrderOperationStepsPk;
                 self.workAssignmentsGridData = data.sfeWorkAssignmentsDataList;
             }
@@ -428,53 +429,25 @@ class SfeDashboardController extends ComponentController {
                 this.dataChanged();
             }
         }
+        if (this.workAssignmentsGridData.length) {
+            this.currentSelectedRecord = this.workAssignmentsGridData[this.rowIndex];
+            this.changeSelectedRow();
+        }
+        datagrid = getGridInstance
 
-        // if (selectedRowData && selectedRowData.loginId) {
-        //         this.gridDataKey.loginId = selectedRowData.loginId;
-        //         this.gridDataKey.skillsRequired = selectedRowData.skillsLevel;
-        //         this.gridDataKey.businessUnit = selectedRowData.businessUnit;
-        //         this.dataChanged();
-        //     } else {
-        //         this.warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
-        //         this.warningMessage = this.warningMessage.replace("%1%", selectedRowData.operator);
-        //         angular.element("#tmSkillRelationWarningModal").modal("show");
-        //     }
     }
 
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.workAssignmentsGridContainer);
+        dataGrid.selectRows(this.currentSelectedRecord, false);
+    }
 
     dataChanged () {
-
         this.isGridDataModified = true;
-
-    }
-
-    saveDataToDb() {
-        if (this.validateSavingData()) {
-            getGridInstance(this.workAssignmentsGridContainer).saveEditData().then(data => {
-                let params = {
-                    "personnelToSkillRelList": this.tmSkillRelationListGridData,
-                    "businessUnit":            this.userData.businessUnit,
-                    "pisn":                    this.domain.selectedListRow.pisn
-                };
-                this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).then(data =>{
-                    if (data.message) {
-                        if (data.message.includes("Skill Level:")) {
-                            this.warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
-                            this.warningMessage = this.warningMessage + "\n" + data.message;
-                        } else {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        }
-                        angular.element("#tmSkillRelationWarningModal").modal("show");
-                    } else {
-                        this.loadListData(this.selectedRelationIndex, this.newRecIndex);
-                    }
-                });
-            });
-        }
     }
 
     cancelChange() {
-        this.loadListData();
+        this.loadWorkAssignments();
     }
 
     loadOperatorGrid(rowIndex,operator) {
@@ -589,36 +562,51 @@ class SfeDashboardController extends ComponentController {
     navBackToSfeDashboard() {
         this.$state.go('app.sfedashboard');
     }
-    saveSfeOperator(selectedRow) {
+
+    saveSfeOperator() {
+        this.saveSfeOperatorData();
+    }
+
+    saveSfeOperatorData() {
         let deferred = this.$q.defer();
         let errorMsg = "";
         let failedRowData = null;
         let self = this;
-        let operatorRecord = {
-            "operator":        selectedRow.operator,
-            "operatorCode":    selectedRow.operatorCode,
-            "workOrder":       selectedRow.workOrder,
-            "partNumber":      selectedRow.partNumber,
-            "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
-            "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
-            "businessUnit":    this.userData.businessUnit,
-            "whoModifiedStep": this.userData.loginId
-        };
+        // let operatorRecord = {
+        //     "operator":        selectedRow.operator,
+        //     "operatorCode":    selectedRow.operationCode,
+        //     "workOrder":       selectedRow.workOrder,
+        //     "partNumber":      selectedRow.partNumber,
+        //     "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
+        //     "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
+        //     "businessUnit":    this.userData.businessUnit,
+        //     "whoModifiedStep": this.userData.loginId
+        // };
 
         let request = {
-            "operatorPk" :       this.workAssignmentsGridData.setWorkOrderOperationStepsPk,
+            "workOrderOperationStepsPk" :  this.currentSelectedRecord.workOrderOperationStepsPk,
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "operatorData":  this.workAssignmentsGridData
+            "operator":           this.currentSelectedRecord.operator,
+            "operationCode":       this.currentSelectedRecord.operationCode,
+            "workOrder":          this.currentSelectedRecord.workOrder,
+            "skillLevel" :        this.currentSelectedRecord.skillsRequired,
+            "partNumber":         this.currentSelectedRecord.partNumber,
+            "stepOrder":          this.currentSelectedRecord.stepOrder ? this.currentSelectedRecord.stepOrder : 0,
+            "stepOrderSub":       this.currentSelectedRecord.stepOrderSub ? this.currentSelectedRecord.stepOrderSub : 0,
+            "whoModifiedStep":    this.userData.loginId
+            // "operatorData":  this.selectedRow
             };
-        this.sfedashboardService.saveSfeOperator(operatorRecord).then(data => {
+        this.sfedashboardService.saveSfeOperator(request).then(data => {
         if (data.message) {
             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.resolve(false);
         } else {
-            this.isModified = false;
-            this.workAssignmentsGridData = data.sfeOperatorList ? data.sfeOperatorList : [];
-            deferred.resolve(true);        }
+            this.loadWorkAssignments();
+            // this.isModified = false;
+            // this.workAssignmentsGridData = data.sfeOperatorList ? data.sfeOperatorList : [];
+            // deferred.resolve(true);
+        }
         });
         return deferred.promise;
     }
