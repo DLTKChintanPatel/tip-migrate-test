@@ -1,4 +1,4 @@
-// LINT_TAG 4EE4F0A784465842219F9583F71E6CFA5316121FCFD326ABADCFD1F1111F70CE
+// LINT_TAG 17E3B07BFC0C2B69E0D1FA4248BD0154FEB380E4E84310602EC225B6CD4A2D23
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
@@ -6,15 +6,13 @@ import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
-import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
+import com.tiptech.tipqadatamodel.dto.SmSupplierStatusHistory;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -483,6 +481,73 @@ public class SupplierMasterHistDAO extends BaseDAO {
             response.add(pnCertHist);
         }
 
+        return response;
+    }
+
+    public void getSelectPortionForSupplierStatusHistory(StringBuilder sql) {
+        sql.append("SELECT ");
+        sql.append(" SR_STAT_CHANGE_HIST.SR_STAT_CHANGE_HIST_PK, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.SUPPLIER_REVISION, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.SR_STAT_CHANGE_PK, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.V_NUMBER, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.C_DATETIME, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.LOGINID, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.NEW_STATUS, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.C_REASON, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.BUSINESS_UNIT, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.SUPPLIER_STATUS, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.SITE_CODE, \n");
+        sql.append(" SR_STAT_CHANGE_HIST.R_STATUS, \n");
+        sql.append(" VS.STATUS_DESC \n");
+    }
+
+    public List<SmSupplierStatusHistory> getSupplierStatusBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        getSelectPortionForSupplierStatusHistory(sql);
+        sql.append("FROM SR_STAT_CHANGE_HIST \n");
+        sql.append("LEFT JOIN SR_VALID_STATUS VS \n");
+        sql.append("   ON SR_STAT_CHANGE_HIST.SUPPLIER_STATUS = VS.SUPPLIER_STATUS \n");
+        sql.append("   AND VS.BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append("WHERE SR_STAT_CHANGE_HIST.R_STATUS = 'A' \n");
+        sql.append("AND SR_STAT_CHANGE_HIST.SR_STAT_CHANGE_HIST_PK IN ")
+                .append(getHistPkConditionForSupplierChild("SR_STAT_CHANGE_HIST",
+                        new Pair<>("V_NUMBER", ":SUPPLIER"),
+                        new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                        new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                        new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                        "SR_STAT_CHANGE_PK",
+                        "SR_STAT_CHANGE_HIST_PK"
+                ));
+        sql.append("ORDER BY SR_STAT_CHANGE_HIST.SR_STAT_CHANGE_PK DESC");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> resultList = query.list();
+        List<SmSupplierStatusHistory> response = new ArrayList<>();
+        for (Object[] item : resultList) {
+            SmSupplierStatusHistory statusHistory = new SmSupplierStatusHistory();
+            int i = 0;
+            statusHistory.setSrStatChangeHistPk(((BigDecimal) item[i++]).longValueExact());
+            statusHistory.setSupplierRevision(((BigDecimal) item[i++]).longValueExact());
+            statusHistory.setSrStatChangePk(((BigDecimal) item[i++]).longValueExact());
+            statusHistory.setVNumber(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setCDatetime((item[i] != null ? (Date) item[i++] : null));
+            statusHistory.setLoginid(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setNewStatus(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setCReason(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setSupplierStatus(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setSiteCode(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setRStatus(StringHelper.getStringValueFromQueryResult(item[i++]));
+            statusHistory.setStatusDesc(StringHelper.getStringValueFromQueryResult(item[i]));
+
+            response.add(statusHistory);
+        }
         return response;
     }
 }

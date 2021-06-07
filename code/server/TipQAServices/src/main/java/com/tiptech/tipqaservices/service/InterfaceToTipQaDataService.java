@@ -1,4 +1,4 @@
-// LINT_TAG D612B1F8782B734CFB7673248EA56EB41A1ECAB2256A705B23A2170E899C3018
+// LINT_TAG D097A58DF3EB830C184C8CEFAF5A9C6ED9A2B64023B404CD9EF29CC1BD539860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -831,10 +831,10 @@ public class InterfaceToTipQaDataService {
         srStatChange.setVNumber(sites.getvNumber());
         srStatChange.setCDatetime(dateUtils.getDateTime());
         srStatChange.setBusinessUnit(sites.getBusinessUnit());
-        ;
         srStatChange.setCReason(newRecord ? "New Vendor / Site" : "'Vendor Address Change");
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(srStatChange.getVNumber(), srStatChange.getBusinessUnit());
         try {
-            stgVendorDAO.updateOrSaveObject(srStatChange);
+            supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange, latestSupplierRevision);
         } catch (Exception e) {
             throw e;
         }

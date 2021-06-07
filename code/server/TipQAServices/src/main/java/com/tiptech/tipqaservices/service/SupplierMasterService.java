@@ -1,4 +1,4 @@
-// LINT_TAG B1B4FE2FB7EC6277A52AE6CBCE6A7B66B3DBAE00CD470553FE505CF98C9B931C
+// LINT_TAG 74979BEC1A48358C7E54D57AD766B8C77B3DAEA7DF60FD43D5F5F2CF95B70EDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
 import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
+import com.tiptech.tipqadatamodel.dto.SmSupplierStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
@@ -129,7 +130,6 @@ import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierHistory;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
@@ -1443,7 +1443,8 @@ public class SupplierMasterService {
         supplierStatus.setCDatetime( dateUtils.getCurrentDBDate() );
         supplierStatus.setLoginid( req.getLoginId() );
         supplierStatus.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
-        Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus( supplierStatus );
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(supplierStatus.getVNumber(), supplierStatus.getBusinessUnit());
+        Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus, latestSupplierRevision);
 
         //Update status in G_VENDOR
         GVendor vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getBusinessUnit() );
@@ -2722,6 +2723,16 @@ public class SupplierMasterService {
             if (!exportLicenseSvc.exportRestricted(hist.getPartNumber(), "", true)) {
                 response.addHistoryRecord(hist);
             }
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierStatusBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmSupplierStatusHistory> historyList = supplierMasterHistDAO.getSupplierStatusBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmSupplierStatusHistory hist: historyList) {
+            response.addHistoryRecord(hist);
         }
         return response;
     }

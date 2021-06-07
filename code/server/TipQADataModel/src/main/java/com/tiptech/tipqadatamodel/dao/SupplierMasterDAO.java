@@ -1,4 +1,4 @@
-// LINT_TAG 10CE6CD88827F3B4D4D866212091B4D9B4B0F9512CBBA7AD82B6E93F73885FA8
+// LINT_TAG 7AC86B6864ACFFD9B788BCB81CC82AA22E595B4158E98F712F7DE5892ED3EED7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1005,7 +1005,7 @@ public class SupplierMasterDAO {
             }
 
             if (response) {
-                response = supplierStatusCodesDAO.migrateStatusChange(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getStatsChange(), ssdmDTO.getcDateList());
+                response = supplierStatusCodesDAO.migrateStatusChange(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getStatsChange(), ssdmDTO.getcDateList(), latestSupplierRevision);
             }
             
             if (response) {
@@ -1069,6 +1069,7 @@ public class SupplierMasterDAO {
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES_HIST", "SUPPLIER_NUMBER", true);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES", "SUPPLIER_NUMBER", true);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_STAT_CHANGE_HIST", "V_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_STAT_CHANGE", "V_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_SURVEY", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_REPORT_SETUP_HIST", "SUPPLIER", true);
