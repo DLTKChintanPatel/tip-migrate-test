@@ -127,12 +127,12 @@ class SfeDashboardController extends ComponentController {
         this.operatorData = this.domain.operatorData;
     }
 
-    onWorkOrderClick(data) {
-        // if(this.mdSetup.alwEditWorkOrder == 'T'){
-        // pwadmin param is not needed, screen should decide if needed based on access params
-        this.$state.go('app.workinstruction.workinstructionquery', { "data": data } );
-        // }
-    }
+    // onWorkOrderClick(data) {
+    //     // if(this.mdSetup.alwEditWorkOrder == 'T'){
+    //     // pwadmin param is not needed, screen should decide if needed based on access params
+    //     this.$state.go('app.workinstruction.workinstructionquery', { "data": data } );
+    //     // }
+    // }
 
     getOperatorStatusGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -160,10 +160,10 @@ class SfeDashboardController extends ComponentController {
 
         gridConfig.onCellClick = (e) => {
             if ((e.data && e.data.operator != null)) {
-                self.disableDeleteButton = true;
+               // self.disableDeleteButton = true;
                 e.component.columnOption("operator", "allowEditing", true);
             } else {
-                self.disableDeleteButton = false;
+                //self.disableDeleteButton = false;
                 e.component.columnOption("operator", "allowEditing", false);
             }
            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
@@ -279,10 +279,10 @@ class SfeDashboardController extends ComponentController {
         };
         gridConfig.onCellClick = (e) => {
             if ((e.data && e.data.operator != null)) {
-                self.disableDeleteButton = true;
+                //self.disableDeleteButton = true;
                 e.component.columnOption("operator", "allowEditing", true);
             } else {
-                self.disableDeleteButton = false;
+                //self.disableDeleteButton = false;
                 e.component.columnOption("operator", "allowEditing", false);
             }
            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
@@ -401,6 +401,7 @@ class SfeDashboardController extends ComponentController {
     loadWorkAssignments() {
         var self = this;
         this.scope.IsVisible = true;
+        this.isGridDataModified = false;
         let params = {
             "loginid":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
@@ -411,6 +412,7 @@ class SfeDashboardController extends ComponentController {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else if (data.sfeWorkAssignmentsDataList) {
+                this.isGridDataModified = false;
               //  this.operatorData.operatorPk = data.sfeWorkAssignmentsDataList.setWorkOrderOperationStepsPk;
                 self.workAssignmentsGridData = data.sfeWorkAssignmentsDataList;
             }
