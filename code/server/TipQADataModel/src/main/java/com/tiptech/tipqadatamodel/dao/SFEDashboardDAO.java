@@ -3,11 +3,13 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityDataDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
@@ -250,40 +252,42 @@ public class SFEDashboardDAO extends BaseDAO {
         return workAssignmentsList;
     }
 
-//    private boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request, Session session) throws SQLException {
-//        //TODO change to use StringBuffer for sql creation
-//        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET OPERATOR = :operator, SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
-//
-//        sql = sql + " WHERE     (WORK_ORDER = :workOrder)\n"
-//                + "       AND (OPERATOR_CODE = :operatorCode)\n"
-//                + "       AND (PART_NUMBER = :partNumber)\n"
-//                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
-////                + "       AND STEP_SN IN\n"
-////                + "               (SELECT MAX (STEP_SN)\n"
-////                + "                  FROM G_WORK_ORDER_OPERATION_STEPS\n"
-////                + "                 WHERE     WORK_ORDER = :workOrder\n"
-////                + "                       AND OPERATOR_CODE = :operatorCode\n"
-////                + "                       AND PART_NUMBER = :partNumber\n"
-////                + "                       AND BUSINESS_UNIT = :businessUnit\n"
-////                + "                    --   AND ROUTE_REV <= :routeRev);
-//
-//        boolean success = false;
-//
-//        if ( session == null ) {
-//            session = sessionFactory.getCurrentSession();
-//        }
-//        NativeQuery query = session.createNativeQuery(sql);
-//
-//        query.setParameter("businessUnit", request.getBusinessUnit());
-//        query.setParameter("workOrder", request.getWorkOrder());
-//        query.setParameter("operatorCode", request.setOperatorData;);
-//        query.setParameter("stepOrderSub", request.getStepOrderSub());
+    public BaseDTO saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
+        //TODO change to use StringBuffer for sql creation
+        BaseDTO response = null;
+        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET OPERATOR = :operator, SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
+
+        sql = sql + " WHERE     (WORK_ORDER = :workOrder)\n"
+                + "       AND (OPERATOR_CODE = :operatorCode)\n"
+                + "       AND (PART_NUMBER = :partNumber)\n"
+                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
+                + "       AND STEP_SN IN\n"
+                + "               (SELECT MAX (STEP_SN)\n"
+                + "                  FROM G_WORK_ORDER_OPERATION_STEPS\n"
+                + "                 WHERE     WORK_ORDER = :workOrder\n"
+                + "                       AND OPERATOR_CODE = :operatorCode\n"
+                + "                       AND PART_NUMBER = :partNumber\n"
+                + "                       AND BUSINESS_UNIT = :businessUnit \n"
+                + ")";
+             //   + "                      AND ROUE_TREV <= :routeRev);
+
+        boolean success = false;
+        Session session = sessionFactory.getCurrentSession();
+
+        if ( session == null ) {
+            session = sessionFactory.getCurrentSession();
+        }
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameter("workOrder", request.getWorkOrder());
+        query.setParameter("operatorCode", request.getOperatorCode());
+        query.setParameter("stepOrderSub", request.getStepOrderSub());
 //        query.setParameter("routeRev", request.getRouteRev());
-//        query.setParameter("modifiedBy", request.getWhoModifiedStep());
-//        query.setParameter("currentDate", dateUtils.getCurrentDBDate());
-//        success = query.executeUpdate() > 0;
-//        return success;
-//    }
+        query.setParameter("modifiedBy", request.getWhoModifiedStep());
+        query.setParameter("currentDate", dateUtils.getCurrentDBDate());
+        success = query.executeUpdate() > 0;
+        return response;
+    }
 
 //    public void getSFEDashboardSaveOperator(ApqTaskPlan apqTaskPlan) {
 //        Transaction tx = null;

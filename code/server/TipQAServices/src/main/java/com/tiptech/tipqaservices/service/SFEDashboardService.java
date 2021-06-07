@@ -8,11 +8,14 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SFEDashboardDAO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
 //import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
@@ -99,10 +102,10 @@ public class SFEDashboardService {
         return response;
     }
 
-//    public boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request, Session session) throws SQLException {
-//        boolean success = false;
-//        success = sfeDashboardDAO.saveSfeOperator(request, session);
-//        return success;
-//    }
+    public BaseDTO saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
+        BaseDTO response = null;
+        response = sfeDashboardDAO.saveSfeOperator(request);
+        return response;
+    }
 
 }
