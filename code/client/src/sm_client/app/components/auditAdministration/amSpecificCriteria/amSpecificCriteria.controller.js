@@ -1,4 +1,4 @@
-// LINT_TAG FE5A085D6FF4D7E096FD9BB8CF7BD072579A1D9D95FD8093A944A3F98690558D
+// LINT_TAG 7DEC163CC4C7A4C1957921C82FC2543EEFB8D378A7A1C4367A7CD2C228A99D64
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -9,7 +9,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AmSpecificCriteriaController extends ComponentController {
-    constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( name, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
         this.domain = amspecificcriteriadomain;
         this.amSpecificCriteriaService = amSpecificCriteriaService;
@@ -29,10 +29,7 @@ class AmSpecificCriteriaController extends ComponentController {
 
         this.domain.accessType = this.userData.menuAccessMap.AMfrmAmCriteria389.accessType;
         this.domain.isScreenReadOnly =  this.domain.accessType == 'E' ? false : true;
-    }
-
-    isViewOnly() {
-        return this.domain.isScreenReadOnly || this.domain.createNewDisable;
+        this.messageDialogBoxService = messageDialogBoxService;
     }
 
     isCreateDeleteDisable() {
@@ -331,6 +328,17 @@ class AmSpecificCriteriaController extends ComponentController {
                 this.setRecord( data.amCriteria, this.Scope );
             }
         } );
+    }
+
+    reactivateRecord () {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_CRITERIA);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateCrit();
+                }
+            });
     }
 
     reactivateCrit () {
