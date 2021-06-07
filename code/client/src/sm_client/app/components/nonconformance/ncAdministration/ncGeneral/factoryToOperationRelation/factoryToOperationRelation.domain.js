@@ -1,19 +1,22 @@
-// LINT_TAG 32E3FE5C4F87B0B5C9BF43ED0284939500EC007B701759DEAD8C33C2B58AFEDA
+// LINT_TAG 6C3956D9B17ABDFC8231FBF22FEA9410F0BF09A88F9F95DA58A72778EEB33F7F
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class factoryToOperationRelationDomain{
-    constructor(){
+class factoryToOperationRelationDomain {
+    constructor() {
         AP.set( this, {} );
         this.factoryList = {};
+        this.originalGridData = {};
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.selectedFactoryIndex = -1;
+        this.selectedFactory = null;
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

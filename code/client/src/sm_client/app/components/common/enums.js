@@ -1,4 +1,4 @@
-// LINT_TAG 5C8EF52308FFA5334ACBE368965AA08BFCD46CF7789EF42C125A7DF8914BA79A
+// LINT_TAG 23A9B4B3AC9C26DA8459193B3E64BFEB525BDE64BB043180187FBD8D3EAFA0EC
 'use strict';
 
 class Enums {
@@ -623,6 +623,12 @@ class Enums {
         this.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME = "wareHousePartNumberRelationGenericName";
         this.FACTORY_CODE_LIST_GRID_CONTAINER = "factoryCodeListGridContainer";
         this.FACTORY_CODE_LIST_GENERIC_NAME = "factoryCodeListGenericName";
+        this.FACTORY_TO_DEFECT_REL_LIST_GRID_CONTAINER = "factoryToDefectRelListGridContainer";
+        this.FACTORY_TO_DEFECT_REL_LIST_GRID_GENERIC_NAME = "factoryToDefectRelListGridGenericName";
+        this.FACTORY_TO_OPERATION_REL_LIST_GRID_CONTAINER = "factoryToOperationRelListGridContainer";
+        this.FACTORY_TO_OPERATION_REL_LIST_GRID_GENERIC_NAME = "factoryToOperationRelListGridGenericName";
+        this.DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER = "defectToFactoryRelListGridContainer";
+        this.DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME = "defectToFactoryRelListGridGenericName";
         this.COMMODITY_CODE_LIST_GRID_CONTAINER = "commodityCodeListGridContainer";
         this.COMMODITY_CODE_LIST_GENERIC_NAME = "commodityCodeListGenericName";
         this.PART_GROUP_LIST_GRID_CONTAINER = "partGroupListGridContainer";
