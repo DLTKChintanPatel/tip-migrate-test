@@ -1,14 +1,15 @@
-// LINT_TAG BFE0911D16F1E075A2205D49D7593AC2739824C30C5A9D0D120CC45B6971BE
+// LINT_TAG 199441DA92D0641E3F2756EABAD0F5F1B2866E6B7DAC8FD3701A3E6AAEC23868
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
 
 class RepairQueryController extends RepairController {
-    constructor(repairQueryService, dataService, $state, repairdomain, $stateParams, $q, $scope, $location, $timeout, repairservice) {
-        super(repairQueryService, dataService, $state, repairdomain, $stateParams, $q, $scope);
+    constructor(repairQueryService, dataService, $state, repairdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, repairservice) {
+        super(repairQueryService, dataService, $state, repairdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.fromState = $stateParams.fromState;
         this.repairQueryService = repairQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -17,6 +18,14 @@ class RepairQueryController extends RepairController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
+    }
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
     }
     clearQuery() {
         $log.info( 'clearQuery' );

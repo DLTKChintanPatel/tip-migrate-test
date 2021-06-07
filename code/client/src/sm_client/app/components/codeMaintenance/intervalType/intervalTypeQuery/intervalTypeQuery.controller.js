@@ -1,14 +1,15 @@
-// LINT_TAG 39E7811525D2722526371E91B10BD600EA59C1C43D513EA054C769728FB14AE8
+// LINT_TAG 559D29B48A558B8F5C518897AADFF442782366A2AE733AAB4E0FA7F8D33B57B0
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
 
 class IntervalTypeQueryController extends IntervalTypeController {
-    constructor(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
-        super(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope);
+    constructor(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, intervaltypeservice) {
+        super(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.fromState = $stateParams.fromState;
         this.intervalTypeQueryService = intervalTypeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -17,6 +18,14 @@ class IntervalTypeQueryController extends IntervalTypeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
+    }
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
     }
     clearQuery() {
         $log.info( 'clearQuery' );

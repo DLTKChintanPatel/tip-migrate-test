@@ -1,4 +1,4 @@
-// LINT_TAG C64D2F4AB779108634396DB622BE86DD28E8CD7013FA72054AC5AA54A912E1CF
+// LINT_TAG B88C2AB9FFEEC05A398B52BA9E9ED45A69AC28C38BD79D00EA96B0443C265F36
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class IndustrialSecurityClassificationListController extends IndustrialSecurityClassificationController {
-    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
-        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope);
+    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, industrialsecurityclassificationservice) {
+        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

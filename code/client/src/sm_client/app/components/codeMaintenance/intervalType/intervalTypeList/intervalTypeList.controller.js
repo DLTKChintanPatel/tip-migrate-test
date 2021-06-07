@@ -1,4 +1,4 @@
-// LINT_TAG 1366572E16F60054576C52EA4DFD78F761C74A53820DCEED59BE350EB6E97BDA
+// LINT_TAG 8A514D8F5FFDFB4545726AB3B59C17FBCCD08FA254843372972855D2BDBD64D5
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class IntervalTypeListController extends IntervalTypeController {
-    constructor(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
-        super(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope);
+    constructor(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, intervaltypeservice) {
+        super(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class IntervalTypeListController extends IntervalTypeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.intervalTypeService = intervaltypeservice;
         this.domain = intervaltypedomain;
-
         this.gridListContainer = this.enums.INTERVAL_TYPE_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.INTERVAL_TYPE_LIST_GENERIC_NAME;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2911372378851C3F94D617589733CABB2BEAC1AEB7697347523C474E60F0DF56
+// LINT_TAG BE0022D56D094BA79A7BBF3FBBB540C16B78284F6CFD39D9E2FD4F9B6C881E9D
 'use strict';
 import $log from 'hlog';
 
@@ -14,20 +14,21 @@ class IndustrialSecurityClassificationDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSelectedRecord = [];
+        this.deleteOrReactivateDataFinished = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -39,7 +40,7 @@ class IndustrialSecurityClassificationDomain {
 
     dumpToLog () {
         $log.info( 'IndustrialSecurityClassificationDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new IndustrialSecurityClassificationDomain();

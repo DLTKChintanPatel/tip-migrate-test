@@ -1,4 +1,4 @@
-// LINT_TAG C8DEB293A5FA7B6BFFA473DD3C0EAC3C282C4712F9A4CDF66BFAE7BF8CE6D78E
+// LINT_TAG 5DFEBC2F5EA33EAB76C5726DB9683D7AE67E5ED6BB11A4029906CD3392A88346
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -131,6 +131,10 @@ class IntervalTypeController extends CodeMaintenanceController {
                     angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length == 0) {
+                        this.domain.deleteOrReactivateDataFinished = true;
+                        this.navToQueryTab();
+                    }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
@@ -167,6 +171,10 @@ class IntervalTypeController extends CodeMaintenanceController {
                     angular.element('#warningMessIntervalType').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length == 0) {
+                        this.domain.deleteOrReactivateDataFinished = true;
+                        this.navToQueryTab();
+                    }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];

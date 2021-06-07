@@ -1,4 +1,4 @@
-// LINT_TAG B7CF553FAB7001DC7224F117348EE2217A5F1C41E58D5514F0D3FFD883863E26
+// LINT_TAG 5C3125E15C088A0E73974027097A265B33288BC0036682318CB84218840FBFF5
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class FederalSupplyCodeListController extends FederalSupplyCodeController {
-    constructor(federalSupplyCodeListService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, $location, $timeout, federalsupplycodeservice) {
-        super(federalSupplyCodeListService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope);
+    constructor(federalSupplyCodeListService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, federalsupplycodeservice) {
+        super(federalSupplyCodeListService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

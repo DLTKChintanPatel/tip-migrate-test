@@ -1,4 +1,4 @@
-// LINT_TAG 628C305851F18AADC98452B4EFB2A573B8443049DF71B47D11AAE9CFD8DA06DD
+// LINT_TAG DD417784AF4104C5E930A7723E10B0DB35A00F9D81DAA5CE5B3EE97A9C97DDF9
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -155,6 +155,10 @@ class AssetStatusController extends CodeMaintenanceController {
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.originalGridData.splice(self.domain.currentRecordIndex, 1);
+                    if (self.domain.originalGridData.length == 0) {
+                        this.domain.deleteOrReactivateDataFinished = true;
+                        this.navToQueryTab();
+                    }
                     if (self.domain.originalGridData.length > 0) {
                         if (self.domain.currentRecordIndex == 0) {
                             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
@@ -196,6 +200,10 @@ class AssetStatusController extends CodeMaintenanceController {
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.originalGridData.splice(self.domain.currentRecordIndex, 1);
+                if (self.domain.originalGridData.length == 0) {
+                    this.domain.deleteOrReactivateDataFinished = true;
+                    this.navToQueryTab();
+                }
                 if (self.domain.originalGridData.length > 0) {
                     if (self.domain.currentRecordIndex == 0) {
                         self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];

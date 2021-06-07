@@ -1,4 +1,4 @@
-// LINT_TAG 4708E3911997ADCD2CEE9FE088B0EDC7BF3ED3C00E4C4BA343FFBDD0BC5AF859
+// LINT_TAG 5288BBEC7346231F552D4D0F2E1E02892FA3A8C7FA0FD40C5A060EB8E94E4A8A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -133,6 +133,10 @@ class AssetLimitationController extends CodeMaintenanceController {
                     }
                     if (this.domain.currentGridResults.length > 0) {
                         this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                        if (this.domain.currentGridResults.length == 0) {
+                            this.domain.deleteOrReactivateDataFinished = true;
+                            this.navToQueryTab();
+                        }
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {
@@ -171,6 +175,10 @@ class AssetLimitationController extends CodeMaintenanceController {
                     }
                     if (this.domain.currentGridResults.length > 0) {
                         this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                        if (this.domain.currentGridResults.length == 0) {
+                            this.domain.deleteOrReactivateDataFinished = true;
+                            this.navToQueryTab();
+                        }
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {

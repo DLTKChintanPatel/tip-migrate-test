@@ -1,10 +1,10 @@
-// LINT_TAG 877F4ED90383543FE1C7A18F0357E425EBE49D7FEC7B68A344DA67B0A766C8F4
+// LINT_TAG 7C48D66786E145ECE651036FE525122EAEF695AA47B5EE68F9A0D894D96F7E96
 'use strict';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
 
 class IndustrialSecurityClassificationFormViewController extends IndustrialSecurityClassificationController {
-    constructor(industrialSecurityClassificationFormViewService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
-        super(industrialSecurityClassificationFormViewService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope);
+    constructor(industrialSecurityClassificationFormViewService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, industrialsecurityclassificationservice) {
+        super(industrialSecurityClassificationFormViewService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

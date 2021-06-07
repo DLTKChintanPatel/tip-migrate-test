@@ -1,4 +1,4 @@
-// LINT_TAG EAEAF86F504B3EA9385EA7E0795EDFDEA2446111575706D33ABF0A866F78516E
+// LINT_TAG EAD2099E5B888E7010072452ABA666968300575CC363EB6CE3A3A026B4F3752C
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,22 @@ class FederalSupplyCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
+        this.deleteOrReactivateDataFinished = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +40,7 @@ class FederalSupplyCodeDomain {
 
     dumpToLog () {
         $log.info( 'FederalSupplyCodeDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new FederalSupplyCodeDomain();

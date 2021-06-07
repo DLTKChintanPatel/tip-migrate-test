@@ -1,4 +1,4 @@
-// LINT_TAG 2CD50B7B393B9429F2958FF9DCC8B48BD4751AAF69A53588FD9446F395A361F0
+// LINT_TAG 33B9510E06D783AD0A2E81A92C9F42C878A4905F4A6547F407A6D17EE319BF5B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -127,6 +127,10 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length == 0) {
+                        this.domain.deleteOrReactivateDataFinished = true;
+                        this.navToQueryTab();
+                    }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
@@ -162,6 +166,10 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length == 0) {
+                        this.domain.deleteOrReactivateDataFinished = true;
+                        this.navToQueryTab();
+                    }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];

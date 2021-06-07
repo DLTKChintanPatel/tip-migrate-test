@@ -1,10 +1,10 @@
-// LINT_TAG 87E641D4CCCBFF6B4A69BBA0A7A41A742477EE48E7F7E02076672E825D604FE2
+// LINT_TAG 1DAEC9229899A2F8260F09CE617C87B9EF2BD5F7CD35410B0A7FAEED889E8227
 'use strict';
 import RepairController from '../repair.controller';
 
 class RepairFormViewController extends RepairController {
-    constructor(repairFormViewService, dataService, $state, repairdomain, $stateParams, $q, $scope, $location, $timeout, repairservice, messageDialogBoxService) {
-        super(repairFormViewService, dataService, $state, repairdomain, $stateParams, $q, $scope);
+    constructor(repairFormViewService, dataService, $state, repairdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, repairservice) {
+        super(repairFormViewService, dataService, $state, repairdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

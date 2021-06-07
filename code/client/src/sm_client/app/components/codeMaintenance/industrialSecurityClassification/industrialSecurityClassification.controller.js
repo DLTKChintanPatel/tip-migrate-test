@@ -1,4 +1,4 @@
-// LINT_TAG 63A6CDD57953BF6F808A0B422FBCF7B62CCECD8639F239A20B2035F8BCA8C024
+// LINT_TAG 603C50DAE76F28BF6ABBEBFAE85FB66311C5F3B41233ABD2E42DEE0E65A82494
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -124,6 +124,10 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length == 0) {
+                        this.domain.deleteOrReactivateDataFinished = true;
+                        this.navToQueryTab();
+                    }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
@@ -158,6 +162,10 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     angular.element('#warningMessIndustrialSecurityClassification').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length == 0) {
+                        this.domain.deleteOrReactivateDataFinished = true;
+                        this.navToQueryTab();
+                    }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];

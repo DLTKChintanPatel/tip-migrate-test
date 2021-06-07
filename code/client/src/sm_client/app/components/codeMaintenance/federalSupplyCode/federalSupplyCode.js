@@ -1,4 +1,4 @@
-// LINT_TAG CCB812FDF849D865C2C2E55079EB180E2439DE6246D0FB1D11C7611E1C2C7F2
+// LINT_TAG 29C6648C95B8FEF9461A3E7709C057914DEBE3C8A9898208099075CA4050F1F2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,27 +11,29 @@ import federalSupplyCodeList from './federalSupplyCodeList/federalSupplyCodeList
 import federalSupplyCodeFormView from './federalSupplyCodeFormView/federalSupplyCodeFormView';
 import federalSupplyCodeDomain from './federalSupplyCode.domain';
 import 'angular-ui-sortable';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let federalSupplyCode = angular.module('federalsupplycode', [
     'ui.router',
     'ui.bootstrap',
     federalSupplyCodeQuery.name,
     federalSupplyCodeList.name,
-    federalSupplyCodeFormView.name
+    federalSupplyCodeFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.codemaintenance.federalsupplycode', {
-                abstract: false,
-                url: '/federalsupplycode',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/federalsupplycode',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<federalsupplycode></federalsupplycode>'
+                "template": '<federalsupplycode></federalsupplycode>'
             });
     })
-.directive('federalsupplycode', federalSupplyCodeComponent)
-.factory('federalsupplycodedomain', federalSupplyCodeDomain.factory)
-.factory('federalsupplycodeservice', federalSupplyCodeService.factory);
+    .directive('federalsupplycode', federalSupplyCodeComponent)
+    .factory('federalsupplycodedomain', federalSupplyCodeDomain.factory)
+    .factory('federalsupplycodeservice', federalSupplyCodeService.factory);
 export default federalSupplyCode;

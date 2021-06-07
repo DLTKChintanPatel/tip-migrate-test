@@ -1,4 +1,4 @@
-// LINT_TAG 2417481A06924B119F82B47DB077842846B9B0F69E13FA9624FCA815B956B3AE
+// LINT_TAG 9CDC5F4A5BAA9D4AFA4BED6A8F0C219063C5644117D7F5D2CBCD0523390F1E1
 'use strict';
 import $log from 'hlog';
 
@@ -14,20 +14,21 @@ class IntervalTypeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSelectedRecord = {};
+        this.deleteOrReactivateDataFinished = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -39,7 +40,7 @@ class IntervalTypeDomain {
 
     dumpToLog () {
         $log.info( 'IntervalTypeDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new IntervalTypeDomain();
