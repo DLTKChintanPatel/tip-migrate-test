@@ -1,4 +1,4 @@
-// LINT_TAG 613CAF16D4A3B3DCC0E82940FB7B08BFB02E21F24E34CF17A4C4474F6BA1529D
+// LINT_TAG FE5A085D6FF4D7E096FD9BB8CF7BD072579A1D9D95FD8093A944A3F98690558D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,6 +32,10 @@ class AmSpecificCriteriaController extends ComponentController {
     }
 
     isViewOnly() {
+        return this.domain.isScreenReadOnly || this.domain.createNewDisable;
+    }
+
+    isCreateDeleteDisable() {
         return this.domain.isScreenReadOnly || this.domain.createNewDisable;
     }
 
