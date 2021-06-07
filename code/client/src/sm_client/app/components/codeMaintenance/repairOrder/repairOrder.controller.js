@@ -1,4 +1,4 @@
-// LINT_TAG BC1CC237C93E2A3AC4D00E5B7F0A09AFB0E9C7873945ED1DC16F3EBB22E37DC6
+// LINT_TAG 6FF20676DC7F7B2D69FC4669F14BDB3150F9DC8A3A15E60B0D29E94F14F24B1E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -147,7 +147,8 @@ class RepairOrderController extends CodeMaintenanceController {
     }
 
     triggerReactivate() {
-        this.warningMessage = this.vari[0].REACTIVATE_CONFIRM;
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].REPAIR_ORDER);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
