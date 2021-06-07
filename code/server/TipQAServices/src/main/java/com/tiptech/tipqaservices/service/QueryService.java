@@ -1,4 +1,4 @@
-// LINT_TAG 832E1C875E6416E880828F3FDA7DC48B83116407839046A35EA4F2448A69B342
+// LINT_TAG 6A53D2623A8D0744B3648E03014CC566554A69484914BF80226028F7810E8B23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -70,6 +71,8 @@ import java.util.Set;
 import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -157,6 +160,17 @@ public class QueryService {
             buList.add(userInfo.getMasterBusinessUnit());
         }
         List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList, userInfo.getSecurityGroups());
+
+        if ("DM".equals(qType)) {
+            DmPwadmin dmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), DmPwadmin.class);
+            if (!"T".equals(dmPwadmin.getAlwObsoleteDocPrint())) {
+                QueryOperationDTO statusOp = top.stream().filter(op -> op.getId().equals("262")).findFirst().orElse(null);
+                if (!isNull(statusOp)) {
+                    statusOp.setChoices(statusOp.getChoices().subList(0, statusOp.getChoices().size() - 2));
+                }
+            }
+        }
+
         response.setOperations(top);
 
         return response;
