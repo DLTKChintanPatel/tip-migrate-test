@@ -1,4 +1,4 @@
-// LINT_TAG 1C9C55FEDCBD294A934997DBB9160BDFBE99D1860FE9D13B1D12CA3A93D5CE5E
+// LINT_TAG 40782EF6D4208DE39CA386093B33CE35C1E08401C05BB26C965942421A6D320C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2170,12 +2170,13 @@ class CaIdentificationController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = (this.caRecord && this.caRecord.typeRev) ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+            let caTypeBusinessUnit = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'caIdentification',
                 "typeCode":     caType,
                 "typeRev":      caTypeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -2531,7 +2532,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     caType,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);

@@ -1,4 +1,4 @@
-// LINT_TAG 51858F9335BFC203B3F9BF9B9AE33655C89D4AA0C019BC720DA9D657E33169D1
+// LINT_TAG 8BF63421C588ADC18CF6A57EE548AEC476B9BDCF8782C4DD82D85F0B62AE05F7
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -40,7 +40,7 @@ class LoginIdQueryController extends LoginIdController {
     }
 
     initializeVariables() {
-        this.domain.clear();
+        this.domain.clearNonSetupAttributes();
         this.domain.loginIdQuery = {
             "activeRecords":       true,
             "accesToBusinessUnit": this.userData.businessUnit

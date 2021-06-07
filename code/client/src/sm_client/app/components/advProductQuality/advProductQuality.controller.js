@@ -551,7 +551,8 @@ class AdvProductQualityController extends ComponentController {
         let params = {
             "apqsn":                  this.domain.getApqRecord().apqsn,
             "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin,
+            "userHasEditAccess": this.domain.userHasEditAccess
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openApqSubscriptionPrompt(params);

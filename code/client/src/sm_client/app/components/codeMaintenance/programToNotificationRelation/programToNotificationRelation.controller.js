@@ -1,4 +1,4 @@
-// LINT_TAG A63A111686770147836F0F8F51F0E78C081BF0FA846F22321DCCAACA1EF1686E
+// LINT_TAG 21A8A4021A7D71E07B3FFC37AB7001E46C1B3BB0C62966D8DDC64AF5E8D812BA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,33 +61,33 @@ class ProgramToNotificationRelationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex > 0) {
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1 && this.domain.selectedProgramIndex > 0) {
             this.domain.selectedProgramIndex--;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     nextRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex < this.domain.programCodeList.length - 1) {
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1 && this.domain.selectedProgramIndex < this.domain.programCodeListGridData.length - 1) {
             this.domain.selectedProgramIndex++;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     firstRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1) {
             this.domain.selectedProgramIndex = 0;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     lastRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
-            this.domain.selectedProgramIndex = this.domain.programCodeList.length - 1;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+        if (this.domain.programCodeListGridData && this.domain.programCodeListGridData.length > 1) {
+            this.domain.selectedProgramIndex = this.domain.programCodeListGridData.length - 1;
+            this.domain.selectedProgram = this.domain.programCodeListGridData[this.domain.selectedProgramIndex];
             this.getProgramData(this.domain.selectedProgram);
         }
     }
@@ -110,8 +110,8 @@ class ProgramToNotificationRelationController extends ComponentController {
 
     allowNext() {
         let result = false;
-        if (this.domain.programCodeList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programCodeList.length - 1) ? true : false);
+        if (this.domain.programCodeListGridData) {
+            result = (this.domain.selectedProgramIndex < (this.domain.programCodeListGridData.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
@@ -121,13 +121,21 @@ class ProgramToNotificationRelationController extends ComponentController {
 
     allowLast() {
         let result = false;
-        if (this.domain.programCodeList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programCodeList.length - 1) ? true : false);
+        if (this.domain.programCodeListGridData) {
+            result = (this.domain.selectedProgramIndex < (this.domain.programCodeListGridData.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
         }
         return result;
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.programCodeList.slice(),
+            "paginate": false
+        });
+        this.domain.programCodeListGridData = this.domain.mapSource.store()._array.slice();
     }
 }
 export default ProgramToNotificationRelationController;

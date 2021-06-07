@@ -1,4 +1,4 @@
-// LINT_TAG DE622CF970F1211DECDA1F9EEE1C4A7CF42D678D3C073D77B6C51C455FD19EBA
+// LINT_TAG E224408FB9A4716A70C4B4069789E79D66047DABED73F8534DF9AB0BCEBE4D3C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,33 +42,33 @@ class GTEscalationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex > 0) {
+        if (this.domain.escalationListGridData && this.domain.escalationListGridData.length > 1 && this.domain.selectedEscalationIndex > 0) {
             this.domain.selectedEscalationIndex--;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+            this.domain.selectedEscalation = this.domain.escalationListGridData[this.domain.selectedEscalationIndex];
             this.Scope.$broadcast('GT_CHANGED');
         }
     }
 
     nextRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex < this.domain.EscalationList.length - 1) {
+        if (this.domain.escalationListGridData && this.domain.escalationListGridData.length > 1 && this.domain.selectedEscalationIndex < this.domain.escalationListGridData.length - 1) {
             this.domain.selectedEscalationIndex++;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+            this.domain.selectedEscalation = this.domain.escalationListGridData[this.domain.selectedEscalationIndex];
             this.Scope.$broadcast('GT_CHANGED');
         }
     }
 
     firstRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
+        if (this.domain.escalationListGridData && this.domain.escalationListGridData.length > 1) {
             this.domain.selectedEscalationIndex = 0;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+            this.domain.selectedEscalation = this.domain.escalationListGridData[this.domain.selectedEscalationIndex];
             this.Scope.$broadcast('GT_CHANGED');
         }
     }
 
     lastRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
-            this.domain.selectedEscalationIndex = this.domain.EscalationList.length - 1;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
+        if (this.domain.escalationListGridData && this.domain.escalationListGridData.length > 1) {
+            this.domain.selectedEscalationIndex = this.domain.escalationListGridData.length - 1;
+            this.domain.selectedEscalation = this.domain.escalationListGridData[this.domain.selectedEscalationIndex];
             this.Scope.$broadcast('GT_CHANGED');
         }
     }
@@ -91,8 +91,8 @@ class GTEscalationController extends ComponentController {
 
     allowNext() {
         let result = false;
-        if (this.domain.EscalationList) {
-            result = (this.domain.selectedEscalationIndex < (this.domain.EscalationList.length - 1) ? true : false);
+        if (this.domain.escalationListGridData) {
+            result = (this.domain.selectedEscalationIndex < (this.domain.escalationListGridData.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
@@ -102,13 +102,21 @@ class GTEscalationController extends ComponentController {
 
     allowLast() {
         let result = false;
-        if (this.domain.EscalationList) {
-            result = (this.domain.selectedEscalationIndex < (this.domain.EscalationList.length - 1) ? true : false);
+        if (this.domain.escalationListGridData) {
+            result = (this.domain.selectedEscalationIndex < (this.domain.escalationListGridData.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
         }
         return result;
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.escalationList.slice(),
+            "paginate": false
+        });
+        this.domain.escalationListGridData = this.domain.mapSource.store()._array.slice();
     }
 }
 export default GTEscalationController;

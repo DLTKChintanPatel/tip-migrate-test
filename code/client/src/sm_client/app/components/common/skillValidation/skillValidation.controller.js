@@ -54,6 +54,8 @@ class SkillValidationController {
         this.resultsAttachSettings.isViewOnly = true;
         this.resultsAttachSettings.attachmentGrp = 0;
         this.screenIsViewOnly = lookupParams.screenIsViewOnly;
+        // TWJ-5314 - Disable skill override function if user is samlUser and didnot have 
+        this.disableSupervisorOverride = this.userData.samlUser != false || (this.userData.samlUser === true && this.userData.setupObj.suppressSsoApproval != 'T');
         this.checkSkill();
     }
 
