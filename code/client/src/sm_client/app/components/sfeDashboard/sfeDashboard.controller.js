@@ -429,7 +429,7 @@ class SfeDashboardController extends ComponentController {
             }
         }
         if (this.workAssignmentsGridData.length) {
-            this.currentSelectedRecord = this.workAssignmentsGridData[0];
+            this.currentSelectedRecord = this.workAssignmentsGridData[this.rowIndex];
             this.changeSelectedRow();
         }
         datagrid = getGridInstance
