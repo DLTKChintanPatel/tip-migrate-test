@@ -583,15 +583,16 @@ class SfeDashboardController extends ComponentController {
         // };
 
         let request = {
-            "operatorPk" :        this.currentSelectedRecord.workOrderOperationStepsPk,
+            "workOrderOperationStepsPk" :  this.currentSelectedRecord.workOrderOperationStepsPk,
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "operator":           this.currentSelectedRecord.operator,
-            "operatorCode":       this.currentSelectedRecord.operationCode,
-            "workOrder":          this.currentSelectedRecordworkOrder,
+            "operationCode":       this.currentSelectedRecord.operationCode,
+            "workOrder":          this.currentSelectedRecord.workOrder,
+            "skillLevel" :        this.currentSelectedRecord.skillsRequired,
             "partNumber":         this.currentSelectedRecord.partNumber,
             "stepOrder":          this.currentSelectedRecord.stepOrder ? this.currentSelectedRecord.stepOrder : 0,
-            "stepOrderSub":       this.currentSelectedRecordstepOrderSub ? this.currentSelectedRecordstepOrderSub : 0,
+            "stepOrderSub":       this.currentSelectedRecord.stepOrderSub ? this.currentSelectedRecord.stepOrderSub : 0,
             "whoModifiedStep":    this.userData.loginId
             // "operatorData":  this.selectedRow
             };
@@ -600,9 +601,11 @@ class SfeDashboardController extends ComponentController {
             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.resolve(false);
         } else {
-            this.isModified = false;
-            this.workAssignmentsGridData = data.sfeOperatorList ? data.sfeOperatorList : [];
-            deferred.resolve(true);        }
+            this.loadWorkAssignments();
+            // this.isModified = false;
+            // this.workAssignmentsGridData = data.sfeOperatorList ? data.sfeOperatorList : [];
+            // deferred.resolve(true);
+        }
         });
         return deferred.promise;
     }
