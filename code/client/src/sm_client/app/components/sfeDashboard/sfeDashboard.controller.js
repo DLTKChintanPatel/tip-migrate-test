@@ -400,7 +400,6 @@ class SfeDashboardController extends ComponentController {
     }
     loadWorkAssignments() {
         var self = this;
-        this.scope.IsVisible = true;
         this.isGridDataModified = false;
         let params = {
             "loginid":      this.userData.loginId,
