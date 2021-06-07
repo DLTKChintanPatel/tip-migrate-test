@@ -1,4 +1,4 @@
-// LINT_TAG 37AFED27CC3844090892387CB0CFEEFB2168047D827B162B053DC96075C41E73
+// LINT_TAG EC250FE2083D175782629A1B0A8E96FF7A06F7883FE90781F7BBFCA3C5D40294
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -23,7 +23,8 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.factoryOperationData) {
+        if (this.domain.factoryOperationData && this.domain.factoryOperationData.length > 0
+                && this.domain.selectedFactory.factoryCode == this.domain.factoryOperationData[0].factoryCode) {
             this.factoryToOperationRelationGridData = this.domain.factoryOperationData;
         } else if (this.domain.selectedFactory) {
             this.loadFactoryToOperationData();

@@ -1,4 +1,4 @@
-// LINT_TAG 3B4DCC0CDB4573E524DAA6C8115B9C36571FA724656D828D543F812396DE0D0B
+// LINT_TAG C6BC22D5B62A511ED02CD9FA503AB70BD6AD65DB25E3D931E540F18C7A4E5429
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,73 +59,40 @@ class FactoryToOperationRelationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex > 0) {
-            this.domain.selectedFactoryIndex--;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex--;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.getFactoryData(this.domain.selectedFactory);
     }
 
     nextRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex < this.domain.factoryList.length - 1) {
-            this.domain.selectedFactoryIndex++;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex++;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.getFactoryData(this.domain.selectedFactory);
     }
 
     firstRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1) {
-            this.domain.selectedFactoryIndex = 0;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex = 0;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.getFactoryData(this.domain.selectedFactory);
     }
 
     lastRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1) {
-            this.domain.selectedFactoryIndex = this.domain.factoryList.length - 1;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex = this.domain.mapSourceGridData.length - 1;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.getFactoryData(this.domain.selectedFactory);
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedFactoryIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.selectedFactory = record;
     }
 
-    allowPrev() {
-        let result = (this.domain.selectedFactoryIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    allowPrev () {
+        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
     }
+    // TO-Do Confirm the real behavior !
 
-    allowNext() {
-        let result = false;
-        if (this.domain.factoryList) {
-            result = (this.domain.selectedFactoryIndex < (this.domain.factoryList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.factoryList) {
-            result = (this.domain.selectedFactoryIndex < (this.domain.factoryList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+    allowNext () {
+        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.mapSourceGridData.length - 1;
     }
 }
 export default FactoryToOperationRelationController;

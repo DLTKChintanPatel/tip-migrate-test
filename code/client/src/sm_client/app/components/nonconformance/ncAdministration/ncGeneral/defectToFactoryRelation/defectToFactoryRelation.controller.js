@@ -1,4 +1,4 @@
-// LINT_TAG E5E15BECC8DB086C93E384A75DB18C3E3AC87011199F81F1D98626FFDB0180F8
+// LINT_TAG FD1FB3A1D82AC86B8E9C56F2D2F9ACF718FA8E8AC2CC6E74DF6E4A9086668C2A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,74 +59,42 @@ class DefectToFactoryRelationController extends ComponentController {
     }
 
     //navigation
+
     prevRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1 && this.domain.selectedDefectIndex > 0) {
-            this.domain.selectedDefectIndex--;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex--;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
+        this.getDefectData(this.domain.selectedDefect);
     }
 
     nextRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1 && this.domain.selectedDefectIndex < this.domain.defectList.length - 1) {
-            this.domain.selectedDefectIndex++;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex++;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
+        this.getDefectData(this.domain.selectedDefect);
     }
 
     firstRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1) {
-            this.domain.selectedDefectIndex = 0;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex = 0;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
+        this.getDefectData(this.domain.selectedDefect);
     }
 
     lastRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1) {
-            this.domain.selectedDefectIndex = this.domain.defectList.length - 1;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex = this.domain.mapSourceGridData.length - 1;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
+        this.getDefectData(this.domain.selectedDefect);
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedDefectIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.selectedDefect = record;
     }
 
-    allowPrev() {
-        let result = (this.domain.selectedDefectIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    allowPrev () {
+        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedDefectIndex > 0;
     }
+    // TO-Do Confirm the real behavior !
 
-    allowNext() {
-        let result = false;
-        if (this.domain.defectList) {
-            result = (this.domain.selectedDefectIndex < (this.domain.defectList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.defectList) {
-            result = (this.domain.selectedDefectIndex < (this.domain.defectList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+    allowNext () {
+        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedDefectIndex < this.domain.mapSourceGridData.length - 1;
     }
 }
 export default DefectToFactoryRelationController;
