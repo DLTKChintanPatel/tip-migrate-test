@@ -126,7 +126,7 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label><span class="required">*</span>
-                            <input type="text" validate-number class="form-control" id="quantity" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.quantity"
+                            <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" id="quantity" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.quantity"
                             ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:12')" >
                         </div>
                     </div>

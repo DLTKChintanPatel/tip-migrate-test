@@ -1,4 +1,4 @@
-// LINT_TAG 542FF2DF9AC9BAFA4B10FBA5C1B4C316CDC30F03720707E88852A04CA587ED19
+// LINT_TAG BC1CC237C93E2A3AC4D00E5B7F0A09AFB0E9C7873945ED1DC16F3EBB22E37DC6
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -144,6 +144,16 @@ class RepairOrderController extends CodeMaintenanceController {
                     }
                 }
             } );
+    }
+
+    triggerReactivate() {
+        this.warningMessage = this.vari[0].REACTIVATE_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 
     reactivateSegment() {
