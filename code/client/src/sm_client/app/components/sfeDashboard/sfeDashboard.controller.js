@@ -5,7 +5,7 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, getKeyByRowIndex, gridDeleteRow } from '../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openSkillPersonnelFindForm,findSkillPersonnel }   from '../common/skillPersonnelFindForm/skillPersonnelFindForm.controller';
+import { openSkillPersonnelFindForm }   from '../common/skillPersonnelFindForm/skillPersonnelFindForm.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
@@ -31,6 +31,7 @@ class SfeDashboardController extends ComponentController {
         this.setLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.isModified = false;
+        this.isGridDataModified = false;
         this.activate();
 
         let self = this;
@@ -60,8 +61,8 @@ class SfeDashboardController extends ComponentController {
         this.operatorSkillsGridCanEdit = true;
         this.operatorSkillsGridCanDelete = false;
 
-        this.workAssignmentsGridContainer= 'sfeGetWorkAssignmentsGridContainer';
-        this.workAssignmentsGridGenericName = 'sfeGetWorkAssignmentsGenericName'
+        this.workAssignmentsGridContainer= 'workAssignmentsGridContainer';
+        this.workAssignmentsGridGenericName = 'workAssignmentsGridGenericName'
         this.workAssignmentsGridCanEdit = true;
         this.workAssignmentsGridCanDelete = false;
 
@@ -248,6 +249,18 @@ class SfeDashboardController extends ComponentController {
     getWorkAssignmentsGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.sfedashboardService.getWorkAssignmentsGridColumns(this.vari[0], self, this.scope, self.$compile);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = { "mode": 'single' };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
 
         gridConfig.rowDragging = {
             "allowReordering": true,
@@ -255,10 +268,24 @@ class SfeDashboardController extends ComponentController {
             //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
             // }
         };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": this.gridCanEdit,
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
+        };
+        gridConfig.onCellClick = (e) => {
+            if ((e.data && e.data.operator != null)) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("operator", "allowEditing", true);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("operator", "allowEditing", false);
+            }
+           // self.selectedRelationCopy = angular.copy(self.selectedRelation);
         };
         gridConfig.height = 200;
         gridConfig.stateStoring = initGridStateStoring(self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName);
@@ -270,7 +297,7 @@ class SfeDashboardController extends ComponentController {
 
     reorderRecentActivityGrid(toIndex, fromIndex, self) {
         let params = {
-            "loginId":   self.userData.loginId,
+            "loginId":   this.userData.loginId,
             "toIndex":   toIndex + 1,
             "fromIndex": fromIndex + 1
         };
@@ -390,11 +417,69 @@ class SfeDashboardController extends ComponentController {
         });
     }
 
+    skillPersonnelFindFormGridClickOK(selectedRowData) {
+        angular.element("#skillPersonnelQuery").modal("hide");
+        let datagrid = getGridInstance(this.workAssignmentsGridContainer);
+        let key = datagrid.getKeyByRowIndex(this.rowIndex);
+        if (selectedRowData) {
+            let index = this.workAssignmentsGridData.findIndex(row => key);
+            if (index > -1) {
+                this.workAssignmentsGridData[this.rowIndex].operator = selectedRowData.loginId;
+                this.dataChanged();
+            }
+        }
 
+        // if (selectedRowData && selectedRowData.loginId) {
+        //         this.gridDataKey.loginId = selectedRowData.loginId;
+        //         this.gridDataKey.skillsRequired = selectedRowData.skillsLevel;
+        //         this.gridDataKey.businessUnit = selectedRowData.businessUnit;
+        //         this.dataChanged();
+        //     } else {
+        //         this.warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
+        //         this.warningMessage = this.warningMessage.replace("%1%", selectedRowData.operator);
+        //         angular.element("#tmSkillRelationWarningModal").modal("show");
+        //     }
+    }
+
+
+    dataChanged () {
+
+        this.isGridDataModified = true;
+
+    }
+
+    saveDataToDb() {
+        if (this.validateSavingData()) {
+            getGridInstance(this.workAssignmentsGridContainer).saveEditData().then(data => {
+                let params = {
+                    "personnelToSkillRelList": this.tmSkillRelationListGridData,
+                    "businessUnit":            this.userData.businessUnit,
+                    "pisn":                    this.domain.selectedListRow.pisn
+                };
+                this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).then(data =>{
+                    if (data.message) {
+                        if (data.message.includes("Skill Level:")) {
+                            this.warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
+                            this.warningMessage = this.warningMessage + "\n" + data.message;
+                        } else {
+                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        }
+                        angular.element("#tmSkillRelationWarningModal").modal("show");
+                    } else {
+                        this.loadListData(this.selectedRelationIndex, this.newRecIndex);
+                    }
+                });
+            });
+        }
+    }
+
+    cancelChange() {
+        this.loadListData();
+    }
 
     loadOperatorGrid(rowIndex,operator) {
         var self = this;
-        this.scope.IsVisible = false;
+        this.scope.IsVisible = true;
         let datagrid = getGridInstance(this.sfeDashboardGridContainer);
         let key = datagrid.getKeyByRowIndex(rowIndex);
         if (key) {
@@ -454,7 +539,6 @@ class SfeDashboardController extends ComponentController {
         });
     }
 
-
     drilldownOperator() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
@@ -482,14 +566,9 @@ class SfeDashboardController extends ComponentController {
        this.rowIndex = rowIndex;
        this.skillsRequired = this.workAssignmentsGridData[rowIndex].skillsRequired;
        this.businessUnit = this.userData.businessUnit;
-
-       var vm1 = this;
-       // openSkillPersonnelFindForm(this,this.rowIndex,this.skillsRequired);
-        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            findSkillPersonnel(vm1);
-            angular.element('#skillPersonnelQuery').modal('show');
-         },0);
-
+       this.timeout(() => {
+            openSkillPersonnelFindForm(this, this.skillsRequired,this.businessUnit);
+       }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {

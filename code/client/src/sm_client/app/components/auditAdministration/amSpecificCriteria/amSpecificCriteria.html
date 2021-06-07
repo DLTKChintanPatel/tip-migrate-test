@@ -17,10 +17,10 @@
                 <button class="btn" title="End" ng-click="vm.lastRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable" ng-hide="!vm.domain.query.active">
+                <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.isCreateDeleteDisable()" ng-hide="!vm.domain.query.active">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" id="deleteRecordButton" title="Delete" ng-click="vm.deleteRecord()" ng-disabled="vm.domain.deleteDisable" ng-hide="!vm.domain.query.active">
+                <button class="btn" id="deleteRecordButton" title="Delete" ng-click="vm.deleteRecord()" ng-disabled="vm.isCreateDeleteDisable()" ng-hide="!vm.domain.query.active">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
@@ -29,10 +29,10 @@
                 <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-mousedown="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}"
                     ng-show="!vm.domain.query.active"
                     ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'A'"
-                    ng-click="vm.reactivateCrit()"
+                    ng-click="vm.reactivateRecord()"
                 >
                     {{vm.vari[0].REACTIVATE}}
                 </button>

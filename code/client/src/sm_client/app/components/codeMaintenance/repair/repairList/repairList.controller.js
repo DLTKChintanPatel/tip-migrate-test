@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class RepairListController extends RepairController {
-    constructor(repairListService, dataService, $state, repairdomain, $stateParams, $q, $scope, $location, $timeout, repairservice) {
-        super(repairListService, dataService, $state, repairdomain, $stateParams, $q, $scope);
+    constructor(repairListService, dataService, $state, repairdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, repairservice) {
+        super(repairListService, dataService, $state, repairdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

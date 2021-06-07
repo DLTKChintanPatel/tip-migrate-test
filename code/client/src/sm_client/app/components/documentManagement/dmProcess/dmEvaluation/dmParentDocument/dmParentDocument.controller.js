@@ -1,4 +1,4 @@
-// LINT_TAG 1D3E40D72AB7B8E9E28784D5E4F8761317A3F70DD24C7B7453008D1996E7E433
+// LINT_TAG 1AF25725374F26B2701303BDC7DF2ECD6F211880743952387D7BF9057673AFB5
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1340,7 +1340,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     allowPrintReportHeader() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord &&
-                (this.allowObsVdDocPrint() || this.domain.getPwadmin().alwProcessRptPrint == "T"));
+                this.domain.getPwadmin().alwProcessRptPrint == "T");
     }
 
     viewDocFamily() {

@@ -1,10 +1,10 @@
-// LINT_TAG 32FDF184E22BC47DF3FE1C916F04F38605900BAC417FAD5320EEE5CC8E3B648
+// LINT_TAG A448C6445E7C2F4DFD5C543E12031DDEBE158709BEA4BD6B8FBDDD0BF6AF9054
 'use strict';
 import AssetLimitationController from '../assetLimitation.controller';
 
 class AssetLimitationFormViewController extends AssetLimitationController {
-    constructor(assetLimitationFormViewService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, $location, $timeout, assetlimitationservice) {
-        super(assetLimitationFormViewService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope);
+    constructor(assetLimitationFormViewService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetlimitationservice) {
+        super(assetLimitationFormViewService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

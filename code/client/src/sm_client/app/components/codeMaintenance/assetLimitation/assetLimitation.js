@@ -1,4 +1,4 @@
-// LINT_TAG 1E9E478DA74ACB5DE3827FAF1AE85E830910A2FA50EB5F3D416111834C7B285E
+// LINT_TAG 8D3C5EB2BA11D1E3E24B5EC5286841416C504608BD57A3AD5E9943B60B7B5FED
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,27 +11,29 @@ import assetLimitationList from './assetLimitationList/assetLimitationList';
 import assetLimitationFormView from './assetLimitationFormView/assetLimitationFormView';
 import assetLimitationDomain from './assetLimitation.domain';
 import 'angular-ui-sortable';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let assetLimitation = angular.module('assetlimitation', [
     'ui.router',
     'ui.bootstrap',
     assetLimitationQuery.name,
     assetLimitationList.name,
-    assetLimitationFormView.name
+    assetLimitationFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.codemaintenance.assetlimitation', {
-                abstract: false,
-                url: '/assetlimitation',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/assetlimitation',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<assetlimitation></assetlimitation>'
+                "template": '<assetlimitation></assetlimitation>'
             });
     })
-.directive('assetlimitation', assetLimitationComponent)
-.factory('assetlimitationdomain', assetLimitationDomain.factory)
-.factory('assetlimitationservice', assetLimitationService.factory);
+    .directive('assetlimitation', assetLimitationComponent)
+    .factory('assetlimitationdomain', assetLimitationDomain.factory)
+    .factory('assetlimitationservice', assetLimitationService.factory);
 export default assetLimitation;

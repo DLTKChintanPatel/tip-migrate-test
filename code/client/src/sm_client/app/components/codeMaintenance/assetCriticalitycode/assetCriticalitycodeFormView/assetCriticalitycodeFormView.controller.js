@@ -1,10 +1,10 @@
-// LINT_TAG D6F275237B547D335000B91F080BF22F865048149AD8F60F1B03A6F81BD80C3
+// LINT_TAG 6E0AAFA93E3AD59D3E184C37F7FFF72AB787A8051CC5ED3D5462D4FADD5DEBA5
 'use strict';
-import AssetCriticalitycodeController from '../assetCriticalitycode.controller'
+import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
 
 class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeController {
-    constructor(assetCriticalitycodeFormViewService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, $location, $timeout, assetcriticalitycodeservice) {
-        super(assetCriticalitycodeFormViewService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope)
+    constructor(assetCriticalitycodeFormViewService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetcriticalitycodeservice) {
+        super(assetCriticalitycodeFormViewService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -14,14 +14,14 @@ class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
         this.assetcriticalitycodeservice = assetcriticalitycodeservice;
         this.domain = assetcriticalitycodedomain;
         this.warningMessOkClickAction = null;
-        this.priorityArray = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+        this.priorityArray = [ '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10' ];
 
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.record.priority = (this.domain.currentSelectedRecord.priority).toString();
             this.record.isDefault = this.domain.currentSelectedRecord.isDefault;
-            
+
             // if (this.domain.currentSelectedRecord.isDefault == "T")
             //     this.record.isDefault = this.domain.currentSelectedRecord.isDefault == "T" ? true : false;
             // else
@@ -29,10 +29,10 @@ class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
         }
         if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                priority: "",
-                isDefault: "F",
-            }
+                "businessUnit": this.userData.businessUnit,
+                "priority":     "",
+                "isDefault":    "F",
+            };
         }
         let self = this;
         $scope.$on('RECORD_CHANGED', function () {
@@ -45,8 +45,10 @@ class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
             } else {
                 self.warningMessage = self.vari[0].ENTER_ASSET_CRITICALITY_CODE;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#assetCriticalitycode').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#assetCriticalitycode').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessAssetCriticalityFormView').modal('show');
             }
         });
@@ -57,10 +59,10 @@ class AssetCriticalitycodeFormViewController extends AssetCriticalitycodeControl
         $scope.$on('CREATE_DATA', function () {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                priority: self.record.priority,
-                isDefault: "F",
-            }
+                "businessUnit": self.userData.businessUnit,
+                "priority":     self.record.priority,
+                "isDefault":    "F",
+            };
         });
         $scope.$on('DELETE_DATA', function () {
             self.record = angular.copy(self.domain.currentSelectedRecord);
