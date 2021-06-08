@@ -47,38 +47,38 @@ public class SFEDashboardDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         String Interval = interval;
 
-        sql.append("SELECT DISTINCT  I.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,I.OPERATION_CODE,G_WORK_ORDERS.WORK_ORDER, \n");
-        sql.append("G_WORK_ORDERS.PART_NUMBER,I.CLOCK_IN_OUT_TIME,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,\n");
-        sql.append("(DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
-        sql.append("WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
-        sql.append("CAST((((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(WOS.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
-        sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
-        sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =I.LOGINID \n");
-        sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
-        sql.append(" WHERE AC_IDS_BUM.SUPERVISOR = :loginId AND WOS.BUSINESS_UNIT=:businessUnit \n");
+        sql.append("SELECT Y.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,Y.OPERATION_CODE, \n");
+        sql.append("G_WORK_ORDERS.WORK_ORDER, G_WORK_ORDERS.PART_NUMBER, Y.CLOCK_IN_OUT_TIME, \n");
+        sql.append("Y.STEP_ORDER,Y.STEP_ORDER_SUB,\n");
+        sql.append("(DATEDIFF(minute, Y.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
+        sql.append("Y.OPERATION_HOURS * 60 AS STANDARD, \n");
+        sql.append("CAST((((DATEDIFF(minute, Y.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(Y.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
+        sql.append("FROM (\n" +
+                "\tselect * from (\n" +
+                "\t\tselect I.LOGINID, I.CLOCK_IN_OUT_TIME, I.WORK_ORDER, I.OPERATION_CODE, \n");
+        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS, \n");
+        sql.append("Row_number() over(partition by I.LOGINID ORDER BY I.CLOCK_IN_OUT_TIME DESC) AS rn \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
+        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER \n");
+        sql.append("AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
+        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit  \n");
         if ("3M".equals(Interval)) {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE())) X \n");
         } else if ("7D".equals(Interval)) {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE())) X \n");
         } else if ("24H".equals(Interval)) {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE())) X \n");
         } else if ("8H".equals(Interval)) {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE())) X \n");
         } else {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE())) X \n");
         }
-        sql.append("ORDER BY I.CLOCK_IN_OUT_TIME DESC \n");
-//        sql.append(" AND NOT EXISTS ( \n");
-//        sql.append(" SELECT 1 \n");
-//        sql.append("FROM SFE_CLOCK O \n");
-//        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
-//        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
-//        sql.append("AND O.LOGINID = I.LOGINID \n");
-//        sql.append("AND TRANSACT_TYPE = 'O' \n");
-//        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-//        sql.append(") \n");
+        sql.append("WHERE rn = 1) Y \n");
+        sql.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = Y.WORK_ORDER \n");
+        sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =Y.LOGINID \n");
+        sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
+        sql.append("where AC_IDS_BUM.SUPERVISOR = :loginId \n");
+        sql.append("ORDER BY Y.CLOCK_IN_OUT_TIME DESC \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
