@@ -297,6 +297,9 @@ class SupplierMasterAuditTrailController {
             case TAB_NAME.STATUS_UPDATE:
                 dataPromise = this.dataService.getSupplierStatusHistBySupplierRevision(basicParams).then(result => result.data);
                 break;
+            case TAB_NAME.COMMODITY:
+                dataPromise = this.dataService.getCommodityStatusBySupplierRevision(basicParams).then(result => result.data);
+                break;
             default:
                 break;
         }
@@ -1111,7 +1114,8 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'dateModified',
-            "dataType":  'date',
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.DATE_REVISED
         },
         {

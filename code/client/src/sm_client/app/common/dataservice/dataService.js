@@ -10154,6 +10154,10 @@ class DataService {
         return this.doPut('sm/supplierStatus/history', params);
     }
 
+    getCommodityStatusBySupplierRevision(params) {
+        return this.doPut('sm/getCommodityStatusBySupplierRevision', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
