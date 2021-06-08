@@ -1,4 +1,4 @@
-// LINT_TAG A62749326EE3F1CFC40C212C70A81C8A1E371E2DF5D0373EF0B92E806B5083BB
+// LINT_TAG 10FDA6D8F3F04F34165F361F357C191EB55B91FAFDF9241E075FF76B2CE60289
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -307,47 +307,34 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     thisScope.updateFile = function (aFile) {
-        return aFile.fileHandle.getFile().then(file => {
-            if (file.lastModified != aFile.initialLastModified) {
-                attachmentUploadDTO = {};
-                attachmentUploadDTO.updateKind = "Update";
-                attachmentUploadDTO.atSn = aFile.atSn;
-                attachmentUploadDTO.atRev = aFile.atRev;
-                attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
-                attachmentUploadDTO.filename = aFile.filename;
-                attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
-                attachmentUploadDTO.storeFile = "T";
-                attachmentUploadDTO.storeDoc = "F";
-                attachmentUploadDTO.dmsn = 0;
-                attachmentUploadDTO.isDmTemplate = false;
-                attachmentUploadDTO.businessUnit = aFile.businessUnit;
-                attachmentUploadDTO.docViewed = "F";
-                attachmentUploadDTO.proprietary = aFile.proprietary;
-                attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
-                return thisScope.dataService.updateAttachmentWithMultipart(file, attachmentUploadDTO).then(response => {
-                    thisScope.settings.attachmentGrp = response.data.attachmentGrp;
-                    // attachmentUploadDTO.atSn = response.data.atSn;
-                    // attachmentUploadDTO.atRev = response.data.atRev;
-                    // attachmentUploadDTO.fileHandle = aFile.fileHandle;
-                    // attachmentUploadDTO.initialLastModified = aFile.initialLastModified;
-                    // thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
-                    // let index = thisScope.attachments.findIndex(item => item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit);
-                    // if (index != -1) {
-                    //     return new Promise((resolve, reject) => {
-                    //         $timeout(() => {
-                    //             thisScope.attachments.splice(index, 1, attachmentUploadDTO);
-                    //             thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
-                    //             resolve([]);
-                    //         }, 0);
-                    //     });
-                    // } else {
-                    //     return Promise.resolve([]);
-                    // }
-                });
-            } else {
-                return Promise.resolve([]);
-            }
-        });
+        if (thisScope.attachments.findIndex(attachment => attachment.filename == aFile.filename) != -1) {
+            return aFile.fileHandle.getFile().then(file => {
+                if (file.lastModified != aFile.initialLastModified) {
+                    attachmentUploadDTO = {};
+                    attachmentUploadDTO.updateKind = "Update";
+                    attachmentUploadDTO.atSn = aFile.atSn;
+                    attachmentUploadDTO.atRev = aFile.atRev;
+                    attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
+                    attachmentUploadDTO.filename = aFile.filename;
+                    attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
+                    attachmentUploadDTO.storeFile = "T";
+                    attachmentUploadDTO.storeDoc = "F";
+                    attachmentUploadDTO.dmsn = 0;
+                    attachmentUploadDTO.isDmTemplate = false;
+                    attachmentUploadDTO.businessUnit = aFile.businessUnit;
+                    attachmentUploadDTO.docViewed = "F";
+                    attachmentUploadDTO.proprietary = aFile.proprietary;
+                    attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
+                    return thisScope.dataService.updateAttachmentWithMultipart(file, attachmentUploadDTO).then(response => {
+                        thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+                    });
+                } else {
+                    return Promise.resolve([]);
+                }
+            });
+        } else {
+            return Promise.resolve([]);
+        }
     };
 
     var linkUrl = function (params) {
@@ -988,7 +975,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     thisScope.checkFileAlreadyDownloaded = (aFile) => {
-        let index = thisScope.savedFiles.findIndex(item => item.atSn == aFile.atSn && item.atRev == aFile.atRev && item.businessUnit == aFile.businessUnit);
+        let index = dataService.savedFiles.findIndex(item => item.filename == aFile.filename);
         if (index != -1) {
             let modalSettings = getDefaultModalSettings();
             modalSettings.modalHeader = thisScope.vari[0].FILE_ALREADY_DOWNLOADED;
