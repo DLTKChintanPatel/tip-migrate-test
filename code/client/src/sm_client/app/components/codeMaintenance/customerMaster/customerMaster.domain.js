@@ -1,4 +1,4 @@
-// LINT_TAG 2F5EC234D29FE153D5B027DD7977764EA545942686F2DEE8E5D634A73C292460
+// LINT_TAG 6838154BA64FF6560175C2C9D3A64ED17C0FB31DCBA53E86B2AD75382888092A
 'use strict';
 import $log from 'hlog';
 
@@ -12,7 +12,6 @@ class customerMasterDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.customerListGridData = [];
         this.viewOnly = false;
         this.originalGridData = [];
         this.gridSettings = {};

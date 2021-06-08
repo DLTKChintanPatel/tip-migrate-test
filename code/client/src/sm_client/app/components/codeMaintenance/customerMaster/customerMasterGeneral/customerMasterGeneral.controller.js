@@ -1,4 +1,4 @@
-// LINT_TAG 83AC3B22C853370E5F12F6D34DF644BEAC273594E4A19D9699D571716E4F8CA8
+// LINT_TAG F61F571F5F9D0EAB7D9F4DAC636407452D5F1C3ADCD4EDC8102DA02066A04DDC
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -156,7 +156,6 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                             this.domain.originalGridData.splice(index, 1, this.domain.currentSelectedRecord);
                         }
                         this.domain.mapSourceGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
-                        //this.domain.customerListGridData[this.domain.currentRecordIndex] = data.data.gCustomer;
                     }
                     this.domain.saveCancel();
                     this.generalDataObj = this.domain.currentSelectedRecord;
