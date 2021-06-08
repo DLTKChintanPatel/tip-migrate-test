@@ -1,4 +1,4 @@
-// LINT_TAG 580CD4A4E04DCE37775F6C9C5B5428064F81E94DBBD1CCB866516DA64680C95
+// LINT_TAG 5F404D698C9A9B1094AC6A17E740CE4F22C6ACE058736D1DE98D4FCCFF69DFD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,7 +294,7 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return isSuccess;
     }
     
-     public Boolean deleteProcessCapability(SrPCodes srPCodes, long supplierRevision) throws Exception{
+     public Boolean deleteProcessCapability(SrPCodes srPCodes, long supplierRevision, String revisedBy, Date dateRevised) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -302,6 +302,8 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
             tx = session.beginTransaction(); 
             tx.setTimeout(1000);
             SrPCodesHist srPCodesHist = makeHistoryObjectForSrPCodes(srPCodes, supplierRevision, true);
+            srPCodesHist.setAddDate(dateRevised);
+            srPCodesHist.setLoginId(revisedBy);
             session.save(srPCodesHist);
             session.delete(srPCodes);
             tx.commit(); 

@@ -1,7 +1,8 @@
-// LINT_TAG AC94F88D05AB1536B7958EC4395A3DD20B911A4D0786BB44B0BA105F80E4A158
+// LINT_TAG 2C70915AF5C20FA1AC7334F9EAF098840A5561114BAC470AA3F544AE9DA9A820
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
+import com.tiptech.tipqadatamodel.dto.SmCommodityStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
@@ -196,7 +197,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         query.setParameter("SUPPLIER_SITE", siteCode);
         query.setParameter("SUPPLIER_REVISION", supplierRevision);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("UPDATE_TYPE", EnumTypes.SR_PART_STAT_RECORD_STATUS.DELETED.getValue());
+        query.setParameter("UPDATE_TYPE", EnumTypes.SR_UPDATE_TYPE.DELETED.getValue());
         List<Object[]> queryResponse = query.list();
         List<SmPartStatusHistory> response = new ArrayList();
         for(Object item[] : queryResponse){
@@ -548,6 +549,64 @@ public class SupplierMasterHistDAO extends BaseDAO {
 
             response.add(statusHistory);
         }
+        return response;
+    }
+
+     public List<SmCommodityStatusHistory> getCommodityStatusBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT audit.SUPPLIER_NUMBER,  \n");
+        sql.append("       audit.SITE_CODE,  \n");
+        sql.append("       audit.COMM_REF_NUM,  \n");
+        sql.append("       G_COMM_CODE.COMM_DESC,  \n");
+        sql.append("       audit.SUPPLIER_STATUS, \n");
+        sql.append("       audit.WHO_MODIFIED,  \n");
+        sql.append("       audit.DATE_MODIFIED,  \n");
+        sql.append("       audit.BUSINESS_UNIT,  \n");
+        sql.append("       ext.SR_COMMODITY_STATUS_PK, \n");
+        sql.append("       audit.SR_COMMODITY_STATUS_AUDIT_PK, \n");
+        sql.append("       audit.UPDATE_TYPE, \n");
+        sql.append("       ext.SUPPLIER_REVISION \n");
+        sql.append("FROM SR_COMMODITY_STATUS_AUDIT audit \n");
+        sql.append("LEFT JOIN SR_COMM_STATUS_AUDIT_EXT ext ON audit.SR_COMMODITY_STATUS_AUDIT_PK = ext.SR_COMMODITY_STATUS_AUDIT_PK  \n");
+        sql.append("LEFT JOIN G_COMM_CODE ON G_COMM_CODE.BUSINESS_UNIT = audit.BUSINESS_UNIT \n");
+        sql.append("    AND G_COMM_CODE.COMM_REF_NUM = audit.COMM_REF_NUM  \n");
+        sql.append("WHERE audit.UPDATE_TYPE != 'DELETED'  \n");
+        sql.append("AND audit.SR_COMMODITY_STATUS_AUDIT_PK IN ").append(getHistPkConditionForSupplierChildWithExt(
+                "SR_COMMODITY_STATUS_AUDIT",
+                new Pair<>("SUPPLIER_NUMBER", ":SUPPLIER"),
+                new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                "SR_COMMODITY_STATUS_PK",
+                "SR_COMMODITY_STATUS_AUDIT_PK",
+                "SR_COMM_STATUS_AUDIT_EXT"
+        ));
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        List<SmCommodityStatusHistory> response = new ArrayList();
+        for(Object item[] : queryResponse){
+            SmCommodityStatusHistory commodityStatusHistory = new SmCommodityStatusHistory();
+            commodityStatusHistory.setSupplierNumber(StringHelper.getStringValueFromQueryResult(item[0]));
+            commodityStatusHistory.setSiteCode(StringHelper.getStringValueFromQueryResult(item[1]));
+            commodityStatusHistory.setCommRefNum(StringHelper.getStringValueFromQueryResult(item[2]));
+            commodityStatusHistory.setCommDesc(StringHelper.getStringValueFromQueryResult(item[3]));
+            commodityStatusHistory.setSupplierStatus(StringHelper.getStringValueFromQueryResult(item[4]));
+            commodityStatusHistory.setWhoModified(StringHelper.getStringValueFromQueryResult(item[5]));
+            commodityStatusHistory.setDateModified((Date) item[6]);
+            commodityStatusHistory.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[7]));
+            commodityStatusHistory.setSrCommodityStatusPk((item[8] != null)? ((BigDecimal)item[8]).longValue() : 0);
+            commodityStatusHistory.setSrCommodityStatusAuditPk((item[9] != null)? ((BigDecimal)item[9]).longValue() : 0);
+            commodityStatusHistory.setUpdateType(StringHelper.getStringValueFromQueryResult(item[10]));
+            commodityStatusHistory.setSupplierRevision((item[11] != null)? ((BigDecimal)item[11]).longValue() : 0);
+            response.add(commodityStatusHistory);
+        }
+
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A85382E7A9DDE218C09A7EF85E7A3BB7B8CBD5254E04A4BD88F8A22B346AD0D1
+// LINT_TAG 71A910F0EAE6C6E13C2BDD0313AEA28B88C2AF258F2F838FA56A9159F4D131BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,9 @@ public class SupplierPartCertificationsService {
 
     @Autowired
     private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private UtilService utilService;
     
     public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aRequest) {
         List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest.getSupplier(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), aRequest.getActivateSupplierBySiteCode());       
@@ -129,6 +132,8 @@ public class SupplierPartCertificationsService {
         List<SupplierPartCertificationDTO> pnCertificationFromDb = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits);       
         List<SupplierPartCertificationDTO> pnCertDto = req.getPartCertifications();
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
+        String currentUser = utilService.getCurrentLoginId();
+        Date currentDate = dateUtils.getCurrentDBDate();
         /** Delete part certification **/
         for(int j=0; j< pnCertificationFromDb.size(); j++){
             boolean found = false;
@@ -142,7 +147,7 @@ public class SupplierPartCertificationsService {
             if (!found) {
                 SrPnCert srPnCerts = new SrPnCert();
                 BeanUtils.copyProperties(pnCertificationFromDb.get(j), srPnCerts);
-                partCertificationsDAO.deletePnCert(srPnCerts, latestSupplierRevision);
+                partCertificationsDAO.deletePnCert(srPnCerts, latestSupplierRevision, currentUser, currentDate);
             }
         }
         

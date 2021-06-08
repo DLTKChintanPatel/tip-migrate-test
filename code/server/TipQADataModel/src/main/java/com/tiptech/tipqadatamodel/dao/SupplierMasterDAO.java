@@ -1,4 +1,4 @@
-// LINT_TAG 7AC86B6864ACFFD9B788BCB81CC82AA22E595B4158E98F712F7DE5892ED3EED7
+// LINT_TAG F24B84B2040C906D3D43FC57813145DE681933312905A5876D21B633C23F8948
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -739,18 +739,6 @@ public class SupplierMasterDAO {
         return response;    
     }
     
-    public Boolean deleteCommodityStatus(Long srCommodityStatusPk){
-        Session session = sessionFactory.getCurrentSession();
-        
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM SR_COMMODITY_STATUS \n" +
-                    "WHERE SR_COMMODITY_STATUS_PK= :SR_COMMODITY_STATUS_PK");     
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("SR_COMMODITY_STATUS_PK", srCommodityStatusPk);
-        query.executeUpdate();
-        return true;
-    }
-    
     public GUserSettings updateGUserSettings(String loginId, String queryName, String queryDetails, boolean isDefault){
         
         String MODULE = "WEB";
@@ -1017,7 +1005,7 @@ public class SupplierMasterDAO {
             }
 
             if (response) {
-                response = srCommodityStatusDAO.migrateCommodityStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getCommodityStatuses(), ssdmDTO.getCommRefList());
+                response = srCommodityStatusDAO.migrateCommodityStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getCommodityStatuses(), ssdmDTO.getCommRefList(), latestSupplierRevision);
             }
                     
             if (response) {
@@ -1074,6 +1062,8 @@ public class SupplierMasterDAO {
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_SURVEY", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_REPORT_SETUP_HIST", "SUPPLIER", true);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_REPORT_SETUP", "SUPPLIER", true);
+            deleteDefaultExtRecords(session, defaultSiteCode, businessUnit, "SR_COMMODITY_STATUS_AUDIT", "SUPPLIER_NUMBER", false, "SR_COMM_STATUS_AUDIT_EXT", "SR_COMMODITY_STATUS_AUDIT_PK");
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_COMMODITY_STATUS_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_COMMODITY_STATUS", "SUPPLIER_NUMBER", false);
             deleteDefaultExtRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS_AUDIT", "SUPPLIER_NUMBER", false, "SR_PART_NUM_STATUS_AUDIT_EXT", "SR_PART_NUM_STATUS_AUDIT_PK");
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS_AUDIT", "SUPPLIER_NUMBER", false);

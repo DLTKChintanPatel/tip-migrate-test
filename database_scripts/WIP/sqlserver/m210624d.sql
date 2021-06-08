@@ -5,7 +5,7 @@
        date: 09/23/2020
    versions: 10.0.0.15
       issue: TWJ-1016
-       desc: Create index for existing audti trail table: SR_PART_NUMBER_STATUS_AUDIT
+       desc: Create table (if does not exist, as no hbm was there before) and index for existing audti trail table: SR_PART_NUMBER_STATUS_AUDIT
 */
 
 DECLARE @filename varchar(10)

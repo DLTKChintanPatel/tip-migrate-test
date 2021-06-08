@@ -1,4 +1,4 @@
-// LINT_TAG DE40104A4A26E8B35387B6D9F739DF24F7C366CBCF4A831005E8AD71F4EB2F4D
+// LINT_TAG D560260422CA70C1DC4DA4DB727D4D18AC6DBC3A3A50834FBE314FAA3F1AEBFB
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -848,14 +848,14 @@ public final class EnumTypes {
         }
     }
 
-    public enum SR_PART_STAT_RECORD_STATUS {
+    public enum SR_UPDATE_TYPE {
         ADDED("ADDED"),
         UPDATED("UPDATED"),
         DELETED("DELETED");
 
         private final String value;
 
-        SR_PART_STAT_RECORD_STATUS(String value) {
+        SR_UPDATE_TYPE(String value) {
             this.value = value;
         }
 

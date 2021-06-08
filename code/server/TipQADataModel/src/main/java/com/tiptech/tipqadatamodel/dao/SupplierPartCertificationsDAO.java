@@ -1,4 +1,4 @@
-// LINT_TAG 6201FA6CD27E2D522040AB67B45F1ADA47A3795098D380518B6CF8B74AE745CF
+// LINT_TAG 426C511E145F2651321C9896D9B770F81587539FC882595B893261E676930058
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -147,7 +147,7 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         ext.setSrPnCertAudit(audit);
     }
     
-    public Boolean deletePnCert(SrPnCert srPnCert, long supplierRevision) throws Exception{
+    public Boolean deletePnCert(SrPnCert srPnCert, long supplierRevision, String revisedBy, Date dateRevised) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -158,10 +158,12 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
             SrPnCertAudit srPnCertAudit = new SrPnCertAudit();
             BeanUtils.copyProperties(srPnCert, srPnCertAudit); 
             srPnCertAudit.setRecordStatus("REMOVED");
+            srPnCertAudit.setLoginId(revisedBy);
+            srPnCertAudit.setChangeDate(dateRevised);
             setPnCertAuditExt(srPnCert, srPnCertAudit, supplierRevision);
-            session.delete(srPnCert);
             session.save(srPnCertAudit);
-            tx.commit(); 
+            session.delete(srPnCert);
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
