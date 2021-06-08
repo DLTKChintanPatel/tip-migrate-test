@@ -1,4 +1,4 @@
-// LINT_TAG 27EFE72114EF25D5B0AEFA183385E90638C588DBE66DA83903B5605E62247A31
+// LINT_TAG C296735C69660921A01CE486CC8FD5FD8C986AE06981D91F5CB57A8BBAC0AAF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -181,6 +181,13 @@ class ReceivingInspectionController extends ComponentController {
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    if (this.name == "receivingInspectionIdentification") {
+                        this.updateRIIdentification(this);
+                    } else if (this.name == "nonTraceableResultRI") {
+                        this.updateRINonTraceResult(this);
+                    } else if (this.name == "traceableResultRI") {
+                        this.updateRITraceResult(this);
+                    }
                 }
             }
         }
@@ -206,11 +213,11 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -287,7 +294,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements ( ) {
+    loadCustomElements ( isFieldReadOnly = false ) {
         let params = {
             "moduleFk":     1,
             "moduleRev":    this.domain.riSetup.risetupSn,
@@ -310,7 +317,7 @@ class ReceivingInspectionController extends ComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
+                            this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
                             this.RIDrawerView.push(data.elements[i]);
                         }
                     }
@@ -627,6 +634,26 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             return null;
         }
+    }
+
+    notAllowedInitForSrcInspRec() {
+        if (this.domain.currentSelectedRI) {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
+                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    isReadOnlyInspectionRecord() {
+        if (this.domain.currentSelectedRI) {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus != "W"
+                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                return true;
+            }
+        }
+        return false;
     }
 
     checkNavigationValidity() {

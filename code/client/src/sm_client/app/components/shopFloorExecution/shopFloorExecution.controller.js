@@ -1,4 +1,4 @@
-// LINT_TAG FE40A02104A0D7B196944F6B8C90EDA49F3F92B9C93EF7D34336D3F71F6ECA53
+// LINT_TAG CDCEF47134674D1ECADD60B5AB9D6CACD828F456BBBE56B5B21277CBD1980A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9299,6 +9299,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     printTraveler() {
+        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
+        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
+        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
         this.domain.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.loadOperationsList();
@@ -9416,7 +9419,16 @@ class ShopFloorExecutionController extends ComponentController {
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
+        params.includeBatchData = this.includeBatchData;
+        params.includeInstructions = this.includeInstructions;
+        params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
         return params;
+    }
+
+    updateLocalStorage() {
+        window.localStorage.setItem('includeBatchData', this.includeBatchData);
+        window.localStorage.setItem('includeInstructions', this.includeInstructions);
+        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges);
     }
 
     getSelectedWorkOrderSteps() {
@@ -16630,28 +16642,30 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.jQueryEvent.key);
-            switch (e.jQueryEvent.key) {
-                case "Enter":
-                    if (self.domain.lastEditedSerializedGridCell == 'serialNumber') {
-                        e.handled = true;
-                    } else if (self.domain.lastEditedSerializedGridCell == 'workOrder') {
-                        e.handled = true;
-                        self.domain.focusWorkOrderCell = false;
-                        focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
-                        getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
-                    }
-                    break;
-                case "Tab":
-                    if (self.domain.lastEditedSerializedGridCell == 'serialNumber') {
-                        e.handled = true;
-                    } else if (self.domain.lastEditedSerializedGridCell == 'workOrder') {
-                        e.handled = true;
-                        self.domain.focusWorkOrderCell = false;
-                        focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
-                        getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
-                    }
-                    break;
+            if (e.jQueryEvent) {
+                $log.info('onKeyDown', e.jQueryEvent.key);
+                switch (e.jQueryEvent.key) {
+                    case "Enter":
+                        if (self.domain.lastEditedSerializedGridCell == 'serialNumber') {
+                            e.handled = true;
+                        } else if (self.domain.lastEditedSerializedGridCell == 'workOrder') {
+                            e.handled = true;
+                            self.domain.focusWorkOrderCell = false;
+                            focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                            getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                        }
+                        break;
+                    case "Tab":
+                        if (self.domain.lastEditedSerializedGridCell == 'serialNumber') {
+                            e.handled = true;
+                        } else if (self.domain.lastEditedSerializedGridCell == 'workOrder') {
+                            e.handled = true;
+                            self.domain.focusWorkOrderCell = false;
+                            focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                            getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                        }
+                        break;
+                }
             }
         };
 

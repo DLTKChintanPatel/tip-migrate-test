@@ -1,4 +1,4 @@
-// LINT_TAG 1B249955F92100EA3E1D997DB6462487B6FDC94093BFD0BAB671F232BAC17B8E
+// LINT_TAG 3F2C8D8909F6A6C93E15AD81A1537559DC7B2A90A822669FC3965C1799B036E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -180,7 +180,6 @@ import './ipInspect/ipReport/ipFai/ipFai';
 import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import './receivingInspection/riReports/riFaiReport/riFaiReport';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
-
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
@@ -200,7 +199,11 @@ import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqE
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfedashboard/sfedashboard';
 import './riskManagement/riskManagement';
+import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
+// import rskVoid from './codeMaintenance/rskVoid/rskVoid';
+import rskReports from './riskManagement/rskReports/rskReports';
 import './dataSegmentExport/dataSegmentExport';
+import './bubble/bubble';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -395,9 +398,12 @@ export default angular.module('app.components', [
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
-
+    rskType.name,
+    // rskVoid.name,
+    rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     lotCertificationLetter.name,
+    'bubble',
 ])
     .controller('ComponentController', ComponentController);

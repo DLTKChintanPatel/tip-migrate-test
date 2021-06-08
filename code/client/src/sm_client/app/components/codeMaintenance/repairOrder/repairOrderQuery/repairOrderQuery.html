@@ -145,7 +145,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.quantity"
+                    <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" ng-model="vm.domain.queryData.quantity"
                     ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:14')" >
                 </div>
             </div>
@@ -154,7 +154,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyReceived"
+                    <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" ng-model="vm.domain.queryData.qtyReceived"
                     ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_RECEIVED, 'Quantity_Received', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:15')" >
                 </div>
             </div>
@@ -163,7 +163,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyShipped"
+                    <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" ng-model="vm.domain.queryData.qtyShipped"
                     ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_SHIPPED, 'Quantity_Shipped', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:16')" >
                 </div>
             </div>
@@ -172,17 +172,8 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyInWip"
+                    <input type="text" validate-number oninput="makeValidFloatingPointData(this, 10, 4)" class="form-control" ng-model="vm.domain.queryData.qtyInWip"
                     ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_IN_WIP, 'Quantity_WIP', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:17')" >
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:18')" >
                 </div>
             </div>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 1CE5929E861659735D9FB9E23FBFA226D599E548953F3161A994B2BF744AA815
+// LINT_TAG DA1BA8C64A70B18C24CB708443AC9D2AC4B6327C081DCA6CA780F59DA2D698E1
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -56,7 +56,13 @@ class ReceivingInspectionModuleController {
         data.riPwadmin.allowMassUpdateRi = data.riPwadmin.allowMassUpdateRi == 'T' ? true : false;
         data.riPwadmin.alwApproveInsp = data.riPwadmin.alwApproveInsp == 'T' ? true : false;
         data.riPwadmin.alwUnapproveInsp = data.riPwadmin.alwUnapproveInsp == 'T' ? true : false;
-
+        if (data.riPwadmin.riPwadminExt) {
+            data.riPwadmin.allowUserToEditSrcInsp = data.riPwadmin.riPwadminExt.allowUserToEditSrcInsp === 'T' ? true : false;
+            data.riPwadmin.riPwadminExtPk =  data.riPwadmin.riPwadminExt.riPwadminPk;
+        } else {
+            data.riPwadmin.allowUserToEditSrcInsp = 'T';
+            data.riPwadmin.riPwadminExtPk = 0;
+        }
         return data;
     }
 
@@ -90,6 +96,12 @@ class ReceivingInspectionModuleController {
         receivingInspection.alwUnapproveInsp = receivingInspection.alwUnapproveInsp == true ? 'T' : 'F';
         if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
+        receivingInspection.riPwadminExt = {
+            'allowUserToEditSrcInsp': receivingInspection.allowUserToEditSrcInsp ? 'T' : 'F',
+            'businessUnit':          receivingInspection.businessUnit,
+            'securityGroup':         receivingInspection.securityGroup,
+            'riPwadminPk':           receivingInspection.riPwadminExtPk
+        };
         return receivingInspection;
     }
 

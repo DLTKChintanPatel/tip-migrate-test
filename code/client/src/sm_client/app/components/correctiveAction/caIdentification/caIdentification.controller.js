@@ -1,4 +1,4 @@
-// LINT_TAG 1C9C55FEDCBD294A934997DBB9160BDFBE99D1860FE9D13B1D12CA3A93D5CE5E
+// LINT_TAG BEC5592A00546B996624D3C1F3B5A003298DA2DAA023122690B8D2493ED7E843
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2170,12 +2170,13 @@ class CaIdentificationController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = (this.caRecord && this.caRecord.typeRev) ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+            let caTypeBusinessUnit = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'caIdentification',
                 "typeCode":     caType,
                 "typeRev":      caTypeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -2531,7 +2532,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     caType,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
@@ -3146,23 +3147,36 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caLinkedDocumentModified = false;
             this.caLinkedDocumentModifiedRow = null;
             this.caLinkedDocumentSavedRow = null;
-            let params = {
-                "casn":         this.caRecord.casn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.caIdentificationService.getCaLinkedDocumentList(params).then(data => {
-                if (data.message) {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.caLinkedDocumentGridData = data.linkedDocumentList;
-                    this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
-                    if (this.isCaCreatingFromNc()) {
-                        this.initializeCaLinkedDocModFromNC();
+            //Dont need to query when no casn.
+            if (this.caRecord.casn) {
+                let params = {
+                    "casn":         this.caRecord.casn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.caIdentificationService.getCaLinkedDocumentList(params).then(data => {
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.caLinkedDocumentGridData = data.linkedDocumentList;
+                        this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
+                        if (this.isCaCreatingFromNc()) {
+                            this.initializeCaLinkedDocModFromNC();
+                        }
                     }
+                    getGridInstance(this.caLinkedDocumentGridContainer).refresh();
+                });
+            } else {
+                this.caLinkedDocumentGridData = [];
+                this.caLinkedDocumentGridDataOrig = [];
+                if (this.isCaCreatingFromNc()) {
+                    this.initializeCaLinkedDocModFromNC();
                 }
-                getGridInstance(this.caLinkedDocumentGridContainer).refresh();
-            });
+                let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
+                if (dataGrid) {
+                    dataGrid.refresh();
+                }
+            }
         }
     }
 

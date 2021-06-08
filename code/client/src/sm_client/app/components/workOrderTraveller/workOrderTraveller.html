@@ -45,12 +45,26 @@
                         <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeBatchData" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeBatchData" ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
                         <label for="partrevision">{{vm.vari[0].PART_REVISION}}</label>
                         <input class="form-control input-sm" maxlength="20" ng-model="vm.record.partRevision"
                             capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:2')">
+                    </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeInstructions" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeInstructions" ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}">{{vm.vari[0].INCLUDE_INSTRUCTIONS}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -63,6 +77,13 @@
                             </datalist>
                             <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-6" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeTimeCharges" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
                     </div>
                 </div>
                 <div class="row">

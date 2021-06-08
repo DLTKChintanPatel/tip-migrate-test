@@ -1,4 +1,4 @@
-// LINT_TAG BFAF14E5BB437E58F99EB52939699336D4636331EDF3CA50642BD3286A0F98E9
+// LINT_TAG 2ECA874B40807EA37B9B358CC48DEA390232D5FFCA79C51CB83EC3F91B330ECE
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class AssetCriticalitycodeListController extends AssetCriticalitycodeController {
-    constructor(assetCriticalitycodeListService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, $location, $timeout, assetcriticalitycodeservice) {
-        super(assetCriticalitycodeListService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope);
+    constructor(assetCriticalitycodeListService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetcriticalitycodeservice) {
+        super(assetCriticalitycodeListService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -24,8 +24,10 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
         let self = this;
 
         this.routingListGridData = [];
+        this.domain.currentGridResults = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
+            this.domain.currentGridResults = this.domain.originalGridData;
         }
 
         this.domain.mapSource = new DevExpress.data.DataSource({

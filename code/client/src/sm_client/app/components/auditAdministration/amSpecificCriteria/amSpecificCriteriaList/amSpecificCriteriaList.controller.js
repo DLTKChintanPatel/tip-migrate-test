@@ -1,4 +1,4 @@
-// LINT_TAG 404D93296F6BBEF8BA3BADB6FCEF4D3BEA48368A34139CDCB59B0D4853D5612C
+// LINT_TAG E8CE881EB1C7A159DE5B6A9174B5E5E0089FC5252C25363CAA4C50CBF0D0531A
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
-    constructor ( amSpecificCriteriaService, dataService, amspecificcriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'amSpecificCriteriaList', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( amSpecificCriteriaService, dataService, amspecificcriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'amSpecificCriteriaList', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
 
         this.scope = $scope;
         this.location = $location;
@@ -238,17 +238,17 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'scoringMinimum',
+                "dataField": 'minScore',
                 "caption":   lang.MINIMUM
             },
             {
                 "alignment": 'center',
-                "dataField": 'scoringMaximum',
+                "dataField": 'maxScore',
                 "caption":   lang.MAXIMUM
             },
             {
                 "alignment": 'center',
-                "dataField": 'scoringWeight',
+                "dataField": 'weight',
                 "caption":   lang.WEIGHT
             },
             {
