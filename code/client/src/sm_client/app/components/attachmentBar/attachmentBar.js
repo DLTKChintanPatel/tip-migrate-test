@@ -1,4 +1,4 @@
-// LINT_TAG 10FDA6D8F3F04F34165F361F357C191EB55B91FAFDF9241E075FF76B2CE60289
+// LINT_TAG 6F394AEC64A3D865BD934632FA2F287D24CA09019CE948F2A2805A0D9E37F7B9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1117,10 +1117,14 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                     thisScope.downloadFileToDirectory(aFile);
                                 } else {
                                     window.showDirectoryPicker().then(directoryHandle => {
-                                        directoryHandle.requestPermission({ "mode": 'readwrite' }).then(() => {
-                                            dataService.directoryHandle = directoryHandle;
-                                            thisScope.downloadFileToDirectory(aFile);
+                                        directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
+                                            if (isGranted == 'granted') {
+                                                dataService.directoryHandle = directoryHandle;
+                                                thisScope.downloadFileToDirectory(aFile);
+                                            }
+                                        }, () => {
                                         });
+                                    }, () => {
                                     });
                                 }
                             }, () => {
