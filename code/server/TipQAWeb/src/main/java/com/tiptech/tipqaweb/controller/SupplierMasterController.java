@@ -1422,4 +1422,20 @@ public class SupplierMasterController {
         }
         return response;
     }
+
+    @RequestMapping(value = "sm/getDocumentsForSupplierRevision", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getDocumentsForSupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getDocumentsForSupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

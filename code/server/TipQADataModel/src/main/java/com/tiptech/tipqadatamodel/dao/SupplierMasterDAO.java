@@ -1017,7 +1017,7 @@ public class SupplierMasterDAO {
             }
             
             if (response) {
-                response = gDmVendorRelDAO.migrateDmVendorRels(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getDmVendorRels(), ssdmDTO.getDmsnList());
+                response = gDmVendorRelDAO.migrateDmVendorRels(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getDmVendorRels(), ssdmDTO.getDmsnList(), latestSupplierRevision);
             }
             
             if (response) {
@@ -1069,6 +1069,7 @@ public class SupplierMasterDAO {
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL_HIST", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "CA_SUPREC_POP_DETAIL", "SUPPLIER", false);
         

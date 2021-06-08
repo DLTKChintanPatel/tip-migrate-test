@@ -71,9 +71,9 @@ public class SrCommodityStatusDAO extends BaseDAO {
         return srCommodityStatus;
     }
 
-    private SrCommodityStatusAudit makePartNumStatusAuditRecord(SrCommodityStatus srCommodityStatus,
-                                                                long supplierRevision,
-                                                                EnumTypes.SR_UPDATE_TYPE updateType) {
+    private SrCommodityStatusAudit makeCommodityStatusAuditRecord(SrCommodityStatus srCommodityStatus,
+                                                                  long supplierRevision,
+                                                                  EnumTypes.SR_UPDATE_TYPE updateType) {
         SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
         BeanUtils.copyProperties(srCommodityStatus, audit);
         audit.setSrCommodityStatusAuditPk(0);
@@ -96,7 +96,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(srCommodityStatus);
-            SrCommodityStatusAudit srCommodityStatusAudit = makePartNumStatusAuditRecord(srCommodityStatus, supplierRevision, updateType);
+            SrCommodityStatusAudit srCommodityStatusAudit = makeCommodityStatusAuditRecord(srCommodityStatus, supplierRevision, updateType);
             session.save(srCommodityStatusAudit);
             tx.commit();
             isSuccess = true;
@@ -119,7 +119,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            SrCommodityStatusAudit srCommodityStatusAudit = makePartNumStatusAuditRecord(srCommodityStatus, supplierRevision, EnumTypes.SR_UPDATE_TYPE.DELETED);
+            SrCommodityStatusAudit srCommodityStatusAudit = makeCommodityStatusAuditRecord(srCommodityStatus, supplierRevision, EnumTypes.SR_UPDATE_TYPE.DELETED);
             srCommodityStatusAudit.setWhoModified(revisedBy);
             srCommodityStatusAudit.setDateModified(dateRevised);
             session.save(srCommodityStatusAudit);
@@ -213,7 +213,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
                     BeanUtils.copyProperties(commodityStatus, commodityStatusWithSite);
                     commodityStatusWithSite.setSiteCode(siteCode);
                     session.save(commodityStatusWithSite);
-                    SrCommodityStatusAudit srCommodityStatusAudit = makePartNumStatusAuditRecord(commodityStatusWithSite, supplierRevision, EnumTypes.SR_UPDATE_TYPE.ADDED);
+                    SrCommodityStatusAudit srCommodityStatusAudit = makeCommodityStatusAuditRecord(commodityStatusWithSite, supplierRevision, EnumTypes.SR_UPDATE_TYPE.ADDED);
                     session.save(srCommodityStatusAudit);
                 }
             }

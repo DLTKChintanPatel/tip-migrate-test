@@ -1,9 +1,11 @@
 // LINT_TAG 41E8E33D68F3942547585B1246C59C30FCE51A530A00505CF6FA7EFDD9BF3412
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.dto.SmCommodityStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmCurrentRatingHistory;
+import com.tiptech.tipqadatamodel.dto.SmDocumentHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
@@ -23,6 +25,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -152,6 +155,74 @@ public class SupplierMasterHistDAO extends BaseDAO {
             processCapability.add(capability);
         }
         return processCapability;
+    }
+
+    public List<SmDocumentHistory> getDocumentsForSupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
+        sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_TITLE, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_REV, \n" );
+        sql.append( "       DM_DOCUMENT.DM_STATUS, \n" );
+        sql.append( "       DM_DOCUMENT.DM_TYPE_CODE, \n" );
+        sql.append( "       DM_DOCUMENT.DM_CATEGORY, \n" );
+        sql.append( "       DM_DOCUMENT.DEPT_NUMBER, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_AUTHOR, \n" );
+        sql.append( "       DM_DOCUMENT.OWNER, \n" );
+        sql.append( "       DM_DOCUMENT.DATE_MODIFIED, \n" );
+        sql.append( "       DM_DOCUMENT.FILENAME, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
+        sql.append( "       DM_DOCUMENT.DMRSN, \n" );
+        sql.append( "       G_DM_VENDOR_REL_HIST.G_DM_VENDOR_REL_HIST_PK, \n" );
+        sql.append( "       G_DM_VENDOR_REL_HIST.R_STATUS, \n" );
+        sql.append( "       G_DM_VENDOR_REL_HIST.SUPPLIER_REVISION \n" );
+        sql.append( "FROM DM_DOCUMENT \n" );
+        sql.append( "INNER JOIN G_DM_VENDOR_REL_HIST ON G_DM_VENDOR_REL_HIST.DMSN = DM_DOCUMENT.DMSN \n" );
+        sql.append( "    AND G_DM_VENDOR_REL_HIST.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append("WHERE G_DM_VENDOR_REL_HIST.R_STATUS = 'A' \n");
+        sql.append("AND G_DM_VENDOR_REL_HIST.G_DM_VENDOR_REL_HIST_PK IN ")
+                .append(getHistPkConditionForSupplierChild("G_DM_VENDOR_REL_HIST",
+                        new Pair<>("SUPPLIER", ":SUPPLIER"),
+                        new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                        new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                        new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                        "G_DM_VENDOR_REL_PK",
+                        "G_DM_VENDOR_REL_HIST_PK"
+                ));
+        String extraSelects = " 0 as G_DM_VENDOR_REL_HIST_PK, 'A' as R_STATUS, 0 as SUPPLIER_REVISION";
+        sql.append(" UNION ")
+                .append(DMDocumentDAO.getSQLForReleasesDocumentForPortal("BUSINESS_UNIT", extraSelects));
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        List<Object[]> resultList = query.list();
+
+        List<SmDocumentHistory> documentHistoryList = new ArrayList<>();
+        for (Object[] item : resultList) {
+            SmDocumentHistory document = new SmDocumentHistory();
+            document.setDmsn( item[0] == null ? 0L : (((BigDecimal)item[0]).longValueExact()) );
+            document.setDocumentIdentifier( StringHelper.getStringValueFromQueryResult(item[1] ));
+            document.setDocTitle( StringHelper.getStringValueFromQueryResult(item[2] ));
+            document.setDocRev( StringHelper.getStringValueFromQueryResult(item[3] ));
+            document.setDmStatus( StringHelper.getStringValueFromQueryResult(item[4] ));
+            document.setDmTypeCode( StringHelper.getStringValueFromQueryResult(item[5] ));
+            document.setDmCategory( StringHelper.getStringValueFromQueryResult(item[6] ));
+            document.setDeptNumber( StringHelper.getStringValueFromQueryResult(item[7] ));
+            document.setDocAuthor( StringHelper.getStringValueFromQueryResult(item[8] ));
+            document.setOwner( StringHelper.getStringValueFromQueryResult(item[9] ));
+            document.setDateModified( (Date) item[10] );
+            document.setFilename( StringHelper.getStringValueFromQueryResult(item[11] ));
+            document.setDocReviewDate( (Date) item[12] );
+            document.setDmrsn( item[13] == null ? 0L : (((BigDecimal)item[13]).longValueExact()) );
+            document.setgDmVendorRelHistPk( item[14] == null ? 0L : (((BigDecimal)item[14]).longValueExact()) );
+            document.setRStatus( StringHelper.getStringValueFromQueryResult(item[15] ));
+            document.setSupplierRevision( item[16] == null ? 0L : (((BigDecimal)item[16]).longValueExact()) );
+            documentHistoryList.add(document);
+        }
+        return documentHistoryList;
     }
 
     public List<SmPartStatusHistory> getPartStatusHistory(String supplierNumber, String siteCode, long supplierRevision, String businessUnit){

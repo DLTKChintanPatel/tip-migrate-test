@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.SmCommodityStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SmCurrentRatingHistory;
+import com.tiptech.tipqadatamodel.dto.SmDocumentHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
@@ -2227,8 +2228,8 @@ public class SupplierMasterService {
             gDmVendorRel.setSupplier( req.getSupplier() );
             gDmVendorRel.setWhoModified( req.getOwner() );
             gDmVendorRel.setDateModified(dateUtils.getCurrentDBDate());
-
-            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, session );
+            long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
+            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, supplierRevision, session);
 
             // aging
             DmAging aging = new DmAging();
@@ -2292,8 +2293,8 @@ public class SupplierMasterService {
             gDmVendorRel.setSupplier( req.getSupplier() );
             gDmVendorRel.setWhoModified( req.getOwner() );
             gDmVendorRel.setDateModified( req.getDateModified() );
-
-            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
+            long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
+            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, supplierRevision );
         }
 
         return response;
@@ -2307,7 +2308,8 @@ public class SupplierMasterService {
                 req.getSupplier(),
                 req.getSiteCode(),
                 req.getBusinessUnit() );
-        success = gDmVendorRelDAO.deleteGDmVendorRel( gDmVendorRel );
+        long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
+        success = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate());
 
         return success;
     }
@@ -2729,6 +2731,16 @@ public class SupplierMasterService {
         List<SmCommodityStatusHistory> historyList = supplierMasterHistDAO.getCommodityStatusBySupplierRevision(req.getSupplierNumber(),
                 req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
         for(SmCommodityStatusHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getDocumentsForSupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmDocumentHistory> historyList = supplierMasterHistDAO.getDocumentsForSupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmDocumentHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }
         return response;
