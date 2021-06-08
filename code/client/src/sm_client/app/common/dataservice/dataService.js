@@ -10023,7 +10023,7 @@ class DataService {
     }
 
     saveSfeOperator(params) {
-        return this.doPut('SFEDashboard/saveSfeOoperator', params);
+        return this.doPut('SFEDashboard/saveSfeOperator', params);
     }
 
     saveOrUpdateRiskManagementModule(params) {

@@ -90,3 +90,40 @@
         </div>
     </div>
 </div>
+<!-- Traveler Report model -->
+<div class="modal" id="travelerReportOptionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="col-md-6">{{vm.vari[0].TRAVELER_REPORT_OPTIONS}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.printTraceableConfigReport(true)">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeBatchData" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeBatchData" ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
+                        <br/>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeInstructions" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeInstructions" ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}">{{vm.vari[0].INCLUDE_INSTRUCTIONS}}</label>
+                        <br/>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeTimeCharges" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
+                    </div>
+                </div>
+            </div>    
+        </div>
+    </div>
+</div>

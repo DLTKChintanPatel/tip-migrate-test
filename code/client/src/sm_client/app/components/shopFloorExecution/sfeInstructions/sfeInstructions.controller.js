@@ -1,4 +1,4 @@
-// LINT_TAG D121EC55725B4510B711BA2138F6362EBDCE592FB7F5C10B72A80E6E2CBC566E
+// LINT_TAG 91CB0141FB7BD58205579877C0E11F34866E3712CFAB81B0E570401CA5DF847
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -291,6 +291,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.stopStampClickEventName = 'stopStampEvent';
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
                 element.dataSourceName = 'customElementInstData';
+                if (element.elementType == 'timeControlled') {
+                    element.startDateFieldChangeEventName = 'stampClickEvent';
+                    element.stopDateFieldChangeEventName = 'stopStampEvent';
+                }
                 if (element.elementType === 'datetime') {
                     element.showStampUnStampButton = true;
                 }

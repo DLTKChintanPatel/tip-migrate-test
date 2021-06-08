@@ -15,6 +15,7 @@ class RepairDomain {
         this.originalGridData = [];
         this.gridSettings = {};
         this.routingListGridData = [];
+        this.deleteOrReactivateDataFinished = false;
     }
 
     createRecord() {
