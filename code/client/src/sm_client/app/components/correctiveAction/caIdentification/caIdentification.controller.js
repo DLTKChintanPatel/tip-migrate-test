@@ -1,4 +1,4 @@
-// LINT_TAG 40782EF6D4208DE39CA386093B33CE35C1E08401C05BB26C965942421A6D320C
+// LINT_TAG BEC5592A00546B996624D3C1F3B5A003298DA2DAA023122690B8D2493ED7E843
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3147,23 +3147,36 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caLinkedDocumentModified = false;
             this.caLinkedDocumentModifiedRow = null;
             this.caLinkedDocumentSavedRow = null;
-            let params = {
-                "casn":         this.caRecord.casn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.caIdentificationService.getCaLinkedDocumentList(params).then(data => {
-                if (data.message) {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.caLinkedDocumentGridData = data.linkedDocumentList;
-                    this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
-                    if (this.isCaCreatingFromNc()) {
-                        this.initializeCaLinkedDocModFromNC();
+            //Dont need to query when no casn.
+            if (this.caRecord.casn) {
+                let params = {
+                    "casn":         this.caRecord.casn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.caIdentificationService.getCaLinkedDocumentList(params).then(data => {
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.caLinkedDocumentGridData = data.linkedDocumentList;
+                        this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
+                        if (this.isCaCreatingFromNc()) {
+                            this.initializeCaLinkedDocModFromNC();
+                        }
                     }
+                    getGridInstance(this.caLinkedDocumentGridContainer).refresh();
+                });
+            } else {
+                this.caLinkedDocumentGridData = [];
+                this.caLinkedDocumentGridDataOrig = [];
+                if (this.isCaCreatingFromNc()) {
+                    this.initializeCaLinkedDocModFromNC();
                 }
-                getGridInstance(this.caLinkedDocumentGridContainer).refresh();
-            });
+                let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
+                if (dataGrid) {
+                    dataGrid.refresh();
+                }
+            }
         }
     }
 

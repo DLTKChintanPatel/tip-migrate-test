@@ -1,4 +1,4 @@
-// LINT_TAG 5DEC570BCB8F78ABF23936973D3D2E611D2AC120BFF0DF00E6C0867E32DA6AEE
+// LINT_TAG 93D58145201761E7D0602B6C629C3C95B2F19EDFE583A0C189745E52E91F7894
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
-    constructor ( amSpecificCriteriaDetailService, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'amSpecificCriteriaDetail', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( amSpecificCriteriaDetailService, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'amSpecificCriteriaDetail', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

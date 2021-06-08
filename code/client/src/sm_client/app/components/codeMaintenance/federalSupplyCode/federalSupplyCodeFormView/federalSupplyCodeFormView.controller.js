@@ -1,10 +1,10 @@
-// LINT_TAG DD57959ABCCA2CDC2D7B1A0793F5E5C8CDEB81FC00BAA10514B224230036C8C6
+// LINT_TAG A48BEC5F733322D29FA00C335B77FDB5A2F745467D32F1C49440C75EF01462BA
 'use strict';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
 
 class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
-    constructor(federalSupplyCodeFormViewService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, $location, $timeout, federalsupplycodeservice) {
-        super(federalSupplyCodeFormViewService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope);
+    constructor(federalSupplyCodeFormViewService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, federalsupplycodeservice) {
+        super(federalSupplyCodeFormViewService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
