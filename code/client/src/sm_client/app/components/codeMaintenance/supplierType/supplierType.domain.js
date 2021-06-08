@@ -1,3 +1,4 @@
+// LINT_TAG 6FB8ABC93C4982739EC31688045D5966253170B861094373AB783C547D998E5F
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +13,10 @@ class SupplierTypeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
     createRecord() {
