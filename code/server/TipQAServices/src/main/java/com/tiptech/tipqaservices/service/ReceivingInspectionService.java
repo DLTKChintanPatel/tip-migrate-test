@@ -1,4 +1,4 @@
-// LINT_TAG 8C96679FDF05C84FAD3E0C0CDA412A5EEEEE965F33299C43708FCE28902D8754
+// LINT_TAG 5999A37FC57CD1AF0C587B90021B52C0EF9DF8CCD7CD618A7B2E316A21F6F5EC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2454,7 +2454,7 @@ public class ReceivingInspectionService {
             attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
 
             BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
-            copyToRequestDTO.setModuleType("G");    //TODO - at some point we need to change this to RI and write a migration script to move all attachment from G to RI
+            copyToRequestDTO.setModuleType("RI");    //The converter program, ConvertRiResult, has been written
             copyToRequestDTO.setBusinessUnit( receiverResult.getBusinessUnit() );
             attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
 
@@ -7659,7 +7659,7 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver()) && MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType())) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");

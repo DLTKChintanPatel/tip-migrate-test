@@ -14,10 +14,10 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="30" splitType="Immediate">
+		<band height="22" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
-				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="306" y="7" width="150" height="15" backcolor="#C2C2C2" uuid="816cc814-1c71-4129-96a9-4284b6f57bc0">
+				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="306" y="4" width="150" height="15" backcolor="#C2C2C2" uuid="816cc814-1c71-4129-96a9-4284b6f57bc0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -26,7 +26,7 @@
 				<textFieldExpression><![CDATA["Shop Data"]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="30">
+		<band height="22">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$P{shopDataBatchList} != null && $P{shopDataBatchList}.size() > 0]]></printWhenExpression>
 			<subreport>
