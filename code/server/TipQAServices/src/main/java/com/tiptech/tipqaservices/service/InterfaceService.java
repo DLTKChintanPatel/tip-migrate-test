@@ -1,4 +1,4 @@
-// LINT_TAG E3D4FE47ED1E0EE246DD47D4F4F31A9B273E18DA3FB6BC180CAC37A60C8139B5
+// LINT_TAG F812D0F0713DCB9F3B90D51989A81B92C2BD7EE770E7636A6FAFA73C2873FDB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -712,7 +712,7 @@ public class InterfaceService {
             case "ItemMaster":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgItemMaster.class,"itemMaster");
                 classes.add(columnsSet1);
-                if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(!EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)) {
                     columnsSet2 = getAgentMaintenanceGridColumns(StgAltItem.class, "altItem");
                     classes.add(columnsSet2);
                 }
@@ -1821,8 +1821,7 @@ public class InterfaceService {
                             response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO));
                         }
                         gridResults.setStgItemMasterData(stgItemMasterData);
-                    } else if( !StringHelper.isNullorEmpty(request.getParentTable()) && "altItem".equals(request.getParentTable()) &&
-                            (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType))){
+                    } else if( !StringHelper.isNullorEmpty(request.getParentTable()) && "altItem".equals(request.getParentTable()) && !EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)){
                         List<StgAltItem> stgAltItemData;
                         AgentMaintenanceGridDataQueryDTO<StgAltItem> altItemGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgAltItem.class, request, false);
                         stgAltItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(altItemGridDataQueryDTO);
@@ -2959,6 +2958,9 @@ public class InterfaceService {
             case ORACLE:
                 missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP" };
                 break;
+            case SAP:
+                missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP", "WORK_ORDER"};
+                break;
             default:
                 break;
         }
@@ -2979,6 +2981,13 @@ public class InterfaceService {
                         "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE", "TRACE_BY_SHELF_LIFE",
                         "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER", "LL_COMPONENT_RELEASE",
                         "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB"};
+                break;
+            case SAP:
+                missingColumns = new String[]{ "LL_PART_REV" ,"STEP_ORDER", "LIFE_CYCLE_DURATION", "LL_CUST_CODE", "LL_REF_DESIGNATOR",
+                        "LL_COMPONENT_FIND_NUMBER", "LL_COMPONENT_LN_NUMBER", "LL_COMPONENT_RELEASE","LL_COMPONENT_TYPE", "LL_COMPONENT_BOM_CONFIG_ID",
+                        "LL_MAKE_BUY", "ITEM_TYPE", "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE",
+                        "TRACE_BY_SHELF_LIFE", "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER",
+                        "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB", "LL_QTY_TYPE", "ATTACHMENT_GRP"};
                 break;
             default:
                 break;

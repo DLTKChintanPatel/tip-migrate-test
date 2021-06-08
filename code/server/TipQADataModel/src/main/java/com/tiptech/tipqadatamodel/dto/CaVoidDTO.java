@@ -1,4 +1,4 @@
-// LINT_TAG 695AB81A2401EA576B55D5764B6164A8F2A6B9F4ED5E3C6B4C3404173658D5C7
+// LINT_TAG D0F7C7B190AD107C0B064C9F6512AA2880DF7D564D3EB705D379E92FC41A15FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,15 @@ public class CaVoidDTO extends RequestDTO {
     private Long typeRev;
     private List<CustomDataDTO> additionalFields;
     private Long attachmentGrp;
+    private String ncNumber;
+
+    public String getNcNumber() {
+        return ncNumber;
+    }
+
+    public void setNcNumber(String ncNumber) {
+        this.ncNumber = ncNumber;
+    }
 
     public CaVoidDTO() {
     }

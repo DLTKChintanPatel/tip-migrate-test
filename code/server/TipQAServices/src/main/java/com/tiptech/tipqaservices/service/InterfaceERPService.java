@@ -1,4 +1,4 @@
-// LINT_TAG F6245B5B296FAE091D89D86D5D36FADD0BDB957B9193231C683E95B75C8A6554
+// LINT_TAG D9B2687FAEADBFA009B1F3D9DC0581D0E0AEC798E2DE0811B51D063895DA4C9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,9 +12,9 @@ import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -149,7 +149,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         int reConnectTry = 0;
         boolean canOpen = false;
         while (reConnectTry < 3) {
-            if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+            if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()) ||
+                    agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
                 canOpen = checkRestConnection(agentInfo);
             } else {
                 canOpen = checkDbConnection(agentInfo);
@@ -178,7 +179,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setUsername(interfaceProfile.getSchemaName());
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
-        if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+        if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()) || agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
             restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '43' and Werks eq '0001' &$expand=NavItemPartNo&"); //todo ASk question about test URL
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
@@ -559,16 +560,16 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
     }
 
-    public void logExceptionForAgent(Exception ex, String functionName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+    public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception{
         String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                functionName + " Exception: " + ex.getMessage(), logs, stackTrace);
+        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                functionName + " Exception: " + ex.getMessage() +"\n" + stackTrace);
         logger.error(functionName + " Exception: ", ex);
     }
 
-    public void completeAgentLogForAgent(String AgentName, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
-        agentLog.pushAgentLog(logs, true);
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
+    public void completeAgentLogForAgent(String AgentName, InterfaceAgentLogDTO logDTO) throws Exception {
+        agentLog.pushAgentLog(logDTO.getLogs(), true);
+        agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + AgentName);
     }
 
 

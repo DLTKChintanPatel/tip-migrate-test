@@ -1,4 +1,4 @@
-// LINT_TAG 28147F417BDF0BEF792CFFF6341F5CD7FF91B0F3B08622766FF197707F204413
+// LINT_TAG CF3C1E595BE228E79D360D58EBB9B1F461400AC630859CC98D670C2C10FD5718
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -23,6 +22,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -202,15 +202,16 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
         }
     }
     
-    public Boolean deleteGtPreventMaintenance(String businessUnit, String toolNum, String pmType) {
+    public Boolean deleteGtPreventMaintenance(String businessUnit, String toolNum, String pmType, long gtPmSn) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM GT_PREVENT_MAINTENANCE WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND PM_TYPE = :pmType ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        sb.append("DELETE FROM GT_PREVENT_MAINTENANCE WHERE BUSINESS_UNIT = :businessUnit AND TOOL_NUM = :toolNum AND PM_TYPE = :pmType AND GT_PM_SN = :gtPmSn");
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("toolNum", toolNum);
         query.setParameter("pmType", pmType);
+        query.setParameter("gtPmSn", gtPmSn);
         query.executeUpdate();
         return true;
     }

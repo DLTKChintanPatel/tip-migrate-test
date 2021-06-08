@@ -1,4 +1,4 @@
-// LINT_TAG 5F2D0D962581F838954F1F910AE8CD67A1C83F6AFF496D6AB14C62F9ED37DF58
+// LINT_TAG D08F0EAA81165F15A6053B8BE9044DE0BAFD58B352A7880A0B54667440D3E2CB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -299,6 +299,7 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
     public void setAlwUnapproveInsp(String alwUnapproveInsp) {
         this.alwUnapproveInsp = alwUnapproveInsp;
     }
+
 }
 
 

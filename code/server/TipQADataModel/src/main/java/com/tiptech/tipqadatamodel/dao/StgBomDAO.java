@@ -1,4 +1,5 @@
-// LINT_TAG 1FF9FA9C99A323A56EE2F0AEC92D73A19D425C57107C80106FE0D9AB92A1832D
+// LINT_TAG 8F270AA7281A377B89CA4D3D0CBC93AE0AD5DD88F3473A4DEDF947B6091D28A6
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -362,15 +363,6 @@ public class StgBomDAO {
         return stgBomLower;
     }
 
-    public String getMakeBuyValue(GItemMaster itemMaster) {
-        if("T".equals(itemMaster.getItemMake())) {
-            return "M";
-        }
-        if("T".equals(itemMaster.getItemBuy())) {
-            return "B";
-        }
-        return null;
-    }
 
     public SnBomLower setAdditionalLowerBomValueFromItemMaster(SnBomLower snBomLower, GItemMaster itemMaster) {
         snBomLower.setSoftwareRequired(itemMaster.getSoftwareRequired());
@@ -379,6 +371,16 @@ public class StgBomDAO {
         snBomLower.setSoftwareType(itemMaster.getSoftwareType());
         snBomLower.setLlMakeBuy(getMakeBuyValue(itemMaster));
         return  snBomLower;
+    }
+
+    public String getMakeBuyValue(GItemMaster itemMaster) {
+        if("T".equals(itemMaster.getItemMake())) {
+            return "M";
+        }
+        if("T".equals(itemMaster.getItemBuy())) {
+            return "B";
+        }
+        return null;
     }
 
     public SnBomLower setLowerBomValueFromItemMaster(SnBomLower snBomLower, GItemMaster itemMasterForBom) {

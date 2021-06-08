@@ -1,4 +1,4 @@
-// LINT_TAG 40DE47ECB6EAE000F32F81769DB4D788409DB88DFFAF43449C758E650190D1F5
+// LINT_TAG ED6234D76583E25F35BB97AA01D402979F5FB573F0C82628B2C2FC2270F43C59
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3772,7 +3772,7 @@ public class TraceableConfigurationListService {
 
                 SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
                 if("T".equals(snSetup.getIncludeWoTravelerInGenealogy())){
-                    includeWoTravelerReportInGenealogyForHeader(request.getSelectedIndenturedRecord(), topLevelFolderPath);
+                    includeWoTravelerReportInGenealogyForHeader(request.getSelectedIndenturedRecord(), topLevelFolderPath, request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges());
                 }
 
                 populateSubFoldersWithReport(printableList, request);
@@ -3932,29 +3932,32 @@ public class TraceableConfigurationListService {
             }
             SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getSelectedIndenturedRecord().getBusinessUnit());
             if("T".equals(snSetup.getIncludeWoTravelerInGenealogy())){
-                includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, partNumber, serialNumber, lotCode);
+                includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, partNumber, serialNumber, lotCode, request.isIncludeBatchData(), request.isIncludeInstructions(), request.isIncludeTimeCharges());
             }
         }
     }
 
     private void includeWoTravelerReportInGenealogyForHeader(TraceableIndenturedTreeView viewIndentureTopRow
-            , String topLevelPath) throws Exception {
+            , String topLevelPath, boolean includeBatchData, boolean includeInstructions, boolean includeTimeCharges) throws Exception {
         Pair<TraceableIndenturedTreeView, String> printableItem = new Pair<>(viewIndentureTopRow, topLevelPath);
         Map<String, ReportResponseDTO> travelerReportMap = new HashMap<>();
         includeWoTravelerReportInGenealogy(travelerReportMap, printableItem, viewIndentureTopRow.getPartNumber(),
-                viewIndentureTopRow.getSerialNumber(), viewIndentureTopRow.getLotCode());
+                viewIndentureTopRow.getSerialNumber(), viewIndentureTopRow.getLotCode(), includeBatchData, includeInstructions, includeTimeCharges);
     }
 
     private void includeWoTravelerReportInGenealogy(Map<String, ReportResponseDTO> travelerReportMap,
                                                     Pair<TraceableIndenturedTreeView, String> printableItem,
-                                                    String partNumber, String serialNumber, String lotCode) throws Exception {
+                                                    String partNumber, String serialNumber, String lotCode, boolean includeBatchData, boolean includeInstructions, boolean includeTimeCharges) throws Exception {
         String workOrder = getWorkOrderForTravelerReport(printableItem.getLeft().getWorkOrder(),
                 lotCode, serialNumber, partNumber, printableItem.getLeft().getBusinessUnit());
 
         WorkOrderQueryRequestDTO travelerReportRequest = new WorkOrderQueryRequestDTO();
         travelerReportRequest.setWorkOrder(workOrder);
         travelerReportRequest.setBusinessUnit(printableItem.getLeft().getBusinessUnit());
-
+        travelerReportRequest.setIncludeBatchData(includeBatchData);
+        travelerReportRequest.setIncludeInstructions(includeInstructions);
+        travelerReportRequest.setIncludeTimeCharges(includeTimeCharges);
+        
         String filePath = printableItem.getRight()  + File.separator + workOrder + "_" + "Traveler report";
 
         if(travelerReportMap.containsKey(workOrder)){

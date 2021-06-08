@@ -1,4 +1,4 @@
-// LINT_TAG 2FA12A67DBED8F7246647BA392AC92E419323C50533154576B4A8A1956D1C816
+// LINT_TAG 51EADD22066401F2C540DB9C409645F0C87A6C6292CB42318429FD85BC7811DF
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.domain.GCritAttach;
@@ -11,6 +11,7 @@ import com.tiptech.convertriresult.domain.RiResultAudit;
 import com.tiptech.convertriresult.domain.RiSrcResult;
 import com.tiptech.convertriresult.domain.RiSrcResultAudit;
 import com.tiptech.convertriresult.domain.ZNextId;
+import com.tiptech.convertriresult.util.EnumTypes;
 import com.tiptech.convertriresult.util.HostConnectionUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
@@ -47,7 +48,15 @@ public class ConvertRiResult {
             session = sessionFactory.openSession();
             session.beginTransaction();
 
-            Date startDate = getStartDate();
+            if(!checkUpdate(args[0])) {
+                System.out.println("ConvertRiResult has already been run for this database");
+                session.getTransaction().commit();
+                session.close();
+                sessionFactory.close();
+                return;
+            }
+
+            Date startDate = getStartDate(args[0]);
 
             System.out.println("Start Date: " + startDate);
 
@@ -82,6 +91,11 @@ public class ConvertRiResult {
                 session.getTransaction().commit();
             }
 
+
+            session.beginTransaction();
+            setUpdated(args[0]);
+            session.getTransaction().commit();
+
             session.close();
             sessionFactory.close();
         } else {
@@ -89,9 +103,45 @@ public class ConvertRiResult {
         }
     }
 
-    public Date getStartDate() throws Exception {
+    public String getCheckUpdateFilename(String dbType) {
+        String checkUpdateFilename = null;
+        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+            checkUpdateFilename = "o210604zz";
+        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+            checkUpdateFilename = "m210604zz";
+        }
+        return checkUpdateFilename;
+    }
+
+    public boolean checkUpdate(String dbType) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT UPDATE_FILENAME, VERSION, STARTED, COMPLETED FROM SQL_UPDATE ORDER BY UPDATE_FILENAME DESC;");
+        sql.append("SELECT UPDATE_FILENAME FROM SQL_UPDATE WHERE UPDATE_FILENAME = :checkUpdateFilename AND 1 = 1");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("checkUpdateFilename", getCheckUpdateFilename(dbType));
+        List<String> items = query.list();
+        return items.isEmpty();
+    }
+
+    public void setUpdated(String dbType) throws Exception {
+        Date now = getDBCurrentDate();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("INSERT INTO SQL_UPDATE (UPDATE_FILENAME, VERSION, STARTED, COMPLETED) \n");
+        sql.append("VALUES (:checkUpdateFilename, '10.0.0.16', :now, :now)");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("checkUpdateFilename", getCheckUpdateFilename(dbType));
+        query.setParameter("now", now);
+        query.executeUpdate();
+    }
+
+    public Date getStartDate(String dbType) throws Exception {
+        String limitUpdate = null;
+        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+            limitUpdate = "o200325a";
+        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+            limitUpdate = "m200325a";
+        }
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT UPDATE_FILENAME, VERSION, STARTED, COMPLETED FROM SQL_UPDATE ORDER BY UPDATE_FILENAME DESC");
         NativeQuery query = session.createNativeQuery(sql.toString());
         List<Object[]> items = query.list();
         Date startDate = new SimpleDateFormat("yyyy-MM-dd").parse("2020-03-25");
@@ -99,7 +149,7 @@ public class ConvertRiResult {
             String updateFilename = (String)item[0];
             Date started = (Date)item[2];
             Date completed = (Date)item[3];
-            if(updateFilename.compareTo("m200325a") >= 0) {
+            if(updateFilename.compareTo(limitUpdate) >= 0) {
                 if(!isNull(completed)) {
                     startDate = completed;
                 } else if(!isNull(started)) {
@@ -112,7 +162,7 @@ public class ConvertRiResult {
 
     public List<String> getBusinessUnits() {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT BUSINESS_UNIT FROM G_BUSINESS_UNIT WHERE ATTACHMENT_OBTAIN_TEMPLATE = 'T';");
+        sql.append("SELECT BUSINESS_UNIT FROM G_BUSINESS_UNIT WHERE ATTACHMENT_OBTAIN_TEMPLATE = 'T'");
         NativeQuery query = session.createNativeQuery(sql.toString());
         return query.list();
     }

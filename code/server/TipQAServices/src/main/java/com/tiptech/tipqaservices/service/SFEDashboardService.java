@@ -1,4 +1,4 @@
-// LINT_TAG 1AFE7461F8EAB12648E4473438291EDC146D3EEC53D8508BE8CD5F6C9B916858
+// LINT_TAG 49AB2045A95F2FA3ED2D3C67D144FAAB2B5FD8182756A49D2D24F110B6A161F8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -8,15 +8,14 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SFEDashboardDAO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
-//import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardUnassignedOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEDashboardOperatorStatusDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -26,6 +25,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+
+//import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 
 @Service(value = "SFEDashboardService")
 @Scope("singleton")
@@ -72,7 +73,7 @@ public class SFEDashboardService {
 
     public SFEDashboardOperatorResponseDTO getOperatorStatus(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardOperatorResponseDTO response = new SFEDashboardOperatorResponseDTO();
-        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit()));
+        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit(),request.getInterval()));
         return response;
     }
     public SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(SFEDashboardRecentActivityRequestDTO request) {
@@ -93,16 +94,16 @@ public class SFEDashboardService {
         return response;
     }
 
-//    public SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(SFEDashboardRecentActivityRequestDTO request) {
-//        SFEDashboardUnassignedOperationsResponseDTO response = new SFEDashboardUnassignedOperationsResponseDTO();
-//        response.setSfeUnassignedOperationsDataList(sfeDashboardDAO.getSFEDashboardUnAssignedList(request.getLoginid(),request.getBusinessUnit()));
-//        return response;
-//    }
+    public SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(SFEDashboardOperatorRequestDTO request) {
+        SFEDashboardWorkAssignmentsResponseDTO response = new SFEDashboardWorkAssignmentsResponseDTO();
+        response.setSfeWorkAssignmentsDataList(sfeDashboardDAO.getSFEDashboardWorkAssignmentsList(request.getLoginid(),request.getBusinessUnit(),request.getInterval()));
+        return response;
+    }
 
-//    public boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request, Session session) throws SQLException {
-//        boolean success = false;
-//        success = sfeDashboardDAO.saveSfeOperator(request, session);
-//        return success;
-//    }
+    public BaseDTO saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
+        BaseDTO response = null;
+        sfeDashboardDAO.saveSfeOperator(request);
+        return response;
+    }
 
 }

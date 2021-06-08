@@ -1,4 +1,4 @@
-// LINT_TAG A97AD17DB0A57383F8EFED523F0B2C6015355B7FF0AEB368B67EB3A15EB3AA54
+// LINT_TAG 8A1ED89A9E68FFE8EF32D3F030234D8441C67E44F8B48460C99294BBADC4A2A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,9 +18,13 @@ import org.apache.logging.log4j.Logger;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -106,6 +110,16 @@ public class StgAltItemDAO extends BaseDAO{
             session.close();
         }
         return response;
+    }
+
+    public Long geMaxAltPartSeqNo(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgAltItem.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.setProjection(Projections.max("altPartSeqNo"));
+        Long altPartSeqNo = (Long) cr.uniqueResult();
+        return altPartSeqNo == null ? 0 : altPartSeqNo;
     }
 
     private void validateAltItem(StgAltItem altItem, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {

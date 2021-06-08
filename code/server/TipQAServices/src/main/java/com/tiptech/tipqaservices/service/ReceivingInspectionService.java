@@ -1,4 +1,4 @@
-// LINT_TAG 8C96679FDF05C84FAD3E0C0CDA412A5EEEEE965F33299C43708FCE28902D8754
+// LINT_TAG 7C82B0034A4FFBEF1DE9468B677BCC71F2C4E6210ACE73A19A644E92147F15C2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2454,7 +2454,7 @@ public class ReceivingInspectionService {
             attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
 
             BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
-            copyToRequestDTO.setModuleType("G");    //TODO - at some point we need to change this to RI and write a migration script to move all attachment from G to RI
+            copyToRequestDTO.setModuleType("RI");    //The converter program, ConvertRiResult, has been written
             copyToRequestDTO.setBusinessUnit( receiverResult.getBusinessUnit() );
             attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
 
@@ -2563,7 +2563,7 @@ public class ReceivingInspectionService {
                     }
                 }
 
-                if(req.isCheckForAutomation()) {
+                if(req.isCheckForAutomation() && !"S".equals(riRecord.getInspOrigin())) {
                     boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
                     if(!isFaiRequired) {
                         //Check for automated completion using certified supplier and part
@@ -6353,6 +6353,7 @@ public class ReceivingInspectionService {
         if(gBusinessUnit.getParentBu() != null) {
             buList.add(gBusinessUnit.getParentBu());
         }
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
         riRequest.setBusinessUnit(req.getBusinessUnit());
@@ -6506,6 +6507,19 @@ public class ReceivingInspectionService {
         riRecord.setAttachmentGrp(attachGrp);
         if(req.getAttachmentGrp() != null && req.getAttachmentGrp() > 0) {
             riRecord.setHasInspectorAttach("T");
+        }
+
+        if(!isNull(itemMaster)) {
+            if(!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
+                riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
+            } else {
+                if (!isNullorEmpty(riRecord.getWarehouse())) {
+                    List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), buList);
+                    if ( warehouseList!= null && warehouseList.size()>0) {
+                        riRecord.setLocationAccept(warehouseList.get(0).getLocationAccept());
+                    }
+                }
+            }
         }
 
         receivingDAO.saveRiRecord(session, riRecord);
@@ -7645,7 +7659,7 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver()) && MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType())) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");

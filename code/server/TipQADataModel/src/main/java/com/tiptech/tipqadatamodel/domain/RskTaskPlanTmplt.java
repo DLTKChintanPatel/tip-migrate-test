@@ -1,27 +1,27 @@
-// LINT_TAG 5649597D11BD879867844EF9C6FFCE2372ACD9EFEF5B1DE238E7173C02B4E96D
+// LINT_TAG C387BADE603F7B10B4638F31E1EC7C902082620649573E9575AAB622D50D33D6
 package com.tiptech.tipqadatamodel.domain;
 
 
 public class RskTaskPlanTmplt extends DomainBase {
     private long rskTypeTaskPlanTmpltPk;
-    private String apqType;
+    private String rskType;
     private String templateName;
     private String businessUnit;
 
-    public long getApqTypeTaskPlanTmpltPk() {
+    public long getRskTypeTaskPlanTmpltPk() {
         return rskTypeTaskPlanTmpltPk;
     }
 
-    public void setApqTypeTaskPlanTmpltPk(long apqTypeTaskPlanTmpltPk) {
-        this.rskTypeTaskPlanTmpltPk = apqTypeTaskPlanTmpltPk;
+    public void setRskTypeTaskPlanTmpltPk(long rskTypeTaskPlanTmpltPk) {
+        this.rskTypeTaskPlanTmpltPk = rskTypeTaskPlanTmpltPk;
     }
 
-    public String getApqType() {
-        return apqType;
+    public String getRskType() {
+        return rskType;
     }
 
-    public void setApqType(String apqType) {
-        this.apqType = apqType;
+    public void setRskType(String rskType) {
+        this.rskType = rskType;
     }
 
     public String getTemplateName() {

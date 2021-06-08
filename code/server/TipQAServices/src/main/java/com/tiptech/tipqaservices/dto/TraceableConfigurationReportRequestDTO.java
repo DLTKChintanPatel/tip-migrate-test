@@ -1,4 +1,4 @@
-// LINT_TAG D0E5DEAA2AFF7DFAC88B9DC2B6C244E9E777A4CF5D458C4D095468660414A1E0
+// LINT_TAG 8499FC30E41C8D756B028F97FE5C9247F532EA190BD634D985AD1632825E1DD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,9 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
     private boolean generateIP;
     private boolean generateNC;
     private boolean generateRI;
+    private boolean includeBatchData;
+    private boolean includeInstructions;
+    private boolean includeTimeCharges;
 
     public boolean isGenerateCH() {
         return generateCH;
@@ -86,6 +89,28 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
     public void setTraceableIndenturedTreeView(List<TraceableIndenturedTreeView> traceableIndenturedTreeView) {
         this.traceableIndenturedTreeView = traceableIndenturedTreeView;
     }
-    
-    
+
+    public boolean isIncludeBatchData() {
+        return includeBatchData;
+    }
+
+    public void setIncludeBatchData(boolean includeBatchData) {
+        this.includeBatchData = includeBatchData;
+    }
+
+    public boolean isIncludeInstructions() {
+        return includeInstructions;
+    }
+
+    public void setIncludeInstructions(boolean includeInstructions) {
+        this.includeInstructions = includeInstructions;
+    }
+
+    public boolean isIncludeTimeCharges() {
+        return includeTimeCharges;
+    }
+
+    public void setIncludeTimeCharges(boolean includeTimeCharges) {
+        this.includeTimeCharges = includeTimeCharges;
+    }
 }

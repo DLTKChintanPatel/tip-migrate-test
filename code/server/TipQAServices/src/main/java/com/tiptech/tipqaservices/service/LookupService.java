@@ -1,4 +1,4 @@
-// LINT_TAG 3FF3A9BA9441270D25133AB15377F5F0332718F4B9BD95741BF32B80C1A1CB41
+// LINT_TAG EE83AA3A9B5E9FCEE841EF3B874D43822204BF0DB64D93E11714A930F603653A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,6 +148,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
@@ -968,6 +970,13 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null,null, businessUnits);
         response.setSkillLevelList(skillLevelList);
+        return response;
+    }
+
+    public FindFormSkillPersonnelResponseDTO getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) throws Exception {
+        FindFormSkillPersonnelResponseDTO response = new FindFormSkillPersonnelResponseDTO();
+//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request.getSkillLevel(),request.getBusinessUnit()));
         return response;
     }
 

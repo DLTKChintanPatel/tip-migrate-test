@@ -1,4 +1,4 @@
-// LINT_TAG 45133B313249D8BC32B06C702468FE6E5EA20B56C9DE01D6DAE559FCB749F190
+// LINT_TAG 73851224CFD802BBB98B01689192F6214BAD4382A1A0767FB2D7D7FF22DF6C19
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -35,6 +35,8 @@ public class RICriteriaRecordDTO {
     private String loginId; // ri_result
     private String faiResultTrace;
     private long instAttachmentGrp;
+    private String toolNumbersRequired;
+    private Long minimumNumberToolsRequired;
     
     // misc tables
     private String componentPartDesc; // gItemMaster
@@ -638,5 +640,21 @@ public class RICriteriaRecordDTO {
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
+    }
+
+    public String getToolNumbersRequired() {
+        return toolNumbersRequired;
+    }
+
+    public void setToolNumbersRequired(String toolNumbersRequired) {
+        this.toolNumbersRequired = toolNumbersRequired;
+    }
+
+    public Long getMinimumNumberToolsRequired() {
+        return minimumNumberToolsRequired;
+    }
+
+    public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired) {
+        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
     }
 }

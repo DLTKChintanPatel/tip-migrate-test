@@ -1,4 +1,4 @@
-// LINT_TAG BA0E734E6C1F90AC324406DA7FFA94C09E74BD8BBC3B65D60764721B555026B2
+// LINT_TAG 4F232D9A4D6A704F35464CD5CD11577DB12F4EB0C66432B50B19BF62EC1EAAF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,10 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private int allStepCount;
     private String groupNumber;
     private String changeEventParent;
+
+    private boolean includeBatchData;
+    private boolean includeInstructions;
+    private boolean includeTimeCharges;
 
     public WorkOrderQueryRequestDTO() {
     }
@@ -634,5 +638,29 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setChangeEventParent(String changeEventParent) {
         this.changeEventParent = changeEventParent;
+    }
+
+    public boolean isIncludeBatchData() {
+        return includeBatchData;
+    }
+
+    public void setIncludeBatchData(boolean includeBatchData) {
+        this.includeBatchData = includeBatchData;
+    }
+
+    public boolean isIncludeInstructions() {
+        return includeInstructions;
+    }
+
+    public void setIncludeInstructions(boolean includeInstructions) {
+        this.includeInstructions = includeInstructions;
+    }
+
+    public boolean isIncludeTimeCharges() {
+        return includeTimeCharges;
+    }
+
+    public void setIncludeTimeCharges(boolean includeTimeCharges) {
+        this.includeTimeCharges = includeTimeCharges;
     }
 }

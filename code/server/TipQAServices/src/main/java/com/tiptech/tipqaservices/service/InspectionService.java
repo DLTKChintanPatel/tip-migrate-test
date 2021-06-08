@@ -1,4 +1,4 @@
-// LINT_TAG EFC97DB66F7F35C5D3FF293A8D5143C45FEF1772F1AF1BC18123A3232B314EC8
+// LINT_TAG AC665436942B259E280124070B7A2AAC2DBBD749B093916CEA8D3E195434EF01
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -978,7 +978,7 @@ public class InspectionService {
             //Need to open existing IP if there is one already
             if(req.getSerialList() != null && !req.getSerialList().isEmpty()) { //NOPMD
                 List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
-                if (ipRecordList != null) {
+                if (!ipRecordList.isEmpty()) {
                     Map<Long, IpRecord> ipByIpsn = new HashMap<>();
                     List<Long> ipRecordsSn = new ArrayList<>();
                     for (IpRecord ip : ipRecordList) {

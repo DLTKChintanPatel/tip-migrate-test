@@ -1,4 +1,4 @@
-// LINT_TAG 6D454F176F077F1444B476B344C10F072F4E6A7E566A6E4CE581CDC98B0B92DD
+// LINT_TAG 8A1602239DC1A4511988148115C052C90968321429175F2B9F6B3131456E2249
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,6 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.internal.SessionImpl;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -226,13 +225,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate", gHostTrans.getDateCompleted());
+            query.setParameter("creationDate", gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             if (insertLotNumber) {
                 query.setParameter("lotNumber", gHostTransDisp.getLotCode());
             }
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
+            query.setParameter("transactionDate", gHostTrans.getDateModified());
             if (insertLotExpirationDate) {
                 query.setParameter("lotExpirationDate", gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             }
@@ -311,10 +310,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("lastUpdateDate",now);
             query.setParameter("lastUpdatedBy", transactionOwner);
-            query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
+            query.setParameter("creationDate",gHostTrans.getDateModified());
             query.setParameter("createdBy", transactionOwner);
             query.setParameter("lastUpdateLogin", transactionOwner);
-            query.setParameter("transactionDate", gHostTrans.getDateCompleted());
+            query.setParameter("transactionDate", gHostTrans.getDateModified());
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
             query.setParameter("lotNumber",gHostTransDisp.getLotCode());
             query.executeUpdate();
@@ -1717,9 +1716,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Long insertIntoRcvTransInterfaceForDeliveryEnable(AgentInfoDTO agentInfo, int iter, GHostTrans record, RiPoDistributions riPoDistribution, List<BigDecimal> qtyValues,BigDecimal deliveryQty, String status, Long orgId, Long interfaceTransId, SessionFactory sessionFactoryORA,
                                                              Long logId, List<AgentLogDTO> logs, Date now, Long groupId) throws Exception {
         Long response = null;
-        List<Object[]> queryResult;
+//        List<Object[]> queryResult;
         GWarehouse gWarehouse;
-        List<RiPoDistributions> riPoDistributions;
+//        List<RiPoDistributions> riPoDistributions;
         Session session = null;
         Transaction tx = null;
         try {
@@ -2079,7 +2078,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     private List<Object[]> getBaseSubInvList(
-            Session session, String[] segments, Long orgId,  Date now, String subInvLoc, RiPoDistributions riPoDistributions) {
+            Session session, String[] segments, Long orgId,  Date now, String subInvLoc, RiPoDistributions riPoDistributions) { //NOPMD
 
         StringBuilder sql = new StringBuilder(" select INVENTORY_LOCATION_ID, PHYSICAL_LOCATION_ID, SUMMARY_FLAG, MIXED_ITEMS_FLAG, " +
                 "  STATUS_ID, ENABLED_FLAG, LOCATION_CURRENT_UNITS, EMPTY_FLAG , TASK_ID " +
@@ -2180,8 +2179,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
         Object [] locationControlRecord = locationControlList.get(0);
         Long locationControlCode = ((BigDecimal) locationControlRecord[0]).longValue();
-        Long restrictedSubInventory;
-        Long restrictedLocator;
+        Long restrictedSubInventory; //NOPMD
+        Long restrictedLocator; //NOPMD
         if(locationControlRecord[16] != null) {
             restrictedSubInventory = ((BigDecimal) locationControlRecord[16]).longValue();
         }
@@ -2523,15 +2522,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             concatSegments.append(locationControlRecord[6]).append(pLocDelimiter);
                       }
                     }
-                    if("SEGMENT4".equals(segmentName)) {
-                        if (locationControlRecord[7] != null && useLocationControlRecord) {
-                            concatSegments.append(locationControlRecord[7]).append(pLocDelimiter);
-                        }
+                    if("SEGMENT4".equals(segmentName) && locationControlRecord[7] != null && useLocationControlRecord) {
+                        concatSegments.append(locationControlRecord[7]).append(pLocDelimiter);
                     }
-                    if("SEGMENT5".equals(segmentName)) {
-                        if (locationControlRecord[8] != null && useLocationControlRecord) {
-                            concatSegments.append(locationControlRecord[8]).append(pLocDelimiter);
-                        }
+                    if("SEGMENT5".equals(segmentName) && locationControlRecord[8] != null && useLocationControlRecord) {
+                        concatSegments.append(locationControlRecord[8]).append(pLocDelimiter);
                     }
                 }
 
@@ -3035,13 +3030,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDisp.setDateModified(now);
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
             Long transactionOwner = getTransactionOwner(agentInfo);
-            boolean tableExists = isRCVSerialsInterfaceExist(agentInfo, session, logId, logs);
+            boolean rcvTableExists = isRCVSerialsInterfaceExist(agentInfo, session, logId, logs);
+            boolean mtlTableExists = isMTLSerialNumberInterfaceExists(agentInfo, session, logId, logs);
 
             nextSequence =  getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
-            if(tableExists) {
+            if(rcvTableExists) {
                 insertIntoRCVSerialNumbersInterface(session, gHostTrans, gHostTransDisp, tx, nextSequence, agentInfo);
-            } else {
+            }
+
+            if (mtlTableExists) {
                 sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE ( ");
                 sql.append(" TRANSACTION_INTERFACE_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, ");
                 sql.append(" CREATED_BY, LAST_UPDATE_LOGIN, PRODUCT_CODE, PRODUCT_TRANSACTION_ID, ");
@@ -3094,7 +3092,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String traceFromHost = getRiRecordTraceFromHost(agentInfo, gHostTrans, orgId, sessionFactoryORA, logId, logs);
             String sendReceiverNumberAsLotCode = gBusinessUnit.getReceiverAsLotCode();
             Long transactionOwner = getTransactionOwner(agentInfo);
-            boolean tableExists = isRCVLotsInterfaceExist(agentInfo, session, logId, logs);
+            boolean rcvTableExists = isRCVLotsInterfaceExist(agentInfo, session, logId, logs);
+            boolean mtlTableExists = isMTLTransactionLotsInterfaceExist(agentInfo, session, logId, logs);
+
 
             if ("LOT".equals(traceFromHost) && "F".equals(sendReceiverNumberAsLotCode)) {
                 return response;
@@ -3107,9 +3107,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx = session.beginTransaction();
 
             StringBuilder sql = new StringBuilder(1024);
-            if(tableExists) {
+            if(rcvTableExists) {
                 insertIntoRCVTransactionsLotInterface(session, gHostTrans, gHostTransDisp, insertLotNumber, insertLotExpirationDate, tx, nextSequence, agentInfo);
-            } else {
+            }
+
+            if(mtlTableExists) {
 
                 sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE ( ");
                 sql.append(" TRANSACTION_INTERFACE_ID, SERIAL_TRANSACTION_TEMP_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, ");
@@ -3170,7 +3172,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     public List<GHostTransDisp> processLotSnTraceableDeliveryEnabled(AgentInfoDTO agentInfo, GHostTrans gHostTrans, RiPoDistributions riPoDistribution, Long orgId, Long interfaceTransactionId, List<GHostTransDisp> gHostTransDispList, SessionFactory sessionFactoryORA,
                                                         Long logId, List<AgentLogDTO> logs, Date now) throws Exception {
-        Boolean response = false;
+//        Boolean response = false;
         Boolean gHostTransDispSuccess = true;
         BigDecimal remainingQty = null;
         List<GHostTransDisp> newGHostTransDispList = new ArrayList<>();
@@ -3865,7 +3867,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentRecordProcessCount = gHostTrans.size();
             }
             for (GHostTrans gHostTransItem : gHostTrans) {
-                Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
+                Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getHostOrganization(), logId, logs);
                 List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
                 gHostTransCurrentItem.addAll(gHostTransCurrentItemList);
                 
@@ -4023,7 +4025,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     private boolean getIsHighesStepOrder(Integer stepOrderFromMap, Integer stepOrderFromGHost) {
-        return isNull(stepOrderFromMap) || isNull(stepOrderFromGHost) ? false : stepOrderFromMap.equals(stepOrderFromGHost);
+        return isNull(stepOrderFromMap) || isNull(stepOrderFromGHost) ? false : stepOrderFromMap.equals(stepOrderFromGHost); //NOPMD
     }
 
     public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -4146,7 +4148,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<SrReceiver> srReceiverListFOrGHostTrans = srReceiverDAO.getSrReceiverList(gHostTrans.getQaOrderNumber(), businessUnits);
             for(SrReceiver srReceiver: srReceiverListFOrGHostTrans){
                 GHostTrans gHostTransToBeInserted = new GHostTrans();
-                BeanUtils.copyProperties(gHostTrans, gHostTransToBeInserted);
+                copyProperties(gHostTrans, gHostTransToBeInserted);
                 gHostTransToBeInserted.setHostOrderNumber(srReceiver.getHostOrderNumber());
                 gHostTransCurrentItemList.add(gHostTransToBeInserted);
             }
@@ -4267,6 +4269,42 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.isRCVSerialsInterfaceExist Exception ", e);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+        }
+        return false;
+    }
+
+    public boolean isMTLTransactionLotsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_TRANSACTION_LOTS_INTERFACE'");
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
+            if(resultList.size() != 0) {
+                return true;
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceTipQaToOracleDAO.isRCVLotsInterfaceExist Exception ", e);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+        }
+        return false;
+    }
+
+    public boolean isMTLSerialNumberInterfaceExists(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_SERIAL_NUMBERS_INTERFACE'");
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            List<Object[]> resultList = sqlQuery.list();
+            if(resultList.size() != 0) {
+                return true;
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceTipQaToOracleDAO.isMTLSerialNumberIntterfaceSxists Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);

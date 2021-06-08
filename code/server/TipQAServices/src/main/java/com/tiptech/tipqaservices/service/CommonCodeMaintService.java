@@ -1,4 +1,4 @@
-// LINT_TAG 5663039E46A1FE4AE58BFE8796471FB16FAB6E4A1C60B35708335D79DBE76F7C
+// LINT_TAG 79CF4887EF632EC8E7A476A229C99E91C61F3E77A9AA89EA317A655E03753032
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2915,6 +2915,7 @@ public class CommonCodeMaintService {
         List<GtIntervalResponseDTO> intervalList = new ArrayList<GtIntervalResponseDTO>();
         for(GtInterval iv : interval) {
             GtIntervalResponseDTO gtIntervalResponseDTO = new GtIntervalResponseDTO();
+            gtIntervalResponseDTO.setGtIntervalPk(iv.getGtIntervalPk());
             gtIntervalResponseDTO.setIntervalType(iv.getIntervalType());
             gtIntervalResponseDTO.setIntervalDesc(iv.getIntervalDesc());
             gtIntervalResponseDTO.setAlwInterQtyCheckInUpdate(iv.getAlwInterQtyCheckInUpdate());
@@ -2959,6 +2960,7 @@ public class CommonCodeMaintService {
                 gtInterval.setDateRevised(dateUtils.getCurrentDBDate());
                 gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
             }
+            response.setGtIntervalPk(gtInterval.getGtIntervalPk());
             response.setIntervalType(gtInterval.getIntervalType());
             response.setIntervalDesc(gtInterval.getIntervalDesc());
             response.setRevisedBy(gtInterval.getRevisedBy());
@@ -4528,7 +4530,7 @@ public class CommonCodeMaintService {
         }
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if (req.isIsDeleted()) {
-            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType());
+            gtPreventMaintenanceDAO.deleteGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), req.getPmType(), req.getGtPmSn());
         } else { //Means new or Update to existing record
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());

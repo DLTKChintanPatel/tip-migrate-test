@@ -1,4 +1,4 @@
-// LINT_TAG BE9B5E7A9537F48F189EB5A5427D1F2AEEEEA2C1FA01CDB0C9A7C3D48A2BBBD4
+// LINT_TAG 70AAB189BAFBF37C82A7AB6688EDB7BD714427C75F923E4E892AA02B43C03C9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterHist;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
@@ -24,7 +27,6 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -63,70 +65,70 @@ public class GtMasterDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtMaster.class);
 
-        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
+        if (!isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
                 cr.add(Restrictions.like("toolNum", req.getToolNum()));
             } else {
                 cr.add(Restrictions.eq("toolNum", req.getToolNum()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
+        if (!isNullorEmpty(req.getStockRoom())) {
             if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
                 cr.add(Restrictions.like("stockRoom", req.getStockRoom()));
             } else {
                 cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getGtype())) {
+        if (!isNullorEmpty(req.getGtype())) {
             if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
                 cr.add(Restrictions.like("gtype", req.getGtype()));
             } else {
                 cr.add(Restrictions.eq("gtype", req.getGtype()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCategory())) {
+        if (!isNullorEmpty(req.getCategory())) {
             if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
                 cr.add(Restrictions.like("category", req.getCategory()));
             } else {
                 cr.add(Restrictions.eq("category", req.getCategory()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCertificateNum())) {
+        if (!isNullorEmpty(req.getCertificateNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
                 cr.add(Restrictions.like("certificateNum", req.getToolNum()));
             } else {
                 cr.add(Restrictions.eq("certificateNum", req.getToolNum()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getGaugeIdentity())) {
+        if (!isNullorEmpty(req.getGaugeIdentity())) {
             if (req.getGaugeIdentity().contains("%") || req.getGaugeIdentity().contains("_")) {
                 cr.add(Restrictions.like("gaugeIdentity", req.getGaugeIdentity()));
             } else {
                 cr.add(Restrictions.eq("gaugeIdentity", req.getGaugeIdentity()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getLocation())) {
+        if (!isNullorEmpty(req.getLocation())) {
             if (req.getToolNum().contains("%") || req.getLocation().contains("_")) {
                 cr.add(Restrictions.like("location", req.getLocation()));
             } else {
                 cr.add(Restrictions.eq("location", req.getLocation()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getToolNumDesc())) {
+        if (!isNullorEmpty(req.getToolNumDesc())) {
             if (req.getToolNumDesc().contains("%") || req.getToolNumDesc().contains("_")) {
                 cr.add(Restrictions.like("toolNumDesc", req.getToolNumDesc()));
             } else {
                 cr.add(Restrictions.eq("toolNumDesc", req.getToolNumDesc()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getManufacturer())) {
+        if (!isNullorEmpty(req.getManufacturer())) {
             if (req.getManufacturer().contains("%") || req.getManufacturer().contains("_")) {
                 cr.add(Restrictions.like("manufacturer", req.getManufacturer()));
             } else {
                 cr.add(Restrictions.eq("manufacturer", req.getManufacturer()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getManufacturerSn())) {
+        if (!isNullorEmpty(req.getManufacturerSn())) {
             if (req.getManufacturerSn().contains("%") || req.getManufacturerSn().contains("_")) {
                 cr.add(Restrictions.like("manufacturerSn", req.getManufacturerSn()));
             } else {
@@ -137,21 +139,21 @@ public class GtMasterDAO extends BaseDAO {
         if (req.getFrequency() != null) {
             cr.add(Restrictions.eq("frequency", req.getFrequency()));
         }
-        if (!StringHelper.isNullorEmpty(req.getFrequencyType())) {
+        if (!isNullorEmpty(req.getFrequencyType())) {
             if (req.getFrequencyType().contains("%") || req.getFrequencyType().contains("_")) {
                 cr.add(Restrictions.like("frequencyType", req.getFrequencyType()));
             } else {
                 cr.add(Restrictions.eq("frequencyType", req.getFrequencyType()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getAssociatedTo())) {
+        if (!isNullorEmpty(req.getAssociatedTo())) {
             if (req.getAssociatedTo().contains("%") || req.getAssociatedTo().contains("_")) {
                 cr.add(Restrictions.like("associatedTo", req.getAssociatedTo()));
             } else {
                 cr.add(Restrictions.eq("associatedTo", req.getFrequencyType()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCommRefNum())) {
+        if (!isNullorEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
                 cr.add(Restrictions.like("commRefNum", req.getCommRefNum()));
             } else {
@@ -161,70 +163,70 @@ public class GtMasterDAO extends BaseDAO {
         if (req.getCalUses() != null) {
             cr.add(Restrictions.eq("calUses", req.getCalUses()));
         }
-        if (!StringHelper.isNullorEmpty(req.getStatusCodeLogin())) {
+        if (!isNullorEmpty(req.getStatusCodeLogin())) {
             if (req.getStatusCodeLogin().contains("%") || req.getStatusCodeLogin().contains("_")) {
                 cr.add(Restrictions.like("statusCodeLogin", req.getStatusCodeLogin()));
             } else {
                 cr.add(Restrictions.eq("statusCodeLogin", req.getStatusCodeLogin()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCmsNumber())) {
+        if (!isNullorEmpty(req.getCmsNumber())) {
             if (req.getToolNum().contains("%") || req.getCmsNumber().contains("_")) {
                 cr.add(Restrictions.like("cmsNumber", req.getCmsNumber()));
             } else {
                 cr.add(Restrictions.eq("cmsNumber", req.getCmsNumber()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getLocationCmnts())) {
+        if (!isNullorEmpty(req.getLocationCmnts())) {
             if (req.getLocationCmnts().contains("%") || req.getLocationCmnts().contains("_")) {
                 cr.add(Restrictions.like("locationCmnts", req.getLocationCmnts()));
             } else {
                 cr.add(Restrictions.eq("locationCmnts", req.getLocationCmnts()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getEnvironmentNum())) {
+        if (!isNullorEmpty(req.getEnvironmentNum())) {
             if (req.getEnvironmentNum().contains("%") || req.getEnvironmentNum().contains("_")) {
                 cr.add(Restrictions.like("environmentNum", req.getEnvironmentNum()));
             } else {
                 cr.add(Restrictions.eq("environmentNum", req.getEnvironmentNum()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCalStandard())) {
+        if (!isNullorEmpty(req.getCalStandard())) {
             if (req.getCalStandard().contains("%") || req.getCalStandard().contains("_")) {
                 cr.add(Restrictions.like("calStandard", req.getCalStandard()));
             } else {
                 cr.add(Restrictions.eq("calStandard", req.getCalStandard()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getDelinqNoticeSent())) {
+        if (!isNullorEmpty(req.getDelinqNoticeSent())) {
             if (req.getDelinqNoticeSent().contains("%") || req.getDelinqNoticeSent().contains("_")) {
                 cr.add(Restrictions.like("todelinqNoticeSentolNum", req.getDelinqNoticeSent()));
             } else {
                 cr.add(Restrictions.eq("delinqNoticeSent", req.getDelinqNoticeSent()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCalStatus())) {
+        if (!isNullorEmpty(req.getCalStatus())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
                 cr.add(Restrictions.like("calStatus", req.getToolNum()));
             } else {
                 cr.add(Restrictions.eq("calStatus", req.getToolNum()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getUseAsTstStation())) {
+        if (!isNullorEmpty(req.getUseAsTstStation())) {
             if (req.getUseAsTstStation().contains("%") || req.getUseAsTstStation().contains("_")) {
                 cr.add(Restrictions.like("useAsTstStation", req.getUseAsTstStation()));
             } else {
                 cr.add(Restrictions.eq("useAsTstStation", req.getUseAsTstStation()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
+        if (!isNullorEmpty(req.getRStatus())) {
             if (req.getRStatus().contains("%") || req.getRStatus().contains("_")) {
                 cr.add(Restrictions.like("RStatus", req.getRStatus()));
             } else {
                 cr.add(Restrictions.eq("RStatus", req.getRStatus()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getUseAsFreqAdj())) {
+        if (!isNullorEmpty(req.getUseAsFreqAdj())) {
             if (req.getUseAsFreqAdj().contains("%") || req.getUseAsFreqAdj().contains("_")) {
                 cr.add(Restrictions.like("useAsFreqAdj", req.getUseAsFreqAdj()));
             } else {
@@ -241,42 +243,42 @@ public class GtMasterDAO extends BaseDAO {
             cr.add(Restrictions.eq("toolLimitationAttachGrp", req.getToolLimitationAttachGrp()));
         }
 
-        if (!StringHelper.isNullorEmpty(req.getPmStatus())) {
+        if (!isNullorEmpty(req.getPmStatus())) {
             if (req.getPmStatus().contains("%") || req.getPmStatus().contains("_")) {
                 cr.add(Restrictions.like("pmStatus", req.getPmStatus()));
             } else {
                 cr.add(Restrictions.eq("pmStatus", req.getPmStatus()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getInvLastAccounted())) {
+        if (!isNullorEmpty(req.getInvLastAccounted())) {
             if (req.getInvLastAccounted().contains("%") || req.getInvLastAccounted().contains("_")) {
                 cr.add(Restrictions.like("invLastAccounted", req.getInvLastAccounted()));
             } else {
                 cr.add(Restrictions.eq("invLastAccounted", req.getInvLastAccounted()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getRecalcCalDue())) {
+        if (!isNullorEmpty(req.getRecalcCalDue())) {
             if (req.getRecalcCalDue().contains("%") || req.getRecalcCalDue().contains("_")) {
                 cr.add(Restrictions.like("recalcCalDue", req.getRecalcCalDue()));
             } else {
                 cr.add(Restrictions.eq("recalcCalDue", req.getRecalcCalDue()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getSkillLevel())) {
+        if (!isNullorEmpty(req.getSkillLevel())) {
             if (req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")) {
                 cr.add(Restrictions.like("skillLevel", req.getSkillLevel()));
             } else {
                 cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getUidConfirmed())) {
+        if (!isNullorEmpty(req.getUidConfirmed())) {
             if (req.getUidConfirmed().contains("%") || req.getUidConfirmed().contains("_")) {
                 cr.add(Restrictions.like("uidConfirmed", req.getUidConfirmed()));
             } else {
                 cr.add(Restrictions.eq("uidConfirmed", req.getUidConfirmed()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getToolCriticalityCode())) {
+        if (!isNullorEmpty(req.getToolCriticalityCode())) {
             if (req.getToolCriticalityCode().contains("%") || req.getToolCriticalityCode().contains("_")) {
                 cr.add(Restrictions.like("toolCriticalityCode", req.getToolCriticalityCode()));
             } else {
@@ -311,7 +313,7 @@ public class GtMasterDAO extends BaseDAO {
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
-        if (!StringHelper.isNullorEmpty(rStatus)) {
+        if (!isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
         logger.log(Level.INFO, "03. About to check GTMaster uniqueness");
@@ -335,12 +337,12 @@ public class GtMasterDAO extends BaseDAO {
                 GtMaster gtMasterData = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
                 if(request.isOwningContractClean()){
                     gtMasterData.setOwningContract("");
-                }else if(!StringHelper.isNullorEmpty(request.getOwningContract())) {
+                }else if(!isNullorEmpty(request.getOwningContract())) {
                     gtMasterData.setOwningContract(request.getOwningContract());
                 }
                 if(request.isContractAuthDocClean()){
                     gtMasterData.setContractAuthDoc("");
-                }else if(!StringHelper.isNullorEmpty(request.getContractAuthDoc())) {
+                }else if(!isNullorEmpty(request.getContractAuthDoc())) {
                     gtMasterData.setContractAuthDoc(request.getContractAuthDoc());
                 }
                 if(request.isDateAuthDocClean()){
@@ -350,22 +352,22 @@ public class GtMasterDAO extends BaseDAO {
                 }
                 if(request.isCustomerClean()){
                     gtMasterData.setOwningOrganization("");
-                }else if(!StringHelper.isNullorEmpty(request.getOwningOrganization())){
+                }else if(!isNullorEmpty(request.getOwningOrganization())){
                     gtMasterData.setOwningOrganization(request.getOwningOrganization());
                 }
                 if(request.isStockRoomLocationClean()){
                     gtMasterData.setLocation("");
-                }else if(!StringHelper.isNullorEmpty(request.getLocation())) {
+                }else if(!isNullorEmpty(request.getLocation())) {
                     gtMasterData.setLocation(request.getLocation());
                 }
                 if(request.isPartNumClean()){
                     gtMasterData.setPartNumber("");
-                }else if(!StringHelper.isNullorEmpty(request.getPartNumber())){
+                }else if(!isNullorEmpty(request.getPartNumber())){
                     gtMasterData.setPartNumber(request.getPartNumber());
                 }
                 if(request.isAssetFamilyClean()) {
                     gtMasterData.setToolFamily("");
-                } else if(!StringHelper.isNullorEmpty(request.getAssetFamily())) {
+                } else if(!isNullorEmpty(request.getAssetFamily())) {
                     gtMasterData.setToolFamily(request.getAssetFamily());
                 }
 
@@ -570,7 +572,10 @@ public class GtMasterDAO extends BaseDAO {
         idx++;
         obj.setCalGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
         idx++;
-        obj.setCalIntOrExt((String)item[idx]);
+        /* For oracle when query based on Calibration Internal or External, calIntOrExt filed get value as Character type.
+        * Currently Hibernate supports a kind of "automagic" mapping from SQL types to Hibernate/Java types.
+        * https://stackoverflow.com/questions/4873201/hibernate-native-query-char3-column */
+        obj.setCalIntOrExt(item[idx] != null ? (String)item[idx].toString() : null);
         idx++;
         obj.setCalStandard((String)item[idx]);
         idx++;
@@ -878,10 +883,10 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
         
-        if(!StringHelper.isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+        if(!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
         }
-        if(!StringHelper.isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+        if(!isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.GTYPE = :toolType \n" );
         }
         for(String crit : qOptions.getCriteria()) {
@@ -899,10 +904,10 @@ public class GtMasterDAO extends BaseDAO {
         if (sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
         }
-        if(!StringHelper.isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+        if(!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             query.setParameter("stockRoom", stockRoom);
         }
-        if(!StringHelper.isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+        if(!isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             query.setParameter("toolType", toolType);
         }
         Map<String, List> vars = qOptions.getLists();
@@ -1073,91 +1078,91 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMaster> response= new ArrayList<>();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
+        if (!isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getToolNumDesc())) {
+        if (!isNullorEmpty(req.getToolNumDesc())) {
             if (req.getToolNumDesc().contains("%") || req.getToolNumDesc().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "toolNumDesc", req.getToolNumDesc()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "toolNumDesc", req.getToolNumDesc()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getGtype())) {
+        if (!isNullorEmpty(req.getGtype())) {
             if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "gtype", req.getGtype()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "gtype", req.getGtype()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
+        if (!isNullorEmpty(req.getStockRoom())) {
             if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "stockRoom", req.getStockRoom()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", req.getStockRoom()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+        if (!isNullorEmpty(req.getPartNumber())) {
             if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", req.getPartNumber()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCategory())) {
+        if (!isNullorEmpty(req.getCategory())) {
             if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "category", req.getCategory()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "category", req.getCategory()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getLocation())) {
+        if (!isNullorEmpty(req.getLocation())) {
             if (req.getLocation().contains("%") || req.getLocation().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "location", req.getLocation()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "location", req.getLocation()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getCalStandard())) {
+        if (!isNullorEmpty(req.getCalStandard())) {
             if (req.getCalStandard().contains("%") || req.getCalStandard().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "calStandard", req.getCalStandard()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "calStandard", req.getCalStandard()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getManufacturerSn())) {
+        if (!isNullorEmpty(req.getManufacturerSn())) {
             if (req.getManufacturerSn().contains("%") || req.getManufacturerSn().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "manufacturerSn", req.getManufacturerSn()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "manufacturerSn", req.getManufacturerSn()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getRangeNum())) {
+        if (!isNullorEmpty(req.getRangeNum())) {
             if (req.getRangeNum().contains("%") || req.getRangeNum().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "rangeNum", req.getRangeNum()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "rangeNum", req.getRangeNum()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getVnumber())) {
+        if (!isNullorEmpty(req.getVnumber())) {
             if (req.getVnumber().contains("%") || req.getVnumber().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "VNumber", req.getVnumber()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", req.getVnumber()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getOwningOrganization())) {
+        if (!isNullorEmpty(req.getOwningOrganization())) {
             if (req.getOwningOrganization().contains("%") || req.getOwningOrganization().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "owningOrganization", req.getOwningOrganization()));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "owningOrganization", req.getOwningOrganization()));
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getToolFamily()) && (assetFamilyList.isEmpty() || assetFamilyList.size() == 1)) {
+        if (!isNullorEmpty(req.getToolFamily()) && (assetFamilyList.isEmpty() || assetFamilyList.size() == 1)) {
             if (req.getToolFamily().contains("%") || req.getToolFamily().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "toolFamily", req.getToolFamily()));
             } else {
@@ -1705,7 +1710,7 @@ public class GtMasterDAO extends BaseDAO {
             cr.add(Restrictions.lt("escTransDate", dateUtils.addDay(request.getEscTransDate(), 1)));
         }
 
-        if (!StringHelper.isNullorEmpty(request.getGtype())) {
+        if (!isNullorEmpty(request.getGtype())) {
             if (request.getGtype().contains("%") || request.getGtype().contains("_")) {
                 cr.add(Restrictions.like("gtype", request.getGtype()));
             } else {
@@ -1713,7 +1718,7 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getStockRoom())) {
+        if (!isNullorEmpty(request.getStockRoom())) {
             if (request.getStockRoom().contains("%") || request.getStockRoom().contains("_")) {
                 cr.add(Restrictions.like("stockRoom", request.getStockRoom()));
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG A284041D6BA5D585B8005E40810A8E24BFE7706F0C87B8535285F17EA3238E0A
+// LINT_TAG F20F0479B4E1D7C4F23210BAE17AA465A65D6AC88C2B03325ACD9F10F1BFBF5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1320,7 +1320,9 @@ public class ShopFloorService {
             SFEInstructionDTO inst = new SFEInstructionDTO();
             inst.setAttachmentGrp( temp.getAttachmentGrpViewable() );
             inst.setAttachmentGrpBusinessUnit( temp.getBusinessUnit() );
-
+            inst.setSpecInstSn(temp.getSpecInstSn());
+            inst.setSpecInstRev(temp.getSpecInstRev());
+            inst.setSnSpecInstructionsPk(temp.getSnSpecInstructionsPk());
             if ( temp.getAttachmentGrpViewable() != 0 ) {
                 AttachmentRequestDTO attReq = new AttachmentRequestDTO();
                 attReq.setAtRev( 0 );

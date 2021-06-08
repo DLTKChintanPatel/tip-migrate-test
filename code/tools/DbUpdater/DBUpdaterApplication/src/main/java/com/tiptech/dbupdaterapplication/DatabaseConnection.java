@@ -1,6 +1,7 @@
-// LINT_TAG 779EA9A14301945D5FCC1C20ED7278731401D76B80CD2331AA0BA66BC8EE7102
+// LINT_TAG DA47CE6196FD2D48F53BFD7DE996829ED587D496DFE381F90F3A5DEE278C0EED
 package com.tiptech.dbupdaterapplication;
 
+import com.tiptech.convertriresult.main.ConvertRiResult;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -19,14 +20,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.Properties;
+
+import static java.util.Objects.isNull;
 
 public class DatabaseConnection {
 
     public static final String TYPE_ORACLE = "oracle";
     public static final String TYPE_MSSQL = "mssql";
-
+    public static final String CONVERT_RI_RESULT_JAR = "ConvertRiResult.jar";
 
     public static void runSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
@@ -74,7 +76,7 @@ public class DatabaseConnection {
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
         String password = connectionSettings.getPassword();
-        if(!Objects.isNull(connectionSettings.getDatabaseName()) && !connectionSettings.getDatabaseName().isEmpty() && "mssql".equalsIgnoreCase(dataBaseType)) {
+        if(!isNull(connectionSettings.getDatabaseName()) && !connectionSettings.getDatabaseName().isEmpty() && "mssql".equalsIgnoreCase(dataBaseType)) {
             connectionUrl += ";databaseName=" + connectionSettings.getDatabaseName();
         }
 
@@ -118,7 +120,7 @@ public class DatabaseConnection {
         if(listOfFiles == null) {
             return;
         }
-        
+
         int counter = 0;
         MainMenu.initiateProgressBar(listOfFiles.length);
 
@@ -134,7 +136,7 @@ public class DatabaseConnection {
             Log.appendLog("Unable to execute the update prep SQL file : "+ updatePrepSqlFile.getAbsolutePath()+" \n");
         }
 
-        
+
         long startTime = System.nanoTime();
 
         for(File file : listOfFiles) {
@@ -145,11 +147,61 @@ public class DatabaseConnection {
             }
         }
 
+        executeConvertRiResult(connectionSettings);
+
         long endTime = System.nanoTime();
 
         calculateTotalTimeConsumption(startTime, endTime);
 
         Log.appendLog("Done");
+        MainMenu.completeProgressBar();
+    }
+
+    public static void executeConvertRiResult(ConnectionSettings connectionSetting) throws Exception {
+        (new ConvertRiResult()).convertRiResult(connectionSetting);
+    }
+
+    public static String getMSSQLConnectionUrlForConvertRiResult(ConnectionSettings connectionSettings) {
+        String connectionUrl = connectionSettings.getConnectionUrl().replace("jdbc:sqlserver://","");
+        String port = null;
+        String instanceName = null;
+        String databaseName = connectionSettings.getDatabaseName();
+        String[] parts = connectionUrl.split(";");
+        String[] portParts = parts[0].split(":");
+        if(portParts.length > 1) {
+            port = portParts[1].trim();
+        }
+        for(int i = 1; i < parts.length; i++) {
+            String[] parameterParts = parts[i].split("=");
+            if(parameterParts.length == 2) {
+                String parameter = parameterParts[0].trim();
+                String argument = parameterParts[1].trim();
+                if("instanceName".equals(parameter)) {
+                    instanceName = argument;
+                } else if("databaseName".equals(parameter)) {
+                    databaseName = argument;
+                }
+            }
+        }
+        connectionUrl = "jdbc:sqlserver://" + portParts[0].trim();
+        if(!isNull(instanceName)) {
+            connectionUrl = connectionUrl + "\\" + instanceName;
+        }
+        if(!isNull(port)) {
+            connectionUrl = connectionUrl + ":" + port;
+        }
+        if(!isNull(databaseName)) {
+            connectionUrl = connectionUrl + ";databaseName=" + databaseName;
+        }
+        return connectionUrl;
+    }
+
+    public static String getOracleConnectionUrlForConvertRiResult(ConnectionSettings connectionSettings) {
+        String connectionUrl = connectionSettings.getConnectionUrl();
+        if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
+            connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
+        }
+        return connectionUrl;
     }
 
     public static String getServerNameFromConnectionSettings(String databaseType, 
