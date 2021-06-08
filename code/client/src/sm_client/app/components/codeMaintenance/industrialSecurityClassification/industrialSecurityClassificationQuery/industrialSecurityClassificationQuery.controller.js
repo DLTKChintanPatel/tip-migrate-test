@@ -4,10 +4,11 @@ import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
 
 class IndustrialSecurityClassificationQueryController extends IndustrialSecurityClassificationController {
-    constructor(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
-        super(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope);
+    constructor(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, industrialsecurityclassificationservice) {
+        super(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.industrialSecurityClassificationQueryService = industrialSecurityClassificationQueryService;
@@ -17,7 +18,17 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
     }
+
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
+    }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

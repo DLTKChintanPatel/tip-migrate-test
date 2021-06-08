@@ -1,4 +1,4 @@
-// LINT_TAG BE1B658ACB79D75D139A214F554DE3D4C3AE626471AB8CB81A298C7441ABEB49
+// LINT_TAG 2E46D46ED06C4AEFAFC2AC6331ABB7BEA06BF9B04D431FDDE7CA46ABB91C3DA4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6609,7 +6609,8 @@ class NcIdentificationController extends NonconformanceController {
                 (this.ncRecord.ncSerials == "T" ||
                     (this.ncRecord.ncStatus == "NEW"
                     && this.ncRecord.modLinkFrom
-                    && this.ncRecord.modLinkFrom != "INT")
+                    && this.ncRecord.modLinkFrom != "INT"
+                    && this.ncRecord.modLinkFrom != "NC")
                 )
         ) {
             this.lookUpUIElementById.ncQtyNc.isReadOnly = true;

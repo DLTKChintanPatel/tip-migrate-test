@@ -1,4 +1,4 @@
-// LINT_TAG E502E6A554490550C693E5F0823DFD6B0371E68522D57A8B0E4CF60A6CB20D3C
+// LINT_TAG AB39BD0335B1C65FAEEADF0F7E7B1FDE31270DF88206F0212882B8468C653587
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -6,7 +6,7 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class AssetStatusListController extends AssetStatusController {
-    constructor(assetStatusListService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice, messageDialogBoxService) {
+    constructor(assetStatusListService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetstatusservice) {
         super(assetStatusListService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;

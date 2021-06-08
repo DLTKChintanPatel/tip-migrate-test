@@ -8,7 +8,7 @@ class PivotGridController {
         this.pivotGridDefaultConfig = null;
         this.pivotgridchartcontainer;
         this.pivotgridcontainer;
-        this.types = [ "Bar", "Line", "Area", "Fullstackedline" ];
+        this.types = [ "Bar", "Line", "Area" ];
         this.currentType = this.types[0];
 
         this.charttypes = {
@@ -60,17 +60,11 @@ class PivotGridController {
                 }
             },
             "chartConfig": {
-                "commonSeriesSettings": {
-                    "type": "bar",
+                "bindingOptions": {
+                    "commonSeriesSettings.type": "vm.currentType"
                 },
                 "tooltip": {
                     "enabled": true,
-                },
-                "size": {
-                    "height": 320
-                },
-                "adaptiveLayout": {
-                    "width": 450
                 },
                 "legend": {
                     "position":            'inside',

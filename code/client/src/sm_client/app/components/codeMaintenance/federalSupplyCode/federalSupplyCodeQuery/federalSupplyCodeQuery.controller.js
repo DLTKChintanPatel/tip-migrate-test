@@ -4,10 +4,11 @@ import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
 
 class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
-    constructor(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, $location, $timeout, federalsupplycodeservice) {
-        super(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope);
+    constructor(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, federalsupplycodeservice) {
+        super(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.federalSupplyCodeQueryService = federalSupplyCodeQueryService;
@@ -17,7 +18,17 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
     }
+
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
+    }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

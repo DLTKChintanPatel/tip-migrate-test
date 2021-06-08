@@ -1,4 +1,4 @@
-// LINT_TAG 93F7CDC665FC96376344CE0F7A1327A595E29147B98B9EF0D72D3E4E70EE9EF5
+// LINT_TAG FFA4156ED19D9062A7C3BA67066DD94F3CB0D10D1655B45C3E47EDC1F850DA5D
 'use strict';
 import $log from 'hlog';
 
@@ -19,12 +19,7 @@ class FederalSupplyCodeDomain {
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.gridSettings = {};
-    }
-
-    createRecord() {
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
+        this.deleteOrReactivateDataFinished = false;
     }
 
     createMapSource() {
@@ -32,6 +27,12 @@ class FederalSupplyCodeDomain {
             "store":    this.originalGridData.slice(),
             "paginate": false
         });
+    }
+
+    createRecord() {
+        this.recordEdited = true;
+        this.newRecord = true;
+        this.saveDataDisable = false;
     }
 
     recordIsEdited() {

@@ -1,4 +1,4 @@
-// LINT_TAG 477566C62FEA3E806C091CAD2AF00834D7EA49A2A537EBA370FCBBC7DF9F8B20
+// LINT_TAG EDDAA8B5811A5AB079456220E59B9380CA8266CEA364459D48548F9787D3ABAF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -170,6 +170,7 @@ class RepairController extends CodeMaintenanceController {
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
+            this.domain.deleteOrReactivateDataFinished = true;
             this.navToQueryTab();
         }
     }
