@@ -1,4 +1,4 @@
-// LINT_TAG 2315F510493F387FE65364763455F77EE6A174199733E9A3926C24A9D3DB832F
+// LINT_TAG 83AC3B22C853370E5F12F6D34DF644BEAC273594E4A19D9699D571716E4F8CA8
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -147,10 +147,16 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                 } else {
                     this.domain.currentSelectedRecord = data.data.gCustomer;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.customerListGridData.push( data.data.gCustomer );
-                        this.domain.currentRecordIndex = ( this.domain.customerListGridData.length - 1 );
+                        this.domain.originalGridData.push( data.data.gCustomer );
+                        this.domain.mapSourceGridData.push( data.data.gCustomer );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.customerListGridData[this.domain.currentRecordIndex] = data.data.gCustomer;
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, this.domain.currentSelectedRecord);
+                        }
+                        this.domain.mapSourceGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+                        //this.domain.customerListGridData[this.domain.currentRecordIndex] = data.data.gCustomer;
                     }
                     this.domain.saveCancel();
                     this.generalDataObj = this.domain.currentSelectedRecord;

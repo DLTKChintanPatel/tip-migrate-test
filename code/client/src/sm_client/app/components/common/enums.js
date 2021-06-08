@@ -1,4 +1,4 @@
-// LINT_TAG 23A9B4B3AC9C26DA8459193B3E64BFEB525BDE64BB043180187FBD8D3EAFA0EC
+// LINT_TAG CB7D42734EA947773D70116DFF1A139E06111E94B4FC257BA0976B75C819D5
 'use strict';
 
 class Enums {
@@ -652,6 +652,7 @@ class Enums {
 
         this.WORK_CENTER_LIST_GENERIC_NAME = "workCenterdGenericName";
         this.CUSTOMER_MASTER_LIST_GENERIC_NAME = "customerMasterListGenericName";
+        this.CUSTOMER_MASTER_LIST_GRID_CONTAINER = "customerMasterListConteiner";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
