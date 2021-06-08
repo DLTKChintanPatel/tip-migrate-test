@@ -303,6 +303,9 @@ class SupplierMasterAuditTrailController {
             case TAB_NAME.CURRENT_RATING:
                 dataPromise = this.dataService.getSupplierCurrentRatingBySupplierRevision(basicParams).then(result => result.data);
                 break;
+            case TAB_NAME.ASSOCIATED_DOCUMENTS:
+                dataPromise = this.dataService.getDocumentsForSupplierRevision(basicParams).then(result => result.data);
+                break;
             default:
                 break;
         }

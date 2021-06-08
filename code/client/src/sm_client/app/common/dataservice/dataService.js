@@ -10162,6 +10162,10 @@ class DataService {
         return this.doPut('sm/currentRating/history', params);
     }
 
+    getDocumentsForSupplierRevision(params) {
+        return this.doPut('sm/getDocumentsForSupplierRevision', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
