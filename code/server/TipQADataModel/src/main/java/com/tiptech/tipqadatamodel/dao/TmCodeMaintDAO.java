@@ -225,7 +225,7 @@ public class TmCodeMaintDAO extends BaseDAO{
 
         sql.append("SELECT DISTINCT LOGINID,SKILL_LEVEL,BUSINESS_UNIT, \n");
         sql.append("R_STATUS,DATE_SKILL_OBTAINED,DATE_SKILL_EXPIRES \n");
-        sql.append("FROM G_SKILLS_TO_EMP WHERE SKILL_LEVEL=:skillLevel AND BUSINESS_UNIT=:businessUnit \n");
+        sql.append("FROM G_SKILLS_TO_EMP WHERE SKILL_LEVEL=:skillLevel AND BUSINESS_UNIT=:businessUnit AND LOGINID IS NOT NULL\n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("skillLevel", skillLevel);
