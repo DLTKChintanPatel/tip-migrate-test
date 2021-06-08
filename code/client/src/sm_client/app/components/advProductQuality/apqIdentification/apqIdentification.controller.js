@@ -1,4 +1,4 @@
-// LINT_TAG F76A02E27E7252E884D238852ACCA90CDD0C198ABBC48206CAFE037CB14224C5
+// LINT_TAG 1CE2643A1A09FED849431C4E11FFAE4D512C40A17C2FC06F2AA1119624187B12
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -867,7 +867,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isSummaryElement":        true,
-                "helpdoc_key": "SUMMARY"
+                "helpdoc_key":             "SUMMARY"
             },
             {
                 "id":                      "apqPo",
@@ -887,7 +887,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":             "PO_NUMBER"
             },
             {
                 "id":                      "apqLn",
@@ -905,7 +905,9 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "helpdoc_key":             "PO_LINE_NUMBER",
+                "integerLen":              10,
+                "floatLen":                0
             },
             {
                 "id":                      "releaseNum",
@@ -923,7 +925,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RELEASE_NUMBER"
+                "helpdoc_key":             "RELEASE_NUMBER"
             },
             {
                 "id":                      "apqSupPn",
@@ -943,7 +945,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SUPPLIER_PART_NUMBER"
+                "helpdoc_key":             "SUPPLIER_PART_NUMBER"
             },
             {
                 "id":                      "apqSupplier",
@@ -965,7 +967,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen",
-                "helpdoc_key": "SUPPLIER"
+                "helpdoc_key":             "SUPPLIER"
             },
             {
                 "id":                      "siteCode",
@@ -983,7 +985,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SITE_CODE"
+                "helpdoc_key":             "SITE_CODE"
             },
             {
                 "id":                      "apqDateCreat",
@@ -1001,7 +1003,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_AWARE"
+                "helpdoc_key":             "DATE_AWARE"
             },
             {
                 "id":                      "mfgPartNumber",
@@ -1021,7 +1023,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MANUFACTURING_PART_NUMBER"
+                "helpdoc_key":             "MANUFACTURING_PART_NUMBER"
             }
         ];
         this.partView = [
@@ -1046,7 +1048,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "partNumberDrillDownOpen",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":             "PART_NUMBER"
             },
             {
                 "id":                      "partDescription",
@@ -1063,7 +1065,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PART_DESCRIPTION"
+                "helpdoc_key":             "PART_DESCRIPTION"
             },
             {
                 "id":                      "apqPnRev",
@@ -1081,7 +1083,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PART_REVISION"
+                "helpdoc_key":             "PART_REVISION"
             },
             {
                 "id":                      "apqCommodity",
@@ -1099,7 +1101,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMODITY_CODE"
+                "helpdoc_key":             "COMMODITY_CODE"
             },
             {
                 "id":                      "apqModelNumber",
@@ -1117,7 +1119,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "END_USE_PART_MODEL_NUMBER"
+                "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
             },
             {
                 "id":                      "apqPartCriticality",
@@ -1134,7 +1136,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PART_CRITICALITY"
+                "helpdoc_key":             "PART_CRITICALITY"
             },
             {
                 "id":                      "apqMslLevel",
@@ -1151,7 +1153,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
+                "helpdoc_key":             "MOISTURE_SENSITIVITY_LVL"
             },
             {
                 "id":                      "productGroup",
@@ -1170,7 +1172,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PRODUCT_GROUP"
+                "helpdoc_key":             "PRODUCT_GROUP"
             },
             {
                 "id":                      "productSubgroup",
@@ -1189,7 +1191,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PRODUCT_SUB_GROUP"
+                "helpdoc_key":             "PRODUCT_SUB_GROUP"
             },
             {
                 "id":                      "alternate",
@@ -1207,7 +1209,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ALTERNATE"
+                "helpdoc_key":             "ALTERNATE"
             }
         ];
         this.standardView = [
@@ -1228,7 +1230,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "CONTRACT"
+                "helpdoc_key":             "CONTRACT"
             },
             {
                 "id":                      "apqProject",
@@ -1248,7 +1250,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROJECT_NUMBER"
+                "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
                 "id":                      "apqPriority",
@@ -1266,7 +1268,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PRIORITY_RATING"
+                "helpdoc_key":             "PRIORITY_RATING"
             },
             {
                 "id":                      "apqProgramcode",
@@ -1286,7 +1288,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PROGRAM_CODE"
+                "helpdoc_key":             "PROGRAM_CODE"
             },
             {
                 "id":                      "apqDrawNum",
@@ -1305,7 +1307,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DRAWING_NUMBER"
+                "helpdoc_key":             "DRAWING_NUMBER"
             },
             {
                 "id":                      "apqDrawRev",
@@ -1324,7 +1326,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DRAWING_REVISION"
+                "helpdoc_key":             "DRAWING_REVISION"
             },
             {
                 "id":                      "planner",
@@ -1345,7 +1347,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PLANNER"
+                "helpdoc_key":             "PLANNER"
             },
             {
                 "id":                      "apqBuyer",
@@ -1366,7 +1368,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "BUYER"
+                "helpdoc_key":             "BUYER"
             },
             {
                 "id":                      "apqInspector",
@@ -1387,7 +1389,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "AUTHOR"
+                "helpdoc_key":             "AUTHOR"
             },
             {
                 "id":                      "whoModified",
@@ -1406,7 +1408,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "dateModified",
@@ -1423,7 +1425,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "customerNumber",
@@ -1442,7 +1444,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "CUSTOMER"
+                "helpdoc_key":             "CUSTOMER"
             },
             {
                 "id":                      "salesOrderNumber",
@@ -1461,7 +1463,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SALES_ORDER_NUMBER"
+                "helpdoc_key":             "SALES_ORDER_NUMBER"
             },
             {
                 "id":                      "salesOrderLineNumber",
@@ -1480,7 +1482,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": 'SALES_ORDER_LINE_ITEM'
+                "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
         if (this.isViewOnlyUIConfig()) {
