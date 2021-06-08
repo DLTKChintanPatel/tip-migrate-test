@@ -1320,7 +1320,9 @@ public class ShopFloorService {
             SFEInstructionDTO inst = new SFEInstructionDTO();
             inst.setAttachmentGrp( temp.getAttachmentGrpViewable() );
             inst.setAttachmentGrpBusinessUnit( temp.getBusinessUnit() );
-
+            inst.setSpecInstSn(temp.getSpecInstSn());
+            inst.setSpecInstRev(temp.getSpecInstRev());
+            inst.setSnSpecInstructionsPk(temp.getSnSpecInstructionsPk());
             if ( temp.getAttachmentGrpViewable() != 0 ) {
                 AttachmentRequestDTO attReq = new AttachmentRequestDTO();
                 attReq.setAtRev( 0 );
