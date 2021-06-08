@@ -1,4 +1,4 @@
-// LINT_TAG ADF877E2ED1FE16DAF83CA1A82D8168217B8DFCAC3A4D47B8BFABEAB198F35CE
+// LINT_TAG E96B987FF956238B9FC7573D47CAC82D367B2AC3311A0021B96B3F3AADF2BCE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10156,6 +10156,10 @@ class DataService {
 
     getCommodityStatusBySupplierRevision(params) {
         return this.doPut('sm/getCommodityStatusBySupplierRevision', params);
+    }
+
+    getSupplierCurrentRatingBySupplierRevision(params) {
+        return this.doPut('sm/currentRating/history', params);
     }
 
     static factory($q, $http, restService) {

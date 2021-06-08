@@ -1,4 +1,4 @@
-// LINT_TAG 7D0E5455399D7B7C8DDAFEDD812C27AF19084738653B1546310B93CA0EC7C393
+// LINT_TAG C4309827429E0E65397E3874E0A307496585B65302F185DC968E63A4993D87BB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -299,6 +299,9 @@ class SupplierMasterAuditTrailController {
                 break;
             case TAB_NAME.COMMODITY:
                 dataPromise = this.dataService.getCommodityStatusBySupplierRevision(basicParams).then(result => result.data);
+                break;
+            case TAB_NAME.CURRENT_RATING:
+                dataPromise = this.dataService.getSupplierCurrentRatingBySupplierRevision(basicParams).then(result => result.data);
                 break;
             default:
                 break;
