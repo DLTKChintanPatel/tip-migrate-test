@@ -4100,7 +4100,6 @@ class AppController extends ComponentController {
                                         "name":       lang.RISK_MANAGEMENT,
                                         "url":        "app.riskmanagement.rsklist",
                                         "parentName": "app.riskmanagement",
-                                      //  "accessType": this.userData.menuAccessMap.RSKfrmRskProcess1114
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcess1114 ? this.userData.menuAccessMap.RSKfrmRskProcess1114.accessType : "N"
                                     }
                                 ]
@@ -4144,8 +4143,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskEscalation1121'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
-                                        "parentName": "app.ipcommoditytocommonrelation",
+                                        "url":        "app.rskescalation.escalation",
+                                        "parentName": "app.rskescalation",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation1121 ? this.userData.menuAccessMap.RSKfrmRskEscalation1121.accessType : "N"
                                     },
                                     {
@@ -4168,7 +4167,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124? this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('RSKfrmRskType11124'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskType1124'),
                                         "name":       lang.RSK_TYPE,
                                         "url":        "app.rsktype.rsktypelist",
                                         "parentName": "app.rsktype",
