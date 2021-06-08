@@ -1,4 +1,4 @@
-// LINT_TAG 13B1CE35ABD1D0D7623D2C8952A0E26B8DF43303CF540E8BC79522825E4FF8EE
+// LINT_TAG E5BBF4574461434EB08D7D16A2BD2AA01D1D795E269AE011C98F3AF2AB2DF561
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -23,9 +23,8 @@ class CapabilityCodeListController extends CapabilityCodeController {
 
         let self = this;
 
-        this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
