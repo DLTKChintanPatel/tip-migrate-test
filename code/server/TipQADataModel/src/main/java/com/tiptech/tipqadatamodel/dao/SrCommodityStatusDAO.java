@@ -1,4 +1,4 @@
-// LINT_TAG 6F52FAC7B8F390118B0D8DCEA1FDF89D56184C2956B19F94BDB06A610BDC48E4
+// LINT_TAG 5A4A2EAECDB30CBC18315F2D31315F34A09C72A6620443BFB70E596E46DFD8E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrCommStatusAuditExt;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatusAudit;
-import com.tiptech.tipqadatamodel.domain.SrPartNumStatusAuditExt;
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatusAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -28,7 +26,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
