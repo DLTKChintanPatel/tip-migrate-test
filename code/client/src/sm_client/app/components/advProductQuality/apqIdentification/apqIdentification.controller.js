@@ -1,4 +1,4 @@
-// LINT_TAG 5B4B518B8E260C06E91265DC9FFB9A38D21A3393C5BA81B137E6904F68569522
+// LINT_TAG 1CE2643A1A09FED849431C4E11FFAE4D512C40A17C2FC06F2AA1119624187B12
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -942,7 +942,9 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "helpdoc_key":             "PO_LINE_NUMBER",
+                "integerLen":              10,
+                "floatLen":                0
             },
             {
                 "id":                      "releaseNum",
