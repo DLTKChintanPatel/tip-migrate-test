@@ -1,4 +1,4 @@
-// LINT_TAG 1C1ADBBAD1EA410A826D147420CC7511D9E6925D19F07B5AF913D26B7FA74A26
+// LINT_TAG 4B81AB1B806AFC8414E1BF8D4AA685BAA3BE2087A5DB6C079CA16048644C3B7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,7 @@ import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmCommodityStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SmCurrentRatingHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
@@ -2751,6 +2752,16 @@ public class SupplierMasterService {
         List<SmSupplierStatusHistory> historyList = supplierMasterHistDAO.getSupplierStatusBySupplierRevision(req.getSupplierNumber(),
                 req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
         for(SmSupplierStatusHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierCurrentRatingBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmCurrentRatingHistory> historyList = supplierMasterHistDAO.getSupplierCurrentRatingBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmCurrentRatingHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 67A608B2A88013CEB4CC8ECA4DE70875AABDC7835F67AF4AEE57B5372806B486
+// LINT_TAG 10FA31AC4BB6675771EBEF2F5D4A9150CDEE87799287BB0CF248F3CD8ADB6607
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SprIdentification;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateHist;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
@@ -49,7 +50,7 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "SupplierPerformanceDAO")
 @Transactional
-public class SupplierPerformanceDAO {
+public class SupplierPerformanceDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(SupplierPerformanceDAO.class);
     @Autowired
@@ -57,6 +58,9 @@ public class SupplierPerformanceDAO {
     
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
     
     public List<SpSupplierSearch> getSuppliersForRating(SupplierPerformanceRequestDTO request) {
         StringBuilder sql = new StringBuilder(2048);
@@ -332,11 +336,15 @@ public class SupplierPerformanceDAO {
                     }
                     break;
                 default :   //SUPPLIER
+                    //TODO:
                     if(!srVendorRateExist) {
                         SrVendorRate vr = new SrVendorRate();
                         BeanUtils.copyProperties(baseVendorRate, vr);
                         session.save(vr);
                         rateFk = vr.getSrVendorRatePk();
+                        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(session, vr.getVNumber(), vr.getBusinessUnit());
+                        SrVendorRateHist hist = makeHistoryObjectForSrVendorRate(vr, latestSupplierRevision);
+                        session.save(hist);
                     } else {
                         //At this point we already have ratings saved
                         SrVendorRate vr = getSrVendorRate(baseVendorRate);
@@ -381,6 +389,9 @@ public class SupplierPerformanceDAO {
             srVendorRateExist = updateSrVendorRate(spSupplierSearch, baseVendorRate) > 0;
             srVendorRateActivityExist = updateSrVendorRateActivity(spSupplierSearch, srVendorRateActivity) > 0;
             srVendorRateQmExist = updateSrVendorRateQm(spSupplierSearch, srVendorRateQm) > 0;
+            if (srVendorRateExist && SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(spSupplierSearch.getCalcType())) {
+                insertVendorRateHist(baseVendorRate);
+            }
         }
 
         if(!srVendorRateExist || !srVendorRateQmExist || !srVendorRateActivityExist) {
@@ -499,6 +510,7 @@ public class SupplierPerformanceDAO {
         query.setParameter("o12Month", baseVendorRate.getO12Month());
 
         int rowCount = query.executeUpdate();
+        //TODO:
         return rowCount;
     }
     
@@ -870,5 +882,21 @@ public class SupplierPerformanceDAO {
         );
         SprIdentification chRecord = session.createQuery(criteria).uniqueResult();
         return chRecord;
+    }
+
+    private SrVendorRateHist makeHistoryObjectForSrVendorRate(SrVendorRate srVendorRate, long supplierRevision) {
+        SrVendorRateHist hist = new SrVendorRateHist();
+        BeanUtils.copyProperties(srVendorRate, hist);
+        hist.setSupplierRevision(supplierRevision);
+        hist.setSrVendorRateHistPk(0);
+        hist.setRStatus("A");
+        return hist;
+    }
+
+    public void insertVendorRateHist(BaseVendorRate baseVendorRate) {
+        SrVendorRate srVendorRate = getSrVendorRate(baseVendorRate);
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(srVendorRate.getVNumber(), srVendorRate.getBusinessUnit());
+        SrVendorRateHist hist = makeHistoryObjectForSrVendorRate(srVendorRate, latestSupplierRevision);
+        saveOrUpdate(hist);
     }
 }

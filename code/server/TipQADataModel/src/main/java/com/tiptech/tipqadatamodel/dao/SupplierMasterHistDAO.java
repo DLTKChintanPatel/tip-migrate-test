@@ -1,8 +1,9 @@
-// LINT_TAG 2C70915AF5C20FA1AC7334F9EAF098840A5561114BAC470AA3F544AE9DA9A820
+// LINT_TAG 41E8E33D68F3942547585B1246C59C30FCE51A530A00505CF6FA7EFDD9BF3412
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.dto.SmCommodityStatusHistory;
+import com.tiptech.tipqadatamodel.dto.SmCurrentRatingHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
 import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
@@ -607,6 +608,103 @@ public class SupplierMasterHistDAO extends BaseDAO {
             response.add(commodityStatusHistory);
         }
 
+        return response;
+    }
+
+    public void getSelectPortionForSupplierCurrentRatingHistory(StringBuilder sql) {
+        sql.append("SELECT ");
+        sql.append(" rateHistory.SR_VENDOR_RATE_HIST_PK, \n");
+        sql.append(" rateHistory.SUPPLIER_REVISION, \n");
+        sql.append(" rateHistory.SR_VENDOR_RATE_PK, \n");
+        sql.append(" rateHistory.BUSINESS_UNIT, \n");
+        sql.append(" rateHistory.V_NUMBER, \n");
+        sql.append(" rateHistory.SITE_CODE, \n");
+        sql.append(" rateHistory.R_MNT, \n");
+        sql.append(" rateHistory.R_YR, \n");
+        sql.append(" rateHistory.R_STATUS, \n");
+        sql.append(" rateHistory.Q_OVERALL, \n");
+        sql.append(" rateHistory.Q_3_MONTH, \n");
+        sql.append(" rateHistory.Q_6_MONTH, \n");
+        sql.append(" rateHistory.Q_12_MONTH, \n");
+        sql.append(" rateQm.DELIVERY_1_MONTH, \n");
+        sql.append(" rateQm.DELIVERY_3_MONTH, \n");
+        sql.append(" rateQm.DELIVERY_6_MONTH, \n");
+        sql.append(" rateQm.DELIVERY_12_MONTH, \n");
+        sql.append(" rateHistory.OVERALL, \n");
+        sql.append(" rateHistory.O_3_MONTH, \n");
+        sql.append(" rateHistory.O_6_MONTH, \n");
+        sql.append(" rateHistory.O_12_MONTH, \n");
+        sql.append(" rateActivity.RI_ACTIVITY, \n");
+        sql.append(" rateActivity.PO_ACTIVITY, \n");
+        sql.append(" rateActivity.NC_ACTIVITY, \n");
+        sql.append(" GV.V_PERCENT_GOAL, \n");
+        sql.append(" GV.V_NUMBER_GOAL \n");
+    }
+
+    public List<SmCurrentRatingHistory> getSupplierCurrentRatingBySupplierRevision(String supplierNumber, String siteCode,
+                                                                                   long supplierRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        getSelectPortionForSupplierCurrentRatingHistory(sql);
+        sql.append("FROM SR_VENDOR_RATE_HIST rateHistory \n");
+        sql.append("LEFT JOIN SR_VENDOR_RATE_ACTIVITY rateActivity \n");
+        sql.append("   ON rateActivity.RATE_FK = rateHistory.SR_VENDOR_RATE_PK AND rateActivity.RATING_TYPE = 'S' \n");
+        sql.append("LEFT JOIN SR_VENDOR_RATE_QM rateQm \n");
+        sql.append("   ON rateQm.RATE_FK = rateHistory.SR_VENDOR_RATE_PK AND rateQm.RATING_TYPE = 'S' \n");
+        sql.append("LEFT JOIN G_VENDOR GV \n");
+        sql.append("   ON GV.V_NUMBER = rateHistory.V_NUMBER AND GV.BUSINESS_UNIT = rateQm.BUSINESS_UNIT \n");
+        sql.append("WHERE rateHistory.R_STATUS = 'A' \n");
+        sql.append("AND rateHistory.SR_VENDOR_RATE_HIST_PK IN ")
+                .append(getHistPkConditionForSupplierChild("SR_VENDOR_RATE_HIST",
+                        new Pair<>("V_NUMBER", ":SUPPLIER"),
+                        new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                        new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                        new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                        "SR_VENDOR_RATE_PK",
+                        "SR_VENDOR_RATE_HIST_PK"
+                ));
+        sql.append("ORDER BY rateHistory.SR_VENDOR_RATE_PK DESC");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> resultList = query.list();
+        List<SmCurrentRatingHistory> response = new ArrayList<>();
+        for (Object[] item : resultList) {
+            SmCurrentRatingHistory ratingHistory = new SmCurrentRatingHistory();
+            int i = 0;
+            ratingHistory.setSrVendorRateHistPk(((BigDecimal) item[i++]).longValueExact());
+            ratingHistory.setSupplierRevision(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            ratingHistory.setSrVendorRatePk(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            ratingHistory.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setSupplier(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setSiteCode(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setRatingMonth(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            ratingHistory.setRatingYear(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            ratingHistory.setRStatus(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setQuality1Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setQuality3Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setQuality6Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setQuality12Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setDelivery1Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setDelivery3Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setDelivery6Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setDelivery12Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setOverall1Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setOverall3Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setOverall6Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setOverall12Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setRiActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setPoActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setNcActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setVPercentGoal(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setVNumberGoal(item[i] != null ? (BigDecimal)item[i] : null);
+
+            response.add(ratingHistory);
+        }
         return response;
     }
 }
