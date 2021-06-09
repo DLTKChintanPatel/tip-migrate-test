@@ -1,4 +1,4 @@
-// LINT_TAG 578FB6B8001167724AC74BCD2C2683C46ABBFC4A1311AB0B424F9232F89639CD
+// LINT_TAG 185F01AE9A167D36A17750F3F35E2B59093F89110AD10B885C7B271094195B23
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
@@ -29,15 +29,13 @@ class SupplierTypeListController extends SupplierTypeController {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.createMapSource();
             self.updateGridRow();
         } );
     }
 
     activate() {
         this.firstLoad = true;
-        if (!this.domain.originalGridData) {
-            this.domain.originalGridData = [];
-        }
         this.createMapSource();
     }
 
