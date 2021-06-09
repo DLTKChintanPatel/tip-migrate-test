@@ -17,6 +17,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -59,6 +60,39 @@ public class SfeClockDAO extends BaseDAO {
         }
         cr.addOrder( Order.asc( "clockInOutTime" ) );
         List<SfeClock> sfeClockList = cr.list();
+        return sfeClockList;
+    }
+
+    public List<SfeClockSubDTO> getSfeClockData (String workOrder, String businessUnit, Long stepOrder, Long stepOrderSub) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                ", AC_IDS.FIRSTNAME\n" +
+                ", AC_IDS.LASTNAME\n" +
+                "  FROM SFE_CLOCK \n" +
+               " LEFT JOIN AC_IDS on AC_IDS.LOGINID = SFE_CLOCK.LOGINID\n" );
+        sql.append(" where SFE_CLOCK.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" and SFE_CLOCK.WORK_ORDER = :workOrder \n");
+        sql.append(" and SFE_CLOCK.STEP_ORDER = :stepOrder \n");
+        sql.append(" and SFE_CLOCK.STEP_ORDER_SUB = :stepOrderSub");
+        sql.append(" order by CLOCK_IN_OUT_TIME desc ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        List<SfeClockSubDTO> sfeClockList = new ArrayList<>();
+
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SfeClockSubDTO record = new SfeClockSubDTO(element);
+            sfeClockList.add(record);
+        }
+
         return sfeClockList;
     }
 
