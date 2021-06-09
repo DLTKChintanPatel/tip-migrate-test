@@ -4294,7 +4294,7 @@ class NonconformanceController extends ComponentController {
         console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
-        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        //this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
         this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
@@ -4607,6 +4607,76 @@ class NonconformanceController extends ComponentController {
         this.timeout(() => {
             this.domain.findFormLoaded.ncWorkflow = false;
         }, 0);
+    }
+
+    openPopup67() {
+        this.getNcPopup67Data();
+        angular.element("#popUp67Modal").modal("show");
+    }
+
+    updateDecimalPlace(popupObjectField) {
+        if(this.popup67Obj[popupObjectField]) {
+            this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(1).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
+        }
+    }
+
+    updateDecimalPlace2(popupObjectField) {
+        if(this.popup67Obj[popupObjectField]) {
+            this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(2).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
+        }
+    }
+
+    costOfUnitChanged() {
+        if(this.popup67Obj.scrapRejectUnitCost) {
+            this.popup67Obj.scrapRejectUnitCost = this.popup67Obj.scrapRejectUnitCost.toFixed(2).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj.scrapRejectUnitCost = Number(this.popup67Obj.scrapRejectUnitCost);
+        }
+        if (this.popup67Obj.scrapRejectUnitCost && this.popup67Obj.scrapRejectTotalUnits) {
+            this.popup67Obj.scrapRejectTotalCost = this.popup67Obj.scrapRejectUnitCost * this.popup67Obj.scrapRejectTotalUnits;
+            if(this.popup67Obj.scrapRejectTotalCost) {
+                this.popup67Obj.scrapRejectTotalCost = Number(this.popup67Obj.scrapRejectTotalCost);
+            }
+        } else if (this.popup67Obj.scrapRejectTotalCost) {
+            this.popup67Obj.scrapRejectTotalCost = null;
+        }
+    }
+
+    getNcPopup67Data() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncRecord.ncsn,
+            "ncLetter":     this.ncLineItem.ncLetter,
+            "lineNumber":   this.ncLineItem.lineNumber
+        };
+        this.dataService.getNcPopup67Data(params)
+            .then(data => {
+                $log.info('NcPopup67Data: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gDllFormsRec = data.data.gDllFormsRec;
+                    this.popup67Obj = data.data.ncCostPopup;
+                }
+            });
+    }
+
+    updateNcCostPopupData() {
+        if(this.ncLineItem.popupComplete == 'F') {
+            this.ncLineItem.popupComplete = 'T';
+            this.dataModified();
+        }
+        let params = { ...this.popup67Obj };
+        this.dataService.updateNcCostPopupData(params)
+            .then(data => {
+                $log.info('popUp75PnList: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
     }
 }
 

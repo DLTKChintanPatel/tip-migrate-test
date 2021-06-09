@@ -1,4 +1,4 @@
-// LINT_TAG ED12A64DC7732659D9DAC99D2B4D2409E71B566DF8D450DCBD3668795F785757
+// LINT_TAG A4766E9FFC31445AC61F24E14A6F8445D0A644910F99BF588A343EAC738EAA5C
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -697,7 +697,8 @@ class DmParentDocumentController extends dmEvaluationController {
             params.dmsn = 0;
         }
         params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
-        if (this.validateFields()) {
+        this.validateFields().then(success => {
+            if (success) {
             let uploadPromise = Promise.resolve(true);
             if (params.dmsn == 0 && this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
                 let uploadedFile = this.domain.dmData.attachedDocuments.slice(0, 1)[0].file;
@@ -764,6 +765,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 }
             });
         }
+        });
     }
 
     handleValidationErrors(message) {
@@ -2153,6 +2155,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.lookUpUIElementById["18"].isRequired = true;
                 }
             }
+        }
             if (this.lookUpUIElementById["5"]) {
                 this.lookUpUIElementById["5"].isRequired = true;
             }
@@ -2160,96 +2163,127 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.lookUpUIElementById["7"].isRequired = true;
             }
         }
+
+    validateLoginId(loginId) {
+        if (loginId) {
+            let params = {
+                "loginId": loginId,
+            };
+            return this.dataService.validateLoginId(params, true).then(result => {
+                return result.data.message == null;
+            });
+        } else {
+            return this.$q.resolve(false);
+        }
+    }
+
+    validateAssignTo(loginId) {
+        if (loginId) {
+            let params = {
+                "loginId": loginId,
+            };
+            return this.dataService.validateAssignToData(params, true).then(result => {
+                return result.data.message == null;
+            });
+        } else {
+            return this.$q.resolve(false);
+        }
     }
 
     validateFields() {
-        let isValid = true;
-        let errorMsg = "";
-        let str = "" ;
-        if (this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["1"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["1"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["1"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["3"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentIdentifier)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["3"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["3"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["3"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmReferenceDoc)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["16"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["16"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["16"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentRevision)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["4"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["4"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["4"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["5"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docAuthor)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["5"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["5"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["5"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["7"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.owner)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["7"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["7"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["7"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["25"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmCategory)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["25"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["25"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["25"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["8"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.factoryCode)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["8"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["8"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["8"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["19"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.contract)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["19"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["19"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["19"].drawRedBorder = false;
-        }
-        if (this.lookUpUIElementById["18"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.project)) {
-            str = this.vari[0].ENTER_VALID_VARIABLE;
-            errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["18"].displayLabelID]) + '\n';
-            this.lookUpUIElementById["18"].drawRedBorder = true;
-            isValid = false;
-        } else {
-            this.lookUpUIElementById["18"].drawRedBorder = false;
-        }
-        if (!isValid) {
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
-        return isValid;
+        return this.$q((resolve, reject) => {
+            let isValid = true;
+            let errorMsg = "";
+            let str = "" ;
+            if (this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
+                str = this.vari[0].ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["1"].displayLabelID]) + '\n';
+                this.lookUpUIElementById["1"].drawRedBorder = true;
+                isValid = false;
+            } else {
+                this.lookUpUIElementById["1"].drawRedBorder = false;
+            }
+            if (this.lookUpUIElementById["3"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentIdentifier)) {
+                str = this.vari[0].ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["3"].displayLabelID]) + '\n';
+                this.lookUpUIElementById["3"].drawRedBorder = true;
+                isValid = false;
+            } else {
+                this.lookUpUIElementById["3"].drawRedBorder = false;
+            }
+            if (this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmReferenceDoc)) {
+                str = this.vari[0].ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["16"].displayLabelID]) + '\n';
+                this.lookUpUIElementById["16"].drawRedBorder = true;
+                isValid = false;
+            } else {
+                this.lookUpUIElementById["16"].drawRedBorder = false;
+            }
+            if (this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentRevision)) {
+                str = this.vari[0].ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["4"].displayLabelID]) + '\n';
+                this.lookUpUIElementById["4"].drawRedBorder = true;
+                isValid = false;
+            } else {
+                this.lookUpUIElementById["4"].drawRedBorder = false;
+            }
+            this.validateLoginId(this.domain.dmData.dmRecord.docAuthor).then(success => {
+                if (!success) {
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["5"].displayLabelID]) + '\n';
+                    this.lookUpUIElementById["5"].drawRedBorder = true;
+                    isValid = false;
+                } else {
+                    this.lookUpUIElementById["5"].drawRedBorder = false;
+                }
+                this.validateAssignTo(this.domain.dmData.dmRecord.owner).then(success => {
+                    if (!success) {
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["7"].displayLabelID]) + '\n';
+                        this.lookUpUIElementById["7"].drawRedBorder = true;
+                        isValid = false;
+                    } else {
+                        this.lookUpUIElementById["7"].drawRedBorder = false;
+                    }
+                    if (this.lookUpUIElementById["25"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmCategory)) {
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["25"].displayLabelID]) + '\n';
+                        this.lookUpUIElementById["25"].drawRedBorder = true;
+                        isValid = false;
+                    } else {
+                        this.lookUpUIElementById["25"].drawRedBorder = false;
+                    }
+                    if (this.lookUpUIElementById["8"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.factoryCode)) {
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["8"].displayLabelID]) + '\n';
+                        this.lookUpUIElementById["8"].drawRedBorder = true;
+                        isValid = false;
+                    } else {
+                        this.lookUpUIElementById["8"].drawRedBorder = false;
+                    }
+                    if (this.lookUpUIElementById["19"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.contract)) {
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["19"].displayLabelID]) + '\n';
+                        this.lookUpUIElementById["19"].drawRedBorder = true;
+                        isValid = false;
+                    } else {
+                        this.lookUpUIElementById["19"].drawRedBorder = false;
+                    }
+                    if (this.lookUpUIElementById["18"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.project)) {
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["18"].displayLabelID]) + '\n';
+                        this.lookUpUIElementById["18"].drawRedBorder = true;
+                        isValid = false;
+                    } else {
+                        this.lookUpUIElementById["18"].drawRedBorder = false;
+                    }
+                    if (!isValid) {
+                        this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    resolve(isValid);
+                });
+            });
+        });
     }
 
     saveConfiguration() {

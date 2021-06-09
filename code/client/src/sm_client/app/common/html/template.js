@@ -17,6 +17,7 @@ import userPreference from './admin/userpref/userPreference.html!text';
 import warningMessage from './global/warningMessage.html!text';
 import licenseVerification from './global/licenseVerification.html!text';
 import clockONOFFhandler from './sfe/clockONOFFhandler.html!text';
+import ncCostPopup from './nc/ncCostPopup.html!text';
 import auditTrail from './global/auditTrail.html!text';
 import validationSetup from './global/validationSetup.html!text';
 import validationTypeInfo from './global/validationTypeInfo.html!text';
@@ -35,6 +36,7 @@ appModule
         $templateCache.put('./app/common/html/global/warningMessage.html', warningMessage);
         $templateCache.put('./app/common/html/global/licenseVerification.html', licenseVerification);
         $templateCache.put('./app/common/html/sfe/clockONOFFhandler.html', clockONOFFhandler);
+        $templateCache.put('./app/common/html/nc/ncCostPopup.html', ncCostPopup);
         $templateCache.put('./app/common/html/global/auditTrail.html', auditTrail);
         $templateCache.put('./app/common/html/global/validationSetup.html', validationSetup);
         $templateCache.put('./app/common/html/global/validationTypeInfo.html', validationTypeInfo);

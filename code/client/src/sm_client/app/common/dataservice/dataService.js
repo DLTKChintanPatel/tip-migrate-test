@@ -1,5 +1,4 @@
-
-// LINT_TAG 68D781B868EA06846B62790F2869B86DB319895A8C264F1716508886286DC84D
+// LINT_TAG BCEBF75A51D6BA44D69C9CC69A44A79CE638EB1AF2C3F8BADBF050ECC1138AE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1607,7 +1606,7 @@ class DataService {
             "businessUnit": user.getUserData().businessUnit,
             "whereFrom":    whereFrom
         };
-        if(gridName) {
+        if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
                 d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
@@ -3377,6 +3376,14 @@ class DataService {
         }
     }
 
+    validateLoginId(params, hideLoadPanel) {
+        if (hideLoadPanel) {
+            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+        } else {
+            return this.doPut('nc/validateLoginId', params);
+        }
+    }
+
     getApprGroupsIds(params) {
         return this.doPut('ac/getApprGroupsIds', params);
     }
@@ -3508,6 +3515,15 @@ class DataService {
 
     saveUpdateNcPopup75DetailData(params) {
         return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    // NC Popup 37
+    getNcPopup67Data(params) {
+        return this.doPut('nc/getNcPopup67Data', params);
+    }
+
+    updateNcCostPopupData(params) {
+        return this.doPut('nc/updateNcCostPopupData', params);
     }
 
     getPopupListData(params) {

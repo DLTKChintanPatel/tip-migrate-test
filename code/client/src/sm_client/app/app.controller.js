@@ -584,7 +584,7 @@ class AppController extends ComponentController {
                         this.userData = this.dataService.getUser().getUserData();
                         super.updateUserData(this.newBU);
                         angular.element("#selectBU").modal("hide");
-                        document.getElementById("defaultBUBtn").disabled = true;
+                        // document.getElementById("defaultBUBtn").disabled = true;
                         document.getElementById("submitBU").disabled = true;
                         this.openItemsArray = [];
                         self.disableGT = true;
@@ -880,7 +880,7 @@ class AppController extends ComponentController {
 
         this.cancelBUModal = () => {
             this.newBU = "";
-            document.getElementById("defaultBUBtn").disabled = true;
+            // document.getElementById("defaultBUBtn").disabled = true;
             document.getElementById("submitBU").disabled = true;
         };
 
@@ -898,7 +898,7 @@ class AppController extends ComponentController {
                     self.dataService.getUser().getUserData().defaultBU = defaultBU;
                     console.log(self.dataService.getUser().getUserData());
                     angular.element("#selectBU").modal("hide");
-                    document.getElementById("defaultBUBtn").disabled = true;
+                    // document.getElementById("defaultBUBtn").disabled = true;
                     document.getElementById("submitBU").disabled = true;
                     angular.element('#successDefaultBU').modal('show');
                 }
@@ -1239,10 +1239,10 @@ class AppController extends ComponentController {
         this.newBU = BU;
         console.log("NEW BU", this.newBU);
         if (this.newBU == this.userData.businessUnit) {
-            document.getElementById("defaultBUBtn").disabled = true;
+            // document.getElementById("defaultBUBtn").disabled = true;
             document.getElementById("submitBU").disabled = true;
         } else {
-            document.getElementById("defaultBUBtn").disabled = false;
+            // document.getElementById("defaultBUBtn").disabled = false;
             document.getElementById("submitBU").disabled = false;
         }
     }

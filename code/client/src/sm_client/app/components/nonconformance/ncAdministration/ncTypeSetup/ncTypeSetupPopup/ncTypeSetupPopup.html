@@ -26,6 +26,42 @@
             ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <label>{{ vm.vari[0].DISPOSITION }}</label>
+        </div>
+        <div class="col-md-3">
+            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typeDisPopup"
+            ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWD" ng-change="vm.popupModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" ></select>
+        </div>
+        <div class="col-md-2">
+            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltDisPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeDisPopup == 0" ng-change="vm.dataModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+        </div>
+        <div class="col-md-2">
+            <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyDisPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeDisPopup == 0" ng-change="vm.dataModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION, 'Disposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
+            <label>{{ vm.vari[0].CLOSURE }}</label>
+        </div>
+        <div class="col-md-3">
+            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typeClsPopup"
+            ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWD" ng-change="vm.popupModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" ></select>
+        </div>
+        <div class="col-md-2">
+            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltClsPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeClsPopup == 0" ng-change="vm.dataModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+        </div>
+        <div class="col-md-2">
+            <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyClsPop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeClsPopup == 0" ng-change="vm.dataModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].CLOSURE, 'Closure', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
+        </div>
+    </div>
 </div>
 
 
