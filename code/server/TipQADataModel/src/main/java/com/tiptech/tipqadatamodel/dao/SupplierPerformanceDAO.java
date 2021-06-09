@@ -1,4 +1,4 @@
-// LINT_TAG 10FA31AC4BB6675771EBEF2F5D4A9150CDEE87799287BB0CF248F3CD8ADB6607
+// LINT_TAG 9D8C6EC61E969E31939152590CE5CCC6F760DBE730A719B3F3AC71B18BD00837
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -510,7 +510,6 @@ public class SupplierPerformanceDAO extends BaseDAO{
         query.setParameter("o12Month", baseVendorRate.getO12Month());
 
         int rowCount = query.executeUpdate();
-        //TODO:
         return rowCount;
     }
     

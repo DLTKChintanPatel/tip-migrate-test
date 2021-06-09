@@ -1,4 +1,4 @@
-// LINT_TAG 50232355175CCDE98E6721E77EEDF0F25F190D1EFBCAD0142B25E7C51C632EC5
+// LINT_TAG 28A4FA146EAACFFA89EBD3EF5954B8B4A99F81E01BA67FC5050621F2B0256335
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -890,7 +890,8 @@ public class InterfaceToTipQaDataService {
             gVendorSurvey.setSkipLotUseSupplier("F");
             gVendorSurvey.setBusinessUnit(businessUnit);
             gVendorSurvey.setSupplier(vNumber);
-            gVendorSurveyDAO.createOrUpdateVendorSurvey(gVendorSurvey);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorSurvey.getSupplier(), gVendorSurvey.getBusinessUnit());
+            gVendorSurveyDAO.createOrUpdateVendorSurvey(gVendorSurvey, latestSupplierRevision);
         }
 
         GVendorReportSetup gVendorReportSetup = gVendorReportSetupDAO.getGVendorReportSetup(businessUnit, vNumber,

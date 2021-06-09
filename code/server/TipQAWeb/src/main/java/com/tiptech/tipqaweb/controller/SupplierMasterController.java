@@ -1,4 +1,4 @@
-// LINT_TAG 98FFB2B3FCE99F5E2C7AE0F00C2CFAD82AD3F22D46C8C7364CEC663E1BD9B2BE
+// LINT_TAG 5E47BDDEF9A64E3B84109303EE369EC474293303E47F8E6602D1C074630E26A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1430,6 +1430,22 @@ public class SupplierMasterController {
         try {
             if (req != null && req.validate()) {
                 response = supplierMasterService.getDocumentsForSupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/surveyResults/history", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getSupplierSurveyResultsBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getSupplierSurveyResultsBySupplierRevision(req);
             }
         } catch (Exception e) {
             response = new BaseSupplierHistoryListResponseDTO();

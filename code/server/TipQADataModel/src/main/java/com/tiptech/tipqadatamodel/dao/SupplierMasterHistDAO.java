@@ -1,7 +1,6 @@
-// LINT_TAG 41E8E33D68F3942547585B1246C59C30FCE51A530A00505CF6FA7EFDD9BF3412
+// LINT_TAG 5F8BDE1789151631FD5A23F98EB007EA1162C2169936CF7B5695F1F50E747C75
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.dto.SmCommodityStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmCurrentRatingHistory;
@@ -11,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
 import com.tiptech.tipqadatamodel.dto.SmSupplierStatusHistory;
+import com.tiptech.tipqadatamodel.dto.SupplierSurveyResultsHistory;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -25,7 +25,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -775,6 +774,88 @@ public class SupplierMasterHistDAO extends BaseDAO {
             ratingHistory.setVNumberGoal(item[i] != null ? (BigDecimal)item[i] : null);
 
             response.add(ratingHistory);
+        }
+        return response;
+    }
+
+    public void getSelectPortionForSupplierSurveyHistory(StringBuilder sql) {
+        sql.append("SELECT ");
+        sql.append("G_VENDOR_SURVEY_HIST.G_VENDOR_SURVEY_HIST_PK, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SUPPLIER_REVISION, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.G_VENDOR_SURVEY_PK, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SUPPLIER, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SITE_CODE, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.BUSINESS_UNIT, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SURVEY_LAST, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SURVEY_NEXT, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SURVEY_TYPE, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SURVEY_REQ, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SURVEY_BY, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.S_FOLLOW_DUE, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.S_FOLLOW_DONE, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.APP_CLASS, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.CERTIFICATION_FLAG, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.AMSN, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.PCNT_MAX_WEIGHTED, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.PCNT_PASSED, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SURVEY_MTSN, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.ATTACHMENT_GRP, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.SKIP_LOT_USE_SUPPLIER, \n");
+        sql.append("G_VENDOR_SURVEY_HIST.R_STATUS \n");
+    }
+
+    public List<SupplierSurveyResultsHistory> getSupplierSurveyResultsBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        getSelectPortionForSupplierSurveyHistory(sql);
+        sql.append("FROM G_VENDOR_SURVEY_HIST \n");
+        sql.append("WHERE G_VENDOR_SURVEY_HIST.R_STATUS = 'A' \n");
+        sql.append("AND G_VENDOR_SURVEY_HIST.G_VENDOR_SURVEY_HIST_PK IN ")
+                .append(getHistPkConditionForSupplierChild("G_VENDOR_SURVEY_HIST",
+                        new Pair<>("SUPPLIER", ":SUPPLIER"),
+                        new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                        new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
+                        new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
+                        "G_VENDOR_SURVEY_PK",
+                        "G_VENDOR_SURVEY_HIST_PK"
+                ));
+        sql.append("ORDER BY G_VENDOR_SURVEY_HIST.G_VENDOR_SURVEY_PK DESC");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> resultList = query.list();
+        List<SupplierSurveyResultsHistory> response = new ArrayList<>();
+        for (Object[] item : resultList) {
+            SupplierSurveyResultsHistory surveyHistory = new SupplierSurveyResultsHistory();
+            int i = 0;
+            surveyHistory.setGVendorSurveyHistPk(((BigDecimal) item[i++]).longValueExact());
+            surveyHistory.setSupplierRevision(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            surveyHistory.setGVendorSurveyPk(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            surveyHistory.setSupplier(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setSiteCode(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setSurveyLast((Date)item[i++]);
+            surveyHistory.setSurveyNext((Date)item[i++]);
+            surveyHistory.setSurveyType(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setSurveyReq(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setSurveyBy(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setSfollowDue((Date)item[i++]);
+            surveyHistory.setSfollowDone((Date)item[i++]);
+            surveyHistory.setAppClass(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setCertificationFlag(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setAmsn(item[i] != null ? ((BigDecimal)item[i++]).longValue() : null);
+            surveyHistory.setPcntMaxWeighted(item[i] != null ? (BigDecimal)item[i++] : null);
+            surveyHistory.setPcntPassed(item[i] != null ? (BigDecimal)item[i++] : null);
+            surveyHistory.setSurveyMtsn(item[i] != null ? ((BigDecimal)item[i++]).longValue() : null);
+            surveyHistory.setAttachmentGrp(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            surveyHistory.setSkipLotUseSupplier(StringHelper.getStringValueFromQueryResult(item[i++]));
+            surveyHistory.setRStatus(StringHelper.getStringValueFromQueryResult(item[i]));
+
+            response.add(surveyHistory);
         }
         return response;
     }

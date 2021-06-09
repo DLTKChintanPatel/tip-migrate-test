@@ -1,4 +1,4 @@
-// LINT_TAG 817FC49605F2A11EF850AD45767FAF9140580A458740003254DDD7E4FCC3F61B
+// LINT_TAG 3E2915EF533E3EFF60F383978A14390ED3401C3A49CB029A02EE7A03865D1582
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -703,7 +703,8 @@ public class AuditService {
             }
 
             smSurvey.setSurveyBy(amRecord.getAuditPerformedBy());
-            gVendorSurveyDAO.createOrUpdateVendorSurvey(smSurvey);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smSurvey.getSupplier(), smSurvey.getBusinessUnit());
+            gVendorSurveyDAO.createOrUpdateVendorSurvey(smSurvey, latestSupplierRevision);
         }
 
         //insert status update

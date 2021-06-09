@@ -1,4 +1,4 @@
-// LINT_TAG 5EBAC9E0F600F85D39AF162705AB2FC48EB0ECB674903E4279B0D9B73A9F1FE1
+// LINT_TAG 3879B8F275B2ED23A3FDBA0BA7F2AA72EECED5697A0662C32B1E699BD1CE1252
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -414,10 +415,8 @@ public class SrSetupDAO extends BaseDAO{
         String setVendorSQL = "update G_VENDOR_SURVEY set SKIP_LOT_USE_SUPPLIER = 'T' "
                 + "where BUSINESS_UNIT = :BU and SUPPLIER in "
                 + "(select V_NUMBER from G_VENDOR where SR_CATEGORY = :SR_CAT and BUSINESS_UNIT = :BU)";
-        String getAllSkipLotVendorsSQL
-                = "select G.V_NUMBER, S.SITE_CODE from G_VENDOR G, G_VENDOR_SURVEY S"
-                + " where S.SUPPLIER = G.V_NUMBER and S.BUSINESS_UNIT = G.BUSINESS_UNIT and S.SKIP_LOT_USE_SUPPLIER = 'T' "
-                + " and G.SR_CATEGORY = :SR_CAT and G.BUSINESS_UNIT = :BU";
+        String getAllSkipLotVendorsSQL = getAllUpdatedVendorsSqlBasedOnSkipLot(true);
+
         String getPNCertRowsSQL
                 = "select SR_PN_CERT_PK from SR_PN_CERT"
                 + " where SKIP_LOT_APPROVED = 'F' "
@@ -498,7 +497,9 @@ public class SrSetupDAO extends BaseDAO{
                 + " M.LOTS_SKIPPED, M.SKIP_FREQUENCY, M.OVERRIDE_DAYS, M.QUAL_LOTS_REQ,  M.QUAL_LOTS_COMPL, "
                 + " M.LAST_SKIP_DATE, M.LAST_SKIP_SN, M.LAST_INSPECTION, M.ALLOW_SKIP_LOT_TMPL, "
                 + " M.SKIP_CHNG_REASON "
-                + " from RI_MASTER M where M.RI_MASTER_PK = :PK";                
+                + " from RI_MASTER M where M.RI_MASTER_PK = :PK";
+
+        String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
 
         Date date = dateUtils.getCurrentDBDate();
         
@@ -510,10 +511,8 @@ public class SrSetupDAO extends BaseDAO{
         //There is no audit trail on G_VENDOR_SURVEY.
 
         //Next, updateRelation PN Certs set Use In Skip Lot to True. To do this start by getting all Vendors that are set for skip lot in the category.
-        NativeQuery getAllSkipLotVendors = session.createNativeQuery(getAllSkipLotVendorsSQL);
-        getAllSkipLotVendors.setParameter("SR_CAT", srCategory);
-        getAllSkipLotVendors.setParameter("BU", businessUnit);
-        List<Object[]> allSkipLotVendors = getAllSkipLotVendors.list();
+        List<Object[]> allSkipLotVendors = getAllUpdatedVendors(session, getAllSkipLotVendorsSQL, srCategory, businessUnit);
+        insertVendorSurveyHistBySurveyPks(session, allSkipLotVendors, insertGvendorSurveyHistSQL);
 
         //Using the vendor list generated above, for each row in that list set all PN in SR_PN_CERT for skip lot where skip lot was false.
         for (Object[] record : allSkipLotVendors) {
@@ -625,6 +624,9 @@ public class SrSetupDAO extends BaseDAO{
                 + " M.SKIP_CHNG_REASON "
                 + " from RI_MASTER M where M.RI_MASTER_PK = :PK";
 
+        String getAllNotSkipLotVendorsSQL = getAllUpdatedVendorsSqlBasedOnSkipLot(false);
+        String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
+
         Date date = dateUtils.getCurrentDBDate();
 
         //First, each supplier in the Supplier Category shall have their Use in Skip Lot parameter set to False. 
@@ -632,7 +634,9 @@ public class SrSetupDAO extends BaseDAO{
         setVendor.setParameter("SR_CAT", srCategory);
         setVendor.setParameter("BU", businessUnit);
         setVendor.executeUpdate();
-        //There is no audit trail on G_VENDOR_SURVEY.
+
+        List<Object[]> getAllNotSkipLotVendors = getAllUpdatedVendors(session, getAllNotSkipLotVendorsSQL, srCategory, businessUnit);
+        insertVendorSurveyHistBySurveyPks(session, getAllNotSkipLotVendors, insertGvendorSurveyHistSQL);
 
         //Finally, the USE_FOR_SKIPLOT flag in RI_MASTER for each part shall also be set to False.  To do this start by finding all RI Master Relationships that are set for skip lot in the category.
         NativeQuery getRIMasters = session.createNativeQuery(getRIMastersSQL);
@@ -656,5 +660,51 @@ public class SrSetupDAO extends BaseDAO{
             insertRiMasterAuditTrail.executeUpdate();
         }
     }
-    
+
+    public String getAllUpdatedVendorsSqlBasedOnSkipLot(boolean setSkip) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("select G.V_NUMBER, S.SITE_CODE, S.G_VENDOR_SURVEY_PK from G_VENDOR G, G_VENDOR_SURVEY S \n");
+        sb.append("where S.SUPPLIER = G.V_NUMBER and S.BUSINESS_UNIT = G.BUSINESS_UNIT \n");
+        if (setSkip) {
+            sb.append("and S.SKIP_LOT_USE_SUPPLIER = 'T' \n");
+        } else {
+            sb.append("and S.SKIP_LOT_USE_SUPPLIER = 'F' \n");
+        }
+        sb.append("and G.SR_CATEGORY = :SR_CAT and G.BUSINESS_UNIT = :BU \n");
+        return sb.toString();
+    }
+
+    public String insertVendorSurveyHistSqlString() {
+        return "INSERT INTO G_VENDOR_SURVEY_HIST (SUPPLIER, SITE_CODE, BUSINESS_UNIT, SURVEY_LAST, SURVEY_NEXT, SURVEY_TYPE, SURVEY_REQ, SURVEY_BY, "
+                + "S_FOLLOW_DUE, S_FOLLOW_DONE, APP_CLASS, CERTIFICATION_FLAG, AMSN, PCNT_MAX_WEIGHTED, PCNT_PASSED, SURVEY_MTSN, ATTACHMENT_GRP, "
+                + "SKIP_LOT_USE_SUPPLIER, R_STATUS, G_VENDOR_SURVEY_PK, SUPPLIER_REVISION) "
+                + "SELECT SUPPLIER, SITE_CODE, gvs.BUSINESS_UNIT, SURVEY_LAST, SURVEY_NEXT, SURVEY_TYPE, SURVEY_REQ, SURVEY_BY, S_FOLLOW_DUE, S_FOLLOW_DONE,"
+                + " APP_CLASS, CERTIFICATION_FLAG, AMSN, PCNT_MAX_WEIGHTED, PCNT_PASSED, SURVEY_MTSN, ATTACHMENT_GRP, SKIP_LOT_USE_SUPPLIER, 'A', "
+                + "G_VENDOR_SURVEY_PK, COALESCE(LATEST_HIST.SUPPLIER_REVISION, 1) SUPPLIER_REVISION "
+                + "FROM G_VENDOR_SURVEY gvs "
+                + "LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) as SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT "
+                + "       FROM G_VENDOR_HIST GROUP BY V_NUMBER , BUSINESS_UNIT) as LATEST_HIST "
+                + "       ON gvs.SUPPLIER = LATEST_HIST.V_NUMBER AND gvs.BUSINESS_UNIT = LATEST_HIST.BUSINESS_UNIT "
+                + "WHERE gvs.G_VENDOR_SURVEY_PK IN (:PKs)";
+    }
+
+    public List<Object[]> getAllUpdatedVendors(Session session, String getUpdatedVendorsSQL, String srCategory, String businessUnit) {
+        NativeQuery getUpdatedVendors = session.createNativeQuery(getUpdatedVendorsSQL);
+        getUpdatedVendors.setParameter("SR_CAT", srCategory);
+        getUpdatedVendors.setParameter("BU", businessUnit);
+        List<Object[]> allUpdatedVendors = getUpdatedVendors.list();
+        return allUpdatedVendors;
+    }
+
+    public void insertVendorSurveyHistBySurveyPks(Session session, List<Object[]> allUpdatedVendors, String insertGvendorSurveyHistSQL) {
+        List<Long> vendorSurveyPks = new ArrayList<>();
+        allUpdatedVendors.forEach(item -> {
+            Long surveyPk = ((BigDecimal)item[2]).longValue();
+            vendorSurveyPks.add(surveyPk);
+        });
+
+        NativeQuery insertGvendorSurveyHistQuery = session.createNativeQuery(insertGvendorSurveyHistSQL);
+        insertGvendorSurveyHistQuery.setParameterList("PKs", vendorSurveyPks);
+        insertGvendorSurveyHistQuery.executeUpdate();
+    }
 }

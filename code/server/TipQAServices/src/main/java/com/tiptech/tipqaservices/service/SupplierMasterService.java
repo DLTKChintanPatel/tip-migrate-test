@@ -1,4 +1,4 @@
-// LINT_TAG 4B81AB1B806AFC8414E1BF8D4AA685BAA3BE2087A5DB6C079CA16048644C3B7A
+// LINT_TAG 30775BC1D5CD5E1508E3CA68F6E4C14EE8EBF92F0C073154FB666B55C698A4E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSurveyResultsHistory;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
@@ -1140,7 +1141,8 @@ public class SupplierMasterService {
         }
 
         if ( canSave ) {
-            isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey( smRecord );
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smRecord.getSupplier(), smRecord.getBusinessUnit());
+            isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey( smRecord, latestSupplierRevision );
             if ( isSuccess ) {
                 response.setSmRecord( smRecord );
             }
@@ -2774,6 +2776,16 @@ public class SupplierMasterService {
         List<SmCurrentRatingHistory> historyList = supplierMasterHistDAO.getSupplierCurrentRatingBySupplierRevision(req.getSupplierNumber(),
                 req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
         for(SmCurrentRatingHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierSurveyResultsBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SupplierSurveyResultsHistory> historyList = supplierMasterHistDAO.getSupplierSurveyResultsBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SupplierSurveyResultsHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }
         return response;
