@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.tiptech</groupId>
-    <artifactId>ConvertRiResult</artifactId>
+    <artifactId>ConvertRiResultApplication</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
     <organization>
@@ -106,26 +106,26 @@
             <artifactId>log4j-1.2-api</artifactId>
             <version>2.10.0</version>
         </dependency>
-        <dependency>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-pmd-plugin</artifactId>
-            <version>3.9.0</version>
-            <type>maven-plugin</type>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.apache.struts</groupId>
-                    <artifactId>struts-core</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.apache.struts</groupId>
-                    <artifactId>struts-taglib</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.apache.struts</groupId>
-                    <artifactId>struts-tiles</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.apache.maven.plugins</groupId>-->
+<!--            <artifactId>maven-pmd-plugin</artifactId>-->
+<!--            <version>3.9.0</version>-->
+<!--            <type>maven-plugin</type>-->
+<!--            <exclusions>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.apache.struts</groupId>-->
+<!--                    <artifactId>struts-core</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.apache.struts</groupId>-->
+<!--                    <artifactId>struts-taglib</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.apache.struts</groupId>-->
+<!--                    <artifactId>struts-tiles</artifactId>-->
+<!--                </exclusion>-->
+<!--            </exclusions>-->
+<!--        </dependency>-->
 <!--        <dependency>-->
 <!--            <groupId>org.springframework</groupId>-->
 <!--            <artifactId>spring-test</artifactId>-->
@@ -485,13 +485,15 @@
                             <archive>
                                 <manifest>
                                     <mainClass>
-                                        com.tiptech.convertriresult.main.Main
+                                        com.tiptech.convertriresult.main.ConvertRiResultMain
                                     </mainClass>
                                 </manifest>
                             </archive>
                             <descriptorRefs>
                                 <descriptorRef>jar-with-dependencies</descriptorRef>
                             </descriptorRefs>
+                            <finalName>ConvertRiResult</finalName>
+                            <appendAssemblyId>false</appendAssemblyId>
                         </configuration>
                     </execution>
                 </executions>

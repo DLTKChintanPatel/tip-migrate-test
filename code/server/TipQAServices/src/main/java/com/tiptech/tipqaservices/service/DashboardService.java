@@ -1,4 +1,4 @@
-// LINT_TAG 8CCB1B3F14B758E541512327FA36084743A662052DB1DB6C07974F4616058F2F
+// LINT_TAG 5549CE607667B980E69C78B678FA2B44F637918D8B68FAE60CC0AAFA8C75B91E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1023,7 +1023,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupIpCommCritCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupIpCommCritCounts(session, logins, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         String ipApprovalGrp = inspectionDAO.getIpSetup(session, user.getBusinessUnit()).getApprovalGroup();

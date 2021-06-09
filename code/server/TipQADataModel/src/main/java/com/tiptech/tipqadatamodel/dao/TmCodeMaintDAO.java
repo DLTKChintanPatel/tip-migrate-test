@@ -17,11 +17,17 @@ import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
+import com.tiptech.tipqadatamodel.dto.SkillPersonnelDataDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -32,6 +38,7 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -183,13 +190,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInspSkillClass.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+
         if(!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
-        
+
         if(!isNullorEmpty(skillClass)){
             if(skillClass.contains("%") || skillClass.contains("_")){
                 cr.add(Restrictions.like("skillClass", skillClass));
@@ -197,7 +204,7 @@ public class TmCodeMaintDAO extends BaseDAO{
                 cr.add(Restrictions.eq("skillClass", skillClass));
             }
         }
-        
+
         if(!isNullorEmpty(skillClassDesc)){
             if(skillClassDesc.contains("%") || skillClassDesc.contains("_")){
                 cr.add(Restrictions.like("skillClassDesc", skillClassDesc));
@@ -207,10 +214,41 @@ public class TmCodeMaintDAO extends BaseDAO{
         }
         cr.addOrder(Order.asc("skillClass"));
         List<GInspSkillClass> list = cr.list();
-        
+
         return list;
-    } 
-    
+    }
+
+    public List<SkillPersonnelDataDTO> getSkillPersonnelList(String skillLevel,String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        List<SkillPersonnelDataDTO> skillPersonnelList = null;
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT DISTINCT LOGINID,SKILL_LEVEL,BUSINESS_UNIT, \n");
+        sql.append("R_STATUS,DATE_SKILL_OBTAINED,DATE_SKILL_EXPIRES \n");
+        sql.append("FROM G_SKILLS_TO_EMP WHERE SKILL_LEVEL=:skillLevel AND BUSINESS_UNIT=:businessUnit AND LOGINID IS NOT NULL\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("skillLevel", skillLevel);
+        query.setParameter("businessUnit", businessUnit);
+
+        //Execute query and get response:
+        List<Object[]> queryResult = query.list();
+        skillPersonnelList = new ArrayList<>();
+
+        for (Object[] element : queryResult) {
+            SkillPersonnelDataDTO record = new SkillPersonnelDataDTO();
+            record.setLoginId((String) element[0]);
+            record.setSkillLevel((String) element[1]);
+            record.setBusinessUnit((String) element[2]);
+            record.setRstatus((String) element[3]);
+            record.setDate_skill_obtained((Date) element[4]);
+            record.setDate_skill_expired((Date) element[5]);
+            skillPersonnelList.add(record);
+        }
+        return skillPersonnelList;
+    }
+
+
     public TmSurveyFreq getSurveyFollowUp (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmSurveyFreq.class);

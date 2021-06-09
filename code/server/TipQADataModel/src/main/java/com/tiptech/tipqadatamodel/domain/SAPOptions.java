@@ -1,4 +1,4 @@
-// LINT_TAG 1FDBBE0DAA1E2AD998EF983E303AECA39726B108027B2D2CDF0551F8CF56C947
+// LINT_TAG 2A9383883571C161C6F585326DB338DF067AA6C548F00672C19F728476B4090D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,9 +62,36 @@ public class SAPOptions {
     @JsonProperty("workCenterAllowablePlants")
     public String workCenterAllowablePlants;
 
-    @JsonProperty("commodityAllowableMaterialGroups")
-    public String commodityAllowableMaterialGroups;
-
     @JsonProperty("poLineAllowablePlants")
     public String poLineAllowablePlants;
+
+    @JsonProperty("vendorPurchasingOrganization")
+    public String vendorPurchasingOrganization;
+
+    @JsonProperty("vendorAllowableCompanyCodes")
+    public String vendorAllowableCompanyCodes;
+
+    @JsonProperty("customerAllowableCompanyCodes")
+    public String customerAllowableCompanyCodes;
+
+    @JsonProperty("projectAllowablePlants")
+    public String projectAllowablePlants;
+
+    @JsonProperty("bomAllowablePlants")
+    public String bomAllowablePlants;
+
+    @JsonProperty("receiverAllowablePlants")
+    public String receiverAllowablePlants;
+
+    @JsonProperty("inventoryAllowablePlants")
+    public String inventoryAllowablePlants;
+
+    @JsonProperty("workOrderAllowablePlants")
+    public String workOrderAllowablePlants;
+
+    @JsonProperty("workOrderOrderTypes")
+    public String workOrderOrderTypes;
+
+    @JsonProperty("routingAllowablePlants")
+    public String routingAllowablePlants;
 }
