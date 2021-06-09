@@ -1,4 +1,4 @@
-// LINT_TAG 1FFCF3E5E328AE11292472980BC8BBE3EE2F3D1D61370595FD7CA5C8A148AFDF
+// LINT_TAG FE4F511F457712EF20BC5678075630E40EA4004A21207BC550181C06198710E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,14 @@ class DataService {
 
         this.directoryHandle = null;
         this.savedFiles = [];
+        this.editedFiles = [];
+    }
+
+    deleteFilesFromDirectory () {
+        let savedFiles = this.savedFiles;
+        this.savedFiles = [];
+        this.editedFiles = [];
+        return Promise.all(savedFiles.map(item => this.directoryHandle.removeEntry(item.filename)));
     }
 
     getUserActivityCheckInterval() {

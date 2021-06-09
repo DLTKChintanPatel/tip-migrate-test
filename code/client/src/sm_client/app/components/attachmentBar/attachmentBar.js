@@ -1,4 +1,4 @@
-// LINT_TAG 6F394AEC64A3D865BD934632FA2F287D24CA09019CE948F2A2805A0D9E37F7B9
+// LINT_TAG 23CF0FFF7EC5EFD3DC9579F9B99486629DE9712AF98F25501C0A6EA90357F9FB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,6 +36,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     thisScope.dataService = dataService;
     thisScope.savedFiles = thisScope.savedFiles || [];
+    thisScope.editedFiles = thisScope.editedFiles || [];
     dataService.directoryHandle = dataService.directoryHandle || null;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
@@ -60,12 +61,17 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     } );
 
     thisScope.$watch(scope => {
-        return scope.settings.uploadSavedFiles;
+        if (scope && scope.settings) {
+            return scope.settings.uploadSavedFiles;
+        } else {
+            return false;
+        }
     }, (newValue, oldValue, scope) => {
         if (newValue && !oldValue) {
             scope.settings.uploadSavedFiles = false;
-            $q.all(thisScope.savedFiles.map(aFile => thisScope.updateFile(aFile))).then(() => {
+            $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(() => {
                 thisScope.savedFiles = [];
+                thisScope.editedFiles = [];
                 thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
                 this.getFiles(thisScope.settings);
                 if (scope.settings.uploadedSavedFiles) {
@@ -78,7 +84,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     });
 
     thisScope.$watch(scope => {
-        return scope.settings.deleteFilesFromDirectory;
+        if (scope && scope.settings) {
+            return scope.settings.deleteFilesFromDirectory;
+        } else {
+            return false;
+        }
     }, (newValue, oldValue, scope) => {
         if (newValue && !oldValue) {
             scope.settings.deleteFilesFromDirectory = false;
@@ -93,7 +103,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     });
 
     thisScope.$watch(scope => {
-        return scope.settings.cancelSavedFiles;
+        if (scope && scope.settings) {
+            return scope.settings.cancelSavedFiles;
+        } else {
+            return false;
+        }
     }, (newValue, oldValue, scope) => {
         if (newValue && !oldValue) {
             scope.settings.cancelSavedFiles = false;
@@ -104,6 +118,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 }, 0);
             }
         }
+    });
+
+    thisScope.$on('tip:logout', (event, arg) => {
+        thisScope.savedFiles = [];
+        thisScope.editedFiles = [];
     });
 
     var attachmentUploadDTO = {
@@ -931,7 +950,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         showModal(modalSettings);
     };
 
-    thisScope.saveFileToDirectory = (aFile, blob) => {
+    thisScope.saveFileToDirectory = (aFile, blob, forEdit) => {
         dataService.directoryHandle.getFileHandle(aFile.filename, { "create": true }).then(fileHandle => {
             fileHandle.createWritable({ "keepExistingData": false }).then(stream => {
                 stream.truncate(0).then(() => {
@@ -943,8 +962,16 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                     "fileHandle":          fileHandle,
                                     "initialLastModified": file.lastModified
                                 };
+                                // Filtering savedFiles for if there is a name collision because we are only enforcing
+                                // uniqueness for edited files, not merely viewed files.
+                                thisScope.savedFiles = thisScope.savedFiles.filter(other => other.filename != thisFile.filename);
+                                dataService.savedFiles = dataService.savedFiles.filter(other => other.filename != thisFile.filename);
                                 thisScope.savedFiles.push(thisFile);
                                 dataService.savedFiles.push(thisFile);
+                                if (forEdit) {
+                                    thisScope.editedFiles.push(thisFile);
+                                    dataService.editedFiles.push(thisFile);
+                                }
                             });
                         });
                     });
@@ -954,32 +981,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     thisScope.deleteFilesFromDirectory = () => {
-        if (dataService.directoryHandle && dataService.savedFiles && dataService.savedFiles.length > 0) {
-            let savedFiles = dataService.savedFiles;
-            dataService.savedFiles = [];
-            let modalSettings = getDefaultModalSettings();
-            modalSettings.modalHeader = thisScope.vari[0].DELETING_DOWNLOADED_FILES;
-            modalSettings.modalMessage = thisScope.vari[0].DO_YOU_WANT_TO_DELETE_DOWNLOADED_FILES.replace('%1%', savedFiles.map(item => item.filename).join(', '));
-            modalSettings.canShowCancel = true;
-            modalSettings.modalOkText = thisScope.vari[0].YES;
-            modalSettings.modalCancelText = thisScope.vari[0].NO;
-            modalSettings.size = 'md';
-            return showModal(modalSettings).result.then(() => {
-                return $q.all(savedFiles.map(item => dataService.directoryHandle.removeEntry(item.filename)));
-            }, () => {
-                return;
-            });
-        } else {
-            return $q.resolve([]);
-        }
+        return dataService.deleteFilesFromDirectory();
     };
 
     thisScope.checkFileAlreadyDownloaded = (aFile) => {
-        let index = dataService.savedFiles.findIndex(item => item.filename == aFile.filename);
+        let index = dataService.editedFiles.findIndex(item => item.filename == aFile.filename);
         if (index != -1) {
             let modalSettings = getDefaultModalSettings();
             modalSettings.modalHeader = thisScope.vari[0].FILE_ALREADY_DOWNLOADED;
-            modalSettings.modalMessage = thisScope.vari[0].THE_FILE_HAS_ALREADY_BEEN_DOWNLOADED.replace('%1%', aFile.filename);
+            modalSettings.modalMessage = thisScope.vari[0].THE_FILE_HAS_ALREADY_BEEN_DOWNLOADED_FOR_EDITING.replace('%1%', aFile.filename);
             modalSettings.canShowCancel = false;
             modalSettings.modalOkText = thisScope.vari[0].OK;
             modalSettings.size = 'md';
@@ -993,7 +1003,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
-    thisScope.downloadFileToDirectory = (aFile) => {
+    thisScope.downloadFileToDirectory = (aFile, forEdit) => {
         let data = `moduleType=${thisScope.settings.moduleType}`;
         data = data + `&atSn=${aFile.atSn}`;
         data = data + `&atRev=${aFile.atRev}`;
@@ -1014,9 +1024,28 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }).then((resp, status) => {
             dataService.updateReponses(false);
             thisScope.settings.viewingDoc = true;
-            thisScope.saveFileToDirectory(aFile, resp.data);
-            thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
+            thisScope.saveFileToDirectory(aFile, resp.data, forEdit);
+            if (forEdit) {
+                thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
+            }
         });
+    };
+
+    thisScope.tryDownloadFileToDirectory = (aFile, forEdit) => {
+        if (dataService.directoryHandle) {
+            thisScope.downloadFileToDirectory(aFile, forEdit);
+        } else {
+            window.showDirectoryPicker().then(directoryHandle => {
+                directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
+                    if (isGranted == 'granted') {
+                        dataService.directoryHandle = directoryHandle;
+                        thisScope.downloadFileToDirectory(aFile, forEdit);
+                    }
+                }, () => {
+                });
+            }, () => {
+            });
+        }
     };
 
     thisScope.downloadFileAsLegacy = (aFile) => {
@@ -1102,38 +1131,41 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }
         } else {
             let downloadFile = function () {
-                if (!thisScope.settings.isViewOnly && !aFile.page && window.showDirectoryPicker) {
-                    thisScope.checkFileAlreadyDownloaded(aFile).then(alreadyDownloaded => {
-                        if (!alreadyDownloaded) {
-                            let modalSettings = getDefaultModalSettings();
-                            modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_FILE_FOR_EDITING;
-                            modalSettings.modalMessage = thisScope.vari[0].DO_YOU_WANT_TO_DOWNLOAD_THE_FILE_FOR_EDITING.replace('%1%', aFile.filename);
-                            modalSettings.canShowCancel = true;
-                            modalSettings.modalOkText = thisScope.vari[0].YES;
-                            modalSettings.modalCancelText = thisScope.vari[0].NO;
-                            modalSettings.size = 'md';
-                            return showModal(modalSettings).result.then(() => {
-                                if (dataService.directoryHandle) {
-                                    thisScope.downloadFileToDirectory(aFile);
-                                } else {
-                                    window.showDirectoryPicker().then(directoryHandle => {
-                                        directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
-                                            if (isGranted == 'granted') {
-                                                dataService.directoryHandle = directoryHandle;
-                                                thisScope.downloadFileToDirectory(aFile);
-                                            }
-                                        }, () => {
-                                        });
-                                    }, () => {
-                                    });
-                                }
-                            }, () => {
-                                thisScope.downloadFileAsLegacy(aFile);
-                            });
-                        }
-                    });
-                } else {
+                if (aFile.page || !window.showDirectoryPicker) {
                     thisScope.downloadFileAsLegacy(aFile);
+                } else {
+                    if (!thisScope.settings.isViewOnly) {
+                        thisScope.checkFileAlreadyDownloaded(aFile).then(alreadyDownloaded => {
+                            if (!alreadyDownloaded) {
+                                let modalSettings = getDefaultModalSettings();
+                                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_FILE_FOR_EDITING;
+                                modalSettings.modalMessage = thisScope.vari[0].DO_YOU_WANT_TO_DOWNLOAD_THE_FILE_FOR_EDITING.replace('%1%', aFile.filename);
+                                modalSettings.canShowCancel = true;
+                                modalSettings.modalOkText = thisScope.vari[0].YES;
+                                modalSettings.modalCancelText = thisScope.vari[0].NO;
+                                modalSettings.size = 'md';
+                                return showModal(modalSettings).result.then(() => {
+                                    thisScope.tryDownloadFileToDirectory(aFile, true);
+                                }, () => {
+                                    thisScope.tryDownloadFileToDirectory(aFile, false);
+                                });
+                            }
+                        });
+                    } else {
+                        thisScope.checkFileAlreadyDownloaded(aFile).then(alreadyDownloaded => {
+                            if (!alreadyDownloaded) {
+                                let modalSettings = getDefaultModalSettings();
+                                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_FILE_FOR_EDITING;
+                                modalSettings.modalMessage = thisScope.vari[0].THE_FILE_WILL_BE_DOWNLOADED_FOR_VIEWING.replace('%1%', aFile.filename);
+                                modalSettings.canShowCancel = ok;
+                                modalSettings.modalOkText = thisScope.vari[0].OK;
+                                modalSettings.size = 'md';
+                                return showModal(modalSettings).result.then(() => {
+                                    thisScope.tryDownloadFileToDirectory(aFile, false);
+                                });
+                            }
+                        });
+                    }
                 }
             };
             let doDownloadFile = function () {

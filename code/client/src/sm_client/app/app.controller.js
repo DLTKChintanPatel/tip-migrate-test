@@ -1,4 +1,4 @@
-// LINT_TAG CBBEC0DE7AF2764D43FE0E21E44FD2E0463701E585DDA5F7B325CE8DF0507F8C
+// LINT_TAG BB4FB65B0EE1F9274B1622E28DDA4985F4FCE357559FA55FE9A67F50FBED704B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1138,7 +1138,7 @@ class AppController extends ComponentController {
         //     this.isSFS = false;
         //     this.setURL('app.dashboard');
         // }
-        this.logout = () => {
+        this.logout = (deleteFiles = true) => {
             $log.info("app.controller logout");
             if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
                 // check if we are clocked in
@@ -1156,14 +1156,23 @@ class AppController extends ComponentController {
                                 self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF;
                                 angular.element('#warnClock').modal('show');
                             } else {
-                                self.$scope.$parent.$broadcast("tip:logout", "logout");
-                                console.log("app.controller logout invoked");
+                                this.actuallyLogout(deleteFiles);
                             }
                         } else {
-                            self.$scope.$parent.$broadcast("tip:logout", "logout");
-                            console.log("app.controller logout invoked");
+                            this.actuallyLogout(deleteFiles);
                         }
                     }
+                });
+            } else {
+                this.actuallyLogout(deleteFiles);
+            }
+        };
+
+        this.actuallyLogout = (deleteFiles) => {
+            if (deleteFiles) {
+                dataService.deleteFilesFromDirectory().then(() => {
+                    this.$scope.$parent.$broadcast("tip:logout", "logout");
+                    console.log("app.controller logout invoked");
                 });
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
@@ -1428,8 +1437,7 @@ class AppController extends ComponentController {
 
     clockOffNo() {
         angular.element('#warnClock').modal('hide');
-        this.$scope.$parent.$broadcast("tip:logout", "logout");
-        console.log("app.controller logout invoked");
+        this.actuallyLogout(true);
     }
 
     clockOffYes() {
@@ -1459,8 +1467,7 @@ class AppController extends ComponentController {
                 this.warningMessage = data.data.message;
                 angular.element("#warningMess").modal("show");
             } else {
-                this.$scope.$parent.$broadcast("tip:logout", "logout");
-                console.log("app.controller logout invoked");
+                this.actuallyLogout(true);
             }
         });
     }
@@ -6202,7 +6209,7 @@ class AppController extends ComponentController {
                 self.sessionTimoutCountdown(self);
             }, 1000);
         } else if (self.sessionTimoutCounter == 0) {
-            self.logout();
+            self.logout(false);
         }
     }
 }
