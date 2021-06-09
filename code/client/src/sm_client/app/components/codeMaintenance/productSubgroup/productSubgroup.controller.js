@@ -1,4 +1,4 @@
-// LINT_TAG 55D5C8EC67079A4796C8FA089DBC0908F8B9501DB561E9E49A2D1AEB507E3EE6
+// LINT_TAG 94CF65842592C2D9D074E62BC7E00652CDA7CC4F1AB5632A821064760076F568
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,13 +62,19 @@ class ProductSubgroupController extends CodeMaintenanceController {
                 if ( data.data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedRecord = data.data.productSubgroupRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.binRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    let productSubgroupRecord = data.data.productSubgroupRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(productSubgroupRecord);
+                        this.domain.mapSourceGridData.push(productSubgroupRecord);
+                        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.binRecord;
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, productSubgroupRecord);
+                        }
+                        this.domain.mapSourceGridData[this.domain.currentRecordIndex] = productSubgroupRecord;
                     }
+                    this.domain.currentSelectedRecord = productSubgroupRecord;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -118,21 +124,7 @@ class ProductSubgroupController extends CodeMaintenanceController {
                 if ( data.data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeFromGrid();
                 }
             } );
     }
@@ -156,53 +148,52 @@ class ProductSubgroupController extends CodeMaintenanceController {
                             if ( data.data.message ) {
                                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.originalGridData.length > 0) {
-                                    if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                                    } else {
-                                        this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                                    }
-                                    this.domain.saveCancel();
-                                    this.segmentScope.$broadcast('DELETE_DATA');
-                                } else {
-                                    this.domain.currentSelectedRecord = null;
-                                    this.domain.saveCancel();
-                                    this.navToQueryTab();
-                                }
+                                this.removeFromGrid();
                             }
                         } );
                 }
             });
     }
 
-    prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
         }
+        if (this.domain.mapSourceGridData.length > 0) {
+            this.domain.mapSourceGridData.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.mapSourceGridData[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     setRecord(record) {
@@ -211,11 +202,11 @@ class ProductSubgroupController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.mapSourceGridData.length - 1;
     }
 
     navToListTab() {

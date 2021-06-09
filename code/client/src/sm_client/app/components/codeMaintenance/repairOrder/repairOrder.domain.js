@@ -1,4 +1,4 @@
-// LINT_TAG 282132A006B3D28265B535FF1B03F9CB79E1F3194384344CDBA6AA98392F90E5
+// LINT_TAG 449A55082D7E775A487EE17F05660B54E8C39A45E67223777FE3E75A122CE3D0
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class RepairOrderDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +42,7 @@ class RepairOrderDomain {
 
     dumpToLog () {
         $log.info( 'RepairOrderDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new RepairOrderDomain();

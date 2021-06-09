@@ -1,4 +1,4 @@
-// LINT_TAG 695362DF6F1E0D071A12C0D45C31CDE0E772D7DB96F843942277F2ECCE7B3844
+// LINT_TAG EC5257B447B5ED05CDC7EC325A4182D28082397EB4E92C1C9E1342B58507A21D
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -54,6 +54,7 @@ class ProjectQueryController extends ProjectController {
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.$state.go('app.codemaintenance.project.projectlist');
                 }
             });

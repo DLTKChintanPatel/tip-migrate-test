@@ -1,4 +1,4 @@
-// LINT_TAG 11A838BFA41919A9F0F24080428ED50D8296850E380EB5ABDD5924297084B226
+// LINT_TAG C4819260D3CF1711E97BA175226E75C67A208D6582E2F482E1EA71C6BD6C9D09
 'use strict';
 import $log from 'hlog';
 
@@ -37,6 +37,7 @@ class ProjectDomain {
             "INTERNATIONAL AGREEMENT",
         ];
         this.contractCodeOptions = this.contractCodeOptions.sort();
+        this.gridSettings = {};
     }
 
     dumpToLog() {

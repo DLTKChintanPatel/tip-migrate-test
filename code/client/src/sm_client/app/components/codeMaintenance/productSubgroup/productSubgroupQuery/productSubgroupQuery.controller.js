@@ -1,4 +1,4 @@
-// LINT_TAG 2F817EE2AFF64C80C51237F24F2F5A7CD95DDD41368703F9FF79A9ACED606120
+// LINT_TAG C5AA31E83F0FFC232D892BA7E52DBEFDB38CA86FB6B7532873CC6935B15E55C7
 'use strict';
 import $log from 'hlog';
 import ProductSubgroupController from '../productSubgroup.controller';
@@ -43,8 +43,9 @@ class ProductSubgroupQueryController extends ProductSubgroupController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.data.productSubgroupList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );
