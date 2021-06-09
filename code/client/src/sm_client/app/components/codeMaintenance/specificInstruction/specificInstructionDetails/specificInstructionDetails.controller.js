@@ -1,4 +1,4 @@
-// LINT_TAG D7FF6196DCBE2E86B66F19B0A191969C66E4B30003436E982A881D16FF619233
+// LINT_TAG 2E5D1D78A6E984F3709F31FC962D4DB79288BABC6FE9FD596F894B9312F1A49D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -823,11 +823,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             this.specificInstructionRecord.goperationPk = this.currentInstOpPk;
                         }
                         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
+                        this.saveUpdateElementsRelation(elementSpecs);
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
                         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
-                        this.saveUpdateElementsRelation(elementSpecs);
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.domain.cancelDataModified();
