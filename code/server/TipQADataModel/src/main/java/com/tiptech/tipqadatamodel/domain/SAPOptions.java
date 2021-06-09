@@ -1,4 +1,4 @@
-// LINT_TAG 2A9383883571C161C6F585326DB338DF067AA6C548F00672C19F728476B4090D
+// LINT_TAG 74C8467308631BE4D5EABDEF85FA79EAB48EA6AA9138C52D8AA35CE4C10F7225
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,17 @@ public class SAPOptions {
     
     //Public properties only; don't generate getter/setters
 
-    @JsonProperty("SAPSystems")
-    public List<SAPSystems> sapSystems;
+    //Following fields came from legacy and web does not need it
 
     @JsonProperty("CurrentSystemId")
     public int currentSystemId;
+
+    //Above field came from legacy and web does not need it
+
+    @JsonProperty("SAPSystems")
+    public List<SAPSystems> sapSystems;
+
+
 
     @JsonProperty("OverwriteSettings")
     public List<OverwriteSettings> overwriteSettings;
@@ -94,4 +100,7 @@ public class SAPOptions {
 
     @JsonProperty("routingAllowablePlants")
     public String routingAllowablePlants;
+
+    @JsonProperty("commodityAllowableMaterials")
+    public String commodityAllowableMaterials;
 }

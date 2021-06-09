@@ -1,4 +1,4 @@
-// LINT_TAG A5522AD0D15AC8336523CA385142FC49886CC0BCDDB2B07F9C13E246D0C00024
+// LINT_TAG 33CB79865CB7A83EDD3DD478BD099997F1475681BC2FE240B8B198C5069BB33C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -956,7 +956,7 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
 
-    private void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
+    public void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
         Criteria cr = session.createCriteria(AcIdsBumExt.class);
         cr.add(Restrictions.eq("loginid", login.getLoginid()));
         cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));

@@ -1,4 +1,4 @@
-// LINT_TAG F812D0F0713DCB9F3B90D51989A81B92C2BD7EE770E7636A6FAFA73C2873FDB8
+// LINT_TAG FD3D9C27FD29E58AB589CABC5A8FFA8099424C5FBDCFF2CE5AB39498515E62F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -236,7 +236,7 @@ public class InterfaceService {
         }
         Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
 
-        if(response){
+        if(response && request.isIsCreating()){
             Session session = sessionFactory.getCurrentSession();
             GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit(), session);
             businessUnitService.handleAgentsDefaultData(businessUnit, session, request.getMrpType());

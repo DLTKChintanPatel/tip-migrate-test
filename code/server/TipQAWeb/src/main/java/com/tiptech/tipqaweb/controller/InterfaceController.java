@@ -1,4 +1,4 @@
-// LINT_TAG EAD05476EC8F6A67E31E69DB81DFFB0172C702A73BB46999A17173D52E9EF717
+// LINT_TAG E3755FF879383A63C9AD0677CF6F503588DF248538536F0E28374C34CEFB72FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,15 +168,15 @@ public class InterfaceController {
 
     @RequestMapping(value = "/interface/deleteProfile", method = RequestMethod.PUT)
     public @ResponseBody
-    Boolean deleteInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
-        Boolean response = false;
+    ResponseDTO deleteInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        ResponseDTO response = new ResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.saveInterfaceProfile(request);
+                response.setData(interfaceService.saveInterfaceProfile(request));
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            //response.setMessage(e.getMessage());
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
