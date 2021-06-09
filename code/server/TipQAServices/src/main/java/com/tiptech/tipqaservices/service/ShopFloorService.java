@@ -5452,6 +5452,7 @@ public class ShopFloorService {
                             GItemMaster partDetail = itemDAO.getItemMaster(workOrderData.getPartNumber(), workOrderData.getBusinessUnit());
                             GItemMasterExt partDetailExt = partDetail != null ? itemDAO.getItemMasterExtByPk(partDetail.getGItemMasterPk()) :  null;
                             OperationStepBatchDTO batchDto = new OperationStepBatchDTO();
+                            BeanUtils.copyProperties(operationStep, batchDto);
                             batchDto.setWorkOrder(workOrderData.getWorkOrder());
                             batchDto.setPartNumber(workOrderData.getPartNumber());
                             batchDto.setPlanNumber(workOrderData.getPlanNumber());
@@ -5463,7 +5464,6 @@ public class ShopFloorService {
                             batchDto.setTemplateRouteNumberUsed(workOrderData.getTemplateRouteNumberUsed());
                             batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());
                             batchDto.setTemplateRouteRevUsed(workOrderData.getTemplateRouteRevUsed());
-                            BeanUtils.copyProperties(operationStep, batchDto);
                             batchDto.setOpenNcCount(workOrderDAO.getOpenNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
                                     operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit()));
                             batchDto.setClosedNcCount(workOrderDAO.getClosedNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
