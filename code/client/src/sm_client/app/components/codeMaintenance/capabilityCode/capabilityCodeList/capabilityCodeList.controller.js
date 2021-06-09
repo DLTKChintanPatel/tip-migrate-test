@@ -1,4 +1,4 @@
-// LINT_TAG 899CDAF188969653406A33F21F41D13738399737DF595A3B70F6E9BE154FEDEF
+// LINT_TAG 2D54A0C6E7AA9221918DBBFCDE04996A2FD96A630CFBD97EB99E7D1FF34B75D7
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -28,6 +28,7 @@ class CapabilityCodeListController extends CapabilityCodeController {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.createMapSource();
             self.updateGridRow();
         } );
     }
