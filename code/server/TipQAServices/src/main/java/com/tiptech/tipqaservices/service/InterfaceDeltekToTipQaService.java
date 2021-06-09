@@ -1,4 +1,4 @@
-// LINT_TAG EC0921B1614AC8C5A158B0DE89356F625CF7F126187656AEBD8E29F81D249624
+// LINT_TAG 8C2F8FAF8FC2D24A70CC9334DD87F544E2105A831ED2F40CCD7E57B1F6179E0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2387,6 +2387,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setAltOperation("N");
                         stgRouting.setHostLastImportDate(dateUtils.getCurrentDBDate());
                         stgRouting.setStepOrderSub((queryResult[13] != null)? ((Number)queryResult[13]).longValue() : 1L);
+                        stgRouting.setWorkCenter(Objects.toString(queryResult[14], null));
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;

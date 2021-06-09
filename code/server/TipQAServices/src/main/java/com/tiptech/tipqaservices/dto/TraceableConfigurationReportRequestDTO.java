@@ -21,6 +21,9 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
     private boolean generateIP;
     private boolean generateNC;
     private boolean generateRI;
+    private boolean includeBatchData;
+    private boolean includeInstructions;
+    private boolean includeTimeCharges;
 
     public boolean isGenerateCH() {
         return generateCH;
@@ -86,6 +89,28 @@ public class TraceableConfigurationReportRequestDTO extends BaseRequestDTO{
     public void setTraceableIndenturedTreeView(List<TraceableIndenturedTreeView> traceableIndenturedTreeView) {
         this.traceableIndenturedTreeView = traceableIndenturedTreeView;
     }
-    
-    
+
+    public boolean isIncludeBatchData() {
+        return includeBatchData;
+    }
+
+    public void setIncludeBatchData(boolean includeBatchData) {
+        this.includeBatchData = includeBatchData;
+    }
+
+    public boolean isIncludeInstructions() {
+        return includeInstructions;
+    }
+
+    public void setIncludeInstructions(boolean includeInstructions) {
+        this.includeInstructions = includeInstructions;
+    }
+
+    public boolean isIncludeTimeCharges() {
+        return includeTimeCharges;
+    }
+
+    public void setIncludeTimeCharges(boolean includeTimeCharges) {
+        this.includeTimeCharges = includeTimeCharges;
+    }
 }

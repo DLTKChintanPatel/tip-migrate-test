@@ -65,7 +65,7 @@ import static java.util.Objects.isNull;
 @Scope("singleton")
 public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     final static Logger logger = LogManager.getLogger(InterfaceTipQaToDeltekService.class);
-    
+
     @Autowired
     InterfaceDAO interfaceDAO;
     
@@ -588,7 +588,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Trans Records.", logs);
-            List <GHostTrans> hostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo);
+            List <GHostTrans> hostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo, deltekOptions.companyID);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+ hostTransList.size() + " records.", logs);
 
             for(GHostTrans hostTrans: hostTransList) {

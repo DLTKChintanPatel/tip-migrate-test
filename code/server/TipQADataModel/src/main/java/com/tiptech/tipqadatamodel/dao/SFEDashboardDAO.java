@@ -3,11 +3,13 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityDataDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
@@ -38,46 +40,45 @@ public class SFEDashboardDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
 
-    public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit,String interval) {
+    public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit, String interval) {
         List<SFEDashboardOperatorDataDTO> operatorList = null;
 //        try {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         String Interval = interval;
 
-        sql.append("SELECT DISTINCT  I.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,I.OPERATION_CODE,G_WORK_ORDERS.WORK_ORDER, \n");
-        sql.append("G_WORK_ORDERS.PART_NUMBER,I.CLOCK_IN_OUT_TIME,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,\n");
-        sql.append("(DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
-        sql.append("WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
-        sql.append("CAST((((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(WOS.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
-        sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
-        sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =I.LOGINID \n");
-        sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
-        sql.append(" WHERE AC_IDS_BUM.SUPERVISOR = :loginId AND WOS.BUSINESS_UNIT=:businessUnit \n");
-        if ( "3M".equals( Interval ) ) {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-        } else if("7D".equals( Interval ))
-        {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
-        } else if("24H".equals( Interval )) {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
-       } else if("8H".equals( Interval )) {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
-       }else {
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+        sql.append("SELECT Y.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,Y.OPERATION_CODE, \n");
+        sql.append("G_WORK_ORDERS.WORK_ORDER, G_WORK_ORDERS.PART_NUMBER, Y.CLOCK_IN_OUT_TIME, \n");
+        sql.append("Y.STEP_ORDER,Y.STEP_ORDER_SUB,\n");
+        sql.append("(DATEDIFF(minute, Y.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
+        sql.append("Y.OPERATION_HOURS * 60 AS STANDARD, \n");
+        sql.append("CAST((((DATEDIFF(minute, Y.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(Y.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
+        sql.append("FROM (\n" +
+                "\tselect * from (\n" +
+                "\t\tselect I.LOGINID, I.CLOCK_IN_OUT_TIME, I.WORK_ORDER, I.OPERATION_CODE, \n");
+        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS, \n");
+        sql.append("Row_number() over(partition by I.LOGINID ORDER BY I.CLOCK_IN_OUT_TIME DESC) AS rn \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
+        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER \n");
+        sql.append("AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
+        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit  \n");
+        if ("3M".equals(Interval)) {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE())) X \n");
+        } else if ("7D".equals(Interval)) {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE())) X \n");
+        } else if ("24H".equals(Interval)) {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE())) X \n");
+        } else if ("8H".equals(Interval)) {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE())) X \n");
+        } else {
+            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE())) X \n");
         }
-          sql.append("ORDER BY I.CLOCK_IN_OUT_TIME DESC \n");
-//        sql.append(" AND NOT EXISTS ( \n");
-//        sql.append(" SELECT 1 \n");
-//        sql.append("FROM SFE_CLOCK O \n");
-//        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
-//        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
-//        sql.append("AND O.LOGINID = I.LOGINID \n");
-//        sql.append("AND TRANSACT_TYPE = 'O' \n");
-//        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-//        sql.append(") \n");
+        sql.append("WHERE rn = 1) Y \n");
+        sql.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = Y.WORK_ORDER \n");
+        sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =Y.LOGINID \n");
+        sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
+        sql.append("where AC_IDS_BUM.SUPERVISOR = :loginId \n");
+        sql.append("ORDER BY Y.CLOCK_IN_OUT_TIME DESC \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -96,7 +97,7 @@ public class SFEDashboardDAO extends BaseDAO {
         return operatorList;
     }
 
-    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId,String businessUnit) {
+    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardRecentActivityDataDTO> recentActivityList = null;
 
@@ -133,7 +134,8 @@ public class SFEDashboardDAO extends BaseDAO {
         }
         return recentActivityList;
     }
-    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId,String businessUnit) {
+
+    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardNcActivityDataDTO> recentNcActivityList = null;
 //        try {
@@ -146,7 +148,7 @@ public class SFEDashboardDAO extends BaseDAO {
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
-         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
 
         List<Object[]> queryResult = query.list();
         recentNcActivityList = new ArrayList<>();
@@ -162,7 +164,7 @@ public class SFEDashboardDAO extends BaseDAO {
         return recentNcActivityList;
     }
 
-    public List<SFEDashboardSkillsDataDTO> getSFEDashboardSkillsList(String loginId,String businessUnit ) {
+    public List<SFEDashboardSkillsDataDTO> getSFEDashboardSkillsList(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardSkillsDataDTO> recentSkillsList = null;
 //        try {
@@ -191,12 +193,12 @@ public class SFEDashboardDAO extends BaseDAO {
         return recentSkillsList;
     }
 
-    public List<SFEDashboardWorkAssignmentsDataDTO> getSFEDashboardWorkAssignmentsList(String loginId,String businessUnit,String interval ) {
+    public List<SFEDashboardWorkAssignmentsDataDTO> getSFEDashboardWorkAssignmentsList(String loginId, String businessUnit, String interval) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardWorkAssignmentsDataDTO> workAssignmentsList = null;
         StringBuilder sql = new StringBuilder(2048);
         String Interval = interval;
-        
+
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,I.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
         sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
@@ -209,21 +211,20 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
         sql.append("LEFT JOIN G_OPERATION_TO_SKILL GOS ON WOS.OPERATION_CODE =GOS.OPERATION_CODE AND WOS.BUSINESS_UNIT = GOS.BUSINESS_UNIT \n");
         sql.append(" WHERE AC_IDS_BUM.SUPERVISOR = 'bjh' AND WOS.BUSINESS_UNIT=:businessUnit \n");
-        if ( "3M".equals( Interval ) ) {
+        if ("3M".equals(Interval)) {
             sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-        } else if("7D".equals( Interval ))
-        {
+        } else if ("7D".equals(Interval)) {
             sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
-        } else if("24H".equals( Interval )) {
+        } else if ("24H".equals(Interval)) {
             sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
-        } else if("8H".equals( Interval )) {
+        } else if ("8H".equals(Interval)) {
             sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
-        }else {
+        } else {
             sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-     //   query.setParameter("loginId", loginId);
+        //   query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
         //Execute query and get response:
         List<Object[]> queryResult = query.list();
@@ -250,70 +251,23 @@ public class SFEDashboardDAO extends BaseDAO {
         return workAssignmentsList;
     }
 
-//    private boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request, Session session) throws SQLException {
-//        //TODO change to use StringBuffer for sql creation
-//        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET OPERATOR = :operator, SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
-//
-//        sql = sql + " WHERE     (WORK_ORDER = :workOrder)\n"
-//                + "       AND (OPERATOR_CODE = :operatorCode)\n"
-//                + "       AND (PART_NUMBER = :partNumber)\n"
-//                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
-////                + "       AND STEP_SN IN\n"
-////                + "               (SELECT MAX (STEP_SN)\n"
-////                + "                  FROM G_WORK_ORDER_OPERATION_STEPS\n"
-////                + "                 WHERE     WORK_ORDER = :workOrder\n"
-////                + "                       AND OPERATOR_CODE = :operatorCode\n"
-////                + "                       AND PART_NUMBER = :partNumber\n"
-////                + "                       AND BUSINESS_UNIT = :businessUnit\n"
-////                + "                    --   AND ROUTE_REV <= :routeRev);
-//
-//        boolean success = false;
-//
-//        if ( session == null ) {
-//            session = sessionFactory.getCurrentSession();
-//        }
-//        NativeQuery query = session.createNativeQuery(sql);
-//
-//        query.setParameter("businessUnit", request.getBusinessUnit());
-//        query.setParameter("workOrder", request.getWorkOrder());
-//        query.setParameter("operatorCode", request.setOperatorData;);
-//        query.setParameter("stepOrderSub", request.getStepOrderSub());
-//        query.setParameter("routeRev", request.getRouteRev());
-//        query.setParameter("modifiedBy", request.getWhoModifiedStep());
-//        query.setParameter("currentDate", dateUtils.getCurrentDBDate());
-//        success = query.executeUpdate() > 0;
-//        return success;
-//    }
+    public Boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
+        //TODO change to use StringBuffer for sql creation
+        BaseDTO response = null;
 
-//    public void getSFEDashboardSaveOperator(ApqTaskPlan apqTaskPlan) {
-//        Transaction tx = null;
-//        ZNextId zNextId = null;
-//        if(apqTaskPlan.getTpsn() == 0) {
-//            zNextId = getNext("G_WORK_ORDER_OPERATION_STEPS", apqTaskPlan.getBusinessUnit(), "TPSN");
-//            apqTaskPlan.setTpsn(zNextId.getNextId());
-//        }
-//        Session session = sessionFactory.openSession();
-//        try {
-//            tx = session.beginTransaction();
-//            saveOrUpdateOperator(session, apqTaskPlan);
-//            tx.commit();
-//        }catch (Exception e) {
-//            if(tx != null) {
-//                tx.rollback();
-//            }
-//            throw e;
-//        } finally {
-//            session.close();
-//        }
-//    }
-//
-//    public void saveOrUpdateOperator(Session session, ApqTaskPlan apqTaskPlan) {
-//        ZNextId zNextIdApq;
-//        if(apqTaskPlan.getTpsn() == 0){
-//            zNextIdApq = getNext("G_WORK_ORDER_OPERATION_STEPS", apqTaskPlan.getBusinessUnit(), "TPSN");
-//            apqTaskPlan.setTpsn(zNextIdApq.getNextId());
-//        }
-//        session.saveOrUpdate(apqTaskPlan);
-//
-//    }
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
+                + " SET OPERATOR = :operator \n"
+                + " WHERE  G_WORK_ORDER_OPER_STEPS_PK=:workOrderOperationStepsPk AND BUSINESS_UNIT = :businessUnit");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("operator", request.getOperator());
+        query.setParameter("workOrderOperationStepsPk", request.getWorkOrderOperationStepsPk());
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.executeUpdate();
+        return true;
+    }
 }
+
+
