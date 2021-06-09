@@ -1,4 +1,4 @@
-// LINT_TAG 7FF26BB5038E954A70ACF4FDD978E8A1EC90AB12D74E1AB9AFD8F8B077C58F1A
+// LINT_TAG 30435ED98554B4A7B87C53511C7104058218C11B37F05FAFF3D5FCF7F5B7C76D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -367,6 +367,7 @@ public class InterfaceDAO {
             tx.setTimeout(1000);
             if ((request.getDeleteProfile() != null) && request.getDeleteProfile()) {
                 session.delete(interfaceProfileBu);
+                session.delete(interfaceProfile);
             }
             else {
                 session.saveOrUpdate(interfaceProfile);
