@@ -1,4 +1,4 @@
-// LINT_TAG A8F20C80F7C60B129DA1EBDBBA2B8CAE81D4DDA5AC4398BB86325C2416156ED0
+// LINT_TAG B59D04185E01C204FDCC5208232A441F05B0238C371C37F1247CFC469AD3D124
 'use strict';
 
 import $log from 'hlog';
@@ -96,6 +96,7 @@ class MDCategoryCodeController extends ComponentController {
         } else {
             this.domain.mdCategoryCodeGridData.push(record);
             this.domain.createMapSource();
+            this.domain.isNew = false;
         }
         this.setRecord(record);
     }

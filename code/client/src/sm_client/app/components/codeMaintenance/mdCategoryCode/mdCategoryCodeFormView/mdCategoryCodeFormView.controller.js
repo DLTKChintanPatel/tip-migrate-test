@@ -1,4 +1,4 @@
-// LINT_TAG D7E734B9F5CDE8C112259F3709C83786DDD7D7E3B356C7A49326344A246BB0A
+// LINT_TAG C70444D73760BCBB45C7229839EBCDEF87DA17DAD25CB801B00EBC97DEE2763F
 'use strict';
 
 import $log from 'hlog';
@@ -28,7 +28,6 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
         });
 
         $scope.$on('RECORD_CHANGED', function(event, arg) {
-            self.domain.isNew = false;
             self.loadData();
             self.setUserAccess();
         });
