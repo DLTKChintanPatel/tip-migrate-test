@@ -7,7 +7,7 @@
       issue: TWJ-5392
        desc: Added ENABLED_SECURED_FILE_SYSTEM to G_SETUP
 */
-
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
