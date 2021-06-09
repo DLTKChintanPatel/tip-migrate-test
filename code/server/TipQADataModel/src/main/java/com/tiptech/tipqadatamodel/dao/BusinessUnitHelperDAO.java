@@ -60,6 +60,9 @@ public class BusinessUnitHelperDAO {
     
     @Autowired
     UtilDAO utilDAO;
+
+    @Autowired
+    AccessControlDAO accessControlDAO;
     
     public void createBusinessUnitInDb(GBusinessUnit businessUnitObj, String lData, Session session) throws Exception {
         try{
@@ -78,6 +81,7 @@ public class BusinessUnitHelperDAO {
            if(acIdsBum.getAcIdsBumPk() == 0){
                session.save(acIdsBum);
            }
+           accessControlDAO.saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
            BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
            session.save(acIdsBumAudit);
            

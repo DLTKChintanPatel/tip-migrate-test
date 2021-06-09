@@ -1,10 +1,11 @@
-// LINT_TAG D248110D3F770E2B43DAB599A6A1A58E1E739D7C907603CD85FC6592E3C08F44
+// LINT_TAG 443343673937309A060FC7EB418AF36C82F7375BDCAF7B927BCFE202770BA4F0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtType;
@@ -57,6 +58,9 @@ public class BusinessUnitDAO extends BaseDAO {
     
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     @Transactional
     public AcIdsBum getAcIdsBum(String loginId, String businessUnit) {
@@ -446,6 +450,7 @@ public class BusinessUnitDAO extends BaseDAO {
         } else {
             session.update(acIdsBum);
         }
+        accessControlDAO.saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
         AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
         BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
         session.save(acIdsBumAudit);
@@ -494,13 +499,17 @@ public class BusinessUnitDAO extends BaseDAO {
     }
     
     public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(Session session, String businessUnit, String loginid, String modifiedBy) throws SQLException {
-        
-        Criteria cr = session.createCriteria(AcIdsBum.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("loginid", loginid));
-        AcIdsBum acIdsBum = null;
-        acIdsBum = (AcIdsBum) cr.uniqueResult();
-        
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        AcIdsBum acIdsBum = querySingle(session, AcIdsBum.class, conditions);
+
+        Criteria cr = session.createCriteria(AcIdsBumExt.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
+
         if(isNull(acIdsBum)){
             //Insert
             acIdsBum = new AcIdsBum();
@@ -518,6 +527,14 @@ public class BusinessUnitDAO extends BaseDAO {
         }
         else{
             acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+            if(acIdsBumExt != null) {
+                acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
+                acIdsBum.setTcmAccess(acIdsBumExt.getTcmAccess());
+                acIdsBum.setApqAccess(acIdsBumExt.getApqAccess());
+                acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
+                acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
+                acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
+            }
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
         acIdsBum.setDateRevised(utilDAO.getDBCurrentDate(session));
@@ -548,6 +565,11 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setShowPartCost("F");
         acIdsBum.setPrintPartCost("F");
         acIdsBum.setProjectAccess("D");
+        acIdsBum.setMdAccess("T");
+        acIdsBum.setTcmAccess("T");
+        acIdsBum.setApqAccess("T");
+        acIdsBum.setRskAccess("T");
+        acIdsBum.setFmeAccess("T");
     }
      
     @Transactional
