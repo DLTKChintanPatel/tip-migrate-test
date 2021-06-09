@@ -10647,3 +10647,4 @@ ALLOWABLE_BOM_CATEGORY_TYPES = Allowable BOM Category Types (STLAN)
 ALLOW_USER_TO_EDIT_SOURCE_INSPECTION = Allow user to edit Source Inspection
 ONLY_POSITIVE_VALUES_ARE_ALLOWED = Only Positive Values are allowed
 VOID_FME = Void FME
+NC_QUANTITY = NC Quantity
