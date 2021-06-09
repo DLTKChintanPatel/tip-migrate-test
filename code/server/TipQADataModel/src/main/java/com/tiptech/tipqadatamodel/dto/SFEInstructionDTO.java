@@ -24,7 +24,9 @@ public class SFEInstructionDTO {
     //private List<SnCustomData> customElementsData;
     private List<CustomElementDTO> customElementsData;
     private GUiCustomRecords customRecordDetail;
-
+    private long snSpecInstructionsPk;
+    private long specInstSn;
+    private long specInstRev;
     public List<CustomElementDTO> getCustomElementsData() {
         return customElementsData;
     }
@@ -81,4 +83,27 @@ public class SFEInstructionDTO {
         this.customRecordDetail = customRecordDetail;
     }
 
+    public long getSnSpecInstructionsPk() {
+        return snSpecInstructionsPk;
+    }
+
+    public void setSnSpecInstructionsPk(long snSpecInstructionsPk) {
+        this.snSpecInstructionsPk = snSpecInstructionsPk;
+    }
+
+    public long getSpecInstSn() {
+        return specInstSn;
+    }
+
+    public void setSpecInstSn(long specInstSn) {
+        this.specInstSn = specInstSn;
+    }
+
+    public long getSpecInstRev() {
+        return specInstRev;
+    }
+
+    public void setSpecInstRev(long specInstRev) {
+        this.specInstRev = specInstRev;
+    }
 }
