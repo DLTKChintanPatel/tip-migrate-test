@@ -25,10 +25,10 @@ Else
         -- ----------------------------------------------------------------------
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
-		set @ex = dbo.columnExists('G_SETUP', 'ENABLE_SECURED_FILE_ACCESS');
+		set @ex = dbo.columnExists('G_SETUP', 'ENABLE_SECURED_FILE_SYSTEM');
         if @ex < 1
 		begin
-	        ALTER TABLE G_SETUP ADD ENABLE_SECURED_FILE_ACCESS NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	        ALTER TABLE G_SETUP ADD ENABLE_SECURED_FILE_SYSTEM NVARCHAR(1) DEFAULT 'F' WITH VALUES;
 		end;
 
         -- ----------------------------------------------------------------------
