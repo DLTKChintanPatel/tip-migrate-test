@@ -1,4 +1,4 @@
-// LINT_TAG C0BDBFCF4B16546D97E7F0F2820088BE5A02E4AC926C0FF255472D6B9DB9A675
+// LINT_TAG D281D4E5B1EA4D7C9DA8D099DC2E695AA6176743F189AA94B1D32225977CCB0E
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -47,17 +47,15 @@ class CustomerMasterListController extends CustomerMasterController {
         /*
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-            self.updateGridRow();
         } ); */
+        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.createMapSource();
+            self.updateGridRow();
+        } );
     }
 
     activate() {
         this.firstLoad = true;
-        if (!this.domain.originalGridData) {
-            this.domain.originalGridData = [];
-        }
         this.createMapSource();
     }
 

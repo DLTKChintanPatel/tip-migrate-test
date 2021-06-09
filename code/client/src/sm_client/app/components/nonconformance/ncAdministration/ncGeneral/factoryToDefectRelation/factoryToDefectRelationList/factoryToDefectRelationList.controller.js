@@ -1,4 +1,4 @@
-// LINT_TAG F95BE01EC3F169059B7B58F598B3836B0F7924899DFDA7D01360C0595833502C
+// LINT_TAG 82B380DA58CD69FB9C2B67CA131A06DF7A2769217AF5E0788D7EF4FD76517766
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -43,9 +43,6 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
 
     activate() {
         this.firstLoad = true;
-        if (!this.domain.originalGridData) {
-            this.domain.originalGridData = [];
-        }
         this.createMapSource();
     }
 

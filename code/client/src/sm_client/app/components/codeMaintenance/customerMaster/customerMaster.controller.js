@@ -1,4 +1,4 @@
-// LINT_TAG 29810E2498E26EA941A02E9B7C4633DD0BE998C335210EA7514F0C4021102ACA
+// LINT_TAG 22DD63A4165C75AC8FBD277CC73C32B03A09D4E035A0C428238F217B95619393
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -132,7 +132,7 @@ class CustomerMasterController extends ComponentController {
             });
     }
 
-    loadCustomerSiteData(onClick) {
+    loadCustomerSiteData(onClick, deletedRecord = false) {
         if (this.domain.currentSelectedRecord) {
             $log.info('loadCustomerSiteData');
             let params = {
@@ -162,7 +162,11 @@ class CustomerMasterController extends ComponentController {
                                 this.navToQueryTab();
                             }
                         } else {
-                            this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                            if (!deletedRecord) {
+                                this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                            } else {
+                                this.customerScope.$broadcast('DELETE_DATA');
+                            }
                         }
                     }
                 });
@@ -185,12 +189,12 @@ class CustomerMasterController extends ComponentController {
             }
             this.domain.currentSelectedRecord = this.domain.mapSourceGridData[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.loadCustomerSiteData(false);
+            this.loadCustomerSiteData(false, true);
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
-            this.loadCustomerSiteData(false);
+            this.loadCustomerSiteData(false, true);
             this.navToQueryTab();
         }
     }
