@@ -1,4 +1,4 @@
-// LINT_TAG 18C1E23A54406804108C2810F416A07410E9F4D79FED0DC3227318728ECC391
+// LINT_TAG 73757597BF3ACFE14A5A4F0744ACDBCFF2F75766957C3778BF1D480F1306B6B1
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -46,6 +46,7 @@ class CapabilityCodeQueryController extends CapabilityCodeController {
                     this.domain.originalGridData = data.data.capabilityCodes;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.gridSettings = {};
                     this.navToListTab();
                 }
             } );
