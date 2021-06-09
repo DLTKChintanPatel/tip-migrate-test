@@ -1,4 +1,4 @@
-// LINT_TAG 90A8BF32855F6E35823A7FA4DEBC7F309BC5C5C295E2ED04C544670E9AC9A072
+// LINT_TAG B1A1E30C0DEEAE0DD5EFBA71748933D63616167731838CA4AD649AC33FDC4C8C
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1355,14 +1355,15 @@ class NonconformanceController extends ComponentController {
                         result = false;
                     }
                     //Mod linked NC
-                    if (result && nc.modLinkSn) {
-                        result = false;
-                    }
                     if (result) {
                         this.splitByChoices();
                         if ( !this.canSplitBySerial && !this.canSplitByLot && !this.canSplitByLetter) {
                             result = false;
                         }
+                    }
+
+                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                        result = false;
                     }
                 } else {
                     result = false;
@@ -3546,11 +3547,14 @@ class NonconformanceController extends ComponentController {
             this.splitSelectCount = e.selectedRowsData.length;
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys.length > 0) {
                 self.updateDisabled(e.currentSelectedRowKeys[0].ncLetter, true);
-            } else {
+            } else if (!self.deselecting) {
                 self.updateDisabled(e.currentDeselectedRowKeys[0].ncLetter, false);
+            } else {
+                self.deselecting = false;
             }
             let disabledKeys = e.selectedRowKeys.filter(i => self.disabledValues.indexOf(i.ncLetter) > -1);
             if (disabledKeys.length > 0) {
+                self.deselecting = true;
                 e.component.deselectRows(disabledKeys);
             }
             e.component.repaint();
@@ -3570,6 +3574,11 @@ class NonconformanceController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
                 "caption":   lang.LETTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disposition',
+                "caption":   lang.DISPOSITION_CODE
             },
             {
                 "alignment": 'center',
@@ -4677,6 +4686,33 @@ class NonconformanceController extends ComponentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
+    }
+
+    prepareSplitLetterList() {
+        if (this.domain.getNcData().nclinesD) {
+            this.splitLetterData = this.domain.getNcData().nclinesD.map(line => {
+                let ncline = this.domain.getNcData().nclines.find(letter => letter.ncLetter == line.ncLetter);
+                return {
+                    "lineQty":        line.lineQty,
+                    "ncLetter":       line.letterAndLine,
+                    "disposition":    line.disposition,
+                    "causeCode":      line.causeCode,
+                    "defectCode":     ncline.defectCode,
+                    "defectLocation": ncLine.defectLocation
+                };
+            });
+        } else {
+            this.splitLetterData = this.domain.getNcData().nclines.map(letter => {
+                return {
+                    "lineQty":        letter.lineQty,
+                    "ncLetter":       letter.ncLetter + "1",
+                    "disposition":    "",
+                    "causeCode":      letter.causeCode,
+                    "defectCode":     letter.defectCode,
+                    "defectLocation": letter.defectLocation
+                };
+            });
+        }
     }
 }
 
