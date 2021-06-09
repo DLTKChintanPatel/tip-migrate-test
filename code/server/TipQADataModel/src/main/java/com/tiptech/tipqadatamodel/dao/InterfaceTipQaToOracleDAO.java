@@ -1832,7 +1832,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getProjectId() != null && riPoDistribution.getProjectId() != 0) ? riPoDistribution.getProjectId() : null), true);
                     addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getTaskId() != null && riPoDistribution.getTaskId() != 0) ? riPoDistribution.getTaskId() : null), true);
                     addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getPoDistributionId() > 0) ? riPoDistribution.getPoDistributionId() : null), true);
-                    addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), false);
+                    addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), true);
                     addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[3] : receiverData[4]), false);
                     sql.append(" )");
 
@@ -2795,10 +2795,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, locatorFields[1], true);
                     addSqlValue(sql, locatorFields[2], true);*/
                     if (inspectOrigin) {
-                        addSqlValue(sql, receiverData == null ? null : receiverData[2], false);
+                        addSqlValue(sql, receiverData == null ? null : receiverData[2], true);
                         addSqlValue(sql, receiverData == null ? null : receiverData[3], false);
                     } else {
-                        addSqlValue(sql, receiverData == null ? null : receiverData[3], false);
+                        addSqlValue(sql, receiverData == null ? null : receiverData[3], true);
                         addSqlValue(sql, receiverData == null ? null : receiverData[4], false);
                     }
 
