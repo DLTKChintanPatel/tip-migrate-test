@@ -1,4 +1,4 @@
-// LINT_TAG 58EA6C85DD50CDD944B6B7BE7F8A7B70EE5AB575C2288C92FC8C41A6F4313867
+// LINT_TAG F53C523FB56503C541F8FC924B4BC6C8C012BDC150273FE81FDE5B4700FD806B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -471,6 +471,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.instructionEditAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
+        this.domain.allAttachmentBarSettings = [
+            this.faiAttachSettings,
+            this.instructionAttachSettings,
+            this.resultAttachSettings,
+            this.instructionEditAttachSettings
+        ];
     }
 
     criteriaStatusUpdate(row) {

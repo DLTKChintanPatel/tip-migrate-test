@@ -1,4 +1,4 @@
-// LINT_TAG 23CF0FFF7EC5EFD3DC9579F9B99486629DE9712AF98F25501C0A6EA90357F9FB
+// LINT_TAG 450AE8970C995234AD78DC4320A994C94B8170EA85F1A5ACD870416E2BC7A158
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -289,7 +289,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     var uploadFile = function () {
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
-        attachmentUploadDTO.updateKind = "Update";
+        if (!attachmentUploadDTO.updateKind) {
+            attachmentUploadDTO.updateKind = "Insert";
+        }
         attachmentUploadDTO.filename = fileName;
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
         attachmentUploadDTO.storeFile = "T";
