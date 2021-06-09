@@ -1,4 +1,4 @@
-// LINT_TAG E2BDBFEDDB8C07A13401D27F18E0E2EDB2096E9CF46D3C55C8A6238D662A7780
+// LINT_TAG A76512D4BDD2A9D994C6FA7247524ACD602F75DB66734DBEC015ED8BE359FA06
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -750,8 +750,7 @@ class NonTraceableResultController extends RIResultController {
                 };
                 this.nonTraceableResultService.saveRiSubTierAssociation(params).then(data => {
                     if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
             }

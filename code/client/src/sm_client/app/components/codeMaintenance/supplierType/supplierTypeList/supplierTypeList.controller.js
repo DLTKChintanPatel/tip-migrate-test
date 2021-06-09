@@ -1,9 +1,9 @@
-// LINT_TAG 20D537ACC8A33BA984AC5DB66C4F641CD56F52302233262E0DD3E133082D21
+// LINT_TAG 185F01AE9A167D36A17750F3F35E2B59093F89110AD10B885C7B271094195B23
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class SupplierTypeListController extends SupplierTypeController {
     constructor(supplierTypeListService, dataService, $state, suppliertypedomain, $stateParams, $q, $scope, $location, $timeout, suppliertypeservice) {
@@ -17,67 +17,104 @@ class SupplierTypeListController extends SupplierTypeController {
         this.supplierTypeService = suppliertypeservice;
         this.domain = suppliertypedomain;
 
-        this.gridListContainer = 'gridListContainer';
-        this.gridListGenericName = 'gridListGenericName';
+        this.gridListContainer = this.enums.SUPPLIER_TYPE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.SUPPLIER_TYPE_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
 
-        this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
+        this.activate();
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.createMapSource();
             self.updateGridRow();
         } );
     }
 
+    activate() {
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+        this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+    }
+
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        });
     }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.scrolling = {
-            "mode": "standard"
+        gridConfig.paging = {
+            "pageSize": 15
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
-            let dataGrid = e.component;
-            this.domain.originalGridData = dataGrid.getVisibleRows().map(row => row.data);
-            var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
+                        self.domain.currentSelectedRecord = self.domain.mapSourceGridData[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.mapSourceGridData.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.updateGridRow();
+                    }
+                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSourceGridData = self.domain.mapSource.store()._array.slice();
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.mapSourceGridData = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
-
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            superOnRowScroll(e);
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.mapSourceGridData.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -85,8 +122,8 @@ class SupplierTypeListController extends SupplierTypeController {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();
                 } else {
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                     self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.mapSourceGridData.indexOf(e.data);
                 }
             }
         };
@@ -95,6 +132,29 @@ class SupplierTypeListController extends SupplierTypeController {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.mapSourceGridData.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.mapSourceGridData.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.mapSourceGridData[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
     }
 
     getListGridColumns(lang) {

@@ -1,13 +1,13 @@
-// LINT_TAG C64D2F4AB779108634396DB622BE86DD28E8CD7013FA72054AC5AA54A912E1CF
+// LINT_TAG 4C5FF43DA797F3CC39B9A8ED736261F88F1ED9626B57D0252E269D766CECB7AE
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 
 class IndustrialSecurityClassificationListController extends IndustrialSecurityClassificationController {
-    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
-        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope);
+    constructor(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, industrialsecurityclassificationservice) {
+        super(industrialSecurityClassificationListService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -20,56 +20,110 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
         this.gridListContainer = this.enums.ASSET_CATEGORY_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.ASSET_CATEGORY_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+        this.domain.firstLoad = true;
 
         let self = this;
-
-        this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
+            self.domain.createMapSource();
+            self.sortOptions = null;
+            self.filter = null;
             self.updateGridRow();
         } );
+
+        this.domain.createMapSource();
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
     }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+            $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
+
+            if (self.domain.originalGridData && self.domain.originalGridData.length > 0) {
+                if (self.domain.firstLoad) {
+                    self.domain.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
+
+                    let keys = e.component.getSelectedRowKeys();
+                    if ( keys.length == 0 && (self.domain.currentSelectedRecord == null || Object.keys(self.domain.currentSelectedRecord).length === 0) ) {
+                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentSelectedRecord = angular.copy(self.domain.originalGridDataResults[0]);
+                    } else  {
+                        self.domain.currentRecordIndex = self.domain.originalGridDataResults.findIndex(row => self.domain.currentSelectedRecord && row.industrialSecClass == self.domain.currentSelectedRecord.industrialSecClass && row.businessUnit == self.domain.currentSelectedRecord.businessUnit);
+                    }
+
+                    self.updateGridRow();
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.originalGridDataResults = self.domain.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.originalGridDataResults = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
             }
+
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
+                self.domain.currentSelectedRecord = angular.copy(e.selectedRowsData[0]);
+                this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.industrialSecClass == e.selectedRowsData[0].industrialSecClass && row.businessUnit == e.selectedRowsData[0].businessUnit);
+            } else {
+                self.clearGridSelection();
+            }
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -78,7 +132,8 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
                     self.navToFormViewTab();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => row.industrialSecClass == e.data.industrialSecClass && row.businessUnit == e.data.businessUnit);
+                    this.updateGridRow();
                 }
             }
         };
@@ -123,6 +178,30 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
             },
         ];
         return columns;
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.originalGridDataResults.findIndex(row => this.domain.currentSelectedRecord && row.industrialSecClass == this.domain.currentSelectedRecord.industrialSecClass && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.originalGridDataResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridDataResults[0]);
+            } else {
+                this.clearGridSelection();
+            }
+        }
+
+        this.updateGridRow();
     }
 }
 

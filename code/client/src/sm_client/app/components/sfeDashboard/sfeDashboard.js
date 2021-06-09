@@ -10,6 +10,7 @@ import Grid from '../grid/grid';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import SfeDashboardComponent from './sfedashboard.component';
 import SfeDashboardService from './sfedashboard.svc';
+import skillPersonnelFindForm from '../common/skillPersonnelFindForm/skillPersonnelFindForm';
 import SfeDashboardDomain from './sfedashboard.domain';
 
 let sfeDashboard = angular.module( 'app.sfedashboard', [
@@ -18,7 +19,8 @@ let sfeDashboard = angular.module( 'app.sfedashboard', [
     'app.common',
     'grid',
     'dx',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    skillPersonnelFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

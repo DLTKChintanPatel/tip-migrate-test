@@ -1,4 +1,4 @@
-// LINT_TAG D323123BE6DA2F429D9B49DFA3C4D520B4A9DB23EA7393EA3F0F37062629A764
+// LINT_TAG C9AEFFD6E612E3565C301EA1EEA4C57EB73BA296BB51CF7A743A44974D34601C
 'use strict';
 import $log from 'hlog';
 
@@ -8,7 +8,7 @@ class PivotGridController {
         this.pivotGridDefaultConfig = null;
         this.pivotgridchartcontainer;
         this.pivotgridcontainer;
-        this.types = [ "Bar", "Line", "Area", "Fullstackedline" ];
+        this.types = [ "Bar", "Line", "Area" ];
         this.currentType = this.types[0];
 
         this.charttypes = {
@@ -52,7 +52,7 @@ class PivotGridController {
                 "showRowTotals":         false,
                 "showColumnTotals":      false,
                 "fieldChooser":          {
-                    "enabled": true,
+                    "enabled": false,
                     "height":  400
                 },
                 "export": {
@@ -60,17 +60,11 @@ class PivotGridController {
                 }
             },
             "chartConfig": {
-                "commonSeriesSettings": {
-                    "type": "bar",
+                "bindingOptions": {
+                    "commonSeriesSettings.type": "vm.currentType"
                 },
                 "tooltip": {
                     "enabled": true,
-                },
-                "size": {
-                    "height": 320
-                },
-                "adaptiveLayout": {
-                    "width": 450
                 },
                 "legend": {
                     "position":            'inside',

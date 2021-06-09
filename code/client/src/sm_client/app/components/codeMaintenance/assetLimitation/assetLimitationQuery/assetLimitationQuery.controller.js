@@ -1,14 +1,15 @@
-// LINT_TAG 683C2546DF27C25ADAB9E8609453EBB06123194D4C61AD789F879429D9839BED
+// LINT_TAG 2869E52C113D5A433021719E0C12221EE57426E16D68EBF0A1FBC4635939C7CE
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
 
 class AssetLimitationQueryController extends AssetLimitationController {
-    constructor(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, $location, $timeout, assetlimitationservice) {
-        super(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope);
+    constructor(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetlimitationservice) {
+        super(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.fromState = $stateParams.fromState;
         this.assetLimitationQueryService = assetLimitationQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -17,7 +18,17 @@ class AssetLimitationQueryController extends AssetLimitationController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
     }
+
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
+    }
+
     clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

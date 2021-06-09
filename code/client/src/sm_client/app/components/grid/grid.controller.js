@@ -1,4 +1,4 @@
-// LINT_TAG 8F7E951C770BD38B1520615CA9C7E0C35567668C48119A4BA9AD6BC5D87FB269
+// LINT_TAG 87EFB59EF44566A0B8B62089D34C07704E5B96512BC34A47B270BFC2AAE16A05
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,17 +31,10 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded, pivotGridCon
                 }
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#pivotGrid' ).modal( 'show' );
-                    var pivotGridInstance = $( "#" + pivotGridContainer ).dxPivotGrid( "instance" );
+                    //var pivotGridInstance = $( "#" + pivotGridContainer ).dxPivotGrid( "instance" );
                     var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
                     if (chartInstance) {
                         chartInstance.render();
-                        let dataSource = pivotGridInstance.getDataSource();
-                        //Hold execution until pivot grid popup open completely
-                        setTimeout( function () {
-                            if ( dataSource._data.rows.length == 0 ) {
-                                pivotGridInstance.getFieldChooserPopup().show();
-                            }
-                        }, 250 );
                     }
                 }, 0);
             }
@@ -53,10 +46,12 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded, pivotGridCon
 export function updatePivotGridConfig ( listGridData, pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric, columns ) {
     if (listGridData && pivotGridContainer && pageScope && globalConfigList && pivotGridContainerGeneric ) {
         pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric);
-        pivotGridConfig.gridConfig.dataSource = {
+        var pivotGridDataSource = new DevExpress.data.PivotGridDataSource({
             "store":  listGridData,
             "fields": columns
-        };
+        });
+        pivotGridConfig.gridConfig.dataSource = pivotGridDataSource;
+        pivotGridConfig.fieldChooserOptions.dataSource = pivotGridDataSource;
         var fieldchooser = $("#pivotgridfieldchoosercontainer").dxPivotGridFieldChooser("instance");
         if (fieldchooser) {
             fieldchooser.option("dataSource", pivotGridDataSource);
