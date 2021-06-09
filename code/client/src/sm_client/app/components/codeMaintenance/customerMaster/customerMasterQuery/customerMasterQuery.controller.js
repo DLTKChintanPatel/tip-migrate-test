@@ -1,4 +1,4 @@
-// LINT_TAG 4A149B3D086852BAB963B137E1E1804A120F5BB8D2AAB33038EF6D55F9917D6A
+// LINT_TAG FEF7EC009B563D03AE167BCA151C7DD4B9A8FA4B6AE2F711E8FDDC1FE7C03E5C
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -73,6 +73,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
                     this.domain.originalGridData = data.data.customerMasterQueryList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.gridSettings = {};
                     this.navToListTab();
                 }
             } );
