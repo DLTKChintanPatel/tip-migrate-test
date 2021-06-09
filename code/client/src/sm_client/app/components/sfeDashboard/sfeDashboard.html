@@ -10,9 +10,43 @@
             </li>
         </ul>
         <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified"
+                    ng-click="vm.saveSfeOperator()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified"
+                        ng-mousedown="vm.cancelChange()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="white-bk" id="WORK_ASSIGNMENTS"  >
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ASSIGNMENTS}}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.workAssignmentsGridContainer" gridconfig="vm.getWorkAssignmentsGridConfig"
+                        results="vm.workAssignmentsGridData" gridcanedit="vm.workAssignmentsGridCanEdit"
+                        stategenericname="vm.domain.workAssignmentsGridGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.workAssignmentsGridContainer]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
+                    </div>
+                </div>
+            </div>
             <div class="white-bk">
                 <div class="row">
-                </br>
+                    <div class="form-horizontal">
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLastThreeMonths();">{{vm.vari[0].LAST_3_MONTHS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLastSevenDays();">{{vm.vari[0].LAST_7_DAYS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLast24Hours();">{{vm.vari[0].LAST_24_HOURS}}</button>
+                        <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showLast8Hours();">{{vm.vari[0].LAST_8_HOURS}}</button>
+                    </div>
+                    <br/>
                 <div class="col-sm-12">
                     <label>{{vm.vari[0].OPERATORS_STATUS}}</label>
                 </div>
@@ -27,6 +61,7 @@
                 </div>
             </div>
             </div>
+
             <div class="white-bk" id="RECENT_ACTIVITY" ng-show ="IsVisible" >
                 <div class="row" ng-show ="IsVisible">
                     <div class="col-sm-12" ng-show ="IsVisible">
@@ -75,34 +110,9 @@
                     </div>
                 </div>
             </div>
-            <div class="white-bk" id="UNASSIGNED_OPERATIONS" ng-show ="IsVisible" >
-                <div class="row" ng-show ="IsVisible">
-                    <div class="col-sm-12" ng-show ="IsVisible">
-                        <label>{{vm.vari[0].UNASSIGNED_OPERATIONS}}</label>
-                    </div>
-                    <div class="col-sm-12" ng-show ="IsVisible">
-                        <tipgrid gridcontainer="vm.unassignedOperationsGridContainter" gridconfig="vm.getUnassignedOperationsGridConfig"
-                        results="vm.unassignedOperationsGridData" gridcanedit="vm.unassignedOperationsGridCanEdit"
-                        stategenericname="vm.domain.unassignedOperationsGridGenericName"
-                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.unassignedOperationsGridContainter]"
-                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
-                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                    </tipgrid>
-                    </div>
-                </div>
-            </div>
+
             </br>
         </div>
-        <!-- <div class="fixed-footer-button page-content-full-width apq-task-plan-footer text-right">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
-                    ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button"
-                    ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
-            </div>
-        </div> -->
     </div>
 </div>
 
@@ -139,6 +149,6 @@
 </div>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operator"></tipreassigneefindform>
+<tipskillpersonnelfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.skillPersonnelFindForm" pagescope="vm"></tipskillpersonnelfindform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-
+<!-- <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> -->

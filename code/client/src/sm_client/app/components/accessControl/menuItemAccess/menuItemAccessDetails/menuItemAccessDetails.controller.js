@@ -1,4 +1,4 @@
-// LINT_TAG B05F7F4B225D579BE4A5C2486568CAA59BE1EF1FA71C434D640CB9D0367EDA02
+// LINT_TAG A03500166AEE4CFA2F0041A801994E0730CAFCF4CE04FA79D811A4A1FB3E8EEA
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -31,6 +31,7 @@ import { openTemperatureControlledInventoryModule } from '../../../common/module
 import { openMasterDataModule } from '../../../common/moduleSetup/masterDataModule/masterDataModule.controller';
 import { openAdvProductQualityModule } from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule.controller';
 import { openRiskManagementModule } from '../../../common/moduleSetup/riskManagementModule/riskManagementModule.controller';
+import { openFailureModeEffectsModule } from '../../../common/moduleSetup/failureModeEffectsModule/failureModeEffectsModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -575,6 +576,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "RSK":
                 openRiskManagementModule(this);
+                break;
+            case "FME":
+                openFailureModeEffectsModule(this);
                 break;
             default:
                 break;

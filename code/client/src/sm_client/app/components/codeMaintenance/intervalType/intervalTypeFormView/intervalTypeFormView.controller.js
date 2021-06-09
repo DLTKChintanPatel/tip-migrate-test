@@ -1,10 +1,10 @@
-// LINT_TAG 350473D83AE8A0A52B5DA9DD88A66D6B144731C72B2F0F66F008CEC396C9C7E8
+// LINT_TAG D27285472FAD66A4601EC3155E0952F65314F8DA1E6C408FF0015DB3B089FAD0
 'use strict';
 import IntervalTypeController from '../intervalType.controller';
 
 class IntervalTypeFormViewController extends IntervalTypeController {
-    constructor(intervalTypeFormViewService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
-        super(intervalTypeFormViewService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope);
+    constructor(intervalTypeFormViewService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, intervaltypeservice) {
+        super(intervalTypeFormViewService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

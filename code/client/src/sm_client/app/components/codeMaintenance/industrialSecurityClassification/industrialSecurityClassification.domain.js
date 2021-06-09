@@ -1,10 +1,14 @@
-// LINT_TAG 2911372378851C3F94D617589733CABB2BEAC1AEB7697347523C474E60F0DF56
+// LINT_TAG 92A56C8C6E7B48E496F1F0A97888ABFF199A33C5063D7510C918B71EBA587538
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class IndustrialSecurityClassificationDomain {
     constructor () {
+        this.clear();
+    }
+
+    clear () {
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
@@ -14,32 +18,38 @@ class IndustrialSecurityClassificationDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSelectedRecord = [];
+        this.originalGridDataResults = [];
+        this.gridSettings = {};
+        this.deleteOrReactivateDataFinished = false;
     }
 
-    createRecord(){
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.originalGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
     }
 
-    clear () {
-        AP.set( this, {} );
-    }
-
     dumpToLog () {
         $log.info( 'IndustrialSecurityClassificationDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new IndustrialSecurityClassificationDomain();

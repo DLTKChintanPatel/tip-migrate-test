@@ -256,11 +256,18 @@ class AuditListController extends AuditProcessController {
             //     this.domain.setSelectedListRow(null);
             // }
 
+            if (this.mapSource) {
+                this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
+                this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
+            }
+
             var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && lastSelectedRow == null) {
                 e.component.selectRowsByIndexes(0);
                 if (e.component.getSelectedRowsData(0)[0]) {
+                    self.domain.currentAuditRecordIndex = 0;
                     self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
                     self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
                     self.domain.setSelectedListRow(e.component.getSelectedRowsData(0)[0]);
@@ -268,14 +275,10 @@ class AuditListController extends AuditProcessController {
             } else if (lastSelectedRow) {
                 e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
                 self.setHeaderInfo(lastSelectedRow, this.parentScope);
+                self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(lastSelectedRow);
+                self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+                self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             }
-
-            if (this.mapSource) {
-                this.mapSource.filter(filter ? filter : null);
-                this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
-            }
-
             let self_ = this;
             if (self_.mapSource && (filter || sortOptions)) {
                 self_.mapSource.load()

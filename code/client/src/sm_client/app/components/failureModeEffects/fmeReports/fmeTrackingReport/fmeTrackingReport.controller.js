@@ -1,4 +1,4 @@
-// LINT_TAG 2DC0E49684AC2F13CF4A7EAFA8BB6E1E0F09FF747B68C5E2325AC961E55DC0B9
+// LINT_TAG D307E2D763C75C21E47E09AFD452ADE3065E380D0FD94EC1F703175101E14FEB
 'use strict';
 import $log from 'hlog';
 
@@ -42,6 +42,14 @@ class FmeTrackingReportController extends FmeReportsController {
                 self.springlogout();
             }
         });
+
+        let menuAccess = this.getMenuAccess('FMEfmeFmeTracking');
+        if (menuAccess.accessType == 'N') {
+            // access state error, you shouldn't have gotten here
+            this.domain.isScreenReadOnly = true;
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
+            this.$state.go('error', { "data": this.warningMessage });
+        }
     }
 
     activate() {

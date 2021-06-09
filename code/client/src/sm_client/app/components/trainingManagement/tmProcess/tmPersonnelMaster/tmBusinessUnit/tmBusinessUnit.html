@@ -90,7 +90,7 @@
                 </div>
                 <div class="col-md-4 col-sm-6 col-xs-12  has-feedback" >
                     <label >{{vm.vari[0].INSTRUCTOR_TYPE}}</label>
-                    <select ng-model="vm.domain.currentRecord.instructorType" class="form-control" ng-disabled="vm.domain.currentRecord.instructor == 'F'" ng-change="vm.instructorTypeChanged()" ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTOR_TYPE, 'Instructor_Type', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:9')">
+                    <select ng-model="vm.domain.currentRecord.instructorType" class="form-control" ng-disabled="vm.domain.currentRecord.instructor == 'F' || vm.isScreenReadOnly()" ng-change="vm.instructorTypeChanged()" ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTOR_TYPE, 'Instructor_Type', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:9')">
                         <option value=''></option>
                         <option value="I">I = {{vm.vari[0].INTERNAL}}</option>
                         <option value="E">E = {{vm.vari[0].EXTERNAL}}</option>
