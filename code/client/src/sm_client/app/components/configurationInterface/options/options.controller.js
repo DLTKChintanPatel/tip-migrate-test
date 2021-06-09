@@ -57,8 +57,6 @@ class optionsController extends configurationInterface {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
                 if (this.queryData.mrpType == 'ORACLE') {
                     this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
-                } else if (this.queryData.mrpType == 'SAP') {
-                    this.interfaceAgentOptionsData.vendorOrganizationList = this.interfaceAgentOptionsData.vendorOrganizationList || [];
                 }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
