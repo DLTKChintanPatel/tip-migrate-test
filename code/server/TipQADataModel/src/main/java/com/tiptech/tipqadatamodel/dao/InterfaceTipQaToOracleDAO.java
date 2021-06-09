@@ -1,4 +1,4 @@
-// LINT_TAG 8A1602239DC1A4511988148115C052C90968321429175F2B9F6B3131456E2249
+// LINT_TAG 64A712B066095193678A0AE37235E90CA4CA1D0A20D374E41D3590E989D0BA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3267,7 +3267,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                     (containsLotCode && containsSerialNumber && transactionInterfaceId != 0L) ? transactionInterfaceId : null,
                                     interfaceTransactionId, sessionFactoryORA, logId, logs);
                         }
-                        response = true;
+//                        response = true;
                     } else {
                         newGHostTransDispList.add(gHostTransDisp);
                     }
