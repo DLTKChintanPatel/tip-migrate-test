@@ -1,4 +1,4 @@
-// LINT_TAG 8565B1FC99875B5F91A717750E4413C3E010DF2F5A5CD8FCE0E914B27135594D
+// LINT_TAG 62A85A61B3422F8E16309B15651DBCD4EBEAAE355B2C9201E4E49899306FC422
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -269,6 +269,7 @@ class LoginIdController extends ComponentController {
             "mdAccessValue":         false,
             "tcmAccessValue":        false,
             "apqAccessValue":        false,
+            "fmeAccessValue":        false,
             "dmViewerOnlyValue":     false,
             "rskAccessValue":        false
         };
@@ -371,6 +372,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.apqAccess = this.domain.currentBusinessUnitDetail.apqAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.rskAccess = this.domain.currentBusinessUnitDetail.rskAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.fmeAccess = this.domain.currentBusinessUnitDetail.fmeAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
@@ -771,6 +773,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.tcmAccessValue = self.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.apqAccessValue = self.domain.currentBusinessUnitDetail.apqAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.rskAccessValue = self.domain.currentBusinessUnitDetail.rskAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.fmeAccessValue = self.domain.currentBusinessUnitDetail.fmeAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
         }
     }

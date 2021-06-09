@@ -1,4 +1,4 @@
-// LINT_TAG 8CE574485A016CD789527340867B384233C2610F57B5DAC35F3003C1AECE92CC
+// LINT_TAG D0F80152C018F16E436F3779FFA41CE3EF6E3C2DD664B8C1173E0962DA02934D
 
 'use strict';
 import $log from 'hlog';
@@ -1911,12 +1911,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+            let caTypeBusinessUnit = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     caType,
                 "typeRev":      caTypeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -2071,7 +2072,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     caType,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);

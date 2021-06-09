@@ -1,4 +1,4 @@
-// LINT_TAG 9326A98540D71068103050337949C25B90245CA18A5189B265A5C042F73F919E
+// LINT_TAG F8345339D8ADC7236E89E906FA28E5025314B2EF9EA7098E99218FD41815B7E3
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class AssetLimitationListController extends AssetLimitationController {
-    constructor(assetLimitationListService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, $location, $timeout, assetlimitationservice) {
-        super(assetLimitationListService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope);
+    constructor(assetLimitationListService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetlimitationservice) {
+        super(assetLimitationListService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

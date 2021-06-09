@@ -153,7 +153,7 @@ class RskTypeListController extends RskTypeController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.rsktype.activation');
+                this.$state.go('app.rsktype.rsktypeactivation');
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);

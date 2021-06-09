@@ -1,4 +1,4 @@
-// LINT_TAG 7DA66350518C26070072F84521720CBE4E7960F881D557435E0C978460F511B3
+// LINT_TAG D43EF95967AC634BD1A6BD6E1FEC5F1B77ED21650CB92C16F407236040F09513
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,7 @@ class RiParametersDomain {
     }
 
     clear() {
-        // General 
+        // General
         this.recordIsEdited = false;
         this.loadRevisions = true;
         this.loadRiSetupByRevision = false;
@@ -34,8 +34,16 @@ class RiParametersDomain {
         this.identificationUILayoutChanged = false;
         this.identificationScreenName = "receivingInspectionIdentification";
 
+        // UI layout
+        this.traceableResultUILayout = {};
+        this.traceableResultUILayoutChanged = false;
+
+        // UI layout
+        this.nontraceableResultUILayout = {};
+        this.nontraceableResultUILayoutChanged = false;
+
         // Memo text
-        this.commentsTextUpdated =false;
+        this.commentsTextUpdated = false;
         this.actualCommentsText = "";
         this.pageHeaderTextUpdated = false;
         this.actualPageHeaderText = "";
@@ -56,16 +64,20 @@ class RiParametersDomain {
         this.actualPageHeaderText = "";
         this.pageFooterTextUpdated = false;
         this.actualPageFooterText = "";
+        this.traceableResultUILayout = {};
+        this.traceableResultUILayoutChanged = false;
+        this.nontraceableResultUILayout = {};
+        this.nontraceableResultUILayoutChanged = false;
     }
-    
+
     setRiSetup(riSetup) {
         this.riSetup = riSetup;
     }
 
     loadRevisionHistoryGrid() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.revisionHistoryData.slice(),
-            paginate: false
+            "store":    this.revisionHistoryData.slice(),
+            "paginate": false
         });
         this.currentRevisionHistoryGridResults = this.mapSource.store()._array;
     }

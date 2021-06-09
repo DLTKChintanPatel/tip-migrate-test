@@ -1,4 +1,4 @@
-// LINT_TAG C76684AD8646AF664DB24EE69C5DE7B8B1B85B1A067A21E894CB244A68FE13AF
+// LINT_TAG 46F1984A6B1A5B86C0BEAAC30DD8F19D028CCB023D1CFF79C09BBE4170C91D99
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -19,8 +19,9 @@ import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 import { openRiLabelModal } from '../../receivingInspectionModals/riLabel/riLabel.controller';
 
 class TraceableResultController extends RIResultController {
-    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, restService, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
+    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, restService, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, riParametersDomain, notificationService) {
         super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService, notificationService);
+        this.name = "traceableResultRI";
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -48,6 +49,13 @@ class TraceableResultController extends RIResultController {
         this.getPwadmin(); // Added from IP Inspect Result
         this.initGrids(); // Added from IP Inspect Result
 
+        if (this.$state.current.name.includes('uiconfiguration')) {
+            this.isFromRiUIConfig = true;
+            this.domain.clear();
+            this.riParametersDomain = riParametersDomain;
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        }
+
         let self = this;
         this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
@@ -55,6 +63,24 @@ class TraceableResultController extends RIResultController {
             //     this.$state.go('app.receivinginspection.nontraceableresult');
             // }
             self.loadGridData(self);
+        });
+
+        $scope.$on('RI_SETUP_LOADED', (event, saved) => {
+            self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
+            if (saved) {
+                self.saveConfiguration();
+            } else {
+                self.loadUILayout();
+            }
+        });
+        $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
+            self.domain.clear();
+            self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
+            self.loadUILayout();
+        });
+        $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
+            self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
+            self.loadUILayout();
         });
 
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
@@ -66,6 +92,7 @@ class TraceableResultController extends RIResultController {
         } else {
             this.loadGridData(this);
         }
+        this.loadUILayout();
     }
 
     cancelChanges() {
@@ -403,6 +430,7 @@ class TraceableResultController extends RIResultController {
     }
 
     defaultUiFields() {
+        this.RIDrawerView = [];
         this.quantityView = [
             {
                 "id":             "qtyOpen",
@@ -859,8 +887,8 @@ class TraceableResultController extends RIResultController {
             .then( data => {
                 $log.info( 'getSnPwAdmin: ', data.data );
                 if ( data.data.message ) {
-                    self.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    self.warningMessage = self.getVariMessage(data.data.message);
+                    self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.snPwadmin = data.data.snPwadmin;
                 }
@@ -1075,8 +1103,7 @@ class TraceableResultController extends RIResultController {
                     }
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                 } else {
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.createTCConfig();
@@ -1229,12 +1256,8 @@ class TraceableResultController extends RIResultController {
                         self.validationWarningMessage = self.validationWarningMessage.replace( "%2%", serial );
                         angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                     }
-                } else if ( self.vari[0][data.message] ) {
-                    self.warningMessage = self.vari[0][data.message];
-                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    self.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
@@ -1325,8 +1348,7 @@ class TraceableResultController extends RIResultController {
             $log.info( 'getSnSetup: ', data );
             let message = data.data.message;
             if ( message ) {
-                self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                self.messageDialogBoxService.show(self.getVariMessage(message), self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.snSetup = data.data.snSetup;
             }
@@ -1492,6 +1514,106 @@ class TraceableResultController extends RIResultController {
             this.domain.modifiedRiIdentRec.riRecord.locationAccept = selectedRows[0].locateCode;
             this.valueChanged();
         }
+    }
+
+    initUISortingOptions() {
+        let self = this;
+        this.sortableOptionsRIDrawer = {
+            "connectWith": '#RIInspectResultTraceable .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.RIDrawerView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRITraceResult(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionsCriticalView = {
+            "connectWith": '#RIInspectResultTraceable .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRITraceResult(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionsQualityView = {
+            "connectWith": '#RIInspectResultTraceable .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.quantityView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRITraceResult(self);
+                }
+                this.updating = false;
+            }
+        };
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+            this.sortableOptionsRIDrawer = {
+                "disabled": true,
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+            this.sortableOptionsQualityView = {
+                "disabled": true,
+            };
+        }
+    }
+
+    updateRITraceResult(self) {
+        console.log('updateRITraceResult');
+
+        let uiLayout = this.getUILayoutView();
+        let uiLayoutString = angular.toJson(uiLayout);
+        self.riParametersDomain.traceableResultUILayout = uiLayoutString;
+        self.riParametersDomain.traceableResultUILayoutChanged = true;
+        self.riParametersDomain.recordIsEdited = true;
     }
 }
 

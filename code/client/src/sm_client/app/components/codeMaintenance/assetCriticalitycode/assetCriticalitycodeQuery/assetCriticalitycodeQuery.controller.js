@@ -1,11 +1,11 @@
-// LINT_TAG C773EBDC8E0B642444B40411E5CA3C60F836A566728B2950EBF18264D2651A26
+// LINT_TAG 91C5353A69B80758A681F2523E7977A4B13CBC43D67F218A8BB195FD90D3C020
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
 
 class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController {
-    constructor(assetCriticalitycodeQueryService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, $location, $timeout, assetcriticalitycodeservice) {
-        super(assetCriticalitycodeQueryService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope);
+    constructor(assetCriticalitycodeQueryService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetcriticalitycodeservice) {
+        super(assetCriticalitycodeQueryService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -14,10 +14,21 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
         this.parentScope = $scope.$parent.$parent.vm;
         this.assetCriticalitycodeService = assetcriticalitycodeservice;
         this.domain = assetcriticalitycodedomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
     }
+
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
+    }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

@@ -1,0 +1,55 @@
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        
+        <div class="row">
+            <input id="fileInput" type="file" />  
+            <label style="font-family: verisurfgdt;" id="instruction" > Choose a pdf file. </label>
+        </div>
+        <div  class="row" style="margin-top: 10px;">
+            <button id="resetButton" ng-click="vm.reset()" ng-disabled="vm.autoScanOngoing">Reset</button>
+            <button id="saveButton" ng-click="vm.save()" style="visibility: hidden;">Save</button>
+            <button id="restoreButton" ng-click="vm.restore()" style="visibility: hidden;">Restore</button>
+            <button id="autoScan" ng-click="vm.autoscan()">Auto Scan</button>
+            <button id="manualScan" ng-click="vm.manualScanToggle()">Manual Scan: Start</button>
+        </div>
+        <div class="fixed-footer-button">
+            <canvas id="cornerPan"></canvas>
+        </div>
+        <div style="overflow: hidden;">
+            <ul class="bubbleRightClickOptions" id="list">
+                <li id="mergeLabel" ng-click="vm.changeCombineMode()">Merge</li>
+                <li ng-click="vm.removeBaloon()">Delete</li>
+            </ul>
+        </div>
+        <div class="row" style="overflow: hidden;">
+            <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
+        </div>
+        <br>
+        <div>
+            <canvas id="original" style="visibility: hidden;"></canvas>
+        </div>
+        
+        <div>
+            <canvas id="cropped" style="visibility: hidden;"></canvas>
+        </div>
+
+        <div class="modal" id="myModal" tabindex="-1" role="dialog" data-backdrop="static">
+            <div class="modal-dialog" role="document" style="margin-top: 100px;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-center">Recognized Text</h5>
+                    </div>
+                    <div class="modal-body" style="white-space:pre-line;">
+                        <textarea id="modalText" style="font-family: verisurfgdt; font-size: 20" rows="3" columns="100" style="width: 100%;"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.modalOkClicked()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">OK</div></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        
+    </div>
+</div>
