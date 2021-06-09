@@ -1,4 +1,4 @@
-// LINT_TAG 909C8E8E6B6C4C8FAEA299FBE208C5E6818F6F81CD76F1FA333E2EAEBDDCD458
+// LINT_TAG C0BDBFCF4B16546D97E7F0F2820088BE5A02E4AC926C0FF255472D6B9DB9A675
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -67,6 +67,8 @@ class CustomerMasterListController extends CustomerMasterController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {
