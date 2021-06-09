@@ -1,4 +1,4 @@
-// LINT_TAG A284041D6BA5D585B8005E40810A8E24BFE7706F0C87B8535285F17EA3238E0A
+// LINT_TAG 9A236BD41D8B617A4C4BE41982F5CB331882C9A346889AD2796C018692B6E97A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -110,6 +111,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
@@ -199,12 +201,14 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
+import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
@@ -4210,18 +4214,90 @@ public class ShopFloorService {
        return response;
    }
     
-   public SuccessDTO deleteSpecificInstructionData(DeleteSpecificInstructionRequestDTO req) throws Exception {
+   public SuccessDTO deleteSpecificInstructionData(DeleteSpecificInstructionRequestDTO req) throws Throwable {
        SuccessDTO response = new SuccessDTO();
        SnSpecInstructions instructions = req.getSpecInstructions();
+       long previousSpecInstRev = instructions.getSpecInstRev();
+       long previousSpecInstPk = instructions.getSnSpecInstructionsPk();
        instructions.setRStatus("I");
        SaveSpecificInstructionRequestDTO saveReq = new SaveSpecificInstructionRequestDTO();
        saveReq.setSnSpecificInstruction(instructions);
        saveReq.setIsSpecificInstructionDetailUpdated(true);
        saveReq.setIsFromManufacturingPlan(false);
        saveReq.setIsSpecificInstructionCommentUpdated(false);
-       saveOrUpdateSpecificInstruction(saveReq);
+       SaveSpecificInstructionResponseDTO saveResponse = saveOrUpdateSpecificInstruction(saveReq);
+       SnSpecInstructions specInstruction = saveResponse.getSnSpecificInstruction();
+       updateDataSegmentsOnModuleRecordUpdate(specInstruction.getSnSpecInstructionsPk(), specInstruction.getSpecInstRev(), "SNS", "specificInstructions", previousSpecInstPk, previousSpecInstRev);
        return response;
    }
+
+   public CustomElementActivationResponseDTO updateDataSegmentsOnModuleRecordUpdate(long moduleFk, long moduleRev, String moduleName, String screenName, long previousModuleFk, long previousModuleRev) throws Throwable {
+       CustomElementActivationResponseDTO response = customDataCaptureService.updateRecordsToElementsRelation(prepareRecordsToElementRelUpdateReq(moduleFk, moduleRev, moduleName, screenName, previousModuleFk, previousModuleRev));
+       return response;
+   }
+
+   public EnableCustomDataCaptureRequestDTO prepareRecordsToElementRelUpdateReq(long moduleFk, long moduleRev, String moduleName, String screenName, long previousModuleFk, long previousModuleRev) throws Exception {
+       CustomElementGetResponseDTO customElementResponse = getCustomElementsAssociatedToModuleRecord(previousModuleFk, previousModuleRev, moduleName, screenName);
+       List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+       if(customElementResponse != null && customElementResponse.getElements().size() > 0) {
+           elementSpecData = prepareElementSpecData(customElementResponse.getElements());
+       }
+       EnableCustomDataCaptureRequestDTO updateCustomDataReq = new EnableCustomDataCaptureRequestDTO();
+       updateCustomDataReq.setModuleFk(moduleFk);
+       updateCustomDataReq.setModuleRev(moduleRev);
+       updateCustomDataReq.setModuleName(moduleName);
+       updateCustomDataReq.setScreenName(screenName);
+       updateCustomDataReq.setEnableDataCapture(true);
+       updateCustomDataReq.setLoginId(userInfo.getLoginId());
+       updateCustomDataReq.setElementSpecData(elementSpecData);
+       updateCustomDataReq.setBusinessUnit(userInfo.getBusinessUnit());
+       return updateCustomDataReq;
+   }
+
+   public List<ElementSpecificDataDTO> prepareElementSpecData(List<CustomElementDTO> elements) throws Exception {
+       ObjectMapper mapper = new ObjectMapper();
+       List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+       for(CustomElementDTO element : elements) {
+           ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
+           elementSpec.setElementId(element.getElementId());
+           elementSpec.setIsRequired(element.getIsRequired());
+           if("recordAsset".equals(element.getElementType()) && element.getAttributes() != null) {
+               JsonNode attributesJson = mapper.readTree(element.getAttributes());
+               if(attributesJson != null) {
+                   JsonNode recordAssetGroupGrid = attributesJson.get("recordAssetGroupsGrid");
+                   List<GUiAssetSpecData> assetSpecDataList = new ArrayList<>();
+                   for(int i = 0; i < recordAssetGroupGrid.size(); i++) {
+                       JsonNode gridRow = recordAssetGroupGrid.get(i);
+                       GUiAssetSpecData assetSpecData = new GUiAssetSpecData();
+                       assetSpecData.setGroupNo(gridRow.get("groupNo") != null ? gridRow.get("groupNo").asLong(): 0L);
+                       assetSpecData.setRowId(gridRow.get("rowId") != null ? gridRow.get("rowId").asLong() : 0L);
+                       assetSpecData.setGroupName(gridRow.get("groupName") != null ? gridRow.get("groupName").asText() : "");
+                       assetSpecData.setAssetValue(gridRow.get("assetValue") != null ? gridRow.get("assetValue").asText() : null);
+                       assetSpecData.setIsRequired(gridRow.get("isRequired") != null ? gridRow.get("isRequired").asText() : "F");
+                       assetSpecData.setGUiElementsId(element.getElementId());
+                       assetSpecData.setScreenName("specificInstructions");
+                       assetSpecDataList.add(assetSpecData);
+                   }
+                   elementSpec.setRecordAssetGroupsGrid(assetSpecDataList);
+               }
+           }
+           elementSpecData.add(elementSpec);
+       }
+       return elementSpecData;
+   }
+
+   public CustomElementGetResponseDTO getCustomElementsAssociatedToModuleRecord(long moduleFk, long moduleRev, String moduleName, String screenName) throws Exception {
+       CustomElementGetRequestDTO cusotmElementGetReq = new CustomElementGetRequestDTO();
+       cusotmElementGetReq.setModuleFk(moduleFk);
+       cusotmElementGetReq.setModuleRev(moduleRev);
+       cusotmElementGetReq.setModuleName(moduleName);
+       cusotmElementGetReq.setScreenName(screenName);
+
+       CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(cusotmElementGetReq);
+       return customElementResponse;
+   }
+
+
    
     public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
         GetOpenWorkOrdersResponseDTO response = new GetOpenWorkOrdersResponseDTO();
