@@ -1,11 +1,11 @@
-// LINT_TAG 5F5E88AD09EDAB15B49287894016A8C5E2DF0B7BF3F30DADBC6BE59804925A4A
+// LINT_TAG FB2459D7B4191BECEAC9EE137827780455B8038D28A1CF4E9462A3A04B3AE21B
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
 /*import { timingSafeEqual } from 'crypto';*/
 
 class AssetStatusQueryController extends AssetStatusController {
-    constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice, messageDialogBoxService) {
+    constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetstatusservice) {
         super(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.location = $location;
         this.$state = $state;
@@ -13,11 +13,22 @@ class AssetStatusQueryController extends AssetStatusController {
         this.assetStatusQueryService = assetStatusQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.assetStatusService = assetstatusservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = assetstatusdomain;
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
     }
+
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
+    }
+
     clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

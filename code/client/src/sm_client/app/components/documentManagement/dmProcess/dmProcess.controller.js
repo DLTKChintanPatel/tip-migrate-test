@@ -1,4 +1,4 @@
-// LINT_TAG 3531FEA11128D30D7102943150C214F78E4D0B7CC3F2A3F41585D2F8C88D46B9
+// LINT_TAG 9EB6650B9F00EC4C2F2E2FC7E02E96A9573295FB76DDDE2F8C5F6BBE8A776B58
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -207,7 +207,13 @@ class dmProcessController extends ComponentController {
                 this.domain.saveDataDisable = true;
                 this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == 'OBS' ? true : false;
                 this.documentObsoletedClickRestore();
-                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                if (this.domain.getPwadmin().alwObsoleteDocPrint != "T") {
+                    this.firstRecord();
+                    let data = {
+                        "params": this.domain.lastQuery
+                    };
+                    this.$state.go('app.documentmanagement.dmprocess.dmlist', { "data": data });
+                }
             }
             this.isObsoleteFlag = false;
             this.unlockDm();

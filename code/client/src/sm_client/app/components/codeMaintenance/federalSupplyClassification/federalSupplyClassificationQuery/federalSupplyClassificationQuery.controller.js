@@ -1,7 +1,7 @@
-// LINT_TAG 7E959EB4AF9D0D300EE8C162F03D9446BD21DF598722D7E670EDEA519EFDB32F
+// LINT_TAG F2A0F6DDA963385273CC23D365A054CBAD9D0D83B6066C66D102A9832DEBBB56
 'use strict';
 import $log from 'hlog';
-import FederalSupplyClassificationController from '../federalSupplyClassification.controller'
+import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
 
 class FederalSupplyClassificationQueryController extends FederalSupplyClassificationController {
     constructor(federalSupplyClassificationQueryService, dataService, $state, federalsupplyclassificationdomain, $stateParams, $q, $scope, $location, $timeout, federalsupplyclassificationservice) {
@@ -21,18 +21,19 @@ class FederalSupplyClassificationQueryController extends FederalSupplyClassifica
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
         $log.info('queryData');
         let params = {
-            fedSupplyClass: this.domain.queryData.fedSupplyClass,
-            fedSupplyClassDesc: this.domain.queryData.fedSupplyClassDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "fedSupplyClass":     this.domain.queryData.fedSupplyClass,
+            "fedSupplyClassDesc": this.domain.queryData.fedSupplyClassDesc,
+            "status":             this.domain.active == true ? "A" : "I",
+            "businessUnit":       this.userData.businessUnit
 
         };
-       
+
         this.listFederalSupplyClassification(params)
             .then(data => {
                 $log.info('listFederalSupplyClassification: ', data);
@@ -43,11 +44,11 @@ class FederalSupplyClassificationQueryController extends FederalSupplyClassifica
                     this.domain.originalGridData = data.gtFedSupplyClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             });
-
-          
     }
 
     listFederalSupplyClassification(params) {

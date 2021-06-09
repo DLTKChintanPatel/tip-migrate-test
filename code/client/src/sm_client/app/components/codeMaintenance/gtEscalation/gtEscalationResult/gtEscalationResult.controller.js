@@ -1,4 +1,4 @@
-// LINT_TAG 916B01C1AB1D934CE66EA470F5283DB45D0727D00CE30589B324BB0B9FE5C8D6
+// LINT_TAG 4A8399C1BCC7040316681F410AA73E9A34B980EC11FA68D1203DF16BE68E2C0F
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -153,13 +153,18 @@ class gtEscalationResultController extends gtEscalationController {
                         angular.element('#gtEscalationWarningModal').modal('show');
                     }
                 } else {
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
-                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
+                    let index = this.domain.escalationList.findIndex(row => row.toolNum == this.domain.selectedEscalation.toolNum && row.businessUnit == this.domain.selectedEscalation.businessUnit);
+                    if (index != -1) {
+                        this.domain.escalationList[index] = data;
+                    }
+                    this.domain.escalationListGridData[this.domain.currentRecordIndex] = data;
+                    this.domain.selectedEscalation = data;
+
                     this.domain.escalationDataEdited = false;
                     this.domain.disabledNavigationBar = false;
                     this.escalationEdited = false;
+
+                    this.scope.$broadcast('GT_CHANGED');
                 }
             });
     }
@@ -243,8 +248,8 @@ class gtEscalationResultController extends gtEscalationController {
     }
 
     activate() {
-        if (this.domain.EscalationList) {
-            this.EscalationListGridData = this.domain.EscalationList;
+        if (this.domain.escalationList) {
+            this.escalationListGridData = this.domain.escalationList;
         }
     }
 

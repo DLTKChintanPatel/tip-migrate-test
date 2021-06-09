@@ -27,7 +27,7 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate"
+                    <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate" max="9999-12-31"
                     ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')" >
                 </div><br />
             </div><br/>

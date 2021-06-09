@@ -1,4 +1,4 @@
-// LINT_TAG CF6EB46182970EE256E15072A14AEE94F0CE505260009201E035F4039EB66282
+// LINT_TAG 929487CF9693FFC37160641940B1FAD058D2B11E8856C92479F8E9019B070370
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -184,7 +184,8 @@ class mdRoutingController extends masterDataController {
 
     allowCopy() {
         let result = false;
-        if (this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode && this.domain.active != false) {
+        if (this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode
+                && this.domain.routingData.routeCode.planApprovalStatus == 'APPROVED' && this.domain.active != false) {
             result = true;
         }
         return result;

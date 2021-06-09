@@ -1,4 +1,4 @@
-// LINT_TAG ED3D488D5C7D0F4F72A5EEB0CC43E24107FBC3C594F75BB945B2E1839EC48263
+// LINT_TAG 329F6C4A2973610979BDEDA2C0C4EF1DC7A1E7D60C42B119E9F0A8BCBA330AC3
 'use strict';
 
 import angular from 'angular';
@@ -8,6 +8,6 @@ import failureModeEffectsModuleComponent from './failureModeEffectsModule.compon
 let failureModeEffectsModule = angular.module('failureModeEffectsModule', [
     'ui.router', 'ui.bootstrap', 'ui.sortable'
 ])
-    .directive('advproductqualitymodule', failureModeEffectsModuleComponent);
+    .directive('failuremodeeffectsmodule', failureModeEffectsModuleComponent);
 
 export default failureModeEffectsModule;
