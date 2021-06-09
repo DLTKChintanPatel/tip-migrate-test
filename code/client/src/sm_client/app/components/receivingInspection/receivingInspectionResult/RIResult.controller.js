@@ -428,6 +428,38 @@ class RIResultController extends ReceivingInspectionController {
             }
             isValid = false;
         }
+        //check for criterias which require tools but do not specify which ones.
+        if (this.riCriteriaRecordList.length > 0) {
+            let critCodes = [];
+            this.riCriteriaRecordList.forEach(item => {
+                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
+                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
+                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                    });
+                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
+                        critCodes.push(item.critCode);
+                    }
+                }
+            });
+            if (critCodes.length > 0) {
+                if (this.domain.riSetup.toolNumbersEntered == 'P') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                    warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                    warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.inspectionComplete(true);
+                            }
+                        });
+                }
+                isValid = false;
+            }
+        }
+
         return isValid;
     }
 
