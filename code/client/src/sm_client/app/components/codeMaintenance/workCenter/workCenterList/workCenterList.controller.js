@@ -1,4 +1,4 @@
-// LINT_TAG 4510776E9D13F3F9B3E18BA1BD993F43209E64D2C22A3CA4BC3964F32E42154C
+// LINT_TAG E596ED6099B4F9382133041236A256047BC4FC06DB316281B621E9D421D0D357
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller';
@@ -46,6 +46,8 @@ class WorkCenterListController extends WorkCenterController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

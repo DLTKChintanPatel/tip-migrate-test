@@ -1,4 +1,4 @@
-// LINT_TAG 6BD538315B684736958E97A74BD6FAC8AA6E2A113F7EEEF26E7371E00FCB82F5
+// LINT_TAG C303F69491A2A9A3D14C45E57CF32E381F03F154C496587D25C6F72B7E0DA69F
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -46,6 +46,8 @@ class PartGroupListController extends PartGroupController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

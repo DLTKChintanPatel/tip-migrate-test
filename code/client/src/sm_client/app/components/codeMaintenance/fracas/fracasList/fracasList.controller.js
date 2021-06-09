@@ -1,4 +1,4 @@
-// LINT_TAG B63FC71B08A39FE8141E2EA94AF24482C0312BB16F744D16D33AB2C388312A70
+// LINT_TAG 2FBF7EC837B80DC0B951B9A98E2F642CA8A6E541CA935C78E7DFF619C299BCAE
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -46,6 +46,8 @@ class FracasListController extends FracasController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

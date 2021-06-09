@@ -1,4 +1,4 @@
-// LINT_TAG B72BF3C20A5F7D906F7CEC5AFF00B00EBA175F92EE8BA1B47BAF32AB11021DF7
+// LINT_TAG 75AD3BE9DF8A528F4F623CD34F2120D91ACFC5AA42EFA95DBA32CA3DD57E2EA8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -46,6 +46,8 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

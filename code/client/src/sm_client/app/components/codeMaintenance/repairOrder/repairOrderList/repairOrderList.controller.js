@@ -1,4 +1,4 @@
-// LINT_TAG 50C0155666288D08167C4C65F1F327BB65C6BC01326A963FFFA70698F5CB4153
+// LINT_TAG 3C82A09D6C89FFE63AACE25001E8CC40E2CC316AF0B7A7EDBA46BA4DF94C02E4
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -46,6 +46,8 @@ class RepairOrderListController extends RepairOrderController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

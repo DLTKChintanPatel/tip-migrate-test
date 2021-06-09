@@ -1,4 +1,4 @@
-// LINT_TAG E2DB6A855A81BBE45D1AEC1366FDC0ADCEFE6003132B7DC114B305BFA3E9412
+// LINT_TAG D3DE09514B5FDDE4946DF0ACF1CDCB87069B250FAF0F9BB4AFBCB1E302F89832
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -46,6 +46,8 @@ class DefectCodeListController extends DefectCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

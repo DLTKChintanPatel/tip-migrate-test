@@ -1,4 +1,4 @@
-// LINT_TAG 2621DDBE646962FA1D06A2BB4491D0E4E6362D942AF7F6D79A5266BEAB1A3211
+// LINT_TAG 86311A614B55DEA8110A7DF5060058024AD3B12C62C8514D68C613B30F9A2A66
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller';
@@ -46,6 +46,8 @@ class DesignAuthorityListController extends DesignAuthorityController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

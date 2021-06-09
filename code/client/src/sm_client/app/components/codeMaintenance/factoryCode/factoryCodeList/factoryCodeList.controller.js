@@ -1,4 +1,4 @@
-// LINT_TAG AB3D99DB8BBDB7ADDA7383580F31BB28920AB2FF15E9F9D7BB611794501209A
+// LINT_TAG 74DE2F854D573749AA65AE63D7CAB67DDCE6D133BE797D5F1A3984B9DCD51FE9
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller';
@@ -46,6 +46,8 @@ class FactoryCodeListController extends FactoryCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

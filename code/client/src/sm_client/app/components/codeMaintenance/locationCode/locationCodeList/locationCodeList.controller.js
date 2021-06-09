@@ -1,4 +1,4 @@
-// LINT_TAG 60F320FC78110BAF96BD77A61C1750873D295C633763B02BE1BA2D2C3202FCD2
+// LINT_TAG 51683B4719668D6D93B6EFA1AAD8434D48F5983DCB8B51FD0EAEC073D5D9E65F
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -46,6 +46,8 @@ class LocationCodeListController extends LocationCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

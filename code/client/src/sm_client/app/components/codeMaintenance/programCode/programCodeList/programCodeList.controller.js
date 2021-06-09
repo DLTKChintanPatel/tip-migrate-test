@@ -1,4 +1,4 @@
-// LINT_TAG 83AA785BEFCE4C186153DFB9052711682DAE17467853C16D7169506EBD478D4A
+// LINT_TAG E140551B631CF95D10073B2AA9525FA33AC7977B29901C34839FB244D6DCDB8D
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
@@ -46,6 +46,8 @@ class ProgramCodeListController extends ProgramCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

@@ -1,4 +1,4 @@
-// LINT_TAG D4333EC73351ACEC9A2127772014F32839E3396147C8C6CC277786C2371C16FD
+// LINT_TAG B402130A292634F7BC50F30BED64B680C69B7B35F836A349CF75BEFDAC196A9C
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller';
@@ -46,6 +46,8 @@ class DefectLocationListController extends DefectLocationController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

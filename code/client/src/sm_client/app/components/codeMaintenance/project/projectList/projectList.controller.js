@@ -1,4 +1,4 @@
-// LINT_TAG A9C96581CC153E32ACFC66714CEE6E389EB233717C9F88223A249351A649AA62
+// LINT_TAG 81101BCA38EC958E2EC36A3378B378112ADC528ACC9B8508268A5D140F71925
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -47,6 +47,8 @@ class ProjectListController extends ProjectController {
             "paginate": false
         });
         this.domain.currentProjectGridResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     changeSelectedRow() {

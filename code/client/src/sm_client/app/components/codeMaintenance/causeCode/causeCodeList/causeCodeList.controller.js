@@ -1,4 +1,4 @@
-// LINT_TAG D1DBF6FBBC9EA5F996C7231C8455CF73605021DFBD4A08DAC3F25E2E73558928
+// LINT_TAG EAC395DD3091C4626F34DE4A95CD7CCF6DE73E40C4AEDA9807F11A248A5E1E2E
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -46,6 +46,8 @@ class CauseCodeListController extends CauseCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

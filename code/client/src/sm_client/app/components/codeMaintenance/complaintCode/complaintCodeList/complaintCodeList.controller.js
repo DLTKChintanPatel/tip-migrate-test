@@ -1,4 +1,4 @@
-// LINT_TAG 8145DF86761800F22A00BB71D6581ABBC73DEC0DF9860254A496F1E19C8F2C15
+// LINT_TAG 837E1BA540834B6AD2101BC1CADEC2D90C6148151211CE569B94E68EDDC5B1F0
 'use strict';
 import $log from 'hlog';
 import ComplaintCodeController from '../complaintCode.controller';
@@ -46,6 +46,8 @@ class ComplaintCodeListController extends ComplaintCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

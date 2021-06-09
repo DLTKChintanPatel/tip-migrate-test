@@ -1,4 +1,4 @@
-// LINT_TAG 42A8F865255435082A270DC51170AB1FC0D9AE20943B213B3FA95F4B07078A00
+// LINT_TAG 54FAB9E5931D9D093C4EB79AAEB9BBB184684D70838011CF6118F5A954DE0316
 'use strict';
 import $log from 'hlog';
 import ProcessCodeController from '../processCode.controller';
@@ -46,6 +46,8 @@ class ProcessCodeListController extends ProcessCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

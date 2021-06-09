@@ -1,4 +1,4 @@
-// LINT_TAG 1A69BFE6D73506E68EEF2BA98F4CADD755C938CBA53371FE57031A4113C79C1
+// LINT_TAG 39E796C684345AC44C67734B6A9F4A303688C7F069F5D5C6CA3A3517B2E4E9B0
 'use strict';
 import $log from 'hlog';
 import ProductSubgroupController from '../productSubgroup.controller';
@@ -46,6 +46,8 @@ class ProductSubgroupListController extends ProductSubgroupController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {
