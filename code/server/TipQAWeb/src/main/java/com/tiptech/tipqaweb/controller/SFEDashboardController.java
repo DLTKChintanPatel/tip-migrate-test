@@ -2,13 +2,15 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardUnassignedOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorStatusDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
@@ -56,25 +58,25 @@ public class SFEDashboardController {
         }
         return response;
     }
-//    @RequestMapping(value = "SFEDashboard/getUnassignedOperations", method = RequestMethod.PUT)
-//    public @ResponseBody
-//    SFEDashboardUnassignedOperationsResponseDTO getUnassignedOperations(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
-//        SFEDashboardUnassignedOperationsResponseDTO response = null;
-//        try{
-//            //if (req != null && req.validate()) {
-//            if (req != null) {
-//                response = sfeDashboardService.getUnassignedOperations(req);
-//            } else if (req == null) {
-//                response = new SFEDashboardUnassignedOperationsResponseDTO();
-//                response.setMessage("No request information received.");
-//            }
-//        } catch (Throwable e) {
-//            LOGGER.error(e.getMessage(), e);
-//            response = new SFEDashboardUnassignedOperationsResponseDTO();
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "SFEDashboard/getWorkAssignments", method = RequestMethod.PUT)
+    public @ResponseBody
+    SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(@RequestBody SFEDashboardOperatorRequestDTO req) {
+        SFEDashboardWorkAssignmentsResponseDTO response = null;
+        try{
+            //if (req != null && req.validate()) {
+            if (req != null) {
+                response = sfeDashboardService.getWorkAssignments(req);
+            } else if (req == null) {
+                response = new SFEDashboardWorkAssignmentsResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new SFEDashboardWorkAssignmentsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "SFEDashboard/getOperatorRecentActivity", method = RequestMethod.PUT)
     public @ResponseBody
@@ -138,23 +140,24 @@ public class SFEDashboardController {
     }
 
 
-//    @RequestMapping(value = "SFEDashboard/saveSfeOperator", method = RequestMethod.PUT)
-//    public @ResponseBody
-//    SFEDashboardSaveOperatorResponseDTO saveSfeOperator(@RequestBody SFEDashboardSaveOperatorRequestDTO req) {
-//        SFEDashboardSaveOperatorResponseDTO response = null;
-//        try{
-//            //if (req != null && req.validate()) {
-//            if (req != null) {
-//                response = sfeDashboardService.saveSfeOperator(req);
-//            } else if (req == null) {
-//                response = new SFEDashboardSaveOperatorResponseDTO();
-//                response.setMessage("No request information received.");
-//            }
-//        } catch (Throwable e) {
-//            LOGGER.error(e.getMessage(), e);
-//            response = new SFEDashboardSaveOperatorResponseDTO();
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "SFEDashboard/saveSfeOperator", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO
+     saveSfeOperator(@RequestBody SFEDashboardSaveOperatorRequestDTO req) {
+        BaseDTO response = null;
+        try{
+            //if (req != null && req.validate()) {
+            if (req != null) {
+                response = sfeDashboardService.saveSfeOperator(req);
+            } else if (req == null) {
+                response = new BaseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

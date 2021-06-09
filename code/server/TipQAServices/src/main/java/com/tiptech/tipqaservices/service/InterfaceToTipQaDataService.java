@@ -1,4 +1,4 @@
-// LINT_TAG 45CC586CE202F8C658FBD0C7C0D73845EE28224CF236774B3FE90BB2F0F5496B
+// LINT_TAG D612B1F8782B734CFB7673248EA56EB41A1ECAB2256A705B23A2170E899C3018
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5473,6 +5473,7 @@ public class InterfaceToTipQaDataService {
                             op.setHostOrganization(stgRouting.getHostOrganization());
                             op.setMrpRouteRev(stgRouting.getMrpRouteRev());
                             op.setAlternate(stgRouting.getAlternate());
+                            op.setWorkCenter(stgRouting.getWorkCenter());
 
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
@@ -9631,7 +9632,7 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private boolean shouldProcessAltItem(AgentInfoDTO agentInfo) {
-        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue());
+        return !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
     }
 
     private Boolean processSubAgentAltItem(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
