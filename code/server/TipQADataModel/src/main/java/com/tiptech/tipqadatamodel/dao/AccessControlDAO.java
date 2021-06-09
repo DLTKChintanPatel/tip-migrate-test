@@ -1,4 +1,4 @@
-// LINT_TAG EA5AF7A7EE4F85B2986B9517E2901EB7489BC1513A68B6C70DBA3082B24A11F4
+// LINT_TAG FE6B27FBBA94DF35A633F756A29C2F16A8391C37607C809443BFE19907F9BFCD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -966,7 +966,6 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
-            acIdsBumExt.setRskAccess(login.getRskAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
@@ -977,7 +976,6 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
-            acIdsBumExt.setRskAccess(login.getRskAccess());
             session.save(acIdsBumExt);
         }
     }
