@@ -1,4 +1,4 @@
-// LINT_TAG CB23C63E6D735922B27E1B0393FAA7773BB0B71226365E1B2DE1618B15FE1A1C
+// LINT_TAG 134ABE7C5F5F61B26BE8AD7BCB4FBE912C834EB27DB0ECCE83EBED77D15C513F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -22,7 +22,6 @@ import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.*;
 
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -36,6 +35,14 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import javax.swing.text.Document;
 import javax.swing.text.rtf.RTFEditorKit;
+
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitTraceResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -833,7 +840,7 @@ public class NonconformSplitService {
         List<Nonconform> ncNewList = new ArrayList<>();
         for (int i = 0; i < ncNew.size(); i++) {
             Nonconform nc = new Nonconform();
-            PropertyHelper.copyProperties(ncNew.get(i).ncRec, nc);
+            copyProperties(ncNew.get(i).ncRec, nc);
             ncNewList.add(nc);
         }
         response.setCreatedNC(ncNewList);
@@ -867,7 +874,7 @@ public class NonconformSplitService {
         List<NcAppr> apprList = nonconformanceDAO.getNcApprovals(session, ncOrig.getNcsn(), busUnit);
         String memoAdd = null;
         if(apprList.size() > 0) {
-            memoAdd = "Split From Nonconformance (" + ncOrig.getNcnumber() + ") \n";
+            memoAdd = "Previously Approved on the Split From Nonconformance (" + ncOrig.getNcnumber() + ") \n";
         }
         
         List<NcCustomData> cdList = nonconformanceDAO.getNcCustomData(session, ncOrig.getNcsn(), busUnit, "ncIdentification", null, 0);
@@ -1067,7 +1074,7 @@ public class NonconformSplitService {
         if (req.isSplitFromDisposition()) {
             NclineD nclineD = nonconformanceDAO.getNclineD(req.getNcsn(), req.getBusinessUnit(), "A", 1);
             String message = memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText();
-            if (!message.equals("")) {
+            if (!"".equals(message)) {
                 message += "<br>";
             }
             message += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
@@ -1085,7 +1092,7 @@ public class NonconformSplitService {
         } else {
             Ncline ncline = nonconformanceDAO.getNcline(req.getNcsn(), "A", req.getBusinessUnit());
             String comment = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncline.getNclineMtsn()), req.getBusinessUnit()).getText();
-            if (!comment.equals("")) {
+            if (!"".equals(comment)) {
                 comment += "<br>";
             }
             comment += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
@@ -1118,7 +1125,7 @@ public class NonconformSplitService {
     }
 
     public String getDiscripancyText(String comment, List<HoldStructure> ncNew, Nonconform ncOrig) {
-        if (!comment.equals("")) {
+        if (!"".equals(comment)) {
             comment += "<br>";
         }
 
