@@ -7,7 +7,7 @@
       issue: TWJ-5392
        desc: Added ENABLED_SECURED_FILE_SYSTEM to G_SETUP
 */
-
+set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -29,7 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	BEGIN
-	  Execute Immediate 'ALTER TABLE G_SETUP ADD ENABLE_SECURED_FILE_ACCESS VARCHAR2(1 CHAR) DEFAULT ''F''';
+	  Execute Immediate 'ALTER TABLE G_SETUP ADD ENABLE_SECURED_FILE_SYSTEM VARCHAR2(1 CHAR) DEFAULT ''F''';
 	EXCEPTION
 	  WHEN column_exists THEN
 		NULL;
