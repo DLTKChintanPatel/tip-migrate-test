@@ -20,8 +20,8 @@ let rskTypeActivation = angular.module('rskTypeActivation', [
 
         $stateProvider
             .state('app.rsktype.rsktypeactivation', {
-                "url":      '/rsktypeactivation',
-                "template": '<rsktypeactivation></rsktypeactivation>'
+                url:      '/rsktypeactivation',
+                template: '<rsktypeactivation></rsktypeactivation>'
             });
     })
     .directive('rsktypeactivation', rskTypeActivationComponent)
