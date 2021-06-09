@@ -802,7 +802,15 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
+            //update minimum number assets required
+
             if ( this.isDataModified && !this.isScreenReadOnly ) {
+                if (this.critRecord.toolNumbersRequired == "T"  && this.critRecord.minimumNumberToolsRequired == 0) {
+                    this.critRecord.minimumNumberToolsRequired = 1;
+                }
+                if (this.critRecord.toolNumbersRequired == "T" && this.domain.requiredToolsList.length > this.critRecord.minimumNumberToolsRequired) {
+                    this.critRecord.minimumNumberToolsRequired = this.domain.requiredToolsList.length;
+                }
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 // this.rispecificcriteriadomain.requiredToolsList = this.rispecificcriteriadomain.requiredToolsList;
