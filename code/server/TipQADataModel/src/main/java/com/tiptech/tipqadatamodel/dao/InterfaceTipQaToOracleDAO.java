@@ -1622,14 +1622,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         if ("I".equals(inspOrigin)) {
             sql.append(" REQUISITION_LINE_ID, ");
             sql.append(" REQ_DISTRIBUTION_ID, ");
-            sql.append(" UNIT_OF_MEASURE ");
+            sql.append(" UNIT_OF_MEASURE, ");
             sql.append(" ITEM_ID ");
             sql.append(" FROM TIPQA_INTERNAL_RECEIVER_V ");
         } else {
             sql.append(" PO_HEADER_ID, ");
             sql.append(" PO_LINE_ID, ");
             sql.append(" PO_LINE_LOCATION_ID, ");
-            sql.append(" UNIT_OF_MEASURE ");
+            sql.append(" UNIT_OF_MEASURE, ");
             sql.append(" ITEM_ID ");
             sql.append(" FROM TIPQA_RECEIVER_V ");
         }
