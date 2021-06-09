@@ -1,4 +1,4 @@
-// LINT_TAG 8576F1598261CDFC887FE208DA45F84CC9FD41764175C4D406EA0CF6D99C444C
+// LINT_TAG A396D39F3C84521F739A51D878BD050D4001D80BB14317B84494B36ACFEEB2E4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2167,11 +2167,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     saveInstructionsAttachments(attachmentGrp) {
         this.dataModified();
         this.domain.currentSelectedRICriteria.instAttachmentGrp = attachmentGrp;
-        this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        if (this.insertCriteriaObj) {
+            this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        }
     }
 
     saveEditInstructionsAttachments(attachmentGrp) {
-        this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        if (this.insertCriteriaObj) {
+            this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        }
     }
 
     // validation Part
