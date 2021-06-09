@@ -1,4 +1,4 @@
-// LINT_TAG 3C8172938807A143D3F16316D76DE432100DECB39086BED62E988014286CCD05
+// LINT_TAG C89F760F1314C6603D76914E291A21F42556799718A77249FDABEF5C4A0E6DDD
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
@@ -46,6 +46,7 @@ class SupplierTypeQueryController extends SupplierTypeController {
                     this.domain.originalGridData = data.data.srVendorTypeList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.gridSettings = {};
                     this.navToListTab();
                 }
             } );
