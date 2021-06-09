@@ -57,6 +57,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.internal.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
@@ -437,7 +439,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             ArrayNode hostCommodity = getHostRecords(restService, url, logDTO);
             for(JsonNode commodityObject : hostCommodity) {
                 StgCommCode stgCommCode = populateCommodityFromJSON(commodityObject, agentInfo);
-
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Commodity record: " + stgCommCode.getCommRefNum());
 
@@ -1169,13 +1170,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRouting.generateDefaultValues(agentInfo);
         populateDefaultValuesForRouting(stgRouting);
         stgRouting.setRouteCode(routingObject.get("Plnnr").asText());
-        stgRouting.setOperationCode(routingObject.get("Vornr").asText());
+        stgRouting.setOperationCode(routingObject.get("Ktsch").asText());
         stgRouting.setOperationDesc(routingObject.get("Ltxa1").asText());
         stgRouting.setWorkCenter(routingObject.get("Arblp").asText());
-        Date createdDate = parseDateFromJSON(routingObject.get("Andat").asText());
-        Date lastModifiedDate = parseDateFromJSON(routingObject.get("Aedat").asText());
-        stgRouting.setHostLastModifiedDate(getMaxDate(createdDate, lastModifiedDate));
-        stgRouting.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        String stepOrder = routingObject.get("Vornr").asText();
+        stgRouting.setStepOrder(StringUtils.isNumeric(stepOrder) ? Long.valueOf(stepOrder) : 0);
+
+
         return stgRouting;
     }
 
@@ -1187,6 +1188,23 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRouting.setRouteType("S");
         stgRouting.setStepOrderSub(1L);
         stgRouting.setRoutingSequenceId(1L);
+        stgRouting.setStepOrder(0L);
+        stgRouting.setOpControlManufacturing("T");
+        stgRouting.setOpControlInspection("T");
+    }
+
+    private boolean validateRoutingRecord(StgRouting stgRouting, InterfaceAgentLogDTO logDTO) throws Exception{
+        boolean validate = true;
+        if(isNullorEmpty(stgRouting.getOperationCode())) {
+            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No Operation Code is associated to the route. Skipping the route");
+            validate = false;
+        }
+        if(stgRouting.getStepOrder() == 0) {
+            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No Operation Code is associated to the route. Skipping the route");
+            validate = false;
+        }
+        
+        return validate;
     }
 
     @Override
@@ -1208,20 +1226,27 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ROUTING);
             originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            Date hostLastImportDate = dateUtils.getCurrentDBDate();
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
                     maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostRoutings = getHostRecords(restService, url, logDTO);
-                    //todo sort if necessary
-                    for (JsonNode routing : hostRoutings) {
-                        StgRouting stgRouting = populateRoutingFromJSON(routing, agentInfo);
-                        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "ItemMaster record: " + stgRouting.getRouteCode() + "; Plant Code : " + plantCode);
-                        stgRouting.setHostOrganization(plantCode);
-                        response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logDTO.getLogs());
-                        Date hostRecordDate = stgRouting.getHostLastImportDate();
+                    List<JsonNode> hostRoutingLost = sortJSONByDate(hostRoutings, "Andat", "Aedat");
+                    for (JsonNode routeHeader : hostRoutingLost) {
+                        Date hostRecordDate = new Date(routeHeader.get("hostLastModifiedDate").asLong());
+                        ArrayNode routeItems = (ArrayNode) routeHeader.get("RouteHeaderToItem").get("results");
+                        for(JsonNode routing : routeItems) {
+                            StgRouting stgRouting = populateRoutingFromJSON(routing, agentInfo);
+                            stgRouting.setHostOrganization(plantCode);
+                            stgRouting.setHostLastModifiedDate(hostRecordDate);
+                            stgRouting.setHostLastImportDate(hostLastImportDate);
+                            boolean validated = validateRoutingRecord(stgRouting, logDTO);
+                            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Routing  record: " + stgRouting.getRouteCode() + "; Plant Code : " + plantCode);
+                            response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logDTO.getLogs());
+                        }
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
                         }
@@ -1428,6 +1453,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
                     agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode);
+
                     response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logDTO.getLogs());
                 }
             }
@@ -1447,11 +1473,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         inventory.setPartDescription(inventoryObject.get("Maktx").asText());
         inventory.setUnitOfMeasure(inventoryObject.get("Meins").asText());
         inventory.setPartRevision(inventoryObject.get("Revision").asText());
-        inventory.setLocatorId(inventoryObject.get("Lgort").asLong());
+       // inventory.setLocatorId(inventoryObject.get("Lgort").asLong());
+        inventory.setSubinventoryCode(inventoryObject.get("Lgort").asText());
         //inventory.setLocationDescription(inventoryObject.get("Lgort1").asText());
         inventory.setLotNumber(inventoryObject.get("Charg").asText());
         inventory.setBin(inventoryObject.get("Lgpla").asText());
         inventory.setTransactionQuantity(convertLongToBigDecimal(inventoryObject.get("Labst").asLong()));
+        inventory.setLotExpirationDate(parseDateFromJSON(inventoryObject.get("Vfdat").asText()));
         return inventory;
     }
 
@@ -1488,12 +1516,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(sapOptions.plantCodes)) {
+            if(isNullorEmpty(sapOptions.workOrderAllowablePlants)) {
                 agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Work Order Error: 'Plant Code' is empty");
                 return false;
             }
-            String[] plantCodes = sapOptions.plantCodes.split(";");
+            String[] plantCodes = sapOptions.workOrderAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
             Date lastRan = hostDateObj.getDateModified();

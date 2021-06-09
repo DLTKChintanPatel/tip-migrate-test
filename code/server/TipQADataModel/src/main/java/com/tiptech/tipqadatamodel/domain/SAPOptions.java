@@ -94,4 +94,7 @@ public class SAPOptions {
 
     @JsonProperty("routingAllowablePlants")
     public String routingAllowablePlants;
+
+    @JsonProperty("commodityAllowableMaterials")
+    public String commodityAllowableMaterials;
 }
