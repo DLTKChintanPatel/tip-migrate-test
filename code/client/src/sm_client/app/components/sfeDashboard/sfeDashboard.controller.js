@@ -297,6 +297,7 @@ class SfeDashboardController extends ComponentController {
 
     showLast8Hours() {
         var self = this;
+        this.scope.IsVisible = false;
         let params = {
             "loginid": this.userData.loginId,
             "businessUnit" : this.userData.businessUnit,
@@ -313,6 +314,7 @@ class SfeDashboardController extends ComponentController {
     }
     showLast24Hours() {
         var self = this;
+        this.scope.IsVisible = false;
         let params = {
             "loginid": this.userData.loginId,
             "businessUnit" : this.userData.businessUnit,
@@ -331,6 +333,7 @@ class SfeDashboardController extends ComponentController {
 
     showLastThreeMonths() {
         var self = this;
+        this.scope.IsVisible = false;
         let params = {
             "loginid": this.userData.loginId,
             "businessUnit" : this.userData.businessUnit,
@@ -348,6 +351,7 @@ class SfeDashboardController extends ComponentController {
 
      showLastSevenDays() {
         var self = this;
+        this.scope.IsVisible = false;
         let params = {
             "loginid": this.userData.loginId,
             "businessUnit" : this.userData.businessUnit,
