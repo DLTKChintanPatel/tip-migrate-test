@@ -1,4 +1,4 @@
-// LINT_TAG E96B987FF956238B9FC7573D47CAC82D367B2AC3311A0021B96B3F3AADF2BCE9
+// LINT_TAG E4094853D47F5554EF55630CA70651ABDF7FB8AEC3DA49D5C66AAE10AB0B7F2C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10164,6 +10164,10 @@ class DataService {
 
     getDocumentsForSupplierRevision(params) {
         return this.doPut('sm/getDocumentsForSupplierRevision', params);
+    }
+
+    getSupplierSurveyResultsBySupplierRevision(params) {
+        return this.doPut('sm/surveyResults/history', params);
     }
 
     static factory($q, $http, restService) {
