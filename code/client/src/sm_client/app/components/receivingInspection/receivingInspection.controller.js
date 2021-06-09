@@ -1,4 +1,4 @@
-// LINT_TAG C296735C69660921A01CE486CC8FD5FD8C986AE06981D91F5CB57A8BBAC0AAF6
+// LINT_TAG 7B7CF9D3A2CF033CE87ECE478B89B8A2D878F3466BB9616276B6E3DA8D42BB81
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -22,6 +22,8 @@ class ReceivingInspectionController extends ComponentController {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.timeout = $timeout;
         this.notificationService = notificationService;
+        this.domain.allAttachmentBarSettings = [];
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }

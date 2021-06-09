@@ -1,4 +1,4 @@
-// LINT_TAG DC87B726934E9F831FD42663652ED6808DFDA3434E3777F0AD83214ED1B6A34F
+// LINT_TAG 922140AEF4D52E83B7F28CFE62ED36C57861E3FFDDDDD9E038AAD28B49FBC4DD
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -64,6 +64,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.clauseCodeAttachmentSettings ];
         this.loadRiMaintenanceClauseCodeList();
         this.riMaintenanceClauseCodeListGridConfig = this.riMaintenanceClauseCodeSetGridConfig( this );
     }

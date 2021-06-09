@@ -1,4 +1,4 @@
-// LINT_TAG B0826404D01895128656D613018B0934635F99D8A67467713FBF55C132AD11C3
+// LINT_TAG F7EBFBFE729D174EC9DF0A3A241A39B0AAA33FE053DA473A5A42B02BA636CD40
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -163,6 +163,7 @@ class RiFaiInspectController extends RiFaiController {
         };
 
         this.setupAttachBars( this.faiScopeAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.faiScopeAttachSettings ];
     }
 
     cleanup ( eventType, event ) {

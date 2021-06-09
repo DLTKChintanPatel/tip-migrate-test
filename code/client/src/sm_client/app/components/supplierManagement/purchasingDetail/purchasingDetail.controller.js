@@ -1,4 +1,4 @@
-// LINT_TAG 3D8B10A36E2DE01706052D9EAC6F1617C58C544E5B39ABC18513E3EC89936EAC
+// LINT_TAG 9B8FFFE30000ECCF9B8C92724EA17DF599401980E29A98CD7BFA3B0B467AC920
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -10,6 +10,7 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class PurchasingDetailController extends SupplierManagementController {
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -33,6 +34,8 @@ class PurchasingDetailController extends SupplierManagementController {
         this.purchaseData = this.pdService.purchaseData;
 
         this.gridViewDataGrid = this.pdService.gridViewDataGrid;
+
+        this.pdService.allAttachmentBarSettings = [];
 
         let self = this;
         $scope.$on('UPDATE_LANG', function() {
@@ -219,67 +222,71 @@ class PurchasingDetailController extends SupplierManagementController {
     }
 
     cancelPO() {
-        this.pdService.canSave = false;
-        angular.merge(this.pdService.currentPOLine, this.pdService.origPoLine);
-        this.selectPOLine(this.pdService.currentPOLine);
+        cancelAttachmentBars(this.pdService.allAttachmentBarSettings).then(() => {
+            this.pdService.canSave = false;
+            angular.merge(this.pdService.currentPOLine, this.pdService.origPoLine);
+            this.selectPOLine(this.pdService.currentPOLine);
+        });
     }
 
     savePO() {
         var self = this;
-        $log.info("savePO");
-        // is a save actually needed?
-        if (self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
-               self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
-               self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes ||
-               self.pdService.TFtoBoolean(self.pdService.currentPOLine.isAttachmentRevised) ||
-               self.pdService.currentPOLine.planningStatus !== self.pdService.newPlanningStatus ||
-               self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.activeStatusToggle) {
-            var params = this.pdService.getParamBase();
-            $log.info("loginId: " + params.loginId);
-            var updateRecord =
-            {
-                "rStatus":          self.pdService.BooleanToAStatus(self.pdService.activeStatusToggle),
-                "poNumber":         self.pdService.currentPOLine.poNumber,
-                "poLine":           self.pdService.currentPOLine.poLine,
-                "releaseNumber":    self.pdService.currentPOLine.releaseNumber,
-                "businessUnit":     self.pdService.currentPOLine.businessUnit,
-                "routeCode":        self.pdService.currentPOLine.routeCode,
-                "planningStatus":   self.pdService.currentPOLine.planningStatus,
-                "inspRequired":     self.pdService.currentPOLine.inspRequired,
-                "poLineStatus":     self.pdService.currentPOLine.poLineStatus,
-                "hostOrganization": self.pdService.currentPOLine.hostOrganization,
-                "revision":         self.pdService.currentPOLine.revision
-            };
-            params.purchasingDetailRecord = updateRecord;
-            params.activateOutboundPoRouting = this.userData.businessUnitObj.activateOutboundPoRouting;
-            params.newRouteCode = self.pdService.newRouteCode;
-            params.newPlanningStatus = self.pdService.newPlanningStatus;
-            var inspectionRequiredString = "";
-            if (!(self.pdService.newInspRequired == null)) {
-                if (self.pdService.newInspRequired) {
-                    inspectionRequiredString = "T";
-                } else {
-                    inspectionRequiredString = "F";
+        saveAttachmentBars(this.pdService.allAttachmentBarSettings).then(() => {
+            $log.info("savePO");
+            // is a save actually needed?
+            if (self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
+                self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
+                self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes ||
+                self.pdService.TFtoBoolean(self.pdService.currentPOLine.isAttachmentRevised) ||
+                self.pdService.currentPOLine.planningStatus !== self.pdService.newPlanningStatus ||
+                self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.activeStatusToggle) {
+                var params = this.pdService.getParamBase();
+                $log.info("loginId: " + params.loginId);
+                var updateRecord =
+                {
+                    "rStatus":          self.pdService.BooleanToAStatus(self.pdService.activeStatusToggle),
+                    "poNumber":         self.pdService.currentPOLine.poNumber,
+                    "poLine":           self.pdService.currentPOLine.poLine,
+                    "releaseNumber":    self.pdService.currentPOLine.releaseNumber,
+                    "businessUnit":     self.pdService.currentPOLine.businessUnit,
+                    "routeCode":        self.pdService.currentPOLine.routeCode,
+                    "planningStatus":   self.pdService.currentPOLine.planningStatus,
+                    "inspRequired":     self.pdService.currentPOLine.inspRequired,
+                    "poLineStatus":     self.pdService.currentPOLine.poLineStatus,
+                    "hostOrganization": self.pdService.currentPOLine.hostOrganization,
+                    "revision":         self.pdService.currentPOLine.revision
+                };
+                params.purchasingDetailRecord = updateRecord;
+                params.activateOutboundPoRouting = this.userData.businessUnitObj.activateOutboundPoRouting;
+                params.newRouteCode = self.pdService.newRouteCode;
+                params.newPlanningStatus = self.pdService.newPlanningStatus;
+                var inspectionRequiredString = "";
+                if (!(self.pdService.newInspRequired == null)) {
+                    if (self.pdService.newInspRequired) {
+                        inspectionRequiredString = "T";
+                    } else {
+                        inspectionRequiredString = "F";
+                    }
+                }
+
+                params.newInspRequired = inspectionRequiredString;
+                params.rStatusNeedsUpdate = (self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.activeStatusToggle);//maybe not needed
+                $log.info("activeStatusValue = " + params.activeStatusValue);
+                params.purchaseNotesMtsn = self.pdService.currentPOLine.purchaseNotesMtsn;
+                $log.info("PurchaseNoteMtsn: " + params.purchaseNotesMtsn);
+                params.purchaseNotes = self.pdService.currentPOLine.poLineNotes;
+                $log.info("purchaseNotes: " + params.purchaseNotes);
+                params.purchaseNotesChanged = (self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes);
+                $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
+                params.attachmentGrp = self.pdService.currentPOLine.attachmentGrp;
+                params.isAttachmentRevised = self.pdService.currentPOLine.isAttachmentRevised;
+                this.pdService.updatePD(params);
+                if (params.rStatusNeedsUpdate) {
+                    params.rStatusNeedsUpdate = false;
                 }
             }
-
-            params.newInspRequired = inspectionRequiredString;
-            params.rStatusNeedsUpdate = (self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.activeStatusToggle);//maybe not needed
-            $log.info("activeStatusValue = " + params.activeStatusValue);
-            params.purchaseNotesMtsn = self.pdService.currentPOLine.purchaseNotesMtsn;
-            $log.info("PurchaseNoteMtsn: " + params.purchaseNotesMtsn);
-            params.purchaseNotes = self.pdService.currentPOLine.poLineNotes;
-            $log.info("purchaseNotes: " + params.purchaseNotes);
-            params.purchaseNotesChanged = (self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes);
-            $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
-            params.attachmentGrp = self.pdService.currentPOLine.attachmentGrp;
-            params.isAttachmentRevised = self.pdService.currentPOLine.isAttachmentRevised;
-            this.pdService.updatePD(params);
-            if (params.rStatusNeedsUpdate) {
-                params.rStatusNeedsUpdate = false;
-            }
-        }
-        self.pdService.canSave = false;
+            self.pdService.canSave = false;
+        });
     }
 
     needUpdate(source) {

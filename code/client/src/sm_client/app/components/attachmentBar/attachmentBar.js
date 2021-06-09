@@ -1,4 +1,4 @@
-// LINT_TAG 450AE8970C995234AD78DC4320A994C94B8170EA85F1A5ACD870416E2BC7A158
+// LINT_TAG 1FB96EC49874BAFBF782942FF01BDFAE2A908D1F34227A66638598A97EFCB077
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1133,7 +1133,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }
         } else {
             let downloadFile = function () {
-                if (aFile.page || !window.showDirectoryPicker) {
+                let globalEnable = true;
+                // let globalEnable =
+                //     dataService.getUser() && dataService.getUser().getUserData() && dataService.getUser().getUserData().setupObj &&
+                //     dataService.getUser().getUserData().setupObj.enableSecuredFileSystem == 'T';
+                if (aFile.page || !window.showDirectoryPicker || !globalEnable) {
                     thisScope.downloadFileAsLegacy(aFile);
                 } else {
                     if (!thisScope.settings.isViewOnly) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2DEA0D9B1057E5A0F4446AEEE765CA66D901F2BEAE8394678C90F88CB9509189
+// LINT_TAG C127D569CA1AA58EF080840C049B9E521862E956DB8199541323C1F191F399A1
 'use strict';
 import $log from 'hlog';
 
@@ -15,23 +15,24 @@ class RiClauseDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
+        this.allAttachmentBarSettings = [];
         this.query = {
-            active: true
+            "active": true
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'riClauseDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new RiClauseDomain();
