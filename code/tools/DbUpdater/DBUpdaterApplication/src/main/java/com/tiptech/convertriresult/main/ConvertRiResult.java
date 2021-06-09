@@ -1,4 +1,4 @@
-// LINT_TAG 7A99693B7EFEE3BF130FDF4517A33456583FCF2661838EECE3AE37AE8AD8F174
+// LINT_TAG C1406A3A2B5BDF66D8BBF97A60FCA9D25D1151AAC40CB756C9F0391F0A08CB36
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.dbupdaterapplication.MainMenu;
@@ -116,11 +116,11 @@ public class ConvertRiResult {
         String connectionUrl = null;
 
         if ("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
-            dialect = "com.tiptech.convertriresult.util.TipOracleDialect";
+            dialect = "com.tiptech.tipqadatamodel.util.TipOracleDialect";
             driverClass = "oracle.jdbc.driver.OracleDriver";
             connectionUrl = DatabaseConnection.getOracleConnectionUrlForConvertRiResult(connectionSettings);
         } else if ("mssql".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
-            dialect = "com.tiptech.convertriresult.util.TipSqlServerDialect";
+            dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
             connectionUrl = DatabaseConnection.getMSSQLConnectionUrlForConvertRiResult(connectionSettings);
         } else {
