@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-// LINT_TAG 5B5AAD256E1C039D39451D3D4B9571BE626E77254DCB8DD8CDFF5A68B19F4423
-=======
 // LINT_TAG C1406A3A2B5BDF66D8BBF97A60FCA9D25D1151AAC40CB756C9F0391F0A08CB36
->>>>>>> 831719ffcf (TWJ-5272: Removed unnecessary files per review comments)
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.dbupdaterapplication.MainMenu;
