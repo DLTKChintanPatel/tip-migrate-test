@@ -1,4 +1,4 @@
-// LINT_TAG 2349F78817D2416ADB03977824502DD66447977C1039F54EDFF24F66B23CF46D
+// LINT_TAG 77B389460182E752480438F3C7F02095CBAF92B01ED9AA9BD65E0E59CEB79A7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1035,7 +1035,9 @@ public class GageAndToolService {
                 }
                 this.updateMemoText(req, newGtMaster);
                 Transaction tx = null;
-                try(Session session = sessionFactory.openSession()) {
+                Session session = null;
+                try {
+                    session = sessionFactory.openSession();
                     tx = session.beginTransaction();
                     tx.setTimeout(1000);
                     gtMasterDAO.saveOrUpdateGtMaster(session, newGtMaster, req.isIsNew());
@@ -1046,14 +1048,18 @@ public class GageAndToolService {
                         session.update(gtTypeHist);
                     }
                     tx.commit();
-                    gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), newGtMaster.getToolNum());
                 } catch (Throwable e) {
                     if(tx != null) {
                         tx.rollback();
                     }
                     logger.error(e.getMessage());
                     throw (e);
+                } finally {
+                    if(session != null) {
+                        session.close();
+                    }
                 }
+                gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), newGtMaster.getToolNum());
                 if(req.getFromCopyWizard() != null && "T".equals(req.getFromCopyWizard()) && req.getSourceToolNum() != null) {
                     GtPreventMaintenanceRequestDTO prevMaintReq = new GtPreventMaintenanceRequestDTO();
                     prevMaintReq.setToolNum(req.getSourceToolNum());
