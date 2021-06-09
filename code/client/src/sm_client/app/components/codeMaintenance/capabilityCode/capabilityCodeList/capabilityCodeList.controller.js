@@ -1,4 +1,4 @@
-// LINT_TAG 707495DCB70C4A6D65BAE5D5B1B33DBCD9362FCF6E2171051FC10940114F724F
+// LINT_TAG 899CDAF188969653406A33F21F41D13738399737DF595A3B70F6E9BE154FEDEF
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -46,6 +46,8 @@ class CapabilityCodeListController extends CapabilityCodeController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {
