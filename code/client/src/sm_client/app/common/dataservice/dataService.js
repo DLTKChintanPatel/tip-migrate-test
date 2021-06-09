@@ -4630,6 +4630,10 @@ class DataService {
         return this.doPut('find/getSkillLevel', params);
     }
 
+    findSkillPersonnelList(params) {
+        return this.doPut('find/getSkillPersonnel', params);
+    }
+
     findWarehouseList(params) {
         return this.doPut('find/getWarehouse', params);
     }
@@ -10019,7 +10023,7 @@ class DataService {
     }
 
     saveSfeOperator(params) {
-        return this.doPut('SFEDashboard/saveSfeOoperator', params);
+        return this.doPut('SFEDashboard/saveSfeOperator', params);
     }
 
     saveOrUpdateRiskManagementModule(params) {

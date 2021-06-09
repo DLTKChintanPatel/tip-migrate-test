@@ -684,6 +684,10 @@ input[type="button"].btn-block {
   height: 90% !important;
 }
 
+.dx-pivotgridfieldchooser {
+  height: 100% !important;
+}
+
 .modal-dialog-wide {
   width: 80%!important;
 }
@@ -5042,4 +5046,29 @@ a.title, a > span.title {
 
 .messageDialogBoxContentEditable[contenteditable] {
   outline: 0px solid transparent;
+}
+
+.bubbleRightClickOptions {
+  display: none;
+  position: absolute;
+  list-style: none;
+  background-color: #fff;
+  width: 150px;
+  padding: 0;
+  z-index: 100;
+}
+
+.bubbleRightClickOptions li {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.bubbleRightClickOptions li a:hover, .bubbleRightClickOptions li:hover a{
+  text-decoration: none;
+  color: #fff;
+}
+
+.bubbleRightClickOptions li:hover {
+  background-color: #333;
+  color: #fff;
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D4E8EBFD24363A7897B294FB18709F8E3D6E7F53DE13E46E925D257EB3723FD7
+// LINT_TAG F59BC401F87BCFD8316D38CBCB6C87F9E0FD3A46C218F0EDE8323E96FE7BE4BB
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -50,6 +50,8 @@ class procedureToCommonRelationQueryController extends procedureToCommonRelation
                 } else {
                     this.domain.programCodeList = data.data.gtCommCodeList;
                     this.domain.selectedProgram = null;
+                    this.domain.selectedProgramIndex = -1;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });

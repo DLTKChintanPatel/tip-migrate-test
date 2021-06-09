@@ -12,7 +12,7 @@
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
                 <span ng-hide="vm.isSmPartCertiViewOnly">
-                <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartCertiViewOnly" ng-disabled = "!vm.multipleSelection" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
+                <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-disabled="!vm.multipleSelection" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                 <label>
                     <input type="checkbox" id="multipleSelection" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection" ng-focus="vm.helpModalListener(vm.vari[0].MULTIPLE_SELECTIONS, 'Multiple_Selections', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:0')">
                     {{vm.vari[0].MULTIPLE_SELECTIONS}}

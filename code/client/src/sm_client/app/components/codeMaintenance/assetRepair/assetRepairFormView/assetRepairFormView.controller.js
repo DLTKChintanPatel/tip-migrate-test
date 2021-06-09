@@ -1,4 +1,4 @@
-// LINT_TAG 781BB66D85F07D0DAB35F6B79241DBAA0BB27E718746A9A6F11DAC99C5192D20
+// LINT_TAG F15B5B906CEA6B927F12F3A9980D3AA427A7444646E6B516D6CEA58D51BEFF4E
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -329,9 +329,9 @@ class assetRepairFormViewController extends AssetRepairController {
                         this.domain.currentGridResults.push(data.gtrepair);
                         this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                     } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        let index = this.domain.originalGridData.findIndex(row => row.repairSn == this.domain.currentSelectedRecord.repairSn && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
                         if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1, data.gtrepair);
+                            this.domain.originalGridData[index] = data.gtrepair;
                         }
                         this.domain.currentGridResults[this.domain.currentRecordIndex] = data.gtrepair;
                     }
