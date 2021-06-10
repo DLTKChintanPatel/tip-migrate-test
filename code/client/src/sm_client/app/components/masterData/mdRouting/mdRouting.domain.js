@@ -1,4 +1,4 @@
-// LINT_TAG F251A14A38B71D147B380236BB8DEEE14F345187D9422618CF795D9352B02865
+// LINT_TAG A6C4DA72EEBB500C15C931D6C879B2C0C4C00CA77092F6F0FC1E351B8D65E3A3
 'use strict';
 import $log from 'hlog';
 
@@ -11,6 +11,10 @@ class mdRoutingDomain {
         this.screenIsViewOnly = false;
         this.routingList = [];
         this.active = true;
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.selectedRoutingIndex = -1;
+        this.selectedRouting = null;
     }
 
     clear () {
