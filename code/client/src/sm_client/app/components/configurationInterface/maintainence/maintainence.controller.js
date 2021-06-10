@@ -446,7 +446,7 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].TRACEABLE_ELEMENTS;
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     agent = {
                         "grid": "receiverDates"
                     };
@@ -893,7 +893,7 @@ class maintainenceController extends configurationInterface {
             case "Receiver":
                 saveRequest.stgReceiverData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgSerialNumData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     saveRequest.stgReceiverDatesData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
@@ -1387,7 +1387,7 @@ class maintainenceController extends configurationInterface {
             case "Receiver":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgReceiverDatesData ? agentGridData.stgReceiverDatesData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
