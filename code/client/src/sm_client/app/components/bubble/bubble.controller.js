@@ -1,4 +1,4 @@
-// LINT_TAG 77393B75C0554C621B4FB2D14E5D5016446684F602044DC3A3B25A7EBD962FDD
+// LINT_TAG 3FAE0EF5E77E02D4EE9E36DFC9720598DF8CE190C21AC2BE2EEE47A1B6FD60ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -40,8 +40,8 @@ class DashboardController extends ComponentController {
         });
         (async () => {
             await this.worker.load();
-            await this.worker.loadLanguage('gdt_model_12');
-            await this.worker.initialize('gdt_model_12');
+            await this.worker.loadLanguage('gdt_model_16');
+            await this.worker.initialize('gdt_model_16');
         })();
     }
 
