@@ -1,4 +1,4 @@
-// LINT_TAG B5E372C87E141F7EE92D1441677FFF94C811BC20B4E9595F3448940DCA64862E
+// LINT_TAG 9E199594B06B6079DD2D4C4DD1F760294D181AD0D5AF2499141A77BE53604DB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.MdPwadmin;
-import com.tiptech.tipqadatamodel.domain.RiPwadminExt;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -171,14 +170,6 @@ public class AccessService {
 
     public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
-
-//        RiPwadminExt riPwadminExt = request.getRiPwadmin().getRiPwadminExt();
-//        if(riPwadminExt == null) {
-//            riPwadminExt = new RiPwadminExt();
-//        }
-//        riPwadminExt.setRiPwadmin(request.getRiPwadmin());
-        //request.getRiPwadmin().setRiPwadminExt(riPwadminExt);
-
         securityDAO.saveOrUpdate(request.getRiPwadmin());
         response.setRiPwadmin(securityDAO.getReceivingInspectionModuleData(request.getRiPwadmin().getSecurityGroup(), request.getRiPwadmin().getBusinessUnit()));
         return response;
