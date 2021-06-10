@@ -1,4 +1,4 @@
-// LINT_TAG ACB6BB7DBCA34505C228775AD347E26F7E55FDD0347B96B6DABFF75D499FA6BA
+// LINT_TAG 2FE0839C3FE0EE112F58E43A0D71A2776902062C212DDDCE4321BCBA4BA78A51
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -190,7 +190,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentSettings();
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
 
@@ -2202,7 +2202,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
-    getAllAttachmentSettings () {
+    getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
         this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));

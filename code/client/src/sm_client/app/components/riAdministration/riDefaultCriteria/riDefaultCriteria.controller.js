@@ -1,4 +1,4 @@
-// LINT_TAG 936B5E80EF716621AC76D3DAB783870A39745B14D6F9D2345C178AECBA1A65F
+// LINT_TAG 2652CA0977D44C44286418FAF0903CB528F3E713398D4D3068EC2A6EE124112C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -714,6 +714,7 @@ class RiDefaultCriteriaController extends ComponentController {
     instAttachmentSaveEvent(attachmentGrp) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     openRiCriteriaHistory() {
