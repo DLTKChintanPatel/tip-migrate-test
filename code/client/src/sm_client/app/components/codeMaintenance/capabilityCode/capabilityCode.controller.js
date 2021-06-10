@@ -1,4 +1,4 @@
-// LINT_TAG 3474D7FF2A7F1C010A5C7891C7067B4948ACB32D6857670800FF9A55B17C1995
+// LINT_TAG A910D7CA06F49C5F29F1865C0F06CC58F48B7344842B14EFD558BE17F64A5D31
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -69,9 +69,15 @@ class CapabilityCodeController extends CodeMaintenanceController {
                         this.domain.currentSelectedRecord = data.srpCodeStatus;
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.srpCodeStatus );
-                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                            this.domain.mapSourceGridData.push( data.srpCodeStatus );
+                            this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
                         } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.srpCodeStatus;
+                            let index = this.domain.originalGridData.findIndex(srpCodeStatus => srpCodeStatus.statusCode == this.domain.currentSelectedRecord.statusCode
+                                    && srpCodeStatus.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                            if (index != -1) {
+                                this.domain.originalGridData.splice(index, 1, this.domain.currentSelectedRecord);
+                            }
+                            this.domain.mapSourceGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -98,13 +104,21 @@ class CapabilityCodeController extends CodeMaintenanceController {
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
-                    this.domain.currentSelectedRecord = data.srpCodeStatus;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.srpCodeStatus );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    let srpCodeStatus = data.srpCodeStatus;
+
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(srpCodeStatus);
+                        this.domain.mapSourceGridData.push(srpCodeStatus);
+                        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.srpCodeStatus;
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, srpCodeStatus);
+                        }
+                        this.domain.mapSourceGridData[this.domain.currentRecordIndex] = srpCodeStatus;
                     }
+                    this.domain.currentSelectedRecord = srpCodeStatus;
+
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -155,21 +169,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                if (this.domain.originalGridData.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('DELETE_DATA');
-                } else {
-                    this.domain.currentSelectedRecord = null;
-                    this.domain.saveCancel();
-                    this.navToQueryTab();
-                }
+                this.removeFromGrid();
             }
         });
     }
@@ -191,51 +191,50 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                if (this.domain.originalGridData.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('DELETE_DATA');
-                } else {
-                    this.domain.currentSelectedRecord = null;
-                    this.domain.saveCancel();
-                    this.navToQueryTab();
-                }
+                this.removeFromGrid();
             }
         });
     }
 
-    prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
         }
+        if (this.domain.mapSourceGridData.length > 0) {
+            this.domain.mapSourceGridData.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.mapSourceGridData[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     setRecord(record) {
@@ -244,11 +243,11 @@ class CapabilityCodeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.mapSourceGridData.length - 1;
     }
 
     navToListTab() {

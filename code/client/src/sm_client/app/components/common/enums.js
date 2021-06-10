@@ -57,6 +57,8 @@ class Enums {
         this.SM_LETTER_TYPE_GENERIC_NAME = "smLetterTypeGenericName";
         this.SUPPLIER_TYPE_LIST_GRID_CONTAINER = 'supplierTypeListGridContainer';
         this.SUPPLIER_TYPE_LIST_GRID_GENERIC_NAME = 'supplierTypeList';
+        this.CAPABILITY_CODE_LIST_GRID_CONTAINER = 'capabilityCodeListGridContainer';
+        this.CAPABILITY_CODE_LIST_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName';
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';

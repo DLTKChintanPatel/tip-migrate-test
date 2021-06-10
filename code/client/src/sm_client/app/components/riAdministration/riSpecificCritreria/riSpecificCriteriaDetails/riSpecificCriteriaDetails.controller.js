@@ -266,7 +266,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             // if (this.rispecificcriteriadomain.requiredToolsListNeedsLoading) {
             this.getRequiredToolsGridList(this.critRecord);
             // }
-            this.handleRequiredToolChanged ();
+            this.handleRequiredToolChanged (true);
         }
         if (!this.rispecificcriteriadomain.recordCreationInProcess) {
             this.manageScreenAccess();
@@ -645,16 +645,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
-    handleRequiredToolChanged () {
+    handleRequiredToolChanged (load) {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
-            this.critRecord.minimumNumberToolsRequired = 1;
+            if (!load) {
+                this.critRecord.minimumNumberToolsRequired = 1;
+            }
             this.isToolNumberDisable = this.isScreenReadOnly;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         } else {
-            this.critRecord.minimumNumberToolsRequired = 0;
+            if (!load) {
+                this.critRecord.minimumNumberToolsRequired = 0;
+            }
             this.isToolNumberDisable = true;
             this.toolNumberBtnDisable.add = true;
             this.toolNumberBtnDisable.delete = true;
@@ -798,7 +802,15 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
+            //update minimum number assets required
+
             if ( this.isDataModified && !this.isScreenReadOnly ) {
+                if (this.critRecord.toolNumbersRequired == "T"  && this.critRecord.minimumNumberToolsRequired == 0) {
+                    this.critRecord.minimumNumberToolsRequired = 1;
+                }
+                if (this.critRecord.toolNumbersRequired == "T" && this.domain.requiredToolsList.length > this.critRecord.minimumNumberToolsRequired) {
+                    this.critRecord.minimumNumberToolsRequired = this.domain.requiredToolsList.length;
+                }
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 // this.rispecificcriteriadomain.requiredToolsList = this.rispecificcriteriadomain.requiredToolsList;

@@ -1,4 +1,4 @@
-// LINT_TAG 4C244825E7CCFC4EBEC80BD858121A9C253AAB9B76D9E969FBD73ECD796F2999
+// LINT_TAG C381719B572C0683E34F5605C0B6753C9FB0FABB61F2076403E1E5DC4EDFE5D4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3509,7 +3509,7 @@ class IpInspectResultController extends IpInspectController {
         };
         this.zoomElement = inspectorRemarksElement;
         angular.element("#zoomMemo").modal("show");
-        openZoomMemoForm(this);
+        openZoomMemoForm(this, this.vari[0].INSPECTOR_REMARKS);
     }
 
     dataModified() {
