@@ -1,4 +1,4 @@
-// LINT_TAG D3765984FB634D5C490993C628B9E78302E5F164685FEC30AB3D08A517B8A594
+// LINT_TAG BCAF9210E2D1EC3957B82E337F65B9E3B93C5BE68AF7447E3BECEAFF8D0387E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -111,7 +111,7 @@ class RskTypeController extends ComponentController {
         this.domain.saveDataDisable = false;
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord = this.getNewRSKType();
-        this.$state.go('app.rsktype.activation');
+        this.$state.go('app.rsktype.rsktypeactivation');
     }
 
     openDeleteConfirmModal() {
@@ -167,9 +167,9 @@ class RskTypeController extends ComponentController {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
             "rskTypeRecord": this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord,
-            "useHistory":   this.useHistory
+            "businessUnit":  this.userData.businessUnit,
+            "isNew":         this.domain.newRecord,
+            "useHistory":    this.useHistory
         };
         if (params.rskTypeRecord.type && params.rskTypeRecord.type != '') {
             this.rskTypeService.updateSaveRskTypeRecord(params).then(data => {
@@ -246,7 +246,7 @@ class RskTypeController extends ComponentController {
             "buyerValidate":                   "O",
             "caShowCaDescValue":               false,
             "caShowCcDescValue":               false,
-            "rskTypeClass":                     "CP",
+            "rskTypeClass":                    "CP",
             //rskTypePk: 44,
             "calcRespWWrkday":                 "F",
             "calcRespWWrkdayValue":            false,
@@ -393,7 +393,7 @@ class RskTypeController extends ComponentController {
             "plannerValidate":                 "O",
             "pnValidate":                      "O",
             "poNumberValidate":                "O",
-            "printRskPopup":                    "F",
+            "printRskPopup":                   "F",
             "printDisPopup":                   "F",
             "printFlwPopup":                   "F",
             "printIdnPopup":                   "F",
@@ -425,7 +425,7 @@ class RskTypeController extends ComponentController {
             "subtierSupplierValidate":         "N",
             "supplierPartValidate":            "O",
             "type":                            "",
-            "typeRskPopup":                     0,
+            "typeRskPopup":                    0,
             "typeDesc":                        null,
             "typeDisPopup":                    0,
             "typeFlwPopup":                    0,
@@ -439,7 +439,7 @@ class RskTypeController extends ComponentController {
             "useCaToDefectLocationValue":      false,
             "useCaToProcessValue":             false,
             "useCaToStdTextValue":             false,
-            "useRskTypeToFactoryValue":         false,
+            "useRskTypeToFactoryValue":        false,
             "useDateResponseReceivedValue":    false,
             "useProjectToProgramValue":        false,
             "useRiskAssessment":               "F",
@@ -455,7 +455,7 @@ class RskTypeController extends ComponentController {
             "woValidate":                      "O",
             "workSupervisorValidate":          "O",
             'ownerValidate':                   'O',
-            "rskTypeExt":                       {
+            "rskTypeExt":                      {
                 'notiTempltWarnUser':      'Default CA Escalation Template',
                 'notiTempltEscalation':    'Default CA Escalation Template',
                 'notiTempltAssigned':      'Default CA Escalation Template',
@@ -529,11 +529,11 @@ class RskTypeController extends ComponentController {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelCategoryCode', 'rskTypeRelCauseCode', 'rskTypeRelCorrectiveAction', 'rskTypeRelDefectLocation', 'rskTypeRelFactoryCode', 'rskTypeRelProcessCode', 'rskTypeRelTaskPlanTemplate', 'rskTypeRelStandardText' ];
-        let rskTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'rskTypeComments', 'codeUsage', , 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
+        let rskTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'rskTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.activation', 'app.rsktype.integration', 'app.rsktype.escalation', 'app.rsktype.validation', 'app.rsktype.voidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypeintegration', 'app.rsktype.rsktypeescalation', 'app.rsktype.rsktypevalidation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

@@ -1,4 +1,4 @@
-// LINT_TAG 5CC3B2147E6557978707860E779A32E2383136B51189CF6F590EE870DD2799B2
+// LINT_TAG 7A9BECA733A3F7A95BF88E2F0A9969E7A638576A622F75FD60423C92DBFBA108
 'use strict';
 import $log from 'hlog';
 import StockRoomController from '../stockRoom.controller';
@@ -48,6 +48,8 @@ class StockRoomListController extends StockRoomController {
             "paginate": false
         });
         this.domain.routingListGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

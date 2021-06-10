@@ -1,4 +1,4 @@
-// LINT_TAG 1D464674ECB779736C879771867266497E25B2D070D7D32846D11807B3B74437
+// LINT_TAG FC35ADD3E2C4038F45DB71FFB9A99A2B2C276F59B1570CAA46298258A12BB7E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -33,14 +33,15 @@ class DashboardController extends ComponentController {
         });
 
         this.worker = Tesseract.createWorker({
-            "langPath": './scripts',
-            "gzip":     false,
-            "logger":   m => console.log(m)
+            "langPath":    './scripts',
+            "gzip":        false,
+            "logger":      m => console.log(m),
+            "cacheMethod": "none"
         });
         (async () => {
             await this.worker.load();
-            await this.worker.loadLanguage('gdt_model_12');
-            await this.worker.initialize('gdt_model_12');
+            await this.worker.loadLanguage('gdt_model_16');
+            await this.worker.initialize('gdt_model_16');
         })();
     }
 

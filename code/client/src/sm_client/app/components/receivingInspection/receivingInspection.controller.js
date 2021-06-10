@@ -1,4 +1,4 @@
-// LINT_TAG 7B7CF9D3A2CF033CE87ECE478B89B8A2D878F3466BB9616276B6E3DA8D42BB81
+// LINT_TAG FF1261EB8EABFEC2575DE70CBDFAE023B6EA318BB0C8FCC8CA73D1053141875B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -639,9 +639,9 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     notAllowedInitForSrcInspRec() {
-        if (this.domain.currentSelectedRI) {
+        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
             if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
-                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
                 return true;
             }
         }
@@ -649,9 +649,9 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     isReadOnlyInspectionRecord() {
-        if (this.domain.currentSelectedRI) {
+        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
             if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus != "W"
-                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
                 return true;
             }
         }

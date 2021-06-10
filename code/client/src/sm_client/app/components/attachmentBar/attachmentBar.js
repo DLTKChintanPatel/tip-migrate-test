@@ -1,4 +1,4 @@
-// LINT_TAG 1FB96EC49874BAFBF782942FF01BDFAE2A908D1F34227A66638598A97EFCB077
+// LINT_TAG 14899A537FC37CB625521F10F90840DAAC4E76A27F18B2B02C0291FD872CC0D4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1126,6 +1126,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         document.body.removeChild(form);
     };
 
+    thisScope.moduleTypeUsesLegacy = () => {
+        switch (thisScope.settings.moduleType) {
+            case 'RI': return false;
+            default: return true;
+        }
+    };
+
     thisScope.downloadFile = function(aFile) {
         if (aFile.storeFile != 'T' && aFile.storeDoc != 'T' && !aFile.dmsn) {
             if (aFile.filename.indexOf('http://') === 0 || aFile.filename.indexOf('https://') === 0 || aFile.filename.indexOf('ftp://') === 0) {
@@ -1137,7 +1144,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 // let globalEnable =
                 //     dataService.getUser() && dataService.getUser().getUserData() && dataService.getUser().getUserData().setupObj &&
                 //     dataService.getUser().getUserData().setupObj.enableSecuredFileSystem == 'T';
-                if (aFile.page || !window.showDirectoryPicker || !globalEnable) {
+                if (aFile.page || !window.showDirectoryPicker || !globalEnable || thisScope.moduleTypeUsesLegacy()) {
                     thisScope.downloadFileAsLegacy(aFile);
                 } else {
                     if (!thisScope.settings.isViewOnly) {

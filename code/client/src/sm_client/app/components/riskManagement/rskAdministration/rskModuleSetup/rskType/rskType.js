@@ -1,4 +1,4 @@
-// LINT_TAG D4AC0904F459318AEBF4680940F66AD9A45D419F9B21B3F5016E12FFDA667F9F
+// LINT_TAG 9EE13D14FFE04785FD89B70F50C4A24EB6527D65A65FB9499ED86BCE8C67F91
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,9 +8,9 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import rskTypeComponent from './rskType.component';
 import rskTypeService from './rskType.svc';
 import rskTypeDomain from './rskType.domain';
+import rskTypeComponent from './rskType.component';
 import rskTypeList from './rskTypeList/rskTypeList';
 import rskTypeActivation from './rskTypeActivation/rskTypeActivation';
 import rskTypeIntegration from './rskTypeIntegration/rskTypeIntegration';

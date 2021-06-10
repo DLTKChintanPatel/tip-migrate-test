@@ -1,4 +1,4 @@
-// LINT_TAG 1737BCE9F047B531C47E061C5D5BDCF072742ACBCCF860573F1E3E27BBCE7733
+// LINT_TAG C255A19674D834AB0BD153D5C9DE0F3B19DA3365CDF489CEF45375EDA0F459D1
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
@@ -46,6 +46,8 @@ class AssetRepairListController extends AssetRepairController {
             "paginate": false
         });
         this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {
