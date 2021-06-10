@@ -1,4 +1,4 @@
-// LINT_TAG 8E58F437480F87B7FA21CA501E7EA9815CA04D177916392854B3FF23B69F921B
+// LINT_TAG 8C2B6C31F28CD81390915C5649BD47FE8C773E870058D0C257A480893C1E831A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
@@ -39,6 +40,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.io.InputStream;
 import java.io.StringWriter;
+import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
@@ -48,6 +50,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -1048,5 +1051,134 @@ public class QueryDAO extends BaseDAO {
             response.add( dto );
         }
         return response;
+    }
+
+    public boolean postProcessQueryResult(Field queryField, Object queryValue, QuerySpecificDTO querySpecificDTO) {
+        boolean conditionPassed = true;
+        if (queryField.getType().equals(String.class)) {
+            String value = (String) queryValue;
+            conditionPassed = postProcessStringQuery(value, querySpecificDTO);
+        } else if (queryField.getType().equals(BigDecimal.class)
+                || queryField.getType().equals(Long.class)
+                || queryField.getType().equals(long.class)
+                || queryField.getType().equals(Integer.class)
+                || queryField.getType().equals(int.class)) {
+            BigDecimal value = !isNull(queryValue) ? new BigDecimal(queryValue.toString()): null;
+
+            conditionPassed = postProcessNumberQuery(value, querySpecificDTO);
+        }
+        return conditionPassed;
+    }
+
+    public boolean postProcessStringQuery(String currVal, QuerySpecificDTO querySpecificDTO) {
+        boolean conditionPassed = false;
+        QOperation qOperation = querySpecificDTO.getOp();
+        String operationId = qOperation.getId();
+        List<String> targetValues = querySpecificDTO.getValues();
+        boolean isTargetValuesEmpty = isNull(targetValues) || targetValues.size() == 0;
+
+        switch (operationId) {
+            case "1":
+            case "31":
+                conditionPassed = conditionPassed || (isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || (!isNullorEmpty(currVal) && currVal.equals(targetValues.get(0)));
+                break;
+            case "2":
+            case "32":
+                conditionPassed = conditionPassed || (isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || (!isNullorEmpty(currVal) && currVal.startsWith(targetValues.get(0)));
+                break;
+            case "3":
+            case "33":
+                conditionPassed = conditionPassed || (isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || (!isNullorEmpty(currVal) && currVal.contains(targetValues.get(0)));
+                break;
+            case "4":
+            case "34":
+                conditionPassed = conditionPassed || (isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || (!isNullorEmpty(currVal) && currVal.endsWith(targetValues.get(0)));
+                break;
+            case "5":
+            case "35":
+                conditionPassed = conditionPassed || isNullorEmpty(currVal);
+                break;
+            case "6":
+            case "36":
+                conditionPassed = conditionPassed || !isNullorEmpty(currVal);
+                break;
+            case "7":
+            case "37":
+                conditionPassed = conditionPassed || !(isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || (isNullorEmpty(currVal) && !isTargetValuesEmpty) || (!isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || !isNullorEmpty(currVal) || !currVal.startsWith(targetValues.get(0));
+                break;
+            case "8":
+            case "38":
+                conditionPassed = conditionPassed || !(isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || (isNullorEmpty(currVal) && !isTargetValuesEmpty) || (!isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || !isNullorEmpty(currVal) || !currVal.contains(targetValues.get(0));
+                break;
+            case "9":
+            case "39":
+                conditionPassed = conditionPassed || !(isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || (isNullorEmpty(currVal) && !isTargetValuesEmpty) || (!isNullorEmpty(currVal) && isTargetValuesEmpty)
+                        || !isNullorEmpty(currVal) || !currVal.endsWith(targetValues.get(0));
+                break;
+            case "10":
+            case "40":
+                conditionPassed = conditionPassed || (!isNullorEmpty(currVal) && targetValues.contains(currVal));
+                break;
+            default:
+                break;
+        }
+        return conditionPassed;
+    }
+
+    public boolean postProcessNumberQuery(BigDecimal currVal, QuerySpecificDTO querySpecificDTO) {
+        boolean conditionPassed = false;
+        QOperation qOperation = querySpecificDTO.getOp();
+        String operationId = qOperation.getId();
+
+        List<Object> objectTargetList = querySpecificDTO.getValues();
+        List<BigDecimal> targetValues = new ArrayList<>();
+
+        for (Object val: objectTargetList) {
+            String stringNum = val.toString();
+            if (isNullorEmpty(stringNum)) {
+                continue;
+            }
+            targetValues.add(new BigDecimal(stringNum));
+        }
+        if (isNull(targetValues) || targetValues.size() == 0) {
+            return true;
+        }
+        switch (operationId) {
+            case "51":
+                conditionPassed = conditionPassed || (!isNull(currVal) && currVal.compareTo(targetValues.get(0)) == 0);
+                break;
+            case "52":
+                conditionPassed = conditionPassed || (!isNull(currVal) && currVal.compareTo(targetValues.get(0)) < 0);
+                break;
+            case "53":
+                conditionPassed = conditionPassed || (!isNull(currVal) && currVal.compareTo(targetValues.get(0)) > 0);
+                break;
+            case "54":
+                conditionPassed = conditionPassed || (!isNull(currVal) && currVal.compareTo(targetValues.get(0)) <= 0);
+                break;
+            case "55":
+                conditionPassed = conditionPassed || (!isNull(currVal) && currVal.compareTo(targetValues.get(0)) >= 0);
+                break;
+            case "56":
+                conditionPassed = conditionPassed || (!isNull(currVal) && currVal.compareTo(targetValues.get(0)) != 0);
+                break;
+            default:
+                break;
+        }
+        return conditionPassed;
+    }
+
+    public boolean postProcessDateQuery(String currVal, QuerySpecificDTO querySpecificDTO) {
+        boolean conditionPassed = false;
+        return conditionPassed;
     }
 }

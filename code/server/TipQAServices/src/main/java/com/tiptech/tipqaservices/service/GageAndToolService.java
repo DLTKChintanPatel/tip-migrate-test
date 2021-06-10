@@ -1,4 +1,4 @@
-// LINT_TAG 146DC315413F8E2B7624A9E05692A4C43A1C7BC7200E3B5BF0C79F2BE17E1257
+// LINT_TAG FCA3293C0005C5BDD725CB1DC6FD554DDE5E9B8D0AA85BA4C21A9067E9D1B786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
@@ -126,6 +127,7 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PostProcessQuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -231,6 +233,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -421,6 +424,9 @@ public class GageAndToolService {
 
     @Autowired
     private CustomerDAO customerDAO;
+
+    @Autowired
+    private QueryDAO queryDAO;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -880,9 +886,119 @@ public class GageAndToolService {
             }
         }
 
-        response.setRecords(interim);
+        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(interim, qOptions);
+        response.setRecords(postProcssedResult);
 
         return response;
+    }
+
+    public List<GtTransRecordDTO> postProcessQueryAssetTrans(List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions) throws Throwable {
+        int queryCnt = 0;
+        List<GtTransRecordDTO> processedResult = new ArrayList<>();
+        List<QuerySpecificDTO> specialRequests = qOptions.getSpecialRequests();
+        List<PostProcessQuerySpecificDTO> postProcessRequestList = new ArrayList<>();
+        String queryRelation = !isNull(specialRequests) && specialRequests.size() > 0
+                ? specialRequests.get(0).getRelation()
+                : EnumTypes.QUERY_RELATION.AND.getValue();
+
+        for (QuerySpecificDTO queryOption : specialRequests) {
+            PostProcessQuerySpecificDTO postProcessRequest = identifyQueryField(queryOption);
+            if (!isNull(postProcessRequest.getFieldName())) {
+                queryCnt++;
+                postProcessRequestList.add(postProcessRequest);
+            }
+        }
+
+        if (queryCnt == 0) {
+            processedResult.addAll(preprocessedResults);
+            return preprocessedResults;
+        }
+
+        for (GtTransRecordDTO record : preprocessedResults) {
+            int conditionPassedCnt = 0;
+            for (PostProcessQuerySpecificDTO postProcessRequest : postProcessRequestList) {
+                Field queryField = GtTransRecordDTO.class.getDeclaredField(postProcessRequest.getFieldName());
+                queryField.setAccessible(true);
+                Object queryFieldValue = queryField.get(record);
+                if (queryDAO.postProcessQueryResult(queryField, queryFieldValue, postProcessRequest)) {
+                    conditionPassedCnt++;
+                }
+            }
+            if (!isNull(record.getvNumber())) {
+                logger.info("vnum = " + record.getvNumber() + " releasenum = " + record.getReleaseNum() + " conditioncnt = " + conditionPassedCnt);
+            }
+            if ((queryRelation.equals(EnumTypes.QUERY_RELATION.AND.getValue()) && conditionPassedCnt == queryCnt)
+                    || (queryRelation.equals(EnumTypes.QUERY_RELATION.OR.getValue()) && conditionPassedCnt > 0)) {
+                processedResult.add(record);
+            }
+        }
+
+        return processedResult;
+    }
+
+
+    private PostProcessQuerySpecificDTO identifyQueryField(QuerySpecificDTO queryOption) throws Throwable {
+        PostProcessQuerySpecificDTO postProcessRequest = new PostProcessQuerySpecificDTO();
+        copyProperties(queryOption, postProcessRequest);
+
+        switch (queryOption.getName()) {
+            case "SHAND_GTAT_CUSTOMER":
+                postProcessRequest.setFieldName("customerName");
+                break;
+            case "SHAND_GTAT_OWNING_CONTRACT":
+                postProcessRequest.setFieldName("owningContract");
+                break;
+            case "SHAND_GTAT_AUTH_DOC":
+                postProcessRequest.setFieldName("contractAuthDoc");
+                break;
+            case "CONTRACT_AUTH_DATE":
+                postProcessRequest.setFieldName("contractAuthDate");
+                break;
+            case "RECEIVING_DOCUMENT":
+                postProcessRequest.setFieldName("receivingDocument");
+                break;
+            case "DUE_DATE":
+                postProcessRequest.setFieldName("dueDate");
+                break;
+            case "SHAND_GTAT_PROGRAM_CODE":
+                postProcessRequest.setFieldName("programCode");
+                break;
+            case "SHAND_GTAT_CNTRCT_POSTED":
+                postProcessRequest.setFieldName("contractDate");
+                break;
+            case "SHAND_GTAT_WORK_ORDER":
+                postProcessRequest.setFieldName("workOrder");
+                break;
+            case "SHAND_GTAT_PROJECT":
+                postProcessRequest.setFieldName("project");
+                break;
+            case "SHAND_GTAT_FACTORY_CODE":
+                postProcessRequest.setFieldName("factoryCode");
+                break;
+            case "SHAND_GTAT_WORK_CENTER":
+                postProcessRequest.setFieldName("workCenter");
+                break;
+            case "SHAND_GTAT_CONTRACT":
+                postProcessRequest.setFieldName("contract");
+                break;
+            case "SHAND_GTAT_SUPPLIER":
+                postProcessRequest.setFieldName("vNumber");
+                break;
+            case "SHAND_GTAT_PO_NUMBER":
+                postProcessRequest.setFieldName("poNumber");
+                break;
+            case "SHAND_GTAT_PO_LINE_NUMBER":
+                postProcessRequest.setFieldName("lineNumber");
+                break;
+            case "SHAND_GTAT_PO_RELEASE_NUM":
+                postProcessRequest.setFieldName("releaseNum");
+                break;
+            default:
+                postProcessRequest.setFieldName(null);
+                break;
+        }
+
+        return postProcessRequest;
     }
 
     public String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {

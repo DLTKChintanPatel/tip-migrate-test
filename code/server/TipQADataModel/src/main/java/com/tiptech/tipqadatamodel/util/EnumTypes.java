@@ -1,4 +1,4 @@
-// LINT_TAG 794973B7A3AB11202F6F73D08C2BEDBAA828848F43FAD715A3A8F5F2E8CFF291
+// LINT_TAG 1F7834A320009ECA7B3BA2B6DC1C0B4CF6025590E4DFBF375AEBE44392C67BC6
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -840,6 +840,20 @@ public final class EnumTypes {
         private final String value;
 
         SAP_MSGFN(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum QUERY_RELATION {
+        AND ("AND"),
+        OR ("OR");
+        private final String value;
+
+        QUERY_RELATION(String value) {
             this.value = value;
         }
 
