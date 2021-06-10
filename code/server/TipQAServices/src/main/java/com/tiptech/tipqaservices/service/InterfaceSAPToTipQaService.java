@@ -897,6 +897,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         "Receiver agent Error: 'Plant Code' is empty");
                 return false;
             }
+            if(isNullorEmpty(sapOptions.receiverAllowableMovementTypes)) {
+                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Receiver agent Error: 'Movement Typpe' is empty");
+                return false;
+            }
             String [] plantCodes = sapOptions.receiverAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER");
@@ -905,6 +910,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RECEIVER, lastRan);
+            originalUrl = originalUrl.replace("%movementType%",
+                    getMultiOrConditionalParamForAgentsRequestUrl("Bwart", sapOptions.receiverAllowableMovementTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode: plantCodes) {
@@ -995,7 +1002,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgReceiverDates stgReceiverDates = new StgReceiverDates();
         stgReceiverDates.generateDefaultValues(agentInfo);
         stgReceiverDates.setReceiverNum(stgReceiver.getReceiverNum());
-     //   stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("Slfdt").asText()));
+        stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("Slfdt").asText()));
         stgReceiverDates.setScheduleDate(parseDateFromJSON(receiverDateObject.get("Eindt").asText()));
         stgReceiverDates.setLotQty(convertLongToBigDecimal(receiverDateObject.get("Menge").asLong()));
         stgReceiverDates.setShipmentNum(1L);
