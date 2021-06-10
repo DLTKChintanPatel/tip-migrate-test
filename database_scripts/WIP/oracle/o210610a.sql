@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 06/04/2021
+   date: 06/10/2021
    versions: 10.0.0.16
    issue: TWJ-1695
    desc:  Added new column ALLOW_USER_TO_EDIT_SRC_INSP to RI_PWADMIN to table and assign default Value 'T'
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210604x';
+  filename := 'o210610a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
