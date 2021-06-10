@@ -1,4 +1,4 @@
-// LINT_TAG 167E8FC8645EA4EE89E940A4448BD56154A6B6D5A6D54F55F99D0E59A87440B3
+// LINT_TAG 9E199594B06B6079DD2D4C4DD1F760294D181AD0D5AF2499141A77BE53604DB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,14 +168,6 @@ public class AccessService {
 
     public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
-
-//        RiPwadminExt riPwadminExt = request.getRiPwadmin().getRiPwadminExt();
-//        if(riPwadminExt == null) {
-//            riPwadminExt = new RiPwadminExt();
-//        }
-//        riPwadminExt.setRiPwadmin(request.getRiPwadmin());
-        //request.getRiPwadmin().setRiPwadminExt(riPwadminExt);
-
         securityDAO.saveOrUpdate(request.getRiPwadmin());
         response.setRiPwadmin(securityDAO.getReceivingInspectionModuleData(request.getRiPwadmin().getSecurityGroup(), request.getRiPwadmin().getBusinessUnit()));
         return response;

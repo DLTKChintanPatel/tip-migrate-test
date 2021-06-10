@@ -1,4 +1,4 @@
-// LINT_TAG FD3D9C27FD29E58AB589CABC5A8FFA8099424C5FBDCFF2CE5AB39498515E62F1
+// LINT_TAG C3A5FCD21247CBEDFC894894609516AF819131619B5CBAFBFDB3FCFAEED74A1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -744,7 +744,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgSerialNum.class,"serialNum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgReceiverDates.class, "receiverDates");
                     classes.add(columnsSet3);
                 }
@@ -1910,7 +1910,7 @@ public class InterfaceService {
                         serialNumGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
                         List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(serialNumGridDataQueryDTO);
                         gridResults.setStgSerialNumData(stgSerialNumData);
-                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                             AgentMaintenanceGridDataQueryDTO<StgReceiverDates> receiverDatesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgReceiverDates.class, request, false);
                             receiverDatesGridDataQueryDTO.setHostMrpType(null);
                             receiverDatesGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);

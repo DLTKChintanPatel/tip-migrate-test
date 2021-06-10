@@ -271,6 +271,11 @@
                 <comment>Color to render mega menu background for non-production instances</comment>
             </column>
         </property>
+        <property name="enableSecuredFileSystem" type="string">
+            <column length="1" name="ENABLE_SECURED_FILE_SYSTEM" default="'F'">
+                <comment>Enable Secured File System Access if set to 'T'</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

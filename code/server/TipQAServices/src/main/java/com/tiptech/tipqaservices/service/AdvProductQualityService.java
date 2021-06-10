@@ -1,4 +1,4 @@
-// LINT_TAG 155A374E3F4614CD201C098F16A0D22AB69DBF554F26315CC300C436528BAE88
+// LINT_TAG 38FBBFC6EC3AEEF17C9B57EADB684B9F9F439932DB7255EE1431A5B6C3DEA15D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1293,11 +1293,13 @@ public class AdvProductQualityService extends BaseDAO {
         boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
         ApqTaskPlan priorTaskPlan = new ApqTaskPlan();
         ApqTaskPlan headerTaskPlan = null;
+        ApqTaskPlanDTO headerTaskPlanDTO = null;
         StringBuilder headerTaskPlanStatus = new StringBuilder();
         boolean headerSave = false;
         List <ApqTaskPlan> planListToSave = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentDBDate();
         boolean childTaskPlanDateNotCompleted = false;
+        int numberOfChildTaskPlans = 0;
 
         for (ApqTaskPlanDTO taskPlanFromReq : apqTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
@@ -1341,7 +1343,9 @@ public class AdvProductQualityService extends BaseDAO {
             }
 
             if("T".equals(taskPlanToSave.getIsHeader())) {
-                headerSave = modifyHeaderTaskPlan(headerTaskPlan, currentDate, childTaskPlanDateNotCompleted);
+                if (numberOfChildTaskPlans > 0) {
+                    headerSave |= modifyHeaderTaskPlan(headerTaskPlan, headerTaskPlanDTO, currentDate, childTaskPlanDateNotCompleted);
+                }
                 if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
                     headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
                     planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
@@ -1349,9 +1353,12 @@ public class AdvProductQualityService extends BaseDAO {
                 }
                 headerTaskPlan = taskPlanToSave;
                 headerSave = canSave;
+                headerTaskPlanDTO = taskPlanFromReq;
+                numberOfChildTaskPlans = 0;
                 headerTaskPlanStatus.setLength(0);
                 childTaskPlanDateNotCompleted = false;
             } else {
+                numberOfChildTaskPlans++;
                 childTaskPlanDateNotCompleted |= isNull(taskPlanToSave.getDateCompleted());
                 if (canSave) {
                     planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate,
@@ -1364,7 +1371,9 @@ public class AdvProductQualityService extends BaseDAO {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
-        headerSave = modifyHeaderTaskPlan(headerTaskPlan, currentDate, childTaskPlanDateNotCompleted);
+        if (numberOfChildTaskPlans > 0) {
+            headerSave |= modifyHeaderTaskPlan(headerTaskPlan, headerTaskPlanDTO, currentDate, childTaskPlanDateNotCompleted);
+        }
         if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
             headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
             planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
@@ -1384,15 +1393,19 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    private boolean modifyHeaderTaskPlan(ApqTaskPlan headerTaskPlan, Date currentDate, boolean childTaskPlanDateNotCompleted) {
+    private boolean modifyHeaderTaskPlan(ApqTaskPlan headerTaskPlan, ApqTaskPlanDTO headerTaskPlanDTO, Date currentDate, boolean childTaskPlanDateNotCompleted) {
         if (!isNull(headerTaskPlan)) {
             if (childTaskPlanDateNotCompleted) {
                 if (!isNull(headerTaskPlan.getDateCompleted())) {
                     headerTaskPlan.setDateCompleted(null);
+                    headerTaskPlan.setCompletedBy(null);
+                    headerTaskPlan.setTaskComplete("F");
                     return true;
                 }
-            } else if (isNull(headerTaskPlan.getDateCompleted())) {
+            } else if (isNull(headerTaskPlan.getDateCompleted()) && !"T".equals(headerTaskPlanDTO.getTaskReopening())) {
                 headerTaskPlan.setDateCompleted(currentDate);
+                headerTaskPlan.setTaskComplete("T");
+                headerTaskPlan.setCompletedBy(userInfo.getLoginId());
                 headerTaskPlan.setPercentComplete(BigDecimal.valueOf(100));
                 return true;
             }

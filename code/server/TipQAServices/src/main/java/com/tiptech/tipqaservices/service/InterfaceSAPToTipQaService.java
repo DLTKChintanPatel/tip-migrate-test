@@ -1,4 +1,4 @@
-// LINT_TAG 85CC2BCB941F4644A8BEB9E4800F7302D1EF41E4B8E0A14845F43BA8D57C619B
+// LINT_TAG 44A0554B0E9255618A07CBD48F370C4024A43D21F9D5DD54562C4CE0D6554455
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -157,50 +157,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
 
-    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
-        String urlPrefix = "TIP/TIPQADATA_SRV_01/";
-        String agentUrl = "";
-        switch (agentName) {
-            case ITEM_MASTER:
-                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
-                break;
-            case COMMODITY:
-                agentUrl = "etcomcodeSet?%materialFilter%";
-                break;
-            case CUSTOMER:
-                agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
-                break;
-            case VENDOR:
-                agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' %purchasingOrganization% &";
-                break;
-            case PO_LINE:
-                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
-                break;
-            case PROJECT:
-                agentUrl = "etprojectorderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
-                break;
-            case ROUTING:
-                agentUrl = "etrouteheaderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
-                break;
-            case WORK_CENTER:
-                agentUrl = "etworkcenterSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
-                break;
-            case BOM:
-                agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
-                break;
-            case INVENTORY:
-                agentUrl = "etbatchinventorySet?$filter= Werks eq '1000'&";
-                break;
-            case RECEIVER:
-                agentUrl = "etreceiverheaderSet?$filter= Werks eq '%plantCode%' and Bwart eq '101' and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
-        	    break;
-            case WORK_ORDER:
-                agentUrl = "";
-	        default:
-                break;
-        }
-        return urlPrefix + agentUrl;
-    }
 
     private String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, Date lastRanDate) {
         String url = getUrlForSAPAgent(agentName);
@@ -897,6 +853,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         "Receiver agent Error: 'Plant Code' is empty");
                 return false;
             }
+            if(isNullorEmpty(sapOptions.receiverAllowableMovementTypes)) {
+                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Receiver agent Error: 'Movement Typpe' is empty");
+                return false;
+            }
             String [] plantCodes = sapOptions.receiverAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER");
@@ -905,6 +866,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RECEIVER, lastRan);
+            originalUrl = originalUrl.replace("%movementType%",
+                    getMultiOrConditionalParamForAgentsRequestUrl("Bwart", sapOptions.receiverAllowableMovementTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode: plantCodes) {
@@ -995,7 +958,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgReceiverDates stgReceiverDates = new StgReceiverDates();
         stgReceiverDates.generateDefaultValues(agentInfo);
         stgReceiverDates.setReceiverNum(stgReceiver.getReceiverNum());
-     //   stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("Slfdt").asText()));
+        stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("Slfdt").asText()));
         stgReceiverDates.setScheduleDate(parseDateFromJSON(receiverDateObject.get("Eindt").asText()));
         stgReceiverDates.setLotQty(convertLongToBigDecimal(receiverDateObject.get("Menge").asLong()));
         stgReceiverDates.setShipmentNum(1L);
@@ -1493,14 +1456,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 String url = originalUrl.replace("%plantCode%", plantCode);
                 ArrayNode hostInventoryTrans = getHostRecords(restService, url, logDTO);
                 for (JsonNode inventoryObject : hostInventoryTrans) {
-                    STGInventoryTransaction stgInventory = populateInventoryFromJSON(inventoryObject, agentInfo);
-                    stgInventory.setHostOrganization(plantCode);
-                    stgInventory.setHostLastImportDate(hostLastImportDate);
+                    List<STGInventoryTransaction> stgInventoryList = populateInventoryFromJSON(inventoryObject, agentInfo);
+                    for(STGInventoryTransaction stgInventory : stgInventoryList) {
+                        stgInventory.setHostOrganization(plantCode);
+                        stgInventory.setHostLastImportDate(hostLastImportDate);
 
-                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode);
+                        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode);
 
-                    response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logDTO.getLogs());
+                        response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logDTO.getLogs());
+                    }
                 }
             }
         } catch (Exception ex) {
@@ -1511,7 +1476,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private STGInventoryTransaction populateInventoryFromJSON(JsonNode inventoryObject, AgentInfoDTO agentInfo) throws Exception {
+    private List<STGInventoryTransaction> populateInventoryFromJSON(JsonNode inventoryObject, AgentInfoDTO agentInfo) throws Exception {
+        List<STGInventoryTransaction> inventoryTransactionList = new ArrayList<>();
         STGInventoryTransaction inventory = new STGInventoryTransaction();
         inventory.generateDefaultValues(agentInfo);
         inventory.setWarehouse(inventoryObject.get("Lgnum").asText());
@@ -1526,7 +1492,19 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         inventory.setBin(inventoryObject.get("Lgpla").asText());
         inventory.setTransactionQuantity(convertLongToBigDecimal(inventoryObject.get("Labst").asLong()));
         inventory.setLotExpirationDate(parseDateFromJSON(inventoryObject.get("Vfdat").asText()));
-        return inventory;
+
+        ArrayNode navInventory = (ArrayNode) inventoryObject.get("NavInventory").get("results");
+        if(navInventory.size() == 0) {
+            inventoryTransactionList.add(inventory);
+        } else {
+            for(JsonNode navInv : navInventory) {
+                STGInventoryTransaction stgInventoryTransaction = new STGInventoryTransaction();
+                BeanUtils.copyProperties(inventory, stgInventoryTransaction);
+                stgInventoryTransaction.setSerialNumber(navInv.get("Sernr").asText());
+                inventoryTransactionList.add(inventory);
+            }
+        }
+        return inventoryTransactionList;
     }
 
     private StgWoPickList populateWOPickListFromJSON(JsonNode pickListObject, AgentInfoDTO agentInfo) { //NOPMD
