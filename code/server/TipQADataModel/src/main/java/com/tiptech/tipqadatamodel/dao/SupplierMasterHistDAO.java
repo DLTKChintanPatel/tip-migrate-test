@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
 import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
 import com.tiptech.tipqadatamodel.dto.SmSupplierStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SupplierSurveyResultsHistory;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierHistory;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -27,7 +28,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "SupplierMasterHistDAO")
 @Transactional
@@ -222,6 +227,56 @@ public class SupplierMasterHistDAO extends BaseDAO {
             documentHistoryList.add(document);
         }
         return documentHistoryList;
+    }
+
+    public List<SubtierSupplierHistory> getSubtiersForSupplierRevision(long siteCodePk, long supplierRevision) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT V.V_NUMBER, \n");
+        sql.append("       V.V_NAME, \n");
+        sql.append("       V.V_TYPE, \n");
+        sql.append("       V.V_STATUS, \n");
+        sql.append("       V.SUPPLIER_STATUS, \n");
+        sql.append("       V.PARENT_V_NUMBER, \n");
+        sql.append("       V.SR_CATEGORY, \n");
+        sql.append("       V.V_BUSS_CODE, \n" );
+        sql.append("       V.TOOL_MFG_ONLY, \n");
+        sql.append("       V.SUBTIER_TYPE, \n");
+        sql.append("       V.BUSINESS_UNIT, \n");
+        sql.append("       V.ISSUING_AGENCY_CODE, \n" );
+        sql.append("       V.ENTERPRISE_IDENTIFIER, \n");
+        sql.append("       V.G_VENDOR_PK, \n");
+        sql.append("       VS2.SITE_CODE, \n");
+        sql.append("       VSTH.SITE_SUPPLIER_REVISION, \n");
+        sql.append("       VSTH.G_VENDOR_SUBTIERS_HIST_PK \n");
+        sql.append("FROM G_VENDOR_SITES VS \n");
+        sql.append("INNER JOIN G_VENDOR_SUBTIERS_HIST VSTH ON VSTH.G_VENDOR_SITES_PK = VS.G_VENDOR_SITES_PK \n");
+        sql.append("INNER JOIN G_VENDOR V ON V.G_VENDOR_PK = VSTH.G_VENDOR_PK \n");
+        sql.append("LEFT OUTER JOIN G_VENDOR_SITES VS2 ON VS2.V_NUMBER = V.V_NUMBER \n");
+        sql.append("AND VS2.BUSINESS_UNIT = V.BUSINESS_UNIT \n");
+        sql.append("WHERE VSTH.R_STATUS = 'A' \n");
+        sql.append("AND VSTH.G_VENDOR_SUBTIERS_HIST_PK IN ")
+                .append(" (")
+                .append("SELECT MAX(G_VENDOR_SUBTIERS_HIST_PK) FROM G_VENDOR_SUBTIERS_HIST \n")
+                .append("WHERE G_VENDOR_SITES_PK = :G_VENDOR_SITES_PK \n")
+                .append("AND SITE_SUPPLIER_REVISION <= :SUPPLIER_REVISION \n")
+                .append("GROUP BY G_VENDOR_PK")
+                .append(")\n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("G_VENDOR_SITES_PK", siteCodePk);
+        query.setParameter("SUPPLIER_REVISION", supplierRevision);
+        List<Object[]> resultList = query.list();
+
+        List<SubtierSupplierHistory> subtierSupplierHistories = new ArrayList<>();
+        Set<Long> vendorPks = new HashSet<>();
+        for (Object[] item : resultList) {
+            SubtierSupplierHistory subtierSupplierHistory = new SubtierSupplierHistory(item, "1");
+            if(!vendorPks.contains(subtierSupplierHistory.getgVendorPk())) {
+                subtierSupplierHistories.add(subtierSupplierHistory);
+                vendorPks.add(subtierSupplierHistory.getgVendorPk());
+            }
+        }
+        return subtierSupplierHistories;
     }
 
     public List<SmPartStatusHistory> getPartStatusHistory(String supplierNumber, String siteCode, long supplierRevision, String businessUnit){

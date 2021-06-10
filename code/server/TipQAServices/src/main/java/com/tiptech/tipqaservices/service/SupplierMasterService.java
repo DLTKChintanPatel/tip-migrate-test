@@ -124,6 +124,7 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierHistory;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
@@ -929,8 +930,9 @@ public class SupplierMasterService {
         // get site pk
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
         // insert site xref
-        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk() );
+        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
 
         if ( link == null ) {
             response.setMessage( "SUBTIER_CREATE_FAILED" );
@@ -949,7 +951,8 @@ public class SupplierMasterService {
         GVendor subvend = gVendorDAO.getGVendor( req.getDelSubtierNumber(), req.getBusinessUnit() );
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
-        boolean success = gVendorSubtierDAO.DeleteSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk() );
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
+        boolean success = gVendorSubtierDAO.DeleteSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
 
         if ( !success ) {
             response.setMessage( "SUBTIER_DELETE_FAILED" );
@@ -2744,6 +2747,18 @@ public class SupplierMasterService {
                 req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
         for(SmDocumentHistory hist: historyList) {
             response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSubtiersForSupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        GVendorSites site = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+        if(site != null) {
+            List<SubtierSupplierHistory> historyList = supplierMasterHistDAO.getSubtiersForSupplierRevision(site.getGVendorSitesPk(), req.getSupplierRevision());
+            for(SubtierSupplierHistory hist: historyList) {
+                response.addHistoryRecord(hist);
+            }
         }
         return response;
     }
