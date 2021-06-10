@@ -511,10 +511,21 @@ class RIResultController extends ReceivingInspectionController {
                 }
             });
             if (critCodes.length > 0) {
+                if (this.domain.riSetup.toolNumbersEntered == 'P') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.inspectionComplete(true);
+                            }
+                        });
+                }
                 isValid = false;
-                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                warningMessage = warningMessage.replace("%1%", critCodes);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
 
