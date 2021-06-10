@@ -1456,14 +1456,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 String url = originalUrl.replace("%plantCode%", plantCode);
                 ArrayNode hostInventoryTrans = getHostRecords(restService, url, logDTO);
                 for (JsonNode inventoryObject : hostInventoryTrans) {
-                    STGInventoryTransaction stgInventory = populateInventoryFromJSON(inventoryObject, agentInfo);
-                    stgInventory.setHostOrganization(plantCode);
-                    stgInventory.setHostLastImportDate(hostLastImportDate);
+                    List<STGInventoryTransaction> stgInventoryList = populateInventoryFromJSON(inventoryObject, agentInfo);
+                    for(STGInventoryTransaction stgInventory : stgInventoryList) {
+                        stgInventory.setHostOrganization(plantCode);
+                        stgInventory.setHostLastImportDate(hostLastImportDate);
 
-                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode);
+                        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Inventory record: " + stgInventory.getPartNumber() + "; Plant Code : " + plantCode);
 
-                    response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logDTO.getLogs());
+                        response = stgInventoryTransactionsDAO.saveInventoryTransaction(stgInventory, true, logId, agentInfo, logDTO.getLogs());
+                    }
                 }
             }
         } catch (Exception ex) {
@@ -1474,7 +1476,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private STGInventoryTransaction populateInventoryFromJSON(JsonNode inventoryObject, AgentInfoDTO agentInfo) throws Exception {
+    private List<STGInventoryTransaction> populateInventoryFromJSON(JsonNode inventoryObject, AgentInfoDTO agentInfo) throws Exception {
+        List<STGInventoryTransaction> inventoryTransactionList = new ArrayList<>();
         STGInventoryTransaction inventory = new STGInventoryTransaction();
         inventory.generateDefaultValues(agentInfo);
         inventory.setWarehouse(inventoryObject.get("Lgnum").asText());
@@ -1489,7 +1492,19 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         inventory.setBin(inventoryObject.get("Lgpla").asText());
         inventory.setTransactionQuantity(convertLongToBigDecimal(inventoryObject.get("Labst").asLong()));
         inventory.setLotExpirationDate(parseDateFromJSON(inventoryObject.get("Vfdat").asText()));
-        return inventory;
+
+        ArrayNode navInventory = (ArrayNode) inventoryObject.get("NavInventory").get("results");
+        if(navInventory.size() == 0) {
+            inventoryTransactionList.add(inventory);
+        } else {
+            for(JsonNode navInv : navInventory) {
+                STGInventoryTransaction stgInventoryTransaction = new STGInventoryTransaction();
+                BeanUtils.copyProperties(inventory, stgInventoryTransaction);
+                stgInventoryTransaction.setSerialNumber(navInv.get("Sernr").asText());
+                inventoryTransactionList.add(inventory);
+            }
+        }
+        return inventoryTransactionList;
     }
 
     private StgWoPickList populateWOPickListFromJSON(JsonNode pickListObject, AgentInfoDTO agentInfo) {
