@@ -54,7 +54,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(sapOptions.plantCodes)) {
+            if(isNullorEmpty(sapOptions.receiverAllowablePlants)) { //todo. using temporary agent option filter
                 agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Out filter 'Plant Code' is empty");
                 return false;
             }
@@ -63,7 +63,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             //todo temporary url commit
             String url = "http://sapdev.tip.tiptech.com:8080/sap/opu/odata/TIP/TIPQADATA_SRV_01/etreceivercreateSet";// getUrl();
 
-            List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo, sapOptions.plantCodes);
+            List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo, sapOptions.receiverAllowablePlants);
             ObjectMapper objectMapper = new ObjectMapper();
             for(GHostTrans gHostTrans : gHostTransList) {
 

@@ -1,4 +1,4 @@
-// LINT_TAG 28A4FA146EAACFFA89EBD3EF5954B8B4A99F81E01BA67FC5050621F2B0256335
+// LINT_TAG B83556A36277A11870043BC079BF94A6D91EA6B422E99108B4B89633F0B96656
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5627,7 +5627,7 @@ public class InterfaceToTipQaDataService {
                         gOperation.setUseAsDevhistRec("T");
                         gOperation.setPreventIfPriorIncomplete("F");
                         gOperation.setPassFail("T");
-                        gOperation.setWarnOfOpenNc("F");
+                        gOperation.setWarnOfOpenNc(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) ? "T" : "F");
                         gOperation.setAllowProWOpennc("F");
                         gOperation.setAllowModsByUsr("F");
                         gOperation.setReqToolUsage("F");
@@ -5894,7 +5894,8 @@ public class InterfaceToTipQaDataService {
                         if (response) {
                             updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
                             processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver, logs);
-                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
+                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
+                                EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                                 processSubAgentReceiverDates(businessUnit, agentInfo, logId, stgReceiver, logs);
                             }
                         }
