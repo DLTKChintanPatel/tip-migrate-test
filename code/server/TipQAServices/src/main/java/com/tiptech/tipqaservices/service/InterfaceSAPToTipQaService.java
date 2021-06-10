@@ -157,50 +157,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
 
-    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
-        String urlPrefix = "TIP/TIPQADATA_SRV_01/";
-        String agentUrl = "";
-        switch (agentName) {
-            case ITEM_MASTER:
-                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
-                break;
-            case COMMODITY:
-                agentUrl = "etcomcodeSet?%materialFilter%";
-                break;
-            case CUSTOMER:
-                agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
-                break;
-            case VENDOR:
-                agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' %purchasingOrganization% &";
-                break;
-            case PO_LINE:
-                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
-                break;
-            case PROJECT:
-                agentUrl = "etprojectorderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
-                break;
-            case ROUTING:
-                agentUrl = "etrouteheaderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
-                break;
-            case WORK_CENTER:
-                agentUrl = "etworkcenterSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
-                break;
-            case BOM:
-                agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
-                break;
-            case INVENTORY:
-                agentUrl = "etbatchinventorySet?$filter= Werks eq '1000'&";
-                break;
-            case RECEIVER:
-                agentUrl = "etreceiverheaderSet?$filter= Werks eq '%plantCode%' and Bwart eq '101' and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
-        	    break;
-            case WORK_ORDER:
-                agentUrl = "";
-	        default:
-                break;
-        }
-        return urlPrefix + agentUrl;
-    }
 
     private String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, Date lastRanDate) {
         String url = getUrlForSAPAgent(agentName);
