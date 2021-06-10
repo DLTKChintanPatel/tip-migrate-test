@@ -956,7 +956,7 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
 
-    private void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
+    public void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
         Criteria cr = session.createCriteria(AcIdsBumExt.class);
         cr.add(Restrictions.eq("loginid", login.getLoginid()));
         cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
