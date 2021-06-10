@@ -1,4 +1,4 @@
-// LINT_TAG FD1FB3A1D82AC86B8E9C56F2D2F9ACF718FA8E8AC2CC6E74DF6E4A9086668C2A
+// LINT_TAG CC07D0BC48A91C585D77F1C00595F4BE23611995FE5C65339F612B5B7F1611E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -63,35 +63,31 @@ class DefectToFactoryRelationController extends ComponentController {
     prevRecord() {
         this.domain.selectedDefectIndex--;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
-        this.getDefectData(this.domain.selectedDefect);
     }
 
     nextRecord() {
         this.domain.selectedDefectIndex++;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
-        this.getDefectData(this.domain.selectedDefect);
     }
 
     firstRecord() {
         this.domain.selectedDefectIndex = 0;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
-        this.getDefectData(this.domain.selectedDefect);
     }
 
     lastRecord() {
         this.domain.selectedDefectIndex = this.domain.mapSourceGridData.length - 1;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedDefectIndex]);
-        this.getDefectData(this.domain.selectedDefect);
     }
 
     setRecord(record) {
         this.domain.selectedDefect = record;
+        this.getDefectData(this.domain.selectedDefect);
     }
 
     allowPrev () {
         return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedDefectIndex > 0;
     }
-    // TO-Do Confirm the real behavior !
 
     allowNext () {
         return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedDefectIndex < this.domain.mapSourceGridData.length - 1;

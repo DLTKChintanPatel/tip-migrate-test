@@ -1,4 +1,4 @@
-// LINT_TAG 6C3956D9B17ABDFC8231FBF22FEA9410F0BF09A88F9F95DA58A72778EEB33F7F
+// LINT_TAG 607102460F20FBDA539B949360F7220DA1AF97C1BCD088A78D8A911238331223
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -8,7 +8,7 @@ class factoryToOperationRelationDomain {
     constructor() {
         AP.set( this, {} );
         this.factoryList = {};
-        this.originalGridData = {};
+        this.originalGridData = [];
         this.gridSettings = {};
         this.mapSourceGridData = [];
         this.selectedFactoryIndex = -1;

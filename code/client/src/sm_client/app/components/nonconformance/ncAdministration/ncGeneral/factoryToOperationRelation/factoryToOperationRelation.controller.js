@@ -1,4 +1,4 @@
-// LINT_TAG C6BC22D5B62A511ED02CD9FA503AB70BD6AD65DB25E3D931E540F18C7A4E5429
+// LINT_TAG 1779D9AEDD78BB16680FD1EF38224C2F26ADFA0B61A2CA9EB871EDF037715D81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,35 +61,31 @@ class FactoryToOperationRelationController extends ComponentController {
     prevRecord() {
         this.domain.selectedFactoryIndex--;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     nextRecord() {
         this.domain.selectedFactoryIndex++;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     firstRecord() {
         this.domain.selectedFactoryIndex = 0;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     lastRecord() {
         this.domain.selectedFactoryIndex = this.domain.mapSourceGridData.length - 1;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     setRecord(record) {
         this.domain.selectedFactory = record;
+        this.getFactoryData(this.domain.selectedFactory);
     }
 
     allowPrev () {
         return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
     }
-    // TO-Do Confirm the real behavior !
 
     allowNext () {
         return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.mapSourceGridData.length - 1;

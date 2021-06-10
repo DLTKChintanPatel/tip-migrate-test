@@ -1,4 +1,4 @@
-// LINT_TAG F61F571F5F9D0EAB7D9F4DAC636407452D5F1C3ADCD4EDC8102DA02066A04DDC
+// LINT_TAG 9358EA54906CB37AB0A75BBE580C612C76F05F3ED9C4492AE242C270B988A38
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -151,7 +151,8 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                         this.domain.mapSourceGridData.push( data.data.gCustomer );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        let index = this.domain.originalGridData.findIndex(customer => customer.customerNumber == this.domain.currentSelectedRecord.customerNumber
+                                            && customer.businessUnit == this.domain.currentSelectedRecord.businessUnit);
                         if (index != -1) {
                             this.domain.originalGridData.splice(index, 1, this.domain.currentSelectedRecord);
                         }

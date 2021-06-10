@@ -1,4 +1,4 @@
-// LINT_TAG 22DD63A4165C75AC8FBD277CC73C32B03A09D4E035A0C428238F217B95619393
+// LINT_TAG 60E0A67D6DDC4AD5CBEC0418F3DEC37940AF28509139BF3417C7DCEC98FDB6B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -202,29 +202,26 @@ class CustomerMasterController extends ComponentController {
     prevRecord() {
         this.domain.currentRecordIndex--;
         this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
-        this.loadCustomerSiteData(false);
     }
 
     nextRecord() {
         this.domain.currentRecordIndex++;
         this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
-        this.loadCustomerSiteData(false);
     }
 
     firstRecord() {
         this.domain.currentRecordIndex = 0;
         this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
-        this.loadCustomerSiteData(false);
     }
 
     lastRecord() {
         this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
         this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
-        this.loadCustomerSiteData(false);
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.loadCustomerSiteData(false);
     }
 
     allowPrev () {

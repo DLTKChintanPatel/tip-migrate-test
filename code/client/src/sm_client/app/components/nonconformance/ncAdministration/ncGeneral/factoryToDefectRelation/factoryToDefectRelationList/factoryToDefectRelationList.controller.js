@@ -1,4 +1,4 @@
-// LINT_TAG 82B380DA58CD69FB9C2B67CA131A06DF7A2769217AF5E0788D7EF4FD76517766
+// LINT_TAG E36D07AC4B8EFB0AB2F9C6361A81FBD8353D98F2F148067FA6A88896C8D17FA
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -52,8 +52,6 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
     }
 
     updateGridRow() {

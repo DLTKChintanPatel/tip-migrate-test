@@ -1,4 +1,4 @@
-// LINT_TAG EAD245FAF2BBE99BBB3A4726B0BFA8BD6DE3CBBCD4A362FC9A9CE8472014A37A
+// LINT_TAG 612E3FFF2B889EF8D68F67190CFB88191673DDF89849B20CE0C3F3CA86008D6C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,35 +61,31 @@ class FactoryToDefectRelationController extends ComponentController {
     prevRecord() {
         this.domain.selectedFactoryIndex--;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     nextRecord() {
         this.domain.selectedFactoryIndex++;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     firstRecord() {
         this.domain.selectedFactoryIndex = 0;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     lastRecord() {
         this.domain.selectedFactoryIndex = this.domain.mapSourceGridData.length - 1;
         this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
-        this.getFactoryData(this.domain.selectedFactory);
     }
 
     setRecord(record) {
         this.domain.selectedFactory = record;
+        this.getFactoryData(this.domain.selectedFactory);
     }
 
     allowPrev () {
         return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
     }
-    // TO-Do Confirm the real behavior !
 
     allowNext () {
         return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.mapSourceGridData.length - 1;

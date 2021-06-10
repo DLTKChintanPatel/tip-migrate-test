@@ -1,4 +1,4 @@
-// LINT_TAG E5D1621E1F14B8F426504B094018A0D72983D4793E798F2F35E1F52AE90C8390
+// LINT_TAG C9577E6038EE20FAB187635765F8AAADD50208F397DB7ACB0EE792FFC1049367
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -53,8 +53,6 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
     }
 
     updateGridRow() {
@@ -168,6 +166,7 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
         }
         this.updateGridRow();
     }
+
     getListGridColumns(lang) {
         let columns = [
             {

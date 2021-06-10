@@ -1,4 +1,4 @@
-// LINT_TAG CD93E6FD41B19235211DFD05E6DD1F4283D2B8F46D69D2AD0C6E79AA986B5884
+// LINT_TAG 4A5AF192DAD31F69FB08E5DBE75BE46F2CDAF00D604E031983ADB887FF324AAD
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -52,8 +52,6 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
     }
 
     updateGridRow() {
