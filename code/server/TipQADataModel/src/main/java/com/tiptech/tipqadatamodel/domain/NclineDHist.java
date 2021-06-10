@@ -1,4 +1,4 @@
-// LINT_TAG 498AD63A7319AE4C922BFC6A93CEEEB7CAFF1450000F236880CB1712E1CC9E0D
+// LINT_TAG 69B1E5C56719FDD5C08E074F5EA05FD7D94009F5FA5C5107CA1FE6B988F07FBB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -53,6 +53,7 @@ public class NclineDHist  extends DomainBase {
      private Long nclineDPk;
      private String subtierSupplier;
      private String customerReportable;
+     private String splitFromNcnumber;
 
     public NclineDHist() {
     }
@@ -358,6 +359,14 @@ public class NclineDHist  extends DomainBase {
 
     public void setCustomerReportable(String customerReportable) {
         this.customerReportable = customerReportable;
+    }
+
+    public String getSplitFromNcnumber() {
+        return splitFromNcnumber;
+    }
+
+    public void setSplitFromNcnumber(String splitFromNcnumber) {
+        this.splitFromNcnumber = splitFromNcnumber;
     }
 }
 

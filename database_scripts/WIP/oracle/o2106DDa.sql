@@ -44,6 +44,19 @@ BEGIN
             NULL;
         END;
 
+        BEGIN
+            Execute Immediate 'ALTER TABLE NCLINE_D ADD SPLIT_FROM_NCNUMBER VARCHAR2(10 CHAR)';
+        EXCEPTION
+        WHEN column_exists THEN
+            NULL;
+        END;
+
+        BEGIN
+            Execute Immediate 'ALTER TABLE NCLINE_D_HIST ADD SPLIT_FROM_NCNUMBER VARCHAR2(10 CHAR)';
+        EXCEPTION
+        WHEN column_exists THEN
+            NULL;
+        END;
       -- ----------------------------------------------------------------------
       -- This EXECUTE MUST be here to prevent this batch from running again
       -- ----------------------------------------------------------------------

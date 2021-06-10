@@ -37,6 +37,18 @@ Begin
 	begin
 		ALTER TABLE NCLINE_HIST ADD SPLIT_FROM_NCNUMBER NVARCHAR(10);
 	end;
+	
+	set @ex = dbo.columnExists('NCLINE_D', 'SPLIT_FROM_NCNUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE NCLINE_D ADD SPLIT_FROM_NCNUMBER NVARCHAR(10);
+	end;
+
+    set @ex = dbo.columnExists('NCLINE_D_HIST', 'SPLIT_FROM_NCNUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE NCLINE_D_HIST ADD SPLIT_FROM_NCNUMBER NVARCHAR(10);
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

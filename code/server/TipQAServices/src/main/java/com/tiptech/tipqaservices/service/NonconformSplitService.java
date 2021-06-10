@@ -1,4 +1,4 @@
-// LINT_TAG 134ABE7C5F5F61B26BE8AD7BCB4FBE912C834EB27DB0ECCE83EBED77D15C513F
+// LINT_TAG FD110E56CC108E70125E4CC07BC6EC0A8ED1C5F95ED484D5A4EE772531E3575
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -847,10 +847,10 @@ public class NonconformSplitService {
         return response;
     }
     
-    private List<NclineD> getNclineDsForLetter(List<NclineD> dlist, String letter) {
+    private List<NclineD> getNclineDsForLetter(List<NclineD> dlist, String letter, List<String> moveLines) {
         List<NclineD> resList = new ArrayList<>();
         for(NclineD d : dlist) {
-            if(letter.equals(d.getNcLetter())) {
+            if(letter.equals(d.getNcLetter()) && moveLines.contains(d.getLetterAndLine())) {
                 resList.add(d);
             }
         }
@@ -950,35 +950,47 @@ public class NonconformSplitService {
         String[] ldexclude = {"ncLetter", "nclineDPk", "ncsn", "revision"};
         String[] mexclude = {"ncLetter", "ncDispManagerPk", "ncsn"}; 
         
-        List<String> curLetters = curLines.stream().map(c -> c.getNcLetter()).collect(Collectors.toList());
-        Collections.sort(curLetters);
+//        List<String> curLetters = curLines.stream().map(c -> c.getNcLetter()).collect(Collectors.toList());
+//        Collections.sort(curLetters);
         
-        List<String> moveLetters = splitList.stream().map(c -> c.getNcLetter()).collect(Collectors.toList());
-        Collections.sort(moveLetters);
-        
-        BigDecimal newOldQty = BigDecimal.ZERO;
-        for(String let : curLetters) {
-            if (moveLetters.contains(let)) {
-                break;
-            }
-            Ncline curLine = getLetterLine(curLines, let);
-            if(curLine.getLineQty() != null && newOldQty.compareTo(curLine.getLineQty()) < 0) {
-                newOldQty = curLine.getLineQty();
+//        List<String> moveLetters = splitList.stream().map(c -> c.getNcLetter().substring(0, c.getNcLetter().length() - 1)).sorted().collect(Collectors.toList());
+
+        Map<String, BigDecimal> moveLetters = new HashMap<>();
+
+        for (Ncline splitLetter : splitList) {
+            String letter = splitLetter.getNcLetter().substring(0, splitLetter.getNcLetter().length() - 1);
+            if (moveLetters.containsKey(letter)) {
+                moveLetters.put(letter, moveLetters.get(letter).add(splitLetter.getLineQty()));
+            } else {
+                moveLetters.put(letter,splitLetter.getLineQty());
             }
         }
+
+        List<String> moveLines = splitList.stream().map(Ncline::getNcLetter).sorted().collect(Collectors.toList());
+
+//        BigDecimal newOldQty = BigDecimal.ZERO;
+//        for(String let : curLetters) {
+//            if (moveLetters.contains(let)) {
+//                break;
+//            }
+//            Ncline curLine = getLetterLine(curLines, let);
+//            if(curLine.getLineQty() != null && newOldQty.compareTo(curLine.getLineQty()) < 0) {
+//                newOldQty = curLine.getLineQty();
+//            }
+//        }
         
-        ncOrig.setNcQtyNc(newOldQty);
+        ncOrig.setNcQtyNc(new BigDecimal(req.getNewNcQuantity()));
         
         //move lines
         int idx = -1;
         BigDecimal newQty = BigDecimal.ZERO;
-        for(String let : moveLetters) {
+        for(String let : moveLetters.keySet()) {
             idx++;
             String newLetter = getLetterFromIndex(idx);
             
             Ncline curLine = getLetterLine(curLines, let);
-            if(curLine.getLineQty() != null && newQty.compareTo(curLine.getLineQty()) < 0) {
-                newQty = curLine.getLineQty();
+            if(moveLetters.get(let) != null && newQty.compareTo(moveLetters.get(let)) < 0) {
+                newQty = moveLetters.get(let);
             }
             
             List<NcCustomData> lineCdList = nonconformanceDAO.getNcCustomData(session, ncOrig.getNcsn(), busUnit, "ncDiscrepancy", let, 0);
@@ -999,8 +1011,10 @@ public class NonconformSplitService {
                 newCd.setNcLetter(newLetter);
                 nonconformanceDAO.saveNcCustomData(session, newCd);
             }
-            
-            nonconformanceDAO.deleteNcline(session, curLine);
+
+            if (moveLetters.get(let).equals(curLine.getLineQty())) {
+                nonconformanceDAO.deleteNcline(session, curLine);
+            }
             
             NclineC curLineC = getLetterLineC(curCLines, let);
             
@@ -1022,11 +1036,13 @@ public class NonconformSplitService {
                     newCd.setNcLetter(newLetter);
                     nonconformanceDAO.saveNcCustomData(session, newCd);
                 }
-                
-                nonconformanceDAO.deleteNclineC(session, curLineC);
+
+                if (moveLetters.get(let).equals(curLine.getLineQty())) {
+                    nonconformanceDAO.deleteNclineC(session, curLineC);
+                }
             }
 
-            List<NclineD> dlineList = getNclineDsForLetter(curDLines, let);
+            List<NclineD> dlineList = getNclineDsForLetter(curDLines, let, moveLines);
             for(NclineD d : dlineList) {
                 NclineD newLineD = new NclineD();
                 copyProperties(d, newLineD, ldexclude);
