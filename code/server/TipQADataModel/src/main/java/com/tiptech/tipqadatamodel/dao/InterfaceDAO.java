@@ -1,4 +1,4 @@
-// LINT_TAG C9CBCDE0D0225733FE090D4EAEC0A9DDE0AD1FA2FDA96BD4FE582242268AF004
+// LINT_TAG 30435ED98554B4A7B87C53511C7104058218C11B37F05FAFF3D5FCF7F5B7C76D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,7 +53,6 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -368,6 +367,7 @@ public class InterfaceDAO {
             tx.setTimeout(1000);
             if ((request.getDeleteProfile() != null) && request.getDeleteProfile()) {
                 session.delete(interfaceProfileBu);
+                session.delete(interfaceProfile);
             }
             else {
                 session.saveOrUpdate(interfaceProfile);

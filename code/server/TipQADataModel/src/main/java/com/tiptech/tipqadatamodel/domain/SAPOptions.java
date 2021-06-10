@@ -17,11 +17,17 @@ public class SAPOptions {
     
     //Public properties only; don't generate getter/setters
 
-    @JsonProperty("SAPSystems")
-    public List<SAPSystems> sapSystems;
+    //Following fields came from legacy and web does not need it
 
     @JsonProperty("CurrentSystemId")
     public int currentSystemId;
+
+    //Above field came from legacy and web does not need it
+
+    @JsonProperty("SAPSystems")
+    public List<SAPSystems> sapSystems;
+
+
 
     @JsonProperty("OverwriteSettings")
     public List<OverwriteSettings> overwriteSettings;
@@ -94,4 +100,7 @@ public class SAPOptions {
 
     @JsonProperty("routingAllowablePlants")
     public String routingAllowablePlants;
+
+    @JsonProperty("commodityAllowableMaterials")
+    public String commodityAllowableMaterials;
 }
