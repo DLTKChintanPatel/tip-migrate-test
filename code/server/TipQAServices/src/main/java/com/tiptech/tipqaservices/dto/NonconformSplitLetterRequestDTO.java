@@ -1,4 +1,4 @@
-// LINT_TAG FC40A86E7AAE11905086DDA906661ECC566BE89C6DC0E6002B2CE2B7B09E63BC
+// LINT_TAG B349576D72A02D16721231B387879336E565122205622C747CCBEC2C8320D427
 /*
  */
 package com.tiptech.tipqaservices.dto;
@@ -17,6 +17,7 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
     private String businessUnit;
     private List<Ncline> splitList;
     private boolean splitFromDisposition;
+    private long newNcQuantity;
     
     public NonconformSplitLetterRequestDTO() {}
 
@@ -50,6 +51,14 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
 
     public void setSplitFromDisposition(boolean splitFromDisposition) {
         this.splitFromDisposition = splitFromDisposition;
+    }
+
+    public long getNewNcQuantity() {
+        return newNcQuantity;
+    }
+
+    public void setNewNcQuantity(long newNcQuantity) {
+        this.newNcQuantity = newNcQuantity;
     }
 
     @Override
