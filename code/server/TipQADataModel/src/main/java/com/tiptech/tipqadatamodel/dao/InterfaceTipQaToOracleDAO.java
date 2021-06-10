@@ -1343,7 +1343,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             nextSequence = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
         } catch (Exception e) {
-            logger.error("InterfaceTipQaToOracleDAO.getNextSequenceFromPoRcvInterface Exception[1137] ", e);
+            logger.error("InterfaceTipQaToOracleDAO.getNextSequenceFromMTLMaterialTransaction Exception[1346] ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
