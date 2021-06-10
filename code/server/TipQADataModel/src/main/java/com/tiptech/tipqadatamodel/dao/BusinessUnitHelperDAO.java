@@ -2089,11 +2089,8 @@ public class BusinessUnitHelperDAO {
 
     public void insertDefaultSapInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate ) throws SQLException {
         StringBuilder sb = new StringBuilder(2000);
-        long interfaceOptionsPk = 0L;
-        GAgentOptions sapOptions = this.getSapOptions(session);
-        if(!isNull(sapOptions)){
-            interfaceOptionsPk = sapOptions.getAgentOptionsPk();
-        }
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue(), conn, creationDate);
+
         String[] agentType= {"Commodity", "ItemMaster", "Customer", "Vendor", "WorkOrder", "POLine",
                 "Receiver", "BOM", "Routing", "RepairOrder", "Inventory", "Contract", "WorkCenter", "Personnel" };
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
@@ -2129,14 +2126,9 @@ public class BusinessUnitHelperDAO {
     
     public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
-        
-        long interfaceOptionsPk = 0L;
-        
-        GAgentOptions sapOptions = this.getSapOptions(session);
-        if(!isNull(sapOptions)){
-            interfaceOptionsPk = sapOptions.getAgentOptionsPk();
-        }
-        
+
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOSAP.getValue(), conn, creationDate);
+
         String[] agentType= 
         {"ReceiverOut" , "MaterialTransactions", "Operation"};
         
@@ -2383,7 +2375,7 @@ public class BusinessUnitHelperDAO {
                 break;
             case "saptoqa":
             case "qatosap":
-                agentOptions = "{\"TSAPOptions.Data\": \"\"}"; 
+                agentOptions = "{\"TSAPOptions.Data\": {}}";
                 break;
             case "skiplot":
                 agentOptions = "{\"TSkipLotOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

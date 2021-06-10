@@ -103,4 +103,8 @@ public class SAPOptions {
 
     @JsonProperty("commodityAllowableMaterials")
     public String commodityAllowableMaterials;
+
+    @JsonProperty("receiverAllowableMovementTypes")
+    public String receiverAllowableMovementTypes;
+
 }
