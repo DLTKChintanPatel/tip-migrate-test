@@ -390,15 +390,12 @@ class SpecificInstructionListController extends SpecificInstructionController {
     }
 
     processToDeleteSpcificIns() {
-        let params = {};
-        params =  {
-            "isSpecificInstructionDetailUpdated":  true,
-            "isSpecificInstructionCommentUpdated": false,
-            "snSpecificInstruction":               this.specificInstructionRecord
+        let params = {
+            "specInstructions": this.specificInstructionRecord,
         };
-        this.specificInstructionListService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+        this.dataService.deletespecificinstructiondata(params).then( data =>{
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element( "#specificInstructionWarningModal" ).modal( "show" );
             } else {
                 let rowIndex = this.specificInstructionGridData.findIndex(rec => {
