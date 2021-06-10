@@ -22,6 +22,12 @@
                         </div>
                         <div class="row">
                             <label>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowUserToEditSrcInsp"></div>
+                                {{vm.vari[0].ALLOW_USER_TO_EDIT_SOURCE_INSPECTION}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
                                 <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowRiCriteriaImport"></div>
                                 {{vm.vari[0].ALLOW_USERS_TO_IMPORT_SPECIFIC_CRITERIA}}
                             </label>

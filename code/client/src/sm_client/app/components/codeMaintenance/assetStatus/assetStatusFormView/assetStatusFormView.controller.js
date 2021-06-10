@@ -1,9 +1,9 @@
-// LINT_TAG DDDC998B51DE9CF007D267D83ED77A22721E6A737FDE0178C0C0DF8139D0C59E
+// LINT_TAG AAC85B00EA3C07DAE48E52AE4F98410267C1ADBCBEBAE75EF8179D2A5E911EB6
 'use strict';
 import AssetStatusController from '../assetStatus.controller';
 
 class AssetStatusFormViewController extends AssetStatusController {
-    constructor(assetStatusFormViewService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice, messageDialogBoxService) {
+    constructor(assetStatusFormViewService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetstatusservice) {
         super(assetStatusFormViewService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;

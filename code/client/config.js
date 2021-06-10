@@ -56,6 +56,7 @@ System.config({
     "moment": "npm:moment@2.10.6",
     "normalize.css": "github:necolas/normalize.css@3.0.3",
     "orgchart": "npm:orgchart@2.1.1",
+    "panzoom": "npm:panzoom@9.4.2",
     "qrcode": "npm:qrcode@1.3.3",
     "stompjs": "npm:stompjs@2.3.3",
     "summernote": "github:summernote/summernote@0.8.12",
@@ -178,6 +179,9 @@ System.config({
       "process": "github:jspm/nodelibs-process@0.1.2",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2",
       "uri-js": "npm:uri-js@4.2.2"
+    },
+    "npm:amator@1.1.0": {
+      "bezier-easing": "npm:bezier-easing@2.1.0"
     },
     "npm:amdefine@1.0.0": {
       "fs": "github:jspm/nodelibs-fs@0.1.2",
@@ -919,6 +923,11 @@ System.config({
     "npm:pako@1.0.11": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:panzoom@9.4.2": {
+      "amator": "npm:amator@1.1.0",
+      "ngraph.events": "npm:ngraph.events@1.2.1",
+      "wheel": "npm:wheel@1.0.0"
     },
     "npm:parse-asn1@5.1.4": {
       "asn1.js": "npm:asn1.js@4.10.1",

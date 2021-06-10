@@ -1,4 +1,4 @@
-// LINT_TAG DB5B78C58A8854BB162246C1D8401FCF93CD69971EB44555148A169B654A86BD
+// LINT_TAG 9220ECFC6A053A07691D2727EE300E132536D8E3CBC4289CE3B2E8AE59D03F67
 /**
  * Base controller class
  */
@@ -1548,6 +1548,24 @@ class ComponentController {
             }
             angular.element('#auditTrailGrid').modal('show');
             this.allAuditTrails = response.auditTrailRecords;
+
+            if (this.allAuditTrails && moduleName === 'CA') {
+                for (let tableIndex = 0; tableIndex < this.allAuditTrails.length; ++tableIndex) {
+                    if (this.allAuditTrails[tableIndex].tableName === 'CorrectHist') {
+                        for (let columnIndex = 0; columnIndex < this.allAuditTrails[tableIndex].columnNames.length; ++columnIndex) {
+                            if (this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField === 'canumber') {
+                                this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField = 'caNumber';
+                                break;
+                            }
+                        }
+                        this.allAuditTrails[tableIndex].rowData.forEach((row, rowIndex) => {
+                            this.allAuditTrails[tableIndex].rowData[rowIndex].caNumber = row.canumber;
+                        });
+                        break;
+                    }
+                }
+            }
+
             //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
             $('#auditTrailGrid').on('shown.bs.collapse', '.panel', (e) => {
                 this.refreshGrids();
@@ -2354,7 +2372,7 @@ class ComponentController {
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
-	getMenuAccess (match) {
+    getMenuAccess (match) {
         if (this.userData && this.userData.menuAccessMap) {
             let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
             if (key) {
@@ -2573,6 +2591,12 @@ class ComponentController {
         let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
         let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
         return isFilterChanged || isSortChanged;
+    }
+
+    doFocus(focusId) {
+        if (focusId) {
+            $('#' + focusId).focus();
+        }
     }
 }
 

@@ -27,8 +27,8 @@ class SfeDashboardService  {
         return this.dataService.getOperatorSkills(params).then(result => result.data);
     }
 
-    getUnassignedOperations(params) {
-        return this.dataService.getUnassignedOperations(params).then(result => result.data);
+    getWorkAssignments(params) {
+        return this.dataService.getWorkAssignments(params).then(result => result.data);
     }
 
     saveSfeOperator(request) {
@@ -98,6 +98,11 @@ class SfeDashboardService  {
             },
             {
                 "alignment": 'center',
+                "dataField": 'duration',
+                "caption":   lang.DURATION
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'standard',
                 "caption":   lang.STANDARD
             },
@@ -156,7 +161,35 @@ class SfeDashboardService  {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'duration',
+                "caption":   lang.DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'standard',
+                "caption":   lang.STANDARD
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'timeSpentPercentage',
+                "caption":   lang.PERCENTAGE_CONSUMED,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.timeSpentPercentage;
+                    if (options.data.timeSpentPercentage > '100') {
+                        container.addClass('tip-red-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage > '90') {
+                        container.addClass('tip-yellow-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    } else if (options.data.timeSpentPercentage <= 80 ) {
+                        container.addClass('tip-green-background');
+                        container[0].innerText = options.data.timeSpentPercentage + "%";
+                    }
             }
+         }
 
         ];
         return columns;
@@ -240,7 +273,7 @@ class SfeDashboardService  {
         return columns;
     }
 
-    getUnassignedOperationsGridColumns(lang, self, $scope, $compile) {
+    getWorkAssignmentsGridColumns(lang, self, $scope, $compile) {
         var lang = self.vari[0];
         let thisSvc = this;
         let Operator;
@@ -257,13 +290,13 @@ class SfeDashboardService  {
                     }
                     // if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
                     if (options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindFormModal(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillPersonnelFindFormModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },
             },
             {
                 "alignment": 'center',
-                "dataField": 'operatorCode',
+                "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
             },
             {
@@ -304,9 +337,25 @@ class SfeDashboardService  {
             },
             {
                 "alignment":    'center',
-                "dataField":    'standardHours',
-                "caption":      lang.STANDARD_HOURS
+                "dataField":    'stepOrderDesc',
+                "caption":      lang.STEP_ORDER_DESC
             },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "caption":      lang.STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "caption":      lang.STEP_ORDER_SUB
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'prioritySequence',
+                "caption":      lang.PRIORITY_SEQUENCE
+            }
+
         ];
         return columns;
     }

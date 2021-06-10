@@ -1,4 +1,4 @@
-// LINT_TAG C05AA8001DABB0A1256451B9B7B903773D8AAE16F0C3271A9B775605B162C436
+// LINT_TAG 37AFED27CC3844090892387CB0CFEEFB2168047D827B162B053DC96075C41E73
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -411,7 +411,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                 params.factoryCode = this.domain.selectedFactory.factoryCode;
             } else {
                 exists = true;
-                this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST;
+                this.warningMessage = this.vari[0].ENTER_VALID_OPERATION_CODE;
                 angular.element('#factoryToOperationRelWarningModal').modal('show');
                 this.setParamOnError();
             }

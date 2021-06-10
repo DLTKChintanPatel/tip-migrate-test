@@ -1,4 +1,4 @@
-// LINT_TAG 251D472E20FF53B3CB1F95070D78EAF9C69F95C265969A7A20A3E0DCA4DACE11
+// LINT_TAG 86926A3DD975439720D257D750B61195CEA529BBD8B0455C9691B89DADB35707
 'use strict';
 import $log from 'hlog';
 import StockRoomLocationController from '../stockRoomLocation.controller';
@@ -50,8 +50,9 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
                     angular.element('#warningMesslistStockRoomLocationQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtLocationList || [];
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             });
