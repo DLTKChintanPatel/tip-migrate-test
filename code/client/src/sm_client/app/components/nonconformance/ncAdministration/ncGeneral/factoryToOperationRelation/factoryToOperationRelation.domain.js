@@ -1,4 +1,4 @@
-// LINT_TAG 607102460F20FBDA539B949360F7220DA1AF97C1BCD088A78D8A911238331223
+// LINT_TAG 93A256A756126E02EECB9DADB6D926A6252548AE9079886274A81CE0D7C51BFB
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -13,6 +13,7 @@ class factoryToOperationRelationDomain {
         this.mapSourceGridData = [];
         this.selectedFactoryIndex = -1;
         this.selectedFactory = null;
+        this.recordEdited = false;
     }
 
     clear () {

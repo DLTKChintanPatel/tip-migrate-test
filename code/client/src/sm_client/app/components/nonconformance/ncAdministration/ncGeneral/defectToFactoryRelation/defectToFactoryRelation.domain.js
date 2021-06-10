@@ -1,4 +1,4 @@
-// LINT_TAG F37A880D019C4BB66F38056F6B818048979D9B636F8847C3EDF106E3C922D3AF
+// LINT_TAG 86BDE92543441763B7C46FB71C82B9069F0A4E9A2B1B1553C889FF76C45632F4
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -13,6 +13,7 @@ class defectToFactoryRelationDomain {
         this.originalGridData = [];
         this.gridSettings = {};
         this.mapSourceGridData = [];
+        this.recordEdited = false;
     }
 
     clear () {
