@@ -1,4 +1,4 @@
-// LINT_TAG 6E3172633CB90BBF59AC8445555ADAC29E3D0C0510D703BBCA2B7993EEC053A6
+// LINT_TAG 56930BA3BBC1F37A0FFFBBFD3D849A8623A99090E84E60C251D5106EC4790580
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller';
@@ -117,7 +117,7 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
-                    self.domainP.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
                     self.domain.mapSourceGridData = self.domain.mapSource.store()._array.slice();
                     if (self.filter || self.sortOptions) {
                         self.domain.mapSource.load().done((items) => {
