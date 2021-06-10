@@ -1,4 +1,4 @@
-// LINT_TAG 4125ADE578DE6C3DCC08B180459D3AF9969C4C14F2B34E6741533CD1248CDB8F
+// LINT_TAG C89F760F1314C6603D76914E291A21F42556799718A77249FDABEF5C4A0E6DDD
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
@@ -44,8 +44,9 @@ class SupplierTypeQueryController extends SupplierTypeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.srVendorTypeList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.gridSettings = {};
                     this.navToListTab();
                 }
             } );
