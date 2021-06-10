@@ -1,4 +1,4 @@
-// LINT_TAG 294DC60307B4655A3A569E7A2F6B3AC3D4F1AD0AB5E1ABBA4E941FE02F7EA9C0
+// LINT_TAG 77C2AA8F7F7A2F58306D9F6F9A1235E80D7570EF9C2462F72091464AB48921A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,5 +148,9 @@ public final class TipUtils {
             maxValue = n2;
         }
         return maxValue;
+    }
+
+    public static long denull(Long obj) {
+        return obj == null ? 0 : obj;
     }
 }
