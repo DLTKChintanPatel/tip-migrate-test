@@ -36,9 +36,6 @@ BEGIN
         NULL;
       END;
 	  
-	  EXECUTE IMMEDIATE
-		'UPDATE RI_PWADMIN set ALLOW_USER_TO_EDIT_SRC_INSP = ''T'' where ALLOW_USER_TO_EDIT_SRC_INSP is null';
-	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

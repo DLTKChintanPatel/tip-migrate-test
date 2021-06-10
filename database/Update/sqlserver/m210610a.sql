@@ -32,8 +32,7 @@ Begin
     begin
         ALTER table RI_PWADMIN add ALLOW_USER_TO_EDIT_SRC_INSP NVARCHAR(1) DEFAULT 'T';
     end;
-	
-	UPDATE RI_PWADMIN set ALLOW_USER_TO_EDIT_SRC_INSP = 'T' where ALLOW_USER_TO_EDIT_SRC_INSP is null;
+
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
