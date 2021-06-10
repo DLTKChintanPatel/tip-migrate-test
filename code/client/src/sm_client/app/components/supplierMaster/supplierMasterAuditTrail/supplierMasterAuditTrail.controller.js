@@ -309,6 +309,9 @@ class SupplierMasterAuditTrailController {
             case TAB_NAME.SURVEY_RESULTS:
                 dataPromise = this.dataService.getSupplierSurveyResultsBySupplierRevision(basicParams).then(result => result.data);
                 break;
+            case TAB_NAME.ASSOCIATED_SUBTIERS:
+                dataPromise = this.dataService.getSubtiersForSupplierRevision(basicParams).then(result => result.data);
+                break;
             default:
                 break;
         }
@@ -1196,11 +1199,15 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'dateModified',
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.DATE_REVISED
         },
         {
             "alignment": 'center',
             "dataField": 'docReviewDate',
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.DATE_PERIODIC_REVIEW_DUE
         },
         ];
@@ -1333,6 +1340,8 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'dateModified',
+            "dataType":  'datetime',
+            "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang.DATE_REVISED
         },
         {
