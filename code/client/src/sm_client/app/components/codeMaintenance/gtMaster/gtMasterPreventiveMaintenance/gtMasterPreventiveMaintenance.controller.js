@@ -1,4 +1,4 @@
-// LINT_TAG 15A354468C731A572689194E843373BD95DACF87B2AA674DBBFE0A1FB016628A
+// LINT_TAG 5F8F62D1B30110371B71BFC9A9DD4DBCA7B3932D7F822935A286AA08A0B590C2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -312,7 +312,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : null);
                                     self.dataModified();
                                 }
                             });
@@ -351,7 +351,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : null);
                                     self.dataModified();
                                 }
                             });
