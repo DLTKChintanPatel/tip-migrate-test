@@ -1,4 +1,4 @@
-// LINT_TAG 87216F6A409B6DE15F38F0C6A3D769B9779A6D54EA45DF6D5EB7A5D496CEECDE
+// LINT_TAG F7DAC320B61C13B0D61F008DEBD924E90624933053F2AC78893EFD366404AFD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2383,7 +2383,7 @@ public class BusinessUnitHelperDAO {
                 break;
             case "saptoqa":
             case "qatosap":
-                agentOptions = "{\"TSAPOptions.Data\": \"\"";
+                agentOptions = "{\"TSAPOptions.Data\": \"\"}"; 
                 break;
             case "skiplot":
                 agentOptions = "{\"TSkipLotOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
