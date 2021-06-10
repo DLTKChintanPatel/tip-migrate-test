@@ -1,4 +1,4 @@
-// LINT_TAG 63A6CDD57953BF6F808A0B422FBCF7B62CCECD8639F239A20B2035F8BCA8C024
+// LINT_TAG F26E860D3C210DD2BEF7E04A0F1CC64ABA573EC28D1B68B4774102A21A0EABC1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -66,16 +66,19 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     if ( this.domain.newRecord == true ) {
                         //this.domain.originalGridData.push(data.assetRecord);
                         this.domain.originalGridData.push(data);
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.originalGridDataResults.push(data);
+                        this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClass   = data.industrialSecClass;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClassDesc   = data.industrialSecClassDesc;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
+                        let index = this.domain.originalGridData.findIndex(row => row.industrialSecClass == this.domain.currentSelectedRecord.industrialSecClass && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                        if (index != -1) {
+                            this.domain.originalGridData[index] = data;
+                        }
+                        this.domain.originalGridDataResults[this.domain.currentRecordIndex] = data;
                     }
-                    this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                    this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
+                    this.domain.createMapSource();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
@@ -123,21 +126,7 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
     }
@@ -157,50 +146,60 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIndustrialSecurityClassification').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
     }
 
+    removeRecordFromGridList() {
+        let index = this.domain.originalGridData.findIndex(row => row.industrialSecClass == this.domain.currentSelectedRecord.industrialSecClass && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.originalGridDataResults.length > 0) {
+            this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex == 0) {
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            } else {
+                this.domain.currentRecordIndex--;
+                this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+            }
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.domain.deleteOrReactivateDataFinished = true;
+            this.navToQueryTab();
+        }
+    }
+
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -210,11 +209,11 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridDataResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

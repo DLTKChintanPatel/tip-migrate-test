@@ -1,4 +1,4 @@
-// LINT_TAG E66F1262810A64C1B7957D637F559168FBC4FCA47DFC2FD1263A89D678941C13
+// LINT_TAG E05495F86112608D2ECD62E50DB1DFA6BFFF5E4E9227FE92D578E5163434C067
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -36,7 +36,7 @@ class caVoidListController extends caVoidController {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": false
+            "enabled": true
         };
         gridConfig.paging = {
             "enabled":  false,

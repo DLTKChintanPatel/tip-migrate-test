@@ -1,19 +1,19 @@
-// LINT_TAG A431454E9668319D79BB4AA97373F8012198CF10BE5BA356FD2EADE7C389A19D
+// LINT_TAG 42EAC7F6CA8952C6558DABFEC74736C1AE50A0E29A2D1E2A3C107E3E11AFFAE5
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class programToNotificationRelationDomain{
-    constructor(){
+class programToNotificationRelationDomain {
+    constructor() {
         AP.set( this, {} );
-        this.programCodeList = {};
+        this.gridSettings = {};
+        this.programCodeList = [];
+        this.programCodeListGridData = [];
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

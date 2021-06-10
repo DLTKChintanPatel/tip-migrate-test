@@ -1,4 +1,4 @@
-// LINT_TAG A940B7C01B480026410C5034683C12172428141B343A6ED41CBE9234FB337A0D
+// LINT_TAG 21C688BF946B176E1748BCA31E07400184C0AE99E2F7EC77B562AB3CBAF4EED2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,27 +11,29 @@ import repairList from './repairList/repairList';
 import repairFormView from './repairFormView/repairFormView';
 import repairDomain from './repair.domain';
 import 'angular-ui-sortable';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let repair = angular.module('repair', [
     'ui.router',
     'ui.bootstrap',
     repairQuery.name,
     repairList.name,
-    repairFormView.name
+    repairFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.codemaintenance.repair', {
-                abstract: false,
-                url: '/repair',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/repair',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<repair></repair>'
+                "template": '<repair></repair>'
             });
     })
-.directive('repair', repairComponent)
-.factory('repairdomain', repairDomain.factory)
-.factory('repairservice', repairService.factory);
+    .directive('repair', repairComponent)
+    .factory('repairdomain', repairDomain.factory)
+    .factory('repairservice', repairService.factory);
 export default repair;

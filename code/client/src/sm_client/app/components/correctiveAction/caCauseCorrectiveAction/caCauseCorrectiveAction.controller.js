@@ -1,4 +1,4 @@
-// LINT_TAG DAD19886A89289601C04BB86E643FF231A4D1B49FEFE551031073266106A64B2
+// LINT_TAG AB59CC210FCB52EBEB8FC9889B3E5BBF3CCF5D36930ED2D4013590AFF02D13D5
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1774,12 +1774,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+            let caTypeBusinessUnit = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     caType,
                 "typeRev":      caTypeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -1954,7 +1955,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     this.caType.type,
             "typeRev":      this.caType.typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);

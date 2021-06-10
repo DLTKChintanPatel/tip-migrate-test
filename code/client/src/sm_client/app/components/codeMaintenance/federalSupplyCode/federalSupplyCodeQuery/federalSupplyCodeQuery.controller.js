@@ -1,13 +1,14 @@
-// LINT_TAG E05F99E1EDF43126EF75D5090D04F752789EE981E5930A0B1960D9E2DDBF93D5
+// LINT_TAG 99BA1D0E47CFED066A6E87AE3A94DCB6A713A94EF216A88E9AF2B677ED2BDCA2
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
 
 class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
-    constructor(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, $location, $timeout, federalsupplycodeservice) {
-        super(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope);
+    constructor(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, federalsupplycodeservice) {
+        super(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.federalSupplyCodeQueryService = federalSupplyCodeQueryService;
@@ -17,10 +18,21 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        if (this.domain.deleteOrReactivateDataFinished == true) {
+            this.showRecordsNotFoundWarning();
+        }
     }
+
+    showRecordsNotFoundWarning() {
+        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.domain.deleteOrReactivateDataFinished = false;
+    }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -41,6 +53,8 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
                     this.domain.originalGridData = data.gtFedSupplyCodeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             } );

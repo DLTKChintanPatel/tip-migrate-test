@@ -1,4 +1,4 @@
-// LINT_TAG 2B1215EADDA3BC6F0678D767B48F5E0073DEBD451F48EC645B6C7A1393FEBD3A
+// LINT_TAG 64DF1AEE4EA47B89F482164B6EB01B9473F3668939C2B2D71E6C5A0124E63D68
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -930,12 +930,13 @@ class CaFollowUpController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caType ? this.caType.type : null;
             let caTypeRev = this.caType ? this.caType.typeRev : null;
+            let caTypeBusinessUnit = this.caType ? this.caType.businessUnit : null;
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     caType,
                 "typeRev":      caTypeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -1090,7 +1091,7 @@ class CaFollowUpController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     caType,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
