@@ -1,4 +1,4 @@
-// LINT_TAG 8576BB588292B6B82CE5A907106AE059EA3E1EBCC2F5D2731274DBC6840C65A6
+// LINT_TAG C0F8AD3EBE9B687440D6A5BED1A3426EFE21D730FA390C5004D886FC504CE331
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
@@ -510,7 +510,7 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
-                newRec.setRelaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+                newRec.setReleaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 
                 records.add(newRec);
             }
