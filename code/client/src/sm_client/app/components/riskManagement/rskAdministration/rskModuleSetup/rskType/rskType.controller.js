@@ -111,7 +111,7 @@ class RskTypeController extends ComponentController {
         this.domain.saveDataDisable = false;
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord = this.getNewRSKType();
-        this.$state.go('app.rsktype.activation');
+        this.$state.go('app.rsktype.rsktypeactivation');
     }
 
     openDeleteConfirmModal() {
@@ -533,7 +533,7 @@ class RskTypeController extends ComponentController {
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.activation', 'app.rsktype.integration', 'app.rsktype.escalation', 'app.rsktype.validation', 'app.rsktype.voidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypeintegration', 'app.rsktype.rsktypeescalation', 'app.rsktype.rsktypevalidation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
