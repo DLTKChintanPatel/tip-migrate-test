@@ -1,4 +1,4 @@
-// LINT_TAG 25CADF07968B82406AB5BC102CE5D2C100D631710548525D4A5E8250267E189
+// LINT_TAG 846E9B4BBF788D5251673DB474EA9A926BE19BD79C5A3AD4479B4AD73D418324
 'use strict';
 import $log from 'hlog';
 
@@ -41,6 +41,7 @@ class ReceivingInspectionDomain {
         this.drawRedBorderRiIdent = {};
         this.customElementData = {};
         this.lookUpUIElementById = {};
+        this.allAttachmentBarSettings = [];
         this.displayLabelID = {
             "supplier":           'SUPPLIER',
             "siteCode":           'SITE_CODE',

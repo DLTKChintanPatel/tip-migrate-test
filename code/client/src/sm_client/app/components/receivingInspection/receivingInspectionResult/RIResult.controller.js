@@ -1,4 +1,4 @@
-// LINT_TAG CB8DB8C8FEC77CC4747B0053B72FE3636F3595D80EEFC98880D3DFF9C9791CDB
+// LINT_TAG A7756953437A576F5DDA088984A6F96F2622688867B3AA92F1AC6EEA4F2F7D2A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -306,6 +306,7 @@ class RIResultController extends ReceivingInspectionController {
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.setupAttachBars(this.faiScopeSettings);
+        this.domain.allAttachmentBarSettings = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
     }
 
     loadResultRemarks() {

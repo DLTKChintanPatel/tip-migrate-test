@@ -1,4 +1,4 @@
-// LINT_TAG E7E85226D42DA604619842347290ADE00BF16F3854A88D2D1D0F01DFF6319636
+// LINT_TAG 453C17EE6C43C47F1F62B2C3D0BA30FC833AB5210FB4C24112E282286A6516E2
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class RiFaiDomain {
 
         this.ipTypes = [];
         this.opCodeRequired = false;
+        this.allAttachmentBarSettings = [];
 
         $log.info( "RiFaiDomain" );
     }

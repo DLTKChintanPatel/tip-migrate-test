@@ -13,8 +13,8 @@ import {
 import { openDefectLocationFindForm } from '../../../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
 
 class RskTypeRelDefectLocationController extends RskTypeController {
-    constructor(rskTypeRelDefectLocationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelDefectLocation", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelDefectLocationService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelDefectLocation", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
