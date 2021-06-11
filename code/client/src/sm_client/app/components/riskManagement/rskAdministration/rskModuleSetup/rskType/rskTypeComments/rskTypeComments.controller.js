@@ -26,7 +26,7 @@ class RskTypeCommentsController extends RskTypeController {
     initializeAttachmentBar() {
         this.rskTypeAttachmentSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "CA",
+            "moduleType":          "RSK",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -46,7 +46,7 @@ class RskTypeCommentsController extends RskTypeController {
     loadRskTypeComments() {
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.rskTypeCommentsUpdated) {
             let rskTypeCommentsRequestDto = {
-                "moduleType":   "CA",
+                "moduleType":   "RSK",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
