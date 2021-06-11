@@ -1,4 +1,4 @@
-// LINT_TAG 6252C4FA0748AF47F39DA8555C1897A6B17BD17A3F2D9E08D207C17E2CF584D5
+// LINT_TAG AD39D227E3872A4AAD0866D0514D3698679C8CF2892330669D6E84E4D79E553E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -951,13 +951,13 @@ public class GageAndToolService {
             case "SHAND_GTAT_AUTH_DOC":
                 postProcessRequest.setFieldName("contractAuthDoc");
                 break;
-            case "CONTRACT_AUTH_DATE":
+            case "SHAND_GTAT_AUTH_DATE":
                 postProcessRequest.setFieldName("contractAuthDate");
                 break;
-            case "RECEIVING_DOCUMENT":
+            case "SHAND_GTAT_RECEIVING_DOCUMENT":
                 postProcessRequest.setFieldName("receivingDocument");
                 break;
-            case "DUE_DATE":
+            case "SHAND_GTAT_DUE_DATE":
                 postProcessRequest.setFieldName("dueDate");
                 break;
             case "SHAND_GTAT_PROGRAM_CODE":
