@@ -1,4 +1,4 @@
-// LINT_TAG CD6F7B17EB6331D201DA01F61925B4DAE4A4873407A31228CB639BA9EE2ABF76
+// LINT_TAG 89BEABDBA925106F848D9D926D1F6A46E994F242172D4699B034158D52D184BE
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +33,7 @@ class RiCommonCriteriaDomain {
 
         this.segmentRecord = {};
         this.customDataEdited = false;
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {

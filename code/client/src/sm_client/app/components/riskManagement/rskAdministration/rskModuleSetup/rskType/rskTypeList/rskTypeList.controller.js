@@ -1,4 +1,4 @@
-// LINT_TAG 5722DCA8091C3D183D6D33ED33E1A7CABF96F6389BF208AD2C72CC17F2B9459D
+// LINT_TAG 14710A02911C9D65658B5562B4AB3B8935CB62E4B7C7F70148D59019C1DA681D
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -11,10 +11,9 @@ import {
 } from '../../../../../grid/grid.controller';
 
 class RskTypeListController extends RskTypeController {
-    constructor(rskTypeListService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeList", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeListService, dataService, $state, rskTypeDomain,  $q, $scope,  $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeList", rskTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.rskTypeListService = rskTypeListService;
         this.parentScope = $scope.$parent.$parent;

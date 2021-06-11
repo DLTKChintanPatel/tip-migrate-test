@@ -4,10 +4,9 @@ import $log from 'hlog';
 import RskTypeController from '../rskType.controller'
 
 class RskTypeRelationsController extends RskTypeController {
-    constructor(rskTypeRelationsService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelations", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+    constructor(rskTypeRelationsService, dataService, $state, rskTypeDomain, $q, $scope,  $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelations", rskTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.rskTypeRelationsService = rskTypeRelationsService;
         this.parentScope = $scope.$parent.$parent;

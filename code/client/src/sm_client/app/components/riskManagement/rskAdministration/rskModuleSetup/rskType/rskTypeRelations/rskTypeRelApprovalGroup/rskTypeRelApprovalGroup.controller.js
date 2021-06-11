@@ -14,10 +14,9 @@ import { openLocationFindForm } from '../../../../../../common/locationFindForm/
 import { openPersonApprovalGroupModal } from '../../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class RskTypeRelApprovalGroupController extends RskTypeController {
-    constructor(rskTypeRelApprovalGroupService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelApprovalGroup", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelApprovalGroupService, dataService, $state, rskTypeDomain, $q,$scope, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelApprovalGroup", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.$compile = $compile;
         this.rskTypeRelApprovalGroupService = rskTypeRelApprovalGroupService;

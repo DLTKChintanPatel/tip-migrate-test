@@ -1,4 +1,4 @@
-// LINT_TAG BAC47EEBA4A771256F7FE4D3548C483FC684EC0AE09FEB7AE13357952C2FB004
+// LINT_TAG 517D3CC09B9336C55057B052F0888F72162B06104914E9E246640C521F108C13
 'use strict';
 import $log from 'hlog';
 
@@ -89,6 +89,8 @@ class RiMaintenanceDomain {
         this.riCommentOld = null;
         this.isFieldsReadOnly = true;
         this.recordNew = false;
+
+        this.allAttachmentBarSettings = [];
     }
 
     clearQueryCheckBoxData() {

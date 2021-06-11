@@ -1,25 +1,16 @@
 <div id="reporting" class="white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-sm-2 text-right">
-            <label>RSK Type Filter</label>
-        </div>
-        <div class="col-sm-2">
-            <input type="text" class="form-control" ng-keyup="vm.rskTypeFilter()" ng-model="vm.domain.rskTypeFilterValue" capitalize="true" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener('RSK Type Filte', 'RSK_Type', '70093eaaa3715a8e7c4b899e609ad5b17b71163bb28d2ab70345dc76686b2adc:0')" >
-        </div>
-    </div>
     <div class="row eqaul-margin">
         <div class='col-sm-12'>
             <tipgrid
-                gridcontainer="vm.rskTypeListGridContainer"
-                gridconfig="vm.rskTypeListCurrentGridConfig"
-                results="vm.domain.rskTypeGridData"
-                stategenericname="vm.rskTypeListGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.rskTypeListGridContainer]"
-                lang="vm.vari[0]"
+                gridcontainer="vm.apqTypeListGridContainer"
+                gridconfig="vm.apqTypeListCurrentGridConfig"
+                results="vm.domain.apqTypeGridData"
+                stategenericname="vm.apqTypeListGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.apqTypeListGridContainer]"
                 securitygroups= "vm.securityGroups"
                 savestate="vm.saveGridConfigOkClick"
                 deletestate="vm.onGridConfigDeleteClick"
+                lang="vm.vari[0]"
                 pagescope="vm">
             </tipgrid>
         </div>

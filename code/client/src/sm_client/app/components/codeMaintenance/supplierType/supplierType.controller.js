@@ -1,4 +1,4 @@
-// LINT_TAG 2CD45D1B2B586C8F35166D2C80E322EF54E743C426F4C6671087A1DB4FD9F7DC
+// LINT_TAG 4A9BBB1E95865E72C115D38BCE3228D8D0814273D48C6D27FAEC58924EA3D3F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -66,10 +66,16 @@ class SupplierTypeController extends CodeMaintenanceController {
                     } else {
                         this.domain.currentSelectedRecord = data.srVendorType;
                         if ( this.domain.newRecord == true ) {
-                            this.domain.originalGridData.push( data.srVendorType );
-                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                            this.domain.originalGridData.push(data.srVendorType);
+                            this.domain.mapSourceGridData.push(data.srVendorType);
+                            this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
                         } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.srVendorType;
+                            let index = this.domain.originalGridData.findIndex(srVendorType => srVendorType.vendorType == this.domain.currentSelectedRecord.vendorType
+                                && srVendorType.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                            if (index != -1) {
+                                this.domain.originalGridData.splice(index, 1, this.domain.currentSelectedRecord);
+                            }
+                            this.domain.mapSourceGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
