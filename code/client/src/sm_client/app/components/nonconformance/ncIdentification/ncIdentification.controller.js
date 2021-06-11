@@ -1,4 +1,4 @@
-// LINT_TAG 2E46D46ED06C4AEFAFC2AC6331ABB7BEA06BF9B04D431FDDE7CA46ABB91C3DA4
+// LINT_TAG 5ADE0BE70D8DAEBDE6BB9067E9F9AA006DB79E54A026351AB15C1469D61CC27F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2336,8 +2336,19 @@ class NcIdentificationController extends NonconformanceController {
                     this.loadCustomDataFromOtherModule = false;
                 }
                 this.showHideQtySection();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setAccess() {

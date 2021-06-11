@@ -13,8 +13,8 @@ import {
 import { openCaTaskPlanTemplateFindForm } from '../../../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
 
 class RskTypeRelTaskPlanTemplateController extends RskTypeController {
-    constructor(rskTypeRelTaskPlanTemplateService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelTaskPlanTemplate", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelTaskPlanTemplateService, dataService, $state, rskTypeDomain,  $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelTaskPlanTemplate", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
