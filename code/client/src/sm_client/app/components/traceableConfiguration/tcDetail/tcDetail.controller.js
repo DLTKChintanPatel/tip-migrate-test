@@ -3635,9 +3635,9 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     openSerialAssignFindFormModal() {
-        angular.element("#serialAssignQuery").modal("show");
         this.findFormLoaded.serialAssign = true;
         this.$timeout(() => {
+            angular.element("#serialAssignQuery").modal("show");
             openSerialAssignFindForm(this, this.newTcRecord.ulPartNumber, this.newTcRecord.workOrder);
         }, 0);
     }
