@@ -13,8 +13,8 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.MdPwadmin;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
@@ -72,15 +72,6 @@ import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
-
-import java.io.File;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Map;
-
-import static java.util.Objects.isNull;
-
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -91,6 +82,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "AccessService")
 @Scope("singleton")

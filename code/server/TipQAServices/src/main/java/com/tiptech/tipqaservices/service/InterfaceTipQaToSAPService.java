@@ -1,18 +1,13 @@
-// LINT_TAG 5E2AC221C3F1A0E4CE2378A44B806DF5FFDB49644ACAEAB315D7ABBF966AC0E0
+// LINT_TAG B753524D126A0CDBB135FA8F0A6AA8005D91A9E154C0EBFE4B290DED3F1A49A8
 package com.tiptech.tipqaservices.service;
 
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.ser.FilterProvider;
-import com.fasterxml.jackson.databind.ser.impl.SimpleBeanPropertyFilter;
-import com.fasterxml.jackson.databind.ser.impl.SimpleFilterProvider;
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
-import com.tiptech.tipqadatamodel.dao.GHostTransDeliverDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -27,7 +22,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 
 import java.util.List;
 
@@ -48,8 +42,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     @Autowired
     private GHostTransDispDAO gHostTransDispDAO;
 
-    @Autowired
-    private GHostTransDeliverDAO gHostTransDeliverDAO;
+//    @Autowired
+//    private GHostTransDeliverDAO gHostTransDeliverDAO;
 
     @Override
     Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
