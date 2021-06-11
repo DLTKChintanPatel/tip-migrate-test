@@ -12,14 +12,14 @@ import {
 
 import { openProcessCodeFindForm } from '../../../../../../common/processCodeFindForm/processCodeFindForm.controller';
 
-class RskTypeRelProcessCodeController extends RskTypeController {
-    constructor(rskTypeRelProcessCodeService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelProcessCode", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
+class RskTypeRelProcessReportController extends RskTypeController {
+    constructor(rskTypeRelProcessReportService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelProcessReport", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.$compile = $compile;
-        this.rskTypeRelProcessCodeService = rskTypeRelProcessCodeService;
+        this.rskTypeRelProcessReportService = rskTypeRelProcessReportService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
@@ -28,7 +28,7 @@ class RskTypeRelProcessCodeController extends RskTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = "rskTypeRelProcessCode";
+        this.gridContainer = "rskTypeRelProcessReport";
         this.gridGenericName = this.enums.RSK_TYPE_REL_PROC_CODE_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsProcessCodeRelations182 && this.userData.menuAccessMap.CAtsProcessCodeRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
@@ -49,7 +49,7 @@ class RskTypeRelProcessCodeController extends RskTypeController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
-            this.rskTypeRelProcessCodeService.getRskTypeProcessCdRelList(params).then(data => {
+            this.rskTypeRelProcessReportService.getRskTypeProcessCdRelList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -67,7 +67,7 @@ class RskTypeRelProcessCodeController extends RskTypeController {
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.rskTypeRelProcessCodeService.getGridColumns(this.vari[0]);
+        gridConfig.columns = self.rskTypeRelProcessReportService.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -244,7 +244,7 @@ class RskTypeRelProcessCodeController extends RskTypeController {
                                 "isNew": true
                             };
 
-                            self.rskTypeRelProcessCodeService.updateSaveRskTypeProcessCdRelRecord(params).then(data => {
+                            self.rskTypeRelProcessReportService.updateSaveRskTypeProcessCdRelRecord(params).then(data => {
                                 if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -308,7 +308,7 @@ class RskTypeRelProcessCodeController extends RskTypeController {
         };
 
         if (params.rskTypeProcessCdRelRecord.processCode) {
-            this.rskTypeRelProcessCodeService.updateSaveRskTypeProcessCdRelRecord(params).then(data => {
+            this.rskTypeRelProcessReportService.updateSaveRskTypeProcessCdRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -343,7 +343,7 @@ class RskTypeRelProcessCodeController extends RskTypeController {
             "businessUnit": this.selectedRelation.businessUnit
         };
 
-        this.rskTypeRelProcessCodeService.deleteRskTypeProcessCdRelRecord(params).then(data => {
+        this.rskTypeRelProcessReportService.deleteRskTypeProcessCdRelRecord(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -374,4 +374,4 @@ class RskTypeRelProcessCodeController extends RskTypeController {
     }
 }
 
-export default RskTypeRelProcessCodeController;
+export default RskTypeRelProcessReportController;

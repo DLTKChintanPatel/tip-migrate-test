@@ -2506,9 +2506,19 @@ class DataService {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
+    getRskTypeApprGroupRelList(params) {
+        return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+
     updateSaveCaApprGroupRelRecord(params) {
         return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
     }
+
+    updateSaveRskApprGroupRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskApprGroupRelRecord', params);
+    }
+
 
     deleteCaTypeApprGroupRelRecord(params) {
         return this.doPut('ca/deleteCaTypeApprGroupRelRecord', params);
