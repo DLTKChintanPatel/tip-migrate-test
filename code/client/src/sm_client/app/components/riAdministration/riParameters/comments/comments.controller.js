@@ -1,9 +1,12 @@
-// LINT_TAG B5889D38152FEDEA7F873BFDF40F41BFF3E3DA3307B1FA833CFC1C98ED332F48
+// LINT_TAG 463BEAA19D2C4616AB2D7B71E34F1A707FBF0F49EDDB4B847CC4386E7D1B92EB
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+
 class CommentsController extends RiParametersController {
     constructor(commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
+        super("comments", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super("comments", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
@@ -72,14 +75,14 @@ class CommentsController extends RiParametersController {
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly": !this.domain.recordIsEdited,
+            "isViewOnly":          false,
             "moduleType": "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
             "businessUnit": "",
-            "attachmentGrp": 0,
+            "attachmentGrp":       this.domain.currentSelectedRevision.attachmentGrp,
             "viewingDoc": false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
@@ -87,6 +90,7 @@ class CommentsController extends RiParametersController {
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
+        this.domain.recordIsEdited = true;
     }
 
     getEditorConfig() {
