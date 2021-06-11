@@ -1,4 +1,4 @@
-// LINT_TAG AD39D227E3872A4AAD0866D0514D3698679C8CF2892330669D6E84E4D79E553E
+// LINT_TAG 54FA3A5B446072E9BEFED8B83D7A9A2FBE83CFDEAA3703B2F553F7E7AC78819B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -885,13 +885,16 @@ public class GageAndToolService {
                 interim.addAll(tlist);
             }
         }
-
+        // The query result list now holds data from all transaction tables. This means if a query field is absent on a table,
+        // we get all records that matches the current business unit and other join conditions.
+        // Post processing based on the query field is required in such cases to properly show the query result.
         List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(interim, qOptions);
         response.setRecords(postProcssedResult);
 
         return response;
     }
 
+    // Post process GT Asset Transaction Query for query fields not common to all transaction tables.
     public List<GtTransRecordDTO> postProcessQueryAssetTrans(List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions) throws Throwable {
         int queryCnt = 0;
         List<GtTransRecordDTO> processedResult = new ArrayList<>();
@@ -924,9 +927,6 @@ public class GageAndToolService {
                     conditionPassedCnt++;
                 }
             }
-            if (!isNull(record.getvNumber())) {
-                logger.info("vnum = " + record.getvNumber() + " releasenum = " + record.getReleaseNum() + " conditioncnt = " + conditionPassedCnt);
-            }
             if ((queryRelation.equals(EnumTypes.QUERY_RELATION.AND.getValue()) && conditionPassedCnt == queryCnt)
                     || (queryRelation.equals(EnumTypes.QUERY_RELATION.OR.getValue()) && conditionPassedCnt > 0)) {
                 processedResult.add(record);
@@ -936,7 +936,7 @@ public class GageAndToolService {
         return processedResult;
     }
 
-
+    // Identify table specific query field for post processing GT Asset Transaction query. The field name is left null if it is a common query field.
     private PostProcessQuerySpecificDTO identifyQueryField(QuerySpecificDTO queryOption) throws Throwable {
         PostProcessQuerySpecificDTO postProcessRequest = new PostProcessQuerySpecificDTO();
         copyProperties(queryOption, postProcessRequest);

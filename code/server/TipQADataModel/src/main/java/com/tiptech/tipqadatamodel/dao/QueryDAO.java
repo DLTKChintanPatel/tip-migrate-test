@@ -1080,6 +1080,7 @@ public class QueryDAO extends BaseDAO {
         String targetVal = !(isNull(targetValues) || targetValues.size() == 0) ? targetValues.get(0): null;
 
         switch (operationId) {
+            // Text equals
             case "1":
             case "21":
             case "31":
@@ -1087,6 +1088,7 @@ public class QueryDAO extends BaseDAO {
                 conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && currVal.equals(targetVal));
                 break;
+            // Text which starts with
             case "2":
             case "22":
             case "32":
@@ -1094,6 +1096,7 @@ public class QueryDAO extends BaseDAO {
                 conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && currVal.startsWith(targetVal));
                 break;
+            // Text which contains
             case "3":
             case "23":
             case "33":
@@ -1102,6 +1105,7 @@ public class QueryDAO extends BaseDAO {
                 conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && currVal.contains(targetVal));
                 break;
+            // Text which ends with
             case "4":
             case "24":
             case "34":
@@ -1109,36 +1113,42 @@ public class QueryDAO extends BaseDAO {
                 conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && currVal.endsWith(targetVal));
                 break;
+            // Text which is blank
             case "5":
             case "25":
             case "35":
             case "45":
                 conditionPassed = isNullorEmpty(currVal);
                 break;
+            // Text which is not blank
             case "6":
             case "26":
             case "36":
             case "46":
                 conditionPassed = !isNullorEmpty(currVal);
                 break;
+            // Text which does not start with
             case "7":
             case "37":
                 conditionPassed = (isNullorEmpty(currVal) && !isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && !currVal.startsWith(targetVal));
                 break;
+            // Text which does not contain
             case "8":
             case "38":
                 conditionPassed = (isNullorEmpty(currVal) && !isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && !currVal.contains(targetVal));
                 break;
+            // text which does not end with
             case "9":
             case "39":
                 conditionPassed = (isNullorEmpty(currVal) && !isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && isNullorEmpty(targetVal))
                         || (!isNullorEmpty(currVal) && !currVal.endsWith(targetVal));
                 break;
+            // Text contained in list
             case "10":
             case "40":
                 conditionPassed = !isNullorEmpty(currVal) && targetValues.contains(currVal);
@@ -1172,21 +1182,27 @@ public class QueryDAO extends BaseDAO {
         BigDecimal targetVal = targetValues.get(0);
 
         switch (operationId) {
+            // Number equals
             case "51":
                 conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) == 0;
                 break;
+            // Number is less than
             case "52":
                 conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) < 0;
                 break;
+            // Number is greater than
             case "53":
                 conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) > 0;
                 break;
+            // Number is less than or equal
             case "54":
                 conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) <= 0;
                 break;
+            // Number is greater than or equal
             case "55":
                 conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) >= 0;
                 break;
+            // Number not equal
             case "56":
                 conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) != 0;
                 break;
