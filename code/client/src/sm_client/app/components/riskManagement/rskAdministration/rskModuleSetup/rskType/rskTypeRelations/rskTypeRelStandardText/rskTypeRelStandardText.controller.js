@@ -13,8 +13,8 @@ import {
 import { openCaStdTextsFindForm } from '../../../../../../common/caStdTextsFindForm/caStdTextsFindForm.controller';
 
 class RskTypeRelStandardTextController extends RskTypeController {
-    constructor(rskTypeRelStandardTextService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelStandardText", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelStandardTextService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelStandardText", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

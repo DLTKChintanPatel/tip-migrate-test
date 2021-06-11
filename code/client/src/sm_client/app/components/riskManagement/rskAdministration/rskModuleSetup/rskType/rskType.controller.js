@@ -1,33 +1,25 @@
-// LINT_TAG D3765984FB634D5C490993C628B9E78302E5F164685FEC30AB3D08A517B8A594
+// LINT_TAG E595B4BD4C8D3FF5061338F5AB003A971276AFB312525F63574F1B8BED17E943
 'use strict';
+
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 
 class RskTypeController extends ComponentController {
-    constructor(name, rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, rskTypeService, dataService, $state,
+        rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
+        this.scope = $scope;
         this.domain = rskTypeDomain;
-        this.Scope = $scope;
         this.dataService = dataService;
+        this.rskTypeService = rskTypeService;
+        this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        this.rskTypeService = rskTypeService;
-        this.useHistory = null;
-        this.vari = this.dataService.returnLanguage();
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-
-        super.activate();
-
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
+        this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
+            let doLogout = this.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
@@ -38,16 +30,11 @@ class RskTypeController extends ComponentController {
             }
         });
 
-        if (!this.$state.previousState.name.includes("app.rsktype")) {
-            this.domain.clear();
-        }
+    }
 
-        if (this.userData.menuAccessMap.CAfrmRskType416 && this.userData.menuAccessMap.CAfrmRskType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            if (!this.domain.showHistory) {
-                this.domain.isScreenReadOnly = false;
-            } else {
-                this.domain.isScreenReadOnly = true;
-            }
+    setScreenReadOnly() {
+        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
+            this.domain.isScreenReadOnly = this.domain.showHistory;
             this.domain.savedIsScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -56,21 +43,9 @@ class RskTypeController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        if (this.userData.menuAccessMap.CAfrmRskType416 && this.userData.menuAccessMap.CAfrmRskType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            if (!this.domain.showHistory) {
-                this.domain.isScreenReadOnly = false;
-            } else {
-                this.domain.isScreenReadOnly = true;
-            }
-            this.domain.savedIsScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-            this.domain.savedIsScreenReadOnly = true;
-        }
-        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-        this.Scope.$broadcast('RSK_TYPE_RECORD_CHANGED');
-        this.Scope.$broadcast('RSK_TYPE_RECORD_CHANGED_CHILD');
+        this.domain.currentSelectedRecordOriginalData = record;
+        this.domain.currentSelectedRecord = angular.copy(record);
+        this.scope.$broadcast('RSK_TYPE_RECORD_CHANGED');
     }
 
     dataModified() {
@@ -78,61 +53,58 @@ class RskTypeController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
 
+    enablePrevRecord() {
+        return this.domain.currentRecordIndex == 0 || this.domain.rskTypeGridResults.length == 0;
+    }
+
     prevRecord() {
-        if (this.domain.rskTypeGridResults && this.domain.rskTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
+    }
+
+    enableNextRecord() {
+        return this.domain.currentRecordIndex == this.domain.rskTypeGridResults.length - 1 || this.domain.rskTypeGridResults.length == 0;
     }
 
     nextRecord() {
-        if (this.domain.rskTypeGridResults && this.domain.rskTypeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.rskTypeGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.rskTypeGridResults && this.domain.rskTypeGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.rskTypeGridResults && this.domain.rskTypeGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.rskTypeGridResults.length - 1;
-            this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.rskTypeGridResults.length - 1;
+        this.setRecord(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     createNewRskType() {
         this.domain.newRecord = true;
-        this.domain.saveDataDisable = false;
         this.domain.recordEdited = true;
-        this.domain.currentSelectedRecord = this.getNewRSKType();
+        this.domain.saveDataDisable = false;
+        this.domain.currentSelectedRecord = this.getNewRskType();
         this.$state.go('app.rsktype.rsktypeactivation');
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteSelectedRecord();
-                }
-            });
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSelectedRecord();
+            }
+        });
     }
 
     deleteSelectedRecord() {
         let params = {
             "type":         this.domain.currentSelectedRecord.type,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.rskTypeService.deleteRskTypeRecord(params).then(data => {
+        this.rskTypeService.deleteRskType(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -164,319 +136,75 @@ class RskTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.domain.convertDataForServer(this.domain.currentSelectedRecord);
+        this.convertDataForServer(this.domain.currentSelectedRecord);
+        this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
         let params = {
-            "rskTypeRecord": this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord,
-            "useHistory":   this.useHistory
+            "rskType":           this.domain.currentSelectedRecord,
+            "isNew":             this.domain.newRecord,
+            "isCommentsUpdated": this.domain.isCommentsUpdated,
+            "comments":          this.domain.comments
         };
-        if (params.rskTypeRecord.type && params.rskTypeRecord.type != '') {
-            this.rskTypeService.updateSaveRskTypeRecord(params).then(data => {
-                if (data.message == "DUPLICATE_RSK_TYPE_USE_HISTORY") {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.useHistory = true;
-                            } else {
-                                this.useHistory = false;
-                            }
-                            this.saveChanges();
-                        });
-                } else if (data.message) {
+        if (this.validateRskType(params)) {
+            this.rskTypeService.saveOrUpdateRskType(params).then(data => {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.useHistory = null;
-                    this.domain.currentSelectedRecordOriginalData = data.rskTypeRecord;
-                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.currentSelectedRecordOriginalData = data.rskType;
+                    this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.updateRskTypeGridData();
+                    this.updateRskTypeGridData();
                     this.domain.clearFlags();
-                    this.Scope.$broadcast("RSK_TYPE_RECORD_CHANGED");
-                    this.Scope.$broadcast("SAVE_CONFIGURATION");
+                    this.scope.$broadcast("RSK_TYPE_RECORD_CHANGED", true);
                 }
             });
-        } else {
-            this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    updateRskTypeGridData() {
+        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+            if (this.domain.rskTypeGridOriginalData && this.domain.rskTypeGridOriginalData.length > 0) {
+                let rowIndex = this.domain.rskTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.rskTypeGridOriginalData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+            if (this.domain.rskTypeGridData && this.domain.rskTypeGridData.length > 0) {
+                let rowIndex = this.domain.rskTypeGridData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.rskTypeGridData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.domain.createMapSource();
+                }
+            }
+            if (this.domain.rskTypeGridResults && this.domain.rskTypeGridResults.length > 0) {
+                let rowIndex = this.domain.rskTypeGridResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.rskTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+        } else {
+            this.domain.rskTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.rskTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.rskTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.createMapSource();
+        }
+    }
+
+    convertDataForUi(item) {
+        this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
+    }
+
+    convertDataForServer(item) {
+        this.domain.dataToConvert.forEach(x => item[x] = (item[x] == 'T' || item[x] == true) ? "T" : "F");
     }
 
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
-        this.Scope.$broadcast('CANCEL_RSK_TYPE_CHANGES');
+        this.scope.$broadcast("CANCEL_RSK_TYPE_CHANGES");
     }
 
-    getNewRSKType() {
-        return {
-            "activateFirstPass":               "F",
-            "activateFirstPassValue":          false,
-            "activateHumanFactor":             "F",
-            "activateHumanFactorValue":        false,
-            "activateParallelEmails":          "F",
-            "activateParallelEmailsValue":     false,
-            "activateTaskPlanningDis":         "F",
-            "activateTaskPlanningDisValue":    false,
-            "allowCaInSrRptValue":             false,
-            "allowPopupPrinting":              "T",
-            "allowPortalViewWoCauseValue":     false,
-            "allowTypeEditTaskPlanReq":        "F",
-            "allowTypeEditTaskPlanReqValue":   false,
-            "alwIdentEdit":                    "F",
-            "alwRvrsFromClsValue":             false,
-            "alwVdFromClsValue":               true,
-            "alwVdFromNewValue":               true,
-            "alwVdFromWaValue":                true,
-            "alwVdFromWcaValue":               true,
-            "alwVdFromWclValue":               true,
-            "alwVdFromWflValue":               true,
-            "appliesToPsValue":                false,
-            "appliesToSrValue":                false,
-            "approveAssignmnt":                null,
-            "attachmentGrp":                   0,
-            "autoAssignAuthorWa":              "F",
-            "autoAssignAuthorWaValue":         false,
-            "autoAssignAuthorWcl":             "F",
-            "autoAssignAuthorWclValue":        false,
-            "autoAssignAuthorWfl":             "F",
-            "autoAssignAuthorWflValue":        false,
-            "businessUnit":                    this.userData.businessUnit,
-            "buyerValidate":                   "O",
-            "caShowCaDescValue":               false,
-            "caShowCcDescValue":               false,
-            "rskTypeClass":                     "CP",
-            //rskTypePk: 44,
-            "calcRespWWrkday":                 "F",
-            "calcRespWWrkdayValue":            false,
-            "calcWflDueWithDefFlwDays":        "F",
-            "calcWflDueWithDefFlwDaysValue":   false,
-            "categoryValidate":                "O",
-            "commentsMtsn":                    0,
-            "consolidateTaskPlan":             "F",
-            "consolidateTaskPlanValue":        false,
-            "containment":                     "F",
-            "containmentValue":                false,
-            "contractValidate":                "O",
-            "costValidate":                    "O",
-            "custCaNumberValidate":            "O",
-            "custDueDateValidate":             "O",
-            "customerNumberValidate":          "O",
-            "dateSubmitToCustValidate":        "O",
-            "defLocValidate":                  "O",
-            "defaultContainDays":              null,
-            "dfltFollowupDays":                null,
-            "dfltRespDays":                    null,
-            "disableTaskPlan":                 "T",
-            "enableTaskPlanValue":             false,
-            "drawingNumValidate":              "O",
-            "drawingRevValidate":              "O",
-            "editAssocDocsWoReverseValue":     false,
-            "editAssocPartsWoReverseValue":    false,
-            "editCaDescOnCauseTabValue":       false,
-            "editCaOnCauseTabValue":           false,
-            "editCaPriorityWoReverseValue":    false,
-            "editCatOnDiscrepTabValue":        false,
-            "editCauseDescOnCauseTabValue":    false,
-            "editCauseOnCauseTabValue":        false,
-            "editCustDueDateWoReverseValue":   false,
-            "editDateActDueOnFlwTabValue":     false,
-            "editDateEffOnFlwTabValue":        false,
-            "editDateExtendedWoReverseValue":  false,
-            "editDateRespDueWoReverseValue":   false,
-            "editDateRespRecWoReverseValue":   false,
-            "editDateSubCustWoReverseValue":   false,
-            "editDefLocOnDiscrepTabValue":     false,
-            "editDiscDescOnDiscrepTabValue":   false,
-            "editFactoryWoReverseValue":       false,
-            "editFlwCommOnFlwTabValue":        false,
-            "editFracasWoReverseValue":        false,
-            "editLocationCodeWoReverseValue":  false, // DDD: Changed to false for 37679
-            "editPartWoReverseValue":          false,
-            "editPopupWoReverseDiscValue":     false,
-            "editPopupWoReverseFlwValue":      false,
-            "editPopupWoReverseId":            "F",
-            "editPopupWoReverseWcaValue":      false,
-            "editPrevDescOnCauseTabValue":     false,
-            "editProcessOnDiscrepTabValue":    false,
-            "editProjContWoReverseValue":      false,
-            "editQtyEffOnFlwTabValue":         false,
-            "editSummaryWoReverseValue":       false,
-            "editSupplierWoReverseValue":      false,
-            "editTaskPlanDateComplete":        "F",
-            "editTaskPlanDateCompleteValue":   false,
-            "editUnitEffOnFlwTabValue":        false,
-            "editWorkCenterWoReverseValue":    false,
-            "editWorkOrderWoReverseValue":     false,
-            "effectiveness":                   "F",
-            "effectivenessValue":              false,
-            "emergencyResponse":               "F",
-            "emergencyResponseValue":          false,
-            "enableApprovalRelationValue":     false,
-            "enditemSnValidate":               "O",
-            "escNotifyNew":                    null,
-            "escNotifyWa":                     null,
-            "escNotifyWca":                    null,
-            "escNotifyWcl":                    null,
-            "escNotifyWfl":                    null,
-            "escOverdueNew":                   null,
-            "escOverdueWa":                    null,
-            "escOverdueWca":                   null,
-            "escOverdueWcl":                   null,
-            "escOverdueWfl":                   null,
-            "factryCdValidate":                "O",
-            "fillCaWcaValue":                  false,
-            "fillCatNewValue":                 false,
-            "fillCcWcaValue":                  false,
-            "fillPcNewValue":                  false,
-            "flwAssignmnt":                    null,
-            "flwAssignmntCc":                  null,
-            "forceCaDateIdentified":           "F",
-            "forceCaSummary":                  "F",
-            "forceCostOfQuality":              "F",
-            "forceDateActionDue":              "F",
-            "forceInspectQty":                 "F",
-            "forceLotQty":                     "F",
-            "forceNcQty":                      "F",
-            "forceProcessDis":                 null,
-            "forceReassignCommentValue":       false,
-            "forceReverseCommentValue":        false,
-            "frcCmpltCaPop":                   "F",
-            "frcCmpltDisPop":                  "F",
-            "frcCmpltFlwPop":                  "F",
-            "frcCmpltIdnPop":                  "F",
-            "frcDsplyCaPop":                   "F",
-            "frcDsplyDisPop":                  "F",
-            "frcDsplyFlwPop":                  "F",
-            "frcDsplyIdnPop":                  "F",
-            "ignorePredecessor":               "F",
-            "limitReassignToAuthorValue":      false,
-            "locationValidate":                "O",
-            "lockBuyerFld":                    "F",
-            "lockCaLotQty":                    "F",
-            "lockCaQtyInsp":                   "F",
-            "lockCaQtyNc":                     "F",
-            "lockCategoryFld":                 "F",
-            "lockContractFld":                 "F",
-            "lockCustomerNumber":              "F",
-            "lockDateCreated":                 "F",
-            "lockDefLocFld":                   "F",
-            "lockHumanFactorCategory":         "F",
-            "lockLocationFld":                 "F",
-            "lockPlannerFld":                  "F",
-            "lockPnFld":                       "F",
-            "lockPoFld":                       "F",
-            "lockPoLineFld":                   "F",
-            "lockPriorityFld":                 "F",
-            "lockProcessFld":                  "F",
-            "lockProgramFld":                  "F",
-            "lockProjectFld":                  "F",
-            "lockSiteCode":                    "F",
-            "lockSupplierFld":                 "F",
-            "lockWorkCntrFld":                 "F",
-            "lockWorkSupervisorFld":           "F",
-            "lotNumValidate":                  "O",
-            "manPartNumValidate":              "O",
-            "mslLevelValidate":                "O",
-            "mustCompleteAssignTo":            "F",
-            "mustCompleteAssignToValue":       false,
-            "mustEnterCaDesc":                 "N",
-            "mustEnterCauseDesc":              "N",
-            "mustEnterContainmentText":        "F",
-            "mustEnterContainmentTextValue":   false,
-            "mustEnterDiscrepancyDesc":        "N",
-            "mustEnterEffectivenessText":      "F",
-            "mustEnterEffectivenessTextValue": false,
-            "mustEnterPaDesc":                 "N",
-            "partCriticalityValidate":         "O",
-            "plannerValidate":                 "O",
-            "pnValidate":                      "O",
-            "poNumberValidate":                "O",
-            "printRskPopup":                    "F",
-            "printDisPopup":                   "F",
-            "printFlwPopup":                   "F",
-            "printIdnPopup":                   "F",
-            "priorityRatingValidate":          "N",
-            "priorityValidate":                "O",
-            "processValidate":                 "O",
-            "productGroupValidate":            "O",
-            "productSubGroupValidate":         "O",
-            "programValidate":                 "O",
-            "projectValidate":                 "O",
-            "promptDateExtendedComment":       false,
-            "quantityValidate":                "O",
-            "reasCmntPrmptValue":              false,
-            "reqFollowupComment":              "N",
-            "reqFollowupCommentTask":          "N",
-            "requireCanumber":                 "N",
-            "requireDateExtendedComment":      false,
-            "resetEscIfReassignValue":         true,
-            "restrictClsValue":                false,
-            "restrictTaskCompletion":          "F",
-            "restrictTaskCompletionValue":     false,
-            //revDate: 1541366198000,
-            //revDateText: "11/05/2018 03:16:38 am",
-            "rvrsCmntPrmptValue":              false,
-            "salesOrdLineNumValidate":         "O",
-            "salesOrdNumValidate":             "O",
-            "siteCodeValidate":                "O",
-            "snValidate":                      "O",
-            "subtierSupplierValidate":         "N",
-            "supplierPartValidate":            "O",
-            "type":                            "",
-            "typeRskPopup":                     0,
-            "typeDesc":                        null,
-            "typeDisPopup":                    0,
-            "typeFlwPopup":                    0,
-            "typeIdnPopup":                    0,
-            "typeOrder":                       null,
-            //typeRev: 1,
-            "typeStyle":                       "S",
-            "useCaToCaValue":                  false,
-            "useCaToCategoryValue":            false,
-            "useCaToCcValue":                  false,
-            "useCaToDefectLocationValue":      false,
-            "useCaToProcessValue":             false,
-            "useCaToStdTextValue":             false,
-            "useRskTypeToFactoryValue":         false,
-            "useDateResponseReceivedValue":    false,
-            "useProjectToProgramValue":        false,
-            "useRiskAssessment":               "F",
-            "useRiskAssessmentValue":          false,
-            "validateFracasIdentifier":        "O",
-            "validateHumanFactorCategory":     "O",
-            "waitClsAssignmnt":                null,
-            "waitClsAssignmntCc":              null,
-            "wcValidate":                      "O",
-            "wcaAssignmnt":                    null,
-            "wcaAssignmntCc":                  null,
-            //whoModified: this.userData.loginId,
-            "woValidate":                      "O",
-            "workSupervisorValidate":          "O",
-            'ownerValidate':                   'O',
-            "rskTypeExt":                       {
-                'notiTempltWarnUser':      'Default CA Escalation Template',
-                'notiTempltEscalation':    'Default CA Escalation Template',
-                'notiTempltAssigned':      'Default CA Escalation Template',
-                'notiTempltApproved':      'Default CA Escalation Template',
-                'notiTempltTaskCompleted': 'Default CA Escalation Template',
-                'notiTempltReassigned':    'Default CA Notification Template',
-                'useEmailForCa':           'T',
-                'reqTaskActionDueDate':    'F',
-                'statusForTaskEmail':      'P',
-                'sendTaskEmailAssigned':   'T',
-                'sendTaskEmailApproved':   'F',
-                'sendTaskEmailPrior':      'F',
-                'ownerValidate':           'O',
-                "reqApprRejectReason":     "N",
-                "reqApprRejectComment":    "N",
-                "editOwnerWoReverseValue": false
-            }
-        };
-    }
-
-    toggleHistory () {
+    toggleHistory() {
         if (!this.domain.showHistory) {
             if (this.domain.currentSelectedRecord) {
                 let params = {
@@ -485,8 +213,7 @@ class RskTypeController extends ComponentController {
                 };
                 this.rskTypeService.getRskTypeHistList(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
                         this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
@@ -494,21 +221,18 @@ class RskTypeController extends ComponentController {
                         this.domain.savedRskTypeGridOriginalData = this.domain.rskTypeGridOriginalData;
                         this.domain.savedRskTypeGridData = this.domain.rskTypeGridData;
                         this.domain.savedRskTypeGridResults = this.domain.rskTypeGridResults;
-                        this.domain.savedRskTypeFilterValue = this.domain.rskTypeFilterValue;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
                         let dateModifiedData = data.rskTypeHistList.map(row => {
-                            this.domain.convertDataForUi(row);
+                            this.prepareDataForUi(row);
                             return row;
                         });
                         this.domain.rskTypeGridOriginalData = dateModifiedData;
                         this.domain.rskTypeGridData = angular.copy(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
-
                         this.domain.currentSelectedRecord = this.domain.rskTypeGridData[0];
                         this.domain.rskTypeGridResults = angular.copy(this.domain.rskTypeGridData);
-                        this.domain.rskTypeFilterValue = "";
                         this.domain.isScreenReadOnly = true;
-                        this.Scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
+                        this.scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
                     }
                 });
             }
@@ -519,57 +243,247 @@ class RskTypeController extends ComponentController {
             this.domain.rskTypeGridOriginalData = this.domain.savedRskTypeGridOriginalData;
             this.domain.rskTypeGridData = this.domain.savedRskTypeGridData;
             this.domain.rskTypeGridResults = this.domain.savedRskTypeGridResults;
-            this.domain.rskTypeFilterValue = this.domain.savedRskTypeFilterValue;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
-            this.Scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
+            this.scope.$broadcast('RSK_SHOW_HISTORY_CHANGED');
         }
     }
 
-    checkShouldPreventStateChange() {
-        let shouldPreventStateChange = false;
-        let goingToState = super.getGoingToState();
-        let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelCategoryCode', 'rskTypeRelCauseCode', 'rskTypeRelCorrectiveAction', 'rskTypeRelDefectLocation', 'rskTypeRelFactoryCode', 'rskTypeRelProcessCode', 'rskTypeRelTaskPlanTemplate', 'rskTypeRelStandardText' ];
-        let rskTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'rskTypeComments', 'codeUsage', , 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
-        if (relationTabList.indexOf(this.name) != -1) {
-            shouldPreventStateChange = this.domain.relationDataEdited;
-        } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypeintegration', 'app.rsktype.rsktypeescalation', 'app.rsktype.rsktypevalidation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
-            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        }
-        return shouldPreventStateChange;
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                let shouldPreventStateChange = this.checkShouldPreventStateChange();
-                if (shouldPreventStateChange) {
-                    event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                doLogout = false; }
-                break;
-        }
-        return doLogout;
+    getNewRskType() {
+        return {
+            "type":                      "",
+            "typeRev":                   0,
+            "typeDesc":                  null,
+            "typeOrder":                 null,
+            "autoAssignAuthorWa":        false,
+            "autoAssignAuthorWcl":       false,
+            "approveAssignmnt":          null,
+            "waitClsAssignmnt":          null,
+            "alwVdFromNew":              true,
+            "alwVdFromWca":              true,
+            "alwVdFromWa":               true,
+            "alwVdFromWcl":              true,
+            "alwVdFromCls":              true,
+            "alwVdFromWfl":              true,
+            "restrictTaskCompletion":    true,
+            "editTaskPlanDateComplete":  false,
+            "activateParallelEmails":    false,
+            "restrictCls":               false,
+            "alwRvrsFromCls":            false,
+            "rvrsCmntPrmpt":             false,
+            "forceReverseComment":       false,
+            "reasCmntPrmpt":             false,
+            "forceReassignComment":      false,
+            "resetEscIfReassign":        true,
+            "limitReassignToAuthor":     false,
+            "sendTaskEmailApproved":       true,
+            "notifiTempltReassigned":    'Default Reassignment Template',
+            "notifiTempltWarnUser":      'Default Warn User Template',
+            "notifiTempltEscalation":    'Default Escalation Template',
+            "notifiTempltTaskCompleted": 'Default Task Plan Template',
+            "escNotifyNew":              null,
+            "escOverdueNew":             null,
+            "escNotifyWp":               null,
+            "escOverdueWp":              null,
+            "escNotifyWa":               null,
+            "escOverdueWa":              null,
+            "escNotifyWcl":              null,
+            "escOverdueWcl":             null,
+            "reqTaskActionDueDate":      'T',
+            "sendTaskEmailAssigned":     'T',
+            "sendTaskEmailPrior":        'T',
+            "commentsMtsn":              0,
+            "attachmentGrp":             0,
+            "forceRskSummary":           false,
+            "lockSupplierFld":           false,
+            "lockPnFld":                 false,
+            "lockContractFld":           false,
+            "lockProjectFld":            false,
+            "lockPoFld":                 false,
+            "lockPlannerFld":            false,
+            "lockProgramFld":            false,
+            "lockCustomerNumber":        false,
+            "lockPoLineFld":             false,
+            "lockSiteCode":              false,
+            "lockBuyerFld":              false,
+            "poNumberValidate":          'O',
+            "snValidate":                'O',
+            "pnValidate":                'O',
+            "contractValidate":          'O',
+            "projectValidate":           'O',
+            "customerNumberValidate":    'O',
+            "programValidate":           'O',
+            "ownerValidate":             'O',
+            "businessUnit":              this.userData.businessUnit,
+            "useEmailForRsk":            'T',
+            "useRskToStdText":           false,
+            "nextRunDate":               null,
+            "allowRskInSrRpt":           false,
+            "calcRespWWrkday":           false,
+            "appliesToSr":               false,
+            "lockPriorityFld":           false,
+            "useRskToCc":                false,
+            "useRskToCa":                false,
+            "editOwnerWoReverse":        false,
+            "frcDsplyRskPop":             false,
+            "frcCmpltRskPop":             false,
+            "rskShowRskDesc":            false,
+            "rskShowCcDesc":             false,
+            "frcDsplyDisPop":            false,
+            "frcCmpltDisPop":            false,
+            "frcDsplyFlwPop":            false,
+            "typeIdnPopup":              0,
+            "frcDsplyIdnPop":            "F",
+            "frcCmpltIdnPop":            "F",
+            "printRskPopup":              "F",
+            "printDisPopup":             "F",
+            "printFlwPopup":             "F",
+            "printIdnPopup":             "F",
+            "alwIdentEdit":              false,
+            "lockRskLotQty":             false,
+            "lockRskQtyInsp":            false,
+            "lockRskQtyNc":              false,
+            "useRskToCategory":          false,
+            "autoAssignAuthorWfl":       false,
+            "factryCdValidate":          false,
+            "locationValidate":          false,
+            "fillCcWca":                 false,
+            "fillRskWca":                false,
+            "activateTaskPlanningDis":   false,
+            "mustCompleteAssignTo":      false,
+            "fillCatNew":                false,
+            "mustEnterRskDesc":          false,
+            "wcaAssignmntCc":            false,
+            "rskTypeClass":              false,
+            "appliesToPs":               false,
+            "fillPcNew":                 false,
+            "forceProcessDis":           null,
+            "mustEnterPaDesc":           false,
+            "wcValidate":                false,
+            "lockWorkCntrFld":           false,
+            "lockCategoryFld":           false,
+            "lockProcessFld":            false,
+            "validateFracasIdentifier":  false,
+            "useDateResponseReceived":   false,
+            "mustEnterDiscrepancyDesc":  false,
+            "typeStyle":                 false,
+            "emergencyResponse":         false,
+            "containment":               false,
+            "effectiveness":             false,
+            "allowPopupPrinting":        false,
+            "mustEnterCauseDesc":        false,
+            "mustEnterContainmentText":  false,
+            "allowPortalViewWoCause":    false,
+            "frcCmpltFlwPop":            false,
+            "calcRespWWrkday":           false,
+            "priorityRatingValidate":    false,
+            "forceRskDateIdentified":     false,
+            "requireRsknumber":          false,
+            "useRskToProcess":           false,
+            "useRskTypeToFactory":       false,
+            "activateFirstPass":         false,
+            "lockWorkSupervisorFld":     false,
+            "workSupervisorValidate":    false,
+            "ignorePredecessor":         false,
+            "lockDateCreated":           false,
+            "reqFollowupComment":        false,
+            "reqFollowupCommentTask":    false,
+            "promptDateExtendedComment": false,
+            "requireDateExtendedComment":false,
+            "useRskToDefectLocation":    false,
+            "forceLotQty":               false,
+            "forceInspectQty":           false,
+            "forceNcQty":                false,
+            "categoryValidate":          false,
+            "processValidate":           false,
+            "forceCostOfQuality":        false,
+            "mslLevelValidate":          false,
+            "plannerValidate":           false,
+            "productGroupValidate":      false,
+            "productSubGroupValidate":   false,
+            "manPartNumValidate":        false,
+            "siteCodeValidate":          false,
+            "buyerValidate":             false,
+            "supplierPartValidate":      false,
+            "woValidate":                false,
+            "drawingNumValidate":        false,
+            "drawingRevValidate":        false,
+            "enditemSnValidate":         false,
+            "custRskNumberValidate":     false,
+            "lotNumValidate":            false,
+            "partCriticalityValidate":   false,
+            "costValidate":              false,
+            "quantityValidate":          false,
+            "salesOrdNumValidate":       false,
+            "salesOrdLineNumValidate":   false,
+            "forceDateActionDue":        false,
+            "defLocValidate":            false,
+            "lockDefLocFld":             false,
+            "activateHumanFactor":       false,
+            "validateHumanFactorCategory":false,
+            "lockHumanFactorCategory":   false,
+            "editSupplierWoReverse":     false,
+            "lockLocationFld":           false,
+            "editSummaryWoReverse":      false,
+            "editPartWoReverse":         false,
+            "editAssocDocsWoReverse":    false,
+            "editWorkOrderWoReverse":    false,
+            "editFactoryWoReverse":      false,
+            "editWorkCenterWoReverse":   false,
+            "editFracasWoReverse":       false,
+            "editDateRespRecWoReverse":  false,
+            "editDateRespDueWoReverse":  false,
+            "editDateExtendedWoReverse": false,
+            "editRskPriorityWoReverse":  false,
+            "editAssocPartsWoReverse":   false,
+            "editCustDueDateWoReverse":  false,
+            "editDateSubCustWoReverse":  false,
+            "editProjContWoReverse":     false,
+            "editPopupWoReverseId":      false,
+            "editCatOnDiscrepTab":       false,
+            "editProcessOnDiscrepTab":   false,
+            "editDefLocOnDiscrepTab":    false,
+            "editDiscDescOnDiscrepTab":  false,
+            "editPopupWoReverseDisc":    false,
+            "editCauseOnCauseTab":       false,
+            "editCauseDescOnCauseTab":   false,
+            "editRskOnCauseTab":         false,
+            "editPrevDescOnCauseTab":    false,
+            "editRskDescOnCauseTab":     false,
+            "editPopupWoReverseWca":     false,
+            "editFlwCommOnFlwTab":       false,
+            "editDateActDueOnFlwTab":    false,
+            "editDateEffOnFlwTab":       false,
+            "editQtyEffOnFlwTab":        false,
+            "editUnitEffOnFlwTab":       false,
+            "editPopupWoReverseFlw":     false,
+            "custDueDateValidate":       false,
+            "dateSubmitToCustValidate":  false,
+            "consolidateTaskPlan":       false,
+            "disableTaskPlan":           false,
+            "allowTypeEditTaskPlanReq":  false,
+            "useProjectToProgram":       false,
+            "useRiskAssessment":         false,
+            "editLocationCodeWoReverse": false,
+            "enableApprovalRelation":    false,
+            "mustEnterEffectivenessText":false,
+            "calcWflDueWithDefFlwDays":  false,
+            "subtierSupplierValidate":   false,
+            "statusForTaskEmail":        false
+        };
     }
 
     validateNotificationTemplate(field) {
-        if (!this.domain.currentSelectedRecord.rskTypeExt[field]) {
+        if (!this.domain.currentSelectedRecord[field]) {
             return;
         }
         if (this.templateList && this.templateList.length > 0) {
             this.checkTemplateExist(field);
         } else {
             let params = {
-                "moduleType":   'CA',
+                "moduleType":   'RSK',
                 "businessUnit": this.userData.businessUnit
             };
-            return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+            this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -581,20 +495,85 @@ class RskTypeController extends ComponentController {
     }
 
     checkTemplateExist(field) {
-        for (let item of this.templateList) {
-            if (this.domain.currentSelectedRecord.rskTypeExt[field] == item.description) {
-                return;
+        let isFound = false;
+        this.templateList.forEach((item) => {
+            if (item.description == this.domain.currentSelectedRecord[field]) {
+                isFound = true;
             }
-        }
+        });
 
-        this.domain.currentSelectedRecord.rskTypeExt[field] =  "";
-        this.dataModified();
-        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK)
-            .then(() => {
+        if (!isFound) {
+            this.domain.currentSelectedRecord[field] = "";
+            this.dataModified();
+            this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.timeout(() => {
                     $(`#${field}`).focus();
                 }, 0);
             });
+        }
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelTaskPlanTemplate' ];
+        let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskEscalation', 'rskTypeVoidRevisionReassignment' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup (eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
+    }
+
+    validateRskType(params) {
+        if (this.isNullOrEmpty(params.rskType.type)) {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_RSK_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        if (params.rskType.scheduleAutomation == "A" && this.isNullOrEmpty(params.rskType.nextRunDate)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (!this.$state.current.name.includes('rsktypeactivation')) {
+                    this.domain.timeOfDayWarn = true;
+                    this.$state.go('app.rsktype.rsktypeactivation');
+                } else {
+                    this.doFocus("nextRunDate");
+                }
+            });
+            return false;
+        }
+        return true;
+    }
+
+    doFocus(focusId) {
+        if (focusId) {
+            $('#' + focusId).focus();
+        }
+    }
+
+    prepareDataForUi(record) {
+        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        this.convertDataForUi(record);
+        record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
     }
 }
 

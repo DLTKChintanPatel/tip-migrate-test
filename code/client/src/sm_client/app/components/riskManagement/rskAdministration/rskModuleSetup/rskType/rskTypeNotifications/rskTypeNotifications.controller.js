@@ -4,8 +4,8 @@
 import RskTypeController from '../rskType.controller';
 
 class rskTypeNotificationsController extends RskTypeController  {
-    constructor(rskTypeNotificationsService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeNotifications", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeNotificationsService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeNotifications", rskTypeService, dataService, $state, rskTypeDomain,$q, $scope, $timeout, messageDialogBoxService);
         this.rskTypeNotificationsService = rskTypeNotificationsService;
     }
 }

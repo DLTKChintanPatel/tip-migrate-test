@@ -1,9 +1,10 @@
-// LINT_TAG 56526AFDDA4672DF0F812A8FBAFFBE2B029C5068AEE53A79F6677A5E04F62D8A
+// LINT_TAG 2652CA0977D44C44286418FAF0903CB528F3E713398D4D3068EC2A6EE124112C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class RiDefaultCriteriaController extends ComponentController {
     constructor(name, dataService, ridefaultcriteriadomain, ridefaultcriteriaservice, $state, $stateParams, $q, $scope, $timeout) {
@@ -23,6 +24,7 @@ class RiDefaultCriteriaController extends ComponentController {
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         this.critRecord = {};
+        this.domain.allAttachmentBarSettings = [];
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -158,6 +160,11 @@ class RiDefaultCriteriaController extends ComponentController {
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.setupAttachBars(this.visibleAttachmentSettings);
         this.setupAttachBars(this.instructionAttachSettings);
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen() {
@@ -288,31 +295,35 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     saveDataToDb() {
-        this.critRecord.dateApproved = this.frmtDateDetailedToDate(this.critRecord.dateApproved, false);
-        this.critRecord.dateNextLoad = this.dateToFrmtDate(this.critRecord.dateNextLoad);
-        this.critRecord.hostLastImportDate = this.dateToFrmtDate(this.critRecord.hostLastImportDate);
-        this.critRecord.critDate = this.dateToFrmtDate(this.critRecord.critDate);
-        this.critRecord.dateExpires = this.critRecord.dateExpires ? this.dateToFrmtDate(this.critRecord.dateExpires) : null;
-        $log.info("saveDataToDb");
-        let params = {
-            "critRecord":   this.critRecord,
-            "businessUnit": this.userData.businessUnit,
-            "parentBu":     this.userData.masterBusinessUnit
-        };
-        this.dataService.updateRiDefaultCriteriaRecord(params).then(data => {
-            $log.info("saveDataToDb result: ", data);
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#riCommCriteriaParentWarningModal").modal("show");
-            } else {
-                this.activate();
-            }
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.critRecord.dateApproved = this.frmtDateDetailedToDate(this.critRecord.dateApproved, false);
+            this.critRecord.dateNextLoad = this.dateToFrmtDate(this.critRecord.dateNextLoad);
+            this.critRecord.hostLastImportDate = this.dateToFrmtDate(this.critRecord.hostLastImportDate);
+            this.critRecord.critDate = this.dateToFrmtDate(this.critRecord.critDate);
+            this.critRecord.dateExpires = this.critRecord.dateExpires ? this.dateToFrmtDate(this.critRecord.dateExpires) : null;
+            $log.info("saveDataToDb");
+            let params = {
+                "critRecord":   this.critRecord,
+                "businessUnit": this.userData.businessUnit,
+                "parentBu":     this.userData.masterBusinessUnit
+            };
+            this.dataService.updateRiDefaultCriteriaRecord(params).then(data => {
+                $log.info("saveDataToDb result: ", data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
+                } else {
+                    this.activate();
+                }
+            });
         });
     }
 
     cancelEdit() {
-        this.emptyDescriptionFields();
-        this.activate();
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.emptyDescriptionFields();
+            this.activate();
+        });
     }
 
     requiredToolChanged() {
@@ -703,6 +714,7 @@ class RiDefaultCriteriaController extends ComponentController {
     instAttachmentSaveEvent(attachmentGrp) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     openRiCriteriaHistory() {
