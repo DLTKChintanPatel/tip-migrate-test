@@ -1,4 +1,4 @@
-// LINT_TAG F73D141B2A0A7B0A2A411728E05993D227DF300B27EE22BF0BFC035C0D0D6018
+// LINT_TAG D451090C5DC9CDABF652DF42EE5A927C375202EA86A4B278FC2CB57CB9EB419D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1065,7 +1065,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.MACHINE_DATA_TEST_NAME AS MACHINE_DATA_TEST_NAME, \n"); //88
         sql.append("  " + riCommCritTable + ".MACHINE_DATA_TEST_NAME AS MACHINE_DATA_TEST_NAME_2, \n");
         sql.append("  RI_CRITERIA.TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED, \n"); //90
-        sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED \n"); //91
+        sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
+        sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
+        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2 \n");
+
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
@@ -1249,6 +1252,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setClassification((String) item[85]);
                 dto.setFirstarticle((String) item[87]);
                 dto.setMachineDataTestName((String) item[89]);
+                dto.setToolNumbersRequired((String) item[92]);
+                dto.setMinimumNumberToolsRequired(!isNull(item[93]) ? Long.valueOf(((Number)item[93]).toString()) : null);
             }
 
             response.add(dto);

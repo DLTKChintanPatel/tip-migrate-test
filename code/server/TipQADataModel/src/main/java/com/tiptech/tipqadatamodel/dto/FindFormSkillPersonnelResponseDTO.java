@@ -1,4 +1,4 @@
-// LINT_TAG 8DA50C7DC031FC15ED3D585206ED03C8B6400B88863A11D96C3AB926A65608F1
+// LINT_TAG 8CAE2F64DEA9AA9E258DA861A08546223304CEAE166DFFB0133D79000B55246B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import java.util.List;
 
 /**
