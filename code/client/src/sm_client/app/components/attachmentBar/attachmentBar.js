@@ -1,4 +1,4 @@
-// LINT_TAG CAB7F2F14AB9A9A809B2232E0D76876A229EB3B9B929CDAF0467DBDA828B31FB
+// LINT_TAG BCA40720681E2F33F13B3AEB33D8018FB38124C02202F6173486B354B647164D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -40,17 +40,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     dataService.directoryHandle = dataService.directoryHandle || null;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
-    thisScope.activateSecuredFileSystemAccess = false;
-    dataService.getActivateSecuredFileSystemAccess().then(result => result.data).then(data => {
-        thisScope.activateSecuredFileSystemAccess = data.message == 'TRUE';
-    });
     if (dataService.getUser()) {
         thisScope.userData =  dataService.getUser().getUserData();
         thisScope.businessUnitObj = thisScope.userData.businessUnitObj;
     }
     var self = $scope;
+    thisScope.activateSecuredFileSystemAccess = self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
         self.vari = self.dataService.returnLanguage();
+        thisScope.activateSecuredFileSystemAccess = self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     } );
     let dmTemplateWarningIssued = false;
     $scope.$on('DM_TEMPLATE_WARNING', function (event, arg) {
