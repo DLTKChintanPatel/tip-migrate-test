@@ -1,4 +1,4 @@
-// LINT_TAG FA33E7C6714B3453A45507BE63711E2A0F6461AE0CF37603F9922558B6B3274B
+// LINT_TAG CAB7F2F14AB9A9A809B2232E0D76876A229EB3B9B929CDAF0467DBDA828B31FB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -40,6 +40,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     dataService.directoryHandle = dataService.directoryHandle || null;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
+    thisScope.activateSecuredFileSystemAccess = false;
+    dataService.getActivateSecuredFileSystemAccess().then(result => result.data).then(data => {
+        thisScope.activateSecuredFileSystemAccess = data.message == 'TRUE';
+    });
     if (dataService.getUser()) {
         thisScope.userData =  dataService.getUser().getUserData();
         thisScope.businessUnitObj = thisScope.userData.businessUnitObj;
@@ -1150,11 +1154,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }
         } else {
             let downloadFile = function () {
-                // let globalEnable = true;
-                let globalEnable =
-                    dataService.getUser() && dataService.getUser().getUserData() && dataService.getUser().getUserData().setupObj &&
-                    dataService.getUser().getUserData().setupObj.enableSecuredFileSystem == 'T';
-                if (aFile.page || !window.showDirectoryPicker || !globalEnable || thisScope.moduleTypeUsesLegacy()) {
+                if (aFile.page || !window.showDirectoryPicker || !thisScope.activateSecuredFileSystemAccess || thisScope.moduleTypeUsesLegacy()) {
                     thisScope.downloadFileAsLegacy(aFile);
                 } else {
                     if (!thisScope.settings.isViewOnly) {

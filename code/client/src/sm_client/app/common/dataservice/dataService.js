@@ -1,4 +1,4 @@
-// LINT_TAG 73DB31BFA8CBF682BA9A5545D29904066A2F606C45A00B537857B17AC5331938
+// LINT_TAG 4CC5E06C76BF6D6A7CAADC085119A010BC26D56277C01F0CF8DA4DAA14512703
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10158,6 +10158,10 @@ class DataService {
 
     downloadMenuItemAccessReport(params) {
         return this.doPut('ac/getMenuItemAccessReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getActivateSecuredFileSystemAccess() {
+        return this.doPut('getActivateSecuredFileSystemAccess', {},  true);
     }
 
     static factory($q, $http, restService) {
