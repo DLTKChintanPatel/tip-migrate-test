@@ -3145,7 +3145,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_QUANTITY, PRIMARY_QUANTITY, ");
                 sql.append(" PRODUCT_CODE, PRODUCT_TRANSACTION_ID, PROCESS_FLAG, SUPPLIER_LOT_NUMBER ");
 
-                if (insertLotExpirationDate) {sql.append(" , LOT_EXPIRATION_DATE");}
+                if (insertLotExpirationDate) {sql.append(" , ORIGINATION_DATE");}
                 if (insertLotNumber) {sql.append(" , LOT_NUMBER ");}
                 sql.append(" )");
 
