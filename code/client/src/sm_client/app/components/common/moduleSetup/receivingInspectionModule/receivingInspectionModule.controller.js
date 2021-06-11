@@ -1,4 +1,4 @@
-// LINT_TAG DA1BA8C64A70B18C24CB708443AC9D2AC4B6327C081DCA6CA780F59DA2D698E1
+// LINT_TAG D8D509255B31C0B2ED34CA28FAB0E01163A4F4AA0C10369D8675BD8D1D381C60
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -56,13 +56,7 @@ class ReceivingInspectionModuleController {
         data.riPwadmin.allowMassUpdateRi = data.riPwadmin.allowMassUpdateRi == 'T' ? true : false;
         data.riPwadmin.alwApproveInsp = data.riPwadmin.alwApproveInsp == 'T' ? true : false;
         data.riPwadmin.alwUnapproveInsp = data.riPwadmin.alwUnapproveInsp == 'T' ? true : false;
-        if (data.riPwadmin.riPwadminExt) {
-            data.riPwadmin.allowUserToEditSrcInsp = data.riPwadmin.riPwadminExt.allowUserToEditSrcInsp === 'T' ? true : false;
-            data.riPwadmin.riPwadminExtPk =  data.riPwadmin.riPwadminExt.riPwadminPk;
-        } else {
-            data.riPwadmin.allowUserToEditSrcInsp = 'T';
-            data.riPwadmin.riPwadminExtPk = 0;
-        }
+        data.riPwadmin.allowUserToEditSrcInsp = data.riPwadmin.allowUserToEditSrcInsp === 'T' ? true : false;
         return data;
     }
 
@@ -96,12 +90,7 @@ class ReceivingInspectionModuleController {
         receivingInspection.alwUnapproveInsp = receivingInspection.alwUnapproveInsp == true ? 'T' : 'F';
         if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
-        receivingInspection.riPwadminExt = {
-            'allowUserToEditSrcInsp': receivingInspection.allowUserToEditSrcInsp ? 'T' : 'F',
-            'businessUnit':          receivingInspection.businessUnit,
-            'securityGroup':         receivingInspection.securityGroup,
-            'riPwadminPk':           receivingInspection.riPwadminExtPk
-        };
+        receivingInspection.allowUserToEditSrcInsp = receivingInspection.allowUserToEditSrcInsp == true ? 'T' : 'F';
         return receivingInspection;
     }
 

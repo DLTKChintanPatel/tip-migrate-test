@@ -1,4 +1,4 @@
-// LINT_TAG CE0802BE6253F15298918C7B8FA5DAC3E870544EF0F4CD2BB58182E4F91C612C
+// LINT_TAG F646AC8043FEF7E09C1BBEF87B475E7C1CCB01711C9452BECAE86F2D2A02121F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1155,8 +1155,16 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     this.loadCustomElementsData( this.ncLineItem.ncLetter );
                 }
                 // this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {

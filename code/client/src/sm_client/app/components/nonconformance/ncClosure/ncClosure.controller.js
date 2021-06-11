@@ -1,4 +1,4 @@
-// LINT_TAG 143A7581D8D94A07740F83AA7A535492367731F72CF87AA31760D117B7255A26
+// LINT_TAG EF3822B46489926F73FA7811630E9A557B74E4056A573FE1521BD6E5DF50D117
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1090,8 +1090,17 @@ class ncClosureController extends NonconformanceController {
                 }
                 // this.updateViews();
                 this.drawAsterisks();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     openTaskPlanning () {

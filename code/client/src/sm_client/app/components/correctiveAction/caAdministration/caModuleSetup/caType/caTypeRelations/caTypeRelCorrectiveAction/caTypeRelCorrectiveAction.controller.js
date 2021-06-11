@@ -30,15 +30,33 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelCorrectiveAction";
         this.gridGenericName = this.enums.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME;
+        
+        this.setEditingBasedOnMenuItemAccess();
+
+        if (!this.relationIsScreenReadOnly) {
+            this.relationIsScreenReadOnly = this.domain.showHistory;
+        }
+
+        this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
+            if (!this.relationIsScreenReadOnly) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.setEditingBasedOnMenuItemAccess();
+            }
+        });
+        
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.loadGridData.call(self);
+        });
+        this.loadGridData();
+    }
+
+    setEditingBasedOnMenuItemAccess() {
         if (this.userData.menuAccessMap.CAtsCorrectActionRelations182 && this.userData.menuAccessMap.CAtsCorrectActionRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.loadGridData.call(self);
-        });
-        this.loadGridData();
     }
 
     loadGridData() {

@@ -31,15 +31,33 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
+        
+        this.setEditingBasedOnMenuItemAccess();
+
+        if (!this.relationIsScreenReadOnly) {
+            this.relationIsScreenReadOnly = this.domain.showHistory;
+        }
+
+        this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
+            if (!this.relationIsScreenReadOnly) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.setEditingBasedOnMenuItemAccess();
+            }
+        });
+
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.loadGridData.call(self);
+        });
+        this.loadGridData();
+    }
+
+    setEditingBasedOnMenuItemAccess() {
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.loadGridData.call(self);
-        });
-        this.loadGridData();
     }
 
     loadGridData() {

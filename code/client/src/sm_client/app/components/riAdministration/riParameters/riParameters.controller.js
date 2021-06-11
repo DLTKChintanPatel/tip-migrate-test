@@ -1,7 +1,8 @@
-// LINT_TAG B2742A3BE0DCD0456687C40DF41C23F982BA87C6EEAD6875E017CBBA6D85309A
+// LINT_TAG 7FA0E08185C545F6A3064647D180F1E9FBC4D4D394AFD7657EB530B977EFB59F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class RiParametersController extends ComponentController {
     constructor(name, riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -16,6 +17,8 @@ class RiParametersController extends ComponentController {
         this.riParametersService = riParametersService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
+        this.hasSavedAttachmentBars = false;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -211,7 +214,8 @@ class RiParametersController extends ComponentController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                if (((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity()) || this.domain.identificationUILayoutChanged || this.domain.traceableResultUILayoutChanged || this.domain.nontraceableResultUILayoutChanged) {
+                if (((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity())
+                        || this.domain.identificationUILayoutChanged || this.domain.traceableResultUILayoutChanged || this.domain.nontraceableResultUILayoutChanged) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
