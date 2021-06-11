@@ -1,7 +1,8 @@
-// LINT_TAG 409E53FE1E4FD812E3DBCD146CFE303E2812C65B3A5B830A3765B8F5C999C15A
+// LINT_TAG 836C2448E95B328A241564507C253EB1CBCE08D882A577884AFF9B7B0A4C317C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class StandardClosureController extends CodeMaintenanceController {
     constructor(standardclosureservice, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -14,6 +15,7 @@ class StandardClosureController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.standardClosureService = standardclosureservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -43,32 +45,34 @@ class StandardClosureController extends CodeMaintenanceController {
     }
 
     saveData(record, memoText, textUpdated) {
-        let params = {
-            "isNew":         this.domain.newRecord,
-            "closureRecord": record,
-            "memoText":      this.removeHeadAndBodyTagsFromHTML(memoText),
-            "textUpdated":   textUpdated,
-            "businessUnit":  this.userData.businessUnit
-        };
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let params = {
+                "isNew":         this.domain.newRecord,
+                "closureRecord": record,
+                "memoText":      this.removeHeadAndBodyTagsFromHTML(memoText),
+                "textUpdated":   textUpdated,
+                "businessUnit":  this.userData.businessUnit
+            };
 
-        this.dataService.saveUpdateStandardClosure( params )
-            .then( data => {
-                $log.info( 'saveUpdateStandardClosure: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_STANDARD_CLOSURE_DESCRIPTION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_STANDARD_CLOSURE_DESCRIPTION);
-                        angular.element('#warningMess').modal('show');
+            this.dataService.saveUpdateStandardClosure( params )
+                .then( data => {
+                    $log.info( 'saveUpdateStandardClosure: ', data );
+                    if ( data.data.message ) {
+                        if ( data.data.message == "DUPLICATE_STANDARD_CLOSURE_DESCRIPTION" ) {
+                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_STANDARD_CLOSURE_DESCRIPTION);
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                            angular.element('#warningMess').modal('show');
+                        }
                     } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.domain.currentSelectedRecord = data.data.closureRecord;
+                        this.addOrUpdateToGridList();
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
-                } else {
-                    this.domain.currentSelectedRecord = data.data.closureRecord;
-                    this.addOrUpdateToGridList();
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
+                } );
+        });
     }
 
     addOrUpdateToGridList() {
@@ -90,18 +94,20 @@ class StandardClosureController extends CodeMaintenanceController {
     }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.currentSelectedRecord) {
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
             } else {
                 this.domain.saveCancel();
-                this.navToQueryTab();
+                this.segmentScope.$broadcast('CANCEL_DATA');
             }
-        } else {
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
+        });
     }
 
     createNewSegment() {

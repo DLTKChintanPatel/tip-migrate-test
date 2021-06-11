@@ -1,4 +1,4 @@
-// LINT_TAG 7C8A6E6F5331485C2D59F006DBEA3DAEB270195F43ACCE0E4DF21A5865A1BA5B
+// LINT_TAG F5B29408EFD94BC1088816A9422149EDEB230A38A8CC94ED4BCA710342D940C3
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller';
@@ -44,6 +44,8 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
 
         this.setupAttachBars(this.standardDispositionAttachSettings);
         this.setupAttachBars(this.dispositionDmAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.standardDispositionAttachSettings, this.dispositionDmAttachSettings ];
+
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.recordChange();
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 8A89C7F316DF3E616104BCACB1B3EE161B019E5EEB0983C7A2532DD76E8006C5
+// LINT_TAG B9B60FCC396C56CED96610E789AB91676C8E1DAC9124059AB5F40D02304AD6E1
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -8,6 +8,7 @@ import { openNcTaskCodeFindForm } from '../../../../../common/ncTaskCodeFindForm
 import {
     openPersonApprovalGroupModal
 } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
 
 class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     constructor(ncTaskPlanTemplateResultService, dataService, $state, nctaskplantemplatedomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -121,6 +122,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         };
 
         this.setupAttachBars(this.taskCodeAttachSettings);
+        this.allAttachmentBarSettings = [ this.taskCodeAttachSettings ];
 
         $scope.$on('tip:logout', () => {
             $log.info("ncTaskPlanTemplateResult tip:logout");
@@ -345,48 +347,52 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     }
 
     saveTaskCodeData() {
-        let data = [];
-        let param = {
-            "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
-            "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
-            "businessUnit":            this.selectedTaskCode.businessUnit,
-            "taskSequence":            this.selectedTaskCode.taskSequence || this.findNextSequenceNumber(),
-            "taskDesc":                this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
-            "assignTo":                this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
-            "preventPriorTaskEditSeq": this.selectedTaskCode.preventPriorTaskEditSeq,
-            "taskPlanType":            this.selectedTaskCode.taskPlanType,
-            "attachGrpTaskPlan":       this.selectedTaskCode.attachGrpTaskPlan,
-            "memoText":                this.selectedTaskCode.memoText
-        };
-        data.push(param);
-        if (!this.multiSelectTaskCodeFindForm) {
-            this.saveNctaskCodeTemplateData(data);
-        }
+        saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            let data = [];
+            let param = {
+                "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
+                "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
+                "businessUnit":            this.selectedTaskCode.businessUnit,
+                "taskSequence":            this.selectedTaskCode.taskSequence || this.findNextSequenceNumber(),
+                "taskDesc":                this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
+                "assignTo":                this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
+                "preventPriorTaskEditSeq": this.selectedTaskCode.preventPriorTaskEditSeq,
+                "taskPlanType":            this.selectedTaskCode.taskPlanType,
+                "attachGrpTaskPlan":       this.selectedTaskCode.attachGrpTaskPlan,
+                "memoText":                this.selectedTaskCode.memoText
+            };
+            data.push(param);
+            if (!this.multiSelectTaskCodeFindForm) {
+                this.saveNctaskCodeTemplateData(data);
+            }
+        });
     }
 
     rowCancelChanges() {
-        if (this.templateNameNewRecord == true) {
-            this.templateTaskCodeGridData.splice(this.selectedTaskCodeIndex, 1);
-            if (this.templateTaskCodeGridData.length > 0) {
-                if (this.selectedTaskCodeIndex == 0) {
-                    this.selectedTaskCode = this.templateTaskCodeGridData[this.selectedTaskCodeIndex];
-                } else {
-                    this.selectedTaskCodeIndex--;
-                    this.newRec = this.selectedTaskCodeIndex;
-                    this.selectedTaskCode = this.templateTaskCodeGridData[this.selectedTaskCodeIndex];
+        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            if (this.templateNameNewRecord == true) {
+                this.templateTaskCodeGridData.splice(this.selectedTaskCodeIndex, 1);
+                if (this.templateTaskCodeGridData.length > 0) {
+                    if (this.selectedTaskCodeIndex == 0) {
+                        this.selectedTaskCode = this.templateTaskCodeGridData[this.selectedTaskCodeIndex];
+                    } else {
+                        this.selectedTaskCodeIndex--;
+                        this.newRec = this.selectedTaskCodeIndex;
+                        this.selectedTaskCode = this.templateTaskCodeGridData[this.selectedTaskCodeIndex];
+                    }
+                    let dataGrid = getGridInstance(this.gridListContainer);
+                    dataGrid.selectRows(this.selectedTaskCode, false);
+                    this.getTaskCodeNotesData(this.selectedTaskCode);
                 }
-                let dataGrid = getGridInstance(this.gridListContainer);
-                dataGrid.selectRows(this.selectedTaskCode, false);
+            } else {
+                this.selectedTaskCode = this.selectedTaskCodeCopy;
+                this.templateTaskCodeGridData[this.selectedTaskCodeIndex] = this.selectedTaskCodeCopy;
                 this.getTaskCodeNotesData(this.selectedTaskCode);
             }
-        } else {
-            this.selectedTaskCode = this.selectedTaskCodeCopy;
-            this.templateTaskCodeGridData[this.selectedTaskCodeIndex] = this.selectedTaskCodeCopy;
-            this.getTaskCodeNotesData(this.selectedTaskCode);
-        }
 
-        this.taskCodeDataEdited = false;
-        this.templateNameNewRecord = false;
+            this.taskCodeDataEdited = false;
+            this.templateNameNewRecord = false;
+        });
     }
 
     getListGridConfigs() {
