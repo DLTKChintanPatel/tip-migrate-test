@@ -1,4 +1,4 @@
-// LINT_TAG 7C09FBA09C53770D629B3911407EFDAA3BA7129D5FD7D7E7CCD72E76CA9DF68F
+// LINT_TAG D7FDA4597EFBD928C27E2DD5F25437937E800F7463601061E9495423EF31BEAE
 'use strict';
 
 class Enums {
@@ -1659,6 +1659,18 @@ class Enums {
         // MD Program Code
         this.MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer";
         this.MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName";
+
+        //MD Process to defect relation
+        this.PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER = "mdProcessToDefectRelationGridContainer";
+        this.PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName";
+
+        //MD Program to project relation
+        this.PROGRAM_TO_PROJECT_LIST_GRID_CONTAINER = "mdProgramToProjectRelationGridContainer";
+        this.PROGRAM_TO_PROJECT_LIST_GRID_GENERIC_NAME = "mdProgramToProjectRelationGridGenericName";
+
+        //MD Program to project relation
+        this.PROJECT_TO_PROGRAM_LIST_GRID_CONTAINER = "mdProjectToProgramRelationGridContainer";
+        this.PROJECT_TO_PROGRAM_LIST_GRID_GENERIC_NAME = "mdProjectToProgramRelationGridGenericName";
     }
 }
 
