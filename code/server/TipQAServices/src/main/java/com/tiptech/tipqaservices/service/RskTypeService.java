@@ -75,12 +75,17 @@ import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.context.annotation.Scope;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import static java.util.Objects.isNull;
 
 /**
@@ -95,15 +100,16 @@ public class RskTypeService {
 
     @Autowired
     private RskTypeDAO rskTypeDAO;
-    
-    @Autowired
 
     @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private MemoService memoService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
-    
-    @Autowired
+
 
     @Autowired
     private SecurityDAO securityDAO;
