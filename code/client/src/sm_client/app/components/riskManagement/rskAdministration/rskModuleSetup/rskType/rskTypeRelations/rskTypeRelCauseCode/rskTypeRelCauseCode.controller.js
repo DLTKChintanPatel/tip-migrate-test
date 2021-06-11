@@ -13,8 +13,8 @@ import {
 import { openCauseCodeFindForm } from '../../../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 
 class RskTypeRelCauseCodeController extends RskTypeController {
-    constructor(rskTypeRelCauseCodeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelCauseCode", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelCauseCodeService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelCauseCode", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

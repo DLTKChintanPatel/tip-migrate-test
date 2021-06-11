@@ -11,10 +11,9 @@ import {
 } from '../../../../../grid/grid.controller';
 
 class RskTypeListController extends RskTypeController {
-    constructor(rskTypeListService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeList", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeListService, dataService, $state, rskTypeDomain,  $q, $scope,  $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeList", rskTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.rskTypeListService = rskTypeListService;
         this.parentScope = $scope.$parent.$parent;

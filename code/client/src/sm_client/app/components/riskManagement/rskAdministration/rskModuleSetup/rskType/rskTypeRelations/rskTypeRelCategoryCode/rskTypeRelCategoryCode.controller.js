@@ -13,8 +13,8 @@ import {
 import { openCategoryCodeFindForm } from '../../../../../../common/categoryCodeFindForm/categoryCodeFindForm.controller';
 
 class RskTypeRelCategoryCodeController extends RskTypeController {
-    constructor(rskTypeRelCategoryCodeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelCategoryCode", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelCategoryCodeService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelCategoryCode", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
