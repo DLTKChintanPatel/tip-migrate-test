@@ -1,11 +1,10 @@
-// LINT_TAG 943942D2DDD9C7E14E2B4EDAFF10157993F91A6F992D472201439545B125F1F
+// LINT_TAG B6211AE4CAAB0395FB463A005DA6FAD57D84476FDD28F8A3CA5830B59E227916
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import org.apache.logging.log4j.LogManager;
@@ -303,17 +302,4 @@ public class AttachmentController {
         }
         return response;
     }
-
-    @RequestMapping(value = "getActivateSecuredFileSystemAccess", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO getActivateSecuredFileSystemAccess() {
-        try {
-            return attachmentsService.getActivateSecuredFileSystemAccess();
-        } catch (Exception e) {
-            BaseDTO response = new BaseDTO();
-            response.setMessage(e.getMessage());
-            logger.error(e.getMessage(), e);
-            return response;
-        }
-    }
-
 }

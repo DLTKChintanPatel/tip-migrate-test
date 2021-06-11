@@ -1,14 +1,12 @@
-// LINT_TAG A3AA7F03041ADC7856883F777CE8CB49AAE37B685F4BF72AD5493370133F3B5
+// LINT_TAG 274F22D1E3FF7FB3D4FE1E4CEB8B768E817301F5BD9EF377D1764E4085ED9CB6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -322,15 +320,5 @@ public class AttachmentsService {
         }
 
         return attachGrp;
-    }
-
-    public BaseDTO getActivateSecuredFileSystemAccess() {
-        BaseDTO response = new BaseDTO();
-        if ("TRUE".equalsIgnoreCase(PropertyUtil.getSystemPropertiesValue("ACTIVATE_SECURED_FILE_SYSTEM_ACCESS"))) {
-            response.setMessage("TRUE");
-        } else {
-            response.setMessage("FALSE");
-        }
-        return response;
     }
 }
