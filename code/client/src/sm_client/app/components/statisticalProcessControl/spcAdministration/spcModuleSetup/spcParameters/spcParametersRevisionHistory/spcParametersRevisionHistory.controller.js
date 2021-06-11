@@ -1,4 +1,4 @@
-// LINT_TAG 56930BA3BBC1F37A0FFFBBFD3D849A8623A99090E84E60C251D5106EC4790580
+// LINT_TAG 2E33EF4CB48335854E3A9E4D76E26717CDB2C68678774EB448AA56BFDAF73631
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller';
@@ -77,8 +77,10 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.spcParametersRevisionHistoryGridContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
         });
     }
 
@@ -89,7 +91,11 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
             "mode": 'row'
         };
         gridConfig.paging = {
-            "pageSize": 15
+            "enabled":  false,
+            "pageSize": 8
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
