@@ -1,4 +1,4 @@
-// LINT_TAG 463BEAA19D2C4616AB2D7B71E34F1A707FBF0F49EDDB4B847CC4386E7D1B92EB
+// LINT_TAG 148E8AFFFBC42E85F6166DD627D3E09D2789815D69FE6AD5ADC29B00FAF862A5
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -74,7 +74,7 @@ class CommentsController extends RiParametersController {
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isFieldDisabled(),
             "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
