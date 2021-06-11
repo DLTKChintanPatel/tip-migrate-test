@@ -1,4 +1,4 @@
-// LINT_TAG F9949FBAA3D1B01AB841061630F65F8AFDED2B68BB04851A38C3A934D33274F7
+// LINT_TAG C4AC3BDFF47838CFD65912FB4C1197508CC713729AC6A4B223576DA5AE28F7A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -1213,9 +1214,105 @@ public class QueryDAO extends BaseDAO {
     }
 
     // Handles post processing for Date type query. Returns false if operation id specific implementation is not available.
-    // TODO: Complete Date type query post processing implementation.
     public boolean postProcessDateQuery(Object queryFieldValue, QuerySpecificDTO querySpecificDTO) throws Exception {
-        boolean conditionPassed = true;
+        boolean conditionPassed = false;
+        QOperation qOperation = querySpecificDTO.getOp();
+        String operationId = qOperation.getId();
+
+        if (isNull(queryFieldValue)) {
+            // Operation Id 110: Date which is blank
+            return "110".equals(operationId);
+        } else if ("111".equals(operationId)) {
+            // Operation Id 110: Date which is not blank
+            return true;
+        }
+
+        String backUpDateFormat = "MM/dd/yyyy";
+        Date currVal = dateUtils.getDateFromISOString(queryFieldValue.toString());
+        List<Object> objectTargetList = querySpecificDTO.getValues();
+        Date targetDateBegin;
+        Date targetDateEnd;
+        int fromDays = 0;
+        int toDays = 0;
+        int temp;
+
+        switch (operationId) {
+            // Date is on
+            case "101":
+                targetDateBegin = dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat);
+                targetDateEnd = dateUtils.addDay(targetDateBegin, 1);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date is before
+            case "102":
+                targetDateEnd = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat));
+                conditionPassed = currVal.before(targetDateEnd);
+                break;
+            // Date is after
+            case "103":
+                targetDateBegin = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat));
+                conditionPassed = currVal.after(targetDateBegin);
+                break;
+            // Date is between
+            case "104":
+                targetDateBegin = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat));
+                targetDateEnd = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(1), backUpDateFormat));
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in last X days
+            case "105":
+                fromDays = (((int) objectTargetList.get(0)) + 1) * (-1);
+                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentDBDate());
+                targetDateBegin = dateUtils.addDay(targetDateEnd, fromDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in next X days
+            case "106":
+                toDays = (((int) objectTargetList.get(0)));
+                targetDateBegin= dateUtils.getTruncateDBDate();
+                targetDateEnd = dateUtils.addDay(targetDateBegin, toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in between last X to Y days
+            case "107":
+                fromDays = (((int) objectTargetList.get(0)));
+                toDays = (((int) objectTargetList.get(1)));
+                if (fromDays < toDays) {
+                    temp = fromDays;
+                    fromDays = toDays;
+                    toDays = temp;
+                }
+                fromDays = fromDays * (-1);
+                toDays = toDays * (-1);
+                targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
+                targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in between next X to Y days
+            case "108":
+                fromDays = (((int) objectTargetList.get(0)));
+                toDays = (((int) objectTargetList.get(1)));
+                if (fromDays > toDays) {
+                    temp = fromDays;
+                    fromDays = toDays;
+                    toDays = temp;
+                }
+                targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
+                targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in between last X to next Y days
+            case "109":
+                fromDays = (((int) objectTargetList.get(0)));
+                toDays = (((int) objectTargetList.get(1)));
+                fromDays = fromDays * (-1);
+                targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
+                targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            default:
+                break;
+        }
         return conditionPassed;
     }
 }
