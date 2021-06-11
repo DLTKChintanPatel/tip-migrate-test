@@ -1501,7 +1501,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 STGInventoryTransaction stgInventoryTransaction = new STGInventoryTransaction();
                 BeanUtils.copyProperties(inventory, stgInventoryTransaction);
                 stgInventoryTransaction.setSerialNumber(navInv.get("Sernr").asText());
-                inventoryTransactionList.add(inventory);
+                stgInventoryTransaction.setTransactionQuantity(convertLongToBigDecimal(navInv.get("Labst").asLong()));
+                inventoryTransactionList.add(stgInventoryTransaction);
             }
         }
         return inventoryTransactionList;
