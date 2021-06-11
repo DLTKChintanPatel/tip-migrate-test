@@ -1,4 +1,4 @@
-// LINT_TAG 79CF4887EF632EC8E7A476A229C99E91C61F3E77A9AA89EA317A655E03753032
+// LINT_TAG 4F2D0BB0B0A82AB1C77C2575C21D6852E723D829ADED822F16F7C2F6E417C376
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4327,7 +4327,7 @@ public class CommonCodeMaintService {
         ResultAndMessage resultPair;
         ValidationType validation;
         GtType gtTypeMain = gtTypeDAO.getGtType(gType, businessUnit, businessUnitList);
-        if (warningAccepted.contains("workOrder") == false){
+        if (!isNull(warningAccepted) && warningAccepted.contains("workOrder") == false){
             validation = ValidationType.fromString(gtTypeMain.getWoValidate());
             resultPair = validationService.validateWorkOrder(workOrder, businessUnit, validation);
             if (addThisFailure(resultPair, validation, false)) {
