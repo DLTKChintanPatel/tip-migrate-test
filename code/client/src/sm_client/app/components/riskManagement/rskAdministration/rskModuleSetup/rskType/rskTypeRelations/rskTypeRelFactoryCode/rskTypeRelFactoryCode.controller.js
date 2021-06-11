@@ -13,8 +13,8 @@ import {
 import { openFactoryFindForm } from '../../../../../../common/factoryFindForm/factoryFindForm.controller';
 
 class RskTypeRelFactoryCodeController extends RskTypeController {
-    constructor(rskTypeRelFactoryCodeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelFactoryCode", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelFactoryCodeService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelFactoryCode", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

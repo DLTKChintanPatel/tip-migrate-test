@@ -1,4 +1,4 @@
-// LINT_TAG 841A8EED8F1A846C7A676394849BFEB4E0391C6E125067F05F7EB5B1767D9EB0
+// LINT_TAG CB68C408B3D5C40964421D4216FF768ABD1FE80A57D3139286A48940AC423683
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,7 +83,7 @@ class NcTaskPlanTemplateController extends ComponentController {
 
     allowFirst() {
         let result = (this.domain.selectedTemplateNameIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
+        if (this.domain.recordEdited == true || this.domain.taskCodeDataEdited) {
             result = false;
         }
         return result;
@@ -91,7 +91,7 @@ class NcTaskPlanTemplateController extends ComponentController {
 
     allowPrev() {
         let result = (this.domain.selectedTemplateNameIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
+        if (this.domain.recordEdited == true || this.domain.taskCodeDataEdited) {
             result = false;
         }
         return result;
@@ -101,7 +101,7 @@ class NcTaskPlanTemplateController extends ComponentController {
         let result = false;
         if (this.domain.templateNameList) {
             result = (this.domain.selectedTemplateNameIndex < (this.domain.templateNameList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
+            if (this.domain.recordEdited == true || this.domain.taskCodeDataEdited) {
                 result = false;
             }
         }
@@ -112,7 +112,7 @@ class NcTaskPlanTemplateController extends ComponentController {
         let result = false;
         if (this.domain.templateNameList) {
             result = (this.domain.selectedTemplateNameIndex < (this.domain.templateNameList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
+            if (this.domain.recordEdited == true || this.domain.taskCodeDataEdited) {
                 result = false;
             }
         }

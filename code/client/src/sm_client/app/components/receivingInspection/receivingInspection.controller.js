@@ -22,6 +22,8 @@ class ReceivingInspectionController extends ComponentController {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.timeout = $timeout;
         this.notificationService = notificationService;
+        this.domain.allAttachmentBarSettings = [];
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }

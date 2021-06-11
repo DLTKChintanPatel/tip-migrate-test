@@ -14,8 +14,8 @@ class RskTypeService {
         return this.dataService.deleteRskTypeRecord(params).then(result => result.data);
     }
 
-    updateSaveRskTypeRecord(params) {
-        return this.dataService.updateSaveRskTypeRecord(params).then(result => result.data);
+    saveOrUpdateRskType(params) {
+        return this.dataService.saveOrUpdateRskType(params).then(result => result.data);
     }
 
     static factory(dataService) {

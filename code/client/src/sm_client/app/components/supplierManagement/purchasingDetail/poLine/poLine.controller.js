@@ -1,4 +1,4 @@
-// LINT_TAG 7DB20055561D36553399BEED123EB1910C458450426651C43D68841634DA0A37
+// LINT_TAG 8E0610E967E98B7A9B970A385F22C3E728121899653A62BC551B9680C66CB036
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -166,6 +166,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.setupAttachBars(this.poLineNoteAttachSettings);
         this.setupAttachBars(this.clauseNotesAttachSettings);
+        this.poLineService.allAttachmentBarSettings = [ this.poLineNoteAttachSettings, this.clauseNotesAttachSettings ];
     }
 
     savePOLineNoteAttachments(attachmentGrp) {

@@ -1,4 +1,4 @@
-// LINT_TAG D9C56FD2D1B8F7B592B7EAD76FA8C82D575B154AAF76277F07F693DD04448B7F
+// LINT_TAG 44212C243F936BCCB02C6E585F727CB2D7E132BC3528CC9B1205493971E2DD7A
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class StandardDispositionDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentStandardDispositionGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
     createRecord() {
@@ -34,6 +35,7 @@ class StandardDispositionDomain {
     }
 
     clear () {
+        this.allAttachmentBarSettings = [];
         AP.set( this, {} );
     }
 
