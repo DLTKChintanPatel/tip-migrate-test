@@ -8,7 +8,6 @@
        desc: Create new history extension table SR_PN_CERT_AUDIT_EXT
 */
 
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
@@ -16,7 +15,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o200923b';
+  filename := 'o210624p';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -37,7 +36,7 @@ BEGIN
 			SR_PN_CERT_AUDIT_PK NUMBER(10,0) NOT NULL,
       SUPPLIER_REVISION NUMBER(10,0) NOT NULL,
 			CONSTRAINT SR_PN_CERT_AUDIT_EXT_PK PRIMARY KEY (SR_PN_CERT_AUDIT_PK)
-		);';
+		)';
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
@@ -45,7 +44,7 @@ BEGIN
 
 	BEGIN
 	  Execute Immediate
-		'CREATE INDEX SR_PN_CERT_AUDIT_EXT01 ON SR_PN_CERT_AUDIT_EXT (SR_PN_CERT_PK, SUPPLIER_REVISION);';
+		'CREATE INDEX SR_PN_CERT_AUDIT_EXT01 ON SR_PN_CERT_AUDIT_EXT (SR_PN_CERT_PK, SUPPLIER_REVISION)';
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;

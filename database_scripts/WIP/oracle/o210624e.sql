@@ -8,7 +8,6 @@
        desc: Create new history extension table SR_PART_NUM_STATUS_AUDIT_EXT
 */
 
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
@@ -16,7 +15,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o200923b';
+  filename := 'o210624e';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -38,7 +37,7 @@ BEGIN
       SUPPLIER_REVISION NUMBER(10,0) NOT NULL,
       USES_SUB_TIER_SUPPLIERS VARCHAR2(1 CHAR),
 			CONSTRAINT SR_PART_NUM_STAT_AUDIT_EXT_PK PRIMARY KEY (SR_PART_NUM_STATUS_AUDIT_PK)
-		);';
+		)';
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
@@ -46,7 +45,7 @@ BEGIN
 
 	BEGIN
 	  Execute Immediate
-		'CREATE INDEX SR_PART_NUM_STATUS_AUDIT_EXT01 ON SR_PART_NUM_STATUS_AUDIT_EXT (SR_PART_NUMBER_STATUS_PK, SUPPLIER_REVISION);';
+		'CREATE INDEX SR_PART_NUM_STATUS_AUDIT_EXT01 ON SR_PART_NUM_STATUS_AUDIT_EXT (SR_PART_NUMBER_STATUS_PK, SUPPLIER_REVISION)';
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;

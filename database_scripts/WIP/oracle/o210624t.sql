@@ -8,7 +8,6 @@
        desc: New History Table G_VENDOR_SUBTIERS_HIST // not tested
 */
 
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
@@ -16,7 +15,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o200923b';
+  filename := 'o210624t';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -57,7 +56,7 @@ BEGIN
 
 	
 	BEGIN
-	  Execute Immediate 'CREATE SEQUENCE  G_VENDOR_SUBTIERS_HIST_SEQ  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION';
+	  Execute Immediate 'CREATE SEQUENCE  G_VENDOR_SUBTIERS_HIST_SEQ  MINVALUE 0 MAXVALUE 9999999999999999999999999999 START WITH 1 INCREMENT BY 1 CACHE 20';
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
