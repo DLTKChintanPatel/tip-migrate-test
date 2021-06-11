@@ -241,13 +241,13 @@
                     selected for the specific RSK or NC Type established.</comment>
             </column>
         </property>
-        <property name="frcDsplyCaPop" type="string">
+        <property name="frcDsplyRskPop" type="string">
             <column length="1" name="FRC_DSPLY_RSK_POP" not-null="true">
                 <comment>Automatically Display Corrective Action Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at
                     the selected status to the user as soon as the Post Edit button is pressed.</comment>
             </column>
         </property>
-        <property name="frcCmpltCaPop" type="string">
+        <property name="frcCmpltRskPop" type="string">
             <column length="1" name="FRC_CMPLT_RSK_POP" not-null="true">
                 <comment>Complete Corrective Action Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design
                     specified required data fields before processing to the next status.</comment>
@@ -444,7 +444,7 @@
                     from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
             </column>
         </property>
-        <property name="printCaPopup" type="string">
+        <property name="printRskPopup" type="string">
             <column length="1" name="PRINT_RSK_POPUP" not-null="true">
                 <comment>Print Pop Up: When checked, sets the system to print the Corrective Action pop up</comment>
             </column>
@@ -577,7 +577,7 @@
                     However, unless the corresponding Status Activation step of WCA is also checked this parameter cannot be enforced.</comment>
             </column>
         </property>
-        <property name="fillCaWca" type="string">
+        <property name="fillRskWca" type="string">
             <column length="1" name="FILL_RSK_WCA" not-null="true">
                 <comment>Status WCA CA: When this box is checked (true), it means the Corrective Action Code must be present before processing can proceed beyond the status of
                     WCA. However, unless the corresponding Status Activation step of WCA is also checked this parameter cannot be enforced.</comment>
@@ -600,7 +600,7 @@
                 <comment>RSK Type Classification code</comment>
             </column>
         </property>
-        <property name="mustEnterCaDesc" type="string">
+        <property name="mustEnterRskDesc" type="string">
             <column length="1" name="MUST_ENTER_RSK_DESC" not-null="true">
                 <comment>User Must Enter a Corrective Action Description. This parameter controls whether the system forces the user to enter in a Corrective Action Description on
                     the Task Planning screen.Choices areN = No action if the user didn't enter a description.M = Message the user.P = Prevent the user from continuing until a
@@ -614,7 +614,7 @@
                     until a description has been entered.</comment>
             </column>
         </property>
-        <property name="forceCaSummary" type="string">
+        <property name="forceRskSummary" type="string">
             <column length="1" name="FORCE_RSK_SUMMARY" not-null="true">
                 <comment>Force Corrective Action Summary. When checked (T) True, the user is required to enter text into the RSK Summary.</comment>
             </column>
@@ -816,7 +816,7 @@
                     anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
             </column>
         </property>
-        <property name="forceCaDateIdentified" type="string">
+        <property name="forceRskDateIdentified" type="string">
             <column length="1" name="FORCE_RSK_DATE_IDENTIFIED" not-null="true">
                 <comment>Force Date Identified. When checked (T) True, the user is required to enter a date into the Date Identified field.</comment>
             </column>
@@ -975,7 +975,7 @@
         <property name="enditemSnValidate" type="string">
             <column length="1" name="ENDITEM_SN_VALIDATE" not-null="true"/>
         </property>
-        <property name="custCaNumberValidate" type="string">
+        <property name="custRskNumberValidate" type="string">
             <column length="1" name="CUST_RSK_NUMBER_VALIDATE" not-null="true"/>
         </property>
         <property name="lotNumValidate" type="string">
@@ -1064,7 +1064,7 @@
         <property name="editDateExtendedWoReverse" type="string">
             <column length="1" name="EDIT_DATE_EXTENDED_WO_REVERSE" not-null="true"/>
         </property>
-        <property name="editCaPriorityWoReverse" type="string">
+        <property name="editRskPriorityWoReverse" type="string">
             <column length="1" name="EDIT_RSK_PRIORITY_WO_REVERSE" not-null="true"/>
         </property>
         <property name="editAssocPartsWoReverse" type="string">

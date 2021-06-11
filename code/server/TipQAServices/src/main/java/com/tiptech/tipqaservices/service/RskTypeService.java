@@ -5,13 +5,10 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.service;
-
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
-import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
-//import com.tiptech.tipqadatamodel.dto.RskTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.RskType;
@@ -28,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeTaskPlanTemplate;
 //import com.tiptech.tipqadatamodel.dto.RskTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
@@ -63,6 +61,11 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelRequestDTO;
@@ -77,10 +80,16 @@ import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
+
 import static java.util.Objects.isNull;
 
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
@@ -121,36 +130,67 @@ public class RskTypeService {
     private MemoService memoService;
 
     @Autowired
+    private SecurityDAO securityDAO;
+
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
-    public RskTypeListResponseDTO getRskTypeList(RskTypeRequestDTO request) {
-        RskTypeListResponseDTO response = new RskTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<RskType> rskTypeList = new ArrayList<>();
-        if(isNullorEmpty(request.getUseRisk())) {
-            rskTypeList = rskTypeDAO.getRskTypeList(request.getType(), businessUnitList);
-        } else {
-            rskTypeList = rskTypeDAO.getRskTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk());
-        }
-        if(rskTypeList != null) {
-//            for (RskType rskType : rskTypeList) {
-//                if (rskType.getRskTypeExt() == null) {
-//                    RskTypeExt rskTypeExt = new RskTypeExt();
-//                    rskTypeExt.setUseEmailForRsk(gBusinessUnit.getUseEmailForCa());
-//                    rskTypeExt.setNotiTempltEscalation("Default RSK Escalation Template");
-//                    rskTypeExt.setNotiTempltReassigned("Default RSK Notification Template");
-//                    rskTypeExt.setNotiTempltWarnUser("Default RSK Escalation Template");
-//                    rskType.setRskTypeExt(rskTypeExt);
-//                } else {
-//                    rskType.getRskTypeExt().setRskType(null);
-//                    if (rskType.getRskTypeExt().getUseEmailForRsk() == null) {
-//                        rskType.getRskTypeExt().setUseEmailForRsk(gBusinessUnit.getUseEmailForCa());
-//                    }
-//                }
-//            }
-        }
+
+    public RskTypeResponseDTO getRskTypeList(BaseRequestDTO request) {
+        RskTypeResponseDTO response = new RskTypeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<RskType> rskTypeList = rskTypeDAO.getRskTypeList(businessUnitList);
         response.setRskTypeList(rskTypeList);
+        return response;
+    }
+
+    public RskTypeSaveOrUpdateResponseDTO saveOrUpdateRskType(RskTypeSaveOrUpdateRequestDTO request) {
+        RskTypeSaveOrUpdateResponseDTO response = new RskTypeSaveOrUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getRskType().getBusinessUnit());
+        RskType existingRecord = rskTypeDAO.getRskType(request.getRskType().getType(), businessUnitList);
+        RskType rskType = new RskType();
+        if (request.isIsNew()) {
+            if (!isNull(existingRecord)) {
+                response.setMessage("DUPLICATE_RSK_TYPE");
+                return response;
+            }
+        } else if (!isNull(existingRecord)) {
+            BeanUtils.copyProperties(existingRecord, rskType);
+        } else {
+            response.setMessage("RSK_TYPE_NOT_FOUND");
+            return response;
+        }
+        BeanUtils.copyProperties(request.getRskType(), rskType);
+        Date now = dateUtils.getCurrentDBDate();
+        rskType.setDateModified(now);
+        rskType.setWhoModified(userInfo.getLoginId());
+        rskType.setTypeRev(rskType.getTypeRev() + 1);
+
+        if (!isNull(rskType.getNextRunDate())
+                && (isNull(existingRecord) || isNull(existingRecord.getNextRunDate()) ||
+                (!existingRecord.getNextRunDate().equals(rskType.getNextRunDate()) &&
+                        DateUtils.addDay(existingRecord.getNextRunDate(), -1).equals(rskType.getNextRunDate())))) {
+            Calendar calNextRunDate = Calendar.getInstance();
+            calNextRunDate.setTime(now);
+            Calendar calTime = Calendar.getInstance();
+            calTime.setTime(rskType.getNextRunDate());
+
+            calNextRunDate.set(Calendar.HOUR, calTime.get(Calendar.HOUR));
+            calNextRunDate.set(Calendar.MINUTE, calTime.get(Calendar.MINUTE));
+            calNextRunDate.set(Calendar.SECOND, 0);
+            calNextRunDate.set(Calendar.MILLISECOND,0);
+            rskType.setNextRunDate(calNextRunDate.getTime());
+        }
+
+        if (request.isIsCommentsUpdated()) {
+            rskType.setCommentsMtsn(memoService.saveMemo("RSK", rskType.getBusinessUnit(), request.getComments(), rskType.getCommentsMtsn()));
+            // TODO: Update memo hist ?
+        }
+        rskTypeDAO.saveOrUpdateRskType(rskType, request.isIsNew());
+        response.setRskType(rskType);
         return response;
     }
     
