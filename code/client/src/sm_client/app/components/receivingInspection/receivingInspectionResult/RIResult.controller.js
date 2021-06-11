@@ -1,4 +1,4 @@
-// LINT_TAG CB8DB8C8FEC77CC4747B0053B72FE3636F3595D80EEFC98880D3DFF9C9791CDB
+// LINT_TAG A7756953437A576F5DDA088984A6F96F2622688867B3AA92F1AC6EEA4F2F7D2A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -306,6 +306,7 @@ class RIResultController extends ReceivingInspectionController {
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.setupAttachBars(this.faiScopeSettings);
+        this.domain.allAttachmentBarSettings = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
     }
 
     loadResultRemarks() {
@@ -511,10 +512,21 @@ class RIResultController extends ReceivingInspectionController {
                 }
             });
             if (critCodes.length > 0) {
+                if (this.domain.riSetup.toolNumbersEntered == 'P') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.inspectionComplete(true);
+                            }
+                        });
+                }
                 isValid = false;
-                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                warningMessage = warningMessage.replace("%1%", critCodes);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
 

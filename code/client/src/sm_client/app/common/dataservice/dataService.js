@@ -1,4 +1,4 @@
-// LINT_TAG 8D4F4BE96320722192A1D6D3A3B7264B3780FAD8AC823FFF69EDDF408BD07F3D
+// LINT_TAG 73DB31BFA8CBF682BA9A5545D29904066A2F606C45A00B537857B17AC5331938
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -41,6 +41,32 @@ class DataService {
         this.activityCheckInterval = 20; //In minutes
         this.sessionTimeout = {};
         this.pollForLoggedInUsersTimeout = null;
+
+        this.directoryHandle = null;
+        this.savedFiles = [];
+        this.editedFiles = [];
+    }
+
+    deleteFilesFromDirectory () {
+        let savedFiles = this.savedFiles;
+        this.savedFiles = [];
+        this.editedFiles = [];
+        return Promise.all(savedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
+    }
+
+    deleteEditedFilesFromDirectory () {
+        let editedFiles = this.editedFiles;
+        this.savedFiles = this.savedFiles.filter(aFile => editedFiles.findIndex(otherFile => otherFile.filename == aFile.filename) == -1);
+        this.editedFiles = [];
+        return Promise.all(editedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
     }
 
     getUserActivityCheckInterval() {

@@ -204,6 +204,12 @@ class RskTypeController extends ComponentController {
         this.scope.$broadcast("CANCEL_RSK_TYPE_CHANGES");
     }
 
+                'notiTempltWarnUser':      'Default RSK Escalation Template',
+                'notiTempltEscalation':    'Default RSK Escalation Template',
+                'notiTempltAssigned':      'Default RSK Escalation Template',
+                'notiTempltApproved':      'Default RSK Escalation Template',
+                'notiTempltTaskCompleted': 'Default RSK Escalation Template',
+                'notiTempltReassigned':    'Default RSK Notification Template',
     toggleHistory() {
         if (!this.domain.showHistory) {
             if (this.domain.currentSelectedRecord) {

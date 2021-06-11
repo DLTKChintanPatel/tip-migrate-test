@@ -1,4 +1,4 @@
-// LINT_TAG FDB4994AFF2A6A06F5D70CABDD4992606E45067A0DA45CDFC62D088B5558A51F
+// LINT_TAG 7C09FBA09C53770D629B3911407EFDAA3BA7129D5FD7D7E7CCD72E76CA9DF68F
 'use strict';
 
 class Enums {
@@ -55,6 +55,10 @@ class Enums {
         this.SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer";
         this.SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName";
         this.SM_LETTER_TYPE_GENERIC_NAME = "smLetterTypeGenericName";
+        this.SUPPLIER_TYPE_LIST_GRID_CONTAINER = 'supplierTypeListGridContainer';
+        this.SUPPLIER_TYPE_LIST_GRID_GENERIC_NAME = 'supplierTypeList';
+        this.CAPABILITY_CODE_LIST_GRID_CONTAINER = 'capabilityCodeListGridContainer';
+        this.CAPABILITY_CODE_LIST_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName';
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';

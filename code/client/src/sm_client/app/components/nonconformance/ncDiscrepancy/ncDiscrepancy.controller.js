@@ -1,4 +1,4 @@
-// LINT_TAG 41D8E4075F661A11875F9809C37105F92B269E4736096AC51B6AAE695E01AAE0
+// LINT_TAG D69DB8A92BA6C442A614A6FA7A2CE23A6086662B6684B10FD1BEDA2767C18893
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2874,8 +2874,18 @@ class ncDiscrepancyController extends NonconformanceController {
                 } else if (this.ncLineItem) {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.subAssyView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     validatePartNum () {

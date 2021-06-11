@@ -1,4 +1,4 @@
-// LINT_TAG AAC2C300971E676EB38F16A315FDF59BA90AC8EED86E6CB7E9BD691890946CC8
+// LINT_TAG 7ED18546171C181140EDD43B29EE166B9F71FD9DA2E285698B5A44C8C5FB8F00
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
@@ -48,6 +48,8 @@ class ProcedureCodeListController extends ProcedureCodeController {
             "paginate": false
         });
         this.domain.routingListGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

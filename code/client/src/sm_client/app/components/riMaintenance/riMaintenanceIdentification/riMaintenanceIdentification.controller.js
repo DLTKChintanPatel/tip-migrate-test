@@ -1,4 +1,4 @@
-// LINT_TAG E51F643B4AB410F0EC5F4F8F15D0F1CA6696C52ED3F1CBCC7B2778FE40608E77
+// LINT_TAG C6081CDFD14C9F5549FD7F9BEB0B7065120B2A6DB46BAEFF9BA76C05A07FC7AA
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1561,7 +1561,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false, // this.domain.riSetup.factoryValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['factoryCode'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               10,
                 "bindValue":               "factoryCode",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -1642,7 +1642,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               8,
                 "bindValue":               "warehouse",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,

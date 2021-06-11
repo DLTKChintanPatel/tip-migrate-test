@@ -1,4 +1,4 @@
-// LINT_TAG 49F999C3B7C35324C4F1588FFFCFAF92CBA6548130595649381BE8C61EC65F58
+// LINT_TAG B65C96E5E9B55EF06566483B6541BA794554FD4045EFD7C6B69D1699F3994FDB
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -29,6 +29,8 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.createMapSource();
+            self.sortOptions = null;
+            self.filter = null;
             self.updateGridRow();
         } );
 

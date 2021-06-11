@@ -1,3 +1,4 @@
+// LINT_TAG E7ED44B331BD4DE3075CF90BCEA21A34CBACE5A797753A76EEF427FF240A8CDE
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +13,10 @@ class CapabilityCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
     createRecord() {

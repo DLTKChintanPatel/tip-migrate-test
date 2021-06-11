@@ -1,4 +1,4 @@
-// LINT_TAG 9B82F20B69E8912977744FA47586A9EE6A5508EC8D780F00C0CD582276163626
+// LINT_TAG 208BB72FBC74124270F03BFB3510EF460241D852F2F488B1F31C3269C7FC9B91
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -804,6 +804,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
+                if (this.critRecord.toolNumbersRequired == "T"  && this.critRecord.minimumNumberToolsRequired == 0) {
+                    this.critRecord.minimumNumberToolsRequired = 1;
+                }
+                if (this.critRecord.toolNumbersRequired == "T" && this.domain.requiredToolsList.length > this.critRecord.minimumNumberToolsRequired) {
+                    this.critRecord.minimumNumberToolsRequired = this.domain.requiredToolsList.length;
+                }
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 // this.critRecord.requiredToolsList = this.domain.requiredToolsList;
