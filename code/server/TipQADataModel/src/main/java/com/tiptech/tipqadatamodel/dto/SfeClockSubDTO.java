@@ -1,3 +1,4 @@
+// LINT_TAG 7F3A43CAC02950C645F364782710B6F498D846D6AC692D479DEE95270D7EC9B3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;

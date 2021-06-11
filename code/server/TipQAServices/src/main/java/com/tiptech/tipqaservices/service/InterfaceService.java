@@ -1,4 +1,4 @@
-// LINT_TAG F812D0F0713DCB9F3B90D51989A81B92C2BD7EE770E7636A6FAFA73C2873FDB8
+// LINT_TAG C3A5FCD21247CBEDFC894894609516AF819131619B5CBAFBFDB3FCFAEED74A1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,10 +111,11 @@ import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
@@ -130,25 +131,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
-
-import java.io.IOException;
-import java.net.UnknownHostException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
 import com.tiptech.tipqaservices.util.AgentUtil;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -163,6 +146,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.naming.NamingException;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.UnknownHostException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -239,7 +236,7 @@ public class InterfaceService {
         }
         Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
 
-        if(response){
+        if(response && request.isIsCreating()){
             Session session = sessionFactory.getCurrentSession();
             GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit(), session);
             businessUnitService.handleAgentsDefaultData(businessUnit, session, request.getMrpType());
@@ -747,7 +744,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgSerialNum.class,"serialNum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgReceiverDates.class, "receiverDates");
                     classes.add(columnsSet3);
                 }
@@ -1913,7 +1910,7 @@ public class InterfaceService {
                         serialNumGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
                         List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(serialNumGridDataQueryDTO);
                         gridResults.setStgSerialNumData(stgSerialNumData);
-                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                             AgentMaintenanceGridDataQueryDTO<StgReceiverDates> receiverDatesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgReceiverDates.class, request, false);
                             receiverDatesGridDataQueryDTO.setHostMrpType(null);
                             receiverDatesGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);

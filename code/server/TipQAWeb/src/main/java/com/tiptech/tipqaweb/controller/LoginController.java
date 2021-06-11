@@ -1,4 +1,4 @@
-// LINT_TAG 1C2A559D69D1197A76395F78518CDEB929D9F089911818FC26A69BA43EB9CDE7
+// LINT_TAG 3600469CEE22ABE72DD5667849C6C33AA909FCE557869650E87E3E6B9EA67C0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
@@ -354,7 +353,7 @@ public class LoginController {
                 response.setUserParameters(userParamsResp);
             }
 
-            if(!StringHelper.isNullorEmpty(userParamsResp.get("businessUnit"))) {
+            if(!isNullorEmpty(userParamsResp.get("businessUnit"))) {
                 requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
             }
 

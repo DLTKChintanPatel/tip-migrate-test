@@ -1,4 +1,4 @@
-// LINT_TAG F1944C658F7C6E7C4B3186D73B4B2EB7FF57E0D1036F8BCAECAE6D46F5A2B78F
+// LINT_TAG 11AC97B3E293598C160FA70ABE14CA0E5A17C6C91F30E7325B35EF91D1DB32B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,19 +9,13 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.CaApprovals;
-import com.tiptech.tipqadatamodel.domain.RskType;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCaCdRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCategoryCdRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCcCdRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeDefectLocationRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeFactoryCodeRel;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 //import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 //import com.tiptech.tipqadatamodel.domain.RskTypeStdLnRel;
-import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeTaskPlanTemplate;
 //import com.tiptech.tipqadatamodel.dto.RskTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -34,8 +28,6 @@ import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeDefectLocRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeStdLnRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 //import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
@@ -71,7 +63,6 @@ import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeStdLnRelListResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeStdLnRelRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeStdLnRelUpdateSaveRequestDTO;
@@ -92,18 +83,6 @@ import java.util.Map;
 
 import static java.util.Objects.isNull;
 
-import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-
 /**
  *
  * @author Selva
@@ -118,16 +97,13 @@ public class RskTypeService {
     private RskTypeDAO rskTypeDAO;
     
     @Autowired
-    private UtilDAO utilDAO;
 
     @Autowired
-    private UserInfo userInfo;
 
     @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
-    private MemoService memoService;
 
     @Autowired
     private SecurityDAO securityDAO;

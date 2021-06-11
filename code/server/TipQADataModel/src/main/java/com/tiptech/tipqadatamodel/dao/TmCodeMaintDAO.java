@@ -1,4 +1,4 @@
-// LINT_TAG DFA347968ADC6C67179B59924702761D2D85636DCAE35963BBDCFEEFA1089D49
+// LINT_TAG 7633493536D931F2020C6CACE6D28CBC5C71FB9035951D29063913FDA4A70065
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,17 +16,6 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
-import java.math.BigDecimal;
-import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-
-import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SkillPersonnelDataDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -42,6 +31,13 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
