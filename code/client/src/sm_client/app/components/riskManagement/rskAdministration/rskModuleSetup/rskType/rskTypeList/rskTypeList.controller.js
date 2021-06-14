@@ -106,7 +106,7 @@ class RskTypeListController extends RskTypeController {
             let dataGrid = getGridInstance(self.rskTypeListGridContainer);
 
             if (this.domain.rskTypeGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
+            //  let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
