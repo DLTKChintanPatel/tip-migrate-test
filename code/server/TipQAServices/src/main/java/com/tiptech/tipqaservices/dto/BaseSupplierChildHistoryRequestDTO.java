@@ -1,8 +1,9 @@
-// LINT_TAG 400EB77B5C2744296DDE1E21F56F03B5B39F12208A4E320D095079E4BEE4E184
+// LINT_TAG F2C249D3F3893BA59EE172163B04265457416AB1A3B200AF35777DAAB94CA7CB
 package com.tiptech.tipqaservices.dto;
 
 public class BaseSupplierChildHistoryRequestDTO extends BaseSupplierHistoryRequestDTO {
     private String siteCode;
+    private boolean activateSupplierBySiteCode;
     private long supplierRevision;
 
     public long getSupplierRevision() {
@@ -19,6 +20,14 @@ public class BaseSupplierChildHistoryRequestDTO extends BaseSupplierHistoryReque
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public boolean isActivateSupplierBySiteCode() {
+        return activateSupplierBySiteCode;
+    }
+
+    public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
     }
 
     @Override

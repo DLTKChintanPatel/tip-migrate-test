@@ -1,4 +1,4 @@
-// LINT_TAG 80C2A6A6C77C74E9BA100B8E085A9815D58C1545EC9D4597B914863321B44865
+// LINT_TAG D84499F5BAD72B96DBB70E2A836BF8431694D2841FDA762AE313B50FC2153B23
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -27,6 +27,11 @@ public class SmProcessCapabilityHistory implements SupplierHistoryResponseInt {
     private Long processMtsn;
     private long attachmentGrp;
     private String origBusinessUnit;
+    private String processSpec;
+    private String processSRev;
+    private String processCategory;
+    private String processIntS;
+    private String processIntSRev;
 
     public long getSrPCodesHistPk() {
         return srPCodesHistPk;
@@ -170,5 +175,45 @@ public class SmProcessCapabilityHistory implements SupplierHistoryResponseInt {
     @Override
     public long getAttachmentGrpForHistory() {
         return attachmentGrp;
+    }
+
+    public String getProcessSpec() {
+        return processSpec;
+    }
+
+    public void setProcessSpec(String processSpec) {
+        this.processSpec = processSpec;
+    }
+
+    public String getProcessSRev() {
+        return processSRev;
+    }
+
+    public void setProcessSRev(String processSRev) {
+        this.processSRev = processSRev;
+    }
+
+    public String getProcessCategory() {
+        return processCategory;
+    }
+
+    public void setProcessCategory(String processCategory) {
+        this.processCategory = processCategory;
+    }
+
+    public String getProcessIntS() {
+        return processIntS;
+    }
+
+    public void setProcessIntS(String processIntS) {
+        this.processIntS = processIntS;
+    }
+
+    public String getProcessIntSRev() {
+        return processIntSRev;
+    }
+
+    public void setProcessIntSRev(String processIntSRev) {
+        this.processIntSRev = processIntSRev;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 30775BC1D5CD5E1508E3CA68F6E4C14EE8EBF92F0C073154FB666B55C698A4E1
+// LINT_TAG 998D2D86C5C3ED5CCCE86EC2F63093DD0ED952C990E49F30A60EC3374796B0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2714,7 +2714,8 @@ public class SupplierMasterService {
     public BaseSupplierHistoryListResponseDTO getAddressesBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
         BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
         List<SmAddressHistory> historyList = supplierMasterHistDAO.getAddressesBySupplierRevision(req.getSupplierNumber(),
-                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+                req.isActivateSupplierBySiteCode() ? req.getSiteCode(): null,
+                req.getSupplierRevision(), req.getBusinessUnit());
         for(SmAddressHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }

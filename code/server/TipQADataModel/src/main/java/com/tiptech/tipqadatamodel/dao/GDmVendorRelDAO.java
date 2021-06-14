@@ -1,4 +1,4 @@
-// LINT_TAG 1BCAE819831731562CD03AB0E5F3B993952AB5D73D708175A710EA871B64B963
+// LINT_TAG B5D782E2E0D16AC0E813FE831E18C3F2560BCA712CBC8A5D4AD9F1F872FB0E40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -214,7 +213,7 @@ public class GDmVendorRelDAO {
                     BeanUtils.copyProperties(dmVendorRel, dmVendorRelWithSite);
                     dmVendorRelWithSite.setSiteCode(siteCode);
                     session.save(dmVendorRelWithSite);
-                    GDmVendorRelHist gDmVendorRelHist = makeHistoryObjectForDmVendorRel(dmVendorRel, supplierRevision, false);
+                    GDmVendorRelHist gDmVendorRelHist = makeHistoryObjectForDmVendorRel(dmVendorRelWithSite, supplierRevision, false);
                     session.save(gDmVendorRelHist);
                 }
             }

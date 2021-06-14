@@ -1,4 +1,4 @@
-// LINT_TAG 5F8BDE1789151631FD5A23F98EB007EA1162C2169936CF7B5695F1F50E747C75
+// LINT_TAG 3753DC32D2EC455576255841482EE976510FA62D6FEFE985B0F12A69AF568AFD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
@@ -32,8 +32,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static java.util.Objects.isNull;
-
 @Repository(value = "SupplierMasterHistDAO")
 @Transactional
 public class SupplierMasterHistDAO extends BaseDAO {
@@ -59,9 +57,11 @@ public class SupplierMasterHistDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder();
         sb.append(" (")
                 .append(String.format("SELECT MAX(%s) FROM %s \n", histTableIdentityColumn, tableName))
-                .append(String.format("WHERE %s = %s\n", supplier.getLeft(), supplier.getRight()))
-                .append(String.format("AND %s = %s\n", siteCode.getLeft(), siteCode.getRight()))
-                .append(String.format("AND %s = %s\n", businessUnit.getLeft(), businessUnit.getRight()))
+                .append(String.format("WHERE %s = %s\n", supplier.getLeft(), supplier.getRight()));
+        if (siteCode != null) {
+            sb.append(String.format("AND %s = %s\n", siteCode.getLeft(), siteCode.getRight()));
+        }
+        sb.append(String.format("AND %s = %s\n", businessUnit.getLeft(), businessUnit.getRight()))
                 .append(String.format("AND %s <= %s\n", supplierRevision.getLeft(), supplierRevision.getRight()))
                 .append("GROUP BY ").append(mainTableIdentityColumn)
                 .append(")\n");
@@ -69,13 +69,13 @@ public class SupplierMasterHistDAO extends BaseDAO {
     }
 
     public String getHistPkConditionForSupplierChildWithExt(String tableName,
-                                                     Pair<String, String> supplier,
-                                                     Pair<String, String> siteCode,
-                                                     Pair<String, String> businessUnit,
-                                                     Pair<String, String> supplierRevision,
-                                                     String mainTableIdentityColumn,
-                                                     String histTableIdentityColumn,
-                                                     String extensionHistTableName) {
+                                                            Pair<String, String> supplier,
+                                                            Pair<String, String> siteCode,
+                                                            Pair<String, String> businessUnit,
+                                                            Pair<String, String> supplierRevision,
+                                                            String mainTableIdentityColumn,
+                                                            String histTableIdentityColumn,
+                                                            String extensionHistTableName) {
         StringBuilder sb = new StringBuilder();
         sb.append(" (")
                 .append(String.format("SELECT MAX(%s.%s) FROM %s \n", tableName, histTableIdentityColumn, tableName))
@@ -108,7 +108,12 @@ public class SupplierMasterHistDAO extends BaseDAO {
         sql.append("SR_P_CODES_HIST.SITE_CODE, \n");
         sql.append("SR_P_CODES_HIST.PROCESS_MTSN, \n");
         sql.append("SR_P_CODES_HIST.ATTACHMENT_GRP, \n");
-        sql.append("SR_P_CODES_HIST.ORIG_BUSINESS_UNIT \n");
+        sql.append("SR_P_CODES_HIST.ORIG_BUSINESS_UNIT, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_SPEC, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_S_REV, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_CATEGORY, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_INT_S, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_INT_S_REV \n");
         sql.append("FROM SR_P_CODES_HIST\n");
         sql.append("LEFT JOIN SR_P_CODE_STATUS ON SR_P_CODES_HIST.STATUS = SR_P_CODE_STATUS.STATUS_CODE \n");
         sql.append("    AND SR_P_CODE_STATUS.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
@@ -142,20 +147,25 @@ public class SupplierMasterHistDAO extends BaseDAO {
             capability.setSrPCodesHistPk(((BigDecimal) process[i++]).longValueExact());
             capability.setSupplierRevision(((BigDecimal) process[i++]).longValueExact());
             capability.setSrPCodesPk(((BigDecimal) process[i++]).longValueExact());
-            capability.setProcessCode((String) process[i++]);
-            capability.setProcessDescription((String) process[i++]);
-            capability.setSupplierNumber((String) process[i++]);
+            capability.setProcessCode(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setProcessDescription(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setSupplierNumber(StringHelper.getStringValueFromQueryResult(process[i++]));
             capability.setAddDate((Date) process[i++]);
-            capability.setStatus((String) process[i++]);
-            capability.setStatusDescription((String) process[i++]);
-            capability.setLoginId((String) process[i++]);
-            capability.setRStatus((String) process[i++]);
-            capability.setBusinessUnit((String) process[i++]);
-            capability.setSiteCode((String) process[i++]);
+            capability.setStatus(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setStatusDescription(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setLoginId(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setRStatus(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setBusinessUnit(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setSiteCode(StringHelper.getStringValueFromQueryResult(process[i++]));
             capability.setProcessMtsn((process[i] != null) ? ((BigDecimal) process[i]).longValueExact() : 0L);
             i++;
             capability.setAttachmentGrp(((BigDecimal) process[i++]).longValueExact());
-            capability.setOrigBusinessUnit((String) process[i++]);
+            capability.setOrigBusinessUnit(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setProcessSpec(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setProcessSRev(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setProcessCategory(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setProcessIntS(StringHelper.getStringValueFromQueryResult(process[i++]));
+            capability.setProcessIntSRev(StringHelper.getStringValueFromQueryResult(process[i++]));
             processCapability.add(capability);
         }
         return processCapability;
@@ -163,26 +173,26 @@ public class SupplierMasterHistDAO extends BaseDAO {
 
     public List<SmDocumentHistory> getDocumentsForSupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
         StringBuilder sql = new StringBuilder();
-        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
-        sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
-        sql.append( "       DM_DOCUMENT.DOC_TITLE, \n" );
-        sql.append( "       DM_DOCUMENT.DOC_REV, \n" );
-        sql.append( "       DM_DOCUMENT.DM_STATUS, \n" );
-        sql.append( "       DM_DOCUMENT.DM_TYPE_CODE, \n" );
-        sql.append( "       DM_DOCUMENT.DM_CATEGORY, \n" );
-        sql.append( "       DM_DOCUMENT.DEPT_NUMBER, \n" );
-        sql.append( "       DM_DOCUMENT.DOC_AUTHOR, \n" );
-        sql.append( "       DM_DOCUMENT.OWNER, \n" );
-        sql.append( "       DM_DOCUMENT.DATE_MODIFIED, \n" );
-        sql.append( "       DM_DOCUMENT.FILENAME, \n" );
-        sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
-        sql.append( "       DM_DOCUMENT.DMRSN, \n" );
-        sql.append( "       G_DM_VENDOR_REL_HIST.G_DM_VENDOR_REL_HIST_PK, \n" );
-        sql.append( "       G_DM_VENDOR_REL_HIST.R_STATUS, \n" );
-        sql.append( "       G_DM_VENDOR_REL_HIST.SUPPLIER_REVISION \n" );
-        sql.append( "FROM DM_DOCUMENT \n" );
-        sql.append( "INNER JOIN G_DM_VENDOR_REL_HIST ON G_DM_VENDOR_REL_HIST.DMSN = DM_DOCUMENT.DMSN \n" );
-        sql.append( "    AND G_DM_VENDOR_REL_HIST.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append("SELECT DM_DOCUMENT.DMSN, \n");
+        sql.append("       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n");
+        sql.append("       DM_DOCUMENT.DOC_TITLE, \n");
+        sql.append("       DM_DOCUMENT.DOC_REV, \n");
+        sql.append("       DM_DOCUMENT.DM_STATUS, \n");
+        sql.append("       DM_DOCUMENT.DM_TYPE_CODE, \n");
+        sql.append("       DM_DOCUMENT.DM_CATEGORY, \n");
+        sql.append("       DM_DOCUMENT.DEPT_NUMBER, \n");
+        sql.append("       DM_DOCUMENT.DOC_AUTHOR, \n");
+        sql.append("       DM_DOCUMENT.OWNER, \n");
+        sql.append("       DM_DOCUMENT.DATE_MODIFIED, \n");
+        sql.append("       DM_DOCUMENT.FILENAME, \n");
+        sql.append("       DM_DOCUMENT.DOC_REVIEW_DATE, \n");
+        sql.append("       DM_DOCUMENT.DMRSN, \n");
+        sql.append("       G_DM_VENDOR_REL_HIST.G_DM_VENDOR_REL_HIST_PK, \n");
+        sql.append("       G_DM_VENDOR_REL_HIST.R_STATUS, \n");
+        sql.append("       G_DM_VENDOR_REL_HIST.SUPPLIER_REVISION \n");
+        sql.append("FROM DM_DOCUMENT \n");
+        sql.append("INNER JOIN G_DM_VENDOR_REL_HIST ON G_DM_VENDOR_REL_HIST.DMSN = DM_DOCUMENT.DMSN \n");
+        sql.append("    AND G_DM_VENDOR_REL_HIST.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         sql.append("WHERE G_DM_VENDOR_REL_HIST.R_STATUS = 'A' \n");
         sql.append("AND G_DM_VENDOR_REL_HIST.G_DM_VENDOR_REL_HIST_PK IN ")
                 .append(getHistPkConditionForSupplierChild("G_DM_VENDOR_REL_HIST",
@@ -207,23 +217,23 @@ public class SupplierMasterHistDAO extends BaseDAO {
         List<SmDocumentHistory> documentHistoryList = new ArrayList<>();
         for (Object[] item : resultList) {
             SmDocumentHistory document = new SmDocumentHistory();
-            document.setDmsn( item[0] == null ? 0L : (((BigDecimal)item[0]).longValueExact()) );
-            document.setDocumentIdentifier( StringHelper.getStringValueFromQueryResult(item[1] ));
-            document.setDocTitle( StringHelper.getStringValueFromQueryResult(item[2] ));
-            document.setDocRev( StringHelper.getStringValueFromQueryResult(item[3] ));
-            document.setDmStatus( StringHelper.getStringValueFromQueryResult(item[4] ));
-            document.setDmTypeCode( StringHelper.getStringValueFromQueryResult(item[5] ));
-            document.setDmCategory( StringHelper.getStringValueFromQueryResult(item[6] ));
-            document.setDeptNumber( StringHelper.getStringValueFromQueryResult(item[7] ));
-            document.setDocAuthor( StringHelper.getStringValueFromQueryResult(item[8] ));
-            document.setOwner( StringHelper.getStringValueFromQueryResult(item[9] ));
-            document.setDateModified( (Date) item[10] );
-            document.setFilename( StringHelper.getStringValueFromQueryResult(item[11] ));
-            document.setDocReviewDate( (Date) item[12] );
-            document.setDmrsn( item[13] == null ? 0L : (((BigDecimal)item[13]).longValueExact()) );
-            document.setgDmVendorRelHistPk( item[14] == null ? 0L : (((BigDecimal)item[14]).longValueExact()) );
-            document.setRStatus( StringHelper.getStringValueFromQueryResult(item[15] ));
-            document.setSupplierRevision( item[16] == null ? 0L : (((BigDecimal)item[16]).longValueExact()) );
+            document.setDmsn(item[0] == null ? 0L : (((BigDecimal) item[0]).longValueExact()));
+            document.setDocumentIdentifier(StringHelper.getStringValueFromQueryResult(item[1]));
+            document.setDocTitle(StringHelper.getStringValueFromQueryResult(item[2]));
+            document.setDocRev(StringHelper.getStringValueFromQueryResult(item[3]));
+            document.setDmStatus(StringHelper.getStringValueFromQueryResult(item[4]));
+            document.setDmTypeCode(StringHelper.getStringValueFromQueryResult(item[5]));
+            document.setDmCategory(StringHelper.getStringValueFromQueryResult(item[6]));
+            document.setDeptNumber(StringHelper.getStringValueFromQueryResult(item[7]));
+            document.setDocAuthor(StringHelper.getStringValueFromQueryResult(item[8]));
+            document.setOwner(StringHelper.getStringValueFromQueryResult(item[9]));
+            document.setDateModified((Date) item[10]);
+            document.setFilename(StringHelper.getStringValueFromQueryResult(item[11]));
+            document.setDocReviewDate((Date) item[12]);
+            document.setDmrsn(item[13] == null ? 0L : (((BigDecimal) item[13]).longValueExact()));
+            document.setgDmVendorRelHistPk(item[14] == null ? 0L : (((BigDecimal) item[14]).longValueExact()));
+            document.setRStatus(StringHelper.getStringValueFromQueryResult(item[15]));
+            document.setSupplierRevision(item[16] == null ? 0L : (((BigDecimal) item[16]).longValueExact()));
             documentHistoryList.add(document);
         }
         return documentHistoryList;
@@ -238,11 +248,11 @@ public class SupplierMasterHistDAO extends BaseDAO {
         sql.append("       V.SUPPLIER_STATUS, \n");
         sql.append("       V.PARENT_V_NUMBER, \n");
         sql.append("       V.SR_CATEGORY, \n");
-        sql.append("       V.V_BUSS_CODE, \n" );
+        sql.append("       V.V_BUSS_CODE, \n");
         sql.append("       V.TOOL_MFG_ONLY, \n");
         sql.append("       V.SUBTIER_TYPE, \n");
         sql.append("       V.BUSINESS_UNIT, \n");
-        sql.append("       V.ISSUING_AGENCY_CODE, \n" );
+        sql.append("       V.ISSUING_AGENCY_CODE, \n");
         sql.append("       V.ENTERPRISE_IDENTIFIER, \n");
         sql.append("       V.G_VENDOR_PK, \n");
         sql.append("       VS2.SITE_CODE, \n");
@@ -271,7 +281,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         Set<Long> vendorPks = new HashSet<>();
         for (Object[] item : resultList) {
             SubtierSupplierHistory subtierSupplierHistory = new SubtierSupplierHistory(item, "1");
-            if(!vendorPks.contains(subtierSupplierHistory.getgVendorPk())) {
+            if (!vendorPks.contains(subtierSupplierHistory.getgVendorPk())) {
                 subtierSupplierHistories.add(subtierSupplierHistory);
                 vendorPks.add(subtierSupplierHistory.getgVendorPk());
             }
@@ -279,7 +289,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         return subtierSupplierHistories;
     }
 
-    public List<SmPartStatusHistory> getPartStatusHistory(String supplierNumber, String siteCode, long supplierRevision, String businessUnit){
+    public List<SmPartStatusHistory> getPartStatusHistory(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT S.SUPPLIER_NUMBER, \n");             // 0
@@ -326,7 +336,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         query.setParameter("UPDATE_TYPE", EnumTypes.SR_UPDATE_TYPE.DELETED.getValue());
         List<Object[]> queryResponse = query.list();
         List<SmPartStatusHistory> response = new ArrayList();
-        for(Object item[] : queryResponse){
+        for (Object item[] : queryResponse) {
             SmPartStatusHistory partStatus = new SmPartStatusHistory();
             partStatus.setSupplierNumber(StringHelper.getStringValueFromQueryResult(item[0]));
             partStatus.setPartNumber(StringHelper.getStringValueFromQueryResult(item[1]));
@@ -339,13 +349,13 @@ public class SupplierMasterHistDAO extends BaseDAO {
             partStatus.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[9]));
             partStatus.setEffectiveFrom((item[10] == null ? null : (Date) item[10]));
             partStatus.setEffectiveFrom((item[11] == null ? null : (Date) item[11]));
-            partStatus.setSrPartNumberStatusPk(item[12] == null ? 0L : (((BigDecimal)item[12]).longValueExact()));
+            partStatus.setSrPartNumberStatusPk(item[12] == null ? 0L : (((BigDecimal) item[12]).longValueExact()));
             partStatus.setPartDesc(StringHelper.getStringValueFromQueryResult(item[13]));
             partStatus.setCommRefNum(StringHelper.getStringValueFromQueryResult(item[14]));
             partStatus.setUsesSubTierSuppliers(StringHelper.getStringValueFromQueryResult(item[15]));
             partStatus.setUpdateType(StringHelper.getStringValueFromQueryResult(item[16]));
-            partStatus.setSrPartNumStatusAuditPk(((BigDecimal)item[17]).longValueExact());
-            partStatus.setSupplierRevision(item[18] == null ? 0L : (((BigDecimal)item[18]).longValueExact()));
+            partStatus.setSrPartNumStatusAuditPk(((BigDecimal) item[17]).longValueExact());
+            partStatus.setSupplierRevision(item[18] == null ? 0L : (((BigDecimal) item[18]).longValueExact()));
             response.add(partStatus);
         }
 
@@ -399,7 +409,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         sql.append("AND G_VENDOR_SITES_HIST.G_VENDOR_SITES_HIST_PK IN ")
                 .append(getHistPkConditionForSupplierChild("G_VENDOR_SITES_HIST",
                         new Pair<>("V_NUMBER", ":SUPPLIER"),
-                        new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
+                        StringHelper.isNullorEmpty(siteCode) ? null : new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
                         new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
                         new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
                         "G_VENDOR_SITES_PK",
@@ -410,7 +420,9 @@ public class SupplierMasterHistDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("SUPPLIER", supplierNumber);
-        query.setParameter("SUPPLIER_SITE", siteCode);
+        if (!StringHelper.isNullorEmpty(siteCode)) {
+            query.setParameter("SUPPLIER_SITE", siteCode);
+        }
         query.setParameter("SUPPLIER_REVISION", supplierRevision);
         query.setParameter("BUSINESS_UNIT", businessUnit);
 
@@ -540,25 +552,25 @@ public class SupplierMasterHistDAO extends BaseDAO {
     public List<SmPartCertificationHistory> getPartCertificationBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT PNCA.SUPPLIER_NUMBER,\n" );
-        sql.append("       PNCA.PART_NUMBER,\n" );
-        sql.append("       IM.PART_DESC,\n" );
-        sql.append("       PNCA.CERTIFICATION_FLAG,\n" );
-        sql.append("       PNCA.LOGIN_ID,\n" );
-        sql.append("       PNCA.CHANGE_DATE,\n" );
-        sql.append("       PNCA.BUSINESS_UNIT,\n" );
-        sql.append("       PNCA.SITE_CODE,\n" );
-        sql.append("       PNCA.PN_CERT_MTSN,\n" );
-        sql.append("       PNCA.PN_CERT_ATTACHMENT_GRP,\n" );
-        sql.append("       PNCA.PN_CERT_REV_CODE,\n" );
-        sql.append("       PNCA.SKIP_LOT_APPROVED,\n" );
-        sql.append("       PNCA.MFG_PART_NUMBER,\n" );
-        sql.append("       PNCA.HOST_ORGANIZATION,\n" );
-        sql.append("       ext.SR_PN_CERT_PK,\n" );
-        sql.append("       PNCA.SR_PN_CERT_AUDIT_PK,\n" );
-        sql.append("       ext.SUPPLIER_REVISION,\n" );
-        sql.append("       PNCA.RECORD_STATUS\n" );
-        sql.append("FROM SR_PN_CERT_AUDIT PNCA \n" );
+        sql.append("SELECT PNCA.SUPPLIER_NUMBER,\n");
+        sql.append("       PNCA.PART_NUMBER,\n");
+        sql.append("       IM.PART_DESC,\n");
+        sql.append("       PNCA.CERTIFICATION_FLAG,\n");
+        sql.append("       PNCA.LOGIN_ID,\n");
+        sql.append("       PNCA.CHANGE_DATE,\n");
+        sql.append("       PNCA.BUSINESS_UNIT,\n");
+        sql.append("       PNCA.SITE_CODE,\n");
+        sql.append("       PNCA.PN_CERT_MTSN,\n");
+        sql.append("       PNCA.PN_CERT_ATTACHMENT_GRP,\n");
+        sql.append("       PNCA.PN_CERT_REV_CODE,\n");
+        sql.append("       PNCA.SKIP_LOT_APPROVED,\n");
+        sql.append("       PNCA.MFG_PART_NUMBER,\n");
+        sql.append("       PNCA.HOST_ORGANIZATION,\n");
+        sql.append("       ext.SR_PN_CERT_PK,\n");
+        sql.append("       PNCA.SR_PN_CERT_AUDIT_PK,\n");
+        sql.append("       ext.SUPPLIER_REVISION,\n");
+        sql.append("       PNCA.RECORD_STATUS\n");
+        sql.append("FROM SR_PN_CERT_AUDIT PNCA \n");
         sql.append("LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON PNCA.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK \n");
         sql.append("LEFT JOIN G_ITEM_MASTER IM ON IM.PART_NUMBER = PNCA.PART_NUMBER \n");
         sql.append("    AND IM.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
@@ -585,25 +597,25 @@ public class SupplierMasterHistDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT_LIST", businessUnitList);
         List<Object[]> queryResponse = query.list();
         List<SmPartCertificationHistory> response = new ArrayList();
-        for(Object item[] : queryResponse){
+        for (Object item[] : queryResponse) {
             SmPartCertificationHistory pnCertHist = new SmPartCertificationHistory();
             pnCertHist.setSupplierNumber(StringHelper.getStringValueFromQueryResult(item[0]));
             pnCertHist.setPartNumber(StringHelper.getStringValueFromQueryResult(item[1]));
             pnCertHist.setPartDescription(StringHelper.getStringValueFromQueryResult(item[2]));
             pnCertHist.setCertificationFlag(StringHelper.getStringValueFromQueryResult(item[3]));
             pnCertHist.setLoginId(StringHelper.getStringValueFromQueryResult(item[4]));
-            pnCertHist.setChangeDate((Date)item[5]);
+            pnCertHist.setChangeDate((Date) item[5]);
             pnCertHist.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[6]));
             pnCertHist.setSiteCode(StringHelper.getStringValueFromQueryResult(item[7]));
-            pnCertHist.setPnCertMtsn((item[8] != null)? ((BigDecimal)item[8]).longValue() : 0);
-            pnCertHist.setPnCertAttachmentGrp((item[9] != null)? ((BigDecimal)item[9]).longValue() : 0);
+            pnCertHist.setPnCertMtsn((item[8] != null) ? ((BigDecimal) item[8]).longValue() : 0);
+            pnCertHist.setPnCertAttachmentGrp((item[9] != null) ? ((BigDecimal) item[9]).longValue() : 0);
             pnCertHist.setPnCertRevCode(StringHelper.getStringValueFromQueryResult(item[10]));
             pnCertHist.setSkipLotApproved(StringHelper.getStringValueFromQueryResult(item[11]));
             pnCertHist.setMfgPartNumber(StringHelper.getStringValueFromQueryResult(item[12]));
             pnCertHist.setHostOrganization(StringHelper.getStringValueFromQueryResult(item[13]));
-            pnCertHist.setSrPnCertPk(((item[14] != null)? ((BigDecimal)item[14]).longValue() : 0));
-            pnCertHist.setSrPnCertAuditPk(((item[15] != null)? ((BigDecimal)item[15]).longValue() : 0));
-            pnCertHist.setSupplierRevision(((item[16] != null)? ((BigDecimal)item[16]).longValue() : 0));
+            pnCertHist.setSrPnCertPk(((item[14] != null) ? ((BigDecimal) item[14]).longValue() : 0));
+            pnCertHist.setSrPnCertAuditPk(((item[15] != null) ? ((BigDecimal) item[15]).longValue() : 0));
+            pnCertHist.setSupplierRevision(((item[16] != null) ? ((BigDecimal) item[16]).longValue() : 0));
             pnCertHist.setRecordStatus(StringHelper.getStringValueFromQueryResult(item[17]));
             response.add(pnCertHist);
         }
@@ -678,7 +690,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         return response;
     }
 
-     public List<SmCommodityStatusHistory> getCommodityStatusBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
+    public List<SmCommodityStatusHistory> getCommodityStatusBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT audit.SUPPLIER_NUMBER,  \n");
         sql.append("       audit.SITE_CODE,  \n");
@@ -716,7 +728,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List<Object[]> queryResponse = query.list();
         List<SmCommodityStatusHistory> response = new ArrayList();
-        for(Object item[] : queryResponse){
+        for (Object item[] : queryResponse) {
             SmCommodityStatusHistory commodityStatusHistory = new SmCommodityStatusHistory();
             commodityStatusHistory.setSupplierNumber(StringHelper.getStringValueFromQueryResult(item[0]));
             commodityStatusHistory.setSiteCode(StringHelper.getStringValueFromQueryResult(item[1]));
@@ -726,10 +738,10 @@ public class SupplierMasterHistDAO extends BaseDAO {
             commodityStatusHistory.setWhoModified(StringHelper.getStringValueFromQueryResult(item[5]));
             commodityStatusHistory.setDateModified((Date) item[6]);
             commodityStatusHistory.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[7]));
-            commodityStatusHistory.setSrCommodityStatusPk((item[8] != null)? ((BigDecimal)item[8]).longValue() : 0);
-            commodityStatusHistory.setSrCommodityStatusAuditPk((item[9] != null)? ((BigDecimal)item[9]).longValue() : 0);
+            commodityStatusHistory.setSrCommodityStatusPk((item[8] != null) ? ((BigDecimal) item[8]).longValue() : 0);
+            commodityStatusHistory.setSrCommodityStatusAuditPk((item[9] != null) ? ((BigDecimal) item[9]).longValue() : 0);
             commodityStatusHistory.setUpdateType(StringHelper.getStringValueFromQueryResult(item[10]));
-            commodityStatusHistory.setSupplierRevision((item[11] != null)? ((BigDecimal)item[11]).longValue() : 0);
+            commodityStatusHistory.setSupplierRevision((item[11] != null) ? ((BigDecimal) item[11]).longValue() : 0);
             response.add(commodityStatusHistory);
         }
 
@@ -802,31 +814,31 @@ public class SupplierMasterHistDAO extends BaseDAO {
             SmCurrentRatingHistory ratingHistory = new SmCurrentRatingHistory();
             int i = 0;
             ratingHistory.setSrVendorRateHistPk(((BigDecimal) item[i++]).longValueExact());
-            ratingHistory.setSupplierRevision(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
-            ratingHistory.setSrVendorRatePk(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            ratingHistory.setSupplierRevision(item[i] != null ? ((BigDecimal) item[i++]).longValue() : 0);
+            ratingHistory.setSrVendorRatePk(item[i] != null ? ((BigDecimal) item[i++]).longValue() : 0);
             ratingHistory.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[i++]));
             ratingHistory.setSupplier(StringHelper.getStringValueFromQueryResult(item[i++]));
             ratingHistory.setSiteCode(StringHelper.getStringValueFromQueryResult(item[i++]));
-            ratingHistory.setRatingMonth(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
-            ratingHistory.setRatingYear(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            ratingHistory.setRatingMonth(item[i] != null ? ((BigDecimal) item[i++]).longValue() : 0);
+            ratingHistory.setRatingYear(item[i] != null ? ((BigDecimal) item[i++]).longValue() : 0);
             ratingHistory.setRStatus(StringHelper.getStringValueFromQueryResult(item[i++]));
-            ratingHistory.setQuality1Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setQuality3Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setQuality6Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setQuality12Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setDelivery1Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setDelivery3Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setDelivery6Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setDelivery12Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setOverall1Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setOverall3Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setOverall6Month(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setOverall12Month(item[i] != null ? (BigDecimal)item[i++] : null);
+            ratingHistory.setQuality1Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setQuality3Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setQuality6Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setQuality12Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setDelivery1Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setDelivery3Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setDelivery6Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setDelivery12Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setOverall1Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setOverall3Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setOverall6Month(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setOverall12Month(item[i] != null ? (BigDecimal) item[i++] : null);
             ratingHistory.setRiActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
             ratingHistory.setPoActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
             ratingHistory.setNcActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
-            ratingHistory.setVPercentGoal(item[i] != null ? (BigDecimal)item[i++] : null);
-            ratingHistory.setVNumberGoal(item[i] != null ? (BigDecimal)item[i] : null);
+            ratingHistory.setVPercentGoal(item[i] != null ? (BigDecimal) item[i++] : null);
+            ratingHistory.setVNumberGoal(item[i] != null ? (BigDecimal) item[i] : null);
 
             response.add(ratingHistory);
         }
@@ -888,25 +900,25 @@ public class SupplierMasterHistDAO extends BaseDAO {
             SupplierSurveyResultsHistory surveyHistory = new SupplierSurveyResultsHistory();
             int i = 0;
             surveyHistory.setGVendorSurveyHistPk(((BigDecimal) item[i++]).longValueExact());
-            surveyHistory.setSupplierRevision(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
-            surveyHistory.setGVendorSurveyPk(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            surveyHistory.setSupplierRevision(item[i] != null ? ((BigDecimal) item[i++]).longValue() : 0);
+            surveyHistory.setGVendorSurveyPk(item[i] != null ? ((BigDecimal) item[i++]).longValue() : 0);
             surveyHistory.setSupplier(StringHelper.getStringValueFromQueryResult(item[i++]));
             surveyHistory.setSiteCode(StringHelper.getStringValueFromQueryResult(item[i++]));
             surveyHistory.setBusinessUnit(StringHelper.getStringValueFromQueryResult(item[i++]));
-            surveyHistory.setSurveyLast((Date)item[i++]);
-            surveyHistory.setSurveyNext((Date)item[i++]);
+            surveyHistory.setSurveyLast((Date) item[i++]);
+            surveyHistory.setSurveyNext((Date) item[i++]);
             surveyHistory.setSurveyType(StringHelper.getStringValueFromQueryResult(item[i++]));
             surveyHistory.setSurveyReq(StringHelper.getStringValueFromQueryResult(item[i++]));
             surveyHistory.setSurveyBy(StringHelper.getStringValueFromQueryResult(item[i++]));
-            surveyHistory.setSfollowDue((Date)item[i++]);
-            surveyHistory.setSfollowDone((Date)item[i++]);
+            surveyHistory.setSfollowDue((Date) item[i++]);
+            surveyHistory.setSfollowDone((Date) item[i++]);
             surveyHistory.setAppClass(StringHelper.getStringValueFromQueryResult(item[i++]));
             surveyHistory.setCertificationFlag(StringHelper.getStringValueFromQueryResult(item[i++]));
-            surveyHistory.setAmsn(item[i] != null ? ((BigDecimal)item[i++]).longValue() : null);
-            surveyHistory.setPcntMaxWeighted(item[i] != null ? (BigDecimal)item[i++] : null);
-            surveyHistory.setPcntPassed(item[i] != null ? (BigDecimal)item[i++] : null);
-            surveyHistory.setSurveyMtsn(item[i] != null ? ((BigDecimal)item[i++]).longValue() : null);
-            surveyHistory.setAttachmentGrp(item[i] != null ? ((BigDecimal)item[i++]).longValue() : 0);
+            surveyHistory.setAmsn(item[i] != null ? ((BigDecimal) item[i++]).longValue() : null);
+            surveyHistory.setPcntMaxWeighted(item[i] != null ? (BigDecimal) item[i++] : null);
+            surveyHistory.setPcntPassed(item[i] != null ? (BigDecimal) item[i++] : null);
+            surveyHistory.setSurveyMtsn(item[i] != null ? ((BigDecimal) item[i++]).longValue() : null);
+            surveyHistory.setAttachmentGrp(item[i] != null ? ((BigDecimal) item[i++]).longValue() : 0);
             surveyHistory.setSkipLotUseSupplier(StringHelper.getStringValueFromQueryResult(item[i++]));
             surveyHistory.setRStatus(StringHelper.getStringValueFromQueryResult(item[i]));
 
