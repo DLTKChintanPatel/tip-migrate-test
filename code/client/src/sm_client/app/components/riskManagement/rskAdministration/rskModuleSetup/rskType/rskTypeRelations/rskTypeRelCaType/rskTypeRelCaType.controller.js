@@ -10,14 +10,14 @@ import {
     gridDoubleClick
 } from '../../../../../../grid/grid.controller';
 
-class RskTypeRelReportTypeController extends RskTypeController {
-    constructor(rskTypeRelReportTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelReportType", rskTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $timeout, messageDialogBoxService);
+class RskTypeRelCaTypeController extends RskTypeController {
+    constructor(rskTypeRelCaTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelCaType", rskTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.$compile = $compile;
-        this.rskTypeRelReportTypeService = rskTypeRelReportTypeService;
+        this.rskTypeRelCaTypeService = rskTypeRelCaTypeService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
@@ -26,8 +26,8 @@ class RskTypeRelReportTypeController extends RskTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.isAddingReportTypeRelation = true;
-        this.gridContainer = "rskTypeRelReportType";
-        this.rskTypeRelReportTypeListGenericName = this.enums.RSK_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME;
+        this.gridContainer = "rskTypeRelCaType";
+        this.rskTypeRelCaTypeListGenericName = this.enums.RSK_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -43,7 +43,7 @@ class RskTypeRelReportTypeController extends RskTypeController {
         let params = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.rskTypeRelReportTypeService.getCaReportTypeList(params).then(data => {
+        this.rskTypeRelCaTypeService.getCaReportTypeList(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -65,7 +65,7 @@ class RskTypeRelReportTypeController extends RskTypeController {
                 "type":         this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-            this.rskTypeRelReportTypeService.getRskTypeReportTypeRelList(params).then(data => {
+            this.rskTypeRelCaTypeService.getRskTypeReportTypeRelList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -83,7 +83,7 @@ class RskTypeRelReportTypeController extends RskTypeController {
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        let gridColumns = self.rskTypeRelReportTypeService.getGridColumns(this.vari[0]);
+        let gridColumns = self.rskTypeRelCaTypeService.getGridColumns(this.vari[0]);
         gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -185,9 +185,9 @@ class RskTypeRelReportTypeController extends RskTypeController {
             }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.rskTypeRelReportTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.rskTypeRelCaTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.rskTypeRelReportTypeListGenericName, self.gridConfigList, self.vari[0], false);
+            getToolBarConfig(e, self, self.gridContainer, self.rskTypeRelCaTypeListGenericName, self.gridConfigList, self.vari[0], false);
         };
 
         return gridConfig;
@@ -233,7 +233,7 @@ class RskTypeRelReportTypeController extends RskTypeController {
         };
 
         if (params.rskTypeReportTypeRelRecord.caRptType) {
-            this.rskTypeRelReportTypeService.updateSaveCaReportTypeRelRecord(params).then(data => {
+            this.rskTypeRelCaTypeService.updateSaveCaReportTypeRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -268,7 +268,7 @@ class RskTypeRelReportTypeController extends RskTypeController {
             "businessUnit": this.selectedRelation.businessUnit
         };
 
-        this.rskTypeRelReportTypeService.deleteRskTypeReportTypeRelRecord(params).then(data => {
+        this.rskTypeRelCaTypeService.deleteRskTypeReportTypeRelRecord(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -299,4 +299,4 @@ class RskTypeRelReportTypeController extends RskTypeController {
     }
 }
 
-export default RskTypeRelReportTypeController;
+export default RskTypeRelCaTypeController;
