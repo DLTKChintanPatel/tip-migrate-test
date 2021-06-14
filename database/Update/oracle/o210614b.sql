@@ -30,7 +30,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	  UPDATE Q_CHOICE SET DISPLAY_KEY = 'WAITING_EVALUATION' WHERE OP_ID = 262 AND Q_ORDER = 1;
+	  UPDATE Q_CHOICE SET DISPLAY_KEY = 'WAITING_EVALUATION' WHERE OP_ID = 262 AND Q_VALUE = 'WE';
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
