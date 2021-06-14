@@ -1,4 +1,4 @@
-// LINT_TAG 3600469CEE22ABE72DD5667849C6C33AA909FCE557869650E87E3E6B9EA67C0
+// LINT_TAG 1130AFA6DCFA8596226A3AE31DBD518BB33EB8D24A6901EB0A79AF6AF0347951
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -668,6 +668,19 @@ public class LoginController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new ValidatePasswordResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/loginSuccess", method = RequestMethod.PUT)
+    public UserLoginResponseDTO loginSuccess(@RequestBody UserLoginRequestDTO request) {
+        UserLoginResponseDTO response;
+        try{
+            response = userService.loginSuccess(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserLoginResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
