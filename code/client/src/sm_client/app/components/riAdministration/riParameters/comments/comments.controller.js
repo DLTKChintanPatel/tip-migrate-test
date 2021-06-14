@@ -1,4 +1,4 @@
-// LINT_TAG 88BB508BF856CA7051F51D31356B380D4510EDC17A12FFC15CFE04F1690E1424
+// LINT_TAG 148E8AFFFBC42E85F6166DD627D3E09D2789815D69FE6AD5ADC29B00FAF862A5
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -74,14 +74,14 @@ class CommentsController extends RiParametersController {
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          !this.domain.recordIsEdited,
+            "isViewOnly":          this.isFieldDisabled(),
             "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       this.domain.currentSelectedRevision.attachmentGrp,
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
@@ -90,6 +90,7 @@ class CommentsController extends RiParametersController {
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
+        this.domain.recordIsEdited = true;
     }
 
     getEditorConfig() {
