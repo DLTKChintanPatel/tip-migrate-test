@@ -1,4 +1,4 @@
-// LINT_TAG DB7DC8DADF96C027E91D6EEBE01BFA6546B07D0AB1F6BB935BB48F9AB8BA8F2A
+// LINT_TAG 4324D40992ECC1EA0DA50C110B4C130F742B888B583258AB0ADE43F36A366781
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -763,7 +763,11 @@ class SupplierMasterController extends ComponentController {
     }
 
     openAuditTrail() {
-        openSupplierMasterAuditTrail(this.domain.getCurrentSupplier().supplier, this.domain.getCurrentSiteCode(), this.userData.businessUnit, this.name);
+        openSupplierMasterAuditTrail(this.domain.getCurrentSupplier().supplier,
+            this.domain.getCurrentSiteCode(),
+            this.userData.businessUnit,
+            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+            this.name);
     }
 }
 export default SupplierMasterController;

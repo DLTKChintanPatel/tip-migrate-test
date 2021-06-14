@@ -1,4 +1,4 @@
-// LINT_TAG 3CB6DF9B54E93BD01E1A4B1B080990A5815D5028E8EABEE37D43EEC28B7D6D0F
+// LINT_TAG 3E6C34DCF3594AB009F518AE3E8B0A74D2045C977447F2D1886C781B6C0DA38E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,7 +26,7 @@ const TAB_NAME = {
 const DATE_TIME_FORMAT_FOR_GRID = "MM/dd/yyyy hh:mm:ss a";
 
 class SupplierMasterAuditTrailController {
-    constructor($scope, $compile, $timeout, dataService, messageDialogBoxService) {
+    constructor($scope, $compile, $timeout, dataService, messageDialogBoxService, $http) {
         this.timeout = $timeout;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -35,8 +35,10 @@ class SupplierMasterAuditTrailController {
         this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$http = $http;
         this.enums = new Enums();
         this.initializationCompleted = false;
+        this.loadDropDowns();
         this.$onInit = () => {
             if (this.isNullOrBlank(this.instanceName)) {
                 this.instanceName = DEFAULT_INSTANCE_NAME;
@@ -51,6 +53,63 @@ class SupplierMasterAuditTrailController {
             this.lowerListGridConfig = this.getLowerListGridConfig();
             this.initializationCompleted = true;
         };
+    }
+
+    loadDropDowns() {
+        this.subtierOptions = [
+            { "id": 'P', "value": "Primary" },
+            { "id": 'S', "value": "Sub-tier" },
+            { "id": 'B', "value": "Both" },
+        ];
+        this.alertUseRateOptions = [ {
+            "id":   "O01",
+            "name": this.vari[0].OVERALL_1_MONTH
+        },
+        {
+            "id":   "O03",
+            "name": this.vari[0].OVERALL_3_MONTH
+        },
+        {
+            "id":   "O06",
+            "name": this.vari[0].OVERALL_6_MONTH
+        },
+        {
+            "id":   "O12",
+            "name": this.vari[0].OVERALL_12_MONTH
+        },
+        {
+            "id":   "Q01",
+            "name": this.vari[0].QUALITY_1_MONTH
+        },
+        {
+            "id":   "Q03",
+            "name": this.vari[0].QUALITY_3_MONTH
+        },
+        {
+            "id":   "Q06",
+            "name": this.vari[0].QUALITY_6_MONTH
+        },
+        {
+            "id":   "Q12",
+            "name": this.vari[0].QUALITY_12_MONTH
+        },
+        {
+            "id":   "D01",
+            "name": this.vari[0].DELIVERY_1_MONTH
+        },
+        {
+            "id":   "D03",
+            "name": this.vari[0].DELIVERY_3_MONTH
+        },
+        {
+            "id":   "D06",
+            "name": this.vari[0].DELIVERY_6_MONTH
+        },
+        {
+            "id":   "D12",
+            "name": this.vari[0].DELIVERY_12_MONTH
+        }
+        ];
     }
 
     getTabs() {
@@ -238,10 +297,11 @@ class SupplierMasterAuditTrailController {
         this.attachmentSettings.attachmentGrp = this.currentSelectedLowerRow.attachmentGrpForHistory;
     }
 
-    initialize(supplierNumber, siteCode, businessUnit) {
+    initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode) {
         this.supplierNumber = supplierNumber;
         this.businessUnit = businessUnit;
         this.siteCode = siteCode;
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
         this.upperListGridData = [];
         this.lowerListGridData = [];
         this.currentSelectedUpperRow = {};
@@ -272,12 +332,15 @@ class SupplierMasterAuditTrailController {
 
     loadDataForLowerGrid(tabName) {
         let basicParams = {
-            "supplierNumber":   this.supplierNumber,
-            "siteCode":         this.siteCode,
-            "supplierRevision": this.currentSelectedUpperRow.supplierRevision,
-            "businessUnit":     this.businessUnit
+            "supplierNumber":             this.supplierNumber,
+            "siteCode":                   this.siteCode,
+            "supplierRevision":           this.currentSelectedUpperRow.supplierRevision,
+            "businessUnit":               this.businessUnit,
+            "activateSupplierBySiteCode": this.activateSupplierBySiteCode
         };
-        let dataPromise = Promise.resolve({ "historyRecordList": [] });
+        let dataPromise = Promise.resolve({
+            "historyRecordList": []
+        });
         switch (tabName) {
             case TAB_NAME.GENERAL:
                 dataPromise = this.getGeneralTabData();
@@ -311,6 +374,9 @@ class SupplierMasterAuditTrailController {
                 break;
             case TAB_NAME.ASSOCIATED_SUBTIERS:
                 dataPromise = this.dataService.getSubtiersForSupplierRevision(basicParams).then(result => result.data);
+                break;
+            case TAB_NAME.PART_CERTIFICATION:
+                dataPromise = this.dataService.getPartCertificationBySupplierRevision(basicParams).then(result => result.data);
                 break;
             default:
                 break;
@@ -413,7 +479,9 @@ class SupplierMasterAuditTrailController {
     }
 
     getGeneralTabData() {
-        return Promise.resolve({ "historyRecordList": this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision) });
+        return Promise.resolve({
+            "historyRecordList": this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision)
+        });
     }
 
     getGeneralTabColumns() {
@@ -445,8 +513,7 @@ class SupplierMasterAuditTrailController {
         {
             "alignment": 'center',
             "dataField": 'vtype',
-            "dataType":  'string',
-            "caption":   lang.SUPPLIER_TYPE
+            "caption":   lang.SUPPLIER_TYPE,
         },
         {
             "alignment": 'center',
@@ -458,11 +525,16 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "dataField": 'subtierType',
             "dataType":  'string',
-            "caption":   lang.SUB_TIER_TYPE
+            "caption":   lang.SUB_TIER_TYPE,
+            "lookup":    {
+                "dataSource":  this.subtierOptions,
+                "valueExpr":   "id",
+                "displayExpr": "value"
+            }
         },
         {
             "alignment": 'center',
-            "dataField": 'appliesToFRACAS',
+            "dataField": 'appliesToFracas',
             "dataType":  'string',
             "caption":   lang.APPLIES_TO_FRACAS
         },
@@ -474,7 +546,7 @@ class SupplierMasterAuditTrailController {
         },
         {
             "alignment": 'center',
-            "dataField": 'poYearToDate',
+            "dataField": 'poYrToDateAmt',
             "dataType":  'number',
             "caption":   lang.PO_YEAR_TO_DATE
         },
@@ -486,7 +558,7 @@ class SupplierMasterAuditTrailController {
         },
         {
             "alignment": 'center',
-            "dataField": 'previousYearPOTotal',
+            "dataField": 'prevsYrPoTotalAmt',
             "dataType":  'number',
             "caption":   lang.PREVIOUS_YEAR_PO_TOTAL
         },
@@ -515,6 +587,11 @@ class SupplierMasterAuditTrailController {
 
     getReportSetupTabColumns() {
         const lang = this.vari[0];
+        const ratingLookup = {
+            "dataSource":  this.alertUseRateOptions,
+            "valueExpr":   "id",
+            "displayExpr": "name"
+        };
         return [ {
             "alignment": 'center',
             "caption":   lang.FIRST_NAME,
@@ -565,6 +642,7 @@ class SupplierMasterAuditTrailController {
             "alignment": 'center',
             "caption":   lang.NOTIFICATION_RATING,
             "dataField": "alertUseRate",
+            "lookup":    ratingLookup
         },
         {
             "alignment": 'center',
@@ -1146,15 +1224,15 @@ class SupplierMasterAuditTrailController {
             "caption":   lang.DM_NUMBER
         },
         {
-            "alignment": 'center',
-            "dataField": 'filename',
-            "caption":   lang.DOCUMENT,
-            // "cellTemplate": (container, options) => {
-            //     if (options.data.filename && options.data.dmStatus == 'REL') {
-            //         container.append(`${options.data.filename} `);
-            //         container.append($compile(`<i class="glyphicon glyphicon-download-alt show-pointer" ng-click="vm.showDocumentByRowIndex(${options.rowIndex})"></i>`)($scope));
-            //     }
-            // }
+            "alignment":    'center',
+            "dataField":    'filename',
+            "caption":      lang.DOCUMENT,
+            "cellTemplate": (container, options) => {
+                if (options.data.filename && options.data.dmStatus == 'REL') {
+                    container.append(`${options.data.filename} `);
+                    container.append(this.$compile(`<i class="glyphicon glyphicon-download-alt show-pointer" ng-click="vm.showDocumentByRowIndex(${options.rowIndex})"></i>`)(this.$scope));
+                }
+            }
         },
         {
             "alignment": 'center',
@@ -1363,14 +1441,85 @@ class SupplierMasterAuditTrailController {
     openModal() {
         angular.element('#' + this.getCorrectElementId('supplierAuditTrailModal')).modal('show');
     }
+
+    showDocumentByRowIndex( rowIndex ) {
+        let gridInstance = getGridInstance(this.lowerListGridContainer);
+        let rows = gridInstance.getVisibleRows();
+        let clickedRowData = rows[rowIndex];
+        if (clickedRowData && clickedRowData.data) {
+            this.downloadFile( clickedRowData.data );
+        }
+    }
+
+    downloadFile(data) {
+        //code copied from smAssociatedDocuments
+        let self = this;
+        let url = this.dataService.API_BASE_URL + 'downloadDMDocument';
+        if (!data) {
+            return Promise.resolve();
+        }
+        let downloadFileParams = {};
+        downloadFileParams.dmsn = data.dmsn;
+        downloadFileParams.docRev = data.docRev;
+        downloadFileParams.fileName = data.fileName;
+        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.useDmDocument = true;
+        downloadFileParams._csrf = this.xsrf;
+        let businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
+        this.dataService.updateRequests(false);
+        return this.$http({
+            "method":  'POST',
+            "url":     url,
+            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            "headers": {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Accept':       'text/html, */*'
+            },
+            "responseType": 'arraybuffer'
+        }).then(function (resp, status) {
+            self.dataService.updateReponses(false); //Hide load panel
+            let respData = resp.data;
+            console.log('success');
+            let headers = new Headers();
+
+            var filename = headers['x-filename'];
+            var contentType = headers['content-type'];
+
+            var linkElement = document.createElement('a');
+            try {
+                var blob = new Blob([ respData ], {
+                    "type": contentType
+                });
+                var downloadUrl = window.URL.createObjectURL(blob);
+
+                linkElement.setAttribute('href', downloadUrl);
+                linkElement.setAttribute("download", data.filename);
+
+                var clickEvent = new MouseEvent("click", {
+                    "view":       window,
+                    "bubbles":    true,
+                    "cancelable": false
+                });
+                linkElement.dispatchEvent(clickEvent);
+            } catch (ex) {
+                console.log(ex);
+            }
+            return true;
+        },
+        function (err) {
+            self.dataService.updateReponses(false);
+            console.log('error');
+            return false;
+        });
+    }
 }
 
-export function openSupplierMasterAuditTrail(supplierNumber, siteCode, businessUnit, instanceName = DEFAULT_INSTANCE_NAME) {
+export function openSupplierMasterAuditTrail(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, instanceName = DEFAULT_INSTANCE_NAME) {
     let instance = SupplierMasterAuditTrailInstances[instanceName];
     if (instance == null) {
         instance = SupplierMasterAuditTrailInstances[DEFAULT_INSTANCE_NAME];
     }
-    instance.initialize(supplierNumber, siteCode, businessUnit);
+    instance.initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode);
 }
 
 export default SupplierMasterAuditTrailController;
