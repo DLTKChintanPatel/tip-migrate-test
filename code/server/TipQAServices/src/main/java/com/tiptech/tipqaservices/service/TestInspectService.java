@@ -1,4 +1,4 @@
-// LINT_TAG 6B53825918644DE1D2006268DF1A1501860F289FDA513BE74F11BA14E1D87D3C
+// LINT_TAG DD974787D79BEE36BCB0D43860B2372C4679EB9411418070A8485F5F97F3B18C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -116,7 +116,6 @@ import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -693,7 +692,9 @@ public class TestInspectService {
             response.setMessage(("ENTER_OP_CODE_FOR_SCRAP"));
             return;
         }
-        GOperation operationCodeWithExtension = operationDAO.getOperation(dfltScrapOpCode, new ArrayList<>(Arrays.asList(businessUnit)));
+        List<String> buList = new ArrayList<>();
+        buList = businessUnitService.getBusinessUnitList(businessUnit);
+        GOperation operationCodeWithExtension = operationDAO.getOperation(dfltScrapOpCode, buList);
         if(isNull(operationCodeWithExtension)) {
             response.setMessage("ENTER_VALID_SCRAP");
             return;
