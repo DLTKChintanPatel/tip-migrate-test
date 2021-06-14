@@ -1,4 +1,4 @@
-// LINT_TAG 633B16AD9822F69B51DF5A7F5F0AE3295978078C76F6354DD8042A665E63538B
+// LINT_TAG C3A5FCD21247CBEDFC894894609516AF819131619B5CBAFBFDB3FCFAEED74A1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,10 +111,11 @@ import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
@@ -130,25 +131,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
-
-import java.io.IOException;
-import java.net.UnknownHostException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
 import com.tiptech.tipqaservices.util.AgentUtil;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -163,6 +146,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.naming.NamingException;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.UnknownHostException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -239,7 +236,7 @@ public class InterfaceService {
         }
         Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
 
-        if(response){
+        if(response && request.isIsCreating()){
             Session session = sessionFactory.getCurrentSession();
             GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit(), session);
             businessUnitService.handleAgentsDefaultData(businessUnit, session, request.getMrpType());
@@ -747,7 +744,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgSerialNum.class,"serialNum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgReceiverDates.class, "receiverDates");
                     classes.add(columnsSet3);
                 }
@@ -1913,7 +1910,7 @@ public class InterfaceService {
                         serialNumGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
                         List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(serialNumGridDataQueryDTO);
                         gridResults.setStgSerialNumData(stgSerialNumData);
-                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                             AgentMaintenanceGridDataQueryDTO<StgReceiverDates> receiverDatesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgReceiverDates.class, request, false);
                             receiverDatesGridDataQueryDTO.setHostMrpType(null);
                             receiverDatesGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
@@ -2961,6 +2958,9 @@ public class InterfaceService {
             case ORACLE:
                 missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP" };
                 break;
+            case SAP:
+                missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP", "WORK_ORDER"};
+                break;
             default:
                 break;
         }
@@ -2981,6 +2981,13 @@ public class InterfaceService {
                         "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE", "TRACE_BY_SHELF_LIFE",
                         "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER", "LL_COMPONENT_RELEASE",
                         "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB"};
+                break;
+            case SAP:
+                missingColumns = new String[]{ "LL_PART_REV" ,"STEP_ORDER", "LIFE_CYCLE_DURATION", "LL_CUST_CODE", "LL_REF_DESIGNATOR",
+                        "LL_COMPONENT_FIND_NUMBER", "LL_COMPONENT_LN_NUMBER", "LL_COMPONENT_RELEASE","LL_COMPONENT_TYPE", "LL_COMPONENT_BOM_CONFIG_ID",
+                        "LL_MAKE_BUY", "ITEM_TYPE", "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE",
+                        "TRACE_BY_SHELF_LIFE", "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER",
+                        "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB", "LL_QTY_TYPE", "ATTACHMENT_GRP"};
                 break;
             default:
                 break;

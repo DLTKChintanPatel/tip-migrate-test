@@ -1,4 +1,4 @@
-// LINT_TAG BF2234901EDC3F1FCDF1344F6EA142CC89C6E417AA289DD2C7E7ADDCA526E324
+// LINT_TAG 2E75DFF5104C691CAD5822E15F8BC9A62F954F06E771DD5DFCE7A70C7E16E3B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2882,7 +2882,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append("CORRECT.BUSINESS_UNIT, \n");
         sql.append("CA_STATUS,  \n");
         sql.append("CA_QTY_NC,  \n");
-        sql.append("WORK_ORDER,  \n");
+        sql.append("CORRECT.WORK_ORDER,  \n");
         sql.append("CA_REC_NUM,  \n");
         sql.append("CA_PO,  \n");
         sql.append("CA_LN,  \n");
@@ -2924,14 +2924,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append("CA_FACTORY_CODE, \n");
         sql.append("CA_PN_REV, \n");
         sql.append("CA_PROGRAMCODE, \n");
-        sql.append("MOD_LINK_FROM, \n");
-        sql.append("MOD_LINK_SN, \n");
+        sql.append("CORRECT.MOD_LINK_FROM, \n");
+        sql.append("CORRECT.MOD_LINK_SN, \n");
         sql.append("CORRECT.WHO_MODIFIED, \n");
         sql.append("CORRECT.DATE_MODIFIED, \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_CA_CO WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CA_CO,  \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_D WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_DISCREP,  \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_CLS WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CLOSE, \n");
-        sql.append("CORRECT.TYPE_REV\n");
+        sql.append("CORRECT.TYPE_REV, \n");
+        sql.append("NONCONFORM.NCNUMBER\n");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -2943,6 +2944,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         sql.append("FROM CORRECT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER AND CORRECT.BUSINESS_UNIT = GI.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN NONCONFORM ON CORRECT.CA_NCNUMBER = NONCONFORM.NCSN AND CORRECT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -3077,10 +3079,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setCntDiscrep(((Number)item[53]).longValue());
             dto.setCntClose(((Number)item[54]).longValue());
             dto.setTypeRev(((Number) item[55]).longValue());
+            dto.setNcNumber(StringHelper.getStringValueFromQueryResult(item[56]));
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 55;
+                int i = 56;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

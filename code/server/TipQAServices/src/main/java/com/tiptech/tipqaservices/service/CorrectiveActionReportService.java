@@ -1,4 +1,4 @@
-// LINT_TAG 8CB60372338B5FD282591554DB5B19259BDE8B5CE5CC22C730FC71B4BD380372
+// LINT_TAG 6E7F6A8E893EEEE1546A28D87FBBACEDC1C15B7C1843091967EA7A863D929836
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -347,8 +347,7 @@ public class CorrectiveActionReportService {
                 ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
                 reportService.exportToPdf(jasperPrint, responseRelatedAttachments, "CA Process Report.pdf");
 
-                String reportTempFolder =
-                 webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "CaProcReport";
+                String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "CaProcReport";
                 File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
                 String strDate = getCurrentLocalDateTimeStamp();
                 String zipFileName = "CaProcessReport";
@@ -358,10 +357,8 @@ public class CorrectiveActionReportService {
                 if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                     //for (Map.Entry attach : attachmentsList.entrySet()) {
                     for (int i = 0; i < attachMgr.size(); i++) {
-                        OutputStream attachOutStream = null;
                         try {
-                            attachOutStream = new FileOutputStream(
-                                    actualfolderPath + File.separator + attachMgr.getNewName(i));
+                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + attachMgr.getNewName(i));
                             AttachmentResponseDTO attach = attachMgr.getAttachment(i);
                             if (attach != null && attach.getAttachment() != null) {
                                 attachOutStream.write(attach.getAttachment());
@@ -369,10 +366,6 @@ public class CorrectiveActionReportService {
                             attachOutStream.close();
                         } catch (FileNotFoundException fnfe) {
                             fnfe.printStackTrace(); //File does not exist
-                            if (attachOutStream != null) {
-                                attachOutStream.close();
-                            }
-                            attachOutStream = null;
                         }
                     }
                     OutputStream pdfOutStream = new FileOutputStream(

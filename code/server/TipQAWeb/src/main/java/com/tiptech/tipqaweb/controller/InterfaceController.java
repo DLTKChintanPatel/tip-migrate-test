@@ -1,4 +1,4 @@
-// LINT_TAG A428FA747EF17CA1ED8E935244C8F3FEFDA9C8A5E48B2942555DC6C07410C514
+// LINT_TAG E3755FF879383A63C9AD0677CF6F503588DF248538536F0E28374C34CEFB72FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceSAPToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
+import com.tiptech.tipqaservices.service.InterfaceTipQaToSAPService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
 import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
 import com.tiptech.tipqaservices.service.InterfaceCronsService;
@@ -114,6 +115,9 @@ public class InterfaceController {
 
     @Autowired
     InterfaceSAPToTipQaService interfaceSAPToTipQaService;
+
+    @Autowired
+    InterfaceTipQaToSAPService interfaceTipQaToSAPService;
     
     @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
     public @ResponseBody
@@ -164,15 +168,15 @@ public class InterfaceController {
 
     @RequestMapping(value = "/interface/deleteProfile", method = RequestMethod.PUT)
     public @ResponseBody
-    Boolean deleteInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
-        Boolean response = false;
+    ResponseDTO deleteInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        ResponseDTO response = new ResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.saveInterfaceProfile(request);
+                response.setData(interfaceService.saveInterfaceProfile(request));
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            //response.setMessage(e.getMessage());
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
@@ -471,8 +475,7 @@ public class InterfaceController {
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {
                     processHandlerService = interfaceTipQaToDeltekService;
-                }
-                else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
                             && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
                     processHandlerService = interfaceTipQaToOracleService;
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {
@@ -485,6 +488,9 @@ public class InterfaceController {
                 } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
                     processHandlerService = interfaceSAPToTipQaService;
+                } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
+                    processHandlerService = interfaceTipQaToSAPService;
                 }
 
                 processAgentService.processAgentRunOnce(request, processHandlerService);

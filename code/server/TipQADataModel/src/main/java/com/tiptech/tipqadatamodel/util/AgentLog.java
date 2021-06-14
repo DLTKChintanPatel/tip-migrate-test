@@ -1,4 +1,4 @@
-// LINT_TAG CC5D967618362E6FF4EE47CC9355932B448086EE50983BE0863D1BB23CEAA0DA
+// LINT_TAG 4FAAA76FEA2B13D635FFE18C07D82A7709EC856A222BDE00930B4B72B65ACEFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_OPTION;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -234,7 +235,11 @@ public class AgentLog {
 
         return logOption;
     }
-    
+
+    public long pushAgentLogDetail(InterfaceAgentLogDTO logs, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws Exception {
+        return pushAgentLogDetail(logs.getLogId(), logs.getAgentInfo(), logLevel, logTrace);
+    }
+
     public long pushAgentLogDetail(long logId, AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws SQLException, IOException {
             
         long response = 0L;
@@ -340,7 +345,11 @@ public class AgentLog {
         return response;
     }
 
-    public Boolean addAgentLogDetails(AgentInfoDTO agentInfo,long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+    public Boolean addAgentLogDetails(InterfaceAgentLogDTO logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws Exception {
+        return addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), logLevel, logTrace, logDTO.getLogs());
+    }
+
+    public Boolean addAgentLogDetails(AgentInfoDTO agentInfo, long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
         /// Updated AgentLogDetails for filtering according to log level.
         Boolean response = true;
         BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);

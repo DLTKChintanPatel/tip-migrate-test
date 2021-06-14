@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-   mods by: Chintan
-   date: 05/26/2021
+   mods by: Enosis
+   date: 06/10/2021
    versions: 10.0.0.16
-   issue: TWJ-5314
-   desc:  Added new column FORCE_REAUTH_FOR_APPR to G_BUSINESS_UNIT to table 
+   issue: TWJ-1695
+   desc:  Added new column ALLOW_USER_TO_EDIT_SRC_INSP to RI_PWADMIN to table and assign default Value 'T'
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210526a';
+  filename := 'o210610b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -27,14 +27,10 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+	 
 	  
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE G_BUSINESS_UNIT ADD FORCE_REAUTH_FOR_APPR VARCHAR2(1 CHAR) DEFAULT ''T''';  
-      EXCEPTION
-      WHEN column_exists THEN
-        NULL;
-      END;
+	  EXECUTE IMMEDIATE
+	  'UPDATE RI_PWADMIN set ALLOW_USER_TO_EDIT_SRC_INSP = ''T'' where ALLOW_USER_TO_EDIT_SRC_INSP is null';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

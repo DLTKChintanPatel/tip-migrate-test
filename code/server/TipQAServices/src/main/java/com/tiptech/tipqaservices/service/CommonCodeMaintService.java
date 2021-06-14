@@ -1,4 +1,4 @@
-// LINT_TAG E937467A789A2AD667E274380ADCBEF01716EDE5BF1B1AA47C70E2E02F7343B4
+// LINT_TAG 4F2D0BB0B0A82AB1C77C2575C21D6852E723D829ADED822F16F7C2F6E417C376
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2915,6 +2915,7 @@ public class CommonCodeMaintService {
         List<GtIntervalResponseDTO> intervalList = new ArrayList<GtIntervalResponseDTO>();
         for(GtInterval iv : interval) {
             GtIntervalResponseDTO gtIntervalResponseDTO = new GtIntervalResponseDTO();
+            gtIntervalResponseDTO.setGtIntervalPk(iv.getGtIntervalPk());
             gtIntervalResponseDTO.setIntervalType(iv.getIntervalType());
             gtIntervalResponseDTO.setIntervalDesc(iv.getIntervalDesc());
             gtIntervalResponseDTO.setAlwInterQtyCheckInUpdate(iv.getAlwInterQtyCheckInUpdate());
@@ -2959,6 +2960,7 @@ public class CommonCodeMaintService {
                 gtInterval.setDateRevised(dateUtils.getCurrentDBDate());
                 gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
             }
+            response.setGtIntervalPk(gtInterval.getGtIntervalPk());
             response.setIntervalType(gtInterval.getIntervalType());
             response.setIntervalDesc(gtInterval.getIntervalDesc());
             response.setRevisedBy(gtInterval.getRevisedBy());
@@ -4325,7 +4327,7 @@ public class CommonCodeMaintService {
         ResultAndMessage resultPair;
         ValidationType validation;
         GtType gtTypeMain = gtTypeDAO.getGtType(gType, businessUnit, businessUnitList);
-        if (warningAccepted.contains("workOrder") == false){
+        if (!isNull(warningAccepted) && warningAccepted.contains("workOrder") == false){
             validation = ValidationType.fromString(gtTypeMain.getWoValidate());
             resultPair = validationService.validateWorkOrder(workOrder, businessUnit, validation);
             if (addThisFailure(resultPair, validation, false)) {

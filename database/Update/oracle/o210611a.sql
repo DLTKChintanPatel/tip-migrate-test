@@ -1,20 +1,18 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-   mods by: Chintan
-   date: 05/26/2021
+    mods by: njp
+       date: 06/11/2021
    versions: 10.0.0.16
-   issue: TWJ-5314
-   desc:  Setting FORCE_REAUTH_FOR_APPR default value for existing business units
+      issue: TWJ-5300, TWJ-5301, TWJ-5302	
+       desc: Adding Date Idnetified, Customer CA Number and Customer Due Date to quick find query
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210526b';
+  filename := 'o210611a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -27,25 +25,38 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-	  BEGIN
-		Execute Immediate 'UPDATE G_BUSINESS_UNIT
-		SET G_BUSINESS_UNIT.FORCE_REAUTH_FOR_APPR = ''T''
-		WHERE G_BUSINESS_UNIT.FORCE_REAUTH_FOR_APPR IS NULL'; 
-      EXCEPTION
-      WHEN column_exists THEN
-        NULL;
-      END;
-	  
+    
+    
+        BEGIN
+            INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER) VALUES('CA', 291, 19);
+        EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+            NULL;
+        END;
+
+        BEGIN
+            INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER) VALUES('CA', 277, 20);
+        EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+            NULL;
+        END;
+		
+		BEGIN
+            INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER) VALUES('CA', 290, 21);
+        EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+            NULL;
+        END;
+
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-	  commit;
+      commit;
 	  
     end;
   End If;	 
 END;
 /
-
 Exit;

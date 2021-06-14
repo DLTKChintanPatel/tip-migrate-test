@@ -1,4 +1,4 @@
-// LINT_TAG 681800438BA38205E5910B60818FC36BB94B49C78ABFCCF9427D2AAC68EB2CDD
+// LINT_TAG 7DDCD6293CF84ECDB0108328DF0764102593D7C69873A676B7C23EB4C858176D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,8 @@ import java.util.Date;
  * @author SriHarsha
  */
 public class GtIntervalResponseDTO extends BaseDTO {
-    
+
+    private long gtIntervalPk;
     private String intervalType;
      private String intervalDesc;
      private String alwInterQtyCheckInUpdate;
@@ -93,8 +94,14 @@ public class GtIntervalResponseDTO extends BaseDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public long getGtIntervalPk() {
+        return this.gtIntervalPk;
+    }
+
+    public void setGtIntervalPk(long gtIntervalPk) {
+        this.gtIntervalPk = gtIntervalPk;
+    }
      
     
 }

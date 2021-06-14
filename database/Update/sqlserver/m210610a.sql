@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-   mods by: Chintan
-   date: 05/26/2021
+   mods by: Enosis
+   date: 06/10/2021
    versions: 10.0.0.16
-   issue: TWJ-5314
-   desc:  Added new column FORCE_REAUTH_FOR_APPR to G_BUSINESS_UNIT to table 
+   issue: TWJ-1695
+   desc:  Added new column ALLOW_USER_TO_EDIT_SRC_INSP to RI_PWADMIN to table and assign default Value 'T'
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210526a'
+select @filename = 'm210610a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -27,11 +27,12 @@ Begin
 	-- ----------------------------------------------------------------------	
 
 	
-	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'FORCE_REAUTH_FOR_APPR');
+	set @ex = dbo.columnExists('RI_PWADMIN', 'ALLOW_USER_TO_EDIT_SRC_INSP');
     if @ex < 1
     begin
-        ALTER TABLE G_BUSINESS_UNIT ADD FORCE_REAUTH_FOR_APPR nvarchar(1) DEFAULT 'T';
+        ALTER table RI_PWADMIN add ALLOW_USER_TO_EDIT_SRC_INSP NVARCHAR(1) DEFAULT 'T';
     end;
+
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

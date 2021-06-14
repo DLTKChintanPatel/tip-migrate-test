@@ -1,4 +1,4 @@
-// LINT_TAG 6F961A41AC3BC1F0229DACA2D76CE7911F944EB5504C2413BBAC64A768681780
+// LINT_TAG 4678E11EE92CA958554B84689C0B3097E3728339E080F9FA4C759E4558EF6A2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class WorkOrderTravelerDetailReportDTO {
     private String operationStatus;
     private String whoModified;
     private String operationDesc;
+    private BigDecimal orderQty;
     private Long stepOrder;
     private Long stepOrderSub;
     private Long changeEventNum;
@@ -32,6 +33,7 @@ public class WorkOrderTravelerDetailReportDTO {
     private Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial;
     private List<SnSpecInstructionsDTO> specInstructionList;
     private List<ShopDataBatchForReportDTO> shopDataBatchList;
+    private List<SfeClockSubDTO> sfeClockData;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
         this.stepOrder = ((BigDecimal) element[0]).longValue();
@@ -43,6 +45,7 @@ public class WorkOrderTravelerDetailReportDTO {
         this.operationDesc = (String) element[6];
         this.changeEventNum = ((BigDecimal) element[7]).longValue();
         this.gworkOrderOperStepsPk = element[8] != null ? ((BigDecimal) element[8]).longValue() : 0L;
+        this.orderQty = element[9] != null ? new BigDecimal( ( (Number) element[9] ).toString() ) : BigDecimal.ZERO;
     }
 
     public Long getChangeEventNum() {
@@ -171,5 +174,21 @@ public class WorkOrderTravelerDetailReportDTO {
 
     public void setShopDataBatchList(List<ShopDataBatchForReportDTO> shopDataBatchList) {
         this.shopDataBatchList = shopDataBatchList;
+    }
+
+    public BigDecimal getOrderQty() {
+        return orderQty;
+    }
+
+    public void setOrderQty(BigDecimal orderQty) {
+        this.orderQty = orderQty;
+    }
+
+    public List<SfeClockSubDTO> getSfeClockData() {
+        return sfeClockData;
+    }
+
+    public void setSfeClockData(List<SfeClockSubDTO> sfeClockData) {
+        this.sfeClockData = sfeClockData;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C9CBCDE0D0225733FE090D4EAEC0A9DDE0AD1FA2FDA96BD4FE582242268AF004
+// LINT_TAG 30435ED98554B4A7B87C53511C7104058218C11B37F05FAFF3D5FCF7F5B7C76D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,19 +9,19 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
+import com.tiptech.tipqadatamodel.dto.DxDataGridCustomSourceSortDTO;
+import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.DxDataGridCustomSourceSortDTO;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -53,7 +53,6 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -368,6 +367,7 @@ public class InterfaceDAO {
             tx.setTimeout(1000);
             if ((request.getDeleteProfile() != null) && request.getDeleteProfile()) {
                 session.delete(interfaceProfileBu);
+                session.delete(interfaceProfile);
             }
             else {
                 session.saveOrUpdate(interfaceProfile);

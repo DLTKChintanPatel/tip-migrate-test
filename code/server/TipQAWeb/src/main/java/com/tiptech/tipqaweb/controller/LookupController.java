@@ -1,4 +1,4 @@
-// LINT_TAG 7B1E5DA16A7A63E9E5794396D27ABEEDA17B1BD2FA232039F3D49841B6CC915E
+// LINT_TAG 1FEDED1C8841F696689467A0A3E36DDA0909152D4A4A5A99EF6CDADA18BCD1C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillPersonnelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
@@ -796,6 +798,22 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormSkillLevelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getSkillPersonnel", method = RequestMethod.PUT)
+    public FindFormSkillPersonnelResponseDTO getSkillPersonnel(@RequestBody FindFormSkillPersonnelRequestDTO req) {
+        FindFormSkillPersonnelResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getSkillPersonnelList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormSkillPersonnelResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

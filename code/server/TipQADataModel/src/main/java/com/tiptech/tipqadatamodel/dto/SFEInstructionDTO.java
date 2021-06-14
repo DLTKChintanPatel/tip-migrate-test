@@ -1,4 +1,4 @@
-// LINT_TAG ADFA79A1863F312A75494786263575F926BA2D16CB86D387CA48289CA3D5F477
+// LINT_TAG 4E68C44317401A45A0EA905FF652F23159F19CBF88584A7F397F6CB037451CE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,9 @@ public class SFEInstructionDTO {
     //private List<SnCustomData> customElementsData;
     private List<CustomElementDTO> customElementsData;
     private GUiCustomRecords customRecordDetail;
-
+    private long snSpecInstructionsPk;
+    private long specInstSn;
+    private long specInstRev;
     public List<CustomElementDTO> getCustomElementsData() {
         return customElementsData;
     }
@@ -81,4 +83,27 @@ public class SFEInstructionDTO {
         this.customRecordDetail = customRecordDetail;
     }
 
+    public long getSnSpecInstructionsPk() {
+        return snSpecInstructionsPk;
+    }
+
+    public void setSnSpecInstructionsPk(long snSpecInstructionsPk) {
+        this.snSpecInstructionsPk = snSpecInstructionsPk;
+    }
+
+    public long getSpecInstSn() {
+        return specInstSn;
+    }
+
+    public void setSpecInstSn(long specInstSn) {
+        this.specInstSn = specInstSn;
+    }
+
+    public long getSpecInstRev() {
+        return specInstRev;
+    }
+
+    public void setSpecInstRev(long specInstRev) {
+        this.specInstRev = specInstRev;
+    }
 }

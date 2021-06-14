@@ -1,4 +1,4 @@
-// LINT_TAG 99A65AC4CE6CF65FDA3126C9A4884D58BF523C1CADD0F4D15A2E7DBD3DFFB566
+// LINT_TAG 687358C4CC18403A18FDB632EEBED74E7E7F03CE6EDE235B86ADC3175214F110
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,17 @@ public class SAPOptions {
     
     //Public properties only; don't generate getter/setters
 
-    @JsonProperty("SAPSystems")
-    public List<SAPSystems> sapSystems;
+    //Following fields came from legacy and web does not need it
 
     @JsonProperty("CurrentSystemId")
     public int currentSystemId;
+
+    //Above field came from legacy and web does not need it
+
+    @JsonProperty("SAPSystems")
+    public List<SAPSystems> sapSystems;
+
+
 
     @JsonProperty("OverwriteSettings")
     public List<OverwriteSettings> overwriteSettings;
@@ -82,5 +88,23 @@ public class SAPOptions {
 
     @JsonProperty("receiverAllowablePlants")
     public String receiverAllowablePlants;
+
+    @JsonProperty("inventoryAllowablePlants")
+    public String inventoryAllowablePlants;
+
+    @JsonProperty("workOrderAllowablePlants")
+    public String workOrderAllowablePlants;
+
+    @JsonProperty("workOrderOrderTypes")
+    public String workOrderOrderTypes;
+
+    @JsonProperty("routingAllowablePlants")
+    public String routingAllowablePlants;
+
+    @JsonProperty("commodityAllowableMaterials")
+    public String commodityAllowableMaterials;
+
+    @JsonProperty("receiverAllowableMovementTypes")
+    public String receiverAllowableMovementTypes;
 
 }

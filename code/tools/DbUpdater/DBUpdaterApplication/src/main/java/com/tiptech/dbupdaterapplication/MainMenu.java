@@ -1,4 +1,4 @@
-// LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
+// LINT_TAG C9025EC20F19A3F26D3F0DB0118A08BBECA53D849F6C07C93ADF4F66A7BA926
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.AbstractButton;
@@ -202,6 +202,18 @@ public class MainMenu extends JFrame {
         progressBar.setVisible(true);
         progressBar.setIndeterminate(false);
         progressBar.setString(null);
+    }
+
+    public static void initiateIndeterminateProgressBar(String text){
+        progressBar.setValue(0);
+        progressBar.setMaximum(0);
+        progressBar.setVisible(true);
+        progressBar.setIndeterminate(true);
+        progressBar.setString(text);
+    }
+
+    public static void addToProgressBar(int increment) {
+        progressBar.setValue(progressBar.getValue() + increment);
     }
 
     public static void completeProgressBar(){

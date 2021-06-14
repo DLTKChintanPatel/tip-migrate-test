@@ -1,4 +1,4 @@
-// LINT_TAG 8ED62326A2CBF9E65DA975C82D888F91FAD584497E42B8C30ACDEBD0BABC49D2
+// LINT_TAG 1A6A8027278624EE2016993C131CD029BA650685C6EF198EAA8374D2FEDE8A0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,7 @@ public class SpecificInstructionController {
         SuccessDTO response = null;
         try {
             response = shopFloorService.deleteSpecificInstructionData(request);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
             response.setMessage(e.getMessage());

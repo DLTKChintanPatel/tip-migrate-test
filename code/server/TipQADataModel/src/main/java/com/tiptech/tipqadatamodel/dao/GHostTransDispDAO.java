@@ -1,14 +1,18 @@
-// LINT_TAG 303FAC1C7DC48D6E2E456B1B014C51E6A65A390DB3AB35DD962125C660DEE9EC
+// LINT_TAG C6D9EFC370AE731C2929658A96B0C7086B67C4501FEB50977FDFCE1AA7927B2D
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,12 +22,15 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 @Repository(value = "gHostTransDispDAO")
 @Transactional
 public class GHostTransDispDAO extends BaseDAO{
+    final static Logger logger = LogManager.getLogger(GHostTransDispDAO.class);
+
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -63,6 +70,8 @@ public class GHostTransDispDAO extends BaseDAO{
             session.close();
         }
     }
+
+
     GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
         Criteria cr = session.createCriteria (GHostTransDisp.class);
         cr.add(Restrictions.eq("moduleCode","TCM"));
@@ -101,5 +110,57 @@ public class GHostTransDispDAO extends BaseDAO{
             }
         }
         return GHostTransDispList;
+    }
+
+    public List<GHostTransDisp> getGHostTransDispByGHostTrans(GHostTrans gHostTrans) throws Exception {
+        List<GHostTransDisp> gHostTransDisp = new ArrayList<>();
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM G_HOST_TRANS_DISP ");
+            sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
+            sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
+            sql.append(" AND HOST_ORDER_NUMBER = :hostOrderNumber");
+            sql.append(" AND TRANSTAT = :transStat ");
+            if ((gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyRejected() != null && gHostTrans.getQtyRejected().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyScrap() != null && gHostTrans.getQtyScrap().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyMrb() != null && gHostTrans.getQtyMrb().compareTo(BigDecimal.ZERO) != 0) ||
+                    (gHostTrans.getQtyDestroyed() != null && gHostTrans.getQtyDestroyed().compareTo(BigDecimal.ZERO) != 0)) {
+                sql.append(" AND DISPOSITION = :disposition ");
+            }
+            NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
+            sqlQuery.setParameter("qaOrderNumber", gHostTrans.getQaOrderNumber());
+            sqlQuery.setParameter("hostOrderNumber", gHostTrans.getHostOrderNumber());
+            sqlQuery.setParameter("transStat", "R");
+            if (gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0) {
+                sqlQuery.setParameter("disposition", "A");
+            }
+            if (gHostTrans.getQtyRejected() != null && gHostTrans.getQtyRejected().compareTo(BigDecimal.ZERO) != 0) {
+                sqlQuery.setParameter("disposition", "R");
+            }
+            if (gHostTrans.getQtyScrap() != null && gHostTrans.getQtyScrap().compareTo(BigDecimal.ZERO) != 0) {
+                sqlQuery.setParameter("disposition", "S");
+            }
+            if (gHostTrans.getQtyMrb() != null && gHostTrans.getQtyMrb().compareTo(BigDecimal.ZERO) != 0) {
+                sqlQuery.setParameter("disposition", "N");
+            }
+            if (gHostTrans.getQtyDestroyed() != null && gHostTrans.getQtyDestroyed().compareTo(BigDecimal.ZERO) != 0) {
+                sqlQuery.setParameter("disposition", "D");
+            }
+            sqlQuery.addEntity(GHostTransDisp.class);
+            gHostTransDisp = (List<GHostTransDisp>) sqlQuery.list();
+        } catch (Exception ex) {
+            logger.error("GHostTransDispDAO.getGHostTransDispByGHostTrans Exception ", ex);
+            throw ex;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+
+        return gHostTransDisp;
     }
 }

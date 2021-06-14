@@ -1,4 +1,4 @@
-// LINT_TAG A0B84D348CD6E7A62C890592B7CE6909873B8A716970CA11325FEADE1512A21B
+// LINT_TAG 29643A2B8D0D8EEB69755789A611845CE712F21DE8473FD02D7552D2089A612D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,8 @@ public final class HostConnectionUtils {
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
             dialect = "com.tiptech.convertriresult.util.TipSqlServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+        } else {
+            throw new IllegalArgumentException("dbType must be Oracle or MSSQL");
         }
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
