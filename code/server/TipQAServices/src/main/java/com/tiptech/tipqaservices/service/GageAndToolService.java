@@ -1,4 +1,4 @@
-// LINT_TAG 54FA3A5B446072E9BEFED8B83D7A9A2FBE83CFDEAA3703B2F553F7E7AC78819B
+// LINT_TAG 993A1EF10E94ADED03EC5D301355AFB42BEF0A210B2721AD20830FFB9FD4F01E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -447,6 +447,17 @@ public class GageAndToolService {
         return response;
     }
 
+    private QuerySpecificDTO handleRelationKeyBasedOnSqlString(QuerySpecificDTO querySpecificDTO, StringBuilder sql, String addedString) {
+        String relationKey = querySpecificDTO.getRelation();
+        if(!isNullorEmpty(addedString)) {
+            relationKey = relationKey.concat(addedString);
+        }
+        if(relationKey.equals(sql.toString().trim())) {
+            querySpecificDTO.setRelation("");
+        }
+        return querySpecificDTO;
+    }
+
     private void specialHandlingAT(String tableName, QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
@@ -482,9 +493,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT.TOOL_NUM_STATUS":
                     String[] parts = crit.split("[.]");
                     String fieldName = tableName + "." + parts[1];
-                    if(curr.getRelation().equals(sql.toString().trim())) {
-                        curr.setRelation("");
-                    }
+                    curr = handleRelationKeyBasedOnSqlString(curr, sql, null);
                     sql.append("(");
                     sql.append(queryService.processSpecific(fieldName, qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     sql.append(")");
@@ -513,6 +522,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_AUTH_DATE":
                     sql.append("(");
                     if("GT_CUST_TRANS".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_CUST_TRANS.CONTRACT_AUTH_DATE", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -523,6 +533,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_AUTH_DOC":
                     sql.append("(");
                     if("GT_CUST_TRANS".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_CUST_TRANS.CONTRACT_AUTH_DOC", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -533,6 +544,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_CNTRCT_POSTED":
                     sql.append("(");
                     if("GT_CUST_TRANS".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_CUST_TRANS.CONTRACT_DATE", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -543,6 +555,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_CONTRACT":
                     sql.append("(");
                     if("GT_TOOL_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_TOOL_USE.CONTRACT", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -553,6 +566,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_CUSTOMER":
                     sql.append("(");
                     if("GT_CUST_TRANS".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_CUST_TRANS.CUSTOMER_NUMBER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -563,6 +577,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_DUE_DATE":
                     sql.append("(");
                     if(!"GT_TRANS_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific(tableName + ".DUE_DATE", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -573,6 +588,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_FACTORY_CODE":
                     sql.append("(");
                     if("GT_TOOL_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_TOOL_USE.FACTORY_CODE", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -593,6 +609,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_PROGRAM_CODE":
                     sql.append("(");
                     if("GT_TOOL_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_TOOL_USE.PROGRAM_CODE", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -603,6 +620,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_OWNING_CONTRACT":
                     sql.append("(");
                     if("GT_CUST_TRANS".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_CUST_TRANS.OWNING_CONTRACT", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -633,6 +651,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_PROJECT":
                     sql.append("(");
                     if("GT_TOOL_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_TOOL_USE.PROJECT", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -643,6 +662,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_RECEIVING_DOCUMENT":
                     sql.append("(");
                     if("GT_CUST_TRANS".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_CUST_TRANS.RECEIVING_DOCUMENT", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -683,6 +703,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_SUPPLIER":
                     sql.append("(");
                     if("GT_VEND_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_VEND_USE.V_NUMBER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -693,6 +714,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_PO_NUMBER":
                     sql.append("(");
                     if("GT_VEND_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_VEND_USE.PO_NUMBER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -703,6 +725,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_PO_LINE_NUMBER":
                     sql.append("(");
                     if("GT_VEND_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_VEND_USE.LINE_NUMBER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -713,6 +736,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_PO_RELEASE_NUM":
                     sql.append("(");
                     if("GT_VEND_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_VEND_USE.RELEASE_NUM", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -723,6 +747,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_WORK_CENTER":
                     sql.append("(");
                     if("GT_TOOL_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_TOOL_USE.WORK_CENTER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
@@ -733,6 +758,7 @@ public class GageAndToolService {
                 case "SHAND_GTAT_WORK_ORDER":
                     sql.append("(");
                     if("GT_TOOL_USE".equals(tableName)) {
+                        curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
                         sql.append(queryService.processSpecific("GT_TOOL_USE.WORK_ORDER", qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     } else {
                         sql.append(queryService.queryNOP(curr.getRelation()));
