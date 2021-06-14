@@ -1603,6 +1603,11 @@ class Enums {
         // Generic Approvals
         this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
         this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
+
+        //RSK Type Approval Group Relation
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
+
     }
 }
 

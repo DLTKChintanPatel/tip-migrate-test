@@ -12,6 +12,16 @@ class RskTypeIntegrationController extends RskTypeController {
         this.rskTypeIntegrationService = rskTypeIntegrationService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
     }
 }
 
