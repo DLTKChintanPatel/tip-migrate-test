@@ -40,7 +40,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "ethrSet?$filter= Aedtm eq datetime'2015-01-23T00:00:00'&";      // Need to fix date later
                 break;
             case ITEM_MASTER:
-                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
+                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
                 break;
             case COMMODITY:
                 agentUrl = "etcomcodeSet?$filter= %materialFilter% Spras eq '%language%'&";

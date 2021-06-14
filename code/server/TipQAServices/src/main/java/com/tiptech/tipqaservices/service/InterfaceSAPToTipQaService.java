@@ -43,6 +43,8 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgProject;
@@ -224,8 +226,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         itemMaster.setPartRevision(itemMasterObject.get("Revlv").asText());
         itemMaster.setTraceBySerialNumber("X".equalsIgnoreCase(itemMasterObject.get("Sernp").asText()) ? "T" : "F");
         itemMaster.setTraceByLotCode("X".equalsIgnoreCase(itemMasterObject.get("Xchpf").asText()) ? "T" : "F");
-        itemMaster.setItemMake("T".equals(itemMasterObject.get("Bsekz").asText()) ? "T" : "F");
-        itemMaster.setItemBuy("F".equals(itemMasterObject.get("Bsekz").asText()) ? "T" : "F");
+        String itemMakeBuyValue = itemMasterObject.get("Bsekz").asText();
+        itemMaster.setItemMake("E".equals(itemMakeBuyValue) || "X".equals(itemMakeBuyValue) ? "T" : "F");
+        itemMaster.setItemBuy("F".equals(itemMakeBuyValue) ||  "X".equals(itemMakeBuyValue) ? "T" : "F");
         itemMaster.setUnitOfMeasure(itemMasterObject.get("Meins").asText());
         itemMaster.setInspRequired("X".equals(itemMasterObject.get("Qinsmk").asText()) ? "T" : "F");
         itemMaster.setDrawingNumber(itemMasterObject.get("Zeinr").asText());
@@ -325,18 +328,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster, AgentInfoDTO agentInfo) throws Exception {
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        stgItemMaster.setTraceBySerialNumber("F");
-        stgItemMaster.setTraceByLotCode("F");
-        stgItemMaster.setTraceByLotCode("F");
         stgItemMaster.setTraceByDateCode("F");
         stgItemMaster.setTraceByReceiverNumber("F");
-        stgItemMaster.setItemMake("F");
-        stgItemMaster.setItemBuy("F");
         stgItemMaster.setInspRequired("F");
         stgItemMaster.setRiPlanningRequired("F");
-        stgItemMaster.setTraceByShelfLife("F");
-        stgItemMaster.setTransType("A");
-        stgItemMaster.setrStatus("A");
         stgItemMaster.setTraceByHeatCode("F");
         stgItemMaster.setTraceByTraceCode("F");
         stgItemMaster.setAutoGenSerialNumber("O");
@@ -402,7 +397,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER, lastRan);
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER, lastRan)
+                    .replace("%language%", isNullorEmpty(sapOptions.itemMasterLanguage) ? "E" : sapOptions.itemMasterLanguage);
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             try {
                 Date maxDateForCurrentPlantCode = null;

@@ -110,4 +110,7 @@ public class SAPOptions {
     @JsonProperty("commodityLanguage")
     public String commodityLanguage;
 
+    @JsonProperty("itemMasterLanguage")
+    public String itemMasterLanguage;
+
 }
