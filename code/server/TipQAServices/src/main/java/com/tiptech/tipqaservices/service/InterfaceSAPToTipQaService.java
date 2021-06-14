@@ -538,16 +538,18 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.COMMODITY);
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.COMMODITY);
+            originalUrl = originalUrl.replace("%language%", isNullorEmpty(sapOptions.commodityLanguage) ? "E" : sapOptions.commodityLanguage);
             if(isNullorEmpty(sapOptions.commodityAllowableMaterials)) {
                 originalUrl = originalUrl.replace("%materialFilter%", "");
+
                 ArrayNode hostCommodity = getHostRecords(restService, originalUrl, logDTO);
                 response = processCommodity(hostCommodity, logDTO);
             } else {
                 String [] materials = sapOptions.commodityAllowableMaterials.split(";");
-                originalUrl = originalUrl.replace("%materialFilter%","$filter=Matkl eq '%materialNo%'&");
+                originalUrl = originalUrl.replace("%materialFilter%","Matkl eq '%materialNo%'and ");
                 for(String materialNo : materials) {
                     String url = originalUrl.replace("%materialNo%", materialNo);
                     ArrayNode hostCommodity = getHostRecords(restService, url, logDTO);

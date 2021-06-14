@@ -1,4 +1,4 @@
-// LINT_TAG 751504254AF9EB0F6E2AD235B76E630B782EBE11EADD72243AE48A310259ABA9
+// LINT_TAG 41C94CD328B46949FB373768B88D979E4B7C54E1C28503B8137BCD56E2526603
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -40,7 +40,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
                 break;
             case COMMODITY:
-                agentUrl = "etcomcodeSet?%materialFilter%";
+                agentUrl = "etcomcodeSet?$filter= %materialFilter% Spras eq '%language%'&";
                 break;
             case CUSTOMER:
                 agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";

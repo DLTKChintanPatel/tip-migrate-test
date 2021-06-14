@@ -10650,3 +10650,4 @@ SAP_ALLOWABLE_MATERIAL = Allowable Material Groups: (MATKL)
 TASK_RISK_ASSESSMENT_LEVEL = Task Risk Assessment Level
 SAP_MOVEMENT_TYPE = Allowable Movement Type: (Bwart)
 SAP_MOVEMENT_TYPE_HINT = (Separate with semicolon. I.e., For PO Movement type 101;102 . For Call Center Movement type 201;202)
+LANGUAGE = Language

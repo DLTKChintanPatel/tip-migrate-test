@@ -1,4 +1,4 @@
-// LINT_TAG 2A9383883571C161C6F585326DB338DF067AA6C548F00672C19F728476B4090D
+// LINT_TAG CDA7726503CAC2CE5814766BF458C86D7F7D7064DE46C41324753D6653C81230
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,5 +106,8 @@ public class SAPOptions {
 
     @JsonProperty("receiverAllowableMovementTypes")
     public String receiverAllowableMovementTypes;
+
+    @JsonProperty("commodityLanguage")
+    public String commodityLanguage;
 
 }
