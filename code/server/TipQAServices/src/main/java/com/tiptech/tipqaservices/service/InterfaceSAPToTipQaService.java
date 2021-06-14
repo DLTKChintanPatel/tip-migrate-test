@@ -155,6 +155,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     private StgOperationDAO stgOperationDAO;
 
+    @Autowired
+    private StgWoPickListDAO stgWoPickListDAO;
+
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
 
@@ -1393,7 +1396,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgOperation operation = new StgOperation();
         try {
             BeanUtils.copyProperties(stgRouting, operation);
-            response = stgOperationDAO.saveOperation(operation, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+            boolean isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
+                    operation.getOperationDesc(), operation.getHostMrpType());
+            if(isOperationAlreadyExist) {
+                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Skipping Operation as it already Exist");
+            } else {
+                response = stgOperationDAO.saveOperation(operation, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+            }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceSAPToTipQaService.saveOperation", logDTO);
             throw ex;
@@ -1654,12 +1663,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgWorkOrder stgWorkOrder = new StgWorkOrder();
         stgWorkOrder.generateDefaultValues(agentInfo);
         stgWorkOrder.setWorkOrder(workOrderObject.get("Aufnr").asText());
-        stgWorkOrder.setPartNumber(workOrderObject.get("Matnr40").asText());
+        stgWorkOrder.setPartNumber(workOrderObject.get("Matnr").asText());
         stgWorkOrder.setPlanner(workOrderObject.get("Plgrp").asText());
-        //stgWorkOrder.setPartNumber(workOrderObject.get(""));
         stgWorkOrder.setPartRevision(workOrderObject.get("Revlv").asText());
         stgWorkOrder.setJobDate(parseDateFromJSON(workOrderObject.get("Ftrms").asText()));
         stgWorkOrder.setOrderQty(convertLongToBigDecimal(workOrderObject.get("Gamng").asLong()));
+        stgWorkOrder.setBomConfigId(workOrderObject.get("BomConfigId").asText());
+        stgWorkOrder.setHostLastModifiedDate(parseDateFromJSON(workOrderObject.get("Aedat").asText()));
         return stgWorkOrder;
     }
 
@@ -1674,6 +1684,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         "Work Order Error: 'Plant Code' is empty");
                 return false;
             }
+            if(isNullorEmpty(sapOptions.workOrderOrderTypes)) {
+                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Work Order Error: 'Work Order Type' is empty");
+                return false;
+            }
             String[] plantCodes = sapOptions.workOrderAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
@@ -1681,14 +1696,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER, lastRan);
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER, lastRan);
+            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
                     maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
-                    List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Laeda", "Ersda");
+                    List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
                     for(JsonNode workOrderObject : hostWorkOrderList) {
                         StgWorkOrder stgWorkOrder = populateWorkOrderFromJSON(workOrderObject, agentInfo);
                         stgWorkOrder.setHostOrganization(plantCode);
@@ -1705,6 +1721,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     }
                     currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
                 }
+
+                response = processSubAgentWorkOrderBOM(logDTO);
+
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
@@ -1713,6 +1732,145 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentWorkOrder", logDTO);
         } finally {
             completeAgentLogForAgent("Work Order", logDTO);
+        }
+        return response;
+    }
+
+    private StgBomUpper populateBomUpperFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
+        StgBomUpper stgBomUpper = new StgBomUpper();
+        stgBomUpper.generateDefaultValues(agentInfo);
+        stgBomUpper.setUlPartNumber(hostWoBOM.get("Matnr40").asText());
+        stgBomUpper.setUlPartRev(hostWoBOM.get("Revlv").asText());
+        stgBomUpper.setWorkOrder(hostWoBOM.get("60003605").asText());
+        stgBomUpper.setUlBomMtsn(0L);
+        stgBomUpper.setAttachmentGrp(0L);
+        return stgBomUpper;
+    }
+
+    private StgBomLower populateBomLowerFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
+        StgBomLower stgBomLower = new StgBomLower();
+        //llorder
+        stgBomLower.generateDefaultValues(agentInfo);
+        setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
+        stgBomLower.setLlPartNumber(hostWoBOM.get("Matnr40").asText());
+        stgBomLower.setLlPartRev(hostWoBOM.get("Revlv").asText());
+        stgBomLower.setLlMakeBuy(hostWoBOM.get("MakeBuy").asText());
+        //stgBomLower.setLlEffectStartDate();
+        stgBomLower.setLlQuantity(hostWoBOM.get("Menge").decimalValue());
+        return stgBomLower;
+    }
+
+    private  boolean isBomUpperProcessed(StgBomUpper previouslyProcessedBomUpper, StgBomUpper currentlyProcessingBomUpper) {
+        if(previouslyProcessedBomUpper == null)  {
+            return false;
+        }
+        return  Objects.equals(currentlyProcessingBomUpper.getUlPartNumber(), previouslyProcessedBomUpper.getUlPartNumber())
+                && Objects.equals(currentlyProcessingBomUpper.getUlPartRev(), previouslyProcessedBomUpper.getUlPartRev())
+                && Objects.equals(currentlyProcessingBomUpper.getWorkOrder(), previouslyProcessedBomUpper.getWorkOrder())
+                && Objects.equals(currentlyProcessingBomUpper.getBomConfigId(), previouslyProcessedBomUpper.getBomConfigId());
+
+    }
+
+    private Boolean processSubAgentWorkOrderBOM(InterfaceAgentLogDTO logDTO) throws Exception {
+        Boolean response = false;
+        try {
+            SAPOptions sapOptions = logDTO.getAgentInfo().getInterfaceOptions().sapOptions;
+            String [] plantCodes = sapOptions.workCenterAllowablePlants.split(";");
+            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WORK_ORDER_BOM");
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_BOM, lastRan);
+            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                for(String plantCode : plantCodes) {
+                    maxDateForCurrentPlantCode = null;
+                    String url = originalUrl.replace("%plantCode%", plantCode);
+                    ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
+                    List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
+                    for(JsonNode workOrderObject : hostWorkOrderList) {
+                        ArrayNode hostWorkOrdeBOMList = (ArrayNode) workOrderObject.get("NavBOMWOAssociation").get("results");
+                        Long bomConfigId = workOrderObject.get("BomConfigId").asLong();
+                        Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
+                        StgBomUpper previouslyProcessedBomUpper = null;
+                        for(JsonNode hostWoBOM : hostWorkOrdeBOMList) {
+                            StgBomUpper stgBomUpper = populateBomUpperFromJSON(hostWoBOM, logDTO.getAgentInfo());
+                            stgBomUpper.setHostOrganization(plantCode);
+                            stgBomUpper.setHostLastImportDate(hostLastImportDate);
+                            stgBomUpper.setHostLastModifiedDate(hostRecordDate);
+                            stgBomUpper.setBomConfigId(bomConfigId);
+                            if(!isBomUpperProcessed(previouslyProcessedBomUpper, stgBomUpper)) {
+                                response = stgBomDAO.saveBomUpper(stgBomUpper, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+                                previouslyProcessedBomUpper = stgBomUpper;
+                            }
+                            StgBomLower stgBomLower = populateBomLowerFromJSON(hostWoBOM, logDTO.getAgentInfo());
+                            stgBomLower.setBomUpperId(previouslyProcessedBomUpper.getBomUpperId());
+                            stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+                        }
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentWorkOrderBOM", logDTO);
+        } finally {
+            completeAgentLogForAgent("Work Order BOM", logDTO);
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentWorkOrderPickList(InterfaceAgentLogDTO logDTO) throws Exception {
+        Boolean response = false;
+        try {
+            SAPOptions sapOptions = logDTO.getAgentInfo().getInterfaceOptions().sapOptions;
+            String [] plantCodes = sapOptions.workCenterAllowablePlants.split(";");
+            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order PICKLIST");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WO_PICK_LIST");
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_PICKLIST, lastRan);
+            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                for(String plantCode : plantCodes) {
+                    maxDateForCurrentPlantCode = null;
+                    String url = originalUrl.replace("%plantCode%", plantCode);
+                    ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
+                    List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
+                    for(JsonNode workOrderObject : hostWorkOrderList) {
+                        ArrayNode hostWorkOrdePicLists = (ArrayNode) workOrderObject.get("NavWOPlistAssociation").get("results");
+
+                        Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
+                        StgBomUpper previouslyProcessedBomUpper = null;
+                        for(JsonNode hostWoPickList : hostWorkOrdePicLists) {
+                            StgWoPickList stgWoPickList = populateWOPickListFromJSON(hostWoPickList, logDTO.getAgentInfo());
+                            stgWoPickList.setHostOrganization(plantCode);
+                            stgWoPickList.setHostLastImportDate(hostLastImportDate);
+                            stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+                        }
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentWorkOrderPickList", logDTO);
+        } finally {
+            completeAgentLogForAgent("Work Order BOM", logDTO);
         }
         return response;
     }

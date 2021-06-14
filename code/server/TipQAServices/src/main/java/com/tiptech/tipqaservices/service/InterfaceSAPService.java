@@ -70,11 +70,16 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "etreceiverheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
                 break;
             case WORK_ORDER:
-                agentUrl = "";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOAssociation&";
                 break;
             case RCEIVER_OUT:
                 agentUrl = "etreceivercreateSet";
                 break;
+            case WORK_ORDER_BOM:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavBOMWOAssociation&";
+                break;
+            case WORK_ORDER_PICKLIST:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOPlistAssociation&$format=json";
             default:
                 break;
         }
