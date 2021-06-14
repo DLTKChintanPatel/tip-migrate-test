@@ -15,7 +15,7 @@ let rskNotification = angular.module('rskNotification', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsktypenotififications.rsknotification', {
+            .state('app.rsktype.rsktypenotifications.rsknotification', {
                 "url":      '/rsknotification',
                 "template": '<rsknotification></rsknotification>'
             });
