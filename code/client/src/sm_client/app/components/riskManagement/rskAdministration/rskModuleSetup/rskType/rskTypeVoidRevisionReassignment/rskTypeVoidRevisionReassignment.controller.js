@@ -4,10 +4,9 @@ import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
 
 class RskTypeVoidRevisionReassignmentController extends RskTypeController {
-    constructor(rskTypeVoidRevisionReassignmentService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeVoidRevisionReassignment", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeVoidRevisionReassignmentService, dataService, $state, rskTypeDomain, $q,$scope, $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeVoidRevisionReassignment", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.rskTypeVoidRevisionReassignmentService = rskTypeVoidRevisionReassignmentService;
         this.parentScope = $scope.$parent.$parent;

@@ -1,4 +1,4 @@
-// LINT_TAG 3FAE0EF5E77E02D4EE9E36DFC9720598DF8CE190C21AC2BE2EEE47A1B6FD60ED
+// LINT_TAG 6456CCAC328CC407F08E071B492B59E3453CD241697DA8894324C08D7E7C82C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,6 +15,7 @@ class DashboardController extends ComponentController {
         this.dataService = dataService;
         this.$scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
+        this.languageLoaded = false;
         this.initEventListeners();
         this.initBubble();
 
@@ -38,10 +39,14 @@ class DashboardController extends ComponentController {
             "logger":      m => console.log(m),
             "cacheMethod": "none"
         });
+
         (async () => {
+            $("#myLoadPanel").dxLoadPanel("instance").show();
             await this.worker.load();
             await this.worker.loadLanguage('gdt_model_16');
             await this.worker.initialize('gdt_model_16');
+            this.languageLoaded = true;
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
         })();
     }
 
@@ -71,6 +76,7 @@ class DashboardController extends ComponentController {
 
     initBubble() {
         let self = this;
+        this.fileLoaded = false;
         this.zoomElement = document.querySelector(".pan");
         this.instance = panzoom(this.zoomElement, {
             "bounds":               true,
@@ -140,6 +146,8 @@ class DashboardController extends ComponentController {
         stageCanvas.width = originalCanvas.width;
 
         diagram.onload = function() {
+            self.fileLoaded = true;
+            self.$scope.$apply();
             self.stage = new createjs.Stage("demoCanvas");
             let bitmap = new createjs.Bitmap(originalCanvas);
             self.stage.addChild(bitmap);
@@ -478,6 +486,7 @@ class DashboardController extends ComponentController {
         this.initBubble();
         this.panStage.clear();
         this.stage.clear();
+        this.fileLoaded = false;
         if (!onlyStage) {
             let canvas = document.getElementById("demoCanvas");
             const ctx1 = canvas.getContext('2d');

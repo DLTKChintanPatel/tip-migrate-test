@@ -1,4 +1,4 @@
-// LINT_TAG BEC5592A00546B996624D3C1F3B5A003298DA2DAA023122690B8D2493ED7E843
+// LINT_TAG DA73572C4A40001119B2D1B733E1FDEC54E008C8FC5F8945D0B801A2CCD8F2CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1778,7 +1778,11 @@ class CaIdentificationController extends CorrectiveActionController {
                         .then(data => {
                             $log.info('Received: ', data);
                             let message = data.message;
-                            if (message) {
+                            let attachmentInvalidMessage = data.attachedDocumentInvalidMessage;
+                            if (attachmentInvalidMessage) {
+                                this.messageDialogBoxService.show(attachmentInvalidMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                $('#cancelEditedAssociatedDocumentBtn').trigger('focus');
+                            } else if (message) {
                                 this.handleValidationErrors(message);
                                 // if ( message.indexOf( "exception" ) >= 0 ) {
                                 //     this.warningMessage = message;

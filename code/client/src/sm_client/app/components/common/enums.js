@@ -1,4 +1,4 @@
-// LINT_TAG 26D5CE33D2B91D924D5FC60E6BC6D34DD82FA04E028A3209787051591194DD2E
+// LINT_TAG 7C09FBA09C53770D629B3911407EFDAA3BA7129D5FD7D7E7CCD72E76CA9DF68F
 'use strict';
 
 class Enums {
@@ -1603,6 +1603,11 @@ class Enums {
         // Generic Approvals
         this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
         this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
+
+        //RSK Type Approval Group Relation
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
+
     }
 }
 

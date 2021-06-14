@@ -6,11 +6,11 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import rskTypeRelProcessCodeComponent from './rskTypeRelProcessCode.component';
-import rskTypeRelProcessCodeService from './rskTypeRelProcessCode.svc';
+import rskTypeRelProcessReportComponent from './rskTypeRelProcessReport.component';
+import rskTypeRelProcessReportService from './rskTypeRelProcessReport.svc';
 import processCodeFindFormModule from '../../../../../../common/processCodeFindForm/processCodeFindForm';
 
-let rskTypeRelProcessCode = angular.module('rskTypeRelProcessCode', [
+let rskTypeRelProcessReport = angular.module('rskTypeRelProcessReport', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
         processCodeFindFormModule.name
     ])
@@ -18,12 +18,12 @@ let rskTypeRelProcessCode = angular.module('rskTypeRelProcessCode', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsktyperelations.rsktyperelprocesscode', {
-                url: '/rsktyperelprocesscode',
-                template: '<rsktyperelprocesscode></rsktyperelprocesscode>'
+            .state('app.rsktype.rsktyperelations.rsktyperelprocessreport', {
+                url: '/rsktyperelprocessreport',
+                template: '<rsktyperelprocessreport></rsktyperelprocessreport>'
             });
     })
-    .directive('rsktyperelprocesscode', rskTypeRelProcessCodeComponent)
-    .factory('rskTypeRelProcessCodeService', rskTypeRelProcessCodeService.factory);
+    .directive('rsktyperelprocessreport', rskTypeRelProcessReportComponent)
+    .factory('rskTypeRelProcessReportService', rskTypeRelProcessReportService.factory);
 
-export default rskTypeRelProcessCode;
+export default rskTypeRelProcessReport;
