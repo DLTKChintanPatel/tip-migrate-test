@@ -1,4 +1,4 @@
-// LINT_TAG 73DB31BFA8CBF682BA9A5545D29904066A2F606C45A00B537857B17AC5331938
+// LINT_TAG 44978841EDD2BD948CDE8CD1C040038AE8283B9C359E0BAA3B91C2C3B5D9C8B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2506,9 +2506,19 @@ class DataService {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
+    getRskTypeApprGroupRelList(params) {
+        return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+
     updateSaveCaApprGroupRelRecord(params) {
         return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
     }
+
+    updateSaveRskApprGroupRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskApprGroupRelRecord', params);
+    }
+
 
     deleteCaTypeApprGroupRelRecord(params) {
         return this.doPut('ca/deleteCaTypeApprGroupRelRecord', params);

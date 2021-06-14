@@ -2,15 +2,15 @@
     <div class="Header-drawable-wrapper">
         
         <div class="row">
-            <input id="fileInput" type="file" />  
+            <input id="fileInput" type="file" ng-disabled="!vm.languageLoaded"/>  
             <label style="font-family: verisurfgdt;" id="instruction" > Choose a pdf file. </label>
         </div>
         <div  class="row" style="margin-top: 10px;">
-            <button id="resetButton" ng-click="vm.reset()" ng-disabled="vm.autoScanOngoing">Reset</button>
+            <button id="resetButton" ng-click="vm.reset()" ng-disabled="vm.autoScanOngoing || !vm.languageLoaded">Reset</button>
             <button id="saveButton" ng-click="vm.save()" style="visibility: hidden;">Save</button>
             <button id="restoreButton" ng-click="vm.restore()" style="visibility: hidden;">Restore</button>
-            <button id="autoScan" ng-click="vm.autoscan()">Auto Scan</button>
-            <button id="manualScan" ng-click="vm.manualScanToggle()">Manual Scan: Start</button>
+            <button id="autoScan" ng-click="vm.autoscan()" ng-disabled="!vm.fileLoaded">Auto Scan</button>
+            <button id="manualScan" ng-click="vm.manualScanToggle()" ng-disabled="!vm.fileLoaded">Manual Scan: Start</button>
         </div>
         <div class="fixed-footer-button">
             <canvas id="cornerPan"></canvas>
