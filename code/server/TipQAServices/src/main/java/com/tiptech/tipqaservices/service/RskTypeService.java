@@ -53,7 +53,10 @@ import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
@@ -542,19 +545,19 @@ public class RskTypeService {
 //        if (!isNull(dto)) {
 //            rskTypeDAO.deleteRskTypeFactoryCdRelRecord(dto.getRskType(), dto.getFactoryCode(), dto.getBusinessUnit());
 //        } else {
-//            response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
+//            response.setMessage("RSK_TYPE_FACTORY_CD_REL_NOT_FOUND");
 //        }
 //
 //        return response;
 //    }
-//
-//    public RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(RskTypeRequestDTO request) {
-//        RskTypeProcessCdRelListResponseDTO response = new RskTypeProcessCdRelListResponseDTO();
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<RskTypeProcessCdRelDTO> rskTypeProcessCdRelList = rskTypeDAO.getRskTypeProcessCdRelList(request.getType(), businessUnitList);
-//        response.setRskTypeProcessCdRelList(rskTypeProcessCdRelList);
-//        return response;
-//    }
+
+    public RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(RskTypeRequestDTO request) {
+        RskTypeProcessCdRelListResponseDTO response = new RskTypeProcessCdRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RskTypeProcessCdRelDTO> rskTypeProcessCdRelList = rskTypeDAO.getRskTypeProcessCdRelList(request.getType(), businessUnitList);
+        response.setRskTypeProcessCdRelList(rskTypeProcessCdRelList);
+        return response;
+    }
 //
 //    public RskTypeProcessCdRelUpdateSaveResponseDTO updateSaveRskTypeProcessCdRelRecord(RskTypeProcessCdRelUpdateSaveRequestDTO request) {
 //        RskTypeProcessCdRelUpdateSaveResponseDTO response = new RskTypeProcessCdRelUpdateSaveResponseDTO();
