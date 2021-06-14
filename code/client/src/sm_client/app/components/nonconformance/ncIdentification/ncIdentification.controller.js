@@ -1,4 +1,4 @@
-// LINT_TAG DECBE41908C30839C9B09FBA61C569D8A86F0A583D5D3D6BBC8D8510E3C86281
+// LINT_TAG 5E07F0BF8C186D5D0DFB9D5A5632A2CB27B1D42904376C46B25323BC0D314C91
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4005,7 +4005,9 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncFailChainLvl",
             "ngChangeEventName": "dataModified",
-            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL"
+            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL",
+            "integerLen":        10,
+            "floatLen":          0
         },
         {
             "id":                      "modLinkFrom",
