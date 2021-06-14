@@ -1,4 +1,4 @@
-// LINT_TAG 41C94CD328B46949FB373768B88D979E4B7C54E1C28503B8137BCD56E2526603
+// LINT_TAG B88B5EFC0CC060F71C4A7109B3268326830CA877D6A9F2D5693474B2465577BE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -79,7 +79,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavBOMWOAssociation&";
                 break;
             case WORK_ORDER_PICKLIST:
-                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOPlistAssociation&$format=json";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOPlistAssociation&";
             default:
                 break;
         }

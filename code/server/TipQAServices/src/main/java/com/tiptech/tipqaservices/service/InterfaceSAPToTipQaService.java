@@ -1671,6 +1671,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgWorkOrder.setJobDate(parseDateFromJSON(workOrderObject.get("Ftrms").asText()));
         stgWorkOrder.setOrderQty(convertLongToBigDecimal(workOrderObject.get("Gamng").asLong()));
         stgWorkOrder.setBomConfigId(workOrderObject.get("BomConfigId").asText());
+        stgWorkOrder.setWorkOrderType("P");
+        stgWorkOrder.setWorkOrderStatus("REL");
         stgWorkOrder.setHostLastModifiedDate(parseDateFromJSON(workOrderObject.get("Aedat").asText()));
         return stgWorkOrder;
     }
@@ -1725,6 +1727,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 }
 
                 response = processSubAgentWorkOrderBOM(logDTO);
+                response = processSubAgentWorkOrderPickList(logDTO);
 
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -1741,9 +1744,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgBomUpper populateBomUpperFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
         StgBomUpper stgBomUpper = new StgBomUpper();
         stgBomUpper.generateDefaultValues(agentInfo);
-        stgBomUpper.setUlPartNumber(hostWoBOM.get("Matnr40").asText());
-        stgBomUpper.setUlPartRev(hostWoBOM.get("Revlv").asText());
-        stgBomUpper.setWorkOrder(hostWoBOM.get("60003605").asText());
+        stgBomUpper.setUlPartNumber(isNullorEmpty(hostWoBOM.get("Matnr40").asText()) ? "N/A" : hostWoBOM.get("Matnr40").asText());
+        stgBomUpper.setUlPartRev(isNullorEmpty(hostWoBOM.get("Revlv").asText()) ? "N/A" : hostWoBOM.get("Revlv").asText());
+        stgBomUpper.setWorkOrder(hostWoBOM.get("Aufnr").asText());
         stgBomUpper.setUlBomMtsn(0L);
         stgBomUpper.setAttachmentGrp(0L);
         return stgBomUpper;
@@ -1751,12 +1754,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private StgBomLower populateBomLowerFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
-        //llorder
         stgBomLower.generateDefaultValues(agentInfo);
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
-        stgBomLower.setLlPartNumber(hostWoBOM.get("Matnr40").asText());
-        stgBomLower.setLlPartRev(hostWoBOM.get("Revlv").asText());
+        stgBomLower.setLlPartNumber(isNullorEmpty(hostWoBOM.get("Matnr40").asText()) ? "N/A" : hostWoBOM.get("Matnr40").asText());
+        stgBomLower.setLlPartRev(isNullorEmpty(hostWoBOM.get("Revlv").asText()) ? "N/A" : hostWoBOM.get("Revlv").asText());
         stgBomLower.setLlMakeBuy(hostWoBOM.get("MakeBuy").asText());
+        stgBomLower.setLlOrder(convertLongToBigDecimal(hostWoBOM.get("Posnr").asLong()));
         //stgBomLower.setLlEffectStartDate();
         stgBomLower.setLlQuantity(hostWoBOM.get("Menge").decimalValue());
         return stgBomLower;
@@ -1785,7 +1788,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_BOM, lastRan);
-            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            originalUrl = originalUrl.replace("%movementType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
@@ -1841,7 +1844,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_PICKLIST, lastRan);
-            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            originalUrl = originalUrl.replace("%movementType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
@@ -1850,11 +1853,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
                     for(JsonNode workOrderObject : hostWorkOrderList) {
-                        ArrayNode hostWorkOrdePicLists = (ArrayNode) workOrderObject.get("NavWOPlistAssociation").get("results");
-
+                        ArrayNode hostWorkOrderPickLists = (ArrayNode) workOrderObject.get("NavWOPlistAssociation").get("results");
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
-                        StgBomUpper previouslyProcessedBomUpper = null;
-                        for(JsonNode hostWoPickList : hostWorkOrdePicLists) {
+                        for(JsonNode hostWoPickList : hostWorkOrderPickLists) {
                             StgWoPickList stgWoPickList = populateWOPickListFromJSON(hostWoPickList, logDTO.getAgentInfo());
                             stgWoPickList.setHostOrganization(plantCode);
                             stgWoPickList.setHostLastImportDate(hostLastImportDate);
