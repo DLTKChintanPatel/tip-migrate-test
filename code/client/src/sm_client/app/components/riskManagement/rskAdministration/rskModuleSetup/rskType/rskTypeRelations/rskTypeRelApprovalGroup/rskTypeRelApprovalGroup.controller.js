@@ -14,10 +14,9 @@ import { openLocationFindForm } from '../../../../../../common/locationFindForm/
 import { openPersonApprovalGroupModal } from '../../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class RskTypeRelApprovalGroupController extends RskTypeController {
-    constructor(rskTypeRelApprovalGroupService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelApprovalGroup", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelApprovalGroupService, dataService, $state, rskTypeDomain, $q,$scope, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelApprovalGroup", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.$compile = $compile;
         this.rskTypeRelApprovalGroupService = rskTypeRelApprovalGroupService;
@@ -327,7 +326,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                 "isNew": true
                             };
 
-                            self.rskTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
+                            self.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                                 if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -395,7 +394,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         };
 
         if (params.rskTypeApprGroupRelRecord.groupId) {
-            this.rskTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
+            this.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

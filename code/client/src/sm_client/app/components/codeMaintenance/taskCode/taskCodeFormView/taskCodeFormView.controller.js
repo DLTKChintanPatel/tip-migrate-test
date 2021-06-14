@@ -1,4 +1,4 @@
-// LINT_TAG DCF0521AEA120F3E4931F781CFA12DF146B8076E879004E9C5DF80760D7C2F99
+// LINT_TAG B98688413F490D9A3E675CDC7C4E4CA0BEC7FD3415C1E4E1A7A55A8F0D1ADCD2
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -31,6 +31,7 @@ class TaskCodeFormViewController extends TaskCodeController {
         };
 
         this.setupAttachBars(this.taskCodeAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.taskCodeAttachSettings ];
 
         if ($stateParams.createData) {
             this.domain.createRecord();

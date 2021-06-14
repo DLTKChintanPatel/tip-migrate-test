@@ -1,4 +1,4 @@
-// LINT_TAG 4C5FF43DA797F3CC39B9A8ED736261F88F1ED9626B57D0252E269D766CECB7AE
+// LINT_TAG B65C96E5E9B55EF06566483B6541BA794554FD4045EFD7C6B69D1699F3994FDB
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';

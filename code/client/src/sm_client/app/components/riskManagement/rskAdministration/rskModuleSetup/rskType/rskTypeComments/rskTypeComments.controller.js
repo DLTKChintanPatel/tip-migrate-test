@@ -4,10 +4,9 @@ import $log from 'hlog';
 import RskTypeController from '../rskType.controller'
 
 class RskTypeCommentsController extends RskTypeController {
-    constructor(rskTypeCommentsService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeComments", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+    constructor(rskTypeCommentsService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeComments", rskTypeService, dataService, $state, rskTypeDomain,$q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.rskTypeCommentsService = rskTypeCommentsService;
         this.parentScope = $scope.$parent.$parent;
@@ -27,7 +26,7 @@ class RskTypeCommentsController extends RskTypeController {
     initializeAttachmentBar() {
         this.rskTypeAttachmentSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "CA",
+            "moduleType":          "RSK",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -47,7 +46,7 @@ class RskTypeCommentsController extends RskTypeController {
     loadRskTypeComments() {
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.rskTypeCommentsUpdated) {
             let rskTypeCommentsRequestDto = {
-                "moduleType":   "CA",
+                "moduleType":   "RSK",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit

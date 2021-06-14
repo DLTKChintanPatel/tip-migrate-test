@@ -1,4 +1,4 @@
-// LINT_TAG D4AC0904F459318AEBF4680940F66AD9A45D419F9B21B3F5016E12FFDA667F9F
+// LINT_TAG 9EE13D14FFE04785FD89B70F50C4A24EB6527D65A65FB9499ED86BCE8C67F91
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,7 +21,7 @@ import rskTypeRelApprovalGroup from './rskTypeRelations/rskTypeRelApprovalGroup/
 import rskTypeRelCauseCode from './rskTypeRelations/rskTypeRelCauseCode/rskTypeRelCauseCode';
 import rskTypeRelDefectLocation from './rskTypeRelations/rskTypeRelDefectLocation/rskTypeRelDefectLocation';
 import rskTypeRelFactoryCode from './rskTypeRelations/rskTypeRelFactoryCode/rskTypeRelFactoryCode';
-import rskTypeRelProcessCode from './rskTypeRelations/rskTypeRelProcessCode/rskTypeRelProcessCode';
+import rskTypeRelProcessReport from './rskTypeRelations/rskTypeRelProcessReport/rskTypeRelProcessReport';
 import rskTypeRelStandardText from './rskTypeRelations/rskTypeRelStandardText/rskTypeRelStandardText';
 import rskTypeRelTaskPlanTemplate from './rskTypeRelations/rskTypeRelTaskPlanTemplate/rskTypeRelTaskPlanTemplate';
 import rskTypeRelCategoryCode from './rskTypeRelations/rskTypeRelCategoryCode/rskTypeRelCategoryCode';
@@ -44,7 +44,7 @@ let rskType = angular.module('app.rskType', [
     rskTypeRelCauseCode.name,
     rskTypeRelDefectLocation.name,
     rskTypeRelFactoryCode.name,
-    rskTypeRelProcessCode.name,
+    rskTypeRelProcessReport.name,
     rskTypeRelStandardText.name,
     rskTypeRelTaskPlanTemplate.name,
     rskTypeRelCategoryCode.name,
