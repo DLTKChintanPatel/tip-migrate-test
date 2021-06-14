@@ -1,4 +1,4 @@
-// LINT_TAG 4E9955EDF15E03D2F99F756CF0CE68820D6C3B1E618D72F59AB28BEE3A6970F4
+// LINT_TAG 9E5BEA617FAD4514082967440D84C65F70B19D7A095F631E660B80B5FA8E90A2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1222,6 +1222,12 @@ public class UserService {
         ValidatePasswordResponseDTO response = new ValidatePasswordResponseDTO();
         AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
         response.setIsValid(validate(request.getLoginId(), request.getPassword(), acIds));
+        return response;
+    }
+
+    public UserLoginResponseDTO loginSuccess(UserLoginRequestDTO userLoginRequestDTO) throws SQLException {
+        UserLoginResponseDTO response = new UserLoginResponseDTO();
+        businessUnitDAO.setLoginSuccess(userLoginRequestDTO.getLoginId(), true);
         return response;
     }
 
