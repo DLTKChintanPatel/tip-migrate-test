@@ -1,4 +1,4 @@
-// LINT_TAG BCEBF75A51D6BA44D69C9CC69A44A79CE638EB1AF2C3F8BADBF050ECC1138AE6
+// LINT_TAG 2A799F2AA21DD03B94BE317C90133983BFBAD1E614DCB514DAAF1EB7B7C58C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1165,6 +1165,14 @@ class DataService {
         } else {
             return this.doPut('deleteLoggedInUsers', params);
         }
+    }
+
+    loginSuccess(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('loginSuccess', params);
     }
     // Start NonconformanceClosureController
 
