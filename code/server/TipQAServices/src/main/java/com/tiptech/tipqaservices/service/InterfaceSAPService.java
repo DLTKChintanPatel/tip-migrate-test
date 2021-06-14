@@ -1,4 +1,4 @@
-// LINT_TAG AF371ABF4E252964B7E2DC4A076F0839F6D9B943BCD180C3845CF8EB49CF849D
+// LINT_TAG F35C637DF3F150C7C4DDD72AB85673DD5AC3B42954AA93BAF9B6A108EB1C02E9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -36,6 +36,9 @@ public class InterfaceSAPService extends InterfaceERPService {
         String urlPrefix = "TIP/TIPQADATA_SRV_01/";
         String agentUrl = "";
         switch (agentName) {
+            case PERSONNEL:
+                agentUrl = "ethrSet?$filter= Aedtm eq datetime'2015-01-23T00:00:00'&";      // Need to fix date later
+                break;
             case ITEM_MASTER:
                 agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
                 break;

@@ -1,4 +1,4 @@
-// LINT_TAG 44A0554B0E9255618A07CBD48F370C4024A43D21F9D5DD54562C4CE0D6554455
+// LINT_TAG E38B636AA649B30D9930194551DA989B39CF7D4E3D0D290777934135436FEC33
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
 import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
 import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
 import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
@@ -107,6 +109,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     private StgPersonnelDAO stgPersonnelDAO;
 
+    @Autowired
+    private StgPersonnelBumDAO stgPersonnelBumDAO;
+
+    @Autowired
+    private TmPersonnelBumDAO tmPersonnelBumDAO;
+    
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
 
@@ -233,40 +241,33 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgPersonnel populatePersonnelFromJSON(JsonNode personnelObject, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         populateDefaultValuesForPersonnel(personnel, agentInfo);
-        personnel.setStgPersonnelId(personnelObject.get("Pernr").asLong());
-        personnel.setTmAcRecord(personnelObject.get("x").asText());
-        personnel.setPersonnelId(personnelObject.get("x").asText());
-        personnel.setLoginid(personnelObject.get("x").asText());
-        personnel.setLoginidAlias(personnelObject.get("x").asText());
-        personnel.setFirstname(personnelObject.get("x").asText());
-        personnel.setMiddleInitial(personnelObject.get("x").asText());
-        personnel.setLastname(personnelObject.get("x").asText());
-        personnel.setPhone(personnelObject.get("x").asText());
-        personnel.setPhoneExtension(personnelObject.get("x").asText());
-        personnel.setEmail(personnelObject.get("x").asText());
-        personnel.setPersonnelType(personnelObject.get("x").asText());
-        personnel.setPersonnelClass(personnelObject.get("x").asText());
-        personnel.setDateHired(new Date(personnelObject.get("x").asLong()));
-        personnel.setDateAssigned(new Date(personnelObject.get("x").asLong()));
-        personnel.setInspStampId(personnelObject.get("x").asText());
-        personnel.setWorkCenter(personnelObject.get("WORKCENTER").asText());
-        personnel.setValidDl(personnelObject.get("x").asText());
-        personnel.setDevPlanCreated(personnelObject.get("x").asText());
-        personnel.setDfltBusinessUnit(personnelObject.get("x").asText());
-        personnel.setShowStatus(personnelObject.get("x").asText());
-        personnel.setReceiveAmEmail(personnelObject.get("x").asText());
-        personnel.setReceiveCaEmail(personnelObject.get("x").asText());
-        personnel.setReceiveChEmail(personnelObject.get("x").asText());
-        personnel.setReceiveDmEmail(personnelObject.get("x").asText());
-        personnel.setReceiveNcEmail(personnelObject.get("x").asText());
-        personnel.setReceiveTmEmail(personnelObject.get("x").asText());
-        personnel.setReceiveSprEmail(personnelObject.get("x").asText());
-        personnel.setReceiveRiEmail(personnelObject.get("x").asText());
-        personnel.setReceiveGtEmail(personnelObject.get("x").asText());
-        personnel.setPartBuyer(personnelObject.get("x").asText());
-        personnel.setPartPlanner(personnelObject.get("x").asText());
-        personnel.setDateAssessed(new Date(personnelObject.get("x").asLong()));
-        personnel.setNextAssessmentDate(new Date(personnelObject.get("x").asLong()));
+        personnel.setPersonnelId(personnelObject.get("Pernr").asText());
+        personnel.setWorkCenter(personnelObject.get("Workcenter").asText());
+        personnel.setFirstname(personnelObject.get("Vorna").asText());
+        personnel.setMiddleInitial(personnelObject.get("Inits").asText());
+        personnel.setLastname(personnelObject.get("Nachn").asText());
+        personnel.setPhone(personnelObject.get("Telnr").asText());
+        personnel.setEmail(personnelObject.get("UsridLong").asText());
+        
+        return personnel;
+    }
+
+    private StgPersonnelBum populatePersonnelBumFromJSON(JsonNode personnelObject, AgentInfoDTO agentInfo) throws Exception {
+        StgPersonnelBum personnel = new StgPersonnelBum();
+        populateDefaultValuesForPersonnelBum(personnel, agentInfo);
+        personnel.setWorkShift(personnelObject.get("WorkshiftDesc").asText());
+        personnel.setBusinessUnit(personnelObject.get("Bukrs").asText());       // TODO: Need fix, does not work
+        personnel.setTmSupervisor(personnelObject.get("Spernr").asText());
+        personnel.setPersonnelId(personnelObject.get("Pernr").asText());
+        personnel.setBusinessUnit(agentInfo.getBusinessUnit());
+        return personnel;
+    }
+
+    private StgPersonnelBumJob populatePersonnelBumJobFromJSON(JsonNode personnelObject, AgentInfoDTO agentInfo) throws Exception {
+        StgPersonnelBumJob personnel = new StgPersonnelBumJob();
+        populateDefaultValuesForPersonnelBumJob(personnel, agentInfo);
+        personnel.setJobCode(personnelObject.get("Stell").asText());
+        personnel.setPersonnelId(personnelObject.get("Pernr").asText());
         return personnel;
     }
 
@@ -287,8 +288,39 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPersonnel.setReceiveRiEmail("F");
         stgPersonnel.setReceiveGtEmail("F");
         stgPersonnel.setHostMrpType("SAP");
+        stgPersonnel.setDfltBusinessUnit("PRD");
         stgPersonnel.generateDefaultValues(agentInfo);
         stgPersonnel.setHostLastImportDate(dateUtils.getDateTime());
+    }
+
+    private void populateDefaultValuesForPersonnelBum(StgPersonnelBum stgPersonnelBum, AgentInfoDTO agentInfo) throws Exception {
+        stgPersonnelBum.setTmAllowBuAccess("F");
+        stgPersonnelBum.setAcAllowBuAccess("F");
+        stgPersonnelBum.setInstructor("F");
+        stgPersonnelBum.setShowPartCost("F");
+        stgPersonnelBum.setProjectAccess("F");
+        stgPersonnelBum.setPrintPartCost("F");
+        stgPersonnelBum.setAcTrace("F");
+        stgPersonnelBum.setAmTrace("F");
+        stgPersonnelBum.setCaTrace("F");
+        stgPersonnelBum.setChTrace("F");
+        stgPersonnelBum.setDmTrace("F");
+        stgPersonnelBum.setGtTrace("F");
+        stgPersonnelBum.setIpTrace("F");
+        stgPersonnelBum.setNcTrace("F");
+        stgPersonnelBum.setPsTrace("F");
+        stgPersonnelBum.setRiTrace("F");
+        stgPersonnelBum.setSnTrace("F");
+        stgPersonnelBum.setSpcTrace("F");
+        stgPersonnelBum.setSrTrace("F");
+        stgPersonnelBum.setTmTrace("F");
+        stgPersonnelBum.setSprTrace("F");
+        stgPersonnelBum.setSfeTrace("F");
+        stgPersonnelBum.generateDefaultValues(agentInfo);
+    }
+
+    private void populateDefaultValuesForPersonnelBumJob(StgPersonnelBumJob stgPersonnelBumJob, AgentInfoDTO agentInfo) throws Exception {
+        stgPersonnelBumJob.generateDefaultValues(agentInfo);
     }
 
     private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster, AgentInfoDTO agentInfo) throws Exception {
@@ -448,7 +480,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Override
     Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO();
+        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.plantCodes)) {
@@ -464,34 +496,29 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PERSONNEL, lastRan);
             try {
-                Date maxDateForCurrentPlantCode = null;
-                for (String plantCode : plantCodes) {
-                    maxDateForCurrentPlantCode = lastRan;
-                    // Need to add functionality for plantcode.
-                    //String url = originalUrl.replace("%plantCode%", plantCode);
-                    String url = originalUrl;
-                    ArrayNode hostPersonnel = getHostRecords(restService, url, logDTO);
-                    List<JsonNode> hostPersonnelList = sortJSONByDate(hostPersonnel, "Aedtm", "Aedtm");
-                    for (JsonNode personnelObject : hostPersonnelList) {
-                        StgPersonnel stgPersonnel = populatePersonnelFromJSON(personnelObject, agentInfo);
-                     //   stgPersonnel.setHostOrganization(plantCode);
+                Date maxDateForCurrentPersonnel = lastRan;
+                String url = originalUrl;
+                ArrayNode hostPersonnel = getHostRecords(restService, url, logDTO);
+                List<JsonNode> hostPersonnelList = sortJSONByDate(hostPersonnel, "Aedtm", "Aedtm");
+                for (JsonNode personnelObject : hostPersonnelList) {
+                    StgPersonnel stgPersonnel = populatePersonnelFromJSON(personnelObject, agentInfo);
 
-                        //prrocessagent personnel bum
+                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Personnel record: " + stgPersonnel.getPersonnelId());
 
-                        //personnel
+                    response = stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logId, agentInfo, logDTO.getLogs());
 
-                        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Personnel record: " + stgPersonnel.getPersonnelId() + "; Plant Code : " + plantCode);
+                    response = processSubAgentPersonnelBum(personnelObject, logDTO);
 
-                        response = stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logId, agentInfo, logDTO.getLogs());
-                        Date hostRecordDate = stgPersonnel.getHostLastModifiedDate();
-                        if (hostRecordDate != null) {
-                            maxDateForCurrentPlantCode = hostRecordDate;
-                        }
+                    response = processSubAgentPersonnelBumJob(personnelObject, logDTO);
+
+                    Date hostRecordDate = stgPersonnel.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        maxDateForCurrentPersonnel = hostRecordDate;
                     }
-                    if(currentDate == null || maxDateForCurrentPlantCode.before(currentDate)) {
-                        currentDate = maxDateForCurrentPlantCode;
-                    }
+                }
+                if (currentDate == null || maxDateForCurrentPersonnel.before(currentDate)) {
+                    currentDate = maxDateForCurrentPersonnel;
                 }
             }  finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -501,6 +528,34 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentPersonnel", logDTO);
         } finally {
             completeAgentLogForAgent("Personnel", logDTO);
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentPersonnelBum(JsonNode personnelObject, InterfaceAgentLogDTO logDTO) throws Exception {
+        Boolean response = true;
+        try {
+            StgPersonnelBum stgPersonnelBum = populatePersonnelBumFromJSON(personnelObject, logDTO.getAgentInfo());
+            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Personnel Bum ID: " + stgPersonnelBum.getPersonnelBumId());
+            response = stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentPersonnelBum", logDTO);
+            throw ex;
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentPersonnelBumJob(JsonNode personnelObject, InterfaceAgentLogDTO logDTO) throws Exception {
+        Boolean response = true;
+        try {
+            StgPersonnelBumJob stgPersonnelBumJob = populatePersonnelBumJobFromJSON(personnelObject, logDTO.getAgentInfo());
+            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Personnel Bum Job ID: " + stgPersonnelBumJob.getPersonnelBumJobId());
+            response = tmPersonnelBumDAO.saveOrUpdateStgPersonnelBumJob(stgPersonnelBumJob, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentPersonnelBumJob", logDTO);
+            throw ex;
         }
         return response;
     }
