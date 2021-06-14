@@ -611,6 +611,8 @@ class AppController extends ComponentController {
 
                         if (isSamlUser) {
                             window.localStorage.setItem('ssoapproverlogin', true);
+                            //update last login date for sso user
+                            this.dataService.loginSuccess(this.userData.loginId, this.userData.businessUnit);
                         } else {
                             window.localStorage.removeItem('ssoapproverlogin');
                             window.localStorage.removeItem('moduleSn');
