@@ -2578,6 +2578,10 @@ class DataService {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
     }
 
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
+    }
+
     getCaTypeProcessCdRelList(params) {
         return this.doPut('ca/getCaTypeProcessCdRelList', params);
     }

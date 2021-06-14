@@ -1,4 +1,4 @@
-// LINT_TAG 46F1984A6B1A5B86C0BEAAC30DD8F19D028CCB023D1CFF79C09BBE4170C91D99
+// LINT_TAG AEFA27C2E2079A8B6E73BD9B1983EBEDE7E2598CBE63CB2D772815E9EB48880F
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -57,7 +57,7 @@ class TraceableResultController extends RIResultController {
         }
 
         let self = this;
-        this.getAttachmentSettings();
+        this.getRIResultAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             // if (!this.isTraceControlled()) {
             //     this.$state.go('app.receivinginspection.nontraceableresult');
@@ -426,7 +426,18 @@ class TraceableResultController extends RIResultController {
     }
 
     getUILayoutView() {
-        return [ this.criticalView, this.quantityView ];
+        return [ this.RIDrawerView, this.criticalView, this.quantityView ];
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
+        if (this.criticalView) {
+            this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        if (this.quantityView) {
+            this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     defaultUiFields() {
