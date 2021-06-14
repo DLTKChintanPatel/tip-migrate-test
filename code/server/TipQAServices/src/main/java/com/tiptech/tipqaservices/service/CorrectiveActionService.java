@@ -1,4 +1,4 @@
-// LINT_TAG ACE4B2C24EF7F5006DABE4490434BDD17ED731339EA46816BC08EF8F7A00EA3C
+// LINT_TAG 42B456921FB755467C3B1A16152410D7D627A19DA871060A9FA9DDA92E0AA2A0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1316,6 +1316,15 @@ public class CorrectiveActionService extends BaseDAO {
                     String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
                     if (!isNullorEmpty(resp)) {
                         response.setMessage(resp);
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
+
+                if(request.isIsCaCreating() && request.getInitialLinkedDocuments() != null && !request.getInitialLinkedDocuments().isEmpty()){
+                    String resp = validateInitialAssociateDocuments(request.getInitialLinkedDocuments(), request.getBusinessUnit());
+                    if (!isNullorEmpty(resp)) {
+                        response.setAttachedDocumentInvalidMessage(resp);
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
                     }
@@ -2880,6 +2889,32 @@ public class CorrectiveActionService extends BaseDAO {
 //        fail = (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings));
         boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
         return fail;
+    }
+    
+    private String validateInitialAssociateDocuments(List<CaLinkedDocumentsRequestDTO> attachedDocuments, String businessUnit) {
+        String message = null;
+        for(int i=0; i<attachedDocuments.size() && isNullorEmpty(message); i++) {
+            CaLinkedDocumentsRequestDTO linkedDocumentFromRequest = attachedDocuments.get(i);
+            if (isNullorEmpty(linkedDocumentFromRequest.getModLinkFrom())) {
+                message = PropertyUtil.getString("ENTER_VALID_MODULE");
+            }
+            else if (isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
+                message = PropertyUtil.getString("ENTER_VALID_DOCUMENT_NUMBER");
+            }
+            else {
+                CaLinkedDocumentUpdateRequestDTO req = new CaLinkedDocumentUpdateRequestDTO();
+                req.setLinkedDocument(linkedDocumentFromRequest);
+                req.setBusinessUnit(businessUnit);
+                try {
+                    BaseDTO response = validateCaLinkedDocument(req);
+                    message = response.getMessage();
+                } catch (Exception e) {
+                    logger.error(e.getMessage(), e);
+                    message = e.getMessage();
+                }
+            }
+        }
+        return message;
     }
 
     private String validateCorrectiveActionData(Correct aCorrect, CaType aType, boolean userAcceptedWarnings) throws Exception {

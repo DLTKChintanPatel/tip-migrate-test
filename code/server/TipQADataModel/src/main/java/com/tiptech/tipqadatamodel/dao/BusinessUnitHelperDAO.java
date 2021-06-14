@@ -1,4 +1,4 @@
-// LINT_TAG F7DAC320B61C13B0D61F008DEBD924E90624933053F2AC78893EFD366404AFD5
+// LINT_TAG BA0A472CADCED83D70588A74D899E9CD54A94155C98BD69F8022DC380EB8B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2164,7 +2164,7 @@ public class BusinessUnitHelperDAO {
         
     }
     
-    private GAgentOptions getSapOptions(Session session){
+    private GAgentOptions getSapOptions(Session session){ //NOPMD
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT * FROM G_AGENT_OPTIONS WHERE AGENT_OPTIONS LIKE :sapOptions \n");          
         NativeQuery query = session.createNativeQuery(sql.toString());

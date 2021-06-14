@@ -1,4 +1,4 @@
-// LINT_TAG FCE6F5574FA56074EF09325CD70A94FD8BCCB152E0004DB9F62B9373B1C5A014
+// LINT_TAG 44A0554B0E9255618A07CBD48F370C4024A43D21F9D5DD54562C4CE0D6554455
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -951,7 +951,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) {
+    private StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) { //NOPMD
         StgReceiver stgReceiver = new StgReceiver();
         stgReceiver.generateDefaultValues(agentInfo);
         stgReceiver.setReceiverNum(receiverObject.get("Mblnr").asText());
@@ -1647,7 +1647,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return inventoryTransactionList;
     }
 
-    private StgWoPickList populateWOPickListFromJSON(JsonNode pickListObject, AgentInfoDTO agentInfo) {
+    private StgWoPickList populateWOPickListFromJSON(JsonNode pickListObject, AgentInfoDTO agentInfo) { //NOPMD
         StgWoPickList stgWoPickList = new StgWoPickList();
         stgWoPickList.generateDefaultValues(agentInfo);
         stgWoPickList.setWorkOrder(pickListObject.get("Aufnr").asText());

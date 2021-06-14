@@ -1,3 +1,4 @@
+// LINT_TAG F2D5B99F08FC25E3FFDEBFEA1E016D247869890B016A836B3B6206FEAE2BE2A1
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
