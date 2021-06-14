@@ -40,7 +40,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
                 break;
             case COMMODITY:
-                agentUrl = "etcomcodeSet?%materialFilter%";
+                agentUrl = "etcomcodeSet?$filter= %materialFilter% Spras eq '%language%'&";
                 break;
             case CUSTOMER:
                 agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
@@ -70,11 +70,16 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "etreceiverheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
                 break;
             case WORK_ORDER:
-                agentUrl = "";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOAssociation&";
                 break;
             case RCEIVER_OUT:
                 agentUrl = "etreceivercreateSet";
                 break;
+            case WORK_ORDER_BOM:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavBOMWOAssociation&";
+                break;
+            case WORK_ORDER_PICKLIST:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOPlistAssociation&";
             default:
                 break;
         }

@@ -10665,3 +10665,4 @@ ALLOW_INDIVIDUAL_RSK_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_RECORD_REQUIRES_AS_C
 REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD = Require_a_linked_CA_to_be_Closed_when_Completing_an_individual_Task_Plan_Record
 ENTER_VALID_MODULE = Please enter a valid Module before continuing.
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number before continuing.
+LANGUAGE = Language
