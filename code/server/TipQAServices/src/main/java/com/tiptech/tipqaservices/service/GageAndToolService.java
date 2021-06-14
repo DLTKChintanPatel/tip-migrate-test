@@ -1,4 +1,4 @@
-// LINT_TAG 993A1EF10E94ADED03EC5D301355AFB42BEF0A210B2721AD20830FFB9FD4F01E
+// LINT_TAG A038ED49C0938208057A0C30B6CD00BDCBB132B6B63051E3427A93A2B4BC823F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -923,6 +923,7 @@ public class GageAndToolService {
     // Post process GT Asset Transaction Query for query fields not common to all transaction tables.
     public List<GtTransRecordDTO> postProcessQueryAssetTrans(List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions) throws Throwable {
         int queryCnt = 0;
+        int commonQueryCnt = 0; // Queries on common fields to all transaction tables; so the necessary filtering is already applied.
         List<GtTransRecordDTO> processedResult = new ArrayList<>();
         List<QuerySpecificDTO> specialRequests = qOptions.getSpecialRequests();
         List<PostProcessQuerySpecificDTO> postProcessRequestList = new ArrayList<>();
@@ -935,6 +936,8 @@ public class GageAndToolService {
             if (!isNull(postProcessRequest.getFieldName())) {
                 queryCnt++;
                 postProcessRequestList.add(postProcessRequest);
+            } else {
+                commonQueryCnt++;
             }
         }
 
@@ -954,7 +957,7 @@ public class GageAndToolService {
                 }
             }
             if ((queryRelation.equals(EnumTypes.QUERY_RELATION.AND.getValue()) && conditionPassedCnt == queryCnt)
-                    || (queryRelation.equals(EnumTypes.QUERY_RELATION.OR.getValue()) && conditionPassedCnt > 0)) {
+                    || (queryRelation.equals(EnumTypes.QUERY_RELATION.OR.getValue()) && (conditionPassedCnt > 0 || commonQueryCnt > 0))) {
                 processedResult.add(record);
             }
         }
