@@ -5,12 +5,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import rskTypeRelReportTypeComponent from './rskTypeRelReportType.component';
-import rskTypeRelReportTypeService from './rskTypeRelReportType.svc';
+import rskTypeRelCaTypeComponent from './rskTypeRelCaType.component';
+import rskTypeRelCaTypeService from './rskTypeRelCaType.svc';
 import locationFindFormModule from '../../../../../../common/locationFindForm/locationFindForm';
 import reassigneeFindFormModule from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 
-let rskTypeRelReportType = angular.module('rskTypeRelReportType', [
+let rskTypeRelCaType = angular.module('rskTypeRelCaType', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     locationFindFormModule.name,
     reassigneeFindFormModule.name
@@ -19,12 +19,12 @@ let rskTypeRelReportType = angular.module('rskTypeRelReportType', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsktyperelations.rsktyperelreporttype', {
-                "url":      '/rsktyperelreporttype',
-                "template": '<rsktyperelreporttype></rsktyperelreporttype>'
+            .state('app.rsktype.rsktyperelations.rsktyperelcatype', {
+                "url":      '/rsktyperelcatype',
+                "template": '<rsktyperelcatype></rsktyperelcatype>'
             });
     })
-    .directive('rsktyperelreporttype', rskTypeRelReportTypeComponent)
-    .factory('rskTypeRelReportTypeService', rskTypeRelReportTypeService.factory);
+    .directive('rsktyperelcatype', rskTypeRelCaTypeComponent)
+    .factory('rskTypeRelCaTypeService', rskTypeRelCaTypeService.factory);
 
-export default rskTypeRelReportType;
+export default rskTypeRelCaType;

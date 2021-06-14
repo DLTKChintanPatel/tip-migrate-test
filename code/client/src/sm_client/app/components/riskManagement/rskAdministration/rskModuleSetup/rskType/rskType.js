@@ -25,7 +25,7 @@ import rskTypeRelProcessReport from './rskTypeRelations/rskTypeRelProcessReport/
 import rskTypeRelStandardText from './rskTypeRelations/rskTypeRelStandardText/rskTypeRelStandardText';
 import rskTypeRelTaskPlanTemplate from './rskTypeRelations/rskTypeRelTaskPlanTemplate/rskTypeRelTaskPlanTemplate';
 import rskTypeRelCategoryCode from './rskTypeRelations/rskTypeRelCategoryCode/rskTypeRelCategoryCode';
-import rskTypeRelReportType from './rskTypeRelations/rskTypeRelReportType/rskTypeRelReportType';
+import rskTypeRelCaType from './rskTypeRelations/rskTypeRelCaType/rskTypeRelCaType';
 import rskTypeComments from './rskTypeComments/rskTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
@@ -51,7 +51,7 @@ let rskType = angular.module('app.rskType', [
     rskTypeComments.name,
     messageDialogBox.name,
     notificationTemplateFindForm.name,
-    rskTypeRelReportType.name,
+    rskTypeRelCaType.name,
     rskTypeNotifications.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
