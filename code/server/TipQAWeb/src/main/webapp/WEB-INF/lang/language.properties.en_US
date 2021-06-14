@@ -10554,7 +10554,6 @@ RSK_PROCESS_REPORT_TYPE = RSK Process Report Type
 RSK_TYPE = RSK Type
 RSK_MODULE=RSK
 RSK_PROCESS_REPORT_TYPE = RSK Process Report Type
-POTENTIAL_AREAS_OF_IMPACT = Potential Areas of Impact
 GENERAL_RSK_SETUP=General RSK Setup
 RISK_MANAGEMENT_SETUP = Risk Management Setup
 ALLOW_CREATION_OF_RSK_DOCUMENTS=Allow Creation of RSK Documents
@@ -10666,3 +10665,4 @@ REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD 
 ENTER_VALID_MODULE = Please enter a valid Module before continuing.
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number before continuing.
 LANGUAGE = Language
+SEND_EMAILS_WITH_RSK_REASSIGNMENTS=Send Emails with RSK Reassignments
