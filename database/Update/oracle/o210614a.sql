@@ -8,7 +8,7 @@
        desc: CA Standard Text DM Templates not Working
 */
 
-set serveroutput on;
+
 
 DECLARE 
 	filename varchar(10);
