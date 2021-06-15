@@ -1,6 +1,6 @@
 'use strict';
 
-class RskTypeRelReportTypeService {
+class RskTypeRelCaTypeService {
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -67,9 +67,9 @@ class RskTypeRelReportTypeService {
     }
 
     static factory(dataService) {
-        return new RskTypeRelReportTypeService(dataService);
+        return new RskTypeRelCaTypeService(dataService);
     }
 }
 
-RskTypeRelReportTypeService.factory.$inject = [ 'dataService' ];
-export default RskTypeRelReportTypeService;
+RskTypeRelCaTypeService.factory.$inject = [ 'dataService' ];
+export default RskTypeRelCaTypeService;

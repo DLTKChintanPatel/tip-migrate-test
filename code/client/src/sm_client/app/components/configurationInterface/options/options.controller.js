@@ -58,6 +58,9 @@ class optionsController extends configurationInterface {
                 if (this.queryData.mrpType == 'ORACLE') {
                     this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
                 }
+                if(this.queryData.mrpType == 'SAP') {
+                    this.interfaceAgentOptionsData.commodityLanguage = this.interfaceAgentOptionsData.commodityLanguage || "E";
+                }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
                 this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
@@ -174,10 +177,6 @@ class optionsController extends configurationInterface {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
 
-        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'SAP' && this.interfaceAgentOptionsData.vendorOrganizationList) { //// ............
-            this.interfaceAgentOptionsData.vendorOrganizationList = this.mapToAllowedColumns(this.interfaceAgentOptionsData.vendorOrganizationList, allowedSAPVendorColumns);
-            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
-        }
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }

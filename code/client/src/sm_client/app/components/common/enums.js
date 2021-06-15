@@ -1612,6 +1612,10 @@ class Enums {
         this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
         this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
 
+        //RSK Type Approval Group Relation
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
+
         // MD Cause Code
         this.MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer";
         this.MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName";
@@ -1671,6 +1675,8 @@ class Enums {
         //MD Program to project relation
         this.PROJECT_TO_PROGRAM_LIST_GRID_CONTAINER = "mdProjectToProgramRelationGridContainer";
         this.PROJECT_TO_PROGRAM_LIST_GRID_GENERIC_NAME = "mdProjectToProgramRelationGridGenericName";
+
+
     }
 }
 

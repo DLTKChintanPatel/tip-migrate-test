@@ -77,6 +77,12 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_integration" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypeintegration" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].INTEGRATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
                 <a id="nav_tab_void_revision_reassignment" ng-attr-title="{{vm.vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
@@ -87,7 +93,7 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_rsk_notifications" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypenotififications.rsknotification" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_rsk_notifications" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypenotifications.rsknotification" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NOTIFICATIONS}}
                 </a>
             </li>

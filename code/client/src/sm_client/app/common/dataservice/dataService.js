@@ -1,4 +1,4 @@
-// LINT_TAG 73DB31BFA8CBF682BA9A5545D29904066A2F606C45A00B537857B17AC5331938
+// LINT_TAG 2A799F2AA21DD03B94BE317C90133983BFBAD1E614DCB514DAAF1EB7B7C58C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1191,6 +1191,14 @@ class DataService {
         } else {
             return this.doPut('deleteLoggedInUsers', params);
         }
+    }
+
+    loginSuccess(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('loginSuccess', params);
     }
     // Start NonconformanceClosureController
 
@@ -2506,8 +2514,16 @@ class DataService {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
+    getRskTypeApprGroupRelList(params) {
+        return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
     updateSaveCaApprGroupRelRecord(params) {
         return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    updateSaveRskApprGroupRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskApprGroupRelRecord', params);
     }
 
     deleteCaTypeApprGroupRelRecord(params) {
@@ -2560,6 +2576,10 @@ class DataService {
 
     deleteCaTypeFactoryCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
     }
 
     getCaTypeProcessCdRelList(params) {
