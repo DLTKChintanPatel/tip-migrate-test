@@ -2,18 +2,18 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/23/2020
-   versions: 10.0.0.15
+       date: 06/16/2021
+   versions: 10.0.0.16
       issue: TWJ-1016
-       desc: Migrate main table records to history table: SR_P_CODES_HIST
+       desc: Migrate main table records to history table: SR_P_CODES_HIST, G_VENDOR_SITES_HIST, G_VENDOR_REPORT_SETUP_HIST, SR_STAT_CHANGE_HIST, SR_VENDOR_RATE_HIST, G_DM_VENDOR_REL_HIST, G_VENDOR_SURVEY_HIST , G_VENDOR_SUBTIERS_HIST
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200923b'
+select @filename = 'm210616p'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename

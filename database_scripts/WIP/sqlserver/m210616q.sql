@@ -2,8 +2,8 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/23/2020
-   versions: 10.0.0.15
+       date: 06/16/2021
+   versions: 10.0.0.16
       issue: TWJ-1016
        desc: Migrate main table records to existing audit table and audit extension table: SR_PART_NUMBER_STATUS_AUDIT, SR_PART_NUM_STATUS_AUDIT_EXT, SR_PN_CERT_AUDIT, SR_PN_CERT_AUDIT_EXT
 */
@@ -11,9 +11,9 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200923b'
+select @filename = 'm210616q'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename

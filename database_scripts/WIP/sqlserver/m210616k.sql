@@ -2,18 +2,18 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/23/2020
-   versions: 10.0.0.15
+       date: 06/16/2021
+   versions: 10.0.0.16
       issue: TWJ-1016
-       desc: Create new history extension table SR_PART_NUM_STATUS_AUDIT_EXT
+       desc: Create new history extension table SR_PN_CERT_AUDIT_EXT
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200923b'
+select @filename = 'm210616k'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename
@@ -26,17 +26,16 @@ Begin
   --			Put all SQL statements here
   -- ----------------------------------------------------------------------
 
-  set @ex = dbo.tableExists('SR_PART_NUM_STATUS_AUDIT_EXT');
+  set @ex = dbo.tableExists('SR_PN_CERT_AUDIT_EXT');
   if @ex < 1
 	begin
-    CREATE TABLE dbo.SR_PART_NUM_STATUS_AUDIT_EXT (
-			SR_PART_NUMBER_STATUS_PK NUMERIC(10,0) NOT NULL,
-			SR_PART_NUM_STATUS_AUDIT_PK NUMERIC(10,0) NOT NULL,
+    CREATE TABLE dbo.SR_PN_CERT_AUDIT_EXT (
+			SR_PN_CERT_PK NUMERIC(10,0) NOT NULL,
+			SR_PN_CERT_AUDIT_PK NUMERIC(10,0) NOT NULL,
       SUPPLIER_REVISION NUMERIC(10,0) NOT NULL,
-      USES_SUB_TIER_SUPPLIERS NVARCHAR(1),
-			CONSTRAINT SR_PART_NUM_STAT_AUDIT_EXT_PK PRIMARY KEY (SR_PART_NUM_STATUS_AUDIT_PK)
+			CONSTRAINT SR_PN_CERT_AUDIT_EXT_PK PRIMARY KEY (SR_PN_CERT_AUDIT_PK)
 		);
-    CREATE INDEX SR_PART_NUM_STATUS_AUDIT_EXT01 ON SR_PART_NUM_STATUS_AUDIT_EXT (SR_PART_NUMBER_STATUS_PK, SUPPLIER_REVISION);
+    CREATE INDEX SR_PN_CERT_AUDIT_EXT01 ON SR_PN_CERT_AUDIT_EXT (SR_PN_CERT_PK, SUPPLIER_REVISION);
   end;
 
   -- ----------------------------------------------------------------------
