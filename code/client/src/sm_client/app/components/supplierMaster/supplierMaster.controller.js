@@ -762,6 +762,11 @@ class SupplierMasterController extends ComponentController {
         return (accessMap != 'E' || isReadOnly);
     }
 
+    isAuditHistoryDisabled() {
+        const supplier = this.domain.getCurrentSupplier()
+        return !supplier || !supplier.supplier || !this.domain.getCurrentSiteCode()
+    }
+
     openAuditTrail() {
         openSupplierMasterAuditTrail(this.domain.getCurrentSupplier().supplier,
             this.domain.getCurrentSiteCode(),
