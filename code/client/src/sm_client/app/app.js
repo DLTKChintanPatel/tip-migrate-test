@@ -69,6 +69,7 @@ let appModule = angular.module( 'app', [
                             $log.info("isSamlUser :", data.data.samlUser);
                             if (data.data.samlUser === true) {
                                 window.localStorage.setItem('ssoapproverlogin', true);
+                                dataService.loginSuccess(data.data.loginId, data.data.businessUnit);
                             } else {
                                 window.localStorage.removeItem('ssoapproverlogin');
                                 window.localStorage.removeItem('moduleSn');
@@ -105,8 +106,8 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('loginIdModify');
                                 window.localStorage.removeItem('ncNumber');
                                 window.localStorage.removeItem('siteCode');
-                                window.localStorage.removeItem('supplierNumber');        
-                                window.localStorage.removeItem('securityGroups');  
+                                window.localStorage.removeItem('supplierNumber');
+                                window.localStorage.removeItem('securityGroups');
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
