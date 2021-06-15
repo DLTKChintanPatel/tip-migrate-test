@@ -93,6 +93,11 @@ class SpcPastResultsListController extends SpcPastResultsController {
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData;
                         this.domain.sessionAvailable = true;
                     }
+                    let key = {
+                        'sessionSn':    e.component.getSelectedRowsData(0)[0].sessionSn,
+                        'businessUnit': e.component.getSelectedRowsData(0)[0].businessUnit
+                    };
+                    dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
