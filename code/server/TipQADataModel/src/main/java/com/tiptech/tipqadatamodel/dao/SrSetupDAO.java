@@ -334,10 +334,10 @@ public class SrSetupDAO extends BaseDAO{
                 = "insert into SR_PN_CERT_AUDIT_EXT \n" +
                 " (SR_PN_CERT_PK, SR_PN_CERT_AUDIT_PK, SUPPLIER_REVISION)\n" +
                 " SELECT \n" +
-                " audit_table.SR_PN_CERT_PK,\n" +
-                " audit_table.SR_PN_CERT_AUDIT_PK,\n" +
-                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , '1') SUPPLIER_REVISION\n" +
-                " FROM (SELECT MAX(SR_PN_CERT_AUDIT_PK) SR_PN_CERT_AUDIT_PK, main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK FROM SR_PN_CERT_AUDIT audit\n" +
+                " latest_audit.SR_PN_CERT_PK,\n" +
+                " latest_audit.SR_PN_CERT_AUDIT_PK,\n" +
+                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , 1) SUPPLIER_REVISION\n" +
+                " FROM (SELECT MAX(SR_PN_CERT_AUDIT_PK) SR_PN_CERT_AUDIT_PK, main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK FROM SR_PN_CERT_AUDIT audit_table\n" +
                 " INNER JOIN  SR_PN_CERT main_table ON main_table.SUPPLIER_NUMBER = audit_table.SUPPLIER_NUMBER \n" +
                 "          AND main_table.SITE_CODE = audit_table.SITE_CODE \n" +
                 "          AND main_table.BUSINESS_UNIT = audit_table.BUSINESS_UNIT\n" +
@@ -350,13 +350,13 @@ public class SrSetupDAO extends BaseDAO{
                 "  AND main_table.PART_NUMBER = :PART_NUMBER\n" +
                 "  AND main_table.MFG_PART_NUMBER IS NULL \n" +
                 "  AND main_table.HOST_ORGANIZATION IS NULL\n" +
-                "  GROUP BY main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK) audit_table\n" +
-                " LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON audit.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK\n" +
+                "  GROUP BY main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK) latest_audit \n" +
+                " LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON latest_audit.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK\n" +
                 " LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT\n" +
                 "            FROM G_VENDOR_HIST\n" +
                 "            GROUP BY V_NUMBER , BUSINESS_UNIT) LATEST_HIST \n" +
-                "          ON LATEST_HIST.V_NUMBER = audit.SUPPLIER_NUMBER\n" +
-                "          AND LATEST_HIST.BUSINESS_UNIT = audit.BUSINESS_UNIT\n" +
+                "          ON LATEST_HIST.V_NUMBER = latest_audit.SUPPLIER_NUMBER\n" +
+                "          AND LATEST_HIST.BUSINESS_UNIT = latest_audit.BUSINESS_UNIT\n" +
                 " WHERE ext.SUPPLIER_REVISION IS NULL";
 
         Date date = dateUtils.getCurrentDBDate();
@@ -438,8 +438,8 @@ public class SrSetupDAO extends BaseDAO{
                 " SELECT \n" +
                 " :PK SR_PN_CERT_PK,\n" +
                 " audit_table.SR_PN_CERT_AUDIT_PK,\n" +
-                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , '1') SUPPLIER_REVISION\n" +
-                " FROM SR_PN_CERT_AUDIT audit\n" +
+                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , 1) SUPPLIER_REVISION\n" +
+                " FROM SR_PN_CERT_AUDIT audit_table\n" +
                 " LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON audit_table.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK\n" +
                 " LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT\n" +
                 "            FROM G_VENDOR_HIST\n" +
@@ -447,13 +447,13 @@ public class SrSetupDAO extends BaseDAO{
                 "          ON LATEST_HIST.V_NUMBER = audit_table.SUPPLIER_NUMBER\n" +
                 "          AND LATEST_HIST.BUSINESS_UNIT = audit_table.BUSINESS_UNIT\n" +
                 " WHERE audit_table.SR_PN_CERT_AUDIT_PK IN (\n" +
-                " SELECT MAX(SR_PN_CERT_AUDIT_PK) FROM SR_PN_CERT_AUDIT  audit_table\n" +
-                " LEFT JOIN  SR_PN_CERT main_table ON main_table.SUPPLIER_NUMBER = audit_table.SUPPLIER_NUMBER \n" +
-                "          AND main_table.SITE_CODE = audit_table.SITE_CODE \n" +
-                "          AND main_table.BUSINESS_UNIT = audit_table.BUSINESS_UNIT\n" +
-                "          AND main_table.PART_NUMBER = audit_table.PART_NUMBER \n" +
-                "          AND (main_table.MFG_PART_NUMBER = audit_table.MFG_PART_NUMBER OR (main_table.MFG_PART_NUMBER IS NULL AND audit_table.MFG_PART_NUMBER IS NULL)) \n" +
-                "          AND (main_table.HOST_ORGANIZATION = audit_table.HOST_ORGANIZATION OR (main_table.HOST_ORGANIZATION IS NULL AND audit_table.HOST_ORGANIZATION IS NULL))\n" +
+                " SELECT MAX(SR_PN_CERT_AUDIT_PK) FROM SR_PN_CERT_AUDIT  latest_audit_table\n" +
+                " LEFT JOIN  SR_PN_CERT main_table ON main_table.SUPPLIER_NUMBER = latest_audit_table.SUPPLIER_NUMBER \n" +
+                "          AND main_table.SITE_CODE = latest_audit_table.SITE_CODE \n" +
+                "          AND main_table.BUSINESS_UNIT = latest_audit_table.BUSINESS_UNIT\n" +
+                "          AND main_table.PART_NUMBER = latest_audit_table.PART_NUMBER \n" +
+                "          AND (main_table.MFG_PART_NUMBER = latest_audit_table.MFG_PART_NUMBER OR (main_table.MFG_PART_NUMBER IS NULL AND latest_audit_table.MFG_PART_NUMBER IS NULL)) \n" +
+                "          AND (main_table.HOST_ORGANIZATION = latest_audit_table.HOST_ORGANIZATION OR (main_table.HOST_ORGANIZATION IS NULL AND latest_audit_table.HOST_ORGANIZATION IS NULL))\n" +
                 "  WHERE main_table.SR_PN_CERT_PK = :PK\n" +
                 "  )\n" +
                 "  AND ext.SUPPLIER_REVISION IS NULL";
