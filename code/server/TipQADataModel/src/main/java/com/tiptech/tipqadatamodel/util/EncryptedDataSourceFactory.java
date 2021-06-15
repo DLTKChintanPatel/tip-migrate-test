@@ -42,7 +42,7 @@ public class EncryptedDataSourceFactory extends BasicDataSourceFactory {
     public Object getObjectInstance(Object obj, Name name, Context context, Hashtable<?, ?> environment) throws InvalidKeyException, IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, Exception {
         BasicDataSource ds = null;
         try {
-            log.info(
+            log.error(
                     "About to determine the DB object instance from the DB properties :" + obj + ", " +
                             "Name :" + name + ", Context : " + context + ", Environment hashtbl :" + environment);
             Object o = super.getObjectInstance(obj, name, context, environment);
