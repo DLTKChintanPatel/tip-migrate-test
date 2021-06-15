@@ -39,22 +39,27 @@ public class EncryptedDataSourceFactory extends BasicDataSourceFactory {
     }
     
     @Override
-    public Object getObjectInstance(Object obj, Name name, Context context, Hashtable<?, ?> environment) throws InvalidKeyException, IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, Exception{
+    public Object getObjectInstance(Object obj, Name name, Context context, Hashtable<?, ?> environment) throws InvalidKeyException, IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, Exception {
+        BasicDataSource ds = null;
+        try {
+            log.info(
+                    "About to determine the DB object instance from the DB properties :" + obj + ", " +
+                            "Name :" + name + ", Context : " + context + ", Environment hashtbl :" + environment);
+            Object o = super.getObjectInstance(obj, name, context, environment);
 
-        log.info(
-                "About to determine the DB object instance from the DB properties :" +obj+ ", " +
-                        "Name :" +name+ ", Context : "+context+ ", Environment hashtbl :" +environment);
-        Object o = super.getObjectInstance(obj, name, context, environment);
-        if (o != null) {
-            BasicDataSource ds = (BasicDataSource) o;
-            if (ds.getPassword() != null && ds.getPassword().length() > 0) {
-                String pwd = encryptor.decrypt(ds.getPassword());
-                log.info("Decrypting database password");
-                ds.setPassword(pwd);
+            if (o != null) {
+                ds = (BasicDataSource) o;
+                if (ds.getPassword() != null && ds.getPassword().length() > 0) {
+                    String pwd = encryptor.decrypt(ds.getPassword());
+                    log.info("Decrypting database password");
+                    ds.setPassword(pwd);
+                }
             }
-            return ds;
-        } else {
-            return null;
+        } catch (Exception ex) {
+            log.error("Exception occured during DB initialization : " + ex.getMessage(), ex);
+            throw ex;
         }
+        return ds;
     }
+
 }
