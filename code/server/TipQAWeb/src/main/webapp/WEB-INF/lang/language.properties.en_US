@@ -10666,3 +10666,7 @@ ENTER_VALID_MODULE = Please enter a valid Module before continuing.
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number before continuing.
 LANGUAGE = Language
 SEND_EMAILS_WITH_RSK_REASSIGNMENTS=Send Emails with RSK Reassignments
+RSK_NEW_MULTI_SELECT=NEW | New RSK Document
+PLEASE_SELECT_RSK_TYPE_BEFORE_CONTINUING=Please select RSK Type before continuing
+RISK_MANAGEMENT_RECORD=Risk Management Record
+RSK_NUMBER=RSK Number
