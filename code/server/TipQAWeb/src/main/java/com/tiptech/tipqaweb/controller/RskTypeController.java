@@ -54,6 +54,7 @@ import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
@@ -452,21 +453,22 @@ public class RskTypeController {
 //        return response;
 //    }
 //
-//    @RequestMapping(value = "ca/getCaTypeProcessCdRelList", method = RequestMethod.PUT)
-//    public @ResponseBody CaTypeProcessCdRelListResponseDTO getCaTypeProcessCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
-//        CaTypeProcessCdRelListResponseDTO response = null;
-//        try {
-//            if (aRequest != null && aRequest.validate()) {
-//                response = caTypeService.getCaTypeProcessCdRelList(aRequest);
-//            }
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new CaTypeProcessCdRelListResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "rsk/getCaTypeProcessCdRelList", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(@RequestBody RskTypeRequestDTO aRequest) {
+        RskTypeProcessCdRelListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = rskTypeService.getRskTypeProcessCdRelList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeProcessCdRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 //
 //    @RequestMapping(value = "ca/updateSaveCaTypeProcessCdRelRecord", method = RequestMethod.PUT)
 //    public @ResponseBody CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(@RequestBody CaTypeProcessCdRelUpdateSaveRequestDTO request){

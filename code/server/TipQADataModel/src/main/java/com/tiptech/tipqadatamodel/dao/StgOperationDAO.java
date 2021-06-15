@@ -25,8 +25,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -163,6 +168,24 @@ public class StgOperationDAO {
             session.close();
         }
         return response;
+    }
+
+    public boolean isOperationAlreadyExist (String operationCode, String operationDesc, String mrpType) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        Root<StgOperation> root = criteria.from(StgOperation.class);
+        List<Predicate> predicates = new ArrayList<>();
+        String [] rStatus = {"A", "C"};
+
+        predicates.add(builder.equal(root.get("operationCode"), operationCode));
+        predicates.add(builder.equal(root.get("operationDesc"), operationDesc));
+        predicates.add(builder.equal(root.get("hostMrpType"), mrpType));
+        predicates.add(builder.in(root.get("rStatus")).value(rStatus));
+
+        criteria.select(builder.count(root)).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        Long operationCount = session.createQuery(criteria).uniqueResult();
+        return operationCount > 0;
     }
     
     public void validateOperation(StgOperation stgOperation, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
