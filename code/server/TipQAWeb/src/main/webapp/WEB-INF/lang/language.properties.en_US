@@ -10665,4 +10665,5 @@ REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD 
 ENTER_VALID_MODULE = Please enter a valid Module before continuing.
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number before continuing.
 LANGUAGE = Language
-SEND_EMAILS_WITH_RSK_REASSIGNMENTS=Send Emails with RSK ReassignmentsCOMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY=The partial quantity (%1%) cannot be greater than the available operation qty to be processed (%2%).
+SEND_EMAILS_WITH_RSK_REASSIGNMENTS=Send Emails with RSK Reassignments
+COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY=The partial quantity (%1%) cannot be greater than the available operation qty to be processed (%2%).
