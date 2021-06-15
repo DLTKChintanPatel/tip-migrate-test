@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Enosis
-       date: 06/24/2021
-   versions: 10.0.0.15
+    mods by: Enosis       
+	   date: 06/16/2021
+   versions: 10.0.0.16
       issue: TWJ-1016
-       desc: New History Table G_VENDOR_REPORT_SETUP_HIST // not tested
+       desc: New History Table G_VENDOR_REPORT_SETUP_HIST
 */
 
 DECLARE 
@@ -14,8 +14,8 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210624g';
-  res := update_begin_step(filename, '10.0.0.15');
+  filename := 'o210616g';
+  res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
