@@ -1,4 +1,4 @@
-// LINT_TAG 2BECF3C714DDB7A896CC7A6605B3A97F347D79EAC4DDA98A1600E746113F2F2E
+// LINT_TAG 517F49B3BE1885AE1860C0CBE36173049E4AA717EF5AF09DA207BDC2AFBE0CAC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3305,6 +3305,9 @@ public class InspectionService {
                         inspectionQtyToAddOrRemove = BigDecimal.ZERO.subtract(req.getQtyAccepted() );
                     }
                 }
+                if(req.getQtyRejected() != null) {
+                    inspectionQtyToScrap = req.getQtyRejected();
+            }
             }
             
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
@@ -3379,6 +3382,7 @@ public class InspectionService {
                         currentDBDate,
                         acceptedMrbQty); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
+
             }
             
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );
