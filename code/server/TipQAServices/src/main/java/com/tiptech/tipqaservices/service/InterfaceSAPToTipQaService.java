@@ -1,4 +1,4 @@
-// LINT_TAG 44A0554B0E9255618A07CBD48F370C4024A43D21F9D5DD54562C4CE0D6554455
+// LINT_TAG D1222603AA6F5A6F3CD8E9BCED959EFAA91BA00C64A81A52FFC52EC446302CF8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -448,7 +448,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Override
     Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO();
+        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.plantCodes)) {
@@ -741,7 +741,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendorSites.setWww(vendorSitesObject.get("Www").asText());
         stgVendorSites.setProvince(vendorSitesObject.get("Province").asText());
         stgVendorSites.setCounty(vendorSitesObject.get("County").asText());
-        stgVendorSites.setCountry(vendorSitesObject.get("Country").asText());
         stgVendorSites.setPhone(vendorSitesObject.get("Phone").asText());
         stgVendorSites.setContact1(vendorSitesObject.get("Name1").asText());
         stgVendorSites.setContact1Phone(vendorSitesObject.get("Contact1Phone").asText());
@@ -1236,7 +1235,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Override
     Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO();
+        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.workCenterAllowablePlants)) {

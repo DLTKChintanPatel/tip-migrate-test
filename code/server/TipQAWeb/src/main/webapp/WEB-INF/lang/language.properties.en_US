@@ -314,7 +314,7 @@ HEAT_CODE_NOT_EMPTY=Heat Code can not be empty
 CORRECTHIST=Corrective Action / Follow Up
 UID_BARCODE_DOES_NOT_MATCH=The UID barcode scanned does not match the stored UID value for this record. The ID will not be marked as Confirmed. Please verify
 SLD_NEW_CHILDNUM=NEW - NC Child Number
-COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY=The partial quantity (%1%) cannot be greater than the remaining Work Order Operation Quantity (%2%).
+
 CAUSE_CORRECTIVE_TAB=Cause Corrective Tab
 NC_IDENTIFICATION=NC Identification
 NUMBER_OF_SUBGROUPS_TO_CHART=Number of Subgroups to Chart
@@ -10666,6 +10666,7 @@ ENTER_VALID_MODULE = Please enter a valid Module before continuing.
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number before continuing.
 LANGUAGE = Language
 SEND_EMAILS_WITH_RSK_REASSIGNMENTS=Send Emails with RSK Reassignments
+COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY=The partial quantity (%1%) cannot be greater than the available operation qty to be processed (%2%).
 RSK_NEW_MULTI_SELECT=NEW | New RSK Document
 PLEASE_SELECT_RSK_TYPE_BEFORE_CONTINUING=Please select RSK Type before continuing
 RISK_MANAGEMENT_RECORD=Risk Management Record
