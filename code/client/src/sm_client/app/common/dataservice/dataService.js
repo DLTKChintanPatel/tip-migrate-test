@@ -10088,6 +10088,11 @@ class DataService {
         return this.doPut('rsk/saveOrUpdateRskType', params);
     }
 
+    getRskAuxiliaryData(params) {
+        return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+
     lookupLotCode (params, hideLoadPanel = false) {
         return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
     }

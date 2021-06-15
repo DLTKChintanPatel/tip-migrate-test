@@ -190,6 +190,7 @@ import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 import './advProductQuality/advProductQuality';
+import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import apqVoid from './codeMaintenance/apqVoid/apqVoid';
@@ -400,6 +401,7 @@ export default angular.module('app.components', [
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
+    'app.riskmanagement',
     rskType.name,
     rskEscalation.name,
     // rskVoid.name,

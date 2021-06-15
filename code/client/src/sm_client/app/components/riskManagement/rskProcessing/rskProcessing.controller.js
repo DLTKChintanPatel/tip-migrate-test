@@ -11,7 +11,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 
 class rskProcessingController extends RiskManagementController {
     constructor ( rskProcessingService, dataService, $state, $stateParams, $q, $scope, $location, $timeout, rskTypeDomain, messageDialogBoxService, $compile, notificationService ) {
-        super( 'rskProcessing', dataService,  rskProcessingService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
+        super( 'rskProcessing', dataService, riskManagementDomain, rskProcessingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.rskProcessingService = rskProcessingService;
         this.lookUp = {};
