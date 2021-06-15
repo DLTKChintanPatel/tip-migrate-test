@@ -1,4 +1,4 @@
-// LINT_TAG 23A1C792E3FC4DDD482DF92BB601221F07E9E58A47B5BAA102D7B0BEFB0920C8
+// LINT_TAG 88AB93BABD74C804A7197CA7872549D6B504858C45A1265696622206D5D0194
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
@@ -700,24 +700,24 @@ public class SupplierMasterHistDAO extends BaseDAO {
 
     public List<SmCommodityStatusHistory> getCommodityStatusBySupplierRevision(String supplierNumber, String siteCode, long supplierRevision, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT audit.SUPPLIER_NUMBER,  \n");
-        sql.append("       audit.SITE_CODE,  \n");
-        sql.append("       audit.COMM_REF_NUM,  \n");
+        sql.append("SELECT audit_table.SUPPLIER_NUMBER,  \n");
+        sql.append("       audit_table.SITE_CODE,  \n");
+        sql.append("       audit_table.COMM_REF_NUM,  \n");
         sql.append("       G_COMM_CODE.COMM_DESC,  \n");
-        sql.append("       audit.SUPPLIER_STATUS, \n");
-        sql.append("       audit.WHO_MODIFIED,  \n");
-        sql.append("       audit.DATE_MODIFIED,  \n");
-        sql.append("       audit.BUSINESS_UNIT,  \n");
+        sql.append("       audit_table.SUPPLIER_STATUS, \n");
+        sql.append("       audit_table.WHO_MODIFIED,  \n");
+        sql.append("       audit_table.DATE_MODIFIED,  \n");
+        sql.append("       audit_table.BUSINESS_UNIT,  \n");
         sql.append("       ext.SR_COMMODITY_STATUS_PK, \n");
-        sql.append("       audit.SR_COMMODITY_STATUS_AUDIT_PK, \n");
-        sql.append("       audit.UPDATE_TYPE, \n");
+        sql.append("       audit_table.SR_COMMODITY_STATUS_AUDIT_PK, \n");
+        sql.append("       audit_table.UPDATE_TYPE, \n");
         sql.append("       ext.SUPPLIER_REVISION \n");
-        sql.append("FROM SR_COMMODITY_STATUS_AUDIT audit \n");
-        sql.append("LEFT JOIN SR_COMM_STATUS_AUDIT_EXT ext ON audit.SR_COMMODITY_STATUS_AUDIT_PK = ext.SR_COMMODITY_STATUS_AUDIT_PK  \n");
-        sql.append("LEFT JOIN G_COMM_CODE ON G_COMM_CODE.BUSINESS_UNIT = audit.BUSINESS_UNIT \n");
-        sql.append("    AND G_COMM_CODE.COMM_REF_NUM = audit.COMM_REF_NUM  \n");
-        sql.append("WHERE audit.UPDATE_TYPE != 'DELETED'  \n");
-        sql.append("AND audit.SR_COMMODITY_STATUS_AUDIT_PK IN ").append(getHistPkConditionForSupplierChildWithExt(
+        sql.append("FROM SR_COMMODITY_STATUS_AUDIT audit_table \n");
+        sql.append("LEFT JOIN SR_COMM_STATUS_AUDIT_EXT ext ON audit_table.SR_COMMODITY_STATUS_AUDIT_PK = ext.SR_COMMODITY_STATUS_AUDIT_PK  \n");
+        sql.append("LEFT JOIN G_COMM_CODE ON G_COMM_CODE.BUSINESS_UNIT = audit_table.BUSINESS_UNIT \n");
+        sql.append("    AND G_COMM_CODE.COMM_REF_NUM = audit_table.COMM_REF_NUM  \n");
+        sql.append("WHERE audit_table.UPDATE_TYPE != 'DELETED'  \n");
+        sql.append("AND audit_table.SR_COMMODITY_STATUS_AUDIT_PK IN ").append(getHistPkConditionForSupplierChildWithExt(
                 "SR_COMMODITY_STATUS_AUDIT",
                 new Pair<>("SUPPLIER_NUMBER", ":SUPPLIER"),
                 new Pair<>("SITE_CODE", ":SUPPLIER_SITE"),
