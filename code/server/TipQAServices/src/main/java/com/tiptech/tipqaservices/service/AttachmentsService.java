@@ -1,4 +1,4 @@
-// LINT_TAG E0AE7B08CF217B5E937B20DA6F54C3907B4F905A59201DB261E2AE331DD41FB1
+// LINT_TAG 274F22D1E3FF7FB3D4FE1E4CEB8B768E817301F5BD9EF377D1764E4085ED9CB6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -321,5 +321,4 @@ public class AttachmentsService {
 
         return attachGrp;
     }
-    
 }

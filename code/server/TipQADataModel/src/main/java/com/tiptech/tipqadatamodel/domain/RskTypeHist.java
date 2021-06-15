@@ -49,8 +49,8 @@ public class RskTypeHist  extends DomainBase {
     private String useRskToCa;
     private String useRskToStdText;
     private Long typeRskPopup;
-    private String frcDsplyCaPop;
-    private String frcCmpltCaPop;
+    private String frcDsplyRskPop;
+    private String frcCmpltRskPop;
     private Integer escNotifyNew;
     private Integer escOverdueNew;
     private Integer escNotifyWca;
@@ -76,7 +76,7 @@ public class RskTypeHist  extends DomainBase {
     private String frcCmpltIdnPop;
     private String programValidate;
     private String lockProgramFld;
-    private String printCaPopup;
+    private String printRskPopup;
     private String printDisPopup;
     private String printFlwPopup;
     private String printIdnPopup;
@@ -97,13 +97,13 @@ public class RskTypeHist  extends DomainBase {
     private String locationValidate;
     private String lockLocationFld;
     private String fillCcWca;
-    private String fillCaWca;
+    private String fillRskWca;
     private String activateTaskPlanningDis;
     private String mustCompleteAssignTo;
     private String rskTypeClass;
-    private String mustEnterCaDesc;
+    private String mustEnterRskDesc;
     private String mustEnterPaDesc;
-    private String forceCaSummary;
+    private String forceRskSummary;
     private Long commentsMtsn;
     private long attachmentGrp;
     private String forceProcessDis;
@@ -136,7 +136,7 @@ public class RskTypeHist  extends DomainBase {
     private String forceReverseComment;
     private String allowPortalViewWoCause;
     private String priorityRatingValidate;
-    private String forceCaDateIdentified;
+    private String forceRskDateIdentified;
     private String requireRsknumber;
     private String useRskToProcess;
     private String useRskTypeToFactory;
@@ -170,7 +170,7 @@ public class RskTypeHist  extends DomainBase {
     private String drawingNumValidate;
     private String drawingRevValidate;
     private String enditemSnValidate;
-    private String custCaNumberValidate;
+    private String custRskNumberValidate;
     private String lotNumValidate;
     private String partCriticalityValidate;
     private String costValidate;
@@ -194,7 +194,7 @@ public class RskTypeHist  extends DomainBase {
     private String editDateRespRecWoReverse;
     private String editDateRespDueWoReverse;
     private String editDateExtendedWoReverse;
-    private String editCaPriorityWoReverse;
+    private String editRskPriorityWoReverse;
     private String editAssocPartsWoReverse;
     private String editCustDueDateWoReverse;
     private String editDateSubCustWoReverse;
@@ -262,7 +262,7 @@ public class RskTypeHist  extends DomainBase {
     }
 
 
-    public RskTypeHist(long rskTypeHistPk, String type, long typeRev, String alwVdFromNew, String alwVdFromWca, String alwVdFromWa, String alwVdFromWfl, String alwVdFromWcl, String alwVdFromCls, String alwRvrsFromCls, String rvrsCmntPrmpt, String allowRskInSrRpt, String calcRespWWrkday, String appliesToSr, String lockSupplierFld, String lockPnFld, String lockContractFld, String lockProjectFld, String lockPriorityFld, String lockPoFld, String useCaToCc, String useCaToCa, String useCaToStdText, String frcDsplyCaPop, String frcCmpltCaPop, String rskShowRskDesc, String caShowCcDesc, String frcDsplyDisPop, String frcCmpltDisPop, String lockPlannerFld, String frcDsplyFlwPop, String frcCmpltFlwPop, long typeIdnPopup, String frcDsplyIdnPop, String frcCmpltIdnPop, String lockProgramFld, String printCaPopup, String printDisPopup, String printFlwPopup, String printIdnPopup, String alwIdentEdit, String businessUnit, String lockRskLotQty, String lockRskQtyInsp, String lockCaQtyNc, String lockCustomerNumber, String useRskToCategory, String resetEscIfReassign, String autoAssignAuthorWa, String autoAssignAuthorWfl, String autoAssignAuthorWcl, String factryCdValidate, String locationValidate, String lockLocationFld, String fillCcWca, String fillCaWca, String activateTaskPlanningDis, String mustCompleteAssignTo, String rskTypeClass, String mustEnterCaDesc, String mustEnterPaDesc, String forceCaSummary, long attachmentGrp, String fillPcNew, String fillCatNew, String poNumberValidate, String lockPoLineFld, String appliesToPs, String wcValidate, String lockWorkCntrFld, String lockCategoryFld, String lockProcessFld, String validateFracasIdentifier, String useDateResponseReceived, String mustEnterDiscrepancyDesc, String typeStyle, String emergencyResponse, String containment, String effectiveness, String allowPopupPrinting, String lockSiteCode, String mustEnterCauseDesc, String mustEnterContainmentText, String forceReassignComment, String forceReverseComment, String allowPortalViewWoCause, String priorityRatingValidate, String forceCaDateIdentified, String requireRsknumber, String useRskToProcess, String useRskTypeToFactory, String activateFirstPass, String lockWorkSupervisorFld, String workSupervisorValidate, String ignorePredecessor, String lockDateCreated, String reqFollowupComment, String reqFollowupCommentTask, String promptDateExtendedComment, String requireDateExtendedComment, String useRskToDefectLocation, String lockBuyerFld, String forceLotQty, String forceInspectQty, String forceNcQty, String categoryValidate, String processValidate, String forceCostOfQuality, String restrictTaskCompletion, String mslLevelValidate, String plannerValidate, String productGroupValidate, String productSubGroupValidate, String manPartNumValidate, String siteCodeValidate, String buyerValidate, String supplierPartValidate, String woValidate, String drawingNumValidate, String drawingRevValidate, String enditemSnValidate, String custCaNumberValidate, String lotNumValidate, String partCriticalityValidate, String costValidate, String quantityValidate, String salesOrdNumValidate, String salesOrdLineNumValidate, String forceDateActionDue, String defLocValidate, String lockDefLocFld, String activateHumanFactor, String validateHumanFactorCategory, String lockHumanFactorCategory, String editSupplierWoReverse, String editSummaryWoReverse, String editPartWoReverse, String editAssocDocsWoReverse, String editWorkOrderWoReverse, String editFactoryWoReverse, String editWorkCenterWoReverse, String editFracasWoReverse, String editDateRespRecWoReverse, String editDateRespDueWoReverse, String editDateExtendedWoReverse, String editCaPriorityWoReverse, String editAssocPartsWoReverse, String editCustDueDateWoReverse, String editDateSubCustWoReverse, String editProjContWoReverse, String editPopupWoReverseId, String editCatOnDiscrepTab, String editProcessOnDiscrepTab, String editDefLocOnDiscrepTab, String editDiscDescOnDiscrepTab, String editPopupWoReverseDisc, String editCauseOnCauseTab, String editCauseDescOnCauseTab, String editRskOnCauseTab, String editRskDescOnCauseTab, String editPopupWoReverseWca, String editFlwCommOnFlwTab, String editDateActDueOnFlwTab, String editDateEffOnFlwTab, String editQtyEffOnFlwTab, String editUnitEffOnFlwTab, String editPopupWoReverseFlw, String activateParallelEmails, String editPrevDescOnCauseTab, String custDueDateValidate, String dateSubmitToCustValidate, String consolidateTaskPlan, String restrictCls, String disableTaskPlan, String allowTypeEditTaskPlanReq, String useProjectToProgram, String useRiskAssessment, String editLocationCodeWoReverse, String enableApprovalRelation, String mustEnterEffectivenessText, String editTaskPlanDateComplete, String limitReassignToAuthor, String calcWflDueWithDefFlwDays,String useEmailForRsk,String notiTempltWarnUser,String notiTempltReassigned,String notiTempltEscalation,String reqTaskActionDueDate,String statusForTaskEmail,String sendTaskEmailAssigned,String sendTaskEmailApproved,String sendTaskEmailPrior,String notiTempltAssigned,String ownerValidate,Long dfltEffectivenessDays,String useDateEffectivenessDue,String reqApprRejectComment,String reqApprRejectReason,String editOwnerWoReverse,String discrepancyDesc,String discrepancyDescTable,String followUpDesc,String followUpDescTable) {
+    public RskTypeHist(long rskTypeHistPk, String type, long typeRev, String alwVdFromNew, String alwVdFromWca, String alwVdFromWa, String alwVdFromWfl, String alwVdFromWcl, String alwVdFromCls, String alwRvrsFromCls, String rvrsCmntPrmpt, String allowRskInSrRpt, String calcRespWWrkday, String appliesToSr, String lockSupplierFld, String lockPnFld, String lockContractFld, String lockProjectFld, String lockPriorityFld, String lockPoFld, String useRskToCc, String useRskToCa, String useRskToStdText, String frcDsplyRskPop, String frcCmpltRskPop, String rskShowRskDesc, String caShowCcDesc, String frcDsplyDisPop, String frcCmpltDisPop, String lockPlannerFld, String frcDsplyFlwPop, String frcCmpltFlwPop, long typeIdnPopup, String frcDsplyIdnPop, String frcCmpltIdnPop, String lockProgramFld, String printRskPopup, String printDisPopup, String printFlwPopup, String printIdnPopup, String alwIdentEdit, String businessUnit, String lockRskLotQty, String lockRskQtyInsp, String lockCaQtyNc, String lockCustomerNumber, String useRskToCategory, String resetEscIfReassign, String autoAssignAuthorWa, String autoAssignAuthorWfl, String autoAssignAuthorWcl, String factryCdValidate, String locationValidate, String lockLocationFld, String fillCcWca, String fillRskWca, String activateTaskPlanningDis, String mustCompleteAssignTo, String rskTypeClass, String mustEnterRskDesc, String mustEnterPaDesc, String forceRskSummary, long attachmentGrp, String fillPcNew, String fillCatNew, String poNumberValidate, String lockPoLineFld, String appliesToPs, String wcValidate, String lockWorkCntrFld, String lockCategoryFld, String lockProcessFld, String validateFracasIdentifier, String useDateResponseReceived, String mustEnterDiscrepancyDesc, String typeStyle, String emergencyResponse, String containment, String effectiveness, String allowPopupPrinting, String lockSiteCode, String mustEnterCauseDesc, String mustEnterContainmentText, String forceReassignComment, String forceReverseComment, String allowPortalViewWoCause, String priorityRatingValidate, String forceRskDateIdentified, String requireRsknumber, String useRskToProcess, String useRskTypeToFactory, String activateFirstPass, String lockWorkSupervisorFld, String workSupervisorValidate, String ignorePredecessor, String lockDateCreated, String reqFollowupComment, String reqFollowupCommentTask, String promptDateExtendedComment, String requireDateExtendedComment, String useRskToDefectLocation, String lockBuyerFld, String forceLotQty, String forceInspectQty, String forceNcQty, String categoryValidate, String processValidate, String forceCostOfQuality, String restrictTaskCompletion, String mslLevelValidate, String plannerValidate, String productGroupValidate, String productSubGroupValidate, String manPartNumValidate, String siteCodeValidate, String buyerValidate, String supplierPartValidate, String woValidate, String drawingNumValidate, String drawingRevValidate, String enditemSnValidate, String custRskNumberValidate, String lotNumValidate, String partCriticalityValidate, String costValidate, String quantityValidate, String salesOrdNumValidate, String salesOrdLineNumValidate, String forceDateActionDue, String defLocValidate, String lockDefLocFld, String activateHumanFactor, String validateHumanFactorCategory, String lockHumanFactorCategory, String editSupplierWoReverse, String editSummaryWoReverse, String editPartWoReverse, String editAssocDocsWoReverse, String editWorkOrderWoReverse, String editFactoryWoReverse, String editWorkCenterWoReverse, String editFracasWoReverse, String editDateRespRecWoReverse, String editDateRespDueWoReverse, String editDateExtendedWoReverse, String editRskPriorityWoReverse, String editAssocPartsWoReverse, String editCustDueDateWoReverse, String editDateSubCustWoReverse, String editProjContWoReverse, String editPopupWoReverseId, String editCatOnDiscrepTab, String editProcessOnDiscrepTab, String editDefLocOnDiscrepTab, String editDiscDescOnDiscrepTab, String editPopupWoReverseDisc, String editCauseOnCauseTab, String editCauseDescOnCauseTab, String editRskOnCauseTab, String editRskDescOnCauseTab, String editPopupWoReverseWca, String editFlwCommOnFlwTab, String editDateActDueOnFlwTab, String editDateEffOnFlwTab, String editQtyEffOnFlwTab, String editUnitEffOnFlwTab, String editPopupWoReverseFlw, String activateParallelEmails, String editPrevDescOnCauseTab, String custDueDateValidate, String dateSubmitToCustValidate, String consolidateTaskPlan, String restrictCls, String disableTaskPlan, String allowTypeEditTaskPlanReq, String useProjectToProgram, String useRiskAssessment, String editLocationCodeWoReverse, String enableApprovalRelation, String mustEnterEffectivenessText, String editTaskPlanDateComplete, String limitReassignToAuthor, String calcWflDueWithDefFlwDays,String useEmailForRsk,String notiTempltWarnUser,String notiTempltReassigned,String notiTempltEscalation,String reqTaskActionDueDate,String statusForTaskEmail,String sendTaskEmailAssigned,String sendTaskEmailApproved,String sendTaskEmailPrior,String notiTempltAssigned,String ownerValidate,Long dfltEffectivenessDays,String useDateEffectivenessDue,String reqApprRejectComment,String reqApprRejectReason,String editOwnerWoReverse,String discrepancyDesc,String discrepancyDescTable,String followUpDesc,String followUpDescTable) {
         this.rskTypeHistPk = rskTypeHistPk;
         this.type = type;
         this.typeRev = typeRev;
@@ -286,8 +286,8 @@ public class RskTypeHist  extends DomainBase {
         this.useRskToCc = useRskToCc;
         this.useRskToCa = useRskToCa;
         this.useRskToStdText = useRskToStdText;
-        this.frcDsplyCaPop = frcDsplyCaPop;
-        this.frcCmpltCaPop = frcCmpltCaPop;
+        this.frcDsplyRskPop = frcDsplyRskPop;
+        this.frcCmpltRskPop = frcCmpltRskPop;
         this.rskShowRskDesc = rskShowRskDesc;
         this.rskShowCcDesc = rskShowCcDesc;
         this.frcDsplyDisPop = frcDsplyDisPop;
@@ -299,7 +299,7 @@ public class RskTypeHist  extends DomainBase {
         this.frcDsplyIdnPop = frcDsplyIdnPop;
         this.frcCmpltIdnPop = frcCmpltIdnPop;
         this.lockProgramFld = lockProgramFld;
-        this.printCaPopup = printCaPopup;
+        this.printRskPopup = printRskPopup;
         this.printDisPopup = printDisPopup;
         this.printFlwPopup = printFlwPopup;
         this.printIdnPopup = printIdnPopup;
@@ -318,13 +318,13 @@ public class RskTypeHist  extends DomainBase {
         this.locationValidate = locationValidate;
         this.lockLocationFld = lockLocationFld;
         this.fillCcWca = fillCcWca;
-        this.fillCaWca = fillCaWca;
+        this.fillRskWca = fillRskWca;
         this.activateTaskPlanningDis = activateTaskPlanningDis;
         this.mustCompleteAssignTo = mustCompleteAssignTo;
         this.rskTypeClass = rskTypeClass;
-        this.mustEnterCaDesc = mustEnterCaDesc;
+        this.mustEnterRskDesc = mustEnterRskDesc;
         this.mustEnterPaDesc = mustEnterPaDesc;
-        this.forceCaSummary = forceCaSummary;
+        this.forceRskSummary = forceRskSummary;
         this.attachmentGrp = attachmentGrp;
         this.fillPcNew = fillPcNew;
         this.fillCatNew = fillCatNew;
@@ -350,7 +350,7 @@ public class RskTypeHist  extends DomainBase {
         this.forceReverseComment = forceReverseComment;
         this.allowPortalViewWoCause = allowPortalViewWoCause;
         this.priorityRatingValidate = priorityRatingValidate;
-        this.forceCaDateIdentified = forceCaDateIdentified;
+        this.forceRskDateIdentified = forceRskDateIdentified;
         this.requireRsknumber = requireRsknumber;
         this.useRskToProcess = useRskToProcess;
         this.useRskTypeToFactory = useRskTypeToFactory;
@@ -384,7 +384,7 @@ public class RskTypeHist  extends DomainBase {
         this.drawingNumValidate = drawingNumValidate;
         this.drawingRevValidate = drawingRevValidate;
         this.enditemSnValidate = enditemSnValidate;
-        this.custCaNumberValidate = custCaNumberValidate;
+        this.custRskNumberValidate = custRskNumberValidate;
         this.lotNumValidate = lotNumValidate;
         this.partCriticalityValidate = partCriticalityValidate;
         this.costValidate = costValidate;
@@ -408,7 +408,7 @@ public class RskTypeHist  extends DomainBase {
         this.editDateRespRecWoReverse = editDateRespRecWoReverse;
         this.editDateRespDueWoReverse = editDateRespDueWoReverse;
         this.editDateExtendedWoReverse = editDateExtendedWoReverse;
-        this.editCaPriorityWoReverse = editCaPriorityWoReverse;
+        this.editRskPriorityWoReverse = editRskPriorityWoReverse;
         this.editAssocPartsWoReverse = editAssocPartsWoReverse;
         this.editCustDueDateWoReverse = editCustDueDateWoReverse;
         this.editDateSubCustWoReverse = editDateSubCustWoReverse;
@@ -734,20 +734,22 @@ public class RskTypeHist  extends DomainBase {
         this.typeRskPopup = typeRskPopup;
     }
 
-    public String getFrcDsplyCaPop() {
-        return this.frcDsplyCaPop;
+    public String getFrcDsplyRskPop() {
+        return frcDsplyRskPop;
     }
 
-    public void setFrcDsplyCaPop(String frcDsplyCaPop) {
-        this.frcDsplyCaPop = frcDsplyCaPop;
-    }
-    public String getFrcCmpltCaPop() {
-        return this.frcCmpltCaPop;
+    public void setFrcDsplyRskPop(String frcDsplyRskPop) {
+        this.frcDsplyRskPop = frcDsplyRskPop;
     }
 
-    public void setFrcCmpltCaPop(String frcCmpltCaPop) {
-        this.frcCmpltCaPop = frcCmpltCaPop;
+    public String getFrcCmpltRskPop() {
+        return frcCmpltRskPop;
     }
+
+    public void setFrcCmpltRskPop(String frcCmpltRskPop) {
+        this.frcCmpltRskPop = frcCmpltRskPop;
+    }
+
     public Integer getEscNotifyNew() {
         return this.escNotifyNew;
     }
@@ -834,6 +836,14 @@ public class RskTypeHist  extends DomainBase {
 
     public void setRskShowCcDesc(String rskShowCcDesc) {
         this.rskShowCcDesc = rskShowCcDesc;
+    }
+
+    public String getEditRskPriorityWoReverse() {
+        return editRskPriorityWoReverse;
+    }
+
+    public void setEditRskPriorityWoReverse(String editRskPriorityWoReverse) {
+        this.editRskPriorityWoReverse = editRskPriorityWoReverse;
     }
 
     public String getReasCmntPrmpt() {
@@ -927,13 +937,15 @@ public class RskTypeHist  extends DomainBase {
     public void setLockProgramFld(String lockProgramFld) {
         this.lockProgramFld = lockProgramFld;
     }
-    public String getPrintCaPopup() {
-        return this.printCaPopup;
+
+    public String getPrintRskPopup() {
+        return printRskPopup;
     }
 
-    public void setPrintCaPopup(String printCaPopup) {
-        this.printCaPopup = printCaPopup;
+    public void setPrintRskPopup(String printRskPopup) {
+        this.printRskPopup = printRskPopup;
     }
+
     public String getPrintDisPopup() {
         return this.printDisPopup;
     }
@@ -1080,13 +1092,15 @@ public class RskTypeHist  extends DomainBase {
     public void setFillCcWca(String fillCcWca) {
         this.fillCcWca = fillCcWca;
     }
-    public String getFillCaWca() {
-        return this.fillCaWca;
+
+    public String getFillRskWca() {
+        return fillRskWca;
     }
 
-    public void setFillCaWca(String fillCaWca) {
-        this.fillCaWca = fillCaWca;
+    public void setFillRskWca(String fillRskWca) {
+        this.fillRskWca = fillRskWca;
     }
+
     public String getActivateTaskPlanningDis() {
         return this.activateTaskPlanningDis;
     }
@@ -1110,13 +1124,14 @@ public class RskTypeHist  extends DomainBase {
         this.rskTypeClass = rskTypeClass;
     }
 
-    public String getMustEnterCaDesc() {
-        return this.mustEnterCaDesc;
+    public String getMustEnterRskDesc() {
+        return mustEnterRskDesc;
     }
 
-    public void setMustEnterCaDesc(String mustEnterCaDesc) {
-        this.mustEnterCaDesc = mustEnterCaDesc;
+    public void setMustEnterRskDesc(String mustEnterRskDesc) {
+        this.mustEnterRskDesc = mustEnterRskDesc;
     }
+
     public String getMustEnterPaDesc() {
         return this.mustEnterPaDesc;
     }
@@ -1124,13 +1139,15 @@ public class RskTypeHist  extends DomainBase {
     public void setMustEnterPaDesc(String mustEnterPaDesc) {
         this.mustEnterPaDesc = mustEnterPaDesc;
     }
-    public String getForceCaSummary() {
-        return this.forceCaSummary;
+
+    public String getForceRskSummary() {
+        return forceRskSummary;
     }
 
-    public void setForceCaSummary(String forceCaSummary) {
-        this.forceCaSummary = forceCaSummary;
+    public void setForceRskSummary(String forceRskSummary) {
+        this.forceRskSummary = forceRskSummary;
     }
+
     public Long getCommentsMtsn() {
         return this.commentsMtsn;
     }
@@ -1355,12 +1372,13 @@ public class RskTypeHist  extends DomainBase {
     public void setPriorityRatingValidate(String priorityRatingValidate) {
         this.priorityRatingValidate = priorityRatingValidate;
     }
-    public String getForceCaDateIdentified() {
-        return this.forceCaDateIdentified;
+
+    public String getForceRskDateIdentified() {
+        return forceRskDateIdentified;
     }
 
-    public void setForceCaDateIdentified(String forceCaDateIdentified) {
-        this.forceCaDateIdentified = forceCaDateIdentified;
+    public void setForceRskDateIdentified(String forceRskDateIdentified) {
+        this.forceRskDateIdentified = forceRskDateIdentified;
     }
 
     public String getRequireRsknumber() {
@@ -1596,13 +1614,15 @@ public class RskTypeHist  extends DomainBase {
     public void setEnditemSnValidate(String enditemSnValidate) {
         this.enditemSnValidate = enditemSnValidate;
     }
-    public String getCustCaNumberValidate() {
-        return this.custCaNumberValidate;
+
+    public String getCustRskNumberValidate() {
+        return custRskNumberValidate;
     }
 
-    public void setCustCaNumberValidate(String custCaNumberValidate) {
-        this.custCaNumberValidate = custCaNumberValidate;
+    public void setCustRskNumberValidate(String custRskNumberValidate) {
+        this.custRskNumberValidate = custRskNumberValidate;
     }
+
     public String getLotNumValidate() {
         return this.lotNumValidate;
     }
@@ -1765,11 +1785,11 @@ public class RskTypeHist  extends DomainBase {
         this.editDateExtendedWoReverse = editDateExtendedWoReverse;
     }
     public String getEditCaPriorityWoReverse() {
-        return this.editCaPriorityWoReverse;
+        return this.editRskPriorityWoReverse;
     }
 
-    public void setEditCaPriorityWoReverse(String editCaPriorityWoReverse) {
-        this.editCaPriorityWoReverse = editCaPriorityWoReverse;
+    public void setEditCaPriorityWoReverse(String editRskPriorityWoReverse) {
+        this.editRskPriorityWoReverse = editRskPriorityWoReverse;
     }
     public String getEditAssocPartsWoReverse() {
         return this.editAssocPartsWoReverse;
@@ -2221,8 +2241,6 @@ public class RskTypeHist  extends DomainBase {
 
     @Override
     public String toString() {
-        return "RskTypeHist{" + "rskTypeHistPk=" + rskTypeHistPk + ", type=" + type + ", typeRev=" + typeRev + ", typeDesc=" + typeDesc + ", flwAssignmnt=" + flwAssignmnt + ", approveAssignmnt=" + approveAssignmnt + ", waitClsAssignmnt=" + waitClsAssignmnt + ", dfltRespDays=" + dfltRespDays + ", alwVdFromNew=" + alwVdFromNew + ", alwVdFromWca=" + alwVdFromWca + ", alwVdFromWa=" + alwVdFromWa + ", alwVdFromWfl=" + alwVdFromWfl + ", alwVdFromWcl=" + alwVdFromWcl + ", alwVdFromCls=" + alwVdFromCls + ", pnValidate=" + pnValidate + ", contractValidate=" + contractValidate + ", projectValidate=" + projectValidate + ", priorityValidate=" + priorityValidate + ", snValidate=" + snValidate + ", alwRvrsFromCls=" + alwRvrsFromCls + ", revDate=" + revDate + ", whoModified=" + whoModified + ", rvrsCmntPrmpt=" + rvrsCmntPrmpt + ", allowRskInSrRpt=" + allowRskInSrRpt + ", calcRespWWrkday=" + calcRespWWrkday + ", appliesToSr=" + appliesToSr + ", wcaAssignmnt=" + wcaAssignmnt + ", lockSupplierFld=" + lockSupplierFld + ", lockPnFld=" + lockPnFld + ", lockContractFld=" + lockContractFld + ", lockProjectFld=" + lockProjectFld + ", lockPriorityFld=" + lockPriorityFld + ", lockPoFld=" + lockPoFld + ", useRskToCc=" + useRskToCc + ", useCaToCa=" + useRskToCa + ", useCaToStdText=" + useRskToStdText + ", typeRskPopup=" + typeRskPopup + ", frcDsplyCaPop=" + frcDsplyCaPop + ", frcCmpltCaPop=" + frcCmpltCaPop + ", escNotifyNew=" + escNotifyNew + ", escOverdueNew=" + escOverdueNew + ", escNotifyWca=" + escNotifyWca + ", escOverdueWca=" + escOverdueWca + ", escNotifyWa=" + escNotifyWa + ", escOverdueWa=" + escOverdueWa + ", escNotifyWfl=" + escNotifyWfl + ", escOverdueWfl=" + escOverdueWfl + ", escNotifyWcl=" + escNotifyWcl + ", escOverdueWcl=" + escOverdueWcl + ", rskShowRskDesc=" + rskShowRskDesc + ", rskShowCcDesc=" + rskShowCcDesc + ", reasCmntPrmpt=" + reasCmntPrmpt + ", typeDisPopup=" + typeDisPopup + ", frcDsplyDisPop=" + frcDsplyDisPop + ", frcCmpltDisPop=" + frcCmpltDisPop + ", lockPlannerFld=" + lockPlannerFld + ", typeFlwPopup=" + typeFlwPopup + ", frcDsplyFlwPop=" + frcDsplyFlwPop + ", frcCmpltFlwPop=" + frcCmpltFlwPop + ", typeIdnPopup=" + typeIdnPopup + ", frcDsplyIdnPop=" + frcDsplyIdnPop + ", frcCmpltIdnPop=" + frcCmpltIdnPop + ", programValidate=" + programValidate + ", lockProgramFld=" + lockProgramFld + ", printCaPopup=" + printCaPopup + ", printDisPopup=" + printDisPopup + ", printFlwPopup=" + printFlwPopup + ", printIdnPopup=" + printIdnPopup + ", alwIdentEdit=" + alwIdentEdit + ", typeOrder=" + typeOrder + ", businessUnit=" + businessUnit + ", lockRskLotQty=" + lockRskLotQty + ", lockRskQtyInsp=" + lockRskQtyInsp + ", lockCaQtyNc=" + lockRskQtyNc + ", customerNumberValidate=" + customerNumberValidate + ", lockCustomerNumber=" + lockCustomerNumber + ", useRskToCategory=" + useRskToCategory + ", resetEscIfReassign=" + resetEscIfReassign + ", autoAssignAuthorWa=" + autoAssignAuthorWa + ", autoAssignAuthorWfl=" + autoAssignAuthorWfl + ", autoAssignAuthorWcl=" + autoAssignAuthorWcl + ", factryCdValidate=" + factryCdValidate + ", locationValidate=" + locationValidate + ", lockLocationFld=" + lockLocationFld + ", fillCcWca=" + fillCcWca + ", fillCaWca=" + fillCaWca + ", activateTaskPlanningDis=" + activateTaskPlanningDis + ", mustCompleteAssignTo=" + mustCompleteAssignTo + ", rskTypeClass=" + rskTypeClass + ", mustEnterCaDesc=" + mustEnterCaDesc + ", mustEnterPaDesc=" + mustEnterPaDesc + ", forceCaSummary=" + forceCaSummary + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", forceProcessDis=" + forceProcessDis + ", fillPcNew=" + fillPcNew + ", fillCatNew=" + fillCatNew + ", poNumberValidate=" + poNumberValidate + ", lockPoLineFld=" + lockPoLineFld + ", wcaAssignmntCc=" + wcaAssignmntCc + ", flwAssignmntCc=" + flwAssignmntCc + ", waitClsAssignmntCc=" + waitClsAssignmntCc + ", appliesToPs=" + appliesToPs + ", wcValidate=" + wcValidate + ", lockWorkCntrFld=" + lockWorkCntrFld + ", lockCategoryFld=" + lockCategoryFld + ", lockProcessFld=" + lockProcessFld + ", validateFracasIdentifier=" + validateFracasIdentifier + ", useDateResponseReceived=" + useDateResponseReceived + ", mustEnterDiscrepancyDesc=" + mustEnterDiscrepancyDesc + ", dfltFollowupDays=" + dfltFollowupDays + ", typeStyle=" + typeStyle + ", emergencyResponse=" + emergencyResponse + ", containment=" + containment + ", effectiveness=" + effectiveness + ", allowPopupPrinting=" + allowPopupPrinting + ", lockSiteCode=" + lockSiteCode + ", defaultContainDays=" + defaultContainDays + ", mustEnterCauseDesc=" + mustEnterCauseDesc + ", mustEnterContainmentText=" + mustEnterContainmentText + ", forceReassignComment=" + forceReassignComment + ", forceReverseComment=" + forceReverseComment + ", allowPortalViewWoCause=" + allowPortalViewWoCause + ", priorityRatingValidate=" + priorityRatingValidate + ", forceCaDateIdentified=" + forceCaDateIdentified + ", requireRsknumber=" + requireRsknumber + ", useRskToProcess=" + useRskToProcess + ", useRskTypeToFactory=" + useRskTypeToFactory + ", activateFirstPass=" + activateFirstPass + ", lockWorkSupervisorFld=" + lockWorkSupervisorFld + ", workSupervisorValidate=" + workSupervisorValidate + ", ignorePredecessor=" + ignorePredecessor + ", lockDateCreated=" + lockDateCreated + ", reqFollowupComment=" + reqFollowupComment + ", reqFollowupCommentTask=" + reqFollowupCommentTask + ", promptDateExtendedComment=" + promptDateExtendedComment + ", requireDateExtendedComment=" + requireDateExtendedComment + ", useRskToDefectLocation=" + useRskToDefectLocation + ", lockBuyerFld=" + lockBuyerFld + ", forceLotQty=" + forceLotQty + ", forceInspectQty=" + forceInspectQty + ", forceNcQty=" + forceNcQty + ", categoryValidate=" + categoryValidate + ", processValidate=" + processValidate + ", forceCostOfQuality=" + forceCostOfQuality + ", restrictTaskCompletion=" + restrictTaskCompletion + ", mslLevelValidate=" + mslLevelValidate + ", plannerValidate=" + plannerValidate + ", productGroupValidate=" + productGroupValidate + ", productSubGroupValidate=" + productSubGroupValidate + ", manPartNumValidate=" + manPartNumValidate + ", siteCodeValidate=" + siteCodeValidate + ", buyerValidate=" + buyerValidate + ", supplierPartValidate=" + supplierPartValidate + ", woValidate=" + woValidate + ", drawingNumValidate=" + drawingNumValidate + ", drawingRevValidate=" + drawingRevValidate + ", enditemSnValidate=" + enditemSnValidate + ", custCaNumberValidate=" + custCaNumberValidate + ", lotNumValidate=" + lotNumValidate + ", partCriticalityValidate=" + partCriticalityValidate + ", costValidate=" + costValidate + ", quantityValidate=" + quantityValidate + ", salesOrdNumValidate=" + salesOrdNumValidate + ", salesOrdLineNumValidate=" + salesOrdLineNumValidate + ", forceDateActionDue=" + forceDateActionDue + ", defLocValidate=" + defLocValidate + ", lockDefLocFld=" + lockDefLocFld + ", activateHumanFactor=" + activateHumanFactor + ", validateHumanFactorCategory=" + validateHumanFactorCategory + ", lockHumanFactorCategory=" + lockHumanFactorCategory + ", editSupplierWoReverse=" + editSupplierWoReverse + ", editSummaryWoReverse=" + editSummaryWoReverse + ", editPartWoReverse=" + editPartWoReverse + ", editAssocDocsWoReverse=" + editAssocDocsWoReverse + ", editWorkOrderWoReverse=" + editWorkOrderWoReverse + ", editFactoryWoReverse=" + editFactoryWoReverse + ", editWorkCenterWoReverse=" + editWorkCenterWoReverse + ", editFracasWoReverse=" + editFracasWoReverse + ", editDateRespRecWoReverse=" + editDateRespRecWoReverse + ", editDateRespDueWoReverse=" + editDateRespDueWoReverse + ", editDateExtendedWoReverse=" + editDateExtendedWoReverse + ", editCaPriorityWoReverse=" + editCaPriorityWoReverse + ", editAssocPartsWoReverse=" + editAssocPartsWoReverse + ", editCustDueDateWoReverse=" + editCustDueDateWoReverse + ", editDateSubCustWoReverse=" + editDateSubCustWoReverse + ", editProjContWoReverse=" + editProjContWoReverse + ", editPopupWoReverseId=" + editPopupWoReverseId + ", editCatOnDiscrepTab=" + editCatOnDiscrepTab + ", editProcessOnDiscrepTab=" + editProcessOnDiscrepTab + ", editDefLocOnDiscrepTab=" + editDefLocOnDiscrepTab + ", editDiscDescOnDiscrepTab=" + editDiscDescOnDiscrepTab + ", editPopupWoReverseDisc=" + editPopupWoReverseDisc + ", editCauseOnCauseTab=" + editCauseOnCauseTab + ", editCauseDescOnCauseTab=" + editCauseDescOnCauseTab + ", editRskOnCauseTab=" + editRskOnCauseTab + ", editCaDescOnCauseTab=" + editRskDescOnCauseTab + ", editPopupWoReverseWca=" + editPopupWoReverseWca + ", editFlwCommOnFlwTab=" + editFlwCommOnFlwTab + ", editDateActDueOnFlwTab=" + editDateActDueOnFlwTab + ", editDateEffOnFlwTab=" + editDateEffOnFlwTab + ", editQtyEffOnFlwTab=" + editQtyEffOnFlwTab + ", editUnitEffOnFlwTab=" + editUnitEffOnFlwTab + ", editPopupWoReverseFlw=" + editPopupWoReverseFlw + ", activateParallelEmails=" + activateParallelEmails + ", editPrevDescOnCauseTab=" + editPrevDescOnCauseTab + ", custDueDateValidate=" + custDueDateValidate + ", dateSubmitToCustValidate=" + dateSubmitToCustValidate + ", consolidateTaskPlan=" + consolidateTaskPlan + ", restrictCls=" + restrictCls + ", disableTaskPlan=" + disableTaskPlan + ", allowTypeEditTaskPlanReq=" + allowTypeEditTaskPlanReq + ", useProjectToProgram=" + useProjectToProgram + ", useRiskAssessment=" + useRiskAssessment + ", editLocationCodeWoReverse=" + editLocationCodeWoReverse + ", enableApprovalRelation=" + enableApprovalRelation + ", caTypePk=" + rskTypePk + ", mustEnterEffectivenessText=" + mustEnterEffectivenessText + ", editTaskPlanDateComplete=" + editTaskPlanDateComplete + ", limitReassignToAuthor=" + limitReassignToAuthor + ", calcWflDueWithDefFlwDays=" + calcWflDueWithDefFlwDays + ", subtierSupplierValidate=" + subtierSupplierValidate + ",useEmailForRsk=" + useEmailForRsk + ", notiTempltWarnUser=" + notiTempltWarnUser + ",notiTempltReassigned=" + notiTempltReassigned + ",notiTempltReassigned=" + notiTempltReassigned + ",notiTempltEscalation =" + notiTempltEscalation  + ",reqTaskActionDueDate =" + reqTaskActionDueDate  + ",statusForTaskEmail =" + statusForTaskEmail  + ",sendTaskEmailAssigned =" + sendTaskEmailAssigned  + ",sendTaskEmailApproved =" + sendTaskEmailApproved  + ",sendTaskEmailPrior =" + sendTaskEmailPrior  + ",notiTempltAssigned =" + notiTempltAssigned  + ",notiTempltAssigned =" + notiTempltAssigned  + ",ownerValidate =" + ownerValidate  + ",dfltEffectivenessDays =" + dfltEffectivenessDays  + ",useDateEffectivenessDue =" + useDateEffectivenessDue  + ",reqApprRejectComment =" + reqApprRejectComment  + ",reqApprRejectReason =" + reqApprRejectReason  + ",editOwnerWoReverse =" + editOwnerWoReverse  + ",discrepancyDesc =" + discrepancyDesc  + ",discrepancyDescTable =" + discrepancyDescTable  + ",followUpDesc =" + followUpDesc + ", followUpDescTable =" + followUpDescTable + '}';
+        return "RskTypeHist{" + "rskTypeHistPk=" + rskTypeHistPk + ", type=" + type + ", typeRev=" + typeRev + ", typeDesc=" + typeDesc + ", flwAssignmnt=" + flwAssignmnt + ", approveAssignmnt=" + approveAssignmnt + ", waitClsAssignmnt=" + waitClsAssignmnt + ", dfltRespDays=" + dfltRespDays + ", alwVdFromNew=" + alwVdFromNew + ", alwVdFromWca=" + alwVdFromWca + ", alwVdFromWa=" + alwVdFromWa + ", alwVdFromWfl=" + alwVdFromWfl + ", alwVdFromWcl=" + alwVdFromWcl + ", alwVdFromCls=" + alwVdFromCls + ", pnValidate=" + pnValidate + ", contractValidate=" + contractValidate + ", projectValidate=" + projectValidate + ", priorityValidate=" + priorityValidate + ", snValidate=" + snValidate + ", alwRvrsFromCls=" + alwRvrsFromCls + ", revDate=" + revDate + ", whoModified=" + whoModified + ", rvrsCmntPrmpt=" + rvrsCmntPrmpt + ", allowRskInSrRpt=" + allowRskInSrRpt + ", calcRespWWrkday=" + calcRespWWrkday + ", appliesToSr=" + appliesToSr + ", wcaAssignmnt=" + wcaAssignmnt + ", lockSupplierFld=" + lockSupplierFld + ", lockPnFld=" + lockPnFld + ", lockContractFld=" + lockContractFld + ", lockProjectFld=" + lockProjectFld + ", lockPriorityFld=" + lockPriorityFld + ", lockPoFld=" + lockPoFld + ", useRskToCc=" + useRskToCc + ", useRskToCa=" + useRskToCa + ", useRskToStdText=" + useRskToStdText + ", typeRskPopup=" + typeRskPopup + ", frcDsplyRskPop=" + frcDsplyRskPop + ", frcCmpltRskPop=" + frcCmpltRskPop + ", escNotifyNew=" + escNotifyNew + ", escOverdueNew=" + escOverdueNew + ", escNotifyWca=" + escNotifyWca + ", escOverdueWca=" + escOverdueWca + ", escNotifyWa=" + escNotifyWa + ", escOverdueWa=" + escOverdueWa + ", escNotifyWfl=" + escNotifyWfl + ", escOverdueWfl=" + escOverdueWfl + ", escNotifyWcl=" + escNotifyWcl + ", escOverdueWcl=" + escOverdueWcl + ", rskShowRskDesc=" + rskShowRskDesc + ", rskShowCcDesc=" + rskShowCcDesc + ", reasCmntPrmpt=" + reasCmntPrmpt + ", typeDisPopup=" + typeDisPopup + ", frcDsplyDisPop=" + frcDsplyDisPop + ", frcCmpltDisPop=" + frcCmpltDisPop + ", lockPlannerFld=" + lockPlannerFld + ", typeFlwPopup=" + typeFlwPopup + ", frcDsplyFlwPop=" + frcDsplyFlwPop + ", frcCmpltFlwPop=" + frcCmpltFlwPop + ", typeIdnPopup=" + typeIdnPopup + ", frcDsplyIdnPop=" + frcDsplyIdnPop + ", frcCmpltIdnPop=" + frcCmpltIdnPop + ", programValidate=" + programValidate + ", lockProgramFld=" + lockProgramFld + ", printRskPopup=" + printRskPopup + ", printDisPopup=" + printDisPopup + ", printFlwPopup=" + printFlwPopup + ", printIdnPopup=" + printIdnPopup + ", alwIdentEdit=" + alwIdentEdit + ", typeOrder=" + typeOrder + ", businessUnit=" + businessUnit + ", lockRskLotQty=" + lockRskLotQty + ", lockRskQtyInsp=" + lockRskQtyInsp + ", lockCaQtyNc=" + lockRskQtyNc + ", customerNumberValidate=" + customerNumberValidate + ", lockCustomerNumber=" + lockCustomerNumber + ", useRskToCategory=" + useRskToCategory + ", resetEscIfReassign=" + resetEscIfReassign + ", autoAssignAuthorWa=" + autoAssignAuthorWa + ", autoAssignAuthorWfl=" + autoAssignAuthorWfl + ", autoAssignAuthorWcl=" + autoAssignAuthorWcl + ", factryCdValidate=" + factryCdValidate + ", locationValidate=" + locationValidate + ", lockLocationFld=" + lockLocationFld + ", fillCcWca=" + fillCcWca + ", fillRskWca=" + fillRskWca + ", activateTaskPlanningDis=" + activateTaskPlanningDis + ", mustCompleteAssignTo=" + mustCompleteAssignTo + ", rskTypeClass=" + rskTypeClass + ", mustEnterRskDesc=" + mustEnterRskDesc + ", mustEnterPaDesc=" + mustEnterPaDesc + ", forceRskSummary=" + forceRskSummary + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", forceProcessDis=" + forceProcessDis + ", fillPcNew=" + fillPcNew + ", fillCatNew=" + fillCatNew + ", poNumberValidate=" + poNumberValidate + ", lockPoLineFld=" + lockPoLineFld + ", wcaAssignmntCc=" + wcaAssignmntCc + ", flwAssignmntCc=" + flwAssignmntCc + ", waitClsAssignmntCc=" + waitClsAssignmntCc + ", appliesToPs=" + appliesToPs + ", wcValidate=" + wcValidate + ", lockWorkCntrFld=" + lockWorkCntrFld + ", lockCategoryFld=" + lockCategoryFld + ", lockProcessFld=" + lockProcessFld + ", validateFracasIdentifier=" + validateFracasIdentifier + ", useDateResponseReceived=" + useDateResponseReceived + ", mustEnterDiscrepancyDesc=" + mustEnterDiscrepancyDesc + ", dfltFollowupDays=" + dfltFollowupDays + ", typeStyle=" + typeStyle + ", emergencyResponse=" + emergencyResponse + ", containment=" + containment + ", effectiveness=" + effectiveness + ", allowPopupPrinting=" + allowPopupPrinting + ", lockSiteCode=" + lockSiteCode + ", defaultContainDays=" + defaultContainDays + ", mustEnterCauseDesc=" + mustEnterCauseDesc + ", mustEnterContainmentText=" + mustEnterContainmentText + ", forceReassignComment=" + forceReassignComment + ", forceReverseComment=" + forceReverseComment + ", allowPortalViewWoCause=" + allowPortalViewWoCause + ", priorityRatingValidate=" + priorityRatingValidate + ", forceRskDateIdentified=" + forceRskDateIdentified + ", requireRsknumber=" + requireRsknumber + ", useRskToProcess=" + useRskToProcess + ", useRskTypeToFactory=" + useRskTypeToFactory + ", activateFirstPass=" + activateFirstPass + ", lockWorkSupervisorFld=" + lockWorkSupervisorFld + ", workSupervisorValidate=" + workSupervisorValidate + ", ignorePredecessor=" + ignorePredecessor + ", lockDateCreated=" + lockDateCreated + ", reqFollowupComment=" + reqFollowupComment + ", reqFollowupCommentTask=" + reqFollowupCommentTask + ", promptDateExtendedComment=" + promptDateExtendedComment + ", requireDateExtendedComment=" + requireDateExtendedComment + ", useRskToDefectLocation=" + useRskToDefectLocation + ", lockBuyerFld=" + lockBuyerFld + ", forceLotQty=" + forceLotQty + ", forceInspectQty=" + forceInspectQty + ", forceNcQty=" + forceNcQty + ", categoryValidate=" + categoryValidate + ", processValidate=" + processValidate + ", forceCostOfQuality=" + forceCostOfQuality + ", restrictTaskCompletion=" + restrictTaskCompletion + ", mslLevelValidate=" + mslLevelValidate + ", plannerValidate=" + plannerValidate + ", productGroupValidate=" + productGroupValidate + ", productSubGroupValidate=" + productSubGroupValidate + ", manPartNumValidate=" + manPartNumValidate + ", siteCodeValidate=" + siteCodeValidate + ", buyerValidate=" + buyerValidate + ", supplierPartValidate=" + supplierPartValidate + ", woValidate=" + woValidate + ", drawingNumValidate=" + drawingNumValidate + ", drawingRevValidate=" + drawingRevValidate + ", enditemSnValidate=" + enditemSnValidate + ", custRskNumberValidate=" + custRskNumberValidate + ", lotNumValidate=" + lotNumValidate + ", partCriticalityValidate=" + partCriticalityValidate + ", costValidate=" + costValidate + ", quantityValidate=" + quantityValidate + ", salesOrdNumValidate=" + salesOrdNumValidate + ", salesOrdLineNumValidate=" + salesOrdLineNumValidate + ", forceDateActionDue=" + forceDateActionDue + ", defLocValidate=" + defLocValidate + ", lockDefLocFld=" + lockDefLocFld + ", activateHumanFactor=" + activateHumanFactor + ", validateHumanFactorCategory=" + validateHumanFactorCategory + ", lockHumanFactorCategory=" + lockHumanFactorCategory + ", editSupplierWoReverse=" + editSupplierWoReverse + ", editSummaryWoReverse=" + editSummaryWoReverse + ", editPartWoReverse=" + editPartWoReverse + ", editAssocDocsWoReverse=" + editAssocDocsWoReverse + ", editWorkOrderWoReverse=" + editWorkOrderWoReverse + ", editFactoryWoReverse=" + editFactoryWoReverse + ", editWorkCenterWoReverse=" + editWorkCenterWoReverse + ", editFracasWoReverse=" + editFracasWoReverse + ", editDateRespRecWoReverse=" + editDateRespRecWoReverse + ", editDateRespDueWoReverse=" + editDateRespDueWoReverse + ", editDateExtendedWoReverse=" + editDateExtendedWoReverse + ", editRskPriorityWoReverse=" + editRskPriorityWoReverse + ", editAssocPartsWoReverse=" + editAssocPartsWoReverse + ", editCustDueDateWoReverse=" + editCustDueDateWoReverse + ", editDateSubCustWoReverse=" + editDateSubCustWoReverse + ", editProjContWoReverse=" + editProjContWoReverse + ", editPopupWoReverseId=" + editPopupWoReverseId + ", editCatOnDiscrepTab=" + editCatOnDiscrepTab + ", editProcessOnDiscrepTab=" + editProcessOnDiscrepTab + ", editDefLocOnDiscrepTab=" + editDefLocOnDiscrepTab + ", editDiscDescOnDiscrepTab=" + editDiscDescOnDiscrepTab + ", editPopupWoReverseDisc=" + editPopupWoReverseDisc + ", editCauseOnCauseTab=" + editCauseOnCauseTab + ", editCauseDescOnCauseTab=" + editCauseDescOnCauseTab + ", editRskOnCauseTab=" + editRskOnCauseTab + ", editCaDescOnCauseTab=" + editRskDescOnCauseTab + ", editPopupWoReverseWca=" + editPopupWoReverseWca + ", editFlwCommOnFlwTab=" + editFlwCommOnFlwTab + ", editDateActDueOnFlwTab=" + editDateActDueOnFlwTab + ", editDateEffOnFlwTab=" + editDateEffOnFlwTab + ", editQtyEffOnFlwTab=" + editQtyEffOnFlwTab + ", editUnitEffOnFlwTab=" + editUnitEffOnFlwTab + ", editPopupWoReverseFlw=" + editPopupWoReverseFlw + ", activateParallelEmails=" + activateParallelEmails + ", editPrevDescOnCauseTab=" + editPrevDescOnCauseTab + ", custDueDateValidate=" + custDueDateValidate + ", dateSubmitToCustValidate=" + dateSubmitToCustValidate + ", consolidateTaskPlan=" + consolidateTaskPlan + ", restrictCls=" + restrictCls + ", disableTaskPlan=" + disableTaskPlan + ", allowTypeEditTaskPlanReq=" + allowTypeEditTaskPlanReq + ", useProjectToProgram=" + useProjectToProgram + ", useRiskAssessment=" + useRiskAssessment + ", editLocationCodeWoReverse=" + editLocationCodeWoReverse + ", enableApprovalRelation=" + enableApprovalRelation + ", caTypePk=" + rskTypePk + ", mustEnterEffectivenessText=" + mustEnterEffectivenessText + ", editTaskPlanDateComplete=" + editTaskPlanDateComplete + ", limitReassignToAuthor=" + limitReassignToAuthor + ", calcWflDueWithDefFlwDays=" + calcWflDueWithDefFlwDays + ", subtierSupplierValidate=" + subtierSupplierValidate + ",useEmailForRsk=" + useEmailForRsk + ", notiTempltWarnUser=" + notiTempltWarnUser + ",notiTempltReassigned=" + notiTempltReassigned + ",notiTempltReassigned=" + notiTempltReassigned + ",notiTempltEscalation =" + notiTempltEscalation  + ",reqTaskActionDueDate =" + reqTaskActionDueDate  + ",statusForTaskEmail =" + statusForTaskEmail  + ",sendTaskEmailAssigned =" + sendTaskEmailAssigned  + ",sendTaskEmailApproved =" + sendTaskEmailApproved  + ",sendTaskEmailPrior =" + sendTaskEmailPrior  + ",notiTempltAssigned =" + notiTempltAssigned  + ",notiTempltAssigned =" + notiTempltAssigned  + ",ownerValidate =" + ownerValidate  + ",dfltEffectivenessDays =" + dfltEffectivenessDays  + ",useDateEffectivenessDue =" + useDateEffectivenessDue  + ",reqApprRejectComment =" + reqApprRejectComment  + ",reqApprRejectReason =" + reqApprRejectReason  + ",editOwnerWoReverse =" + editOwnerWoReverse  + ",discrepancyDesc =" + discrepancyDesc  + ",discrepancyDescTable =" + discrepancyDescTable  + ",followUpDesc =" + followUpDesc + ", followUpDescTable =" + followUpDescTable + '}';
     }
-
-
 }
