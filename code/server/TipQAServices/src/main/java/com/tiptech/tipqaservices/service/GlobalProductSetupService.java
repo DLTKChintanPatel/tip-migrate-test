@@ -6,9 +6,11 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.enums.ModuleMask;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -64,6 +66,9 @@ public class GlobalProductSetupService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
     
     public List<GSetupModule> modulesToList(Long clientModules) {
         long modules = 0;
@@ -255,6 +260,18 @@ public class GlobalProductSetupService {
             response.setLicenseInfo(getLicenseInfo(client, sessionId));
         }
 
+        if ("T".equals(request.getSuppressSsoApproval())) {
+            List<GBusinessUnit> buObjList = businessUnitDao.getAllBusinessUnitList();
+            for(GBusinessUnit buObj : buObjList) {
+                if ("T".equals(buObj.getActivateOpWitness())) {
+                    buObj.setActivateOpWitness("F");
+                    buObj.setRevisedBy(userInfo.getLoginId());
+                    buObj.setDateRevised(utilDAO.getDBCurrentDate(session));
+                    buObj.setBusinessUnitRev(buObj.getBusinessUnitRev() + 1);
+                    session.saveOrUpdate(buObj);
+                }
+            }
+        }
         return response;
     }
 
