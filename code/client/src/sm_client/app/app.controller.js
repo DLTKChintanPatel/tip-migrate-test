@@ -4159,7 +4159,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskVoid1121'),
                                         "name":       lang.VOID_RSK,
-                                        "url":        "app.rskvoid.voidrsk",
+                                        "url":        "app.rskvoid.rskvoidquery",
                                         "parentName": "app.rskvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid1121 ? this.userData.menuAccessMap.RSKfrmRskVoid1121.accessType : "N"
                                     }

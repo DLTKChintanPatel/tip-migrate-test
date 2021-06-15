@@ -201,8 +201,8 @@ import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfedashboard/sfedashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
-// import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskReports from './riskManagement/rskReports/rskReports';
+import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskEscalation from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskTypeNotifications/rskEscalation/rskEscalation';
 
 import './dataSegmentExport/dataSegmentExport';
@@ -404,7 +404,7 @@ export default angular.module('app.components', [
     'app.riskmanagement',
     rskType.name,
     rskEscalation.name,
-    // rskVoid.name,
+    rskVoid.name,
     rskReports.name,
     ipSkipLot.name,
     "app.datasegmentexport",
