@@ -29,8 +29,8 @@ import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownF
 import RiskManagementController from '../riskManagement.controller';
 
 class RskIdentificationController extends RiskManagementController {
-    constructor(rskIdentificationService, dataService, $state, riskManagementDomain, $q, $scope,  $timeout, rskTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain, notificationService ) {
-        super('rskIdentification', dataService, riskManagementDomain, rskIdentificationService, $state, $q, $scope, $timeout,messageDialogBoxService, $compile, notificationService );
+    constructor(rskIdentificationService,dataService,$state,riskManagementService,riskManagementDomain,$stateParams, $q, $scope,  $timeout, messageDialogBoxService,notificationService ) {
+        super('rskIdentification', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout,messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.state = $state;
         this.rskIdentificationService = rskIdentificationService;
@@ -69,7 +69,8 @@ class RskIdentificationController extends RiskManagementController {
             { "modLinkFrom": 'CA' },
             { "modLinkFrom": 'CH' },
             { "modLinkFrom": 'NC' },
-            { "modLinkFrom": 'FME' }
+            { "modLinkFrom": 'FME' },
+            { "modLinkFrom": 'RSK' }
         ];
         this.rskLinkedDocumentGridContainer = this.enums.CA_LINKED_DOCUMENT_GRID_CONTAINER;
         this.rskLinkedDocumentGridGenericName = this.enums.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
@@ -3195,7 +3196,7 @@ class RskIdentificationController extends RiskManagementController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
-                if (e.row.data.modLinkFrom == 'FME' && e.row.data.ismaster == 'T') {
+                if (e.row.data.modLinkFrom == 'RSK' && e.row.data.ismaster == 'T') {
                     e.editorOptions.disabled = true;
                 } else if ((this.rskLinkedDocumentModified &&
                     (e.row.data.rskLinkedDocumentsPk != this.rskLinkedDocumentModifiedRow.rskLinkedDocumentsPk)) ||
@@ -3356,7 +3357,7 @@ class RskIdentificationController extends RiskManagementController {
             (this.rskRecord.rskStatus == 'NEW' || this.rskRecord.rskStatus == 'NA' || (this.rsknEditWithoutReverse && this.rskType.editAssocDocsWoReverse === "T")) &&
             !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
-            if (row && !(row.modLinkFrom == 'FME' && row.ismaster == 'T')) {
+            if (row && !(row.modLinkFrom == 'RSK' && row.ismaster == 'T')) {
                 return row.modLinkFrom != this.rskRecord.modLinkFrom || row.modLinkSn != this.rskRecord.modLinkSn;
             } else {
                 return false;

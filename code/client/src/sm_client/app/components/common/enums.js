@@ -1608,6 +1608,25 @@ class Enums {
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
 
+
+        // RSK Action History
+        this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";
+        this.RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName";
+
+        //RSK Subscription Grid
+        this.RSK_SUBSCRIPTION_GRID_CONTAINER = "rskSubscriptionGridContainer";
+        this.RSK_SUBSCRIPTION_GRID_GENERIC_NAME = "rskSubscriptionGridGenericName";
+
+
+        // RSK Approvals
+        this.RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer";
+        this.RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName";
+
+
+        //RSK Process List
+        this.RISK_MANAGEMENT_LIST_GRID_CONTAINER = "riskManagementGridContainer";
+        this.RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "riskManagementGridGenericName";
+
     }
 }
 
