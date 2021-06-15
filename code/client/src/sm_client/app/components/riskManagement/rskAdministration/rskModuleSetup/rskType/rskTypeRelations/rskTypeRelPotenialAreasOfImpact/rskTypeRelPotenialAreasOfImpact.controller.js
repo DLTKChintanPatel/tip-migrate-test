@@ -1,4 +1,4 @@
-// LINT_TAG B58468CCADE9B595DB688B490C9E8836D6AF86350063C044B675EC6BFF5231A1
+// LINT_TAG 9FFD525433A1A3469A0F77049073BF282C4CB449586FAE48703D1AD8674D2824
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
@@ -10,16 +10,16 @@ import {
     gridDoubleClick
 } from '../../../../../../grid/grid.controller';
 
-import { openCaTaskPlanTemplateFindForm } from '../../../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
+import { openPotenialAreasOfImpactFindForm } from '../../../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 
-class RskTypeRelTaskPlanTemplateController extends RskTypeController {
-    constructor(rskTypeRelTaskPlanTemplateService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelTaskPlanTemplate", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
+    constructor(rskTypeRelPotenialAreasOfImpactService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelPotenialAreasOfImpact", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.$compile = $compile;
-        this.rskTypeRelTaskPlanTemplateService = rskTypeRelTaskPlanTemplateService;
+        this.rskTypeRelPotenialAreasOfImpactService = rskTypeRelPotenialAreasOfImpactService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
@@ -28,9 +28,9 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = "rskTypeRelTaskPlanTemplate";
-        this.rskTypeRelTaskPlanTemplateGenericName = this.enums.RSK_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
-        if (this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 && this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == 'E') {
+        this.gridContainer = this.enums.RSK_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.RSK_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME;
+        if (this.userData.menuAccessMap.CAtsPotenialAreasOfImpactRelations182 && this.userData.menuAccessMap.CAtsPotenialAreasOfImpactRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -49,13 +49,13 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
-            this.rskTypeRelTaskPlanTemplateService.getRskTypeTaskPlanTempRelList(params).then(data => {
+            this.rskTypeRelPotenialAreasOfImpactService.getRskTypeCauseCdRelList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.rskTypeTaskPlanTempRelList != null) {
-                        this.gridData = data.rskTypeTaskPlanTempRelList;
+                    if (data.rskTypeCauseCdRelList != null) {
+                        this.gridData = data.rskTypeCauseCdRelList;
                     } else {
                         this.gridData = [];
                     }
@@ -67,7 +67,7 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.rskTypeRelTaskPlanTemplateService.getGridColumns(this.vari[0]);
+        gridConfig.columns = self.rskTypeRelPotenialAreasOfImpactService.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -115,10 +115,10 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
         gridConfig.onCellClick = (e) => {
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("templateName", "allowEditing", false);
+                e.component.columnOption("causeCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("templateName", "allowEditing", true);
+                e.component.columnOption("causeCode", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
@@ -146,22 +146,22 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
                 return;
             }
             $.each(columns, function (index, col) {
-                if (col.dataField === 'templateName') {
+                if (col.dataField === 'causeCode') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.templateName) {
-                            container.append(`${options.data.templateName} `);
+                        if (options.data.causeCode) {
+                            container.append(`${options.data.causeCode} `);
                         } else {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridPotenialAreasOfImpactFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":     options.data.templateName,
+                                "value":     options.data.causeCode,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
@@ -173,7 +173,7 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridPotenialAreasOfImpactFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
@@ -181,7 +181,7 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
                     col.validationRules = [
                         {
                             "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_TASK_PLAN_TEMPLATE
+                            "message": self.vari[0].ENTER_VALID_CAUSE_CODE
                         },
                     ];
                 }
@@ -191,34 +191,76 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            // if (e.dataField == "templateName") {
+            // if (e.dataField == "causeCode") {
             //     e.editorOptions.onValueChanged = function (args) {
             //         $log.info('onValueChanged', args);
-            //         e.row.data.templateName = args.value;
+            //         e.row.data.causeCode = args.value;
             //         self.domain.relationDataEdited = true;
             //     };
             // }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.rskTypeRelTaskPlanTemplateGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridContainerGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.rskTypeRelTaskPlanTemplateGenericName, self.gridConfigList, self.vari[0], false);
+            getToolBarConfig(e, self, self.gridContainer, self.gridContainerGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;
     }
 
-    openGridTaskPlanTemplateFindForm(index) {
+    openGridPotenialAreasOfImpactFindForm(index) {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openCaTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
+            angular.element('#causeCodeQuery').modal('show');
+            openPotenialAreasOfImpactFindForm(this, 'CA', this.selectMultipleRelation);
         }
     }
 
-    caTaskPlanTemplateFindFormGridClickOK(selectedRow) {
-        if (selectedRow && selectedRow.templateName) {
-            this.selectedRelation.templateName = selectedRow.templateName;
-            this.selectedRelation.templateDesc = selectedRow.templateDesc;
+    insertMultipleRelation() {
+        this.selectMultipleRelation = true;
+        angular.element('#causeCodeQuery').modal('show');
+        openPotenialAreasOfImpactFindForm(this, 'CA', this.selectMultipleRelation);
+    }
+
+    causeCodeFindFormGridMutipleClickOK(selectedRows) {
+        if (selectedRows && selectedRows.length > 0) {
+            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.causeCode == item.causeCode));
+            if (exist) {
+                let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_CAUSE_CD_REL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let self = this;
+                selectedRows.forEach(function(element) {
+                    if (element.causeCode) {
+                        let params = {
+                            "rskTypeCauseCdRelRecord": {
+                                "rskType":           self.domain.currentSelectedRecord.type,
+                                "causeCode":        element.causeCode,
+                                "origBusinessUnit": element.businessUnit,
+                                "businessUnit":     self.userData.businessUnit
+                            },
+                            "isNew": true
+                        };
+
+                        self.rskTypeRelPotenialAreasOfImpactService.updateSaveRskTypeCauseCdRelRecord(params).then(data => {
+                            if (data.message) {
+                                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                self.gridData.push(data.rskTypeCauseCdRelRecord);
+                            }
+                        });
+                    }
+                });
+            }
+        }
+    }
+
+    causeCodeFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.causeCode) {
+            this.selectedRelation.causeCode = selectedRow.causeCode;
+            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
+            this.selectedRelation.causeLongDesc = selectedRow.causeLongDesc;
             this.domain.relationDataEdited = true;
         }
     }
@@ -227,17 +269,18 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "rskType":       this.domain.currentSelectedRecord.type,
-            "templateName": null,
-            "templateDesc": null,
-            "businessUnit": this.userData.businessUnit
+            "rskType":           this.domain.currentSelectedRecord.type,
+            "causeCode":        null,
+            "causeLongDesc":    null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.openGridTaskPlanTemplateFindForm(this.selectedRelationIndex);
+        this.openGridPotenialAreasOfImpactFindForm(this.selectedRelationIndex);
     }
 
     cancelRelationChanges() {
@@ -259,26 +302,26 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
 
     saveRelationChanges() {
         let params = {
-            "rskTypeTaskPlanTempRelRecord": this.selectedRelation,
-            "isNew":                       this.isCreatingNewRelation
+            "rskTypeCauseCdRelRecord": this.selectedRelation,
+            "isNew":                  this.isCreatingNewRelation
         };
 
-        if (params.rskTypeTaskPlanTempRelRecord.templateName) {
-            this.rskTypeRelTaskPlanTemplateService.updateSaveRskTypeTaskPlanTempRelRecord(params).then(data => {
+        if (params.rskTypeCauseCdRelRecord.causeCode) {
+            this.rskTypeRelPotenialAreasOfImpactService.updateSaveRskTypeCauseCdRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
-                        this.gridData[index] = data.rskTypeTaskPlanTempRelRecord;
+                        this.gridData[index] = data.rskTypeCauseCdRelRecord;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
             });
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_TASK_PLAN_TEMPLATE;
+            let warningMessage = this.vari[0].ENTER_VALID_CAUSE_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -295,11 +338,11 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
     deleteRelation() {
         let params = {
             "rskType":       this.selectedRelation.rskType,
-            "templateName": this.selectedRelation.templateName,
+            "causeCode":    this.selectedRelation.causeCode,
             "businessUnit": this.selectedRelation.businessUnit
         };
 
-        this.rskTypeRelTaskPlanTemplateService.deleteRskTypeTaskPlanTempRelRecord(params).then(data => {
+        this.rskTypeRelPotenialAreasOfImpactService.deleteRskTypeCauseCdRelRecord(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -330,4 +373,4 @@ class RskTypeRelTaskPlanTemplateController extends RskTypeController {
     }
 }
 
-export default RskTypeRelTaskPlanTemplateController;
+export default RskTypeRelPotenialAreasOfImpactController;

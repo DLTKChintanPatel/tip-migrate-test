@@ -202,6 +202,8 @@ import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 // import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskReports from './riskManagement/rskReports/rskReports';
+import rskEscalation from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskTypeNotifications/rskEscalation/rskEscalation';
+
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
 
@@ -399,6 +401,7 @@ export default angular.module('app.components', [
     apqEscalation.name,
     ipSkipLot.name,
     rskType.name,
+    rskEscalation.name,
     // rskVoid.name,
     rskReports.name,
     ipSkipLot.name,

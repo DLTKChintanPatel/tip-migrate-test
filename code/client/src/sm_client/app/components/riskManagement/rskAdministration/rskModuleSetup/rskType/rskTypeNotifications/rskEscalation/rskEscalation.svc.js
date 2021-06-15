@@ -1,4 +1,4 @@
-// LINT_TAG 70505862484C7807FE75374EB2AE24ABBC3E0274DB4A38D18EDC3238FD28B8A8
+// LINT_TAG 2E7C2E8E4B3AE72CD00DF09B24BB2770DE20BC68A5904C80C4B94023B1E66583
 'use strict';
 
 class RskEscalationService {
@@ -11,5 +11,6 @@ class RskEscalationService {
     }
 }
 
-RskEscalationService.factory.$inject = ['dataService'];
+RskEscalationService.factory.$inject = [ 'dataService' ];
+
 export default RskEscalationService;

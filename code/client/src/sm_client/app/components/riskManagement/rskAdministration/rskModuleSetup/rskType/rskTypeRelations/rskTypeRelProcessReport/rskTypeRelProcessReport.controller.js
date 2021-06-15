@@ -1,4 +1,4 @@
-// LINT_TAG 8E28B39605C81F1069175FC20B428CE5C08DE46D3C7CF75AE3BF54083B52ECB3
+// LINT_TAG AFC9312F9E130BEE756B0C4E9A45F1A3B0821B4CBA86274BE11A35380957F5F6
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
@@ -10,16 +10,16 @@ import {
     gridDoubleClick
 } from '../../../../../../grid/grid.controller';
 
-import { openDefectLocationFindForm } from '../../../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { openProcessCodeFindForm } from '../../../../../../common/processCodeFindForm/processCodeFindForm.controller';
 
-class RskTypeRelDefectLocationController extends RskTypeController {
-    constructor(rskTypeRelDefectLocationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelDefectLocation", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class RskTypeRelProcessReportController extends RskTypeController {
+    constructor(rskTypeRelProcessReportService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelProcessReport", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.$compile = $compile;
-        this.rskTypeRelDefectLocationService = rskTypeRelDefectLocationService;
+        this.rskTypeRelProcessReportService = rskTypeRelProcessReportService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
@@ -28,9 +28,9 @@ class RskTypeRelDefectLocationController extends RskTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = "rskTypeRelDefectLocation";
-        this.gridGenericName = this.enums.RSK_TYPE_REL_DEFECT_LOC_GENERIC_NAME;
-        if (this.userData.menuAccessMap.CAtsDefectLocationRelations182 && this.userData.menuAccessMap.CAtsDefectLocationRelations182.accessType == 'E') {
+        this.gridContainer = "rskTypeRelProcessReport";
+        this.gridGenericName = this.enums.RSK_TYPE_REL_PROC_CODE_GENERIC_NAME;
+        if (this.userData.menuAccessMap.CAtsProcessCodeRelations182 && this.userData.menuAccessMap.CAtsProcessCodeRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -49,13 +49,13 @@ class RskTypeRelDefectLocationController extends RskTypeController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
-            this.rskTypeRelDefectLocationService.getRskTypeDefectLocRelList(params).then(data => {
+            this.rskTypeRelProcessReportService.getRskTypeProcessCdRelList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.rskTypeDefectLocRelList != null) {
-                        this.gridData = data.rskTypeDefectLocRelList;
+                    if (data.rskTypeProcessCdRelList != null) {
+                        this.gridData = data.rskTypeProcessCdRelList;
                     } else {
                         this.gridData = [];
                     }
@@ -67,12 +67,12 @@ class RskTypeRelDefectLocationController extends RskTypeController {
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.rskTypeRelDefectLocationService.getGridColumns(this.vari[0]);
+        gridConfig.columns = self.rskTypeRelProcessReportService.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
 
         gridConfig.bindingOptions = {
@@ -115,10 +115,10 @@ class RskTypeRelDefectLocationController extends RskTypeController {
         gridConfig.onCellClick = (e) => {
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("defectLocation", "allowEditing", false);
+                e.component.columnOption("processCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("defectLocation", "allowEditing", true);
+                e.component.columnOption("processCode", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
@@ -146,22 +146,22 @@ class RskTypeRelDefectLocationController extends RskTypeController {
                 return;
             }
             $.each(columns, function (index, col) {
-                if (col.dataField === 'defectLocation') {
+                if (col.dataField === 'processCode') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.defectLocation) {
-                            container.append(`${options.data.defectLocation} `);
+                        if (options.data.processCode) {
+                            container.append(`${options.data.processCode} `);
                         } else {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridDefectLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":     options.data.defectLocation,
+                                "value":     options.data.processCode,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
@@ -173,7 +173,7 @@ class RskTypeRelDefectLocationController extends RskTypeController {
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectLocationFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
@@ -181,7 +181,7 @@ class RskTypeRelDefectLocationController extends RskTypeController {
                     col.validationRules = [
                         {
                             "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_DEFECT_LOCATION_CODE
+                            "message": self.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE
                         },
                     ];
                 }
@@ -191,10 +191,10 @@ class RskTypeRelDefectLocationController extends RskTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            // if (e.dataField == "defectLocation") {
+            // if (e.dataField == "processCode") {
             //     e.editorOptions.onValueChanged = function (args) {
             //         $log.info('onValueChanged', args);
-            //         e.row.data.defectLocation = args.value;
+            //         e.row.data.processCode = args.value;
             //         self.domain.relationDataEdited = true;
             //     };
             // }
@@ -208,60 +208,61 @@ class RskTypeRelDefectLocationController extends RskTypeController {
         return gridConfig;
     }
 
-    openGridDefectLocationFindForm(index) {
+    openGridProcessCodeFindForm(index) {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            angular.element('#defectLocationQuery').modal('show');
-            openDefectLocationFindForm(this, 'CA', this.selectMultipleRelation);
+            angular.element('#processCodeQuery').modal('show');
+            openProcessCodeFindForm(this, this.selectMultipleRelation);
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
-        angular.element('#defectLocationQuery').modal('show');
-        openDefectLocationFindForm(this, 'CA', this.selectMultipleRelation);
+        angular.element('#processCodeQuery').modal('show');
+        openProcessCodeFindForm(this, this.selectMultipleRelation);
     }
 
-    defectLocationFindFormGridMutipleClickOK(selectedRows) {
-        if (selectedRows && selectedRows.length > 0) {
-            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.defectLocation == item.defectLocation));
-            if (exist) {
-                let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_DEFECT_LOC_REL;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let self = this;
-                selectedRows.forEach(function(element) {
-                    if (element.defectLocation) {
-                        let params = {
-                            "rskTypeDefectLocRelRecord": {
-                                "rskType":           self.domain.currentSelectedRecord.type,
-                                "defectLocation":   element.defectLocation,
-                                "origBusinessUnit": element.businessUnit,
-                                "businessUnit":     self.userData.businessUnit
-                            },
-                            "isNew": true
-                        };
+    processCodeFindFormGridClickOK(selectedRows) {
+        angular.element('#processCodeQuery').modal('hide');
+        if (this.selectMultipleRelation) {
+            if (selectedRows && selectedRows.length > 0) {
+                let exist = selectedRows.some(item => this.gridData.some(item2 => item2.processCode == item.processCode));
+                if (exist) {
+                    let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_PROCESS_CD_REL;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let self = this;
+                    selectedRows.forEach(function(element) {
+                        if (element.processCode) {
+                            let params = {
+                                "rskTypeProcessCdRelRecord": {
+                                    "rskType":           self.domain.currentSelectedRecord.type,
+                                    "processCode":      element.processCode,
+                                    "origBusinessUnit": element.businessUnit,
+                                    "businessUnit":     self.userData.businessUnit
+                                },
+                                "isNew": true
+                            };
 
-                        self.rskTypeRelDefectLocationService.updateSaveRskTypeDefectLocRelRecord(params).then(data => {
-                            if (data.message) {
-                                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                self.gridData.push(data.rskTypeDefectLocRelRecord);
-                            }
-                        });
-                    }
-                });
+                            self.rskTypeRelProcessReportService.updateSaveRskTypeProcessCdRelRecord(params).then(data => {
+                                if (data.message) {
+                                    let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    self.gridData.push(data.rskTypeProcessCdRelRecord);
+                                }
+                            });
+                        }
+                    });
+                }
             }
-        }
-    }
-
-    defectLocationFindFormGridClickOK(selectedRow) {
-        if (selectedRow && selectedRow.defectLocation) {
-            this.selectedRelation.defectLocation = selectedRow.defectLocation;
-            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
-            this.selectedRelation.defectLocDesc = selectedRow.defectLocDesc;
-            this.domain.relationDataEdited = true;
+        } else {
+            if (selectedRows && selectedRows[0] && selectedRows[0].processCode) {
+                this.selectedRelation.processCode = selectedRows[0].processCode;
+                this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
+                this.selectedRelation.processDesc = selectedRows[0].processDesc;
+                this.domain.relationDataEdited = true;
+            }
         }
     }
 
@@ -270,8 +271,8 @@ class RskTypeRelDefectLocationController extends RskTypeController {
         this.domain.relationDataEdited = true;
         let newRelation = {
             "rskType":           this.domain.currentSelectedRecord.type,
-            "defectLocation":   null,
-            "defectLocDesc":    null,
+            "processCode":      null,
+            "processDesc":      null,
             "origBusinessUnit": this.userData.businessUnit,
             "businessUnit":     this.userData.businessUnit
         };
@@ -280,7 +281,7 @@ class RskTypeRelDefectLocationController extends RskTypeController {
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.openGridDefectLocationFindForm(this.selectedRelationIndex);
+        this.openGridProcessCodeFindForm(this.selectedRelationIndex);
     }
 
     cancelRelationChanges() {
@@ -302,26 +303,26 @@ class RskTypeRelDefectLocationController extends RskTypeController {
 
     saveRelationChanges() {
         let params = {
-            "rskTypeDefectLocRelRecord": this.selectedRelation,
+            "rskTypeProcessCdRelRecord": this.selectedRelation,
             "isNew":                    this.isCreatingNewRelation
         };
 
-        if (params.rskTypeDefectLocRelRecord.defectLocation) {
-            this.rskTypeRelDefectLocationService.updateSaveRskTypeDefectLocRelRecord(params).then(data => {
+        if (params.rskTypeProcessCdRelRecord.processCode) {
+            this.rskTypeRelProcessReportService.updateSaveRskTypeProcessCdRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
-                        this.gridData[index] = data.rskTypeDefectLocRelRecord;
+                        this.gridData[index] = data.rskTypeProcessCdRelRecord;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
             });
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_DEFECT_LOCATION_CODE;
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -337,12 +338,12 @@ class RskTypeRelDefectLocationController extends RskTypeController {
 
     deleteRelation() {
         let params = {
-            "rskType":         this.selectedRelation.rskType,
-            "defectLocation": this.selectedRelation.defectLocation,
-            "businessUnit":   this.selectedRelation.businessUnit
+            "rskType":       this.selectedRelation.rskType,
+            "processCode":  this.selectedRelation.processCode,
+            "businessUnit": this.selectedRelation.businessUnit
         };
 
-        this.rskTypeRelDefectLocationService.deleteRskTypeDefectLocRelRecord(params).then(data => {
+        this.rskTypeRelProcessReportService.deleteRskTypeProcessCdRelRecord(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -373,4 +374,4 @@ class RskTypeRelDefectLocationController extends RskTypeController {
     }
 }
 
-export default RskTypeRelDefectLocationController;
+export default RskTypeRelProcessReportController;

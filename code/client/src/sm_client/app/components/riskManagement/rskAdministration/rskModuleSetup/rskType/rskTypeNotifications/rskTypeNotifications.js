@@ -21,13 +21,13 @@ let rskTypeNotifications = angular.module('rskTypeNotififications', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsktypenotififications', {
-                "url":      '/rsktypenotififications',
+            .state('app.rsktype.rsktypenotifications', {
+                "url":      '/rsktypenotifications',
                 "abstract": true,
-                "template": '<rsktypenotififications></rsktypenotififications>'
+                "template": '<rsktypenotifications></rsktypenotifications>'
             });
     })
-    .directive('rsktypenotififications', rskTypeNotificationsComponent)
+    .directive('rsktypenotifications', rskTypeNotificationsComponent)
     .factory('rskTypeNotificationsService', rskTypeNotificationsService.factory);
 
 export default rskTypeNotifications;

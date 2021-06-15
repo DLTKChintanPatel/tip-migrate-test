@@ -1,7 +1,7 @@
 // LINT_TAG AE1A6E0C7BB4EF157C030EFAD03B4ADD3DB3B30607B10F16BDCFA088ED58CA07
 'use strict';
 
-class RskTypeRelProcessCodeService {
+class RskTypeRelProcessReportService {
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -44,9 +44,9 @@ class RskTypeRelProcessCodeService {
     }
 
     static factory(dataService) {
-        return new RskTypeRelProcessCodeService(dataService);
+        return new RskTypeRelProcessReportService(dataService);
     }
 }
 
-RskTypeRelProcessCodeService.factory.$inject = ['dataService'];
-export default RskTypeRelProcessCodeService;
+RskTypeRelProcessReportService.factory.$inject = ['dataService'];
+export default RskTypeRelProcessReportService;

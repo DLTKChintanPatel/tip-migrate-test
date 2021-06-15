@@ -29,12 +29,10 @@ import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownF
 import RiskManagementController from '../riskManagement.controller';
 
 class RskIdentificationController extends RiskManagementController {
-    constructor(rskIdentificationService, dataService, $state, riskmanagementdomain, $stateParams, $q, $scope, $location, $timeout, rskTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain, notificationService ) {
-        super('rskIdentification', dataService, riskmanagementdomain, rskIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
+    constructor(rskIdentificationService, dataService, $state, riskManagementDomain, $q, $scope,  $timeout, rskTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain, notificationService ) {
+        super('rskIdentification', dataService, riskManagementDomain, rskIdentificationService, $state, $q, $scope, $timeout,messageDialogBoxService, $compile, notificationService );
         this.stateName = $state.current.name;
         this.state = $state;
-        this.stateParams = $stateParams;
-        this.location = $location;
         this.rskIdentificationService = rskIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
         if (this.stateParams && this.stateParams.amIdentificationParams) {

@@ -18,14 +18,9 @@ import uiConfig from './uiConfig/uiConfig';
 import rskTypeVoidRevisionReassignment from './rskTypeVoidRevisionReassignment/rskTypeVoidRevisionReassignment';
 import rskTypeRelations from './rskTypeRelations/rskTypeRelations';
 import rskTypeRelApprovalGroup from './rskTypeRelations/rskTypeRelApprovalGroup/rskTypeRelApprovalGroup';
-import rskTypeRelCauseCode from './rskTypeRelations/rskTypeRelCauseCode/rskTypeRelCauseCode';
-import rskTypeRelDefectLocation from './rskTypeRelations/rskTypeRelDefectLocation/rskTypeRelDefectLocation';
-import rskTypeRelFactoryCode from './rskTypeRelations/rskTypeRelFactoryCode/rskTypeRelFactoryCode';
-import rskTypeRelProcessCode from './rskTypeRelations/rskTypeRelProcessCode/rskTypeRelProcessCode';
-import rskTypeRelStandardText from './rskTypeRelations/rskTypeRelStandardText/rskTypeRelStandardText';
-import rskTypeRelTaskPlanTemplate from './rskTypeRelations/rskTypeRelTaskPlanTemplate/rskTypeRelTaskPlanTemplate';
-import rskTypeRelCategoryCode from './rskTypeRelations/rskTypeRelCategoryCode/rskTypeRelCategoryCode';
-import rskTypeRelReportType from './rskTypeRelations/rskTypeRelReportType/rskTypeRelReportType';
+import rskTypeRelPotenialAreasOfImpact from './rskTypeRelations/rskTypeRelPotenialAreasOfImpact/rskTypeRelPotenialAreasOfImpact';
+import rskTypeRelProcessReport from './rskTypeRelations/rskTypeRelProcessReport/rskTypeRelProcessReport';
+import rskTypeRelCaType from './rskTypeRelations/rskTypeRelCaType/rskTypeRelCaType';
 import rskTypeComments from './rskTypeComments/rskTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
@@ -41,17 +36,13 @@ let rskType = angular.module('app.rskType', [
     uiConfig.name,
     rskTypeRelations.name,
     rskTypeRelApprovalGroup.name,
-    rskTypeRelCauseCode.name,
-    rskTypeRelDefectLocation.name,
-    rskTypeRelFactoryCode.name,
-    rskTypeRelProcessCode.name,
-    rskTypeRelStandardText.name,
-    rskTypeRelTaskPlanTemplate.name,
-    rskTypeRelCategoryCode.name,
+    rskTypeRelPotenialAreasOfImpact.name,
+    rskTypeRelProcessReport.name,
+    rskTypeRelCaType.name,
     rskTypeComments.name,
     messageDialogBox.name,
     notificationTemplateFindForm.name,
-    rskTypeRelReportType.name,
+    rskTypeRelCaType.name,
     rskTypeNotifications.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

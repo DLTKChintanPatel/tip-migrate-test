@@ -1,5 +1,6 @@
-// LINT_TAG A86155B8997F4A6976F439D2801C190A4803D5A801222C1E6AD0107969A8B49C
+// LINT_TAG 93B311F9C1CE5647AEF619D02A8BF1DE108EF23363D65558C53CCE463AA30D8A
 'use strict';
+
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
@@ -10,18 +11,17 @@ import rskEscalationComponent from './rskEscalation.component';
 import rskEscalationService from './rskEscalation.svc';
 
 let rskEscalation = angular.module('rskEscalation', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
-
         $stateProvider
-            .state('app.rsktype.rsktypenotifications.rskescalation', {
-                url: '/rskescalation',
-                template: '<rskescalation></rskescalation>'
+            .state('app.rsktype.rsktypenotifications.rsktypeescalation', {
+                "url":      '/rsktypeescalation',
+                "template": '<rsktypeescalation></rsktypeescalation>'
             });
     })
-    .directive('rskescalation', rskEscalationComponent)
+    .directive('rsktypeescalation', rskEscalationComponent)
     .factory('rskEscalationService', rskEscalationService.factory);
 
 export default rskEscalation;
