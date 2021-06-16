@@ -1,4 +1,4 @@
-// LINT_TAG DF4AECF38EE33A93C3EEBF4E3308C5B67A2334C7AFB9BD02CA293B6EAD8311C7
+// LINT_TAG EE56A964D94CA35AE5760345A0557C147F28279DD89E2D164A7E085D971E00EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -152,8 +152,13 @@ class SnProcReportTypeController extends ComponentController {
                     angular.element( "#snProcReportTypeParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating ) {
+                        let rowIndex = this.domain.snProcReportTypeGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.snProcReportTypeGridData[rowIndex] = data.data.snProcRptRec;
+                        }
                         this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex] = data.data.snProcRptRec;
                     } else if (params.isCreating) {
+                        this.domain.snProcReportTypeGridData.push( data.data.snProcRptRec );
                         this.domain.currentGridResults.push( data.data.snProcRptRec );
                         this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting) {
@@ -168,9 +173,16 @@ class SnProcReportTypeController extends ComponentController {
                             if ( rowIndex > -1 ) {
                                 this.domain.currentGridResults.splice( rowIndex, 1 );
                             }
+                            if (this.domain.currentGridResults.length > 0) {
+                                if (rowIndex > 0) {
+                                    this.domain.currentSnProcReportTypeRecordIndex--;
+                                }
+                                this.setRecord(this.domain.currentGridResults[this.currentSnProcReportTypeRecordIndex], this.Scope, isDeleting);
+                            } else {
+                                this.domain.selectedListRow = null;
+                                this.domain.originalRecord = null;
+                            }
                         }
-                        this.domain.selectedListRow = null;
-                        this.domain.originalRecord = null;
                         this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
                         return;
                     }
