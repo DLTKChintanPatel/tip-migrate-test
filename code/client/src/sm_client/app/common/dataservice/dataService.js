@@ -1,4 +1,4 @@
-// LINT_TAG E4094853D47F5554EF55630CA70651ABDF7FB8AEC3DA49D5C66AAE10AB0B7F2C
+// LINT_TAG 1C6D644B99DB2E91C8F74405B25998D2C3DB2FE8F4DAF3422938D3B2B1E71FE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -41,6 +41,32 @@ class DataService {
         this.activityCheckInterval = 20; //In minutes
         this.sessionTimeout = {};
         this.pollForLoggedInUsersTimeout = null;
+
+        this.directoryHandle = null;
+        this.savedFiles = [];
+        this.editedFiles = [];
+    }
+
+    deleteFilesFromDirectory () {
+        let savedFiles = this.savedFiles;
+        this.savedFiles = [];
+        this.editedFiles = [];
+        return Promise.all(savedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
+    }
+
+    deleteEditedFilesFromDirectory () {
+        let editedFiles = this.editedFiles;
+        this.savedFiles = this.savedFiles.filter(aFile => editedFiles.findIndex(otherFile => otherFile.filename == aFile.filename) == -1);
+        this.editedFiles = [];
+        return Promise.all(editedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
     }
 
     getUserActivityCheckInterval() {
@@ -1165,6 +1191,14 @@ class DataService {
         } else {
             return this.doPut('deleteLoggedInUsers', params);
         }
+    }
+
+    loginSuccess(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('loginSuccess', params);
     }
     // Start NonconformanceClosureController
 
@@ -2480,8 +2514,16 @@ class DataService {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
+    getRskTypeApprGroupRelList(params) {
+        return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
     updateSaveCaApprGroupRelRecord(params) {
         return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    updateSaveRskApprGroupRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskApprGroupRelRecord', params);
     }
 
     deleteCaTypeApprGroupRelRecord(params) {
@@ -2534,6 +2576,10 @@ class DataService {
 
     deleteCaTypeFactoryCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
     }
 
     getCaTypeProcessCdRelList(params) {
@@ -10036,6 +10082,21 @@ class DataService {
     //Risk Management -> Rsk Type
     getRskTypeCurrentList(params) {
         return this.doPut('rsk/getRskTypeList', params);
+    }
+
+    saveOrUpdateRskType(params) {
+        return this.doPut('rsk/saveOrUpdateRskType', params);
+    }
+
+    getRskAuxiliaryData(params) {
+        return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskTypesForReport(params) {
+        return this.doPut('rsk/getRskTypesForReport', params);
+    }
+    getRskTypeListforCurrentBu(params) {
+        return this.doPut('rsk/getRskTypeListForEscRsk', params);
     }
 
     lookupLotCode (params, hideLoadPanel = false) {

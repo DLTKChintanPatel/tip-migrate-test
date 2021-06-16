@@ -1,4 +1,4 @@
-// LINT_TAG 5D2634B336883BD5DCC72D3AD198C21ECC5A8C6795B62FEA4D36FC72960FEE95
+// LINT_TAG 1CF2C553FF3C7BAF6ADFB36F52B3A07F9643B0E24D985CE6101E83B439620054
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -69,9 +69,15 @@ class CapabilityCodeController extends CodeMaintenanceController {
                         this.domain.currentSelectedRecord = data.srpCodeStatus;
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.srpCodeStatus );
-                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                            this.domain.mapSourceGridData.push( data.srpCodeStatus );
+                            this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
                         } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.srpCodeStatus;
+                            let index = this.domain.originalGridData.findIndex(srpCodeStatus => srpCodeStatus.statusCode == this.domain.currentSelectedRecord.statusCode
+                                    && srpCodeStatus.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                            if (index != -1) {
+                                this.domain.originalGridData.splice(index, 1, this.domain.currentSelectedRecord);
+                            }
+                            this.domain.mapSourceGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');

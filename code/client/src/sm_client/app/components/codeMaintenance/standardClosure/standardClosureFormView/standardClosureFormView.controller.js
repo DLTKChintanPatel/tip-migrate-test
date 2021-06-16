@@ -1,4 +1,4 @@
-// LINT_TAG B2B62964A1299B52B19268237B21E3851D50541BEFAB3826C2B8BB4B3718A2F6
+// LINT_TAG A325C6CD1DD995E86EE82E665D360A6DCD8C6AF7838709438764BE814FD1BCF0
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
@@ -43,6 +43,7 @@ class StandardClosureFormViewController extends StandardClosureController {
         };
         this.setupAttachBars(this.standardClosureAttachSettings);
         this.setupAttachBars(this.closureDmAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.standardClosureAttachSettings, this.closureDmAttachSettings ];
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.recordChange();

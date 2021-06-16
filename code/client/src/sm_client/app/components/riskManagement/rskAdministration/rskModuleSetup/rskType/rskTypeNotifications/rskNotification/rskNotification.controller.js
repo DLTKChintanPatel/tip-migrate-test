@@ -1,14 +1,13 @@
-// LINT_TAG D1A05EC653DA5AACFA1F81FF3B3F5D5E3288D7EEED11247061050270695FDA6C
+// LINT_TAG 504E268F1C5D5510EB18EFE399EEB4C73B5139550CDBD06541A7E285C2315540
 'use strict';
 
 import RskTypeController from '../../rskType.controller';
 import { openNotificationTemplateFindForm } from '../../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class rskNotificationController extends RskTypeController {
-    constructor(rskNotificationService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskNotification", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskNotificationService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskNotification", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.timeout = $timeout;
         this.rskNotificationService = rskNotificationService;

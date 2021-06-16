@@ -1,7 +1,8 @@
-// LINT_TAG 9FD13267752BE50A210344BED7C116B91BE4E7BCA25B205D0250E14AB299D3FC
+// LINT_TAG 8C775ED5438C6A43630EC74E812041F0D5B302426A9C25A5491A5EE60A5B4669
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class ncTypeSetupCommentsController extends ncTypeSetupController {
     constructor(ncTypeSetupCommentsService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
@@ -17,6 +18,7 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         this.initAttachmentBars();
         this.loadCommentData(this.domain.ncType);
         let self = this;
+        this.hasSavedAttachmentBars = false;
 
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -65,6 +67,7 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.domain.allAttachmentBarSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData (ncType) {
@@ -112,6 +115,16 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#commentWarningMess' ).modal( 'show' );
+                } else {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(super.getGoingToState());
+                        });
+                    } else {
+                        this.hasSavedAttachmentBars = false;
+                    }
                 }
                 doLogout = false;
 

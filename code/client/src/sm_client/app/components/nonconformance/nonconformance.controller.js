@@ -1,4 +1,4 @@
-// LINT_TAG DD61D02066928EB0DC4302986B690BE7FC1FCC62C3C730564720F041C5AAEDB6
+// LINT_TAG F557F44F47022CAB0B0BAAF86329634C4AD5C2AB30FF6D815A0C9D6F461F8250
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -15,6 +15,7 @@ import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFi
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -75,6 +76,7 @@ class NonconformanceController extends ComponentController {
         this.ncSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -782,20 +784,22 @@ class NonconformanceController extends ComponentController {
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
-            this.domain.dispositionManagerDispostionChanged = false;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-            if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
-                this.unlockNc(this.domain.ncData.ncsn);
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.domain.dispositionManagerDispostionChanged = false;
+                this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+                if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
+                    this.unlockNc(this.domain.ncData.ncsn);
+                }
+                this.clearSelectedLetterAndLine();
+                // this.ncscope.$broadcast('NC_RECORD_CHANGED');
+            } else {
+                this.navigateToPage('nclist');
             }
-            this.clearSelectedLetterAndLine();
-            // this.ncscope.$broadcast('NC_RECORD_CHANGED');
-        } else {
-            this.navigateToPage('nclist');
-        }
+        });
     }
 
     prevRecord() {
@@ -836,11 +840,15 @@ class NonconformanceController extends ComponentController {
     }
 
     saveData() {
-        this.ncscope.$broadcast('NC_RECORD_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncscope.$broadcast('NC_RECORD_SAVE');
+        });
     }
 
     process() {
-        this.ncscope.$broadcast('NC_RECORD_PROCESS');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncscope.$broadcast('NC_RECORD_PROCESS');
+        });
     }
 
     childNcCreationDone() {

@@ -1,4 +1,4 @@
-// LINT_TAG B0FAF4A499F62CC3D3352B05FC16E1E94775E1EAA1530F165621BFFE948CEE04
+// LINT_TAG 9F837784B49146349FE6E092228EDC9507B17C4BC13575C6BEBC7F0876A52B36
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -20,8 +20,8 @@ let rskTypeActivation = angular.module('rskTypeActivation', [
 
         $stateProvider
             .state('app.rsktype.rsktypeactivation', {
-                url:      '/rsktypeactivation',
-                template: '<rsktypeactivation></rsktypeactivation>'
+                "url":      '/rsktypeactivation',
+                "template": '<rsktypeactivation></rsktypeactivation>'
             });
     })
     .directive('rsktypeactivation', rskTypeActivationComponent)
