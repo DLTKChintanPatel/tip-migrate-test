@@ -1,4 +1,4 @@
-// LINT_TAG CBD674921822D76062BE82209B971492EEDD72C1DF8F177D6F93AD92DB2395DD
+// LINT_TAG 665CB50B8AA87E40C251E3F783A170D3EB064B55DBFA0EAC639C20D78B3FCD4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,11 +158,29 @@ public class PartGroupService {
     public BaseDTO createOrUpdateMultiplePgToCommonCriteria(PartGroupToCommonCriteriaListRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
-        for(PartGroupToCommonCriteriaRequestDTO pgToCrit : request.getPgToCritList()){
+        boolean updateNeeded = false;
+        boolean duplicate = false;
+        for(PartGroupToCommonCriteriaRequestDTO pgToCrit : request.getPgToCritList()) {
             businessUnitList = businessUnitService.getChildParentBusinessUnitList(pgToCrit.getBusinessUnit());
-            criteriaDAO.createOrUpdatePartGroupToCommonCriteria(pgToCrit, businessUnitList);
+            List<IpPgrpToCrit> existingCriteria = criteriaDAO.getIpPgrpToCritList(pgToCrit.getPartGroup(), pgToCrit.getCriteriaCode(), pgToCrit.getWarehouse(), businessUnitList);
+            if((existingCriteria.size() > 0 && "A".equals(existingCriteria.get(0).getrStatus()))
+                    || existingCriteria.size() > 1 ){
+                duplicate = true;
+            }
+            else{
+                updateNeeded = true;
+                criteriaDAO.createOrUpdatePartGroupToCommonCriteria(pgToCrit, businessUnitList);
+            }
         }
-
+        if(duplicate) {
+            if(updateNeeded) {
+                response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS") + "PartialUpdate");
+            }
+            else {
+                response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                return response;
+            }
+        }
         return response;
     }
 
