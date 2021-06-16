@@ -1,4 +1,4 @@
-// LINT_TAG A9B973733307ED60E8133D3EEFBEB69610049D410729B73F7B7E25B1E3560A91
+// LINT_TAG 18BD269BC3C78D534957224A72048AC226E3712B0DCE17E7F47C5243C53CA6A1
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -41,7 +41,6 @@ class RepairOrderQueryController extends RepairOrderController {
         if (this.userData.restrictCustomer) {
             this.domain.queryData.customerNumber = this.userData.restrictCustomer;
         }
-        this.domain.active = true;
     }
 
     queryData() {
