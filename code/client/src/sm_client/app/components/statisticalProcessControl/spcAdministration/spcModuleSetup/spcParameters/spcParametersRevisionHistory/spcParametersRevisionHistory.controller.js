@@ -1,4 +1,4 @@
-// LINT_TAG 2E33EF4CB48335854E3A9E4D76E26717CDB2C68678774EB448AA56BFDAF73631
+// LINT_TAG E9B9BBC5A20EDA11E70D29EC39DADC95AD854FE34419FC93E3B7BB50E564F2DB
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller';
@@ -26,7 +26,6 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
         $scope.$on('SPC_PARAMETERS_RECORD_CHANGED', function (event, arg) {
             self.updateGridRow();
         });
-        this.activate();
         this.loadData();
     }
 
@@ -57,6 +56,8 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
                     this.activate();
                 }
             });
+        } else {
+            this.activate();
         }
     }
 
@@ -71,31 +72,21 @@ class SpcParametersRevisionHistoryController extends SpcParametersController {
             "paginate": false
         });
         this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.spcParametersRevisionHistoryGridContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
-            setTimeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-            }, 300);
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
         });
     }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.spcParametersRevisionHistoryService.getListGridColumns(this.vari[0]);
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 8
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

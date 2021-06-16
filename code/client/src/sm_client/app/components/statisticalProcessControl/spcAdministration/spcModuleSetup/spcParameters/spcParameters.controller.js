@@ -1,4 +1,4 @@
-// LINT_TAG 27D1D970E9C292A2396E591159A516D03185FBEAFF8DF08A3FD13E978E3F3D04
+// LINT_TAG DCC9377B55C708A9FB7C0A7FCB04C2F9C693BCABF949E31800401132901CCE0C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -119,7 +119,7 @@ class SpcParametersController extends ComponentController {
             };
             this.domain.creatingNewRecord = true;
         } else {
-            if (this.domain.mapSourceGridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
+            if (this.domain.originalGridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
                 let warningMessage = this.vari[0].SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -168,7 +168,6 @@ class SpcParametersController extends ComponentController {
                     this.domain.currentSelectedRecord = data.spcSetup;
                     this.convertDataForUI(this.domain.currentSelectedRecord);
                     this.domain.originalGridData.unshift(data.spcSetup);
-                    //his.domain.mapSourceGridData.push(data.spcSetup);
                     this.domain.mapSourceGridData.unshift(data.spcSetup);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
