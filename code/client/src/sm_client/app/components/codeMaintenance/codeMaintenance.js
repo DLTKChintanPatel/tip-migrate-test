@@ -92,6 +92,7 @@ import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import endUsePartModel from './endUsePartModel/endUsePartModel';
 import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
+import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
@@ -178,7 +179,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     fracas.name,
     endUsePartModel.name,
     mdCategoryCode.name,
-    apprReject.name
+    apprReject.name,
+    potentialAreasOfImpact.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
