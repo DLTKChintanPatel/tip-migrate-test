@@ -1,4 +1,4 @@
-// LINT_TAG 9A6868633F270B6A8FAAC06226F756B610B60E3FC442B17B6E7878CF1600DA8C
+// LINT_TAG 352D90F9E806709E1D64D2E32756677A7AF00C6468766F01D62C46BB38E2DC5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -505,8 +505,8 @@ public class GRouteCodeDAO extends BaseDAO{
             }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getRoutingType())){
-            sql.append(" AND rc.ROUTE_TYPE = :routingType "); 
+        if(!isNull(req.getRoutingTypeList()) && req.getRoutingTypeList().size() > 0){
+            sql.append(" AND rc.ROUTE_TYPE in (:routingTypeList) ");
         }
         
         if(req.getDateRevisedFrom() != null){
@@ -640,9 +640,9 @@ public class GRouteCodeDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getNcNumber())){
            query.setParameter("ncNumber", req.getNcNumber()); 
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getRoutingType())){
-           query.setParameter("routingType", req.getRoutingType()); 
+
+        if(!isNull(req.getRoutingTypeList()) && req.getRoutingTypeList().size() > 0){
+            query.setParameter("routingTypeList", req.getRoutingTypeList());
         }
         
         if(!StringHelper.isNullorEmpty(req.getOperationCode())){
