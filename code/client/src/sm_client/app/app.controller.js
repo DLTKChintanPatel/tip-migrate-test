@@ -4140,8 +4140,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskPotentialAreasOfImpact1119'),
                                         "name":       lang.POTENTIAL_AREAS_OF_IMPACT,
-                                        "url":        "app.operationcode.operationcodequery",
-                                        "parentName": "app.operationcode",
+                                        "url":        "app.codemaintenance.potentialareasofimpact.potentialareasofimpactquery",
+                                        "parentName": "app.codemaintenance.potentialareasofimpact",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact1119 ? this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact1119.accessType : "N"
                                     }
                                 ]

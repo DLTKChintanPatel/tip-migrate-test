@@ -1,4 +1,4 @@
-// LINT_TAG A01D10D537111DFD6EAF5B045BE9181D2C701134D597667AD2713281AD5971EC
+// LINT_TAG EDB1D20C7B6F69D19DBF415F70B9C01A9A704152F6CD2283792466A2B354423F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -145,7 +145,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        let promise = this.$q.resolve([]);
+        if (!this.$state.current.name.includes('receivinginspectioncriteria')) {
+            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
+        }
+        promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
             if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {

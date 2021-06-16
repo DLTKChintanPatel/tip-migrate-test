@@ -1,4 +1,4 @@
-// LINT_TAG ACD83B563F764EBF493D7B1C95A900640F0DC3D9B82AB9EC6F9D624E731FB4B2
+// LINT_TAG 8E88454E6E3A650880392B87BEFCD2C769A2A3E57209EE2648B1CF9E43AAE4E4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -473,8 +473,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.setupAttachBars(this.instructionEditAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
         this.domain.allAttachmentBarSettings = [
-            this.faiAttachSettings,
-            this.instructionAttachSettings,
             this.resultAttachSettings,
             this.instructionEditAttachSettings
         ];
@@ -1333,8 +1331,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             if (!rowData || rowData.length == 0) {
-                deferred.resolve([]);
-                return deferred.promise;
+                deferred.resolve(false);
+                return;
             }
 
             //rowData = angular.copy(rowData);
