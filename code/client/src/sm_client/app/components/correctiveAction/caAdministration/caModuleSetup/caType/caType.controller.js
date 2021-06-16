@@ -1,7 +1,8 @@
-// LINT_TAG 641B563669062505691D0E52B79FEE7ADA8E89ACEC08EC66EA0EC2BEA8E9C3FD
+// LINT_TAG CA92CE97ED1C9FEF1024DB838DADBD3978C1226923D120D267F345E977F15E11
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class CaTypeController extends ComponentController {
     constructor(name, caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -219,7 +220,7 @@ class CaTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
