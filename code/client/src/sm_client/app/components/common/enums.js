@@ -1631,6 +1631,10 @@ class Enums {
         this.RSK_ESCALATION_LIST_GENERIC_NAME =  "rskEscalationListGenericName";
         this.RSK_ESCALATION_LIST_GRID_CONTAINER =  "rskEscalationListContainer";
 
+        //RSK Process Report Type
+        this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "rskProcessReportTypeListGridContainer";
+        this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "rskProcessReportTypeListGridGenericName";
+
     }
 }
 

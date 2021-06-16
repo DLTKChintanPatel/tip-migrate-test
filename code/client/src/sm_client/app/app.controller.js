@@ -4171,7 +4171,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType1124'),
                                         "name":       lang.RSK_PROCESS_REPORT_TYPE,
-                                        "url":        "app.rskprocessreporttype.rskprocessreporttype",
+                                        "url":        "app.rskprocessreporttype.rskprocessreporttypelist",
                                         "parentName": "app.rskprocessreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType : "N"
                                     },
