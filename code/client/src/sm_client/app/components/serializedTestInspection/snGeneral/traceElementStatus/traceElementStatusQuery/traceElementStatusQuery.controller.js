@@ -1,4 +1,4 @@
-// LINT_TAG C87913D9BBC194AB30CFD01B24124D2FFCDF383AE3003FF2F9D0D8B788D10D97
+// LINT_TAG 7682267CE53FDF4EE04F6862F9B7005FD50D769FF1F41A524A8BBA0D62ED9EFA
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -173,6 +173,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
             } else {
                 this.domain.clear();
                 this.domain.traceElementStatusGridData = data.traceElementStatusList || [];
+                this.domain.currentTraceElementStatusRecordIndex = -1;
                 this.$state.go( 'app.traceelementstatus.traceelementstatuslist' );
             }
         });

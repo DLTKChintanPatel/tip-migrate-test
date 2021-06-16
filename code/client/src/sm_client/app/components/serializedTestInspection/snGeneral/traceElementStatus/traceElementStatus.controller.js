@@ -1,4 +1,4 @@
-// LINT_TAG EA872DBAA86145E19E53AE07255440B60FCC21CE8D8D8DF6B7A73AD051DA7551
+// LINT_TAG 3729B7FCF7B8A52D56493F464FF19E4BA8E39EBA96A2C5EF9D510C1E76C27DFC
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -145,6 +145,10 @@ class TraceElementStatusController extends ComponentController {
                     angular.element( "#traceElementStatusParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating) {
+                        let rowIndex = this.domain.traceElementStatusGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.traceElementStatusGridData[rowIndex] = data.data.snTransCurr;
+                        }
                         this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex] = data.data.snTransCurr;
                     } else if (params.isDeleting) {
                         if ( this.domain.traceElementStatusGridData && this.domain.traceElementStatusGridData.length > 0 ) {
@@ -158,13 +162,18 @@ class TraceElementStatusController extends ComponentController {
                             if ( rowIndex > -1 ) {
                                 this.domain.currentGridResults.splice( rowIndex, 1 );
                             }
+                            if (this.domain.currentGridResults.length > 0) {
+                                if (rowIndex > 0) {
+                                    this.domain.currentTraceElementStatusRecordIndex--;
+                                }
+                                this.setRecord(this.domain.currentGridResults[this.currentTraceElementStatusRecordIndex], this, doBroadcast);
+                            } else {
+                                this.domain.selectedListRow = null;
+                                this.domain.originalRecord = null;
+                            }
                         }
-                        this.domain.selectedListRow = null;
-                        this.domain.originalRecord = null;
-                        // this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
                         return;
                     }
-
                     this.setRecord( data.data.snTransCurr, this.Scope );
                 }
             });
