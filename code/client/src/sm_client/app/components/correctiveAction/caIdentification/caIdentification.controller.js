@@ -1,4 +1,4 @@
-// LINT_TAG 1984FF6F437DAA62D956136DD62BDA315DADFE1E98B59B33DBF47110389E5E1C
+// LINT_TAG 28733570E76F345FDA82290CC7608FBEB22FD326831CFAF78F6E5931693FFE7F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,7 @@ import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFi
 import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain, notificationService ) {
@@ -337,6 +338,16 @@ class CaIdentificationController extends CorrectiveActionController {
         this.assignUILayoutDataSources(partView);
         this.assignUILayoutDataSources(adminDrawerView);
         this.assignUILayoutDataSources(popupView);
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     dataModified() {
@@ -1744,137 +1755,140 @@ class CaIdentificationController extends CorrectiveActionController {
         this.loadCustomElementsData();
         setTimeout(() => {
             this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView);
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         }, 500);
     }
 
     saveData(cleanup) {
         if (this.validateRequiredFields()) {
             if (this.isPoValid) {
-                this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
-                this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
-                this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
-                let coRecordParams = angular.copy(this.caRecord);
-                coRecordParams.correct = angular.copy(this.caRecord);
+                saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
+                    this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
+                    this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
+                    let coRecordParams = angular.copy(this.caRecord);
+                    coRecordParams.correct = angular.copy(this.caRecord);
 
-                var siteCodeList = angular.copy(this.caRecord.siteCodeList);
-                var locationCodeList = this.caRecord.locationCodeList;
-                super.formatDatesDB(coRecordParams);
-                super.formatDatesDB(coRecordParams.correct);
+                    var siteCodeList = angular.copy(this.caRecord.siteCodeList);
+                    var locationCodeList = this.caRecord.locationCodeList;
+                    super.formatDatesDB(coRecordParams);
+                    super.formatDatesDB(coRecordParams.correct);
 
-                coRecordParams.loginId = this.userData.loginId;
-                coRecordParams.isCaCreating = (coRecordParams.correct && coRecordParams.correct.casn) ? false : true;
-                coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
-                coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
-                coRecordParams.businessUnit = this.userData.businessUnit;
-                coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
-                coRecordParams.modLinkNum = this.caRecord.modLinkNum;
-                coRecordParams.initialLinkedDocuments = this.caLinkedDocumentGridData;
-                if (cleanup) {
-                    if (!coRecordParams.isCaCreating) {
-                        super.saveAndCleanup(coRecordParams, cleanup);
-                    }
-                } else {
-                    this.caIdentificationService.saveCaIdentification(coRecordParams)
-                        .then(data => {
-                            $log.info('Received: ', data);
-                            let message = data.message;
-                            let attachmentInvalidMessage = data.attachedDocumentInvalidMessage;
-                            if (attachmentInvalidMessage) {
-                                this.messageDialogBoxService.show(attachmentInvalidMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                $('#cancelEditedAssociatedDocumentBtn').trigger('focus');
-                            } else if (message) {
-                                this.handleValidationErrors(message);
-                                // if ( message.indexOf( "exception" ) >= 0 ) {
-                                //     this.warningMessage = message;
-                                // } else {
-                                //     this.warningMessage = this.vari[0][message];
-                                // }
-                                // angular.element( '#warningMessCaIdent' ).modal( 'show' );
-                            } else {
-                                // if (this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM) {
-                                //     this.domain.isCAFromAM = false;
-                                //     this.domain.setIsCaCreating(false);
-                                //     this.domain.setIsCaUpdating(false);
-                                //     this.$state.go('app.auditprocess.auditresult', this.stateParams);
-                                // }
-
-                                this.domain.setIsCaCreating(false);
-                                this.domain.setIsCaUpdating(false);
-                                if (this.caRecord.casn && (this.state.previousState.name != "app.auditprocess.auditresult" && !this.domain.isCAFromAM)) {
-                                    this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
-                                    super.setHeaderInfo(this.caRecord, this.parentScope);
-                                    this.caRecord.siteCodeList = angular.copy(siteCodeList);
-                                    this.caRecord.locationCodeList = locationCodeList;
-                                    this.caData.caProcessCodes = data.caProcessCodes;
-                                    this.caData.caDefectLocation = data.caDefectLocation;
-                                    this.caData.caCode = data.caCode;
-                                    this.caData.caCauseCodes = data.caCauseCodes;
-                                    this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
-                                    this.caData.subtierSuppliers = data.subtierSuppliers;
-                                    this.caData.caCategories = data.caCategories;
-                                    this.domain.setCaRecord(this.caRecord);
-                                    this.domain.setSelectedListRow(this.caRecord);
-                                    this.domain.caData.caResults = this.caRecord;
-                                    // this.eraseRedBorders();
-                                    // this.saveCustomElementsData();
-                                    let dataSegmentSaved = this.saveCustomElementsData();
-                                    this.saveCustomDataFromOtherModule = false;
-                                    dataSegmentSaved.then(() => {
-                                        this.updateViews();
-                                    });
+                    coRecordParams.loginId = this.userData.loginId;
+                    coRecordParams.isCaCreating = (coRecordParams.correct && coRecordParams.correct.casn) ? false : true;
+                    coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
+                    coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+                    coRecordParams.businessUnit = this.userData.businessUnit;
+                    coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
+                    coRecordParams.modLinkNum = this.caRecord.modLinkNum;
+                    coRecordParams.initialLinkedDocuments = this.caLinkedDocumentGridData;
+                    if (cleanup) {
+                        if (!coRecordParams.isCaCreating) {
+                            super.saveAndCleanup(coRecordParams, cleanup);
+                        }
+                    } else {
+                        this.caIdentificationService.saveCaIdentification(coRecordParams)
+                            .then(data => {
+                                $log.info('Received: ', data);
+                                let message = data.message;
+                                let attachmentInvalidMessage = data.attachedDocumentInvalidMessage;
+                                if (attachmentInvalidMessage) {
+                                    this.messageDialogBoxService.show(attachmentInvalidMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    $('#cancelEditedAssociatedDocumentBtn').trigger('focus');
+                                } else if (message) {
+                                    this.handleValidationErrors(message);
+                                    // if ( message.indexOf( "exception" ) >= 0 ) {
+                                    //     this.warningMessage = message;
+                                    // } else {
+                                    //     this.warningMessage = this.vari[0][message];
+                                    // }
+                                    // angular.element( '#warningMessCaIdent' ).modal( 'show' );
                                 } else {
-                                    this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
-                                    super.setHeaderInfo(this.caRecord, this.parentScope);
-                                    this.caRecord.siteCodeList = siteCodeList;
-                                    this.caRecord.locationCodeList = locationCodeList;
-                                    this.caData.caProcessCodes = data.caProcessCodes;
-                                    this.caData.caDefectLocation = data.caDefectLocation;
-                                    this.caData.caCode = data.caCode;
-                                    this.caData.caCauseCodes = data.caCauseCodes;
-                                    this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
-                                    this.caData.subtierSuppliers = data.subtierSuppliers;
-                                    this.caData.caCategories = data.caCategories;
-                                    // this.eraseRedBorders();
-                                    // this.saveCustomElementsData();
-                                    let dataSegmentSaved = this.saveCustomElementsData();
-                                    this.saveCustomDataFromOtherModule = false;
-                                    dataSegmentSaved.then(() => {
-                                        this.updateViews();
-                                        this.setIsStatusViewOnly(false);
+                                    // if (this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM) {
+                                    //     this.domain.isCAFromAM = false;
+                                    //     this.domain.setIsCaCreating(false);
+                                    //     this.domain.setIsCaUpdating(false);
+                                    //     this.$state.go('app.auditprocess.auditresult', this.stateParams);
+                                    // }
 
-                                        let CaList = this.domain.getCurrentGridResults();
-                                        CaList.push(this.caRecord);
-                                        this.domain.setCurrentGridResults(CaList);
-                                        this.domain.allSelectedListRows = [ this.caRecord ];
-                                        this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
+                                    this.domain.setIsCaCreating(false);
+                                    this.domain.setIsCaUpdating(false);
+                                    if (this.caRecord.casn && (this.state.previousState.name != "app.auditprocess.auditresult" && !this.domain.isCAFromAM)) {
+                                        this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
+                                        super.setHeaderInfo(this.caRecord, this.parentScope);
+                                        this.caRecord.siteCodeList = angular.copy(siteCodeList);
+                                        this.caRecord.locationCodeList = locationCodeList;
+                                        this.caData.caProcessCodes = data.caProcessCodes;
+                                        this.caData.caDefectLocation = data.caDefectLocation;
+                                        this.caData.caCode = data.caCode;
+                                        this.caData.caCauseCodes = data.caCauseCodes;
+                                        this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                        this.caData.subtierSuppliers = data.subtierSuppliers;
+                                        this.caData.caCategories = data.caCategories;
                                         this.domain.setCaRecord(this.caRecord);
                                         this.domain.setSelectedListRow(this.caRecord);
-                                        // this.caLinkedDocumentGridData = data.caLinkedDocuments;
-                                    });
-                                }
-                                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                                    this.unlockCa(this.domain.getCaRecord().casn);
-                                }
-                                if (coRecordParams.isCaCreating || this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy") {
-                                    this.domain.isCAFromAM = false;
-                                    if (this.stateParams.isCreateFromOtherMod) {
-                                        this.handleCreatedCaRecordFromNC(this.caRecord);
+                                        this.domain.caData.caResults = this.caRecord;
+                                        // this.eraseRedBorders();
+                                        // this.saveCustomElementsData();
+                                        let dataSegmentSaved = this.saveCustomElementsData();
+                                        this.saveCustomDataFromOtherModule = false;
+                                        dataSegmentSaved.then(() => {
+                                            this.updateViews();
+                                        });
                                     } else {
-                                        if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
-                                            this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                                        this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
+                                        super.setHeaderInfo(this.caRecord, this.parentScope);
+                                        this.caRecord.siteCodeList = siteCodeList;
+                                        this.caRecord.locationCodeList = locationCodeList;
+                                        this.caData.caProcessCodes = data.caProcessCodes;
+                                        this.caData.caDefectLocation = data.caDefectLocation;
+                                        this.caData.caCode = data.caCode;
+                                        this.caData.caCauseCodes = data.caCauseCodes;
+                                        this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                        this.caData.subtierSuppliers = data.subtierSuppliers;
+                                        this.caData.caCategories = data.caCategories;
+                                        // this.eraseRedBorders();
+                                        // this.saveCustomElementsData();
+                                        let dataSegmentSaved = this.saveCustomElementsData();
+                                        this.saveCustomDataFromOtherModule = false;
+                                        dataSegmentSaved.then(() => {
+                                            this.updateViews();
+                                            this.setIsStatusViewOnly(false);
+
+                                            let CaList = this.domain.getCurrentGridResults();
+                                            CaList.push(this.caRecord);
+                                            this.domain.setCurrentGridResults(CaList);
+                                            this.domain.allSelectedListRows = [ this.caRecord ];
+                                            this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
+                                            this.domain.setCaRecord(this.caRecord);
+                                            this.domain.setSelectedListRow(this.caRecord);
+                                            // this.caLinkedDocumentGridData = data.caLinkedDocuments;
+                                        });
+                                    }
+                                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
+                                        this.unlockCa(this.domain.getCaRecord().casn);
+                                    }
+                                    if (coRecordParams.isCaCreating || this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy") {
+                                        this.domain.isCAFromAM = false;
+                                        if (this.stateParams.isCreateFromOtherMod) {
+                                            this.handleCreatedCaRecordFromNC(this.caRecord);
                                         } else {
-                                            this.$state.go('app.correctiveaction.cadiscrepancy');
+                                            if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
+                                                this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                                            } else {
+                                                this.$state.go('app.correctiveaction.cadiscrepancy');
+                                            }
                                         }
                                     }
-                                }
 
-                                // if (this.caRecord && this.caRecord.casn) {
-                                //     this.unlockCa(this.caRecord.casn);
-                                // }
-                                // this.drawRedBorders();
-                            }
-                        });
-                }
+                                    // if (this.caRecord && this.caRecord.casn) {
+                                    //     this.unlockCa(this.caRecord.casn);
+                                    // }
+                                    // this.drawRedBorders();
+                                }
+                            });
+                    }
+                });
             } else if (this.caType.poNumberValidate != 'L') {
                 this.warningMessage = this.vari[0].PART_NOT_FOUND;
                 angular.element('#warningMessCaIdent').modal('show');
@@ -2623,12 +2637,14 @@ class CaIdentificationController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+                }
+            });
         }
     }
 
