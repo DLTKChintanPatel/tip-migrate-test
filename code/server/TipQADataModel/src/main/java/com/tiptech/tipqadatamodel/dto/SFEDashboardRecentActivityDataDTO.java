@@ -1,15 +1,13 @@
-// LINT_TAG FEB4ECB65767E0B263D67478A56DFC7B401A7965C83A8D1B91EB192782A3964B
+// LINT_TAG 61CCF6E75A450FA60F939DEBE5AFD2B229CE93E8F2CC68CEBAA814B6A66E7512
 package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
-import java.io.IOException;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
-import java.sql.SQLException;
 
 public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Serializable {
     private String operator;

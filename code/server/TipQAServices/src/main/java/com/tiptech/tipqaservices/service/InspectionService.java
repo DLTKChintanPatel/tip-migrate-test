@@ -1,4 +1,4 @@
-// LINT_TAG C81F3BB8B1D84C011BED46D4160822A1373D35E5DB5D1528762600CBD9266C27
+// LINT_TAG 517F49B3BE1885AE1860C0CBE36173049E4AA717EF5AF09DA207BDC2AFBE0CAC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -976,7 +976,7 @@ public class InspectionService {
         if(req.isAutoCreateIp()) {
             //Only applicable for auto creation of IP from external system
             //Need to open existing IP if there is one already
-            if(req.getSerialList() != null && !req.getSerialList().isEmpty()) {
+            if(req.getSerialList() != null && !req.getSerialList().isEmpty()) { //NOPMD
                 List<IpRecord> ipRecordList = inspectionDAO.getIpRecord(req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit(), req.getIpRec().getOperationCode(), req.getIpRec().getStepOrder());
                 if (!ipRecordList.isEmpty()) {
                     Map<Long, IpRecord> ipByIpsn = new HashMap<>();
@@ -3305,6 +3305,9 @@ public class InspectionService {
                         inspectionQtyToAddOrRemove = BigDecimal.ZERO.subtract(req.getQtyAccepted() );
                     }
                 }
+                if(req.getQtyRejected() != null) {
+                    inspectionQtyToScrap = req.getQtyRejected();
+                }
             }
             
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
@@ -3379,6 +3382,7 @@ public class InspectionService {
                         currentDBDate,
                         acceptedMrbQty); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
+
             }
             
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );

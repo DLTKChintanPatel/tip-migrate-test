@@ -7,9 +7,13 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
@@ -52,9 +56,14 @@ import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.service.CaTypeService;
 import com.tiptech.tipqaservices.service.RskTypeService;
 import org.apache.logging.log4j.LogManager;
@@ -80,15 +89,45 @@ public class RskTypeController {
     
     @RequestMapping(value = "rsk/getRskTypeList", method = RequestMethod.PUT)
     public @ResponseBody
-    RskTypeListResponseDTO getRskTypeList(@RequestBody RskTypeRequestDTO rRequest) {
-        RskTypeListResponseDTO response = null;
+    RskTypeResponseDTO getRskTypeList(@RequestBody RskTypeRequestDTO rRequest) {
+        RskTypeResponseDTO response = null;
         try {
             if (rRequest != null && rRequest.validate()) {
                 response = rskTypeService.getRskTypeList(rRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new RskTypeListResponseDTO();
+            response = new RskTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/saveOrUpdateRskType", method = RequestMethod.PUT)
+    public RskTypeSaveOrUpdateResponseDTO saveOrUpdateRskType(@RequestBody RskTypeSaveOrUpdateRequestDTO request) {
+        RskTypeSaveOrUpdateResponseDTO response = null;
+        try {
+            response = rskTypeService.saveOrUpdateRskType(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeSaveOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypesForReport", method = RequestMethod.PUT)
+    public RskTypesForReportResponseDTO getRskTypesForReport(@RequestBody BaseRequestDTO request) {
+        RskTypesForReportResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = rskTypeService.getRskTypesForReport(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypesForReportResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -433,21 +472,23 @@ public class RskTypeController {
 //        return response;
 //    }
 //
-//    @RequestMapping(value = "ca/getCaTypeProcessCdRelList", method = RequestMethod.PUT)
-//    public @ResponseBody CaTypeProcessCdRelListResponseDTO getCaTypeProcessCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
-//        CaTypeProcessCdRelListResponseDTO response = null;
-//        try {
-//            if (aRequest != null && aRequest.validate()) {
-//                response = caTypeService.getCaTypeProcessCdRelList(aRequest);
-//            }
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new CaTypeProcessCdRelListResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "rsk/getCaTypeProcessCdRelList", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(@RequestBody RskTypeRequestDTO aRequest) {
+        RskTypeProcessCdRelListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = rskTypeService.getRskTypeProcessCdRelList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeProcessCdRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 //
 //    @RequestMapping(value = "ca/updateSaveCaTypeProcessCdRelRecord", method = RequestMethod.PUT)
 //    public @ResponseBody CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(@RequestBody CaTypeProcessCdRelUpdateSaveRequestDTO request){

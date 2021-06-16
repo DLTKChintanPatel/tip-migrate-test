@@ -1,4 +1,4 @@
-// LINT_TAG 74189E522670AF612AECEB9814AFD3E07EA4D7F02036D4A003A83A9367665989
+// LINT_TAG 8CF412C52A28D76D195F21691ACB79C272B0C42689286D467430CC9B0F7A815D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1317,7 +1317,7 @@ public class AccessControlService {
             // copy pwadmin entries 
 //            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
             // removing ps_pwadmin - no domain item and no longer supported in web
-            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ"};//,"RSK" };
+            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ"};//,"RSK" }; //TODO Need to Add RSK module or any other New module to use Copy wizard.
 
             String[] excludes = { "securityGroup", "businessUnit", "pkName", "PwadminExt"};
             StringBuilder className = new StringBuilder(44);

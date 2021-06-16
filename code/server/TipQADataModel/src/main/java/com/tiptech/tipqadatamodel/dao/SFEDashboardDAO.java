@@ -1,24 +1,14 @@
-// LINT_TAG 518665BCC597F5520417A63A0BA126DC975BC39A8DC50CDCBB0B82D28920BF0E
+// LINT_TAG 37D7F5AB52BA52CDD0B1DF80700EC4C40E7CF5BB82A0E337C10F7DBE109C27CB
 package com.tiptech.tipqadatamodel.dao;
-import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
-import com.tiptech.tipqadatamodel.domain.ApqTaskPlanHist;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsDataDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
-//import com.tiptech.tipqaservices.dto.SFEDashboardSaveOperatorRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,12 +17,9 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static java.util.Objects.isNull;
+//import com.tiptech.tipqaservices.dto.SFEDashboardSaveOperatorRequestDTO;
 
 @Repository(value = "SFEDashboardDAO")
 @Transactional
@@ -202,7 +189,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,I.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
         sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER \n");
+        sql.append("LEFT JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER \n");
         sql.append("AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
         sql.append("LEFT JOIN G_WORK_ORDERS WO ON  I.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_PRIORITY SP ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
@@ -253,7 +240,7 @@ public class SFEDashboardDAO extends BaseDAO {
 
     public Boolean saveSfeOperator(SFEDashboardSaveOperatorRequestDTO request) throws SQLException {
         //TODO change to use StringBuffer for sql creation
-        BaseDTO response = null;
+//        BaseDTO response = null;
 
         StringBuilder sql = new StringBuilder(512);
 

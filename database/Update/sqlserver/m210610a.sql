@@ -2,20 +2,16 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 03/06/2021
+   date: 06/10/2021
    versions: 10.0.0.16
    issue: TWJ-1695
-   desc:  Create Missing RI_PWADMIN_EXT records 
+   desc:  Added new column ALLOW_USER_TO_EDIT_SRC_INSP to RI_PWADMIN to table and assign default Value 'T'
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-DECLARE @RiPwadminCursor CURSOR;
-DECLARE @BusinessUnit NVARCHAR(3);
-DECLARE @SecurityGroup NVARCHAR(10);
-DECLARE @RiPwadminPk NUMERIC(10,0);
-select @filename = 'm210630b'
+select @filename = 'm210610a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -29,25 +25,15 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	SET @RiPwadminCursor = CURSOR FOR
-	SELECT RI_PWADMIN_PK, BUSINESS_UNIT, SECURITY_GROUP FROM RI_PWADMIN
-	 
-	OPEN @RiPwadminCursor
-	FETCH NEXT FROM @RiPwadminCursor 
-	INTO @RiPwadminPk, @BusinessUnit, @SecurityGroup
+
 	
-	WHILE @@FETCH_STATUS = 0
-	BEGIN
-		IF NOT EXISTS (SELECT * FROM RI_PWADMIN_EXT WHERE RI_PWADMIN_PK = @RiPwadminPk)
-		BEGIN	
-			INSERT INTO RI_PWADMIN_EXT VALUES(@RiPwadminPk, @BusinessUnit, @SecurityGroup, 'T');
-		END;
-		FETCH NEXT FROM @RiPwadminCursor
-		INTO @RiPwadminPk, @BusinessUnit, @SecurityGroup;
-	END;
+	set @ex = dbo.columnExists('RI_PWADMIN', 'ALLOW_USER_TO_EDIT_SRC_INSP');
+    if @ex < 1
+    begin
+        ALTER table RI_PWADMIN add ALLOW_USER_TO_EDIT_SRC_INSP NVARCHAR(1) DEFAULT 'T';
+    end;
+
 	
-	CLOSE @RiPwadminCursor;
-	DEALLOCATE @RiPwadminCursor;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

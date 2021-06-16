@@ -1,4 +1,4 @@
-// LINT_TAG 2A932487AF9645B85AE0D81DE9FB1C65BE42A185530C4AF30BB6E3C290F1A908
+// LINT_TAG 2FC24EE21611B0E4B70734613C89647BEA5A464C134A5E1F407CD8F97AC65D8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,7 +81,6 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -131,7 +130,6 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -2714,7 +2712,7 @@ public class WorkOrderService {
                     List<GSerialAssign> assignedSerialObj = gSerialAssignDAO.getGSerialAssignRecordByPk(consumedSerialPks);
                     StringBuilder assignedSerialString = new StringBuilder();
                     for(GSerialAssign assignedSerial : assignedSerialObj) {
-                        if(!StringHelper.isNullorEmpty(assignedSerial.getSerialnum())) {
+                        if(!isNullorEmpty(assignedSerial.getSerialnum())) {
                             assignedSerialString.append(assignedSerial.getSerialnum() + " ");
                         }
                     }
@@ -2777,7 +2775,7 @@ public class WorkOrderService {
                     List<GSerialAssign> assignedSerialObj = gSerialAssignDAO.getGSerialAssignRecordByPk(consumedSerialPks);
                     StringBuilder assignedSerialString = new StringBuilder();
                     for(GSerialAssign assignedSerial : assignedSerialObj) {
-                        if(!StringHelper.isNullorEmpty(assignedSerial.getSerialnum())) {
+                        if(!isNullorEmpty(assignedSerial.getSerialnum())) {
                             assignedSerialString.append(assignedSerial.getSerialnum() + " ");
                         }
                     }

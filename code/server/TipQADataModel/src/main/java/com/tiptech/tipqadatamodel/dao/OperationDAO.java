@@ -1,4 +1,4 @@
-// LINT_TAG EFFE6BB146F03232B45154C84151B86D658F3AA0E4642C0E3D8D2C1DBF1E67C0
+// LINT_TAG 3737C073490B8567CB4E2B0B03364EEA324102FD00551F7FC87E06A899923C2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1598,7 +1598,7 @@ public class OperationDAO extends BaseDAO {
 
         //G_Operation fields
 
-        sb.append(" AND gOp.BUSINESS_UNIT IN :businessUnit ");
+        sb.append(" AND gOp.BUSINESS_UNIT IN ( :businessUnit ) ");
 
         if(request.getGOperationPk() != 0){
             sb.append(" AND gOp.G_OPERATION_PK = :GOperationPk ");
@@ -1636,7 +1636,7 @@ public class OperationDAO extends BaseDAO {
         }
 
         if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
-            sb.append(" AND gOp.OPERATION_CODE in :opCodeList ");
+            sb.append(" AND gOp.OPERATION_CODE in ( :opCodeList ) ");
         }
 
         if(!StringHelper.isNullorEmpty(request.getLaunchExternalType())){

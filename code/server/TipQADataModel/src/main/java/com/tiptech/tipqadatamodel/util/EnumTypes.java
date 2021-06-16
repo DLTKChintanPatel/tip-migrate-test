@@ -461,7 +461,9 @@ public final class EnumTypes {
         MANUFACTURING("Manufacturing"),
         GT_MASTER ("Gage"),
         PO_CLAUSE ("POClause"),
-        SR_LETTER_DISTRIBUTION ("SRLETTERDIST");
+        SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
+        WORK_ORDER_BOM("WorkOrderBOM"),
+        WORK_ORDER_PICKLIST("WorkOrderPickList");
 
         private final String value;
 

@@ -1,8 +1,9 @@
-// LINT_TAG 751504254AF9EB0F6E2AD235B76E630B782EBE11EADD72243AE48A310259ABA9
+// LINT_TAG F35C637DF3F150C7C4DDD72AB85673DD5AC3B42954AA93BAF9B6A108EB1C02E9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,5 +30,62 @@ public class InterfaceSAPService extends InterfaceERPService {
         restService.addBasicAuthentication(interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword()); // schemaName = username
         restService.setHttpServer(interfaceProfile.getDbConnUrl()); //SAP connection URL is set as DbConnUrl in database
         return restService;
+    }
+
+    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
+        String urlPrefix = "TIP/TIPQADATA_SRV_01/";
+        String agentUrl = "";
+        switch (agentName) {
+            case PERSONNEL:
+                agentUrl = "ethrSet?$filter=Pernr eq '%personnelNumber%' and  Aedtm eq datetime'%lastRanDate%'&";
+                break;
+            case ITEM_MASTER:
+                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
+                break;
+            case COMMODITY:
+                agentUrl = "etcomcodeSet?$filter= %materialFilter% Spras eq '%language%'&";
+                break;
+            case CUSTOMER:
+                agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
+                break;
+            case VENDOR:
+                agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' %purchasingOrganization% &";
+                break;
+            case PO_LINE:
+                agentUrl = "etpoitemmasterSet?$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
+                break;
+            case PROJECT:
+                agentUrl = "etprojectorderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
+                break;
+            case ROUTING:
+                agentUrl = "etrouteheaderSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
+                break;
+            case WORK_CENTER:
+                agentUrl = "etworkcenterSet?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
+                break;
+            case BOM:
+                agentUrl = "etbomheaderSet?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
+                break;
+            case INVENTORY:
+                agentUrl = "etbatchinventorySet?$filter= Werks eq '1000'&$expand=NavInventory&";
+                break;
+            case RECEIVER:
+                agentUrl = "etreceiverheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
+                break;
+            case WORK_ORDER:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOAssociation&";
+                break;
+            case RCEIVER_OUT:
+                agentUrl = "etreceivercreateSet";
+                break;
+            case WORK_ORDER_BOM:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavBOMWOAssociation&";
+                break;
+            case WORK_ORDER_PICKLIST:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOPlistAssociation&";
+            default:
+                break;
+        }
+        return urlPrefix + agentUrl;
     }
 }

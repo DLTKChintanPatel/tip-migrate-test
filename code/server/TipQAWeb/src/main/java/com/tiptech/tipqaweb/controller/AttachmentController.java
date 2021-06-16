@@ -1,4 +1,4 @@
-// LINT_TAG 76FC5A7ECB7070DD9D094651869A6AB78C4E007B460762DEA64F17DA7C84BF6F
+// LINT_TAG B6211AE4CAAB0395FB463A005DA6FAD57D84476FDD28F8A3CA5830B59E227916
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
@@ -302,5 +302,4 @@ public class AttachmentController {
         }
         return response;
     }
-
 }

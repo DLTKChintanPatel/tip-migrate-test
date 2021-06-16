@@ -1,4 +1,4 @@
-// LINT_TAG 657370F1B2C4054244AB8A8B696D7F7D03BB0F45C9AB1903615EBE980C708E87
+// LINT_TAG 25B411FD546B481F9B0683DBF6BEFECC48FC1D4935E2367533E3EF20C32E1515
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -20,6 +21,7 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.service.SerialService;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.SnProcService;
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -154,8 +156,14 @@ public class InspectionUtilService {
                 woCloseVerificationMsg = workOrderCompleteResponse.getResults() == null ? null : String.join("\n", workOrderCompleteResponse.getResults());
             }
         }
-
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+        if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
+            UpdateWorkOrderOperationStepsRequestDTO parentCheckRequest = new UpdateWorkOrderOperationStepsRequestDTO();
+            BeanUtils.copyProperties(parentCheckRequest, gWorkOrderOperationSteps);
+            parentCheckRequest.setMfgQty(gWorkOrderOperationSteps.getQtyAccepted().longValue());
+            shopFloorService.checkUpdateParentOperation(parentCheckRequest);
+        }
+
         return woCloseVerificationMsg;
     }
 
@@ -169,6 +177,8 @@ public class InspectionUtilService {
             //Get serials which are dispositioned to scrap or distroyed
             SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, operationStep.getBusinessUnit(), assignedSerials );
             scrapQtyCount = new BigDecimal(serialWithFailedDisposition.getSerialList().size());
+        } else {
+            scrapQtyCount = operationStep.getQtyScrap();
         }
         //Use scrap qty within all operation in work order, not just one operation step
         BigDecimal qtyAcceptedAndQtyScrappedCount;

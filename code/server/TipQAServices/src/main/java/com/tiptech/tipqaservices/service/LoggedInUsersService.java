@@ -1,4 +1,4 @@
-// LINT_TAG C4AC650ABD9636704E5226C8C05946B871AB89180C8FD40F686A87D8E355475C
+// LINT_TAG 6A06E8B6EC56F790283156C421FCAF81FE2611E048489D6A5DF9501494F76B56
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
@@ -53,13 +53,17 @@ public class LoggedInUsersService {
             response.setMonthAvg(countMonth[1] != null ? Long.parseLong(((Number) countMonth[1]).toString()) : 0L);
         }
         List<String> loginIds = loggedInUsers.stream().map(x -> x.getLoginId()).collect(Collectors.toList());
-        List<AcIds> acIdsList = acIdsDAO.getAcIdsList(loginIds);
-        loggedInUsers = loggedInUsers.stream().map(user -> {
-            AcIds acIds = acIdsList.stream().filter(x -> x.getLoginid().equals(user.getLoginId())).findFirst().orElse(new AcIds());
-            user.setFirstName(acIds.getFirstname());
-            user.setLastName(acIds.getLastname());
-            return user;
-        }).collect(Collectors.toList());
+
+        if (loginIds.size()!=0) {
+            List<AcIds> acIdsList = acIdsDAO.getAcIdsList(loginIds);
+            loggedInUsers = loggedInUsers.stream().map(user -> {
+                AcIds acIds = acIdsList.stream().filter(x -> x.getLoginid().equals(user.getLoginId())).findFirst().orElse(new AcIds());
+                user.setFirstName(acIds.getFirstname());
+                user.setLastName(acIds.getLastname());
+                return user;
+            }).collect(Collectors.toList());
+        }
+
         return response;
     }
 
