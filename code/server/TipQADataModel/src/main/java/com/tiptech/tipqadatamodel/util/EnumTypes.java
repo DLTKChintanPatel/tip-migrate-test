@@ -1,4 +1,4 @@
-// LINT_TAG 794973B7A3AB11202F6F73D08C2BEDBAA828848F43FAD715A3A8F5F2E8CFF291
+// LINT_TAG C7ED8A04ED61745D89A89CE10B89EC2FC7321287FCC7A177B2365CD0171F48C2
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -463,7 +463,8 @@ public final class EnumTypes {
         PO_CLAUSE ("POClause"),
         SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
         WORK_ORDER_BOM("WorkOrderBOM"),
-        WORK_ORDER_PICKLIST("WorkOrderPickList");
+        WORK_ORDER_PICKLIST("WorkOrderPickList"),
+        WORK_ORDER_ROUTING("WorkOrderRouting");
 
         private final String value;
 

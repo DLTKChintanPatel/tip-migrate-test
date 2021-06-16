@@ -1,4 +1,4 @@
-// LINT_TAG F35C637DF3F150C7C4DDD72AB85673DD5AC3B42954AA93BAF9B6A108EB1C02E9
+// LINT_TAG 8CED4E08D79B91C08358D985B0E57189E0D2AD447A78A4200D1DE890A8CF1A74
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -73,16 +73,19 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "etreceiverheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
                 break;
             case WORK_ORDER:
-                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOAssociation&";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOAssociation&";
                 break;
             case RCEIVER_OUT:
                 agentUrl = "etreceivercreateSet";
                 break;
             case WORK_ORDER_BOM:
-                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavBOMWOAssociation&";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
                 break;
             case WORK_ORDER_PICKLIST:
-                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOPlistAssociation&";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOPlistAssociation&";
+                break;
+            case WORK_ORDER_ROUTING:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
             default:
                 break;
         }
