@@ -262,13 +262,24 @@ public class GlobalProductSetupService {
 
         if ("T".equals(request.getSuppressSsoApproval())) {
             List<GBusinessUnit> buObjList = businessUnitDao.getAllBusinessUnitList();
-            for(GBusinessUnit buObj : buObjList) {
-                if ("T".equals(buObj.getActivateOpWitness())) {
-                    buObj.setActivateOpWitness("F");
-                    buObj.setRevisedBy(userInfo.getLoginId());
-                    buObj.setDateRevised(utilDAO.getDBCurrentDate(session));
-                    buObj.setBusinessUnitRev(buObj.getBusinessUnitRev() + 1);
-                    session.saveOrUpdate(buObj);
+            GBusinessUnit buFromDb = null;
+            Date currentDate = utilDAO.getDBCurrentDate(session);
+            for(GBusinessUnit buFromDbOld : buObjList) {
+                if ("T".equals(buFromDbOld.getActivateOpWitness())) {
+                    buFromDb = new GBusinessUnit();
+                    String[] ignoreProperties = {"reportHeaderImage"};
+                    BeanUtils.copyProperties(buFromDbOld, buFromDb, ignoreProperties);
+                    buFromDbOld.setRStatus("I");
+                    buFromDb.setReportHeaderImage(buFromDbOld.getReportHeaderImage());
+                    buFromDbOld.setReportHeaderImage(null);
+                    session.saveOrUpdate(buFromDbOld);
+
+                    buFromDb.setActivateOpWitness("F");
+                    buFromDb.setRevisedBy(userInfo.getLoginId());
+                    buFromDb.setDateRevised(currentDate);
+                    buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
+                    buFromDb.setGBusinessUnitPk(0);
+                    session.saveOrUpdate(buFromDb);
                 }
             }
         }
