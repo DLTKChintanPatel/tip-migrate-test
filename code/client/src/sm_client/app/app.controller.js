@@ -1,4 +1,4 @@
-// LINT_TAG 3B2B0F5A0FE28928639BDAABA94B43F1ED519B7ECC16ACB09B071130F52BEEC0
+// LINT_TAG 1B631CE0B98F44FBC416F74A4968092C6475096E06EF0FCCB6DD07B2533BF4D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4152,14 +4152,14 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskEscalation1121'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.rskescalation.escalation",
+                                        "url":        "app.rskescalation.rskescalationquery",
                                         "parentName": "app.rskescalation",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation1121 ? this.userData.menuAccessMap.RSKfrmRskEscalation1121.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskVoid1121'),
                                         "name":       lang.VOID_RSK,
-                                        "url":        "app.rskvoid.voidrsk",
+                                        "url":        "app.rskvoid.rskvoidquery",
                                         "parentName": "app.rskvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid1121 ? this.userData.menuAccessMap.RSKfrmRskVoid1121.accessType : "N"
                                     }
@@ -4171,7 +4171,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType1124'),
                                         "name":       lang.RSK_PROCESS_REPORT_TYPE,
-                                        "url":        "app.rskprocessreporttype.rskprocessreporttype",
+                                        "url":        "app.rskprocessreporttype.rskprocessreporttypelist",
                                         "parentName": "app.rskprocessreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType : "N"
                                     },

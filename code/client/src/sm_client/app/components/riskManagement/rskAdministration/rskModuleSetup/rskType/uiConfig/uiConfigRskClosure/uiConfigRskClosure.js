@@ -1,42 +1,40 @@
-// LINT_TAG E985E1AB3E8C579A9C9C04B7BC764B2F5DB5E5BEC738BF16EF677A684E38E28B
+// LINT_TAG A5D13D024BA2F92725ACB47E1950C6EBA265B24B80C7BE321F505D58F2B1D61F
 'use strict';
+import 'angular-ui';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import Grid from '../../../../../../grid/grid';
 import rskClosureService from '../../../../../rskClosure/rskClosure.svc';
-import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
-import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
-import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
 import template from '../../../../../rskClosure/rskClosure.html!text';
 import controller from '../../../../../rskClosure/rskClosure.controller';
 
-let rskTypeUiConfigRskClosureComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let rskTypeUiConfigRskClosureComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
-let rskClosure = angular.module('rskTypeUiConfigRskClosure', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform'
+
+let rskTypeUiConfigRskClosure = angular.module('rskTypeUiConfigRskClosure', [
+    'ui.router', 'dx', 'ngSanitize', 'app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.rsktype.rsktypeuiconfig.rskclosure', {
-                url: '/rskclosure',
-                template: '<rskclosure></rskclosure>'
+                "url":      '/rskclosure',
+                "template": '<rskclosure></rskclosure>'
             });
     })
-.directive('rsktypeuiconfigrskclosure', rskTypeUiConfigRskClosureComponent)
-.factory('rskClosureService', rskClosureService.factory);
+    .directive('rsktypeuiconfigrskclosure', rskTypeUiConfigRskClosureComponent)
+    .factory('rskClosureService', rskClosureService.factory);
 
-export default rskClosure;
+export default rskTypeUiConfigRskClosure;
