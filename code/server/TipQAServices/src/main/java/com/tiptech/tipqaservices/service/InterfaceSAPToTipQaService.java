@@ -1,4 +1,4 @@
-// LINT_TAG D1222603AA6F5A6F3CD8E9BCED959EFAA91BA00C64A81A52FFC52EC446302CF8
+// LINT_TAG 2FF5691D79280F9C2A98E8A0E416B64E97DE277941F2867ADACD963D7BE86B06
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -634,11 +634,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 for(String companyCode : companyCodeList) {
                     String url = originalUrl.replace("%companyCode%", companyCode);
                     ArrayNode hostCustomer = getHostRecords(restService, url, logDTO);
-                    List<JsonNode> hostCustomerList = sortJSONByDate(hostCustomer, "Updat", null);
+                    List<JsonNode> hostCustomerList = sortJSONByDate(hostCustomer, "Updat", "Erdat");
                     Date maxDateForCurrentCompanyCode = lastRan;
                     for (JsonNode customer : hostCustomerList) {
                         StgCustomer stgCustomer = populateCustomerFromJSON(customer, agentInfo);
                         stgCustomer.setHostLastImportDate(hostLastImportDate);
+                        stgCustomer.setHostOrganization(companyCode);
 
                         agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + stgCustomer.getCustomerNumber());
@@ -703,8 +704,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgCustomer.setCustomerName(customerObject.get("Name1").asText());
         stgCustomer.setHostCustomerId(customerObject.get("Kunnr").asText());
         stgCustomer.setTransType(getTransType(customerObject.get("Loevm").asText()));
-        stgCustomer.setHostLastModifiedDate(parseDateFromJSON(customerObject.get("Updat").asText()));
-        stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgCustomer.setHostLastModifiedDate(new Date(customerObject.get("hostLastModifiedDate").asLong()));
 
         return stgCustomer;
     }
@@ -717,11 +717,14 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgCustomerSites stgCustomerSites = new StgCustomerSites();
         stgCustomerSites.generateDefaultValues(agentInfo);
         stgCustomerSites.setCustomerNumber(customerSiteObject.get("Kunnr").asText());
+        stgCustomerSites.setCustomerName2(customerSiteObject.get("Name2").asText());
         stgCustomerSites.setHostAddressId(customerSiteObject.get("Adrnr").asText());
         stgCustomerSites.setAddress1(customerSiteObject.get("Address1").asText());
         stgCustomerSites.setAddress2(customerSiteObject.get("Address2").asText());
         stgCustomerSites.setAddress3(customerSiteObject.get("Address3").asText());
         stgCustomerSites.setAddress4(customerSiteObject.get("Address4").asText());
+        stgCustomerSites.setAddress5(customerSiteObject.get("Address5").asText());
+        stgCustomerSites.setAddress6(customerSiteObject.get("Address6").asText());
         stgCustomerSites.setCity(customerSiteObject.get("Ort01").asText());
         stgCustomerSites.setCounty(customerSiteObject.get("Regio").asText());
         stgCustomerSites.setCountry(customerSiteObject.get("Land1").asText());
@@ -733,9 +736,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgCustomerSites.setInstitution(customerSiteObject.get("Institution").asText());
         stgCustomerSites.setTransType(getTransType(customerSiteObject.get("Loevm").asText()));
         stgCustomerSites.setUseForComplaintReport("F"); // Default Value.
-        stgCustomerSites.setAddress5(customerSiteObject.get("Address5").asText());
-        stgCustomerSites.setAddress6(customerSiteObject.get("Address6").asText());
-        stgCustomerSites.setCustomerName2(customerSiteObject.get("Name2").asText());
 
         return stgCustomerSites;
     }
