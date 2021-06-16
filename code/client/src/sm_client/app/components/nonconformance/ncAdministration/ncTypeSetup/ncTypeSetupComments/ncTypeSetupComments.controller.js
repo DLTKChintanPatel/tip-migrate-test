@@ -1,4 +1,4 @@
-// LINT_TAG EFBA20485C5B7D388475F19649EA564E0285263291118ED41E8BF620E8F99525
+// LINT_TAG 35C4067DB269F766A26FBDE3128934AD794C3E92F3013550FA67FE46ABA43130
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -18,7 +18,7 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         this.initAttachmentBars();
         this.loadCommentData(this.domain.ncType);
         let self = this;
-        this.suppressSave = true;
+        this.suppressSave = false;
         this.hasSavedAttachmentBars = false;
 
         $scope.$on( 'LANGUAGE_READY', function () {
