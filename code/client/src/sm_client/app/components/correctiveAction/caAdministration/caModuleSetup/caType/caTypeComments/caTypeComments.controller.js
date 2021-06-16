@@ -1,4 +1,4 @@
-// LINT_TAG D6A22583A632FFC68FDB0DF231CD0D547AB787B07EA387EA21E82EA598DEAE0F
+// LINT_TAG 9C03E5D5455BCC2C7B85879AD8792C6809A39C396181E1D2ED3D340ACB44B52C
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -40,6 +40,7 @@ class CaTypeCommentsController extends CaTypeController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.caTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.caTypeAttachmentSettings ];
     }
 
     saveCaTypeAttachment(attachmentGrp) {
@@ -109,19 +110,19 @@ class CaTypeCommentsController extends CaTypeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( !this.checkShouldPreventStateChange()) {
-                    if (!this.hasSavedAttachmentBars) {
-                        event.preventDefault();
-                        this.suppressSave = true;
-                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                            this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
-                        });
-                    } else {
-                        this.suppressSave = false;
-                        this.hasSavedAttachmentBars = false;
-                    }
+                // if ( !this.checkShouldPreventStateChange()) {
+                if (!this.hasSavedAttachmentBars) {
+                    event.preventDefault();
+                    this.suppressSave = true;
+                    saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.hasSavedAttachmentBars = true;
+                        this.$state.go(super.getGoingToState());
+                    });
+                } else {
+                    this.suppressSave = false;
+                    this.hasSavedAttachmentBars = false;
                 }
+                // }
                 doLogout = false;
 
                 break;
