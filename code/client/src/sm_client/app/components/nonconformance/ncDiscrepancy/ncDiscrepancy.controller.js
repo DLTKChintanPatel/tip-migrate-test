@@ -1,4 +1,4 @@
-// LINT_TAG D69DB8A92BA6C442A614A6FA7A2CE23A6086662B6684B10FD1BEDA2767C18893
+// LINT_TAG 95CD97B80A4E716E638CB3E74B34DDADF7421B0A7E8DCC7E42B1B284710E7B8A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
@@ -3454,19 +3455,21 @@ class ncDiscrepancyController extends NonconformanceController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
-            this.ncLineItem = this.ncData.nclines[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
-            if (this.ncRecord.ncsn) {
-                super.unlockNc(this.ncRecord.ncsn, true);
-                if (this.ncRecord) {
-                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.ncLineItem = this.ncData.nclines[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+                if (this.ncRecord.ncsn) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                 }
-            }
-            this.timeout(() => {
-                this.$state.go(this.goingToStateWithoutSaving, {});
-            }, 100);
+                this.timeout(() => {
+                    this.$state.go(this.goingToStateWithoutSaving, {});
+                }, 100);
+            });
         }
     }
 

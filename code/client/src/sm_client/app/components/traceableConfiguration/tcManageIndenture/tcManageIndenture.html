@@ -116,11 +116,11 @@
                         </label>
                         <label ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}">{{vm.vari[0].INCLUDE_INSTRUCTIONS}}</label>
                         <br/>
-                        <label style="margin-right: 8px;" class="switch">
+                        <label style="margin-right: 8px;" class="switch" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">
                             <input id="includeTimeCharges" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
                             <span class="slider round"></span>
                         </label>
-                        <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
                     </div>
                 </div>
             </div>    

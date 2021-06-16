@@ -66,15 +66,15 @@ class RskTypeListController extends RskTypeController {
             } else {
                 if (data.rskTypeList) {
                     let dateModifiedData = data.rskTypeList.map(row => {
-                        this.domain.convertDataForUi(row);
-
+                        this.prepareDataForUi(row);
                         return row;
                     });
-                    this.domain.rskTypeGridOriginalData = dateModifiedData;
+                    this.domain.rskTypeGridOriginalData = angular.copy(dateModifiedData);
+                    this.domain.rskTypeGridData = angular.copy(dateModifiedData);
+                    this.domain.createMapSource();
                 } else {
                     this.domain.rskTypeGridData = [];
                 }
-                this.rskTypeFilter();
                 this.domain.firstLoad = true;
             }
         });
@@ -106,7 +106,7 @@ class RskTypeListController extends RskTypeController {
             let dataGrid = getGridInstance(self.rskTypeListGridContainer);
 
             if (this.domain.rskTypeGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
+             let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
@@ -167,6 +167,16 @@ class RskTypeListController extends RskTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.rskTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    prepareDataForUi(record) {
+        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        this.convertDataForUi(record);
+        record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+    }
+
+    convertDataForUi(item) {
+        this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
     }
 
     rskTypeFilter() {

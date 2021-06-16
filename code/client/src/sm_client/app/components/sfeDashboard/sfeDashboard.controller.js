@@ -179,7 +179,7 @@ class SfeDashboardController extends ComponentController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
         };
-        gridConfig.height = 200;
+        gridConfig.height = 500;
         gridConfig.stateStoring = initGridStateStoring(self, self.recentActivityGridContainter, self.recentActivityGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.recentActivityGridContainter, self.recentActivityGridGenericName, self.gridConfigList, self.vari[0] );
@@ -202,7 +202,7 @@ class SfeDashboardController extends ComponentController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
         };
-        gridConfig.height = 200;
+        gridConfig.height = 500;
         gridConfig.stateStoring = initGridStateStoring(self, self.ncActivityGridContainter, self.ncActivityGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ncActivityGridContainter, self.ncActivityGridGenericName, self.gridConfigList, self.vari[0] );
@@ -225,7 +225,7 @@ class SfeDashboardController extends ComponentController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
         };
-        gridConfig.height = 200;
+        gridConfig.height = 500;
         gridConfig.stateStoring = initGridStateStoring(self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName, self.gridConfigList, self.vari[0] );
@@ -271,7 +271,7 @@ class SfeDashboardController extends ComponentController {
                 e.component.columnOption("operator", "allowEditing", false);
             }
         };
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.stateStoring = initGridStateStoring(self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName, self.gridConfigList, self.vari[0] );

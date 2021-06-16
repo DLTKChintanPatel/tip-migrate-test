@@ -34,6 +34,116 @@ class RiskManagementDomain {
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
+        this.showTaskPlanningDetail = false;
+        this.rskTaskPlanGridData = [];
+    }
+    getProcessEnabled () {
+        return this.processEnabled && !this.lockedByOther;
+    }
+
+    setProcessEnabled ( processEnabled ) {
+        this.processEnabled = processEnabled;
+    }
+
+    setRskRecord ( rskRecord ) {
+        this.rskData.rskRecord = rskRecord;
+    }
+
+    getRskRecord () {
+        return this.rskData.rskRecord;
+    }
+
+    setRskData ( result ) {
+        this.rskData = result;
+    }
+
+    getRskData () {
+        return this.rskData;
+    }
+
+    setRskType ( rskType ) {
+        this.rskData.rskType = rskType;
+    }
+
+    getRskType () {
+        return this.rskData.rskType;
+    }
+
+    setIsRskRecordViewOnly ( isViewOnly ) {
+        this.rskData.isViewOnly = isViewOnly;
+    }
+
+    isRskRecordViewOnly () {
+        return this.rskData.isViewOnly;
+    }
+
+    setRskRecordAdditionalInfo ( additionalInfo ) {
+        this.rskData.additionalInfo = additionalInfo;
+    }
+
+    getRskRecordAdditionalInfo () {
+        return this.rskData.additionalInfo;
+    }
+
+    setIsRskCreating(value) {
+        this.isRskCreating = value;
+    }
+
+    setIsRskUpdating(value) {
+        this.isRskUpdating = value;
+    }
+
+    setSelectedListRow(rskRecord) {
+        this.selectedRskListRow = rskRecord;
+    }
+
+    getSelectedListRow() {
+        return this.selectedRskListRow;
+    }
+
+    setHeaderInfo(rowData) {
+        if ( rowData ) {
+            this.headerInfo.rsknumber = rowData.rsknumber;
+            this.headerInfo.rskStatus = rowData.rskStatus;
+            this.headerInfo.rskWhoResp = rowData.rskWhoResp;
+            this.headerInfo.rsksn = rowData.rsksn;
+            this.headerInfo.rskRev = rowData.rskRev;
+            this.headerInfo.revision = rowData.revision;
+            this.headerInfo.whoModified = rowData.whoModified;
+            this.headerInfo.dateModified = rowData.dateModified;
+            this.headerInfo.rskSupplier = rowData.rskSupplier;
+            this.headerInfo.siteCode = rowData.siteCode;
+            this.headerInfo.businessUnit = rowData.businessUnit;
+        } else {
+            this.clearHeaderInfo();
+        }
+    }
+
+    clearHeaderInfo() {
+        this.headerInfo.rsknumber = null;
+        this.headerInfo.rskStatus = null;
+        this.headerInfo.rskWhoResp = null;
+        this.headerInfo.rsksn = null;
+        this.headerInfo.rskRev = null;
+        this.headerInfo.revision = null;
+        this.headerInfo.whoModified = null;
+        this.headerInfo.dateModified = null;
+        this.headerInfo.rskSupplier = null;
+        this.headerInfo.siteCode = null;
+        this.headerInfo.businessUnit = null;
+        this.headerInfo.hasTaskPlan = false;
+    }
+
+    setOriginalCurrentSelectedRow(record) {
+        this.originalCurrentSelectedRow = record;
+    }
+
+    getCategoryList() {
+        return this.categoryList;
+    }
+
+    getRiskAssessmentLevelList() {
+        return this.riskAssessmentLevelList;
     }
 
     static factory () {

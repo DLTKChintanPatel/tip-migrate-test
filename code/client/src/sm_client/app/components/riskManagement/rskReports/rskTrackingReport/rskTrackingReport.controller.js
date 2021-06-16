@@ -57,7 +57,7 @@ class RskTrackingReportController extends RskReportsController {
         this.getRiskAssessmentLevelList();
 
         this.rskStatuses = [
-            { "value": 'NEW', "text": this.vari[0].APQ_NEW_MULTI_SELECT },
+            { "value": 'NEW', "text": this.vari[0].RSK_NEW_MULTI_SELECT },
             { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
             { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
             { "value": 'WCL', "text": this.vari[0].WCL_MULTI_SELECT },
@@ -67,10 +67,10 @@ class RskTrackingReportController extends RskReportsController {
 
     includeExcludeInactiveRskTypes() {
         if (this.record.includeInactive) {
-            this.rskTypes = this.domain.allApqTypes;
+            this.rskTypes = this.domain.allRskTypes;
             this.record.rskType = angular.copy(this.rskTypes);
         } else {
-            this.rskTypes = this.domain.activeApqTypes;
+            this.rskTypes = this.domain.activeRskTypes;
             this.record.rskType = angular.copy(this.rskTypes);
         }
     }
@@ -103,12 +103,12 @@ class RskTrackingReportController extends RskReportsController {
 
         if (!this.record.rskType || this.record.rskType.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_APQ_TYPE_BEFORE_CONTINUING);
+            result.messages.push(this.vari[0].PLEASE_SELECT_RSK_TYPE_BEFORE_CONTINUING);
         }
 
         if (!this.record.rskStatus || this.record.rskStatus.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_APQ_STATUS_BEFORE_CONTINUING);
+            result.messages.push(this.vari[0].PLEASE_SELECT_RSK_STATUS_BEFORE_CONTINUING);
         }
 
         return result;
@@ -128,7 +128,7 @@ class RskTrackingReportController extends RskReportsController {
     downloadReport() {
         var params = this.prepareParamsForReport();
         if (params) {
-            this.dataService.printApqTrackingReport(params).then(result => {
+            this.dataService.printRskTrackingReport(params).then(result => {
                 var contentDispositionHeader = result.headers('Content-Disposition');
                 var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
                 var file = new Blob([ result.data ], { "type": 'octet/stream' });
@@ -190,20 +190,20 @@ class RskTrackingReportController extends RskReportsController {
         this.record.includeInactive = false;
         this.siteCodeList = [];
 
-        this.setApqStatus();
-        this.includeExcludeInactiveApqTypes();
+        this.setRskStatus();
+        this.includeExcludeInactiveRskTypes();
     }
 
-    setApqStatus() {
+    setRskStatus() {
         this.record.rskStatus = [
-            { "value": 'NEW', "text": '{{vm.vari[0].APQ_NEW_MULTI_SELECT}}' },
+            { "value": 'NEW', "text": '{{vm.vari[0].RSK_NEW_MULTI_SELECT}}' },
             { "value": 'WP', "text": '{{vm.vari[0].WP_MULTI_SELECT}}' },
             { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
             { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
         ];
     }
 
-    clearApqStatus() {
+    clearRskStatus() {
         this.record.rskStatus = null;
     }
 

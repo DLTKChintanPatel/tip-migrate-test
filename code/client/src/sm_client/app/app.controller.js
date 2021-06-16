@@ -611,6 +611,8 @@ class AppController extends ComponentController {
 
                         if (isSamlUser) {
                             window.localStorage.setItem('ssoapproverlogin', true);
+                            //update last login date for sso user
+                            this.dataService.loginSuccess(this.userData.loginId, this.userData.businessUnit);
                         } else {
                             window.localStorage.removeItem('ssoapproverlogin');
                             window.localStorage.removeItem('moduleSn');
@@ -4150,14 +4152,14 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskEscalation1121'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.rskescalation.escalation",
+                                        "url":        "app.rskescalation.rskescalationquery",
                                         "parentName": "app.rskescalation",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation1121 ? this.userData.menuAccessMap.RSKfrmRskEscalation1121.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskVoid1121'),
                                         "name":       lang.VOID_RSK,
-                                        "url":        "app.rskvoid.voidrsk",
+                                        "url":        "app.rskvoid.rskvoidquery",
                                         "parentName": "app.rskvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid1121 ? this.userData.menuAccessMap.RSKfrmRskVoid1121.accessType : "N"
                                     }
@@ -4169,7 +4171,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType1124'),
                                         "name":       lang.RSK_PROCESS_REPORT_TYPE,
-                                        "url":        "app.rskprocessreporttype.rskprocessreporttype",
+                                        "url":        "app.rskprocessreporttype.rskprocessreporttypelist",
                                         "parentName": "app.rskprocessreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType : "N"
                                     },

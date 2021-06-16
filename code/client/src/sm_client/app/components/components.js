@@ -190,6 +190,7 @@ import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 import './advProductQuality/advProductQuality';
+import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import apqVoid from './codeMaintenance/apqVoid/apqVoid';
@@ -200,8 +201,11 @@ import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfedashboard/sfedashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
-// import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskReports from './riskManagement/rskReports/rskReports';
+import rskVoid from './codeMaintenance/rskVoid/rskVoid';
+import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
+import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
+
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
 
@@ -398,9 +402,12 @@ export default angular.module('app.components', [
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
+    'app.riskmanagement',
     rskType.name,
-    // rskVoid.name,
+    rskEscalation.name,
+    rskVoid.name,
     rskReports.name,
+    rskProcessReportType.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     lotCertificationLetter.name,
