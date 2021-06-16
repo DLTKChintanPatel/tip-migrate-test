@@ -831,10 +831,10 @@ public class InterfaceToTipQaDataService {
         srStatChange.setVNumber(sites.getvNumber());
         srStatChange.setCDatetime(dateUtils.getDateTime());
         srStatChange.setBusinessUnit(sites.getBusinessUnit());
-        ;
         srStatChange.setCReason(newRecord ? "New Vendor / Site" : "'Vendor Address Change");
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(srStatChange.getVNumber(), srStatChange.getBusinessUnit());
         try {
-            stgVendorDAO.updateOrSaveObject(srStatChange);
+            supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange, latestSupplierRevision);
         } catch (Exception e) {
             throw e;
         }
@@ -890,7 +890,8 @@ public class InterfaceToTipQaDataService {
             gVendorSurvey.setSkipLotUseSupplier("F");
             gVendorSurvey.setBusinessUnit(businessUnit);
             gVendorSurvey.setSupplier(vNumber);
-            gVendorSurveyDAO.createOrUpdateVendorSurvey(gVendorSurvey);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorSurvey.getSupplier(), gVendorSurvey.getBusinessUnit());
+            gVendorSurveyDAO.createOrUpdateVendorSurvey(gVendorSurvey, latestSupplierRevision);
         }
 
         GVendorReportSetup gVendorReportSetup = gVendorReportSetupDAO.getGVendorReportSetup(businessUnit, vNumber,
@@ -906,7 +907,8 @@ public class InterfaceToTipQaDataService {
             gVendorReportSetup.setDestByFax("F");
             gVendorReportSetup.setUseAlertRating("F");
             gVendorReportSetup.setAlertUseRate("Q01");
-            gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorReportSetup.getSupplier(), gVendorReportSetup.getBusinessUnit());
+            gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup, latestSupplierRevision);
         }
 
         List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(srCategory, businessUnit, siteCode, vNumber);
@@ -4480,7 +4482,7 @@ public class InterfaceToTipQaDataService {
                                 vendorTypeList.add(vType);
                             }
 
-                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
+                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentDBDate());
                         } catch (Exception ex) {
                             ex.printStackTrace();
                             errorMessage = ex.getMessage();
@@ -4559,7 +4561,7 @@ public class InterfaceToTipQaDataService {
                             if ("F".equals(ASBSC)) {
                                 // unreachable block
                                 gVendor.setVStatus("U");
-                                gVendorDAO.saveOrUpdateGVendor(gVendor);
+                                gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentDBDate());
                             }
                             String siteCode = "T".equals(
                                     ASBSC) ? stgSites.getSiteCode() :

@@ -112,6 +112,33 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
+
+    public static String getSQLForReleasesDocumentForPortal(String businessUnitParam, String extraSelects) {
+        StringBuilder sql = new StringBuilder(  );
+        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
+        sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_TITLE, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_REV, \n" );
+        sql.append( "  DM_DOCUMENT.DM_STATUS, \n" );
+        sql.append( "  DM_DOCUMENT.DM_TYPE_CODE, \n" );
+        sql.append( "  DM_DOCUMENT.DM_CATEGORY, \n" );
+        sql.append( "  DM_DOCUMENT.DEPT_NUMBER, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_AUTHOR, \n" );
+        sql.append( "  DM_DOCUMENT.OWNER, \n" );
+        sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
+        sql.append( "  DM_DOCUMENT.FILENAME, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
+        sql.append( "  DM_DOCUMENT.DMRSN \n" );
+        if(!StringHelper.isNullorEmpty(extraSelects)) {
+            sql.append(",").append(extraSelects);
+        }
+        sql.append( " FROM DM_DOCUMENT \n" );
+        sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
+        sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
+        sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
+        return sql.toString();
+    }
     
     public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
         StringBuilder sql = new StringBuilder( 1024 );
@@ -138,25 +165,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
         sql.append( "UNION \n" );
-        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
-        sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_TITLE, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_REV, \n" );
-        sql.append( "  DM_DOCUMENT.DM_STATUS, \n" );
-        sql.append( "  DM_DOCUMENT.DM_TYPE_CODE, \n" );
-        sql.append( "  DM_DOCUMENT.DM_CATEGORY, \n" );
-        sql.append( "  DM_DOCUMENT.DEPT_NUMBER, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_AUTHOR, \n" );
-        sql.append( "  DM_DOCUMENT.OWNER, \n" );
-        sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
-        sql.append( "  DM_DOCUMENT.FILENAME, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
-        sql.append( "  DM_DOCUMENT.DMRSN \n" );
-        sql.append( "FROM DM_DOCUMENT \n" );
-        sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
-        sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
-        sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :businessUnit \n" );
-        sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
+        sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );

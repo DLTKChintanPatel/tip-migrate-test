@@ -1,4 +1,4 @@
-// LINT_TAG BE786379981D79E23E766D919BE573F36BB057F00CE6515BFBE5206E2BD05E3D
+// LINT_TAG 5F403D3B17C0EC17F5FA5CB294EA7B804072265FB1C06FF7337338A7572573DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,17 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.SrPartNumStatusAuditExt;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatusAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,69 +44,6 @@ public class SrPartNumberStatusDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public SrPartNumberStatusDAO() {
-    }
-
-    @Override
-    public Boolean saveOrUpdate(Object object){
-        Transaction tx = null;
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(object);
-
-//            SrPartNumberStatusAudit audit = new SrPartNumberStatusAudit();
-//            BeanUtils.copyProperties(object, audit);
-//            audit.setWhoModified("SYSTEM");
-//            audit.setDateModified(new Date());
-//
-//            session.save(audit);
-
-            tx.commit();
-            isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            isSuccess = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
-
-    @Override
-    public Boolean saveObject(Object object){
-        Transaction tx = null;
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.save(object);
-
-//            SrPartNumberStatusAudit audit = new SrPartNumberStatusAudit();
-//            BeanUtils.copyProperties(object, audit);
-//            audit.setWhoModified("SYSTEM");
-//            audit.setDateModified(new Date());
-//
-//            session.save(audit);
-
-
-            tx.commit();
-            isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            isSuccess = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
     }
 
     public SrPartNumberStatus getPartStatusRecord(String partNumber, String businessUnit) {
@@ -134,14 +75,59 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return partNumberStatus;
     }
 
-    public Boolean updateSmRecord(SrPartNumberStatus smRecord) throws Exception {
+    private SrPartNumberStatusAudit makePartNumStatusAuditRecord(SrPartNumberStatus srPartNumberStatus,
+                                                                 long supplierRevision,
+                                                                 EnumTypes.SR_UPDATE_TYPE recordStatus) {
+        SrPartNumberStatusAudit audit = new SrPartNumberStatusAudit();
+        BeanUtils.copyProperties(srPartNumberStatus, audit);
+        audit.setSrPartNumStatusAuditPk(0);
+        audit.setUpdateType(recordStatus.getValue());
+        SrPartNumStatusAuditExt ext = new SrPartNumStatusAuditExt();
+        ext.setSrPartNumberStatusPk(srPartNumberStatus.getSrPartNumberStatusPk());
+        ext.setSrPartNumStatusAuditPk(0L);
+        ext.setUsesSubTierSuppliers(srPartNumberStatus.getUsesSubTierSuppliers());
+        ext.setSupplierRevision(supplierRevision);
+        ext.setSrPartNumberStatusAudit(audit);
+        audit.setSrPartNumStatusAuditExt(ext);
+        return audit;
+    }
+
+    public Boolean updateSmRecord(SrPartNumberStatus smRecord, long supplierRevision) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            EnumTypes.SR_UPDATE_TYPE recordStatus = smRecord.getSrPartNumberStatusPk() == 0 ? EnumTypes.SR_UPDATE_TYPE.ADDED: EnumTypes.SR_UPDATE_TYPE.UPDATED;
             session.saveOrUpdate(smRecord);
+            session.save(makePartNumStatusAuditRecord(smRecord, supplierRevision, recordStatus));
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public Boolean deletePartNumberStatus(SrPartNumberStatus smRecord, long supplierRevision, String currentUser, Date dateRevised) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            SrPartNumberStatusAudit audit = makePartNumStatusAuditRecord(smRecord, supplierRevision, EnumTypes.SR_UPDATE_TYPE.DELETED);
+            audit.setDateModified(dateRevised);
+            audit.setWhoModified(currentUser);
+            session.save(audit);
+            session.delete(smRecord);
             tx.commit();
             session.close();
             isSuccess = true;
@@ -166,7 +152,9 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return response;
     }
     
-    public boolean migratePnStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrPartNumberStatus> pnStatuses, List<String> pnListForStatuses) {
+    public boolean migratePnStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode,
+                                   String businessUnit, List<SrPartNumberStatus> pnStatuses, List<String> pnListForStatuses,
+                                   long supplierRevision) {
 
         boolean response = false;
         try {
@@ -177,6 +165,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
                     BeanUtils.copyProperties(pnStatus, pnStatusWithSite);
                     pnStatusWithSite.setSiteCode(siteCode);
                     session.save(pnStatusWithSite);
+                    session.save(makePartNumStatusAuditRecord(pnStatusWithSite, supplierRevision, EnumTypes.SR_UPDATE_TYPE.ADDED));
                 }
             }
             response = true;

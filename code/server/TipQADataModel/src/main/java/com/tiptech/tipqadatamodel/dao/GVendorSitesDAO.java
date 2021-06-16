@@ -1,4 +1,4 @@
-// LINT_TAG 8E81EBACFC3EB5242A3CFA77D9E0A21A8E20763B4540A025A727798D63BDFB2
+// LINT_TAG F49C309B04314D796B8F14C4EBC30405604626CA642439AEA4D0A043E30AB518
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,14 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import com.tiptech.tipqadatamodel.domain.GVendorSitesHist;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +39,9 @@ public class GVendorSitesDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
     
     public GVendorSites getVendorDetails(long pk) {
         Session session = sessionFactory.getCurrentSession();
@@ -124,7 +129,10 @@ public class GVendorSitesDAO {
                 session.update(smRecord);  
             } else {
                 session.save(smRecord);
-            } 
+            }
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(session, smRecord.getVNumber(), smRecord.getBusinessUnit());
+            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(smRecord, latestSupplierRevision);
+            session.save(hist);
             tx.commit();
             session.close(); 
             isSuccess = true;
@@ -163,6 +171,9 @@ public class GVendorSitesDAO {
             gVendorSites.setBypassFaiManufacturing("F");
             gVendorSites.setBypassFaiRepair("F");
             session.saveOrUpdate(gVendorSites);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(session, gVendorSites.getVNumber(), gVendorSites.getBusinessUnit());
+            GVendorSitesHist hist = makeHistoryObjectForGVendorSites(gVendorSites, latestSupplierRevision);
+            session.save(hist);
             tx.commit();
             isSuccess = true;
         } catch (Exception e) {
@@ -175,5 +186,13 @@ public class GVendorSitesDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    private GVendorSitesHist makeHistoryObjectForGVendorSites(GVendorSites gVendorSites, long supplierRevision) {
+        GVendorSitesHist hist = new GVendorSitesHist();
+        BeanUtils.copyProperties(gVendorSites, hist);
+        hist.setSupplierRevision(supplierRevision);
+        hist.setGVendorSitesHistPk(0);
+        return hist;
     }
 }
