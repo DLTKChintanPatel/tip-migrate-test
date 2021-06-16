@@ -1,17 +1,17 @@
-// LINT_TAG 239D9954FAD078A7D3B354EAAFFCC5CAFA742CADA0E8681149EE11B59F6F3F7D
+// LINT_TAG AFC4043CB34CA2BC53B8BE7CCE533F0B72669DAC73A3A10B65DCA9BA47E768C8
 'use strict';
 import template from './rskProcessReportTypeList.html!text';
 import controller from './rskProcessReportTypeList.controller';
 
-let rskProcessReportTypeListComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let rskProcessReportTypeListComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default rskProcessReportTypeListComponent;

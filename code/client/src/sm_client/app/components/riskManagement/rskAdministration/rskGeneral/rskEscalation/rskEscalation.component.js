@@ -1,4 +1,4 @@
-// LINT_TAG 3D5C021E35A865F917DCDCE2D586B133DC8F8E7248D9231CB92200AA19239110
+// LINT_TAG 736B5670B83A5FBBD375E719A3467EAC01CF3D07D34DCAF050E7BEE46E97327
 'use strict';
 import template from './rskEscalation.html!text';
 import controller from './rskEscalationState.controller';
