@@ -1,4 +1,4 @@
-// LINT_TAG AF371ABF4E252964B7E2DC4A076F0839F6D9B943BCD180C3845CF8EB49CF849D
+// LINT_TAG F35C637DF3F150C7C4DDD72AB85673DD5AC3B42954AA93BAF9B6A108EB1C02E9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -36,11 +36,14 @@ public class InterfaceSAPService extends InterfaceERPService {
         String urlPrefix = "TIP/TIPQADATA_SRV_01/";
         String agentUrl = "";
         switch (agentName) {
+            case PERSONNEL:
+                agentUrl = "ethrSet?$filter=Pernr eq '%personnelNumber%' and  Aedtm eq datetime'%lastRanDate%'&";
+                break;
             case ITEM_MASTER:
-                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=NavItemPartNo&";
+                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
                 break;
             case COMMODITY:
-                agentUrl = "etcomcodeSet?%materialFilter%";
+                agentUrl = "etcomcodeSet?$filter= %materialFilter% Spras eq '%language%'&";
                 break;
             case CUSTOMER:
                 agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
@@ -70,11 +73,16 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = "etreceiverheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
                 break;
             case WORK_ORDER:
-                agentUrl = "";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOAssociation&";
                 break;
             case RCEIVER_OUT:
                 agentUrl = "etreceivercreateSet";
                 break;
+            case WORK_ORDER_BOM:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavBOMWOAssociation&";
+                break;
+            case WORK_ORDER_PICKLIST:
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'2010-01-23T00:00:00' &$expand=NavWOPlistAssociation&";
             default:
                 break;
         }

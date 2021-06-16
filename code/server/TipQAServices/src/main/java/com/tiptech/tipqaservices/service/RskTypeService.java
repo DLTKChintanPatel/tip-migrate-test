@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.RskType;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCaCdRel;
 //import com.tiptech.tipqadatamodel.domain.RskTypeCategoryCdRel;
@@ -53,7 +54,11 @@ import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveRequestDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeFactoryCdRelUpdateSaveResponseDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
@@ -75,6 +80,7 @@ import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypesForReportResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.context.annotation.Scope;
@@ -83,6 +89,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -542,19 +550,32 @@ public class RskTypeService {
 //        if (!isNull(dto)) {
 //            rskTypeDAO.deleteRskTypeFactoryCdRelRecord(dto.getRskType(), dto.getFactoryCode(), dto.getBusinessUnit());
 //        } else {
-//            response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
+//            response.setMessage("RSK_TYPE_FACTORY_CD_REL_NOT_FOUND");
 //        }
 //
 //        return response;
 //    }
-//
-//    public RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(RskTypeRequestDTO request) {
-//        RskTypeProcessCdRelListResponseDTO response = new RskTypeProcessCdRelListResponseDTO();
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<RskTypeProcessCdRelDTO> rskTypeProcessCdRelList = rskTypeDAO.getRskTypeProcessCdRelList(request.getType(), businessUnitList);
-//        response.setRskTypeProcessCdRelList(rskTypeProcessCdRelList);
-//        return response;
-//    }
+
+    public RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(RskTypeRequestDTO request) {
+        RskTypeProcessCdRelListResponseDTO response = new RskTypeProcessCdRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RskTypeProcessCdRelDTO> rskTypeProcessCdRelList = rskTypeDAO.getRskTypeProcessCdRelList(request.getType(), businessUnitList);
+        response.setRskTypeProcessCdRelList(rskTypeProcessCdRelList);
+        return response;
+    }
+
+    public RskTypesForReportResponseDTO getRskTypesForReport(BaseRequestDTO request) {
+        RskTypesForReportResponseDTO response = new RskTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        List<RskType> activeRskTypeRecords = rskTypeDAO.getRskTypeList(businessUnitList);
+        List<String> activeRskTypes = activeRskTypeRecords.stream().map(RskType::getType).distinct().sorted().collect(Collectors.toList());
+        response.setActiveRskTypes(activeRskTypes);
+
+        List<String> allRskTypes = rskTypeDAO.getAllRskTypeHist(businessUnitList);
+        response.setAllRskTypes(allRskTypes);
+        return response;
+    }
 //
 //    public RskTypeProcessCdRelUpdateSaveResponseDTO updateSaveRskTypeProcessCdRelRecord(RskTypeProcessCdRelUpdateSaveRequestDTO request) {
 //        RskTypeProcessCdRelUpdateSaveResponseDTO response = new RskTypeProcessCdRelUpdateSaveResponseDTO();

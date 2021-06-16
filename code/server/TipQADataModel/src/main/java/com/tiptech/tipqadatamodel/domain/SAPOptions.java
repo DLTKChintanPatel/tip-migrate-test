@@ -107,4 +107,13 @@ public class SAPOptions {
     @JsonProperty("receiverAllowableMovementTypes")
     public String receiverAllowableMovementTypes;
 
+    @JsonProperty("commodityLanguage")
+    public String commodityLanguage;
+
+    @JsonProperty("itemMasterLanguage")
+    public String itemMasterLanguage;
+
+    @JsonProperty("allowAblePersonnelNumber")
+    public String allowAblePersonnelNumber;
+
 }

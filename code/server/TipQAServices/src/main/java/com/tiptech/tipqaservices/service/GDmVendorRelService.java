@@ -49,6 +49,9 @@ public class GDmVendorRelService {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
+    @Autowired
+    private UtilService utilService;
+
     public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(GDmVendorRelRequestDTO req) throws Exception, Throwable {
         GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
         String success = "";
@@ -76,7 +79,8 @@ public class GDmVendorRelService {
                 gDmVendorRelObj.setDmsn(req.getDmsn());
                 gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
                 gDmVendorRelObj.setDateModified(dateUtils.getCurrentDBDate());
-                gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRelObj);
+                long latestRevision = gVendorDAO.getMaxSupplierRevision(vednor.getVNumber(), vednor.getBusinessUnit());
+                gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRelObj, latestRevision);
                 success = gDmVendorRelObj.getGDmVendorRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
                 response.setMessage(success);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -87,12 +91,14 @@ public class GDmVendorRelService {
         return response;
     }
 
-    public ResultDTO deleteGDmVendorRel(GDmVendorRel req) throws Exception {
+    public ResultDTO deleteGDmVendorRel(GDmVendorRel req) {
         ResultDTO response = new ResultDTO();
-        boolean isDeleted = false;
-        //GDmVendorRel gDmVendorRel = new GDmVendorRel();
-        //PropertyHelper.copyProperties(req, gDmVendorRel);
-        isDeleted = gDmVendorRelDAO.deleteGDmVendorsRel(req);
+        GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel( req.getDmsn(),
+                req.getSupplier(),
+                req.getSiteCode(),
+                req.getBusinessUnit() );
+        long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
+        boolean isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate());
         if (isDeleted) {
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
