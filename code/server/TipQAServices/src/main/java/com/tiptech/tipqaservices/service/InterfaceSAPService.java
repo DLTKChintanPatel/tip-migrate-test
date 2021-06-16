@@ -37,7 +37,7 @@ public class InterfaceSAPService extends InterfaceERPService {
         String agentUrl = "";
         switch (agentName) {
             case PERSONNEL:
-                agentUrl = "ethrSet?$filter= Aedtm eq datetime'2015-01-23T00:00:00'&";      // Need to fix date later
+                agentUrl = "ethrSet?$filter=Pernr eq '%personnelNumber%' and  Aedtm eq datetime'%lastRanDate%'&";
                 break;
             case ITEM_MASTER:
                 agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";

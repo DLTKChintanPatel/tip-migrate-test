@@ -10671,3 +10671,4 @@ RSK_NEW_MULTI_SELECT=NEW | New RSK Document
 PLEASE_SELECT_RSK_TYPE_BEFORE_CONTINUING=Please select RSK Type before continuing
 RISK_MANAGEMENT_RECORD=Risk Management Record
 RSK_NUMBER=RSK Number
+SAP_ALLOWABLE_PERSONNEL_NUMBER = Allowable Personnel Number (Pernr):

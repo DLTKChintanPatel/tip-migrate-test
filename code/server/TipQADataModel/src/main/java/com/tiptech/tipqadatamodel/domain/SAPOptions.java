@@ -113,4 +113,7 @@ public class SAPOptions {
     @JsonProperty("itemMasterLanguage")
     public String itemMasterLanguage;
 
+    @JsonProperty("allowAblePersonnelNumber")
+    public String allowAblePersonnelNumber;
+
 }
