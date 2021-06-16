@@ -1,4 +1,4 @@
-// LINT_TAG 794973B7A3AB11202F6F73D08C2BEDBAA828848F43FAD715A3A8F5F2E8CFF291
+// LINT_TAG D560260422CA70C1DC4DA4DB727D4D18AC6DBC3A3A50834FBE314FAA3F1AEBFB
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -463,7 +463,8 @@ public final class EnumTypes {
         PO_CLAUSE ("POClause"),
         SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
         WORK_ORDER_BOM("WorkOrderBOM"),
-        WORK_ORDER_PICKLIST("WorkOrderPickList");
+        WORK_ORDER_PICKLIST("WorkOrderPickList"),
+        WORK_ORDER_ROUTING("WorkOrderRouting");
 
         private final String value;
 
@@ -842,6 +843,22 @@ public final class EnumTypes {
         private final String value;
 
         SAP_MSGFN(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum SR_UPDATE_TYPE {
+        ADDED("ADDED"),
+        UPDATED("UPDATED"),
+        DELETED("DELETED");
+
+        private final String value;
+
+        SR_UPDATE_TYPE(String value) {
             this.value = value;
         }
 

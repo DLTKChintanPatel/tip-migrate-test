@@ -1,4 +1,4 @@
-// LINT_TAG F4AB862D957B3D9267E89C3CD4DA185324F9D46754BD11DF209A6C3E408D9864
+// LINT_TAG C226E8B0D8B2AB003902B5587B615934B823FBFCB65DB458020DEC76E63F7F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
+import com.tiptech.tipqadatamodel.domain.SrStatChangeHist;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
@@ -201,25 +202,26 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return response;
     }
     
-    public Boolean createOrUpdateSupplierStatus(SrStatChange srStatChange){
+    public Boolean createOrUpdateSupplierStatus(SrStatChange srStatChange, long latestSupplierRevision) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(srStatChange); 
+            session.saveOrUpdate(srStatChange);
+            SrStatChangeHist hist = makeHistoryObjectForSrStatChange(srStatChange, latestSupplierRevision);
+            session.save(hist);
             tx.commit();
-            session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
             if (tx != null) {
                 tx.rollback();
             }
-            session.close(); 
-            isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        } finally {
+            session.close();
+        }
         return isSuccess;
     }
     
@@ -234,7 +236,8 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return response;
     }
     
-    public boolean migrateStatusChange(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrStatChange> statsChange, List<Date> cDateList) {
+    public boolean migrateStatusChange(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit,
+                                       List<SrStatChange> statsChange, List<Date> cDateList, long latestSupplierRevision) {
 
         boolean response = false;
         try {
@@ -245,6 +248,8 @@ public class SupplierStatusCodesDAO extends BaseDAO{
                     BeanUtils.copyProperties(statChange, statChangeWithSite); 
                     statChangeWithSite.setSiteCode(siteCode);
                     session.save(statChangeWithSite);
+                    SrStatChangeHist hist = makeHistoryObjectForSrStatChange(statChangeWithSite, latestSupplierRevision);
+                    session.save(hist);
                 }
             }
             response = true;
@@ -304,5 +309,15 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             session.detach(status);
         }
         return response;
+    }
+
+
+    private SrStatChangeHist makeHistoryObjectForSrStatChange(SrStatChange srStatChange, long supplierRevision) {
+        SrStatChangeHist hist = new SrStatChangeHist();
+        BeanUtils.copyProperties(srStatChange, hist);
+        hist.setSupplierRevision(supplierRevision);
+        hist.setSrStatChangeHistPk(0);
+        hist.setRStatus("A");
+        return hist;
     }
 }

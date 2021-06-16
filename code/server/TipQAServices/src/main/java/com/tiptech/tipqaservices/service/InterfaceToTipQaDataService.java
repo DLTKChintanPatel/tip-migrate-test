@@ -1,4 +1,4 @@
-// LINT_TAG B83556A36277A11870043BC079BF94A6D91EA6B422E99108B4B89633F0B96656
+// LINT_TAG E3D1EF43F98E37AA22DA5DA8BD953C6ED187E795FB18FCF7E61E31E9878EE7F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -831,10 +831,10 @@ public class InterfaceToTipQaDataService {
         srStatChange.setVNumber(sites.getvNumber());
         srStatChange.setCDatetime(dateUtils.getDateTime());
         srStatChange.setBusinessUnit(sites.getBusinessUnit());
-        ;
         srStatChange.setCReason(newRecord ? "New Vendor / Site" : "'Vendor Address Change");
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(srStatChange.getVNumber(), srStatChange.getBusinessUnit());
         try {
-            stgVendorDAO.updateOrSaveObject(srStatChange);
+            supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange, latestSupplierRevision);
         } catch (Exception e) {
             throw e;
         }
@@ -890,7 +890,8 @@ public class InterfaceToTipQaDataService {
             gVendorSurvey.setSkipLotUseSupplier("F");
             gVendorSurvey.setBusinessUnit(businessUnit);
             gVendorSurvey.setSupplier(vNumber);
-            gVendorSurveyDAO.createOrUpdateVendorSurvey(gVendorSurvey);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorSurvey.getSupplier(), gVendorSurvey.getBusinessUnit());
+            gVendorSurveyDAO.createOrUpdateVendorSurvey(gVendorSurvey, latestSupplierRevision);
         }
 
         GVendorReportSetup gVendorReportSetup = gVendorReportSetupDAO.getGVendorReportSetup(businessUnit, vNumber,
@@ -906,7 +907,8 @@ public class InterfaceToTipQaDataService {
             gVendorReportSetup.setDestByFax("F");
             gVendorReportSetup.setUseAlertRating("F");
             gVendorReportSetup.setAlertUseRate("Q01");
-            gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorReportSetup.getSupplier(), gVendorReportSetup.getBusinessUnit());
+            gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup, latestSupplierRevision);
         }
 
         List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(srCategory, businessUnit, siteCode, vNumber);
@@ -4480,7 +4482,7 @@ public class InterfaceToTipQaDataService {
                                 vendorTypeList.add(vType);
                             }
 
-                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
+                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentDBDate());
                         } catch (Exception ex) {
                             ex.printStackTrace();
                             errorMessage = ex.getMessage();
@@ -4559,7 +4561,7 @@ public class InterfaceToTipQaDataService {
                             if ("F".equals(ASBSC)) {
                                 // unreachable block
                                 gVendor.setVStatus("U");
-                                gVendorDAO.saveOrUpdateGVendor(gVendor);
+                                gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentDBDate());
                             }
                             String siteCode = "T".equals(
                                     ASBSC) ? stgSites.getSiteCode() :
@@ -5041,8 +5043,12 @@ public class InterfaceToTipQaDataService {
             if (newRecord) {
                 boolean isSiteContactAdded = populateCustomerSiteInformationToSiteContact(stgSiteContacts, gCustomerSiteContacts);
                 if(!isSiteContactAdded) {
+                    String errorMessageForMissingSite = "InterfaceToTipQaDAO.processCustomerSiteContactSubAgent Error: Customer Site Not found for Customer Site Contact";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "InterfaceToTipQaDAO.processCustomerSiteContactSubAgent Error: Customer Site Not found for Customer Site Contact" , logs);
+                            errorMessageForMissingSite, logs);
+                    stgSiteContacts.setrStatus("E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), errorMessageForMissingSite, stgSiteContacts);
+                    stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
                     continue;
                 }
             } else {
@@ -7151,7 +7157,7 @@ public class InterfaceToTipQaDataService {
                             stgPersonnel.getPersonnelId(), logId, logs);
                     if (stgPersonnelBums == null || stgPersonnelBums.isEmpty()) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Personnel record: " + stgPersonnel.getPersonnelId() + " No TM Personnel BU Record " +
+                                "Personnel record: " + stgPersonnel.getPersonnelId() + " No TM Personnel BUM Record " +
                                         "found",
                                 logs);
                     } else {
@@ -7183,9 +7189,9 @@ public class InterfaceToTipQaDataService {
                             Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
                             tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
                                     tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
-
-                            //bum job starts. Only for tipqa
-                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
+                            
+                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                                    || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                                 processPersonnelBumJob(agentInfo, logId, logs, stgPersonnel.getPersonnelId(), tmPersonnel
                                         , stgPersonnelBum.getBusinessUnit());
                             }

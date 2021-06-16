@@ -1,4 +1,4 @@
-// LINT_TAG 687358C4CC18403A18FDB632EEBED74E7E7F03CE6EDE235B86ADC3175214F110
+// LINT_TAG 1F53DAA6C0099ABA180E6894403A48FF1E70A8289D7B9B8F00476B535DEABE75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,12 +22,11 @@ public class SAPOptions {
     @JsonProperty("CurrentSystemId")
     public int currentSystemId;
 
-    //Above field came from legacy and web does not need it
 
     @JsonProperty("SAPSystems")
     public List<SAPSystems> sapSystems;
 
-
+    //Above field came from legacy and web does not need it
 
     @JsonProperty("OverwriteSettings")
     public List<OverwriteSettings> overwriteSettings;
@@ -46,15 +45,6 @@ public class SAPOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
-
-    @JsonProperty("plantCodes")
-    public String plantCodes;
-
-    @JsonProperty("vendorOrganizationList")
-    public List<VendorOrganizationList> vendorOrganizationLists;
-
-    @JsonProperty("companyCodes")
-    public String companyCodes;
 
     @JsonProperty("purchaseType")
     public String purchaseType;
@@ -109,5 +99,11 @@ public class SAPOptions {
 
     @JsonProperty("commodityLanguage")
     public String commodityLanguage;
+
+    @JsonProperty("itemMasterLanguage")
+    public String itemMasterLanguage;
+
+    @JsonProperty("allowAblePersonnelNumber")
+    public String allowAblePersonnelNumber;
 
 }
