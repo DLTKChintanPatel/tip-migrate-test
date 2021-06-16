@@ -1,4 +1,4 @@
-// LINT_TAG E05B22F20DC03B8535FB8212C0ABE71AB8D19DD820BAFDCACB6F6F0B298A4807
+// LINT_TAG DCC9377B55C708A9FB7C0A7FCB04C2F9C693BCABF949E31800401132901CCE0C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -46,31 +46,23 @@ class SpcParametersController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
-            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     setRecord(record) {
@@ -78,9 +70,17 @@ class SpcParametersController extends ComponentController {
         this.Scope.$broadcast('SPC_PARAMETERS_RECORD_CHANGED');
     }
 
+    allowPrev () {
+        return this.domain.mapSourceGridData && !this.domain.creatingNewRecord && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext () {
+        return this.domain.mapSourceGridData && !this.domain.creatingNewRecord && this.domain.currentRecordIndex < this.domain.mapSourceGridData.length - 1;
+    }
+
     createNewSpcParameters() {
         this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
-        if (this.domain.gridData.length < 1) {
+        if (this.domain.originalGridData.length < 1) {
             this.domain.currentSelectedRecord = {
                 "skipToNext":                  "F",
                 "wdsBarCode":                  "F",
@@ -119,12 +119,12 @@ class SpcParametersController extends ComponentController {
             };
             this.domain.creatingNewRecord = true;
         } else {
-            if (this.domain.gridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
+            if (this.domain.originalGridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
                 let warningMessage = this.vari[0].SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedOriginalRecord);
-                        this.domain.currentSelectedRecord.spcsetupSn = Math.max(...this.domain.gridData.map(item => item.spcsetupSn)) + 1;
+                        this.domain.currentSelectedRecord.spcsetupSn = Math.max(...this.domain.originalGridData.map(item => item.spcsetupSn)) + 1;
                         this.domain.creatingNewRecord = true;
                         this.domain.currentSelectedRecord.revisionDate = null;
                         this.domain.currentSelectedRecord.revisedBy = this.userData.loginId;
@@ -167,15 +167,15 @@ class SpcParametersController extends ComponentController {
                 if (data.spcSetup != null) {
                     this.domain.currentSelectedRecord = data.spcSetup;
                     this.convertDataForUI(this.domain.currentSelectedRecord);
+                    this.domain.originalGridData.unshift(data.spcSetup);
+                    this.domain.mapSourceGridData.unshift(data.spcSetup);
+                    this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
-                    this.domain.gridData.unshift(data.spcSetup);
-                    this.domain.createMapSource();
                     this.domain.creatingNewRecord = false;
+                    this.Scope.$broadcast('SPC_PARAMETERS_RECORD_CHANGED');
                 }
             }
         });
-
-        this.Scope.$broadcast('SPC_PARAMETERS_RECORD_CHANGED');
     }
 
     convertDataForUI(item) {
@@ -245,6 +245,10 @@ class SpcParametersController extends ComponentController {
             }
         }
         return doLogout;
+    }
+
+    navToFormViewTab() {
+        this.$state.go('app.statisticalprocesscontrol.spcparameters.spcparametersgeneral');
     }
 }
 
