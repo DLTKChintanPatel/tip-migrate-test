@@ -1,4 +1,4 @@
-// LINT_TAG 44978841EDD2BD948CDE8CD1C040038AE8283B9C359E0BAA3B91C2C3B5D9C8B9
+// LINT_TAG 2A799F2AA21DD03B94BE317C90133983BFBAD1E614DCB514DAAF1EB7B7C58C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1191,6 +1191,14 @@ class DataService {
         } else {
             return this.doPut('deleteLoggedInUsers', params);
         }
+    }
+
+    loginSuccess(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('loginSuccess', params);
     }
     // Start NonconformanceClosureController
 
@@ -2510,7 +2518,6 @@ class DataService {
         return this.doPut('rsk/getRskTypeApprGroupRelList', params);
     }
 
-
     updateSaveCaApprGroupRelRecord(params) {
         return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
     }
@@ -2518,7 +2525,6 @@ class DataService {
     updateSaveRskApprGroupRelRecord(params) {
         return this.doPut('rsk/updateSaveRskApprGroupRelRecord', params);
     }
-
 
     deleteCaTypeApprGroupRelRecord(params) {
         return this.doPut('ca/deleteCaTypeApprGroupRelRecord', params);
@@ -2570,6 +2576,10 @@ class DataService {
 
     deleteCaTypeFactoryCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
     }
 
     getCaTypeProcessCdRelList(params) {
@@ -10076,6 +10086,17 @@ class DataService {
 
     saveOrUpdateRskType(params) {
         return this.doPut('rsk/saveOrUpdateRskType', params);
+    }
+
+    getRskAuxiliaryData(params) {
+        return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskTypesForReport(params) {
+        return this.doPut('rsk/getRskTypesForReport', params);
+    }
+    getRskTypeListforCurrentBu(params) {
+        return this.doPut('rsk/getRskTypeListForEscRsk', params);
     }
 
     lookupLotCode (params, hideLoadPanel = false) {

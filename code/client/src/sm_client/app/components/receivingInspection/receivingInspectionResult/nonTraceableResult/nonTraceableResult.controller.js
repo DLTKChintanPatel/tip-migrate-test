@@ -1,4 +1,4 @@
-// LINT_TAG A76512D4BDD2A9D994C6FA7247524ACD602F75DB66734DBEC015ED8BE359FA06
+// LINT_TAG BB1D67487EE2979D9B01EC22DADF38A01D25F50911B78B75B6160380B693A569
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -43,7 +43,7 @@ class NonTraceableResultController extends RIResultController {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
 
-        this.getAttachmentSettings();
+        this.getRIResultAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
@@ -250,6 +250,20 @@ class NonTraceableResultController extends RIResultController {
 
     getUILayoutView() {
         return [ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ];
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
+        if (this.inspectedQuantityView) {
+            this.inspectedQuantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        if (this.quantityView) {
+            this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        if (this.criticalView) {
+            this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     clearQuantities() {
