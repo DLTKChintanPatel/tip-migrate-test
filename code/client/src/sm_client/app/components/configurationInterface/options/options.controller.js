@@ -60,6 +60,7 @@ class optionsController extends configurationInterface {
                 }
                 if(this.queryData.mrpType == 'SAP') {
                     this.interfaceAgentOptionsData.commodityLanguage = this.interfaceAgentOptionsData.commodityLanguage || "E";
+                    this.interfaceAgentOptionsData.itemMasterLanguage = this.interfaceAgentOptionsData.itemMasterLanguage || "E";
                 }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
