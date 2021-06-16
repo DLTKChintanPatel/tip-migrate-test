@@ -1,4 +1,4 @@
-// LINT_TAG 7F006858F6E01FBE010ADF75425FB8D0CCCACB6B1D794DF49BCEADD99F9164A9
+// LINT_TAG 61B23929F5BFAF27C5F9A9753FEA855988799B70E98BB2F2821B02B801F4A666
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -314,17 +314,38 @@ class TraceableElementTransactionsController extends ComponentController {
                         angular.element( "#warningMessTraceElemTransParent" ).modal( "show" );
                     }
                 } else {
-                    if ( params.isUpdating && !params.isReactivating) {
+                    if (params.isCreating) {
+                        this.domain.traceElementTransactionsListFromDb.push(data.data.snTransHistRecord);
+                        this.domain.transDataGridResults.push(data.data.snTransHistRecord);
+                        this.domain.currentRecordIndex = this.domain.transDataGridResults.length - 1;
+                    } else if ( params.isUpdating && !params.isReactivating) {
+                        let rowIndex = this.domain.traceElementTransactionsListFromDb.indexOf( this.domain.selectedGridRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.traceElementTransactionsListFromDb[rowIndex] = data.data.snTransCurr;
+                        }
                         this.domain.transDataGridResults[this.domain.currentRecordIndex] = data.data.snTransHistRecord;
                     } else if (params.isDeleting || params.isReactivating) {
+                        if ( this.domain.traceElementTransactionsListFromDb && this.domain.traceElementTransactionsListFromDb.length > 0 ) {
+                            let rowIndex = this.domain.traceElementTransactionsListFromDb.indexOf( this.domain.selectedListRow );
+                            if ( rowIndex > -1 ) {
+                                this.domain.traceElementTransactionsListFromDb.splice( rowIndex, 1 );
+                            }
+                        }
                         if ( this.domain.transDataGridResults && this.domain.transDataGridResults.length > 0 ) {
-                            let rowIndex = this.domain.transDataGridResults.indexOf( this.domain.selectedGridRow );
+                            let rowIndex = this.domain.transDataGridResults.indexOf( this.domain.selectedListRow );
                             if ( rowIndex > -1 ) {
                                 this.domain.transDataGridResults.splice( rowIndex, 1 );
                             }
+                            if (this.domain.transDataGridResults.length > 0) {
+                                if (rowIndex > 0) {
+                                    this.domain.currentRecordIndex--;
+                                }
+                                this.setRecord(this.domain.transDataGridResults[this.currentRecordIndex]);
+                            } else {
+                                this.domain.selectedListRow = null;
+                                this.domain.originalRecord = null;
+                            }
                         }
-                        this.domain.selectedGridRow = null;
-                        this.domain.originalRecord = null;
                         this.$state.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
                         return;
                     }

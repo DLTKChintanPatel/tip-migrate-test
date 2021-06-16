@@ -1,9 +1,12 @@
-// LINT_TAG 421ECA51FF184044A8DB6E7DF859DD3810D55C6A4C1779C7F560F687E43149CF
+// LINT_TAG 8159DE33E2FA57E70FE7CE554C3684A5DB5E0BDC536D9082BDEF5640DBDBC754
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
 import GridController from '../../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick,
+    getQueryConfig, getToolBarConfig, initGridStateStoring,
+    getAllSortOptions } from '../../../../grid/grid.controller';
 
 class traceableElementTransactionsListController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsListService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -19,12 +22,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
 
         this.transGridContainer = 'transGridContainer';
         this.transGenericName = this.enums.SFE_TRANSACTIONS_GENERIC_NAME;
-        this.transDataGridResults = [];
         this.transGridData = [];
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.transGridData,
-            "paginate": false
-        } );
 
         var self = this;
 
@@ -68,25 +66,20 @@ class traceableElementTransactionsListController extends traceableElementTransac
             }
         } else {
             //TODO for Standalone.
-            this.transGridData = this.domain.transDataGridResults || this.domain.traceElementTransactionsListFromDb || [];
-            this.mapSource = new DevExpress.data.DataSource( {
-                "store":    this.transGridData,
-                "paginate": false
-            } );
-            this.transDataGridResults = this.transGridData;
-            this.domain.transDataGridResults = this.transDataGridResults;
-            // if(this.domain.newQueryExecuted){
-            //     this.firstLoad = true;
-            //     this.repaintGrid = true;
-            //     this.domain.newQueryExecuted = false;
-            //     this.domain.currentRecordIndex = 0;
-            // }
+            this.transGridData = this.domain.traceElementTransactionsListFromDb || [];
+            this.loadMapSource();
         }
     }
 
-    updateGridRow() {
-        let dataGrid = getGridInstance( this.transGridContainer );
-        dataGrid.selectRows(this.domain.selectedGridRow, false );
+    loadMapSource() {
+        this.mapSource = new DevExpress.data.DataSource( {
+            "store":    this.transGridData.slice(),
+            "paginate": false
+        } );
+        this.domain.transDataGridResults = this.mapSource.store()._array.slice();
+        this.firstLoad = true;
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     getTransactionsData () {
@@ -103,14 +96,10 @@ class traceableElementTransactionsListController extends traceableElementTransac
                 if ( data.message && data.messageType == 'ERROR' ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.traceElementTransactionsListFromDb = data.snTransHist;
                     this.transGridData = data.snTransHist;
-                    this.mapSource = new DevExpress.data.DataSource( {
-                        "store":    this.transGridData,
-                        "paginate": false
-                    } );
+                    this.loadMapSource();
                     this.clearDomainSelectedRow();
-                    this.transDataGridResults = this.transGridData;
-                    this.domain.transDataGridResults = this.transDataGridResults;
                 }
             } );
     }
@@ -140,45 +129,62 @@ class traceableElementTransactionsListController extends traceableElementTransac
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.transGridContainer );
+            let dataGrid = getGridInstance( this.transGridContainer );
             if (self.$state.current.name.includes("sfetransactions")) {
                 dataGrid.columnOption('batchNumber', 'visible', true);
             } else {
                 dataGrid.columnOption('batchNumber', 'visible', false);
             }
-            if (!this.domain.selectedGridRow) {
-                e.component.selectRowsByIndexes( 0 );
-                if ( e.component.getSelectedRowsData( 0 )[0] ) {
-                    this.domain.currentRecordIndex = 0;
-                    this.selectedGridRow = e.component.getSelectedRowsData( 0 )[0];
-                    this.setSelectedGridRow(this.selectedGridRow);
-                    // this.updateViews();
+
+            if (self.domain.traceElementTransactionsListFromDb && self.domain.traceElementTransactionsListFromDb.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedGridRow == null) {
+                        self.domain.selectedGridRow = self.domain.transDataGridResults[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.transDataGridResults.indexOf(self.domain.selectedGridRow);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
                 }
 
-                let filter = dataGrid.getCombinedFilter();
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
 
-                this.mapSource.filter( filter ? filter : null );
-                this.mapSource.sort( sortOptions ? sortOptions : null );
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                var self_ = this;
-                if ( filter || sortOptions ) {
-                    this.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.currentRecordIndex = 0;
-                            self_.domain.transDataGridResults = items;
-                            self_.selectedGridRow = items[0];
-                            self_.setSelectedGridRow(self_.selectedGridRow);
-                            dataGrid.selectRows( self_.selectedGridRow, false );
-                            // self_.updateViews();
-                        } );
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.transDataGridResults = self.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.transDataGridResults = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                            setTimeout(()=> {
+                                e.component.repaint();
+                            }, 100);
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
-            } else {
-                dataGrid.selectRows( this.domain.selectedGridRow, false );
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -198,7 +204,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.transGridContainer, self.transGenericName, self.gridConfigList, self.vari[0] );
+            getToolBarConfig( e, self, self.transGridContainer, self.transGenericName, self.gridConfigList, self.vari[0], false, gridConfig.columns );
         };
         return gridConfig;
     }
@@ -209,18 +215,33 @@ class traceableElementTransactionsListController extends traceableElementTransac
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.transGridContainer );
-        dataGrid.selectRows( this.domain.selectedGridRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentRecordIndex );
+        dataGrid.selectRows( this.domain.selectedGridRow, false ).then(()=>{
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 100);
+        });
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.transDataGridResults.indexOf(this.domain.selectedGridRow);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.transDataGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.selectedGridRow = this.domain.transDataGridResults[0];
+            } else {
+                this.clearGridSelection();
             }
+        }
+        this.changeSelectedRow();
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.selectedGridRow = null;
+        let dataGrid = getGridInstance(this.traceElementStatusListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
         }
     }
 
