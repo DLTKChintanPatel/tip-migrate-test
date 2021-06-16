@@ -229,7 +229,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for Delivery Performance Chart based On report setup parameter "Period to show"
-        long targetMonthsDeliveryPerformance = reportSetup.getPeriodsDelvryChart();
+        long targetMonthsDeliveryPerformance = reportSetup.getPeriodsDelvryChart() - 1;
         Date activityDateDeliveryPerformance = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsDeliveryPerformance));
         //endYear and endMonth are in the past
         int endYearDeliveryPerformance = DateUtils.getYearFromDate(activityDateDeliveryPerformance);
@@ -243,7 +243,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for Quality  Performance Chart based On report setup parameter "Period to show"
-        long targetMonthsQualityPerformance = reportSetup.getPeriodsQualityChart();
+        long targetMonthsQualityPerformance = reportSetup.getPeriodsQualityChart() - 1;
         Date activityDateQualityPerformance = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsQualityPerformance));
         //endYear and endMonth are in the past
         int endYearQualityPerformance = DateUtils.getYearFromDate(activityDateQualityPerformance);
