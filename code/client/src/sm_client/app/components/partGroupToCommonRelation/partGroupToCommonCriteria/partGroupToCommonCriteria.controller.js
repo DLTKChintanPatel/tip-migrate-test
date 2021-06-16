@@ -1,4 +1,4 @@
-// LINT_TAG A8E8455D2CC6E2D2B1008E9B8CBCB86AB8FF9215C5A97401BA48C6FDE7C02CD7
+// LINT_TAG F77770C006E7108598C5426A3D77CE5B40DF83AC7194F4076C8449EB53E6493
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -157,7 +157,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.relationNewRecord && options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord && !self.screenIsViewOnly) {
+                        if (!self.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true, ${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -174,7 +174,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (self.relationNewRecord && options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord && !self.screenIsViewOnly) {
+                        if (options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord && !self.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(${options.rowIndex})">`;
@@ -493,6 +493,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         if (this.isNewRow) {
             this.currentCriteriaRecord.criteriaCode = data[0].critCode;
             this.currentCriteriaRecord.description = data[0].critDesc;
+            this.relationDataEdited = true;
         } else {
             for (let i = 0; i < data.length; i++) {
                 var opToCrit = {
@@ -504,8 +505,14 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 params.pgToCritList.push(opToCrit);
             }
             this.partGroupToCommonCriteriaService.saveMultiplePartGroupToCommonCriteria(params).then(data2 => {
-                if (data2.message) {
+                if (data2.message && data2.message.includes("PartialUpdate")) {
+                    this.loadPartGroupCommonCriteriaList();
+                    data2.message = data2.message.replace("PartialUpdate", "");
                     this.warningMessage = data2.message;
+                    angular.element("#pgrpToCommonRelWarningModal").modal("show");
+                } else if (data2.message) {
+                    this.warningMessage = data2.message;
+                    angular.element("#pgrpToCommonRelWarningModal").modal("show");
                 } else {
                     this.loadPartGroupCommonCriteriaList();
                 }
