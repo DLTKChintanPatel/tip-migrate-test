@@ -1,4 +1,4 @@
-// LINT_TAG F20C974E6E2551B5E45C6BB32B40D835F4799AC6903EADA4D8060C8E616B2955
+// LINT_TAG E78C51A2068E79FBCAF29184FD64FC51E37753C98F0E42B795224256D32181EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -171,9 +171,14 @@ class SerialNumAssignmentsController extends ComponentController {
                 } else {
                     if ( params.isUpdating) {
                         data.data.gSerialAssignRecord.opdatetime = this.frmtDateToDate(data.data.gSerialAssignRecord.opdatetime);
+                        let rowIndex = this.domain.serialNumAssignmentsGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.serialNumAssignmentsGridData[rowIndex] = data.data.gSerialAssignRecord;
+                        }
                         this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex] = data.data.gSerialAssignRecord;
                     } else if (params.isCreating) {
                         data.data.gSerialAssignRecord.opdatetime = this.frmtDateToDate(data.data.gSerialAssignRecord.opdatetime);
+                        this.domain.serialNumAssignmentsGridData.push(data.data.gSerialAssignRecord);
                         this.domain.currentGridResults.push( data.data.gSerialAssignRecord );
                         this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting) {
@@ -188,13 +193,19 @@ class SerialNumAssignmentsController extends ComponentController {
                             if ( rowIndex > -1 ) {
                                 this.domain.currentGridResults.splice( rowIndex, 1 );
                             }
+                            if (this.domain.currentGridResults.length > 0) {
+                                if (rowIndex > 0) {
+                                    this.domain.currentSerialNumAssignmentsRecordIndex--;
+                                }
+                                this.setRecord(this.domain.currentGridResults[this.currentSerialNumAssignmentsRecordIndex], this, doBroadcast);
+                            } else {
+                                this.domain.selectedListRow = null;
+                                this.domain.originalRecord = null;
+                            }
                         }
-                        this.domain.selectedListRow = null;
-                        this.domain.originalRecord = null;
                         this.$state.go( "app.serialnumassignments.serialnumassignmentslist", {},  { "reload": 'app.serialnumassignments.serialnumassignmentslist' } );
                         return;
                     }
-
                     this.setRecord( data.data.gSerialAssignRecord, this.Scope, doBroadcast );
                 }
             });
