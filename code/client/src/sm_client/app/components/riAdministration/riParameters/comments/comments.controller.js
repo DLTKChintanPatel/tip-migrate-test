@@ -1,4 +1,4 @@
-// LINT_TAG 148E8AFFFBC42E85F6166DD627D3E09D2789815D69FE6AD5ADC29B00FAF862A5
+// LINT_TAG C6B2524C7D3F2A2D30E10C7329D068B18D8B3512AA423858CB9A240282ADB7AE
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -15,6 +15,7 @@ class CommentsController extends RiParametersController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.riParametersService = riParametersService;
         this.timeout = $timeout;
+        this.suppressSave = false;
         let self = this;
 
         this.getAttachmentSettings();
@@ -90,7 +91,7 @@ class CommentsController extends RiParametersController {
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
-        this.domain.recordIsEdited = true;
+        this.domain.recordIsEdited = this.domain.recordIsEdited || !this.suppressSave;
     }
 
     getEditorConfig() {
@@ -130,11 +131,13 @@ class CommentsController extends RiParametersController {
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
+                        this.suppressSave = true;
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.$state.go(super.getGoingToState());
                         });
                     } else {
+                        this.suppressSave = false;
                         this.hasSavedAttachmentBars = false;
                     }
                 }
