@@ -1,4 +1,4 @@
-// LINT_TAG 96189D04B99F4A3E4CBA041E23CFAEA75DD53C23E678DD23D7376726EF658B35
+// LINT_TAG 46124B6F312352D961C6CEB7DA62CCA1F8C6629B53E4CAD6D0BA1D2F8440C8CA
 'use strict';
 import $log from 'hlog';
 import ProductGroupController from '../productGroup.controller';
@@ -26,6 +26,7 @@ class ProductGroupQueryController extends ProductGroupController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

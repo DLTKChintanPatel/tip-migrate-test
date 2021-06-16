@@ -1,4 +1,4 @@
-// LINT_TAG B58468CCADE9B595DB688B490C9E8836D6AF86350063C044B675EC6BFF5231A1
+// LINT_TAG 77061E9E5EAF80600053CA467AEE989A9ED6D73425A583E9CE16B83086049A0B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,7 +30,7 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelTaskPlanTemplate";
         this.caTypeRelTaskPlanTemplateGenericName = this.enums.CA_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
-        
+
         this.setEditingBasedOnMenuItemAccess();
 
         if (!this.relationIsScreenReadOnly) {
@@ -44,7 +44,6 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
                 this.setEditingBasedOnMenuItemAccess();
             }
         });
-        
 
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);

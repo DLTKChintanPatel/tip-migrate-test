@@ -41,6 +41,7 @@ class RepairOrderQueryController extends RepairOrderController {
         if (this.userData.restrictCustomer) {
             this.domain.queryData.customerNumber = this.userData.restrictCustomer;
         }
+        this.domain.active = true;
     }
 
     queryData() {

@@ -1,4 +1,4 @@
-// LINT_TAG 7C09FBA09C53770D629B3911407EFDAA3BA7129D5FD7D7E7CCD72E76CA9DF68F
+// LINT_TAG 360D2D8C041A4AC69A8B39D800457BDF51A3DE686DBBDB0F35D5E7B5F055ECCD
 'use strict';
 
 class Enums {
@@ -1614,6 +1614,29 @@ class Enums {
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
 
+        // RSK Action History
+        this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";
+        this.RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName";
+
+        //RSK Subscription Grid
+        this.RSK_SUBSCRIPTION_GRID_CONTAINER = "rskSubscriptionGridContainer";
+        this.RSK_SUBSCRIPTION_GRID_GENERIC_NAME = "rskSubscriptionGridGenericName";
+
+        // RSK Approvals
+        this.RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer";
+        this.RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName";
+
+        //RSK Process List
+        this.RISK_MANAGEMENT_LIST_GRID_CONTAINER = "riskManagementGridContainer";
+        this.RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "riskManagementGridGenericName";
+
+        //RSK Escalation Grid
+        this.RSK_ESCALATION_LIST_GENERIC_NAME =  "rskEscalationListGenericName";
+        this.RSK_ESCALATION_LIST_GRID_CONTAINER =  "rskEscalationListContainer";
+
+        //RSK Process Report Type
+        this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "rskProcessReportTypeListGridContainer";
+        this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "rskProcessReportTypeListGridGenericName";
     }
 }
 

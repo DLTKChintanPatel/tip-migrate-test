@@ -1,4 +1,4 @@
-// LINT_TAG E908A3375862C5CB630BEFC95A6BBB37D5607561D15B4F7E63EF9CB6D0AFF407
+// LINT_TAG 73AED5CE19AF29954FAF417B3E4B1CE07AF4F800D0EC1C0965E56FA16C702808
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -93,6 +93,11 @@ class SpcPastResultsListController extends SpcPastResultsController {
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData;
                         this.domain.sessionAvailable = true;
                     }
+                    let key = {
+                        'sessionSn':    e.component.getSelectedRowsData(0)[0].sessionSn,
+                        'businessUnit': e.component.getSelectedRowsData(0)[0].businessUnit
+                    };
+                    dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
