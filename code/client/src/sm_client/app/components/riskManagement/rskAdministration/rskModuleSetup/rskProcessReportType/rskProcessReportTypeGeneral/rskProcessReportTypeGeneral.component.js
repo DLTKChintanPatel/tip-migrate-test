@@ -1,4 +1,4 @@
-// LINT_TAG 7FE63D6284C6D0282F6EB8959A777A2A07574B7525B2F2C3384CFFE8EA436D58
+// LINT_TAG C9F505FE4D0C203EE7920C81D962AD2224D564F00AB7E8424FF6C5CD3F700FDC
 'use strict';
 import template from './rskProcessReportTypeGeneral.html!text';
 // import controller from './rskProcessReportTypeGeneral.controller';

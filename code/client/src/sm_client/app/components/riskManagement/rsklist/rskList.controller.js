@@ -1,4 +1,4 @@
-// LINT_TAG DFFEF21552399F205077F9C528275E074E801E2B8AC06F92AA8FFC7CBFB3D90
+// LINT_TAG CAB976DA2B77D7D14C4456E1CCC597D38E84F429EB7B42DA917862905DB1185F
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class RskListController extends RiskManagementController {
     constructor ( rskListService, riskManagementService, dataService, riskManagementDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
-        super( 'rskList', dataService, riskManagementDomain, riskManagementService, $state, $stateParams,$q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super( 'rskList', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);

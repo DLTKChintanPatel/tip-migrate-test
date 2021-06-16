@@ -1,4 +1,4 @@
-// LINT_TAG 72DE8CBC025D7C8002F2C6021BC3B6747CA369188BF96ACE861218D4C0BC3C4D
+// LINT_TAG 19E4C6A437460A776622C1342C8D7B56EF22F33C8A5FDC975F53AA8031F2BA8
 'use strict';
 
 import $log from 'hlog';
@@ -9,7 +9,7 @@ import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../g
 class RskActionHistoryController extends RiskManagementController {
     constructor (rskActionHistoryService, dataService, riskManagementDomain, $state, $stateParams, $q, $scope, $compile, $timeout, riskManagementService, notificationService, messageDialogBoxService) {
         super('rskActionHistory', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
-        
+
         this.rskActionHistoryService = rskActionHistoryService;
         this.rskActionHistoryGridContainer = this.enums.RSK_ACTION_HISTORY_GRID_CONTAINER;
         this.rskActionHistoryGenericName = this.enums.RSK_ACTION_HISTORY_GENERIC_NAME;

@@ -1,4 +1,4 @@
-// LINT_TAG 1EEFBFB80C2DD4F5E4C9CF4C31D294BF66E7289B8BF0C2A9B63936D4FF96F576
+// LINT_TAG C3BE7F54CAE1BFF4F32A6E5834770427D00B6000833366F43A98403A769C9DC2
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,7 +30,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelCorrectiveAction";
         this.gridGenericName = this.enums.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME;
-        
+
         this.setEditingBasedOnMenuItemAccess();
 
         if (!this.relationIsScreenReadOnly) {
@@ -44,7 +44,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
                 this.setEditingBasedOnMenuItemAccess();
             }
         });
-        
+
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
