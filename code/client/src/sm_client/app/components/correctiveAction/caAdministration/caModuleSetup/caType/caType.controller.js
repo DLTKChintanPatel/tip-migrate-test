@@ -1,4 +1,4 @@
-// LINT_TAG 1F45C07743CB7A4C5C989A52A08DDD941FB3565D384C3DCBAC81C748DB82CB8A
+// LINT_TAG 641B563669062505691D0E52B79FEE7ADA8E89ACEC08EC66EA0EC2BEA8E9C3FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -14,6 +14,7 @@ class CaTypeController extends ComponentController {
         this.caTypeService = caTypeService;
         this.useHistory = null;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -184,31 +185,33 @@ class CaTypeController extends ComponentController {
             "useHistory":   this.useHistory
         };
         if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
-            this.caTypeService.updateSaveCaTypeRecord(params).then(data => {
-                if (data.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.useHistory = true;
-                            } else {
-                                this.useHistory = false;
-                            }
-                            this.saveChanges();
-                        });
-                } else if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.useHistory = null;
-                    this.domain.currentSelectedRecordOriginalData = data.caTypeRecord;
-                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
-                    this.domain.updateCaTypeGridData();
-                    this.domain.clearFlags();
-                    this.Scope.$broadcast("CA_TYPE_RECORD_CHANGED");
-                    this.Scope.$broadcast("SAVE_CONFIGURATION");
-                }
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.caTypeService.updateSaveCaTypeRecord(params).then(data => {
+                    if (data.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.useHistory = true;
+                                } else {
+                                    this.useHistory = false;
+                                }
+                                this.saveChanges();
+                            });
+                    } else if (data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.useHistory = null;
+                        this.domain.currentSelectedRecordOriginalData = data.caTypeRecord;
+                        this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
+                        this.domain.updateCaTypeGridData();
+                        this.domain.clearFlags();
+                        this.Scope.$broadcast("CA_TYPE_RECORD_CHANGED");
+                        this.Scope.$broadcast("SAVE_CONFIGURATION");
+                    }
+                });
             });
         } else {
             this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -216,9 +219,11 @@ class CaTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
-        this.domain.clearFlags();
-        this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
+        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
+            this.domain.clearFlags();
+            this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
+        });
     }
 
     getNewCAType() {
