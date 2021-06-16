@@ -1,4 +1,4 @@
-// LINT_TAG D1222603AA6F5A6F3CD8E9BCED959EFAA91BA00C64A81A52FFC52EC446302CF8
+// LINT_TAG D01BECDE64C3EB4C7C8F54C0E6BEC4541C0ECB02E9E7F0D0D7A205DB873C3A0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -251,7 +251,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setLastname(personnelObject.get("Nachn").asText());
         personnel.setPhone(personnelObject.get("Telnr").asText());
         personnel.setEmail(personnelObject.get("UsridLong").asText());
-        
+        personnel.setHostLastModifiedDate(parseDateFromJSON(personnelObject.get("Aedtm").asText()));
         return personnel;
     }
 
@@ -483,6 +483,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PERSONNEL");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PERSONNEL, lastRan);
             try {
@@ -494,6 +495,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     List<JsonNode> hostPersonnelList = sortJSONByDate(hostPersonnel, "Aedtm", null);
                     for (JsonNode personnelObject : hostPersonnelList) {
                         StgPersonnel stgPersonnel = populatePersonnelFromJSON(personnelObject, agentInfo);
+                        stgPersonnel.setHostLastImportDate(hostLastImportDate);
 
                         agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Personnel record: " + stgPersonnel.getPersonnelId());

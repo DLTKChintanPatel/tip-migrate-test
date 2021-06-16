@@ -1,4 +1,4 @@
-// LINT_TAG B83556A36277A11870043BC079BF94A6D91EA6B422E99108B4B89633F0B96656
+// LINT_TAG 600AF93D7AA8AADE8AED1EC16CEF072761454490D079904D691835CD1F2B059A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7151,7 +7151,7 @@ public class InterfaceToTipQaDataService {
                             stgPersonnel.getPersonnelId(), logId, logs);
                     if (stgPersonnelBums == null || stgPersonnelBums.isEmpty()) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Personnel record: " + stgPersonnel.getPersonnelId() + " No TM Personnel BU Record " +
+                                "Personnel record: " + stgPersonnel.getPersonnelId() + " No TM Personnel BUM Record " +
                                         "found",
                                 logs);
                     } else {
@@ -7183,9 +7183,9 @@ public class InterfaceToTipQaDataService {
                             Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
                             tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
                                     tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
-
-                            //bum job starts. Only for tipqa
-                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
+                            
+                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                                    || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                                 processPersonnelBumJob(agentInfo, logId, logs, stgPersonnel.getPersonnelId(), tmPersonnel
                                         , stgPersonnelBum.getBusinessUnit());
                             }
