@@ -1,4 +1,4 @@
-// LINT_TAG F462AEB3484ED48071CAA9993C5C9D21F1B70B65B45FCB1A0C344CD35ED7335
+// LINT_TAG 417DC15645871FEBB214F9FDE5C18A18A3B5C69AE2970968D127BB9DA9AE081
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1456,7 +1456,7 @@ public class ShopFloorDAO extends BaseDAO {
     public List<SnTransactionsDTO> getTransactionsHistory ( List<String> businessUnitList, String businessUnit, String partNumber, long stepOrder, long subStepOrder, String workOrder ) {
         List<SnTransactionsDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder( 4092 );
-        sql.append( "   SELECT SN_TRANS_HIST.SERIALNUM,\n"
+        sql.append( "   SELECT DISTINCT SN_TRANS_HIST.SERIALNUM,\n"
                 + "         SN_TRANS_HIST.PART_NUMBER, \n"
                 + "         SN_TRANS_HIST.OPERATION, \n"
                 + "         SN_TRANS_HIST.OPDATETIME, \n"
