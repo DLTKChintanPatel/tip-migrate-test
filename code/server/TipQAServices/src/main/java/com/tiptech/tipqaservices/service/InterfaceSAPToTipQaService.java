@@ -1,4 +1,4 @@
-// LINT_TAG 2FF5691D79280F9C2A98E8A0E416B64E97DE277941F2867ADACD963D7BE86B06
+// LINT_TAG F7F2A3E88CAD6211C47E40B8D120F545ADB7D96EBC1F276724B046B49FE6CBFE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -899,27 +899,28 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgPoLineItem stgPoLineItem = new StgPoLineItem();
         stgPoLineItem.generateDefaultValues(agentInfo);
         stgPoLineItem.setPoNumber(poLineObject.get("Ebeln").asText());
-        stgPoLineItem.setReleaseNum(1L);
         stgPoLineItem.setPoLine(poLineObject.get("Ebelp").asLong());
-        stgPoLineItem.setShipmentNum(1L);
-        stgPoLineItem.setShipmentQty(poLineObject.get("Menge").asLong());
-        stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
-        stgPoLineItem.setDateMrpNeeded(parseDateFromJSON(poLineObject.get("Slfdt").asText()));
-        stgPoLineItem.setDateOrgPromised(parseDateFromJSON(poLineObject.get("Eindt").asText()));
         stgPoLineItem.setPartNumber(poLineObject.get("Ematn").asText());
         stgPoLineItem.setPartRevision(poLineObject.get("Revlv").asText());
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
-        stgPoLineItem.setInspRequired("X".equalsIgnoreCase(poLineObject.get("Insmk").asText()) ? "T" : "F");
-        stgPoLineItem.setPurchaseType(poLineObject.get("Bsart").asText());
         stgPoLineItem.setContractHeader(poLineObject.get("Konnr").asText());
         stgPoLineItem.setContractLineItem(poLineObject.get("Ktpnr").asLong());
-        stgPoLineItem.setPoLineStatus("O");
+        stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
+        stgPoLineItem.setInspRequired("X".equalsIgnoreCase(poLineObject.get("Insmk").asText()) ? "T" : "F");
         stgPoLineItem.setHostOrganization(poLineObject.get("Werks").asText());
+        stgPoLineItem.setShipmentQty(poLineObject.get("Menge").asLong());
+        stgPoLineItem.setDateMrpNeeded(parseDateFromJSON(poLineObject.get("Slfdt").asText()));
+        stgPoLineItem.setDateOrgPromised(parseDateFromJSON(poLineObject.get("Eindt").asText()));
+        stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText()));
+        stgPoLineItem.setTransType(getTransType(poLineObject.get("Loekz").asText()));
+        stgPoLineItem.setPurchaseType(poLineObject.get("Bsart").asText());
         stgPoLineItem.setPurchaseHeaderText(poLineObject.get("Hdrtxt").asText());
         stgPoLineItem.setPurchaseText(poLineObject.get("Itmtxt").asText());
-        stgPoLineItem.setTransType(getTransType(poLineObject.get("Loekz").asText()));
         stgPoLineItem.setHostLastModifiedDate(parseDateFromJSON(poLineObject.get("Aedat").asText()));
-        stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText()));
+        //default value
+        stgPoLineItem.setReleaseNum(1L);
+        stgPoLineItem.setShipmentNum(1L);
+        stgPoLineItem.setPoLineStatus("O");
         return stgPoLineItem;
     }
 
@@ -972,7 +973,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     Date maxDateForCurrentPlantCode = lastRan;
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, logDTO);
-                    for(JsonNode hostPoLineObject : hostPoLineItems) {
+                    List<JsonNode> hostPoLineItemList = sortJSONByDate(hostPoLineItems, "Aedat", null);
+                    for(JsonNode hostPoLineObject : hostPoLineItemList) {
                         StgPoLineItem stgPoLineItem = populatePoLineItemFormJSON(hostPoLineObject, agentInfo);
                         stgPoLineItem.setHostLastImportDate(hostLastImportDate);
                         agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
