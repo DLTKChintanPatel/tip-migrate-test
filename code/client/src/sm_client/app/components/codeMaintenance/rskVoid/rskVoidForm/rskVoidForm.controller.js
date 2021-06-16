@@ -1,4 +1,4 @@
-// LINT_TAG 188963782FCD58D50B2B3A71D17347F03074EB2DD29EA3A041E0817933616EC6
+// LINT_TAG 468010CC89334F0CE407274C4AA3DF128198B36302F45826274013CEC7FC7CF3
 'use strict';
 import $log from 'hlog';
 import rskVoidController from '../rskVoid.controller';
@@ -46,7 +46,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "rsknumber",
-                "helpdoc_key": "RSK_NUMBER"
+                "helpdoc_key":    "RSK_NUMBER"
             },
             {
                 "id":             "rskType",
@@ -60,7 +60,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "rskType",
-                "helpdoc_key": "RSK_TYPE"
+                "helpdoc_key":    "RSK_TYPE"
             },
             {
                 "id":             "rskStatus",
@@ -74,7 +74,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      3,
                 "bindValue":      "rskStatus",
-                "helpdoc_key": "RSK_STATUS"
+                "helpdoc_key":    "RSK_STATUS"
             },
             {
                 "id":             "rskPn",
@@ -88,7 +88,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      50,
                 "bindValue":      "rskPn",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":    "PART_NUMBER"
             },
             {
                 "id":             "rskPo",
@@ -102,7 +102,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      20,
                 "bindValue":      "rskPo",
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":    "PO_NUMBER"
             },
             {
                 "id":             "rskSummary",
@@ -116,7 +116,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      255,
                 "bindValue":      "rskSummary",
-                "helpdoc_key": "SUMMARY"
+                "helpdoc_key":    "SUMMARY"
             },
             {
                 "id":             "rskWhoResp",
@@ -130,7 +130,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "rskWhoResp",
-                "helpdoc_key": "ASSIGNED_TO"
+                "helpdoc_key":    "ASSIGNED_TO"
             },
             {
                 "id":             "whoModified",
@@ -144,7 +144,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "whoModified",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -157,7 +157,7 @@ class rskVoidFormController extends rskVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "bindValue":      "dateModified",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "businessUnit",
@@ -171,7 +171,7 @@ class rskVoidFormController extends rskVoidController {
                 "dataSourceName": "query",
                 "maxlength":      3,
                 "bindValue":      "businessUnit",
-                "helpdoc_key": "BUSINESS_UNIT"
+                "helpdoc_key":    "BUSINESS_UNIT"
             }
         ];
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 1E6434CF0B044023FEDAA84D072450AE3C05805243C0ED66829DBA3812ECA6D3
+// LINT_TAG BA45DD5647C056BE4FB9FFEDC0648B6F405C50B2F6D938C6586700B434D065E7
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,15 +7,15 @@ import rskProcessReportTypeListComponent from './rskProcessReportTypeList.compon
 import rskProcessReportTypeListService from './rskProcessReportTypeList.svc';
 
 let rskProcessReportTypeList = angular.module('rskProcessReportTypeList', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.rskprocessreporttype.rskprocessreporttypelist', {
-                url: '/rskprocessreporttypelist',
-                template: '<rskprocessreporttypelist></rskprocessreporttypelist>'
+                "url":      '/rskprocessreporttypelist',
+                "template": '<rskprocessreporttypelist></rskprocessreporttypelist>'
             });
     })
     .directive('rskprocessreporttypelist', rskProcessReportTypeListComponent)

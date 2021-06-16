@@ -1,4 +1,4 @@
-// LINT_TAG B6D34FD8534802DE63DB9F9B978293474E592A38E5BB1D92C2174A874F8FBC7A
+// LINT_TAG 3F9CC86FEF4ADB30A13B2515C2AE6C2F37C43D0A4BEBF697D370EC6CE594B407
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,15 +10,15 @@ import rskProcessReportTypeBodyAndClosingComponent from './rskProcessReportTypeB
 import rskProcessReportTypeBodyAndClosingService from './rskProcessReportTypeBodyAndClosing.svc';
 
 let rskProcessReportTypeBodyAndClosing = angular.module('rskProcessReportTypeBodyAndClosing', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.rskprocessreporttype.rskprocessreporttypebodyandclosing', {
-                url: '/rskprocessreporttypebodyandclosing',
-                template: '<rskprocessreporttypebodyandclosing></rskprocessreporttypebodyandclosing>'
+                "url":      '/rskprocessreporttypebodyandclosing',
+                "template": '<rskprocessreporttypebodyandclosing></rskprocessreporttypebodyandclosing>'
             });
     })
     .directive('rskprocessreporttypebodyandclosing', rskProcessReportTypeBodyAndClosingComponent)

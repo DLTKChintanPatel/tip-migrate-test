@@ -1,4 +1,4 @@
-// LINT_TAG E856080B9833E0D8239C2FFD62F7DBC03C9DC8ED5250F4476406757B88DED0FF
+// LINT_TAG EB85C4C67DFA5841C9AC43F587B9728C96C2ABA0D913032D44EA30141609231
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskmanagement.controller';
@@ -6,8 +6,8 @@ import RiskManagementController from '../riskmanagement.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class RskClosureController extends RiskManagementController {
-    constructor ( rskClosureService, dataService, $state,$stateParams, $q, $scope, $location, $timeout, rskTypeDomain, messageDialogBoxService, $compile, notificationService ) {
-        super( 'rskClosure', dataService, riskManagementDomain,riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
+    constructor ( rskClosureService, dataService, $state, $stateParams, $q, $scope, $location, $timeout, rskTypeDomain, messageDialogBoxService, $compile, notificationService ) {
+        super( 'rskClosure', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
 
         this.stateName = $state.current.name;
         this.rskClosureService = rskClosureService;
@@ -546,8 +546,8 @@ class RskClosureController extends RiskManagementController {
                 let params = {
                     "rsklineClsList": rskClosureList,
                     "rsksn":          this.rskRecord.rsksn,
-                    "businessUnit":  this.userData.businessUnit,
-                    "loginId":       this.userData.loginId
+                    "businessUnit":   this.userData.businessUnit,
+                    "loginId":        this.userData.loginId
                 };
 
                 this.domain.clearMemoText();
@@ -960,7 +960,7 @@ class RskClosureController extends RiskManagementController {
         let params = {
             "nextState":    'CLS',
             "currentState": this.rskRecord.rskStatus,
-            "rsksn":         this.rskRecord.rsksn,
+            "rsksn":        this.rskRecord.rsksn,
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "reassignTo":   reassignTo,
