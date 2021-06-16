@@ -1352,57 +1352,41 @@ class CaFollowUpController extends CorrectiveActionController {
 
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
-        let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "caType":         this.caType.type,
-            "useCaToStdText": this.caType.useCaToStdText
+
+        this.standardTextGridData = [];
+        let params1 = {
+            "standardText": {
+                "appliesToCaFollowup": 'T',
+                "businessUnit":        this.userData.businessUnit,
+                "RStatus":             'A'
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
         };
-        this.caFollowUpService.getStandardText( params )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.standardTextGridData = data.standardTexts;
-                    let params1 = {
-                        "standardText": {
-                            "appliesToCaFollowup": 'T',
-                            "businessUnit":        this.userData.businessUnit,
-                            "RStatus":             'A'
-                        },
-                        "businessUnit": this.userData.businessUnit,
-                        "rStatus":      'A'
-                    };
-                    this.caFollowUpService.getStandardTextList(params1).then(data1 => {
-                        if ( data1.message ) {
-                            this.$state.go( 'error', { "data": data1.message } );
-                        } else {
-                            for (let standardText of data1.standardTextList) {
-                                if (standardText.appliesToCaFollowup == 'T') {
-                                    //Avoid duplicate insertions into the array
-                                    if (!this.standardTextGridData.some(e => (
-                                        e.messagenum === standardText.shortDesc &&
+        this.caFollowUpService.getStandardTextList(params1).then(data1 => {
+            if ( data1.message ) {
+                this.$state.go( 'error', { "data": data1.message } );
+            } else {
+                for (let standardText of data1.standardTextList) {
+                    if (standardText.appliesToCaFollowup == 'T') {
+                        //Avoid duplicate insertions into the array
+                        if (!this.standardTextGridData.some(e => (
+                            e.messagenum === standardText.shortDesc &&
                                             e.businessUnit === standardText.businessUnit))) {
-                                        this.standardTextGridData.push({
-                                            "moduleType":             "G",
-                                            "messagenum":             standardText.shortDesc,
-                                            "standMessMtsn":          standardText.standardTextMtsn,
-                                            "attachmentGrp":          standardText.attachmentGrp,
-                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                            "businessUnit":           standardText.businessUnit
-                                        });
-                                    }
-                                }
-                            }
+                            this.standardTextGridData.push({
+                                "moduleType":             "G",
+                                "messagenum":             standardText.shortDesc,
+                                "standMessMtsn":          standardText.standardTextMtsn,
+                                "attachmentGrp":          standardText.attachmentGrp,
+                                "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                "businessUnit":           standardText.businessUnit
+                            });
                         }
-                    });
-                    // if ( data.standardTexts ) {
-                    //     this.standardTextGridData = data.standardTexts;
-                    // } else {
-                    //     this.standardTextGridData = [];
-                    // }
+                    }
                 }
-            } );
+            }
+        });
+
         angular.element( '#standardTextSelect' ).modal( 'show' );
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 87573E828AA2846F73DFCD0F07FD011EB145D98081B7916C8C08E8E45EAE3422
+// LINT_TAG 310A98C65F0ACEAF350EF5A09BE8945BCB5EFE24516FAA02E8B727A51AA8A41F
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -11,6 +11,7 @@ class ncTaskPlanTemplateDomain {
         this.templateNameDataEdited = false;
         this.templateNameList = [];
         this.originalGridData = [];
+        this.taskCodeDataEdited = false;
     }
 
     clear () {

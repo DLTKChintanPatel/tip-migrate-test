@@ -7,16 +7,15 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class RskListController extends RiskManagementController {
     constructor ( rskListService, riskManagementService, dataService, riskManagementDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
-        super( 'rskList', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
-
+        super( 'rskList', dataService, riskManagementDomain, riskManagementService, $state, $stateParams,$q, $scope, $timeout, messageDialogBoxService, notificationService);
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
 
         this.rskListService = rskListService;
-        this.rskListGridContainer = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
-        this.rskListGenericName = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
+        this.rskListGridContainer = this.enums.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
+        this.rskListGenericName = this.enums.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
         this.rskListgridCanEdit = false;
         this.firstLoad = true;
         this.rskListGridData = [];
