@@ -1,4 +1,4 @@
-// LINT_TAG C3A5FCD21247CBEDFC894894609516AF819131619B5CBAFBFDB3FCFAEED74A1B
+// LINT_TAG 2B72B13360BD110EEA9ADD141E81A795122EE1B3D40213002188A88EFF030679
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -726,7 +726,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgPersonnelBum.class, "personnelBum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgPersonnelBumJob.class, "personnelBumJob");
                     classes.add(columnsSet3);
                 }
@@ -1859,7 +1859,7 @@ public class InterfaceService {
                         personnelBumGridDataQueryDTO.setFilterOptions(personnelChildTableFilterOptions);
                         List<StgPersonnelBum> stgPersonnelBumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(personnelBumGridDataQueryDTO);
                         gridResults.setStgPersonnelBumData(stgPersonnelBumData);
-                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                             AgentMaintenanceGridDataQueryDTO<StgPersonnelBumJob> personnelBumJobGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPersonnelBumJob.class, request, false);
                             personnelBumJobGridDataQueryDTO.setHostMrpType(null);
                             personnelBumJobGridDataQueryDTO.setFilterOptions(personnelChildTableFilterOptions);

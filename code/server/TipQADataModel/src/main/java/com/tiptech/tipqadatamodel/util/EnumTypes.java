@@ -463,7 +463,8 @@ public final class EnumTypes {
         PO_CLAUSE ("POClause"),
         SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
         WORK_ORDER_BOM("WorkOrderBOM"),
-        WORK_ORDER_PICKLIST("WorkOrderPickList");
+        WORK_ORDER_PICKLIST("WorkOrderPickList"),
+        WORK_ORDER_ROUTING("WorkOrderRouting");
 
         private final String value;
 
