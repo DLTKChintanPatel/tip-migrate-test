@@ -1,4 +1,4 @@
-// LINT_TAG B9113F4140798C2BA62F266ECF1233C3BA6DCDA2456972CC2DC4E3E998B64E1A
+// LINT_TAG 179F6AB18980CF1073721E23E5A0FADF65F96AB4B0949868EB27CDF9504C182C
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,7 @@ class SnParamsDomain {
         this.currentGridResults = [];
         this.criteriaStatusList = [];
         this.recordNotEditing = true;
+        this.gridSettings = {};
     }
 
     clear () {
@@ -32,6 +33,7 @@ class SnParamsDomain {
         this.currentSnParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.gridSettings = {};
     }
 
     getSelectedListRow() {
