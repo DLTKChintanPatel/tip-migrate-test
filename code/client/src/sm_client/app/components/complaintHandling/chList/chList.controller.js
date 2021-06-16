@@ -1,4 +1,4 @@
-// LINT_TAG EB288C1024B8895AE5C115035874120E8C71F03A1DFC1A134430060FB59FBBC5
+// LINT_TAG A50C0F2B0A68850B89F0BF7322E1904FFA626CEBD948F2EC76CB955C10ED2E44
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -305,7 +305,7 @@ class ChListController extends ComplaintHandlingController {
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        //gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
