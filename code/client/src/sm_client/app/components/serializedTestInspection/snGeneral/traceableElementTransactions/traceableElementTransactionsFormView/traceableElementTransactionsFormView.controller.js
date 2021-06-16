@@ -753,14 +753,14 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
 
                 if (element.elementType === 'timeLapseEvent') {
-                    this.getMinStepSn().then(minStepSn => {
+                    if (this.isFromSfe && this.sfeDomain.currentOperationInfo) {
                         var dataFetchParams = {
                             "businessUnit": this.userData.businessUnit,
                             "gOperationPk": this.sfeDomain.currentOperationInfo.operation.goperationPk,
                             "gUiElementPk": element.guiElementsPk,
                             "opCodeRevision": this.sfeDomain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                             "workOrder":    this.sfeDomain.selectedWorkOrderData.workOrder,
-                            "snsn":         minStepSn,
+                            "snsn":         this.elementIdSn,
                             "screenName":   "specificInstructions"
                         };
                         this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
@@ -795,7 +795,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                                 }
                             }
                         });
-                    });
+                    }
                 }
                 if (element.elementType === 'customDataCalculation') {
                     element.dataFetched = false;
