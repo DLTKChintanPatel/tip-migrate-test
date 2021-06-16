@@ -112,6 +112,7 @@ class DataSegmentFindFormController {
             "appliesToCH":            self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
             "appliesToSR":            self.appliesToSR == true ? "T" : (self.appliesToSR == false ? 'F' : self.appliesToSR),
             "appliesToAPQ":           self.appliesToAPQ == true ? "T" : (self.appliesToAPQ == false ? 'F' : self.appliesToAPQ),
+            "appliesToRSK":           self.appliesToRSK == true ? "T" : (self.appliesToRSK == false ? 'F' : self.appliesToRSK),
             "dataCaptureLevel":       self.dataCaptureLevel,
             "isFromDataSegmentQuery": true,
             "machineCapable":         null // self.isFromSpecificInstruction ? "F" : null
@@ -316,6 +317,15 @@ class DataSegmentFindFormController {
                     let cellvalue = (data.appliesToAPQ == 'T' || data.appliesToAPQ == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToRSK',
+                "caption":            lang.APPLIES_TO_RSK,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToRSK == 'T' || data.appliesToRSK == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;
@@ -348,7 +358,8 @@ class DataSegmentFindFormController {
         this.appliesToIP = self.isFromIP ? true : undefined;
         this.appliesToSR = self.isFromSR ? true : undefined;
         this.appliesToAPQ = self.isFromAPQ ? true : undefined;
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ) {
+        this.appliesToRSK = self.isFromRSK ? true : undefined;
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK) {
             this.appliesToOperation = undefined;
         }
     }
@@ -388,6 +399,7 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.isFromGT = params && params.appliesTo == 'GT';
         self.isFromSR = params && params.appliesTo == 'SR';
         self.isFromAPQ = params && params.appliesTo == 'APQ';
+        self.isFromRSK = params && params.appliesTo == 'RSK';
         self.setup();
     }
     parentScope = pageScope;
