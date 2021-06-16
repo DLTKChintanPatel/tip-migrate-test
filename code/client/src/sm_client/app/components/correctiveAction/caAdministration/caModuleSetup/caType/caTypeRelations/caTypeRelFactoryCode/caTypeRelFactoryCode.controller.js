@@ -1,4 +1,4 @@
-// LINT_TAG 7879A8890D5F45BE6243DD6BFCD109B0BD182A409DF4A5027C5CA9B2086B3348
+// LINT_TAG A2BFDB2EA7846019B5D636BB844B2D423DA9AD86F3ED7D721752283FF8191D6
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,7 +30,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelFactoryCode";
         this.gridGenericName = this.enums.CA_TYPE_REL_FACTORY_CODE_GENERIC_NAME;
-        
+
         this.setEditingBasedOnMenuItemAccess();
 
         if (!this.relationIsScreenReadOnly) {
@@ -44,7 +44,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
                 this.setEditingBasedOnMenuItemAccess();
             }
         });
-        
+
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
@@ -96,7 +96,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);

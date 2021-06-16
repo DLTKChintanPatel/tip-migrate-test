@@ -15,21 +15,19 @@
                                 <label>{{vm.vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyNew" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:0')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escNotifyNew" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Warn_User')" />
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WCA_ONLY}}</label>
+                                <label>{{vm.vari[0].WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWca" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:1')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escNotifyWp" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WP_STAR, 'Warn_User')" />
                             </div>
                         </div>
                     </div>
@@ -41,21 +39,8 @@
                                 <label>{{vm.vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWa" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:2')" >
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WFL_STAR}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WFL_STAR, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:3')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escNotifyWa" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Warn_User')" />
                             </div>
                         </div>
                     </div>
@@ -67,30 +52,20 @@
                                 <label>{{vm.vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escNotifyWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Warn_User', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:4')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escNotifyWcl" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Warn_User')" />
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-xs-12 col-sm-12">
-                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue"  ng-model="vm.domain.currentSelectedRecord.rskTypeExt.useDateEffectivenessDue" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL, 'Use_Date_Effectivenss_Due_For_CA_Status_WCL', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:5')"/>
-                            <label>{{vm.vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL}}</label>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <input id="notiTempltWarnUser" type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.rskTypeExt.notiTempltWarnUser"
-                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltWarnUser')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:6')"/>
-                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
+                        <input id="notifiTempltWarnUser" type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltWarnUser"
+                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notifiTempltWarnUser')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                        <span ng-click="vm.openNotificationTemplateFindForm('notifiTempltWarnUser')"
                             ng-hide="vm.domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -108,21 +83,19 @@
                                 <label>{{vm.vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueNew" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:7')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escOverdueNew" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Escalation')" />
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WCA_ONLY}}</label>
+                                <label>{{vm.vari[0].WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWca" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:8')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escOverdueWp" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WP_STAR, 'Escalation')" />
                             </div>
                         </div>
                     </div>
@@ -134,21 +107,8 @@
                                 <label>{{vm.vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWa" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:9')" >
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-4 col-sm-6">
-                                <label>{{vm.vari[0].WFL_STAR}}</label>
-                            </div>
-                            <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWfl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WFL_STAR, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:10')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escOverdueWa" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY,'Escalation')" />
                             </div>
                         </div>
                     </div>
@@ -160,21 +120,20 @@
                                 <label>{{vm.vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.escOverdueWcl" max="999" onkeypress="if(this.value.length == 3) return false;"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Escalation', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:11')" >
+                                <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escOverdueWcl" max="999"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Escalation')" />
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="row equal-margin">
+                <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                        <label>{{vm.vari[0].ESCALATATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <input id="notiTempltEscalation" type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.rskTypeExt.notiTempltEscalation"
-                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltEscalation')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:12')"/>
-                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
+                        <input id="notifiTempltEscalation" type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltEscalation"
+                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notifiTempltEscalation')" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION_TEMPLATE, 'Escalation_Template')" />
+                        <span ng-click="vm.openNotificationTemplateFindForm('notifiTempltEscalation')"
                             ng-hide="vm.domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -186,29 +145,16 @@
             <div class="col-md-9 col-xs-12 col-sm-9">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TASK_PLANNING}}">{{vm.vari[0].TASK_PLANNING}}</legend>
-                    <label>{{vm.vari[0].ESCALATION_FOR_OVERDUE_TASK_PLAN_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-xs-12 col-sm-12">
                             <fieldset class="scheduler-border">
                                 <div class="row">
                                     <div class="col-md-12 col-xs-12 col-sm-12">
                                         <div>
-                                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.rskTypeExt.reqTaskActionDueDate" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_For', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:13')" />
+                                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.reqTaskActionDueDate" ng-change="vm.dataModified()"
+                                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_For')" />
                                             <label>{{vm.vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
                                         </div>
-                                        <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CA_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION}}">{{vm.vari[0].CA_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
-                                            <div class="row margin-btn-rows">
-                                                <div class="col-md-6 col-sm-12">
-                                                    <label>{{vm.vari[0].PRIOR_TO_WAITING_FOLLOW_UP}}</label>
-                                                    <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" value="P" ng-model="vm.domain.currentSelectedRecord.rskTypeExt.statusForTaskEmail" ng-change="vm.dataModified(); vm.domain.currentSelectedRecord.rskTypeExt.sendTaskEmailPrior = 'F'; vm.domain.currentSelectedRecord.rskTypeExt.sendTaskEmailApproved = 'F' " ng-focus="vm.helpModalListener(vm.vari[0].PRIOR_TO_WAITING_FOLLOW_UP, 'Prior_To_Waiting_Follow_Up', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:14')" />
-                                                </div>
-                                                <div class="col-md-6 col-sm-12">
-                                                    <label>{{vm.vari[0].WAITING_FOLLOW_UP}}</label>
-                                                    <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" value="W"  ng-model="vm.domain.currentSelectedRecord.rskTypeExt.statusForTaskEmail" ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_FOLLOW_UP, 'Waiting_Follow_Up', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:15')" />
-                                                </div>
-                                            </div>
-                                        </fieldset>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -219,19 +165,15 @@
                                                 <div class="col-md-12 col-xs-12 col-sm-12">
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.rskTypeExt.sendTaskEmailAssigned" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:16')"/>
+                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.sendTaskEmailAssigned" ng-change="vm.dataModified()"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned')" />
                                                             <label>{{vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.rskTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.rskTypeExt.sendTaskEmailApproved" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_CA_APPROVED, 'Send_Email_When_CA_Approved', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:17')"/>
-                                                            <label>{{vm.vari[0].SEND_EMAIL_WHEN_CA_APPROVED}}</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row margin-btn-rows">
-                                                        <div class="col-md-6 col-sm-6">
-                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.rskTypeExt.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.rskTypeExt.sendTaskEmailPrior" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Previous_Task_In_Sequence_Is_Completed', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:18')"/>
+                                                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.newRecord || (vm.domain.currentSelectedRecord.statusForTaskEmail == 'P')"  ng-model="vm.domain.currentSelectedRecord.sendTaskEmailPrior" ng-change="vm.dataModified()"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Prev_Task_In_Sequence_Is_Completed')" />
                                                             <label>{{vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
                                                         </div>
                                                     </div>
@@ -245,12 +187,12 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                            <label>{{vm.vari[0].TASK_PLAN_TEMPLATE}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.rskTypeExt.notiTempltAssigned"
-                                ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltAssigned')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Escalation_Template', '9acdf33f96ddd659a1035efeff236cd0976a549ca55b044bccc144ab192f92c4:19')"/>
-                            <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
+                            <input id="notifiTempltTaskCompleted" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltTaskCompleted"
+                                ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notifiTempltTaskCompleted')" ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN_TEMPLATE, 'Task_Plan_Template')" />
+                            <span ng-click="vm.openNotificationTemplateFindForm('notifiTempltTaskCompleted')"
                                 ng-hide="vm.domain.isScreenReadOnly"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -262,7 +204,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 text-right">
-            <label>{{vm.vari[0].FIELD_ALSO_APPLIES_TO_CA_TASK_PLANNING_ESCALATION}}</label>
+            <label>{{vm.vari[0].FIELD_ALSO_APPLIES_TO_RSK_TASK_PLANNING_ESCALATION}}</label>
         </div>
     </div>
 </div>
