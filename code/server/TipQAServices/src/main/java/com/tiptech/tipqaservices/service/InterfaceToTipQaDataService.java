@@ -1,4 +1,4 @@
-// LINT_TAG B83556A36277A11870043BC079BF94A6D91EA6B422E99108B4B89633F0B96656
+// LINT_TAG E3D1EF43F98E37AA22DA5DA8BD953C6ED187E795FB18FCF7E61E31E9878EE7F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5041,8 +5041,12 @@ public class InterfaceToTipQaDataService {
             if (newRecord) {
                 boolean isSiteContactAdded = populateCustomerSiteInformationToSiteContact(stgSiteContacts, gCustomerSiteContacts);
                 if(!isSiteContactAdded) {
+                    String errorMessageForMissingSite = "InterfaceToTipQaDAO.processCustomerSiteContactSubAgent Error: Customer Site Not found for Customer Site Contact";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "InterfaceToTipQaDAO.processCustomerSiteContactSubAgent Error: Customer Site Not found for Customer Site Contact" , logs);
+                            errorMessageForMissingSite, logs);
+                    stgSiteContacts.setrStatus("E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), errorMessageForMissingSite, stgSiteContacts);
+                    stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
                     continue;
                 }
             } else {
