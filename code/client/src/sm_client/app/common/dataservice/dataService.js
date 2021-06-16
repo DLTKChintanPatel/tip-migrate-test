@@ -10095,6 +10095,9 @@ class DataService {
     getRskTypesForReport(params) {
         return this.doPut('rsk/getRskTypesForReport', params);
     }
+    getRskTypeListforCurrentBu(params) {
+        return this.doPut('rsk/getRskTypeListForEscRsk', params);
+    }
 
     lookupLotCode (params, hideLoadPanel = false) {
         return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);

@@ -203,7 +203,7 @@ import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
 import rskVoid from './codeMaintenance/rskVoid/rskVoid';
-import rskEscalation from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskTypeNotifications/rskEscalation/rskEscalation';
+import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';

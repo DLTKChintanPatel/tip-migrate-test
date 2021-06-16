@@ -4152,7 +4152,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskEscalation1121'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.rskescalation.escalation",
+                                        "url":        "app.rskescalation.rskescalationquery",
                                         "parentName": "app.rskescalation",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation1121 ? this.userData.menuAccessMap.RSKfrmRskEscalation1121.accessType : "N"
                                     },

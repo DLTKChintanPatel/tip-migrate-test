@@ -1627,6 +1627,10 @@ class Enums {
         this.RISK_MANAGEMENT_LIST_GRID_CONTAINER = "riskManagementGridContainer";
         this.RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "riskManagementGridGenericName";
 
+        //RSK Escalation Grid
+        this.RSK_ESCALATION_LIST_GENERIC_NAME =  "rskEscalationListGenericName";
+        this.RSK_ESCALATION_LIST_GRID_CONTAINER =  "rskEscalationListContainer";
+
     }
 }
 
