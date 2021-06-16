@@ -1,4 +1,4 @@
-// LINT_TAG B741536487B133878E32691737184781EFD4FBACFC03CE7786E19F0B17FC84DB
+// LINT_TAG 5E47BDDEF9A64E3B84109303EE369EC474293303E47F8E6602D1C074630E26A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +73,9 @@ import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.BaseSupplierChildHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseSupplierHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.BaseSupplierHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.PartValidateRequestDTO;
@@ -1277,6 +1280,194 @@ public class SupplierMasterController {
         }
         return response;
     }
-    
-    
+
+    @RequestMapping(value = "sm/supplierHistory", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getSupplierHistory(@RequestBody BaseSupplierHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getSupplierHistory(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "sm/supplierProcessCapability/history", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getCapabilitiesBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getCapabilitiesBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "sm/getPartStatusBySupplierRevision", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getPartStatusBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getPartStatusBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/supplierAddress/history", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getAddressesBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getAddressesBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/supplierReportSetup/history", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getSupplierReportSetupBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getSupplierReportSetupBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/getPartCertificationBySupplierRevision", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getPartCertificationBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getPartCertificationBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/supplierStatus/history", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getSupplierStatusBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getSupplierStatusBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/getCommodityStatusBySupplierRevision", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getCommodityStatusBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getCommodityStatusBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/currentRating/history", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getSupplierCurrentRatingBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getSupplierCurrentRatingBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/getDocumentsForSupplierRevision", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getDocumentsForSupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getDocumentsForSupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/surveyResults/history", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getSupplierSurveyResultsBySupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getSupplierSurveyResultsBySupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/getSubtiersForSupplierRevision", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseSupplierHistoryListResponseDTO getSubtiersForSupplierRevision(@RequestBody BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getSubtiersForSupplierRevision(req);
+            }
+        } catch (Exception e) {
+            response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

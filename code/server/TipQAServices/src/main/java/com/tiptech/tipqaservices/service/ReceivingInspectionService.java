@@ -8225,7 +8225,8 @@ public class ReceivingInspectionService {
             if(!isNull(gVendor) && !isNull(gVendorSites)){
                 GVendorSubtiers gVendorSubtiers = gVendorSubtiersDAO.getGVendorSubtiersRecord(gVendor.getGVendorPk(), gVendorSites.getGVendorSitesPk());
                 if(isNull(gVendorSubtiers)){
-                    gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk());
+                    long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorSites.getVNumber(), gVendorSites.getBusinessUnit());
+                    gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk(), latestSupplierRevision);
                 }
             }
         }

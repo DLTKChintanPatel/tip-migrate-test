@@ -1,4 +1,4 @@
-// LINT_TAG C7ED8A04ED61745D89A89CE10B89EC2FC7321287FCC7A177B2365CD0171F48C2
+// LINT_TAG D560260422CA70C1DC4DA4DB727D4D18AC6DBC3A3A50834FBE314FAA3F1AEBFB
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -843,6 +843,22 @@ public final class EnumTypes {
         private final String value;
 
         SAP_MSGFN(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum SR_UPDATE_TYPE {
+        ADDED("ADDED"),
+        UPDATED("UPDATED"),
+        DELETED("DELETED");
+
+        private final String value;
+
+        SR_UPDATE_TYPE(String value) {
             this.value = value;
         }
 

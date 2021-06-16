@@ -1,4 +1,4 @@
-// LINT_TAG 3C0B67D671F673A2B5D886AB7293B7FBBE46DDCBAF711F5B3D56D94F480096EF
+// LINT_TAG 998D2D86C5C3ED5CCCE86EC2F63093DD0ED952C990E49F30A60EC3374796B0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterHistDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
@@ -51,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
@@ -98,8 +100,17 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.SmAddressHistory;
+import com.tiptech.tipqadatamodel.dto.SmCommodityStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SmCurrentRatingHistory;
+import com.tiptech.tipqadatamodel.dto.SmDocumentHistory;
+import com.tiptech.tipqadatamodel.dto.SmPartCertificationHistory;
+import com.tiptech.tipqadatamodel.dto.SmPartStatusHistory;
+import com.tiptech.tipqadatamodel.dto.SmProcessCapabilityHistory;
+import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
+import com.tiptech.tipqadatamodel.dto.SmSupplierStatusHistory;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
@@ -113,18 +124,21 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierHistory;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierContactDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierHistory;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSurveyResultsHistory;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
@@ -146,6 +160,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.BaseSupplierChildHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseSupplierHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.BaseSupplierHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -355,6 +372,12 @@ public class SupplierMasterService {
     private InterfaceService interfaceService;
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private SupplierMasterHistDAO supplierMasterHistDAO;
+
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
 
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
@@ -637,7 +660,7 @@ public class SupplierMasterService {
             }
             // Insert/updateRelation record into CORRECT/history table.
             if ( canSave ) {
-                isSuccess = gVendorDAO.updateSmRecord( smRecord );//
+                isSuccess = gVendorDAO.updateSmRecord( smRecord, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate() );//
                 if ( isSuccess ) {
                     //update category qic data
                     if(!smRecord.getSrCategory().equals(originalSmRecord.getSrCategory())){
@@ -721,7 +744,7 @@ public class SupplierMasterService {
         SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
         GVendor smRecord = gVendorDAO.getGVendor( request.getSupplierNumber(), request.getBusinessUnit() );
         smRecord.setRStatus( action );
-        boolean isSuccess = gVendorDAO.updateSmRecord( smRecord );//
+        boolean isSuccess = gVendorDAO.updateSmRecord( smRecord, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate() );//
         response.setIsSuccess( isSuccess );
         return response;
     }
@@ -907,8 +930,9 @@ public class SupplierMasterService {
         // get site pk
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
         // insert site xref
-        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk() );
+        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
 
         if ( link == null ) {
             response.setMessage( "SUBTIER_CREATE_FAILED" );
@@ -927,7 +951,8 @@ public class SupplierMasterService {
         GVendor subvend = gVendorDAO.getGVendor( req.getDelSubtierNumber(), req.getBusinessUnit() );
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
-        boolean success = gVendorSubtierDAO.DeleteSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk() );
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
+        boolean success = gVendorSubtierDAO.DeleteSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
 
         if ( !success ) {
             response.setMessage( "SUBTIER_DELETE_FAILED" );
@@ -1119,7 +1144,8 @@ public class SupplierMasterService {
         }
 
         if ( canSave ) {
-            isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey( smRecord );
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smRecord.getSupplier(), smRecord.getBusinessUnit());
+            isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey( smRecord, latestSupplierRevision );
             if ( isSuccess ) {
                 response.setSmRecord( smRecord );
             }
@@ -1152,6 +1178,9 @@ public class SupplierMasterService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         List<ProcessCapabilityDTO> capabilitiesFromDb = supplierProcessCapabilityDAO.getCapabilitiesBySupplier( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList );
         List<ProcessCapabilityDTO> supplierCapabilities = req.getProcessCapabilities();
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
+        String currentUser = utilService.getCurrentLoginId();
+        Date currentDate = dateUtils.getCurrentDBDate();
         for ( int j = 0; j < capabilitiesFromDb.size(); j++ ) {
             boolean found = false;
             for ( int i = 0; i < supplierCapabilities.size(); i++ ) {
@@ -1164,7 +1193,7 @@ public class SupplierMasterService {
             if ( !found ) {
                 SrPCodes srPCodes = new SrPCodes();
                 BeanUtils.copyProperties( capabilitiesFromDb.get( j ), srPCodes );
-                boolean success = supplierProcessCapabilityDAO.deleteProcessCapability( srPCodes );
+                boolean success = supplierProcessCapabilityDAO.deleteProcessCapability( srPCodes, latestSupplierRevision, currentUser, currentDate );
                 response.setSuccess(success);
             }
         }
@@ -1200,7 +1229,7 @@ public class SupplierMasterService {
 
             if ( canSave ) {
                 this.updateSrPCode( srPCode, req );
-                boolean success = supplierProcessCapabilityDAO.updateSupplierProcessCapability( srPCode );
+                boolean success = supplierProcessCapabilityDAO.updateSupplierProcessCapability( srPCode, latestSupplierRevision);
 //                if (success && (supplierCapability.getBusinessUnit().equals(supplierCapability.getOrigBusinessUnit()))) {
 //                    //Don't do anything on delete
 //                    //Don't do anything when process code is coming from MBU
@@ -1309,7 +1338,8 @@ public class SupplierMasterService {
             }
             // Insert/updateRelation record into G_VENDOR_REPORT_SETUP table.
             if ( canSave ) {
-                isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup( smRecord );
+                long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smRecord.getSupplier(), smRecord.getBusinessUnit());
+                isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup( smRecord, latestSupplierRevision );
                 if ( isSuccess ) {
                     response.setSmRecord( smRecord );
                 }
@@ -1423,14 +1453,15 @@ public class SupplierMasterService {
         supplierStatus.setCDatetime( dateUtils.getCurrentDBDate() );
         supplierStatus.setLoginid( req.getLoginId() );
         supplierStatus.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
-        Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus( supplierStatus );
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(supplierStatus.getVNumber(), supplierStatus.getBusinessUnit());
+        Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus, latestSupplierRevision);
 
         //Update status in G_VENDOR
         GVendor vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getBusinessUnit() );
         if( !req.isManageSupplierBySiteCode()) {
             vendor.setVStatus( supplierStatus.getNewStatus() );
             vendor.setSupplierStatus(supplierStatus.getSupplierStatus());
-            gVendorDAO.updateSmRecord( vendor );
+            gVendorDAO.updateSmRecord( vendor, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate() );
         }
         
 
@@ -1559,8 +1590,8 @@ public class SupplierMasterService {
         // set who and date
         partStatus.setWhoModified( userId );
         partStatus.setDateModified( now );
-
-        boolean success = srPartNumberStatusDAO.updateSmRecord( partStatus );
+        long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
+        boolean success = srPartNumberStatusDAO.updateSmRecord( partStatus, supplierRevision);
         response.setIsSuccess( success );
         response.setSmRecord( partStatus );
         return response;
@@ -1600,7 +1631,8 @@ public class SupplierMasterService {
                 req.getSiteCode(),
                 req.getBusinessUnit(),
                 req.getHostOrganization() );
-        boolean response = supplierMasterDAO.deletePartStatus( partStatus.getSrPartNumberStatusPk() );
+        long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
+        boolean response = srPartNumberStatusDAO.deletePartNumberStatus(partStatus, supplierRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate());
         if ( response ) {
             this.updateGHostPartStatus( req, true );
         }
@@ -1614,6 +1646,10 @@ public class SupplierMasterService {
         List<SrCommodityStatusSaveRequestDTO> commodityRecords = req.getCommodityRecords();
         
         SrCommodityStatus partStatus = null;
+        long latestSupplierRevision = 1L;
+        if(!commodityRecords.isEmpty()) {
+            latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(commodityRecords.get(0).getSupplierNumber(), commodityRecords.get(0).getBusinessUnit());
+        }
         for ( SrCommodityStatusSaveRequestDTO record : commodityRecords ) {
             partStatus = srCommodityStatusDAO.getCommodityStatus( record.getCommRefNum(), record.getSupplierNumber(), record.getSiteCode(), record.getBusinessUnit() );
             if ( partStatus == null ) {
@@ -1624,7 +1660,7 @@ public class SupplierMasterService {
             SrCommodityStatus commodityStatus = new SrCommodityStatus();
             BeanUtils.copyProperties( record, commodityStatus, "" );
 
-            boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus );
+            boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus, latestSupplierRevision );
 
             if ( success ) {
                 srCommodityStatusDAO.updateGHostVendorCommodityStatus( record.getBusinessUnit(), record.getSupplierNumber(), record.getSupplierStatus(), record.getSiteCode(), record.getCommRefNum() );
@@ -1656,6 +1692,7 @@ public class SupplierMasterService {
 
     public SrCommodityStatusSaveResponseDTO saveSrCommodityStatus ( SrCommodityStatusSaveRequestDTO req ) throws Exception {
         SrCommodityStatusSaveResponseDTO response = new SrCommodityStatusSaveResponseDTO();
+        long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
         SrCommodityStatus commodityStatus = srCommodityStatusDAO.getCommodityStatus(req.getCommRefNum(), req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit());
         if(isNull(commodityStatus)){
             commodityStatus = new SrCommodityStatus();
@@ -1663,7 +1700,7 @@ public class SupplierMasterService {
         String[] ignoreProperties = {"hostMrpType", "hostOrganization", "hostLastImportDate"};
         BeanUtils.copyProperties( req, commodityStatus, ignoreProperties );
 
-        boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus );
+        boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus, latestSupplierRevision );
 
         if ( success ) {
             BeanUtils.copyProperties( commodityStatus, req );
@@ -1832,7 +1869,8 @@ public class SupplierMasterService {
         if ( commodityStatus == null ) {
             return false;
         } else {
-            result = supplierMasterDAO.deleteCommodityStatus( commodityStatus.getSrCommodityStatusPk() );
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
+            result = srCommodityStatusDAO.deleteCommodityStatus( commodityStatus, latestSupplierRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate());
         }
         // mark G_HOST record deleted
         if ( result ) {
@@ -2195,8 +2233,8 @@ public class SupplierMasterService {
             gDmVendorRel.setSupplier( req.getSupplier() );
             gDmVendorRel.setWhoModified( req.getOwner() );
             gDmVendorRel.setDateModified(dateUtils.getCurrentDBDate());
-
-            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, session );
+            long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
+            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, supplierRevision, session);
 
             // aging
             DmAging aging = new DmAging();
@@ -2260,8 +2298,8 @@ public class SupplierMasterService {
             gDmVendorRel.setSupplier( req.getSupplier() );
             gDmVendorRel.setWhoModified( req.getOwner() );
             gDmVendorRel.setDateModified( req.getDateModified() );
-
-            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
+            long supplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
+            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, supplierRevision );
         }
 
         return response;
@@ -2275,7 +2313,8 @@ public class SupplierMasterService {
                 req.getSupplier(),
                 req.getSiteCode(),
                 req.getBusinessUnit() );
-        success = gDmVendorRelDAO.deleteGDmVendorRel( gDmVendorRel );
+        long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
+        success = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate());
 
         return success;
     }
@@ -2637,6 +2676,134 @@ public class SupplierMasterService {
         SrPwadmin srPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SrPwadmin.class);
         SrPwAdminResponseDTO response = new SrPwAdminResponseDTO();
         response.setSrPwadmin(srPwadmin);
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierHistory(BaseSupplierHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<GVendorHist> entityHistory = supplierMasterHistDAO.getSupplierHistoryList(req.getSupplierNumber(), req.getBusinessUnit());
+        for(GVendorHist hist: entityHistory) {
+            SupplierHistory supplierHistory = new SupplierHistory();
+            BeanUtils.copyProperties(hist, supplierHistory);
+            response.addHistoryRecord(supplierHistory);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getCapabilitiesBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmProcessCapabilityHistory> historyList = supplierMasterHistDAO.getCapabilitiesBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(),
+                businessUnitService.getBusinessUnitList(req.getBusinessUnit()));
+        for(SmProcessCapabilityHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getPartStatusBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmPartStatusHistory> historyList = supplierMasterHistDAO.getPartStatusHistory(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmPartStatusHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getAddressesBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmAddressHistory> historyList = supplierMasterHistDAO.getAddressesBySupplierRevision(req.getSupplierNumber(),
+                req.isActivateSupplierBySiteCode() ? req.getSiteCode(): null,
+                req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmAddressHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierReportSetupBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmReportSetupHistory> historyList = supplierMasterHistDAO.getSupplierReportSetupBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmReportSetupHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getCommodityStatusBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmCommodityStatusHistory> historyList = supplierMasterHistDAO.getCommodityStatusBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmCommodityStatusHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getDocumentsForSupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmDocumentHistory> historyList = supplierMasterHistDAO.getDocumentsForSupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmDocumentHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSubtiersForSupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        GVendorSites site = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+        if(site != null) {
+            List<SubtierSupplierHistory> historyList = supplierMasterHistDAO.getSubtiersForSupplierRevision(site.getGVendorSitesPk(), req.getSupplierRevision());
+            for(SubtierSupplierHistory hist: historyList) {
+                response.addHistoryRecord(hist);
+            }
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getPartCertificationBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmPartCertificationHistory> historyList = supplierMasterHistDAO.getPartCertificationBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(),
+                businessUnitService.getBusinessUnitList(req.getBusinessUnit()));
+        for(SmPartCertificationHistory hist: historyList) {
+            if (!exportLicenseSvc.exportRestricted(hist.getPartNumber(), "", true)) {
+                response.addHistoryRecord(hist);
+            }
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierStatusBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmSupplierStatusHistory> historyList = supplierMasterHistDAO.getSupplierStatusBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmSupplierStatusHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierCurrentRatingBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SmCurrentRatingHistory> historyList = supplierMasterHistDAO.getSupplierCurrentRatingBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SmCurrentRatingHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
+        return response;
+    }
+
+    public BaseSupplierHistoryListResponseDTO getSupplierSurveyResultsBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
+        BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
+        List<SupplierSurveyResultsHistory> historyList = supplierMasterHistDAO.getSupplierSurveyResultsBySupplierRevision(req.getSupplierNumber(),
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+        for(SupplierSurveyResultsHistory hist: historyList) {
+            response.addHistoryRecord(hist);
+        }
         return response;
     }
 }

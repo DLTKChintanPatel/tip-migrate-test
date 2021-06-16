@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GVendorSubtiersHist;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
@@ -29,7 +30,16 @@ public class GVendorSubtiersDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
-    public GVendorSubtiers CreateSubtierLink(long GVendorSitePK, long GVendorPK) {
+    private GVendorSubtiersHist makeSubtierLinkHistoryRecord(long GVendorSitePK, long GVendorPK, long supplierRevision, boolean delete) {
+        GVendorSubtiersHist hist = new GVendorSubtiersHist();
+        hist.setGVendorPk(GVendorPK);
+        hist.setGVendorSitesPk(GVendorSitePK);
+        hist.setRStatus(delete ? "I": "A");
+        hist.setSiteSupplierRevision(supplierRevision);
+        return hist;
+    }
+
+    public GVendorSubtiers CreateSubtierLink(long GVendorSitePK, long GVendorPK, long supplierRevision) {
         
         GVendorSubtiers newSubtier = null;        
         Transaction tx = null;
@@ -41,7 +51,8 @@ public class GVendorSubtiersDAO extends BaseDAO{
 
             newSubtier = new GVendorSubtiers(GVendorSitePK, GVendorPK);
             session.save(newSubtier);
-
+            GVendorSubtiersHist gVendorSubtiersHist = makeSubtierLinkHistoryRecord(GVendorSitePK, GVendorPK, supplierRevision, false);
+            session.save(gVendorSubtiersHist);
             tx.commit();
             session.close();
         } catch (Exception e) { 
@@ -55,7 +66,7 @@ public class GVendorSubtiersDAO extends BaseDAO{
         return newSubtier;
     }
     
-    public boolean DeleteSubtierLink(long GVendorSitePK, long GVendorPK) {
+    public boolean DeleteSubtierLink(long GVendorSitePK, long GVendorPK, long supplierRevision) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("DELETE FROM G_VENDOR_SUBTIERS WHERE G_VENDOR_SITES_PK = :VSPK AND G_VENDOR_PK = :VPK");
         Session session = sessionFactory.getCurrentSession();
@@ -68,7 +79,8 @@ public class GVendorSubtiersDAO extends BaseDAO{
         if ( result == 0 ) {
             return false;
         }
-
+        GVendorSubtiersHist gVendorSubtiersHist = makeSubtierLinkHistoryRecord(GVendorSitePK, GVendorPK, supplierRevision, true);
+        session.save(gVendorSubtiersHist);
         return true;
     }
     
