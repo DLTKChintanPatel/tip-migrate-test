@@ -22,7 +22,7 @@
                     ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.canReactivate()" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'"
-                    ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
+                    ng-click="vm.openReactivateConfirmModal()"> {{ vm.vari[0].REACTIVATE }} </i></button>
             </div>
         </div>
     </div>
