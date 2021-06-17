@@ -1,4 +1,4 @@
-// LINT_TAG 9EF5185966A2DF25CE2E3B14C67C1F9C202A5C3FAC5391AFCE6ACBEBAEDD5475
+// LINT_TAG 6B19E4CE91D44D2865440F06C0E8BF384ABD28B5135586B453225B6AEEA8BFD1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,8 +54,8 @@ class SkillValidationController {
         this.resultsAttachSettings.isViewOnly = true;
         this.resultsAttachSettings.attachmentGrp = 0;
         this.screenIsViewOnly = lookupParams.screenIsViewOnly;
-        // TWJ-5314 - Disable skill override function if user is samlUser and didnot have 
-        this.disableSupervisorOverride = this.userData.samlUser != false || (this.userData.samlUser === true && this.userData.setupObj.suppressSsoApproval != 'T');
+        // TWJ-5314 - Disable skill override function if user is samlUser and suppressSSOApproval param is true
+        this.disableSupervisorOverride = (this.userData.samlUser === true && this.userData.setupObj.suppressSsoApproval == 'T');
         this.checkSkill();
     }
 

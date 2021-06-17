@@ -1,10 +1,11 @@
-// LINT_TAG 75F06B233E1F9CED4871D1F4F3A3C595F2B2E093629E05A8B61CB53C581FA4D6
+// LINT_TAG AD6187319CFAA9176B433C6768E966EE8E010AE35AB74313810EEF042C254F0C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaApprovalsController extends CorrectiveActionController {
@@ -74,6 +75,9 @@ class CaApprovalsController extends CorrectiveActionController {
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
+
+        this.domain.allAttachmentBarSettings = [ this.updatecommentsAttachSettings ];
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "caApprovals tip:logout" );
             this.removeOrAddListeners( false );
@@ -978,31 +982,35 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     addMemoText () {
+        this.previousComments = this.caData.descriptionText;
+        this.previousMemoAttachemnt = this.caRecord.attachGrpAppr;
         this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
         super.lockCa( this.caRecord.casn );
         angular.element( '#approvalCommentsModel' ).modal( 'show' );
     }
 
     saveComments () {
-        let coRecordParams = angular.copy( this.caRecord );
-        super.formatDatesDB ( coRecordParams );
-        // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
-        // coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate( coRecordParams.dateResponseReceived ) : null;
-        // coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate( coRecordParams.caExtension ) : null;
-        let descriptionMemoReqDto = {
-            "casn":                this.caRecord.casn,
-            "approvalDescription": this.caData.descriptionText,
-            "approvalMtsn":        this.caRecord.approvalMtsn,
-            "businessUnit":        this.userData.businessUnit,
-            "caRecord":            coRecordParams
-        };
-        this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
-            .then( data => {
-                this.domain.setCaRecord( data.caRecord );
-                super.unlockCa( this.caRecord.casn );
-                angular.element( '#approvalCommentsModel' ).modal( 'hide' );
-                this.caData.currentDescriptionText = this.caData.descriptionText;
-            } );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let coRecordParams = angular.copy( this.caRecord );
+            super.formatDatesDB ( coRecordParams );
+            // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
+            // coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate( coRecordParams.dateResponseReceived ) : null;
+            // coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate( coRecordParams.caExtension ) : null;
+            let descriptionMemoReqDto = {
+                "casn":                this.caRecord.casn,
+                "approvalDescription": this.caData.descriptionText,
+                "approvalMtsn":        this.caRecord.approvalMtsn,
+                "businessUnit":        this.userData.businessUnit,
+                "caRecord":            coRecordParams
+            };
+            this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+                .then( data => {
+                    this.domain.setCaRecord( data.caRecord );
+                    super.unlockCa( this.caRecord.casn );
+                    angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                    this.caData.currentDescriptionText = this.caData.descriptionText;
+                } );
+        });
     }
 
     process (reassignTo, canAutoProcess) {
@@ -1220,6 +1228,13 @@ class CaApprovalsController extends CorrectiveActionController {
             "disabled": 'vm.commentsReadOnly'
         };
         return editorConfig;
+    }
+
+    clearComments() {
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncData.descriptionText = this.previousComments;
+            this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
+        });
     }
 }
 

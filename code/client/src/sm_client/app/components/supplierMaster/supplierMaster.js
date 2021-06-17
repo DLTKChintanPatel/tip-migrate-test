@@ -1,4 +1,4 @@
-// LINT_TAG D87593CA1951A37B0FD3867FA2B2829FA76C2B4125DE16CC9000B94F0F9D1794
+// LINT_TAG 33BEDC5641BF32EEF12895924C3DDFF49ED7AFE56CA97084CA552DC8040F6FF5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -38,6 +38,7 @@ import smQualitativeAnalysis from './smQualitativeAnalysis/smQualitativeAnalysis
 //import SupplierMasterDomain from './supplierMaster.domain';
 import 'angular-ui-sortable';
 import dataSegmentFindForm from '../common/dataSegmentFindForm/dataSegmentFindForm';
+import supplierMasterAuditTrail from "./supplierMasterAuditTrail/supplierMasterAuditTrail";
 
 let supplierMaster = angular.module('app.suppliermaster', [
     'ui.router',
@@ -58,7 +59,8 @@ let supplierMaster = angular.module('app.suppliermaster', [
     smSupplierRecovery.name,
     smReportSetup.name,
     smQualitativeAnalysis.name,
-    dataSegmentFindForm.name
+    dataSegmentFindForm.name,
+    supplierMasterAuditTrail.name
 //     smClosure.name,
 //     smDiscrepancy.name,
 //     smFollowUp.name,

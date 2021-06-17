@@ -1,13 +1,13 @@
-// LINT_TAG 32835832C29CE4CF1A02942F4FE63A5CFEE8EDF209DF41FCD5A628E355C612E
+// LINT_TAG FA4C349901264BBBB9F9323F58A8C8E0E6DAA1CE47ED2221264391AD4CECFB76
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from './../../../../grid/grid.controller';
 
 class TmPersonnelMasterListController extends TmPersonnelMasterController {
     constructor ( tmPersonnelMasterListService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
-        super( 'tmPersonnelMasterList', dataService, tmpersonnelmasterdomain, tmPersonnelMasterListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
+        super( 'tmPersonnelMasterList', dataService, tmpersonnelmasterdomain, tmPersonnelMasterListService, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,6 +15,9 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         this.tmPersonnelMasterListService = tmPersonnelMasterListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmpersonnelmasterdomain;
+        this.loadPivotGrid = true;
+        this.pivotGridContainer = this.enums.TM_PERSONNEL_MASTER_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.TM_PERSONNEL_MASTER_LIST_PIVOT_GENERIC_NAME;
 
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
@@ -42,8 +45,13 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         if (this.domain.originalGridData) {
             this.tmPersonnelMasterListGridData = this.domain.originalGridData;
             this.queryArg.autoLoad = false;
+            this.timeout(() => {
+                this.setPivotGridConfig();
+            }, 100);
         } else if (this.domain.lastQuery) {
             this.queryData(this.domain.lastQuery);
+        } else {
+            this.refreshList();
         }
 
         this.mapSource = new DevExpress.data.DataSource({
@@ -141,6 +149,23 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+
+            let mr = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": function () {
+                        self.refreshList();
+                    },
+                }
+            };
+            e.toolbarOptions.items.push(mr);
+
+            // Add pivot grid button
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, self.pivotGridContainer);
         };
         return gridConfig;
     }
@@ -154,8 +179,6 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
         this.domain.lastQuery = params;
         $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
-        this.domain.lastQuery = params;
-        $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelMasterListService.listPersonnelMaster( params ).then( data => {
             $log.info(`listPersonnelMaster received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'listPersonnelMaster: ', data );
@@ -163,6 +186,8 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessPersonnelMasterQuery').modal('show');
             } else {
+                this.pivotGridConfig = {};
+                this.loadPivotGrid = false;
                 this.domain.originalGridData = data.tmPersonnelDTO;
                 if (this.domain.originalGridData) {
                     for (var i = 0; i < this.domain.originalGridData.length; i++) {
@@ -184,6 +209,10 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     "paginate": false,
                     "pageSize": 8
                 });
+                this.timeout(() => {
+                    this.loadPivotGrid = true;
+                    this.setPivotGridConfig();
+                }, 100);
             }
         } );
     }
@@ -531,6 +560,28 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
     //     ];
     //     return columns;
     // }
+
+    refreshList() {
+        if (this.domain.lastQuery) {
+            this.queryData(this.domain.lastQuery);
+        }
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.domain.originalGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        let columns = this.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.originalGridData, columns, []);
+        return additionalColumns;
+    }
 }
 
 export default TmPersonnelMasterListController;
