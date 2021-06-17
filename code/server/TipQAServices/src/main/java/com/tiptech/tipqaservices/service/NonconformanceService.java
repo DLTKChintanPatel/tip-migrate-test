@@ -8116,6 +8116,20 @@ public class NonconformanceService {
                                     }
                                 }
                             } else {
+                                SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistNonSerialized(
+                                        ncRec.getWorkOrder(),
+                                        ncRec.getOperationCode(),
+                                        ncRec.getStepOrder(),
+                                        ncRec.getStepOrderSub(),
+                                        ncRec.getBusinessUnit());
+
+                                if (!isNull(snTransHist)) {
+                                    snTransHist.setAccepted("T");
+                                    snTransHist.setRetestInsp("T");
+                                    snTransHist.setDefectQty(0L);
+                                    snProcService.writeSnTestInspectRecord(snTransHist);
+                                }
+
                                 ncrQty = ncrQty.subtract(lineD.getLineQty());
                                 accQty = accQty.add(lineD.getLineQty());
                             }
