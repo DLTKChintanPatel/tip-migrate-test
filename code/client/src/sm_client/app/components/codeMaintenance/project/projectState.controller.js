@@ -1,10 +1,10 @@
-// LINT_TAG 8C5C182C26A2B228EB60A9B9E095652DEEA2484F920CF26190565868CDF7F016
+// LINT_TAG ED247CD5E36FF2960784FB84440AE944780F871A2D43292EB390A694032A722C
 'use strict';
-import ProjectController from './project.controller'
+import ProjectController from './project.controller';
 
 class ProjectStateController extends ProjectController {
-    constructor(dataService, projectDomain, projectService, $state, $stateParams, $q, $scope, $timeout) {
-        super('project', projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, projectDomain, projectService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('project', projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

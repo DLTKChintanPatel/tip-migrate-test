@@ -1,4 +1,4 @@
-// LINT_TAG 5E5F53253C1A87E6D84C2BA0DE29D4D142BF446411A881853D0FA37F158F0557
+// LINT_TAG 1CFF0FB25EDD56C28F7E904B95C56760CF4799D4E48722188A410531D4F0D515
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,8 @@ class LoginIdDomain {
     clear () {
         AP.set( this, {} );
         this.acPwAdmin = null;
+        this.savedQuery = null;
+        this.gridRefreshClicked = false;
         this.clearNonSetupAttributes();
     }
 
