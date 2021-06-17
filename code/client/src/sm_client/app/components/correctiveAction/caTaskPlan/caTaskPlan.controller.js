@@ -1,4 +1,4 @@
-// LINT_TAG 74C293427D9BC15245A76C6656E8BB2079171D806F1B5CED18AD4E3157ACBA88
+// LINT_TAG C580CDAABDAB9E201258C5C694DE45501D0B77B2053E6AC3909FA8AF9A5C28EC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -32,7 +32,8 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
-        this.domain.taskPlanAttachmentBarSettings = [];
+        this.taskPlanAttachmentBarSettings = [];
+        this.targetRow = null;
         this.screenReadOnly = $stateParams.screenReadOnly;
         $scope.$on( 'tip:logout', () => {
             $log.info( "caTaskPlan tip:logout" );
@@ -221,9 +222,16 @@ class CaTaskPlanController extends CorrectiveActionController {
                 let currentRow = gridGetRowIndexByKey( this.caTaskPlanGridContainer, e.selectedRowsData[0] );
                 if ( ( this.selectedRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     gridSaveEditData( this.caTaskPlanGridContainer ).then( () => {
-                        saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
+                        let promise = this.$q.resolve([]);
+                        if (e.currentDeselectedRowKeys[0]) {
+                            this.targetRow = e.currentDeselectedRowKeys[0];
+                            promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
+                                this.targetRow = null;
+                            });
+                        }
+                        promise.then(() => {
                             if ( this.isModified ) {
-                                this.saveTaskPlans().then( () => {
+                                this.saveTaskPlans(false, false, true).then( () => {
                                     this.updateViews();
                                 } );
                             } else {
@@ -437,7 +445,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
     }
 
-    saveTaskPlans ( hideLoadPanel, cleanup ) {
+    saveTaskPlans ( hideLoadPanel, cleanup, doNotSaveAttachmentBars = false ) {
         let deferred = this.$q.defer();
         deferred.resolve([]);
         this.validFail = false;
@@ -453,7 +461,11 @@ class CaTaskPlanController extends CorrectiveActionController {
                     return deferred.promise;
                 }
             }
-            return saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
+            let promise = this.$q.resolve([]);
+            if (!doNotSaveAttachmentBars) {
+                promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings);
+            }
+            return promise.then(() => {
                 this.dateToString();
                 this.fillMemoText();
                 let request = {
@@ -582,21 +594,23 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     saveCapaAttachments ( attachmentGrp ) {
         let row = this.getSelectedRow();
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
         if ( row != null ) {
-            if (attachmentGrp != row.attachGrpTaskPlan) {
-                this.isModified = true;
-                row.attachGrpTaskPlan = attachmentGrp;
-            }
+            this.isModified = true;
+            row.attachGrpTaskPlan = attachmentGrp;
         }
     }
 
     saveFollowUpAttachments ( attachmentGrp ) {
         let row = this.getSelectedRow();
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
         if ( row != null ) {
-            if (attachmentGrp != row.attachGrpFollowup) {
-                this.isModified = true;
-                row.attachGrpFollowup = attachmentGrp;
-            }
+            this.isModified = true;
+            row.attachGrpFollowup = attachmentGrp;
         }
     }
 
