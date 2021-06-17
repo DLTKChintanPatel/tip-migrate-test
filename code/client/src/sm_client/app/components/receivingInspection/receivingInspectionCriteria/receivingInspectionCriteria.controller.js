@@ -1,4 +1,4 @@
-// LINT_TAG 8E88454E6E3A650880392B87BEFCD2C769A2A3E57209EE2648B1CF9E43AAE4E4
+// LINT_TAG 8D5BB059BD2E61050023F2ACE978DCE4E16F3F68D64B3688E0909E757CD5CC68
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -958,8 +958,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            const selectedRowKeys = e.selectedRowKeys;
             this.$timeout(() => {
-                this.handleSelection();
+                this.handleSelection(selectedRowKeys);
             }, 100);
             // this.waitForEditingToFinishBeforeSelecting();
         };
@@ -1001,9 +1002,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return result;
     }
 
-    handleSelection() {
+    handleSelection(forSelectedRowKeys) {
         let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
         let selectedRowsData = dxdatagrid.getSelectedRowsData();
+        let currentSelectedRowKeys = dxdatagrid.getSelectedRowKeys();
+
+        // handleSelection is being called inside timeout of 100ms and it appears that the grid selection can be changed within 100ms again
+        // as a result when this function starts execution, it gets the latest selection and not the one for which it was called
+        // E.g selection changed from 0 to 1 at 15 ms and handle selection is called,
+        // and selection again get changed from 1 to 2 at 30ms and handle selection is called again
+        // after 100ms both of the handleSelection will get the selected data as 2 and will do similar stuff again like saving same record two times
+        if (forSelectedRowKeys && currentSelectedRowKeys) {
+            const notSame = Boolean(forSelectedRowKeys.find(r => !currentSelectedRowKeys.includes(r)));
+            if (notSame) {
+                return;
+            }
+        }
+
         if (!this.canEditCriteriaGridAndResults) {
             if (this.domain.getFlagChange()) {
                 // This case will never arise but just to be safe we added it if data was edited by any means.
