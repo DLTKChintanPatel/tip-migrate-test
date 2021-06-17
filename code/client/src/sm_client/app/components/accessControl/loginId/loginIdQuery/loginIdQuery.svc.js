@@ -1,13 +1,9 @@
-// LINT_TAG E0C32E4D536BF9E96F836635280111C880049054F3DBDFEC1C3B25FBFB014CD0
+// LINT_TAG 7F4D1BEC9C5590C3919F194CC8F94CF6FA5ABD2C844F25897029D5DF37EC9948
 'use strict';
 
 class loginIdQueryService {
     constructor ( dataService ) {
         this.dataService = dataService;
-    }
-
-    getLoginIdQueryResult(params) {
-        return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
