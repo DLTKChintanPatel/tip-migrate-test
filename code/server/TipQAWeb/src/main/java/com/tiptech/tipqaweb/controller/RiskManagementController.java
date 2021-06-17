@@ -52,6 +52,7 @@ import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
 import com.tiptech.tipqaservices.service.ReportService;
@@ -135,6 +136,22 @@ public class RiskManagementController {
             response = new RiskManagementModuleResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypeListForEscRsk", method = RequestMethod.PUT)
+    public RskTypeListResponseDTO getRskTypeListForEscRsk(@RequestBody BaseRequestDTO req) {
+        RskTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.getRskTypeListForEscRsk(req);
+            }
+        } catch (Exception e) {
+            response = new RskTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

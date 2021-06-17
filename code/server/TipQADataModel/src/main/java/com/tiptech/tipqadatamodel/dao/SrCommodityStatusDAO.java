@@ -1,4 +1,4 @@
-// LINT_TAG 6F52FAC7B8F390118B0D8DCEA1FDF89D56184C2956B19F94BDB06A610BDC48E4
+// LINT_TAG 5A4A2EAECDB30CBC18315F2D31315F34A09C72A6620443BFB70E596E46DFD8E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
+import com.tiptech.tipqadatamodel.domain.SrCommStatusAuditExt;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
+import com.tiptech.tipqadatamodel.domain.SrCommodityStatusAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -23,7 +26,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -44,80 +46,6 @@ public class SrCommodityStatusDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public SrCommodityStatusDAO() {
-    }
-
-    @Override
-    public Boolean saveOrUpdate(Object object) {
-        Transaction tx = null;
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(object);
-
-//            SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
-//            BeanUtils.copyProperties(object, audit);
-//            audit.setWhoModified("SYSTEM");
-//            audit.setDateModified(new Date());
-//
-//            session.save(audit);
-            tx.commit();
-            isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            isSuccess = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
-
-    @Override
-    public Boolean saveObject(Object object) {
-        Transaction tx = null;
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.save(object);
-//            SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
-//            BeanUtils.copyProperties(object, audit);
-//            audit.setWhoModified("SYSTEM");
-//            audit.setDateModified(new Date());
-//
-//            session.save(audit);
-            tx.commit();
-            isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            isSuccess = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
-    
-    public Boolean saveOrUpdateSingleObject(Object object) {
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try {
-            session.saveOrUpdate(object);
-            isSuccess = true;
-        } catch (Exception e) {
-            isSuccess = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
     }
 
     public SrCommodityStatus getCommodityStatus(String commRefNum, String businessUnit) {
@@ -143,14 +71,33 @@ public class SrCommodityStatusDAO extends BaseDAO {
         return srCommodityStatus;
     }
 
-    public Boolean saveCommodityStatus(SrCommodityStatus srCommodityStatus) throws SQLException {
+    private SrCommodityStatusAudit makeCommodityStatusAuditRecord(SrCommodityStatus srCommodityStatus,
+                                                                  long supplierRevision,
+                                                                  EnumTypes.SR_UPDATE_TYPE updateType) {
+        SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
+        BeanUtils.copyProperties(srCommodityStatus, audit);
+        audit.setSrCommodityStatusAuditPk(0);
+        audit.setUpdateType(updateType.getValue());
+        SrCommStatusAuditExt ext = new SrCommStatusAuditExt();
+        ext.setSrCommodityStatusPk(srCommodityStatus.getSrCommodityStatusPk());
+        ext.setSrCommodityStatusAuditPk(0L);
+        ext.setSupplierRevision(supplierRevision);
+        ext.setSrCommodityStatusAudit(audit);
+        audit.setSrCommStatusAuditExt(ext);
+        return audit;
+    }
+
+    public Boolean saveCommodityStatus(SrCommodityStatus srCommodityStatus, long supplierRevision) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        EnumTypes.SR_UPDATE_TYPE updateType = srCommodityStatus.getSrCommodityStatusPk() == 0 ? EnumTypes.SR_UPDATE_TYPE.ADDED: EnumTypes.SR_UPDATE_TYPE.UPDATED;
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(srCommodityStatus);
+            SrCommodityStatusAudit srCommodityStatusAudit = makeCommodityStatusAuditRecord(srCommodityStatus, supplierRevision, updateType);
+            session.save(srCommodityStatusAudit);
             tx.commit();
             isSuccess = true;
         } catch (Exception e) {
@@ -158,6 +105,31 @@ public class SrCommodityStatusDAO extends BaseDAO {
                 tx.rollback();
             }
             isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+
+    public Boolean deleteCommodityStatus(SrCommodityStatus srCommodityStatus, long supplierRevision, String revisedBy, Date dateRevised) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            SrCommodityStatusAudit srCommodityStatusAudit = makeCommodityStatusAuditRecord(srCommodityStatus, supplierRevision, EnumTypes.SR_UPDATE_TYPE.DELETED);
+            srCommodityStatusAudit.setWhoModified(revisedBy);
+            srCommodityStatusAudit.setDateModified(dateRevised);
+            session.save(srCommodityStatusAudit);
+            session.delete(srCommodityStatus);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
             session.close();
@@ -230,7 +202,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         return response;
     }
     
-    public boolean migrateCommodityStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrCommodityStatus> commodityStatuses, List<String> commRefList) {
+    public boolean migrateCommodityStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrCommodityStatus> commodityStatuses, List<String> commRefList, long supplierRevision) {
         
         boolean response = false;
         try {
@@ -241,6 +213,8 @@ public class SrCommodityStatusDAO extends BaseDAO {
                     BeanUtils.copyProperties(commodityStatus, commodityStatusWithSite);
                     commodityStatusWithSite.setSiteCode(siteCode);
                     session.save(commodityStatusWithSite);
+                    SrCommodityStatusAudit srCommodityStatusAudit = makeCommodityStatusAuditRecord(commodityStatusWithSite, supplierRevision, EnumTypes.SR_UPDATE_TYPE.ADDED);
+                    session.save(srCommodityStatusAudit);
                 }
             }
             response = true;
