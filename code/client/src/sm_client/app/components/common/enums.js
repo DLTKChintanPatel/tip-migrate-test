@@ -1627,6 +1627,12 @@ class Enums {
         this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
         this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
 
+        //Ip inspection maintenance
+        this.IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer';
+        this.IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName';
+        this.IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer';
+        this.IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName';
+
         //RSK Type Approval Group Relation
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";

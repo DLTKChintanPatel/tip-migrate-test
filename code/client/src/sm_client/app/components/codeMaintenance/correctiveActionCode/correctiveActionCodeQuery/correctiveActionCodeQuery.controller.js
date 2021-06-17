@@ -1,4 +1,4 @@
-// LINT_TAG FE99D8DF880C1707EDD3948D23297254534BF9A7CBF659305EFDFC2F381E490D
+// LINT_TAG D1F8C1EDE23ACBE1201C5C817FB6A4CFF27A602AF6FBE91D1E9F7412073DFA3B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -25,6 +25,7 @@ class CorrectiveActionCodeQueryController extends CorrectiveActionCodeController
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
