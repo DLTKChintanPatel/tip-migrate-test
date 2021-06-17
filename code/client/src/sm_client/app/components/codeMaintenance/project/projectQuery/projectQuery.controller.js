@@ -1,11 +1,11 @@
-// LINT_TAG 992DFD2DB6EEBC675406A8B27FAE1387B79114D66794410CE88EF8D273B9978D
+// LINT_TAG AF3668D22B48D144219B1B806C78CB58EC980C5DA137C66256F4934031910214
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
 
 class ProjectQueryController extends ProjectController {
-    constructor(projectQueryService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService) {
-        super("projectQuery", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
+    constructor(projectQueryService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService, messageDialogBoxService) {
+        super("projectQuery", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -20,6 +20,7 @@ class ProjectQueryController extends ProjectController {
 
     clearQuery() {
         $log.info('clearQuery');
+        this.domain.active = true;
         this.domain.queryData = {
             "contractType": ""
         };
@@ -53,6 +54,7 @@ class ProjectQueryController extends ProjectController {
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;
+                    this.domain.gridSettings = {};
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.$state.go('app.codemaintenance.project.projectlist');

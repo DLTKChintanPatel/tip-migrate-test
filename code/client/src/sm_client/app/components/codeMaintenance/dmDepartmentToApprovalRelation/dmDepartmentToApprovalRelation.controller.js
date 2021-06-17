@@ -1,4 +1,4 @@
-// LINT_TAG 422339EC2D6B34A1642C32B335252BCB6463DEB567214318F2480290F8DD5383
+// LINT_TAG 1BF86DB5EF0F180E546B9C75F7B7E75582B27A2DD5D6237E2D4995A937C4BAF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,6 +14,7 @@ class DMDepartmentToApprovalRelationController extends ComponentController {
         this.dmDepartmentToApprovalRelationService = dmDepartmentToApprovalRelationService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.validateUnAuthorizedAccess("DMfrmDepartmentToApproval657");
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -37,7 +38,8 @@ class DMDepartmentToApprovalRelationController extends ComponentController {
         });
 
         this.domain.screenReadOnly = true;
-        if (this.userData.menuAccessMap["DMfrmDepartmentToApproval657"].accessType == 'E') {
+        if (this.userData.menuAccessMap["DMfrmDepartmentToApproval657"]
+            && this.userData.menuAccessMap["DMfrmDepartmentToApproval657"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
     }
