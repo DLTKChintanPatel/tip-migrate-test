@@ -1,4 +1,4 @@
-// LINT_TAG FDB4994AFF2A6A06F5D70CABDD4992606E45067A0DA45CDFC62D088B5558A51F
+// LINT_TAG DEE21B742648EAB1C1013A09567BC462F89E5F90ECF756766A74220D3421013E
 'use strict';
 
 class Enums {
@@ -27,6 +27,8 @@ class Enums {
         this.AUDIT_PART_NUMBER_GRID_GENERIC_NAME = 'auditpartnumberlist';
         this.AUDIT_TO_CA_LIST_GRID_CONTAINER = 'auditToCaListGridContainer';
         this.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME = 'auditToCaList';
+        this.AM_LIST_PIVOT_CONTAINER = 'amListPivotContainer';
+        this.AM_LIST_PIVOT_GENERIC_NAME = 'amListPivotGenericName';
 
         /**Supplier Master */
         this.SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer';
@@ -50,11 +52,17 @@ class Enums {
         this.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME = 'smpartcert';
         this.SUPPLIER_MASTER_DOCUMENTS_GENERIC_NAME = 'smdocuments';
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
+        this.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER = 'smListPivotContainer';
+        this.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME = 'smListPivotGenericName';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
         this.SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer";
         this.SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName";
         this.SM_LETTER_TYPE_GENERIC_NAME = "smLetterTypeGenericName";
+        this.SUPPLIER_TYPE_LIST_GRID_CONTAINER = 'supplierTypeListGridContainer';
+        this.SUPPLIER_TYPE_LIST_GRID_GENERIC_NAME = 'supplierTypeList';
+        this.CAPABILITY_CODE_LIST_GRID_CONTAINER = 'capabilityCodeListGridContainer';
+        this.CAPABILITY_CODE_LIST_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName';
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
@@ -97,6 +105,8 @@ class Enums {
         this.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME = "ipTypeSetupListGridGenericName";
         this.IP_SERIAL_GRID_CONTAINER = 'ipSerialGridContainer';
         this.IP_SERIAL_GRID_GENERIC_NAME = 'ipSerialGridGenericName';
+        this.IP_INSPECT_LIST_PIVOT_CONTAINER = 'ipInspectListPivotContainer';
+        this.IP_INSPECT_LIST_PIVOT_GENERIC_NAME = 'ipInspectListPivotGenericName';
 
         //RI Grids
         this.RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer';
@@ -179,6 +189,9 @@ class Enums {
         this.MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer";
         this.MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName";
         this.GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer";
+
+        this.GT_MASTER_LIST_PIVOT_CONTAINER = 'gtMasterListPivotContainer';
+        this.GT_MASTER_LIST_PIVOT_GENERIC_NAME = 'gtMasterListPivotGenericName';
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
@@ -513,6 +526,8 @@ class Enums {
         this.LOGIN_ID_SECURITY_GROUP_LIST_GENERIC_NAME = "loginIdSecurityGroupList";
         this.SECURITY_GROUP_AUDIT_TRAIL_GRID_CONTAINER = "securityGroupAuditTrailGridContainer";
         this.SECURITY_GROUP_AUDIT_TRAIL_GENERIC_NAME = "securityGroupAuditTrail";
+        this.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_CONTAINER = 'acLoginIdListPivotContainer';
+        this.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_GENERIC_NAME = 'acLoginIdListPivotGenericName';
 
         //supplierAccess
         this.LOGIN_ID_SUPPLIER_ACCESS_GRID_CONTAINER = "loginIdSupplierAccessGridContainer";
@@ -578,6 +593,10 @@ class Enums {
         this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
         this.NC_TRACEABLE_HISTORY_GRID_CONTAINER = "ncTraceableHistoryGridContainer";
         this.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME = "ncTraceableHistoryGenericName";
+
+        // NC Pivot Grid
+        this.NC_LIST_PIVOT_CONTAINER = 'ncListPivotContainer';
+        this.NC_LIST_PIVOT_GENERIC_NAME = 'ncListPivotGenericName';
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
@@ -765,6 +784,8 @@ class Enums {
         this.RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "riSamplingHistoryListGenericName";
         this.RI_PRINT_SERIAL_LABEL_GRID_CONTAINER = 'riPrintSerialLabelGridContainer';
         this.RI_PRINT_SERIAL_LABEL_GRID_GENERIC_NAME = 'riPrintSerialLabelGridGenericName';
+        this.RI_INSPECT_LIST_PIVOT_CONTAINER = 'riInspectListPivotContainer';
+        this.RI_INSPECT_LIST_PIVOT_GENERIC_NAME = 'riInspectListPivotGenericName';
 
         //TM
         this.TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer";
@@ -788,6 +809,8 @@ class Enums {
         this.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer";
         this.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
         this.TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
+        this.TM_PERSONNEL_MASTER_LIST_PIVOT_CONTAINER = 'tmPersonnelMasterListPivotContainer';
+        this.TM_PERSONNEL_MASTER_LIST_PIVOT_GENERIC_NAME = 'tmPersonnelMasterListPivotGenericName';
 
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
@@ -1317,6 +1340,10 @@ class Enums {
         //CA Escalation Grid
         this.CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName";
 
+        // CA Pivot Grid
+        this.CA_LIST_PIVOT_CONTAINER = 'caListPivotContainer';
+        this.CA_LIST_PIVOT_GENERIC_NAME = 'caListPivotGenericName';
+
         // Work Order List Grid
         this.WO_LIST_GRID_CONTAINER = 'woListGridContainer';
         this.WO_LIST_GRID_GENERIC_NAME = 'woListGridGenericName';
@@ -1599,6 +1626,40 @@ class Enums {
         // Generic Approvals
         this.GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer";
         this.GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName";
+
+        //Ip inspection maintenance
+        this.IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer';
+        this.IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName';
+        this.IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer';
+        this.IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName';
+
+        //RSK Type Approval Group Relation
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
+        this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
+
+        // RSK Action History
+        this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";
+        this.RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName";
+
+        //RSK Subscription Grid
+        this.RSK_SUBSCRIPTION_GRID_CONTAINER = "rskSubscriptionGridContainer";
+        this.RSK_SUBSCRIPTION_GRID_GENERIC_NAME = "rskSubscriptionGridGenericName";
+
+        // RSK Approvals
+        this.RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer";
+        this.RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName";
+
+        //RSK Process List
+        this.RISK_MANAGEMENT_LIST_GRID_CONTAINER = "riskManagementGridContainer";
+        this.RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "riskManagementGridGenericName";
+
+        //RSK Escalation Grid
+        this.RSK_ESCALATION_LIST_GENERIC_NAME =  "rskEscalationListGenericName";
+        this.RSK_ESCALATION_LIST_GRID_CONTAINER =  "rskEscalationListContainer";
+
+        //RSK Process Report Type
+        this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "rskProcessReportTypeListGridContainer";
+        this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "rskProcessReportTypeListGridGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3610689C283E8A856E3C08C47ED00328DDFCFE379D9115BEC31D168C4EEA89E2
+// LINT_TAG 6F5807D50537E2383A5BADFAAEDD152AA1B73606A974BCF2768349D12DE61447
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
@@ -48,6 +48,8 @@ class RepairListController extends RepairController {
             "paginate": false
         });
         this.domain.routingListGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     updateGridRow() {

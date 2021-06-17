@@ -1,7 +1,8 @@
-// LINT_TAG 53140B4C08B4B23733B87D3D138832BD43B786745B994C8BF72FF164837A5B40
+// LINT_TAG A1E16A8E44E5385D88A0AC6802B82D78F478F2A6E49092FA5BE57873BDF22ABC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class RiClauseController extends ComponentController {
     constructor(name, riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -37,6 +38,8 @@ class RiClauseController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        this.domain.allAttachmentBarSettings = [];
 
         super.activate();
 
@@ -168,8 +171,10 @@ class RiClauseController extends ComponentController {
     }
 
     cancelChanges() {
-        this.clearFlags();
-        this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.clearFlags();
+            this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
+        });
     }
 
     clearFlags() {
@@ -178,7 +183,9 @@ class RiClauseController extends ComponentController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_RI_CLAUSE_CHANGES');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.Scope.$broadcast('SAVE_RI_CLAUSE_CHANGES');
+        });
     }
 
     dataModified() {

@@ -35,23 +35,23 @@
     <hr/>
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.taskCodeDataEdited == true || vm.domain.screenIsViewOnly || vm.disabledLowerDataField" ng-click="vm.openTaskCodeFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.taskCodeDataEdited == true || vm.domain.screenIsViewOnly || vm.disabledLowerDataField" ng-click="vm.openTaskCodeFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.taskCodeDataEdited == true || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.taskCodeDataEdited == true || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
                     ng-click="vm.addTaskCodeData()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.taskCodeDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton || vm.disabledLowerDataField || !vm.dataObject"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.taskCodeDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton || vm.disabledLowerDataField || !vm.dataObject"
                     ng-click="vm.deleteTaskCodeData()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.taskCodeDataEdited == false || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.taskCodeDataEdited == false || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
                     ng-click="vm.saveTaskCodeData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.taskCodeDataEdited == false || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.taskCodeDataEdited == false || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
                     ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

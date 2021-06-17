@@ -1,4 +1,4 @@
-// LINT_TAG 5722DCA8091C3D183D6D33ED33E1A7CABF96F6389BF208AD2C72CC17F2B9459D
+// LINT_TAG 7DF760FD5F78BE0595DAAE389D5EC08A631A6D17DBD1A19F0DC8F5E0971EF23
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -11,10 +11,9 @@ import {
 } from '../../../../../grid/grid.controller';
 
 class RskTypeListController extends RskTypeController {
-    constructor(rskTypeListService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeList", rskTypeService, dataService, $state, rskTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeListService, dataService, $state, rskTypeDomain,  $q, $scope,  $timeout, rskTypeService, messageDialogBoxService) {
+        super("rskTypeList", rskTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.rskTypeListService = rskTypeListService;
         this.parentScope = $scope.$parent.$parent;
@@ -67,15 +66,15 @@ class RskTypeListController extends RskTypeController {
             } else {
                 if (data.rskTypeList) {
                     let dateModifiedData = data.rskTypeList.map(row => {
-                        this.domain.convertDataForUi(row);
-
+                        this.prepareDataForUi(row);
                         return row;
                     });
-                    this.domain.rskTypeGridOriginalData = dateModifiedData;
+                    this.domain.rskTypeGridOriginalData = angular.copy(dateModifiedData);
+                    this.domain.rskTypeGridData = angular.copy(dateModifiedData);
+                    this.domain.createMapSource();
                 } else {
                     this.domain.rskTypeGridData = [];
                 }
-                this.rskTypeFilter();
                 this.domain.firstLoad = true;
             }
         });
@@ -153,7 +152,7 @@ class RskTypeListController extends RskTypeController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.rsktype.activation');
+                this.$state.go('app.rsktype.rsktypeactivation');
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
@@ -168,6 +167,16 @@ class RskTypeListController extends RskTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.rskTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    prepareDataForUi(record) {
+        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        this.convertDataForUi(record);
+        record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+    }
+
+    convertDataForUi(item) {
+        this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
     }
 
     rskTypeFilter() {

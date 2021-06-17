@@ -1,4 +1,4 @@
-// LINT_TAG 8C78A09A63992EF5C9B7F4A5A5890F32A0B6265A604A10A2850C9647DB17D22D
+// LINT_TAG DDB2909CFBAFC05A435F0C806635505DAFDEDC9F99FD4977B7BC8E9404F60064
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ class StandardClosureDomain {
         this.originalGridData = [];
         this.accessType = "";
         this.currentStandardClosureGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
     createRecord() {
@@ -35,6 +36,7 @@ class StandardClosureDomain {
     }
 
     clear () {
+        this.allAttachmentBarSettings = [];
         AP.set( this, {} );
     }
 

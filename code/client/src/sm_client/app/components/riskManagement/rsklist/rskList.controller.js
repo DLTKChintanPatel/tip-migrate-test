@@ -1,4 +1,4 @@
-// LINT_TAG D667A2662AC8366628E23887CAE3B057ED3366B887AB845F91AD0425E87A4748
+// LINT_TAG CAB976DA2B77D7D14C4456E1CCC597D38E84F429EB7B42DA917862905DB1185F
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -6,19 +6,17 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../grid/grid.controller';
 
 class RskListController extends RiskManagementController {
-    constructor (rskListService, riskManagementService, dataService, riskManagementDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, $compile) {
+    constructor ( rskListService, riskManagementService, dataService, riskManagementDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( 'rskList', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
-
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
 
         this.rskListService = rskListService;
-        this.rskListGridContainer = this.enums.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER;
-        this.rskListGenericName = this.enums.FAILURE_MODE_EFFECTS_LIST_GRID_GENERIC_NAME;
+        this.rskListGridContainer = this.enums.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
+        this.rskListGenericName = this.enums.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
         this.rskListgridCanEdit = false;
-        this.$compile = $compile;
         this.firstLoad = true;
         this.rskListGridData = [];
         this.rskMapSource = null;
@@ -28,9 +26,15 @@ class RskListController extends RiskManagementController {
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
-        // $log.info("autoload: ", this.autoload);
+        $log.info("autoload: ", this.autoload);
+
         this.addCol = {};
-        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
+        this.addCol.showTaskPlanningDetail = {
+            "display": true,
+            "label":   'SHOW_TASK_PLANNING_DETAIL',
+            "val":     this.domain.showTaskPlanningDetail
+        };
+
         this.queryArg = {
             "queryType":    'RSK',
             "accessName":   '',
@@ -38,7 +42,7 @@ class RskListController extends RiskManagementController {
             "loadFunction": this.loadRskList,
             "autoLoad":     this.autoload,
             "ctx":          this,
-            "addCol":       addCol
+            "addCol":       this.addCol
         };
 
         var self = this;
@@ -78,6 +82,7 @@ class RskListController extends RiskManagementController {
             } );
             setTimeout(() => {
                 self.buildAdditionalGridColumns(self);
+                self.addOrRemoveTaskPlanColumns(self);
             }, 0);
             this.domain.currentGridResults = this.rskListGridData;
         } else {
@@ -103,7 +108,7 @@ class RskListController extends RiskManagementController {
     getListGridConfig ( vari ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.rskListService.getListGridColumns( vari[0], this, this.$compile );
+        gridConfig.columns = this.rskListService.getListGridColumns( vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -230,6 +235,7 @@ class RskListController extends RiskManagementController {
     loadRskList (params) {
         this.domain.currentRskRecordIndex = 0;
         this.domain.query = params;
+        params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
         this.dataService.queryRskList( params )
             .then( data => {
                 $log.info( 'loadRskList Received: ', data );
@@ -250,30 +256,15 @@ class RskListController extends RiskManagementController {
                     this.domain.currentRskRecordIndex = 0;
                     this.domain.selectedRskListRow = this.rskListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedRskListRow);
-                    this.updateColumns(params.showLine, this.vari);
                     if (this.rskListGridData && this.rskListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedRskListRow);
                     }
                 }
-            } );
-    }
-
-    updateColumns(showDetailed, vari) {
-        this.domain.showDetailed = showDetailed;
-        let datagrid = getGridInstance(this.rskListGridContainer);
-        datagrid.beginUpdate();
-        let detailedColumns = this.rskListService.getDetailedPartListGridColumns(vari[0], this, this.$compile);
-        if (this.rskListGridConfig && this.rskListGridConfig.columns) {
-            for (let column of this.rskListGridConfig.columns) {
-                for (let detailedColumn of detailedColumns) {
-                    if (column.dataField == detailedColumn.dataField) {
-                        datagrid.columnOption(column.dataField, 'visible', this.domain.showDetailed);
-                        break;
-                    }
+                if (params.showTaskPlanningDetail != this.domain.showTaskPlanningDetail) {
+                    this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
+                    this.addOrRemoveTaskPlanColumns(this);
                 }
-            }
-        }
-        datagrid.endUpdate();
+            } );
     }
 
     refreshData () {
@@ -314,7 +305,7 @@ class RskListController extends RiskManagementController {
             addon = self.rskListGridData[0].additionalFields;
         }
 
-        let columns = self.rskListService.getListGridColumns(this.vari[0], this, this.$compile);
+        let columns = self.rskListService.getListGridColumns(this.vari[0], self);
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();
@@ -356,38 +347,20 @@ class RskListController extends RiskManagementController {
         dataGrid.endUpdate();
     }
 
-    getRpnColor(row, rpn) {
-        if (row && row.riskPriorityExtrThres && row.riskPriorityHighThres
-                && row.riskPriorityMedThres && row.riskPriorityLowThres
-                && row.riskPriorityExtrColor && row.riskPriorityHighColor
-                && row.riskPriorityMedColor && row.riskPriorityLowColor) {
-            if (rpn >= row.riskPriorityExtrThres) {
-                return row.riskPriorityExtrColor;
-            } else if (rpn >= row.riskPriorityHighThres && rpn < row.riskPriorityExtrThres) {
-                return row.riskPriorityHighColor;
-            } else if (rpn >= row.riskPriorityMedThres && rpn < row.riskPriorityHighThres) {
-                return row.riskPriorityMedColor;
-            } else if (rpn < row.riskPriorityMedThres) {
-                return row.riskPriorityLowColor;
-            } else {
-                return '#00ff00';
-            }
-        } else {
-            return '#00ff00';
+    addOrRemoveTaskPlanColumns(self) {
+        let dataGrid = getGridInstance(self.rskListGridContainer);
+        let columns = self.rskListService.getListGridColumns(self.vari[0]);
+        if (this.domain.showTaskPlanningDetail) {
+            columns = columns.concat(self.rskListService.getTaskPlanColumns(self.vari[0], self));
         }
-    }
 
-    setBackgroundColorForScheduleStatus(scheduleStatus) {
-        switch (scheduleStatus) {
-            case 'Green':
-                return 'tip-green-background rsk-schedule-status';
-            case 'Yellow':
-                return 'tip-yellow-background rsk-schedule-status';
-            case 'Red':
-                return 'tip-red-background-dropdown rsk-schedule-status';
-            default:
-                return 'rsk-schedule-status';
-        }
+        let state = dataGrid.state();
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        dataGrid.refresh();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 336AE5830BBAC6BC970EAFE32026068AA44BF03A25D0A5C76AA7C1DD989ADC6
+// LINT_TAG 80215B00DAE0EEAF2789AFBAB8AE26C417307205D3B2681A76F94F6226FAE575
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -29,6 +29,8 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.createMapSource();
+            self.sortOptions = null;
+            self.filter = null;
             self.updateGridRow();
         } );
 

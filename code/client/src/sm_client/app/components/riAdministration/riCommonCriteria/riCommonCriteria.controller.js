@@ -1,7 +1,8 @@
-// LINT_TAG CC73033F0457FC65EA6D346DCD83084A0E5F4EE4DFC7634B98CA9CDFE0AE35B
+// LINT_TAG 80BD785FBE8C6B6D336E488B1511DAC8EE2F4F07CF6552F7790DB6C75F0319DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class RiCommonCriteriaController extends ComponentController {
     constructor ( name, dataService, ricommoncriteriadomain, ricommoncriteriaservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
@@ -34,6 +35,7 @@ class RiCommonCriteriaController extends ComponentController {
         this.getRiSetup();
         this.gridCanEdit = false;
         this.isCritCreated = false;
+        this.domain.allAttachmentBarSettings = [];
 
         super.activate();
     }
@@ -191,14 +193,16 @@ class RiCommonCriteriaController extends ComponentController {
     }
 
     cancelEdit() {
-        this.domain.modifiedCritRecord = null;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        this.domain.headerDisable = false;
-        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.modifiedCritRecord = null;
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            this.domain.headerDisable = false;
+            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+        });
     }
 
     createNewCrit() {
@@ -242,62 +246,64 @@ class RiCommonCriteriaController extends ComponentController {
     }
 
     saveDataToDb(isDeleting, isReactivating, useHistory, self = this) {
-        $log.info("saveDataToDb");
-        let params = {
-            "critRecord":        self.domain.selectedListRow,
-            "requiredToolsList": self.domain.requiredToolsList,
-            "businessUnit":      self.userData.businessUnit,
-            "isCreating":        ( self.domain.selectedListRow.riCommCritPk != 0 && self.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
-            "isUpdating":        !isDeleting && self.domain.selectedListRow.riCommCritPk > 0 ? true : false,
-            "isDeleting":        isDeleting ? true : false,
-            "isReactivating":    isReactivating ? true : false,
-            "useHistory":        useHistory ? true : false,
-            "customElement":     self.domain.customDataEdited ? self.domain.segmentRecord : null
-        };
-        return self.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
-            $log.info( "saveDataToDb result: ", data );
-            if ( data.data.message ) {
-                if ( data.data.message == "ACTIVE_RI_COMM_CRIT_EXIST" ) {
-                    self.warningMessage = self.vari[0][data.data.message];
-                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
-                } else if (data.data.message == "DEACTIVE_RI_COMM_CRIT_EXIST") {
-                    self.warningMessage = self.vari[0][data.data.message];
-                    angular.element("#reactivateRiCommCriteriaParentWarningModal").modal("show");
-                } else if (data.data.message == "RI_COMMON_CRIT_NOT_FOUND") {
-                    self.warningMessage = self.vari[0][data.data.message];
-                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info("saveDataToDb");
+            let params = {
+                "critRecord":        self.domain.selectedListRow,
+                "requiredToolsList": self.domain.requiredToolsList,
+                "businessUnit":      self.userData.businessUnit,
+                "isCreating":        ( self.domain.selectedListRow.riCommCritPk != 0 && self.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
+                "isUpdating":        !isDeleting && self.domain.selectedListRow.riCommCritPk > 0 ? true : false,
+                "isDeleting":        isDeleting ? true : false,
+                "isReactivating":    isReactivating ? true : false,
+                "useHistory":        useHistory ? true : false,
+                "customElement":     self.domain.customDataEdited ? self.domain.segmentRecord : null
+            };
+            return self.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                if ( data.data.message ) {
+                    if ( data.data.message == "ACTIVE_RI_COMM_CRIT_EXIST" ) {
+                        self.warningMessage = self.vari[0][data.data.message];
+                        angular.element("#riCommCriteriaParentWarningModal").modal("show");
+                    } else if (data.data.message == "DEACTIVE_RI_COMM_CRIT_EXIST") {
+                        self.warningMessage = self.vari[0][data.data.message];
+                        angular.element("#reactivateRiCommCriteriaParentWarningModal").modal("show");
+                    } else if (data.data.message == "RI_COMMON_CRIT_NOT_FOUND") {
+                        self.warningMessage = self.vari[0][data.data.message];
+                        angular.element("#riCommCriteriaParentWarningModal").modal("show");
+                    } else {
+                        self.warningMessage = data.data.message;
+                        angular.element("#riCommCriteriaParentWarningModal").modal("show");
+                    }
                 } else {
-                    self.warningMessage = data.data.message;
-                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
-                }
-            } else {
-                self.fixDecimalPrecision(data.data.critRecord);
-                if (params.isUpdating) {
-                    self.domain.currentGridResults[self.domain.currentCritRecordIndex] = data.data.critRecord;
-                } else if (params.isCreating) {
-                    self.domain.criteriaGridData.push( data.data.critRecord );
-                    self.domain.currentCritRecordIndex = self.domain.criteriaGridData.length - 1;
-                } else if (params.isDeleting) {
-                    if ( self.domain.criteriaGridData && self.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = self.domain.criteriaGridData.indexOf( self.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            self.domain.criteriaGridData.splice( rowIndex, 1 );
+                    self.fixDecimalPrecision(data.data.critRecord);
+                    if (params.isUpdating) {
+                        self.domain.currentGridResults[self.domain.currentCritRecordIndex] = data.data.critRecord;
+                    } else if (params.isCreating) {
+                        self.domain.criteriaGridData.push( data.data.critRecord );
+                        self.domain.currentCritRecordIndex = self.domain.criteriaGridData.length - 1;
+                    } else if (params.isDeleting) {
+                        if ( self.domain.criteriaGridData && self.domain.criteriaGridData.length > 0 ) {
+                            let rowIndex = self.domain.criteriaGridData.indexOf( self.domain.selectedListRow );
+                            if ( rowIndex > -1 ) {
+                                self.domain.criteriaGridData.splice( rowIndex, 1 );
+                            }
                         }
-                    }
-                    if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0) {
-                        let rowIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
-                        if (rowIndex > -1) {
-                            self.domain.currentGridResults.splice(rowIndex, 1);
+                        if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0) {
+                            let rowIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                            if (rowIndex > -1) {
+                                self.domain.currentGridResults.splice(rowIndex, 1);
+                            }
                         }
+                        self.domain.selectedListRow = null;
+                        self.domain.originalRecord = null;
+                        self.$state.go("app.ricommoncriteria.ricommoncriterialist", {}, { "reload": 'app.ricommoncriteria.ricommoncriterialist' });
+                        return;
                     }
-                    self.domain.selectedListRow = null;
-                    self.domain.originalRecord = null;
-                    self.$state.go("app.ricommoncriteria.ricommoncriterialist", {}, { "reload": 'app.ricommoncriteria.ricommoncriterialist' });
-                    return;
-                }
 
-                self.setRecord( data.data.critRecord, self.Scope );
-            }
+                    self.setRecord( data.data.critRecord, self.Scope );
+                }
+            });
         });
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 470959F7993F901EB3DCC570F23EDB3110141080EC3CFF20FB6CF43E2192A2D
+// LINT_TAG 5C0728C8EE0166F7D81E167DE08413AE6965A824D14DE90CA8469BEFABDC95D1
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -25,6 +25,7 @@ class DefectCodeQueryController extends DefectCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

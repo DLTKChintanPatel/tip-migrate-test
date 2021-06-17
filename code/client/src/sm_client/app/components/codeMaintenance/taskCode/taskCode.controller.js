@@ -1,7 +1,8 @@
-// LINT_TAG 9634770EB5B2C7281F35D6E1BC482BCE491B8DA5AF257A8314C62BB3436592D7
+// LINT_TAG 7B94124D56B4F15D9A683ABB38A4712712EDE4F028FA6F81D6F979DB1D29A5D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class TaskCodeController extends CodeMaintenanceController {
     constructor(taskcodeservice, dataService, $state, taskcodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -14,6 +15,7 @@ class TaskCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.taskCodeService = taskcodeservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -50,35 +52,37 @@ class TaskCodeController extends CodeMaintenanceController {
     }
 
     saveData(record, memoText, textUpdated) {
-        let params = {
-            "isNew":        this.domain.newRecord,
-            "taskRecord":   record,
-            "memoText":     memoText,
-            "textUpdated":  textUpdated,
-            "businessUnit": this.userData.businessUnit
-        };
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let params = {
+                "isNew":        this.domain.newRecord,
+                "taskRecord":   record,
+                "memoText":     memoText,
+                "textUpdated":  textUpdated,
+                "businessUnit": this.userData.businessUnit
+            };
 
-        this.dataService.saveUpdateTaskCode( params )
-            .then( data => {
-                $log.info( 'saveUpdateTaskCode: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_TASK_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_TASK_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else if ( data.data.message == "ENTER_VALID_SKILL_LEVEL" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].ENTER_VALID_SKILL_LEVEL);
-                        angular.element('#warningMess').modal('show');
+            this.dataService.saveUpdateTaskCode( params )
+                .then( data => {
+                    $log.info( 'saveUpdateTaskCode: ', data );
+                    if ( data.data.message ) {
+                        if ( data.data.message == "DUPLICATE_TASK_CODE" ) {
+                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_TASK_CODE);
+                            angular.element('#warningMess').modal('show');
+                        } else if ( data.data.message == "ENTER_VALID_SKILL_LEVEL" ) {
+                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].ENTER_VALID_SKILL_LEVEL);
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                            angular.element('#warningMess').modal('show');
+                        }
                     } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.domain.currentSelectedRecord = data.data.taskRecord;
+                        this.addOrUpdateToGridList();
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
-                } else {
-                    this.domain.currentSelectedRecord = data.data.taskRecord;
-                    this.addOrUpdateToGridList();
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
+                } );
+        });
     }
 
     addOrUpdateToGridList() {
@@ -100,18 +104,20 @@ class TaskCodeController extends CodeMaintenanceController {
     }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.currentSelectedRecord) {
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
             } else {
                 this.domain.saveCancel();
-                this.navToQueryTab();
+                this.segmentScope.$broadcast('CANCEL_DATA');
             }
-        } else {
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
+        });
     }
 
     createNewSegment() {

@@ -1,4 +1,4 @@
-// LINT_TAG 53C6B4FED914BD427E8AA8B04E743DCA7457F4AFF85AAE30BB9B54179F43D942
+// LINT_TAG 27ADB24813C8FC9620DD7A417BD8DC857D8A8764016708C79548CDD459FF8EB4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3635,9 +3635,9 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     openSerialAssignFindFormModal() {
-        angular.element("#serialAssignQuery").modal("show");
         this.findFormLoaded.serialAssign = true;
         this.$timeout(() => {
+            angular.element("#serialAssignQuery").modal("show");
             openSerialAssignFindForm(this, this.newTcRecord.ulPartNumber, this.newTcRecord.workOrder);
         }, 0);
     }

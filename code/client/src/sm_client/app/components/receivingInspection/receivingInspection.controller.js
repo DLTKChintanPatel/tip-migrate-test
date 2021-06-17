@@ -1,4 +1,4 @@
-// LINT_TAG C296735C69660921A01CE486CC8FD5FD8C986AE06981D91F5CB57A8BBAC0AAF6
+// LINT_TAG 255F13A9E8AB621CCC7D70F778F75B28FD1F4F09FC883CCE5334F6DD587C1E79
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -22,6 +22,8 @@ class ReceivingInspectionController extends ComponentController {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.timeout = $timeout;
         this.notificationService = notificationService;
+        this.domain.allAttachmentBarSettings = [];
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -264,6 +266,8 @@ class ReceivingInspectionController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.domain.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.domain.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -476,7 +480,7 @@ class ReceivingInspectionController extends ComponentController {
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3')) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById[key]) {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.domain.lookUpUIElementById[key].guiElementsPk;
@@ -637,9 +641,9 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     notAllowedInitForSrcInspRec() {
-        if (this.domain.currentSelectedRI) {
+        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
             if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
-                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
                 return true;
             }
         }
@@ -647,9 +651,9 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     isReadOnlyInspectionRecord() {
-        if (this.domain.currentSelectedRI) {
+        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
             if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus != "W"
-                && this.domain.riPwadmin.riPwadminExt.allowUserToEditSrcInsp == 'F') {
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
                 return true;
             }
         }

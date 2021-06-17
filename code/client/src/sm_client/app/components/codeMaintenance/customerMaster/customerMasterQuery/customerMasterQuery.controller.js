@@ -1,4 +1,4 @@
-// LINT_TAG D23496BE29B7CD18D547381801E51BC84D906991AA5B62746093D5668CDF3350
+// LINT_TAG 422AD2884E7A73A8DD16EB91F481CE8462808AFC0AE127EC5BBE7C11D549A1BE
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -46,6 +46,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

@@ -1,4 +1,4 @@
-// LINT_TAG D0EFC9D4E113BA712310000B2FCD5AD35E1E7C96B128AFF4710673EAABCC7A0E
+// LINT_TAG E653B4BA86E12A396B38A7866A7DE66BEC7327C60A2633D2CDC9DA76E0BFCCC3
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -44,8 +44,9 @@ class CapabilityCodeQueryController extends CapabilityCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.capabilityCodes;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.gridSettings = {};
                     this.navToListTab();
                 }
             } );

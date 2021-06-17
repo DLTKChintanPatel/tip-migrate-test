@@ -1,11 +1,11 @@
-// LINT_TAG 9EC5DBDDD2B80FF56F2C65D0458836DF4AB6A4DA72083483205F81A1D0D1FD96
+// LINT_TAG F242A00F74344DAC240163BC47DB5F81D47B9B6AD940FDC3CF6BFE496BB6A15B
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
 
 class ProjectFormViewController extends ProjectController {
-    constructor(projectFormViewService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService) {
-        super("projectFormView", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
+    constructor(projectFormViewService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService, messageDialogBoxService) {
+        super("projectFormView", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -13,7 +13,6 @@ class ProjectFormViewController extends ProjectController {
         this.projectFormViewService = projectFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.projectService = projectService;
-        this.timeout = $timeout;
 
         let newProjectRecord = {
             "businessUnit":    this.userData.businessUnit,
@@ -107,24 +106,21 @@ class ProjectFormViewController extends ProjectController {
             } else if (data.contract) {
                 data.contract.appliesToFracas = data.contract.appliesToFracas == 'T' ? true : false;
                 data.contract.useProjMrbAppr = data.contract.useProjMrbAppr == 'T' ? true : false;
-                if (!params.isNew) {
-                    let contract = angular.copy(data.contract);
-                    let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
-                    if (index != -1) {
-                        this.domain.originalGridData[index] = contract;
-                    }
-                    if (angular.equals(this.domain.currentProjectGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
-                        this.domain.currentProjectGridResults[this.domain.currentRecordIndex] = contract;
-                    }
-                    this.domain.currentSelectedRecord = contract;
-                    this.record = data.contract;
-                } else {
-                    this.record = data.contract;
-                    this.domain.originalGridData.push(this.record);
-                    this.domain.currentProjectGridResults.push(this.record);
+
+                if (this.domain.newRecord == true) {
+                    this.domain.originalGridData.push(data.contract);
+                    this.domain.currentProjectGridResults.push(data.contract);
                     this.domain.currentRecordIndex = this.domain.currentProjectGridResults.length - 1;
-                    this.domain.currentSelectedRecord = this.domain.currentProjectGridResults[this.domain.currentRecordIndex];
+                } else {
+                    let index = this.domain.originalGridData.findIndex(row => row.project == this.domain.currentSelectedRecord.project && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+                    if (index != -1) {
+                        this.domain.originalGridData[index] = data.contract;
+                    }
+                    this.domain.currentProjectGridResults[this.domain.currentRecordIndex] = data.contract;
                 }
+
+                this.record = data.contract;
+                this.domain.currentSelectedRecord = data.contract;
                 this.timeout(() => {
                     this.clearDomainFlags();
                 }, 0);

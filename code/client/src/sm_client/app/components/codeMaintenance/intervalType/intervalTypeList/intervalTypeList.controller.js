@@ -1,4 +1,4 @@
-// LINT_TAG B11883689161CB3AB26CE668C2458EBB29A61377E5EFD9C452C96565E5C511B5
+// LINT_TAG 79223A2C50D4B109292AEE8D2DC9139EF346A5187F46BBE19BFA1EAE156D64B4
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -34,6 +34,8 @@ class IntervalTypeListController extends IntervalTypeController {
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.createMapSource();
+            self.sortOptions = null;
+            self.filter = null;
             self.updateGridRow();
         } );
 

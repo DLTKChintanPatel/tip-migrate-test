@@ -1,4 +1,4 @@
-// LINT_TAG 1D464674ECB779736C879771867266497E25B2D070D7D32846D11807B3B74437
+// LINT_TAG 80A43A68E8E822A826AB0AD8B69A12D781F70EBCF4A9A65CA51E6F6CCAE0A42F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,6 +15,7 @@ class DashboardController extends ComponentController {
         this.dataService = dataService;
         this.$scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
+        this.languageLoaded = false;
         this.initEventListeners();
         this.initBubble();
 
@@ -33,14 +34,19 @@ class DashboardController extends ComponentController {
         });
 
         this.worker = Tesseract.createWorker({
-            "langPath": './scripts',
-            "gzip":     false,
-            "logger":   m => console.log(m)
+            "langPath":    './scripts',
+            "gzip":        false,
+            "logger":      m => console.log(m),
+            "cacheMethod": "none"
         });
+
         (async () => {
+            $("#myLoadPanel").dxLoadPanel("instance").show();
             await this.worker.load();
-            await this.worker.loadLanguage('gdt_model_12');
-            await this.worker.initialize('gdt_model_12');
+            await this.worker.loadLanguage('gdt_model_16');
+            await this.worker.initialize('gdt_model_16');
+            this.languageLoaded = true;
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
         })();
     }
 
@@ -70,6 +76,7 @@ class DashboardController extends ComponentController {
 
     initBubble() {
         let self = this;
+        this.fileLoaded = false;
         this.zoomElement = document.querySelector(".pan");
         this.instance = panzoom(this.zoomElement, {
             "bounds":               true,
@@ -139,6 +146,8 @@ class DashboardController extends ComponentController {
         stageCanvas.width = originalCanvas.width;
 
         diagram.onload = function() {
+            self.fileLoaded = true;
+            self.$scope.$apply();
             self.stage = new createjs.Stage("demoCanvas");
             let bitmap = new createjs.Bitmap(originalCanvas);
             self.stage.addChild(bitmap);
@@ -477,6 +486,7 @@ class DashboardController extends ComponentController {
         this.initBubble();
         this.panStage.clear();
         this.stage.clear();
+        this.fileLoaded = false;
         if (!onlyStage) {
             let canvas = document.getElementById("demoCanvas");
             const ctx1 = canvas.getContext('2d');
