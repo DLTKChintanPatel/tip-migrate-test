@@ -1,4 +1,4 @@
-// LINT_TAG FAAC2695AD22E3348F296C2C213FB97CF8E75DC7F142CF8E479D6FAF3933AAAB
+// LINT_TAG CE98CDFFDB0CE16DA7996491941BA72B01EA2AD1F86723D982FB3880E6565883
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -374,7 +374,6 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
-
         try {
             if (isNewRecord) {
                 session.save(aNonconformance);
@@ -687,9 +686,13 @@ public class NonconformanceDAO extends BaseDAO {
         BeanUtils.copyProperties(ncl, ncLineCHist);
         session.save(ncLineCHist);
     }
-    
+
     public NclineD getNclineD(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
+        return getNclineD(session, ncsn, businessUnit, ncLetter, lineNumber);
+    }
+    
+    public NclineD getNclineD(Session session, long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Criteria cr = session.createCriteria(NclineD.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));

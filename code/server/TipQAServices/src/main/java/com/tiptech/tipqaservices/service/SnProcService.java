@@ -1,4 +1,4 @@
-// LINT_TAG C4CC874BA2DDD41E10956E63CAEC2A222101FE2F66E2665C14AD7DB4D343FCA3
+// LINT_TAG D4660494A25B08766A95A7DFBF9BE1B60EEF004E885C90C911162948FFE5D22A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -437,10 +437,12 @@ public class SnProcService {
         snProcRequestDTO.setDateCode( snTrans.getDateCode() );
         snProcRequestDTO.setLotCode( snTrans.getLotCode() );
         snProcRequestDTO.setNcQtyNc( snTrans.getDefectQty() );
-        snProcRequestDTO.setDateCodeQuantity( snTrans.getDefectQty() );
         snProcRequestDTO.setOperator( snTrans.getOperresp() );
         snProcRequestDTO.setOperationCode( snTrans.getOperation() );
         snProcRequestDTO.setWhoModified(userInfo.getLoginId());
+        snProcRequestDTO.setDefectQty(snTrans.getDefectQty());
+        snProcRequestDTO.setDateCodeQuantity(snTrans.getDateCodeQuantity());
+        snProcRequestDTO.setOperator(userInfo.getLoginId());
         response = executeSnProc( snProcRequestDTO, false );
 //        }
 
