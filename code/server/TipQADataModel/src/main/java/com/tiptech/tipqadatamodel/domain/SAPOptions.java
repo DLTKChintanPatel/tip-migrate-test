@@ -1,4 +1,4 @@
-// LINT_TAG 1F53DAA6C0099ABA180E6894403A48FF1E70A8289D7B9B8F00476B535DEABE75
+// LINT_TAG DEB8DD6301568E3E29F1447F726EA55DBA80D87F8282082608766A8D494CECA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,5 +105,11 @@ public class SAPOptions {
 
     @JsonProperty("allowAblePersonnelNumber")
     public String allowAblePersonnelNumber;
+
+    @JsonProperty("repairOrderAllowablePlants")
+    public String repairOrderAllowablePlants;
+
+    @JsonProperty("repairOrderOrderTypes")
+    public String repairOrderOrderTypes;
 
 }

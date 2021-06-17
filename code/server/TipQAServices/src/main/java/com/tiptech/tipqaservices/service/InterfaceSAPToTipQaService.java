@@ -1,4 +1,4 @@
-// LINT_TAG F7F2A3E88CAD6211C47E40B8D120F545ADB7D96EBC1F276724B046B49FE6CBFE
+// LINT_TAG B2F6C5544C5B026322D30BF05CB2179E6FBBEF8E5E4949558973E831C400048F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
@@ -53,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -182,6 +184,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     @Autowired
     private StgWoCustomerDAO stgWoCustomerDAO;
+
+    @Autowired
+    private StgRepairOrderDAO stgRepairOrderDAO;
 
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
@@ -2047,6 +2052,80 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentWorkOrderPickList", logDTO);
         } finally {
             completeAgentLogForAgent("Work Order BOM", logDTO);
+        }
+        return response;
+    }
+
+    private StgRepairOrder populateRepairOrderFromJSON(JsonNode hostRepairOrder, AgentInfoDTO agentInfo) {
+        StgRepairOrder stgRepairOrder = new StgRepairOrder();
+        stgRepairOrder.generateDefaultValues(agentInfo);
+        stgRepairOrder.setRepairNumber(hostRepairOrder.get("Aufnr").asText());
+        stgRepairOrder.setPartNumber(hostRepairOrder.get("Matnr").asText());
+        stgRepairOrder.setPartRevision(hostRepairOrder.get("Revlv").asText());
+        stgRepairOrder.setUnitOfMeasure(hostRepairOrder.get("Gmein").asText());
+        stgRepairOrder.setCustomerNumber(hostRepairOrder.get("Kunnr").asText());
+        stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText());
+        stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText());
+        stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText()));
+        stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText());
+        stgRepairOrder.setHostLastModifiedDate(parseDateFromJSON(hostRepairOrder.get("Aedat").asText()));
+        return stgRepairOrder;
+    }
+
+    @Override
+    Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        try {
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            if(isNullorEmpty(sapOptions.repairOrderAllowablePlants)) {
+                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order agent Error: 'Plant Code' is empty");
+                return false;
+            }
+            if(isNullorEmpty(sapOptions.repairOrderOrderTypes)) {
+                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order agent Error: 'Order Type' is empty");
+                return false;
+            }
+            String[] plantCodes = sapOptions.repairOrderAllowablePlants.split(";");
+            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Repair Order");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER");
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.REPAIR_ORDER, lastRan);
+            originalUrl = originalUrl.replace("%repairOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.repairOrderOrderTypes .split(";")));
+
+            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                for(String plantCode : plantCodes) {
+                    String url = originalUrl.replace("%plantCode%", plantCode);
+                    ArrayNode hostRepairOrders = getHostRecords(restService, url, logDTO);
+                    List<JsonNode> hostRepairOrderList = sortJSONByDate(hostRepairOrders, "Aedat", null);
+                    for(JsonNode repairOrderObject : hostRepairOrderList) {
+                        StgRepairOrder stgRepairOrder = populateRepairOrderFromJSON(repairOrderObject, agentInfo);
+                        stgRepairOrder.setHostLastImportDate(hostLastImportDate);
+                        stgRepairOrder.setHostOrganization(plantCode);
+
+                        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Repair Order Record. Repair Number" + stgRepairOrder.getRepairNumber());
+
+                         response = stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, true, logId, agentInfo,logDTO.getLogs());
+
+                        Date hostRecordDate = stgRepairOrder.getHostLastModifiedDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+                    currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentRepairOrder", logDTO);
+        } finally {
+            completeAgentLogForAgent("Repair Order", logDTO);
         }
         return response;
     }
