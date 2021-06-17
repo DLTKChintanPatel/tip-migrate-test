@@ -1,4 +1,4 @@
-// LINT_TAG 8FCA5D1C3A9E56496EB4DE982D96C87196903B9CF68C06491A83931DE09C4F7F
+// LINT_TAG AE4F15143FE4C915C64B411DFB92F80DFACC1828BC744A4D074F1044612F804E
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,7 @@ class CorrectiveActionDomain {
         this.allowPreviousModule = false;
         this.queryArg = {};
         this.allSelectedListRows = [];
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
@@ -35,6 +36,7 @@ class CorrectiveActionDomain {
         //this.setDomainData({});
         this.isStateFromCaUIConfig = false;
         this.caData = {};
+        this.allAttachmentBarSettings = [];
         this.clearMemoText();
     }
 

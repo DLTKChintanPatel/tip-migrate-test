@@ -1,4 +1,4 @@
-// LINT_TAG F3FC51D709F1F89D11B47096DD54AF16D7D3F69856CE13EC5519CFB9754C2D09
+// LINT_TAG F9AC339C6E5F9F14E172F88743ED8944807D6F3F65C7764B90268E60D7DA899F
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller';
@@ -21,6 +21,7 @@ class FactoryCodeQueryController extends FactoryCodeController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

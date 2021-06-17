@@ -1,4 +1,4 @@
-// LINT_TAG ACCA4D500F9DD7606BE6953588A0182EDFA336C50679B46A24D145D2CCF8BB52
+// LINT_TAG 9C8C01D707DC9B5C123144AF342B987734A1E6B337730127C54A0D171099F39
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller';
@@ -25,6 +25,7 @@ class DesignAuthorityQueryController extends DesignAuthorityController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

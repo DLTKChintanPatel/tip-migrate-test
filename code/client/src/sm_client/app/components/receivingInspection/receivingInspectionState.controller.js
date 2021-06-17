@@ -1,4 +1,4 @@
-// LINT_TAG 5B66DC431E886376F15F32CEE681E5D692C2156C259195CEC8305910BF0D4F62
+// LINT_TAG EDB1D20C7B6F69D19DBF415F70B9C01A9A704152F6CD2283792466A2B354423F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -145,10 +145,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        let promise = this.$q.resolve([]);
+        if (!this.$state.current.name.includes('receivinginspectioncriteria')) {
+            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
+        }
+        promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
-            if (this.domain.isIdentificationTabEdited) {
+            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
                 let params = angular.copy(this.domain.modifiedRiIdentRec);
                 this.domain.suffixFocusId = '';
                 this.saveFunction = this.saveChanges;
@@ -170,6 +174,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                                     this.unlockRecord(this.domain.currentSelectedRI.risn);
                                 }
                                 this.domain.clearIdentificationTab();
+                                this.domain.clearResultsTab();
                                 resolve([]);
                             });
                         }
