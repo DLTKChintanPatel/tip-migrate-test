@@ -1,4 +1,4 @@
-// LINT_TAG 3F35CE9CF8352AFB9F7C9779FE2A862D3D2FD32A4785F0FFEBC127ABCDC9C347
+// LINT_TAG 4CD9C8BB26CC2190C8C7FFDDE5646D9E42A5B1F62D32DCA87D7E7E8BA7C7D0D5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.NclineDHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -35,12 +36,13 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import javax.swing.text.Document;
 import javax.swing.text.rtf.RTFEditorKit;
 
-import com.tiptech.tipqaservices.dto.MemoRequestDTO
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
@@ -858,7 +860,7 @@ public class NonconformSplitService {
     private List<NclineD> getNclineDsForLetter(List<NclineD> dlist, String letter, List<String> moveLines) {
         List<NclineD> resList = new ArrayList<>();
         for(NclineD d : dlist) {
-            if(letter.equals(d.getNcLetter()) && moveLines.contains(d.getNcLetter() + d.getLineNumber())) {
+            if(letter.equals(d.getNcLetter()) && (Objects.isNull(moveLines) || moveLines.contains(d.getNcLetter() + d.getLineNumber()))) {
                 resList.add(d);
             }
         }
@@ -872,6 +874,7 @@ public class NonconformSplitService {
         List<Ncline> splitList = req.getSplitList();
         String busUnit = req.getBusinessUnit();
         Date curDate = dateUtils.getCurrentDBDate();
+        List<Object> toSaveList = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -970,7 +973,9 @@ public class NonconformSplitService {
         for (Ncline splitLetter : splitList) {
             String letter = splitLetter.getNcLetter().substring(0, splitLetter.getNcLetter().length() - 1);
             if (moveLetters.containsKey(letter)) {
-                moveLetters.put(letter, moveLetters.get(letter).add(splitLetter.getLineQty()));
+                if (moveLetters.get(letter).compareTo(splitLetter.getLineQty()) < 0) {
+                    moveLetters.put(letter, splitLetter.getLineQty());
+                }
             } else {
                 moveLetters.put(letter,splitLetter.getLineQty());
             }
@@ -989,22 +994,34 @@ public class NonconformSplitService {
 //            }
 //        }
 
-        ncOrig.setNcQtyNc(new BigDecimal(req.getNewNcQuantity()));
+        ncOrig.setNcQtyNc(req.getNewNcQuantity());
         ncOrig.setRevision(ncOrig.getRevision() +  1);
         ncOrig.setWhoModified(userInfo.getLoginId());
         ncOrig.setDateModified(curDate);
         NonconformHist ncHist = new NonconformHist();
         copyProperties(ncOrig, ncHist);
-        nonconformanceDAO.saveOrUpdate(ncHist);
+        toSaveList.add(ncHist);
+//        nonconformanceDAO.saveOrUpdateObjects(session, ncHist);
 
         //move lines
         int idx = -1;
         BigDecimal newQty = BigDecimal.ZERO;
-        for(String let : moveLetters.keySet()) {
+        for(Ncline curLine : curLines) {
+            String let = curLine.getNcLetter();
+            if (!moveLetters.containsKey(let)) {
+                if (curLine.getLineQty().compareTo(req.getNewNcQuantity()) > 0) {
+                    updateLineQuantity(curLine, toSaveList, req.getNewNcQuantity());
+                }
+                List<NclineD> dlineList = getNclineDsForLetter(curDLines, let, null);
+                for (NclineD lineD : dlineList) {
+                    if (lineD.getLineQty().compareTo(req.getNewNcQuantity()) > 0) {
+                        updateLineDQuantity(lineD, toSaveList, req.getNewNcQuantity());
+                    }
+                }
+                continue;
+            }
             idx++;
             String newLetter = getLetterFromIndex(idx);
-
-            Ncline curLine = getLetterLine(curLines, let);
             if(moveLetters.get(let) != null && newQty.compareTo(moveLetters.get(let)) < 0) {
                 newQty = moveLetters.get(let);
             }
@@ -1030,14 +1047,12 @@ public class NonconformSplitService {
                 nonconformanceDAO.saveNcCustomData(session, newCd);
             }
 
-            if (moveLetters.get(let).equals(curLine.getLineQty())) {
+            boolean deleteCurLineC = false;
+            if (moveLetters.get(let).compareTo(curLine.getLineQty()) == 0) {
+                deleteCurLineC = true;
                 nonconformanceDAO.deleteNcline(session, curLine);
-            } else if (curLine.getLineQty().compareTo(new BigDecimal(req.getNewNcQuantity())) > 0) {
-                NclineHist lineHist = new NclineHist();
-                curLine.setLineQty(new BigDecimal(req.getNewNcQuantity()));
-                curLine.setRevision(curLine.getRevision() + 1);
-                copyProperties(curLine, lineHist);
-                nonconformanceDAO.saveOrUpdate(lineHist);
+            } else if (curLine.getLineQty().compareTo(req.getNewNcQuantity()) > 0) {
+                updateLineQuantity(curLine, toSaveList, req.getNewNcQuantity());
             }
 
             NclineC curLineC = getLetterLineC(curCLines, let);
@@ -1061,13 +1076,13 @@ public class NonconformSplitService {
                     nonconformanceDAO.saveNcCustomData(session, newCd);
                 }
 
-                if (moveLetters.get(let).equals(curLine.getLineQty())) {
+                if (deleteCurLineC) {
                     nonconformanceDAO.deleteNclineC(session, curLineC);
                 }
             }
 
             List<NclineD> dlineList = getNclineDsForLetter(curDLines, let, moveLines);
-            long lineIdx = -1;
+            long lineIdx = 0;
             for(NclineD d : dlineList) {
                 lineIdx++;
                 NclineD newLineD = new NclineD();
@@ -1076,8 +1091,8 @@ public class NonconformSplitService {
                 newLineD.setNcLetter(newLetter);
                 newLineD.setLineNumber(lineIdx);
                 newLineD.setRevision(1);
-                if (d.getLineQty().compareTo(new BigDecimal(req.getNewNcQuantity())) > 0) {
-                    d.setLineQty(new BigDecimal(req.getNewNcQuantity()));
+                if (d.getLineQty().compareTo(req.getNewNcQuantity()) > 0) {
+                    updateLineDQuantity(d, toSaveList, req.getNewNcQuantity());
                 }
 
                 nonconformanceDAO.writeNclineD(session, newLineD);
@@ -1114,17 +1129,15 @@ public class NonconformSplitService {
 
         // all done.
 
-        session.flush();
-
         //update splitToNcnumber and description message
         if (req.isSplitFromDisposition()) {
-            NclineD nclineD = nonconformanceDAO.getNclineD(req.getNcsn(), req.getBusinessUnit(), "A", 1);
-            String message = memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText();
+            NclineD nclineD = nonconformanceDAO.getNclineD(session, req.getNcsn(), req.getBusinessUnit(), "A", 1);
+            String message = memoService.getMemoText(session, new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit(), false).getText();
             if (!"".equals(message)) {
                 message += "<br>";
             }
             message += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
-            long dispMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), message, 0L);
+            long dispMtsn = memosDAO.updateMemo(session, "NC", message, req.getBusinessUnit(), 0L);
 
             if (nclineD.getSplitToNcnumber() == null) {
                 nclineD.setSplitToNcnumber(nc.getNcnumber());
@@ -1137,12 +1150,12 @@ public class NonconformSplitService {
             nonconformanceDAO.updateNclineD(session, nclineD);
         } else {
             Ncline ncline = nonconformanceDAO.getNcline(req.getNcsn(), "A", req.getBusinessUnit());
-            String comment = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncline.getNclineMtsn()), req.getBusinessUnit()).getText();
+            String comment = memoService.getMemoText(session, new MemoRequestDTO("NC", "A", ncline.getNclineMtsn()), req.getBusinessUnit(), false).getText();
             if (!"".equals(comment)) {
                 comment += "<br>";
             }
             comment += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
-            long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), comment, 0L);
+            long mtsn = memosDAO.updateMemo(session, "NC", comment, req.getBusinessUnit(), 0L);
 
             if (ncline.getSplitToNcnumber() == null) {
                 ncline.setSplitToNcnumber(nc.getNcnumber());
@@ -1154,13 +1167,14 @@ public class NonconformSplitService {
             nonconformanceDAO.writeNcLine(session, ncline, false);
         }
 
+        nonconformanceDAO.saveOrUpdateObjects(toSaveList);
         session.flush();
         NcReverseRequestDTO reverseRequest = new NcReverseRequestDTO();
         reverseRequest.setNcsn(ncOrig.getNcsn());
         reverseRequest.setNewNcStatus("NEW");
         reverseRequest.setBusinessUnit(ncOrig.getBusinessUnit());
         reverseRequest.setLoginId(userInfo.getLoginId());
-        nonconformanceService.reverseNc(reverseRequest);
+        nonconformanceService.reverseNc(reverseRequest, session);
 
 
 
@@ -1203,5 +1217,22 @@ public class NonconformSplitService {
             }
         }
         return comment;
+    }
+
+    private void updateLineQuantity(Ncline curLine, List<Object> toSaveList, BigDecimal newNcQuantity) {
+        NclineHist lineHist = new NclineHist();
+        curLine.setLineQty(newNcQuantity);
+        curLine.setDefectQty(newNcQuantity);
+        curLine.setRevision(curLine.getRevision() + 1);
+        copyProperties(curLine, lineHist);
+        toSaveList.add(lineHist);
+    }
+
+    private void updateLineDQuantity(NclineD curDLine, List<Object> toSaveList, BigDecimal newNcQuantity) {
+        NclineDHist lineHist = new NclineDHist();
+        curDLine.setLineQty(newNcQuantity);
+        curDLine.setRevision(curDLine.getRevision() + 1);
+        copyProperties(curDLine, lineHist);
+        toSaveList.add(lineHist);
     }
 }
