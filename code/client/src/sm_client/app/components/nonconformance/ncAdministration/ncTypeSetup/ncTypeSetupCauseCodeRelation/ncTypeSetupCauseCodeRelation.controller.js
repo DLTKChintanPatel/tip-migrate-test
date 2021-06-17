@@ -62,8 +62,11 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
-        this.getCauseCodeList();
-        this.getNcTypeToCauseCodeTypeListData();
+
+        this.getCauseCodeList().then(() =>{
+            this.getNcTypeToCauseCodeTypeListData();
+        });
+        
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -429,6 +432,7 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
     }
 
     getCauseCodeList() {
+        var deferred = this.$q.defer();
         if (this.domain.causeCodeList && this.domain.causeCodeList.length == 0) {
             let params = {
                 "causeCode":     "",
@@ -443,8 +447,12 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
                 } else {
                     this.domain.causeCodeList = data.data.causeCodeList;
                 }
+                deferred.resolve( [] );
             });
+        } else {
+            deferred.resolve( [] );
         }
+        return deferred.promise;
     }
 
     cleanup ( eventType, event ) {
