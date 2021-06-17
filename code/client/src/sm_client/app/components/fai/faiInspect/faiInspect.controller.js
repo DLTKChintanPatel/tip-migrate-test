@@ -1,4 +1,4 @@
-// LINT_TAG A032F714E8C77AFED9E09CE7D3E38155F307A180CF4DCC1C99D2F4A2A627AC58
+// LINT_TAG D06EF78B63ADE6766B02E3FBD259FCAACAA371BBFE4541381760147F2C5A6F2B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -8,6 +8,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 import FaiController from '../fai.controller';
 
@@ -133,6 +134,17 @@ class FaiInspectController extends FaiController {
         let combinedArrayOfAllSection = [ self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView ];
         self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
         self.assignViewDataSources( self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView );
+        self.domain.allAttachmentBarSettings = self.getAllAttachmentBarSettings();
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.eventView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.mfgView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.customerView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setScreenViewOnly() {
@@ -152,7 +164,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
                 "bindValue":      "dateModified",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "whoModified",
@@ -164,7 +176,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
                 "bindValue":      "whoModified",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "revision",
@@ -176,7 +188,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
                 "bindValue":      "revision",
-                "helpdoc_key": "REVISION"
+                "helpdoc_key":    "REVISION"
             },
             {
                 "id":                "partNumber",
@@ -191,7 +203,7 @@ class FaiInspectController extends FaiController {
                 "ngClickEventName":  "openPartFind",
                 "ngChangeEventName": "valChanged",
                 "ngBlurEventName":   "partBlurred",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":       "PART_NUMBER"
             },
             {
                 "id":                "partRevision",
@@ -205,7 +217,7 @@ class FaiInspectController extends FaiController {
                 "bindValue":         "partRevision",
                 "maxlength":         20,
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "PART_REVISION"
+                "helpdoc_key":       "PART_REVISION"
             },
             {
                 "id":                "workOrder",
@@ -219,7 +231,7 @@ class FaiInspectController extends FaiController {
                 "bindValue":         "workOrder",
                 "ngClickEventName":  "openWorkOrderFind",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "WORK_ORDER"
+                "helpdoc_key":       "WORK_ORDER"
             },
             {
                 "id":                "operationCode",
@@ -234,7 +246,7 @@ class FaiInspectController extends FaiController {
                 "ngClickEventName":  "openOperationFind",
                 "ngChangeEventName": "valChanged",
                 "maxlength":         "15",
-                "helpdoc_key": "OPERATION_CODE"
+                "helpdoc_key":       "OPERATION_CODE"
             },
             {
                 "id":                "factoryCode",
@@ -249,7 +261,7 @@ class FaiInspectController extends FaiController {
                 "bindValue":         "factoryCode",
                 "ngClickEventName":  "openFactoryFind",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "FACTORY_CODE"
+                "helpdoc_key":       "FACTORY_CODE"
             },
             {
                 "id":                "firstDate",
@@ -262,7 +274,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "firstDate",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "DATE_FIRST_ARTICLE"
+                "helpdoc_key":       "DATE_FIRST_ARTICLE"
             },
             {
                 "id":                "partType",
@@ -276,7 +288,7 @@ class FaiInspectController extends FaiController {
                 "bindValue":         "partType",
                 "dropdownselection": "partTypeChoice",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "PART_TYPE"
+                "helpdoc_key":       "PART_TYPE"
             },
             {
                 "id":             "reviewDate",
@@ -288,7 +300,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
                 "bindValue":      "reviewDate",
-                "helpdoc_key": "REVIEW_DATE"
+                "helpdoc_key":    "REVIEW_DATE"
             },
             {
                 "id":             "reviewedBy",
@@ -300,7 +312,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
                 "bindValue":      "reviewedBy",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":               "review",
@@ -311,7 +323,7 @@ class FaiInspectController extends FaiController {
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "ngClickEventName": "doReview",
-                "helpdoc_key": "REVIEW_BUTTON"
+                "helpdoc_key":      "REVIEW_BUTTON"
             },
             {
                 "id":                "faiType",
@@ -325,7 +337,7 @@ class FaiInspectController extends FaiController {
                 "bindValue":         "faiType",
                 "dropdownselection": "faiTypeChoice",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "FAI_TYPE"
+                "helpdoc_key":       "FAI_TYPE"
             },
             {
                 "id":                "reason",
@@ -339,7 +351,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "reason",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "REASON_FOR_PARTIAL_FAI"
+                "helpdoc_key":       "REASON_FOR_PARTIAL_FAI"
             },
             {
                 "id":                "forceFiOnNextR",
@@ -352,7 +364,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "forceFiOnNextR",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "REACTIVATE_FIRST_RECEIPT_ART_INSP"
+                "helpdoc_key":       "REACTIVATE_FIRST_RECEIPT_ART_INSP"
             },
             {
                 "id":                "reasonForReactivation",
@@ -366,7 +378,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "reasonForReactivation",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "REASON_FOR_REACTIVATION"
+                "helpdoc_key":       "REASON_FOR_REACTIVATION"
             },
             {
                 "id":                "faiComplete",
@@ -379,7 +391,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "faiComplete",
                 "ngChangeEventName": "completeChanged",
-                "helpdoc_key": "FAI_COMPLETE"
+                "helpdoc_key":       "FAI_COMPLETE"
             },
             {
                 "id":                "completedBy",
@@ -394,7 +406,7 @@ class FaiInspectController extends FaiController {
                 "ngClickEventName":  "openLoginFind",
                 "ngChangeEventName": "valChanged",
                 "maxlength":         "8",
-                "helpdoc_key": "COMPLETED_BY"
+                "helpdoc_key":       "COMPLETED_BY"
             },
             {
                 "id":                "dateCompleted",
@@ -407,7 +419,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "dateCompleted",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "DATE_COMPLETED"
+                "helpdoc_key":       "DATE_COMPLETED"
             },
             {
                 "id":                "hardCopy",
@@ -420,7 +432,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "hardCopy",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "HARD_COPY_ON_FILE"
+                "helpdoc_key":       "HARD_COPY_ON_FILE"
             }
         ];
 
@@ -436,7 +448,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "designChange",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "DESIGN_CHANGE"
+                "helpdoc_key":       "DESIGN_CHANGE"
             },
             {
                 "id":                "configEffectiveDate",
@@ -461,7 +473,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "productionLapse",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "PRODUCTION_LAPSE"
+                "helpdoc_key":       "PRODUCTION_LAPSE"
             },
             {
                 "id":                "naturalManMadeEvent",
@@ -474,7 +486,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "naturalManMadeEvent",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "NATURAL_MAN_MADE_EVENT"
+                "helpdoc_key":       "NATURAL_MAN_MADE_EVENT"
             },
             {
                 "id":                "toolingMaterials",
@@ -487,7 +499,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "toolingMaterials",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "TOOLING_MATERIALS"
+                "helpdoc_key":       "TOOLING_MATERIALS"
             },
             {
                 "id":                "faiOther",
@@ -501,7 +513,7 @@ class FaiInspectController extends FaiController {
                 "bindValue":         "faiOther",
                 "maxlength":         "255",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "OTHER"
+                "helpdoc_key":       "OTHER"
             }
         ];
 
@@ -517,7 +529,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "mfgSources",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "MANUFACTURING_SOURCES"
+                "helpdoc_key":       "MANUFACTURING_SOURCES"
             },
             {
                 "id":                "mfgProcesses",
@@ -530,7 +542,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "mfgProcesses",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "MANUFACTURING_PROCESSES"
+                "helpdoc_key":       "MANUFACTURING_PROCESSES"
             },
             {
                 "id":                "mfgInspMethods",
@@ -543,7 +555,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "mfgInspMethods",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "MANUFACTURING_INSPECTION_METHODS"
+                "helpdoc_key":       "MANUFACTURING_INSPECTION_METHODS"
             },
             {
                 "id":                "mfgLocation",
@@ -556,7 +568,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "mfgLocation",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "MANUFACTURING_LOCATION"
+                "helpdoc_key":       "MANUFACTURING_LOCATION"
             }
         ];
 
@@ -572,7 +584,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "customerApprovalReq",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "CUSTOMER_APPROVAL_REQUIRED"
+                "helpdoc_key":       "CUSTOMER_APPROVAL_REQUIRED"
             },
             {
                 "id":                "customerEngEval",
@@ -585,7 +597,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "customerEngEval",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "CUSTOMER_ENGINEERING_EVALUATION"
+                "helpdoc_key":       "CUSTOMER_ENGINEERING_EVALUATION"
             },
             {
                 "id":                "customerOversightReq",
@@ -598,7 +610,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "customerOversightReq",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "CUSTOMER_OVERSIGHT_REQUIRED"
+                "helpdoc_key":       "CUSTOMER_OVERSIGHT_REQUIRED"
             }
         ];
 
@@ -617,7 +629,7 @@ class FaiInspectController extends FaiController {
                 "attachmentSettingsName":  "faiScopeAttachSettings",
                 "attachmentSaveEventName": "saveFaiScopeAttachments",
                 "ngChangeEventName":       "valChanged",
-                "helpdoc_key": "SCOPE_FAI"
+                "helpdoc_key":             "SCOPE_FAI"
             },
             {
                 "id":               "stdRemark",
@@ -654,7 +666,7 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "poNumber",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":       "PO_NUMBER"
             },
             {
                 "id":             "ipsn",
@@ -666,7 +678,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
                 "bindValue":      "ipsn",
-                "helpdoc_key": "SEQUENCE_NUMBER"
+                "helpdoc_key":    "SEQUENCE_NUMBER"
             },
             {
                 "id":             "businessUnit",
@@ -678,7 +690,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
                 "bindValue":      "businessUnit",
-                "helpdoc_key": "BUSINESS_UNIT"
+                "helpdoc_key":    "BUSINESS_UNIT"
             }
         ];
     }
@@ -1014,7 +1026,9 @@ class FaiInspectController extends FaiController {
         this.domain.currentModified = false;
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
-            this.$state.go( this.goingToStateWithoutSaving, {} );
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go( this.goingToStateWithoutSaving, {} );
+            });
         }
     }
 
