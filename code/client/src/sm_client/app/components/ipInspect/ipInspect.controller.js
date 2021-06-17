@@ -2633,8 +2633,17 @@ class IpInspectController extends ComponentController {
                         };
                         this.domain.ipDto.serialList.push( obj );
                     });
+                } else if (this.unassigned && this.unassigned.length) {
+                    for ( let i = 0 ; i < this.unassigned.length ; i++ ) {
+                        let obj = {
+                            "serialNum": this.unassigned[i],
+                            "quantity":  1,
+                            "lotCode":   this.newRec.lotNumber
+                        };
+                        this.domain.ipDto.serialList.push( obj );
+                    }
+                    this.newRec.lotQty = this.unassigned.length;
                 }
-                //this.newRec.lotQty = this.unassigned.length;
                 this.checkSaveRecord();
             }
         } );

@@ -1,17 +1,20 @@
-// LINT_TAG 47D544C22AB6F7CD51EE8B0649F1634681A7E8E8FD9FD4C946A12A759A1BED57
+// LINT_TAG 9C03E5D5455BCC2C7B85879AD8792C6809A39C396181E1D2ED3D340ACB44B52C
 'use strict';
 import $log from 'hlog';
-import CaTypeController from '../caType.controller'
+import CaTypeController from '../caType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
 
 class CaTypeCommentsController extends CaTypeController {
     constructor(caTypeCommentsService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, caTypeService, messageDialogBoxService) {
-        super("caTypeComments", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caTypeComments", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.caTypeCommentsService = caTypeCommentsService;
         this.parentScope = $scope.$parent.$parent;
         this.loading = false;
+        this.suppressSave = false;
+        this.hasSavedAttachmentBars = false;
         this.scope.$on('CA_TYPE_RECORD_CHANGED', (event, arg) => {
             this.initializeAttachmentBar();
             this.loadCaTypeComments();
@@ -37,10 +40,13 @@ class CaTypeCommentsController extends CaTypeController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.caTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.caTypeAttachmentSettings ];
     }
 
     saveCaTypeAttachment(attachmentGrp) {
-        this.dataModified();
+        if (!this.suppressSave) {
+            this.dataModified();
+        }
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
     }
 
@@ -54,14 +60,16 @@ class CaTypeCommentsController extends CaTypeController {
             };
             if (caTypeCommentsRequestDto.mtsn != null && caTypeCommentsRequestDto.mtsn != 0) {
                 this.caTypeCommentsService.getMemoText( caTypeCommentsRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loading = true;
                         this.domain.currentSelectedRecord.caTypeCommentsUpdated = false;
                         this.domain.currentSelectedRecord.caTypeCommentsText = data.memoHtml;
-                        setTimeout(() => { this.loading = false; }, 300);
+                        setTimeout(() => {
+                            this.loading = false;
+                        }, 300);
                     }
                 });
             } else {
@@ -93,6 +101,43 @@ class CaTypeCommentsController extends CaTypeController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // if ( !this.checkShouldPreventStateChange()) {
+                if (!this.hasSavedAttachmentBars) {
+                    event.preventDefault();
+                    this.suppressSave = true;
+                    saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.hasSavedAttachmentBars = true;
+                        this.$state.go(super.getGoingToState());
+                    });
+                } else {
+                    this.suppressSave = false;
+                    this.hasSavedAttachmentBars = false;
+                }
+                // }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
