@@ -1,4 +1,4 @@
-// LINT_TAG 64209CF3E377C36AB2D9BBC5B8FC11C79E78EDD51163C58143F243943D83395B
+// LINT_TAG 1186996A919237201E05EDB9C29062CBC9339D3D90FDACF87A9BE604498645EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -464,7 +464,7 @@ class RiMasterRelationController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.dataChanged || this.domain.recordCreationInProcess && !super.getGoingToState().includes('rimasterrelation')) {
+                if ( this.domain.dataChanged || (this.domain.recordCreationInProcess && (!super.getGoingToState().includes('rimasterrelation') || super.getGoingToState().includes('rimasterrelationlist') || super.getGoingToState().includes('rimasterrelationquery')))) {
                     event.preventDefault();
                     this.parentScope.riMasterRelationScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#riMasterRelationParentWarningModal' ).modal( 'show' );
