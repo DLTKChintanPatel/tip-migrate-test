@@ -1,4 +1,4 @@
-// LINT_TAG 426E59D100BC894737EBA5115E2FAD782690A7D93225A98544BD7BC9BE404FDC
+// LINT_TAG E4D7B3012E4CC16D2DD80F17AFC3A30DB912CB77CA1463C172C0EEF0577293CE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,7 +55,6 @@ public class NclineD  extends DomainBase {
      private String dispDescription;
      private String ncInvestigation;
      private String customerReportable;
-    private String splitFromNcnumber;
   
      //Non DB fields
      private boolean deleteTaskPlans;
@@ -428,14 +427,6 @@ public class NclineD  extends DomainBase {
 
     public void setCustomerReportable(String customerReportable) {
         this.customerReportable = customerReportable;
-    }
-
-    public String getSplitFromNcnumber() {
-        return splitFromNcnumber;
-    }
-
-    public void setSplitFromNcnumber(String splitFromNcnumber) {
-        this.splitFromNcnumber = splitFromNcnumber;
     }
 
     @Override
