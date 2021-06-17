@@ -172,11 +172,6 @@
       <property name="customerReportable" type="string">
           <column length="1" name="CUSTOMER_REPORTABLE"  default="'T'" />
       </property>
-      <property name="splitFromNcnumber" type="string">
-          <column name="SPLIT_FROM_NCNUMBER" precision="10" scale="0">
-              <comment>Split from Nc Number: The nc number from which this nc is created by splitting</comment>
-          </column>
-      </property>
   </class>
 
   <database-object>

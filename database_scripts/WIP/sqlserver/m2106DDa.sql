@@ -5,7 +5,7 @@
        date: 06/DD/2021
    versions: 10.0.0.16
       issue: TWJ-2119
-       desc: New column SPLIT_FROM_NCNUMBER in Table NC_LINE and NC_LINE_HIST
+       desc: New column SPLIT_FROM_NCNUMBER in Table NC_LINE and NC_LINE_HIST and Query builder
 */
 
 DECLARE @filename varchar(10)
@@ -37,18 +37,13 @@ Begin
 	begin
 		ALTER TABLE NCLINE_HIST ADD SPLIT_FROM_NCNUMBER NVARCHAR(10);
 	end;
-	
-	set @ex = dbo.columnExists('NCLINE_D', 'SPLIT_FROM_NCNUMBER');
-	if @ex < 1
-	begin
-		ALTER TABLE NCLINE_D ADD SPLIT_FROM_NCNUMBER NVARCHAR(10);
-	end;
 
-    set @ex = dbo.columnExists('NCLINE_D_HIST', 'SPLIT_FROM_NCNUMBER');
-	if @ex < 1
-	begin
-		ALTER TABLE NCLINE_D_HIST ADD SPLIT_FROM_NCNUMBER NVARCHAR(10);
-	end;
+	if Not exists (select * from Q_FIELD where ID = 1174)
+	  INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES(1174, 'SPLIT_FROM_NC_NUMBER', 'NC_LINE_GROUP', 'text', 'NCLINE.SPLIT_FROM_NCNUMBER', 'T');
+	
+	if Not exists (select * from Q_TYPE_FIELDS where Q_TYPE = 'NC' AND Q_FIELD_ID = 1174)
+	  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES('NC', 1174, 166, NULL, 'text', NULL, NULL);
+	
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
