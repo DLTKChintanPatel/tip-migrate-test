@@ -1,0 +1,59 @@
+<!-- Supplier Master Audit trail -->
+<div ng-if="vm.initializationCompleted" class="modal" id="{{vm.getCorrectElementId('supplierAuditTrailModal')}}" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">
+                    <span>{{vm.vari[0].SUPPLIER_MASTER_HISTORY}}</span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <form class="form-inline">
+                            <div class="form-group">
+                                <label >{{vm.vari[0].SUPPLIER}}</label>
+                                <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.currentSelectedUpperRow.vname" readonly/>
+                            </div>
+                            <div class="form-group" style="margin-left:5px;">
+                                <label >{{vm.vari[0].REVISION}}  </label>
+                                <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.currentSelectedUpperRow.supplierRevision" readonly/>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-primary pull-right" data-dismiss="modal">{{vm.vari[0].UPPER_OK}}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <tipgrid gridcontainer="vm.upperListGridContainer" gridconfig="vm.upperListGridConfig" results="vm.upperListGridData"></tipgrid>
+                    </div>
+                </div>
+                <ul class="nav nav-tabs margin-btn-rows" role="tablist">
+                    <li ng-repeat="tab in vm.tabs"
+                        id="{{vm.getCorrectElementId(tab.name)}}"
+                        role="presentation" class="tablinks" 
+                        ng-class="{'active': vm.currentActiveTab.name == tab.name}"
+                        ng-click="vm.loadTab(tab)">
+                        <a ng-attr-title="{{vm.getVariMessage(tab.labelKey)}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.getVariMessage(tab.labelKey)}}</span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="{{vm.getCorrectElementId('commonTabContent')}}">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.lowerListGridContainer" gridconfig="vm.lowerListGridConfig" results="vm.lowerListGridData"></tipgrid>
+                        </div>
+                        <div ng-if="vm.currentActiveTab.hasMemoAndAttachment" class="col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].COMMENTS}}</label>
+                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" ng-model="vm.memoText"></div>
+                            <attachmentbar settings="vm.attachmentSettings"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

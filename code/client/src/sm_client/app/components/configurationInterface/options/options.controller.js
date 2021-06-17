@@ -1,4 +1,4 @@
-// LINT_TAG EEA7F9256CCA9B5B8FE7F1CE8AAFA1A97CE08C85E68CA926DCEABEDD4C11AD51
+// LINT_TAG 1D1C0F632568AB0460902293B761078A9CCE62277FE1E8873AD44E092FFE1461
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -57,6 +57,10 @@ class optionsController extends configurationInterface {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
                 if (this.queryData.mrpType == 'ORACLE') {
                     this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
+                }
+                if (this.queryData.mrpType == 'SAP') {
+                    this.interfaceAgentOptionsData.commodityLanguage = this.interfaceAgentOptionsData.commodityLanguage || "E";
+                    this.interfaceAgentOptionsData.itemMasterLanguage = this.interfaceAgentOptionsData.itemMasterLanguage || "E";
                 }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
@@ -174,10 +178,6 @@ class optionsController extends configurationInterface {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
 
-        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'SAP' && this.interfaceAgentOptionsData.vendorOrganizationList) { //// ............
-            this.interfaceAgentOptionsData.vendorOrganizationList = this.mapToAllowedColumns(this.interfaceAgentOptionsData.vendorOrganizationList, allowedSAPVendorColumns);
-            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
-        }
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }

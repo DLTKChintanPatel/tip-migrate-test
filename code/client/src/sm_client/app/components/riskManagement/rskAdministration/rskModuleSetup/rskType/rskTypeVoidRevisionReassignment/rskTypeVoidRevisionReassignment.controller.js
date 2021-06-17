@@ -1,10 +1,10 @@
-// LINT_TAG 15693C1EEE6527F084006DB7170147835382E8B16EA1C5E13C40D14D53E26BE7
+// LINT_TAG 67EA271679D1649F19FB31671AF8044547C590397055EE7A6A19967870FFD4E5
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
 
 class RskTypeVoidRevisionReassignmentController extends RskTypeController {
-    constructor(rskTypeVoidRevisionReassignmentService, dataService, $state, rskTypeDomain, $q,$scope, $timeout, rskTypeService, messageDialogBoxService) {
+    constructor(rskTypeVoidRevisionReassignmentService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
         super("rskTypeVoidRevisionReassignment", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;

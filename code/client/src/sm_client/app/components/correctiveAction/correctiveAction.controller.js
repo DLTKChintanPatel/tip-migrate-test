@@ -1,4 +1,4 @@
-// LINT_TAG D09DD4C3FB58993FDA9DD36FD7FD05B9F53E60199D641DE2AB1D8F9A32E32CA4
+// LINT_TAG 421C8EE49FDE09454DDECA369925949D189167E338F98CB7A0024193F19F677
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -7,6 +7,7 @@ import ComponentController from '../components.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
@@ -36,6 +37,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
         this.caTypeListGridData = [];
+        this.allAttachmentBarSettings = [];
         this.okAction = () => {
             angular.element('#warningMessCa').modal('hide');
         };
@@ -855,30 +857,36 @@ class CorrectiveActionController extends ComponentController {
     }
 
     cancelChanges () {
-        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
-            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
-                this.unlockCa(this.domain.getCaRecord().casn);
-            }
-            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-        } else {
-            this.domain.clear();
-            // this.domain.setCAList( {} );
-            this.domain.setCaData( {} );
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
+                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                    this.unlockCa(this.domain.getCaRecord().casn);
+                }
+                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+            } else {
+                this.domain.clear();
+                // this.domain.setCAList( {} );
+                this.domain.setCaData( {} );
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
 
-            this.$state.go( 'app.correctiveaction.calist' );
-        }
+                this.$state.go( 'app.correctiveaction.calist' );
+            }
+        });
     }
 
     saveChanges () {
-        this.scope.$broadcast( 'CA_RECORD_SAVE' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'CA_RECORD_SAVE' );
+        });
     }
 
     process () {
-        this.scope.$broadcast( 'CA_RECORD_PROCESS' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'CA_RECORD_PROCESS' );
+        });
     }
 
     createCorrectiveAction () {
