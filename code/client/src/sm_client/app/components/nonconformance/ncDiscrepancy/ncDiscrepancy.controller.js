@@ -1,4 +1,4 @@
-// LINT_TAG 95CD97B80A4E716E638CB3E74B34DDADF7421B0A7E8DCC7E42B1B284710E7B8A
+// LINT_TAG A29A17943885F4B3DAEF3F943C87897DEAA9C63E87CAC9644BC26DFD45E08022
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -768,8 +768,19 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
+                "helpdoc_key":    "SPLIT_TO_NCNUMBER"
             },
+            {
+                "id":             "splitFromNcnumber",
+                "elementType":    "input",
+                "displayLabelID": "SPLIT_FROM_NC_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem",
+                "bindValue":      "splitFromNcnumber",
+                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
+            }
         ];
     }
 

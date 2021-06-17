@@ -1,4 +1,4 @@
-// LINT_TAG A23BFBDA2DC571E48918CEC3339F64CBAAEE3F1FCB19277653B38BFBAF4CC698
+// LINT_TAG 9155772B9249F535DB23F685419904CACC019AE2B6D598F93DE19EE895EBCC8D
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1461,8 +1461,14 @@ class NonconformanceController extends ComponentController {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_LETTERS_TO_SPLIT;
-            this.splitLetterData = this.domain.getNcData().nclines;
-            this.splitLetterConfig = this.getLetterSplitGridConfig();
+            // this.splitLetterData = this.domain.getNcData().nclines;
+            this.splitLetterData = this.prepareSplitLetterList();
+            if (!this.splitLetterConfig) {
+                this.splitLetterConfig = this.getLetterSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitLetterContainer);
+                datagrid.clearSelection();
+            }
             this.letterValues = [];
             for (let i = 0; i < this.splitLetterData.length; i++) {
                 let line = this.splitLetterData[i];
@@ -1586,34 +1592,38 @@ class NonconformanceController extends ComponentController {
         let selected = grid.getSelectedRowsData();
         $log.info("ncLetterSplitClickOK: ", selected);
 
-        angular.element("#splitLetterChoose").modal('hide');
-        // show NEW message
-        let warningMessage = this.vari[0].SPLIT_NC_REVERSED_TO_NEW;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        // params
-        let params = {};
-        params.ncsn = this.domain.selectedListRow.ncsn;
-        params.businessUnit = this.userData.businessUnit;
-        if (this.domain.selectedListRow.ncStatus === 'WD') {
-            params.splitFromDisposition = true;
-        } else {
-            params.splitFromDisposition = false;
-        }
-        params.splitList = selected;
-        let self = this;
-        this.splitNcLetter(params).then(data => {
-            $log.info("splitNcLetter result: ", data);
-            if (data.message) {
-                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+        this.validateSplitByLetter(selected).then(newNcQty => {
+            angular.element("#splitLetterChoose").modal('hide');
+            // show NEW message
+            let warningMessage = this.vari[0].SPLIT_NC_REVERSED_TO_NEW;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            // params
+            let params = {};
+            params.ncsn = this.domain.selectedListRow.ncsn;
+            params.businessUnit = this.userData.businessUnit;
+            if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+                params.splitFromDisposition = true;
             } else {
-                self.domain.setNcData(data.nonconformanceDTO);
-                self.setHeaderInfo(data.nonconformanceDTO.ncRecord, self.Scope);
-                self.clearSelectedLetterAndLine();
-                self.ncscope.$broadcast('NC_RECORD_CHANGED');
-                self.splitByChoices();
-                self.letterLists = null;
+                params.splitFromDisposition = false;
             }
-            this.unlockNc(this.domain.ncData.ncsn, false);
+            params.splitList = selected;
+            params.newNcQuantity = newNcQty;
+            let self = this;
+            this.splitNcLetter(params).then(data => {
+                $log.info("splitNcLetter result: ", data);
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.setNcData(data.nonconformanceDTO);
+                    self.setHeaderInfo(data.nonconformanceDTO.ncRecord, self.Scope);
+                    self.clearSelectedLetterAndLine();
+                    self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                    self.navigateToIdentification(null, true);
+                    self.splitByChoices();
+                    self.letterLists = null;
+                }
+                this.unlockNc(this.domain.ncData.ncsn, false);
+            });
         });
     }
 
@@ -4697,8 +4707,9 @@ class NonconformanceController extends ComponentController {
     }
 
     prepareSplitLetterList() {
-        if (this.domain.getNcData().nclinesD) {
-            this.splitLetterData = this.domain.getNcData().nclinesD.map(line => {
+        let response = [];
+        if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+            response = this.domain.getNcData().nclinesD.map(line => {
                 let ncline = this.domain.getNcData().nclines.find(letter => letter.ncLetter == line.ncLetter);
                 return {
                     "lineQty":        line.lineQty,
@@ -4706,21 +4717,57 @@ class NonconformanceController extends ComponentController {
                     "disposition":    line.disposition,
                     "causeCode":      line.causeCode,
                     "defectCode":     ncline.defectCode,
-                    "defectLocation": ncLine.defectLocation
+                    "defectLocation": ncline.defectLocation,
+                    "onlyLetter":     ncline.ncLetter
                 };
             });
         } else {
-            this.splitLetterData = this.domain.getNcData().nclines.map(letter => {
+            response = this.domain.getNcData().nclines.map(letter => {
                 return {
                     "lineQty":        letter.lineQty,
                     "ncLetter":       letter.ncLetter + "1",
                     "disposition":    "",
                     "causeCode":      letter.causeCode,
                     "defectCode":     letter.defectCode,
-                    "defectLocation": letter.defectLocation
+                    "defectLocation": letter.defectLocation,
+                    "onlyLetter":     letter.ncLetter
                 };
             });
         }
+        return response;
+    }
+
+    validateSplitByLetter(selectedLetters) {
+        var deferred = this.$q.defer();
+        let splitQty = selectedLetters.map(o=>o.lineQty).reduce((a, b)=>a + b);
+        let origNcQty = this.domain.ncData.ncRecord.ncQtyNc;
+        let newNcQty = origNcQty - splitQty;
+        let failed = false;
+        for (let i in this.domain.getNcData().nclines) {
+            let letter = this.domain.getNcData().nclines[i];
+            let index = selectedLetters.findIndex(l => l.onlyLetter == letter.ncLetter);
+            if (index == -1) {
+                failed = letter.lineQty > newNcQty && letter.lineQty != origNcQty;
+            } else {
+                failed = letter.lineQty - splitQty > newNcQty;
+            }
+        }
+
+        if (!failed && this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+            for (let i in this.domain.getNcData().nclinesD) {
+                let line = this.domain.getNcData().nclinesD[i];
+                let index = selectedLetters.findIndex(l => l.letterAndLine == line.letterAndLine);
+                if (index == -1) {
+                    failed = line.lineQty > newNcQty && line.lineQty != origNcQty;
+                }
+            }
+        }
+        if (failed) {
+            deferred.reject();
+        } else {
+            deferred.resolve(newNcQty);
+        }
+        return deferred.promise;
     }
 }
 
