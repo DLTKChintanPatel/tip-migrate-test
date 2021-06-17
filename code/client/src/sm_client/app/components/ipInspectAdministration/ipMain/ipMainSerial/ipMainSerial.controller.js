@@ -1,4 +1,4 @@
-// LINT_TAG 30D6D5C37B9A9FD13CBE7F9D7A9E22B592E0DB2A17376289BA14E12B349F05DF
+// LINT_TAG 6208D6610EA27107E55D5C8E109EC3D23BD3B39B942865427DA9CF758F3644E8
 'use strict';
 
 import $log from 'hlog';
@@ -13,8 +13,8 @@ class IpMainSerialController extends IpMainController {
         this.$stateParams = $stateParams;
         this.domain = ipMainDomain;
         this.$scope = $scope;
-        this.gridContainer = this.enums.IP_SERIAL_GRID_CONTAINER;
-        this.ipSerialGenericName = this.enums.IP_SERIAL_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.IP_MAIN_SERIAL_GRID_CONTAINER;
+        this.ipSerialGenericName = this.enums.IP_MAIN_SERIAL_GRID_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         this.ipSerialService = ipMainSerialService;
         this.results = null;

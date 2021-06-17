@@ -1,4 +1,4 @@
-// LINT_TAG 5E07F0BF8C186D5D0DFB9D5A5632A2CB27B1D42904376C46B25323BC0D314C91
+// LINT_TAG ED5E9980982037E1EE88203ED6FA628972DBDA1605216209A7DFCC34AFD57D33
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3287,7 +3287,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "LOT_QUANTITY"
+            "helpdoc_key":             "LOT_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                0
         },
         {
             "id":                      "ncQtyInsp",

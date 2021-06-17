@@ -1,11 +1,11 @@
-// LINT_TAG 47D544C22AB6F7CD51EE8B0649F1634681A7E8E8FD9FD4C946A12A759A1BED57
+// LINT_TAG 2AC8EBB62F8B9A190985254EFEC9D6B6CDEDFF00076991344CA272624C330E88
 'use strict';
 import $log from 'hlog';
-import RskTypeController from '../rskType.controller'
+import RskTypeController from '../rskType.controller';
 
 class RskTypeCommentsController extends RskTypeController {
     constructor(rskTypeCommentsService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
-        super("rskTypeComments", rskTypeService, dataService, $state, rskTypeDomain,$q, $scope, $timeout, messageDialogBoxService)
+        super("rskTypeComments", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;
         this.rskTypeCommentsService = rskTypeCommentsService;
@@ -53,14 +53,16 @@ class RskTypeCommentsController extends RskTypeController {
             };
             if (rskTypeCommentsRequestDto.mtsn != null && rskTypeCommentsRequestDto.mtsn != 0) {
                 this.rskTypeCommentsService.getMemoText( rskTypeCommentsRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loading = true;
                         this.domain.currentSelectedRecord.rskTypeCommentsUpdated = false;
                         this.domain.currentSelectedRecord.rskTypeCommentsText = data.memoHtml;
-                        setTimeout(() => { this.loading = false; }, 300);
+                        setTimeout(() => {
+                            this.loading = false;
+                        }, 300);
                     }
                 });
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 846E9B4BBF788D5251673DB474EA9A926BE19BD79C5A3AD4479B4AD73D418324
+// LINT_TAG 3027394DE76CA40D2EE8A38BB70D6E2566DC9F4A5CE752EF648AB8B87A877465
 'use strict';
 import $log from 'hlog';
 
@@ -38,6 +38,7 @@ class ReceivingInspectionDomain {
         this.riIdentRec = {};
         this.modifiedRiIdentRec = {};
         this.isIdentificationTabEdited = false;
+        this.isResultsTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.customElementData = {};
         this.lookUpUIElementById = {};
@@ -116,14 +117,19 @@ class ReceivingInspectionDomain {
         this.RICriteriaListData = angular.copy(this.actualCriteriaGridData);
     }
 
+    clearResultsTab () {
+        this.isResultsTabEdited = false;
+    }
+
     cancelChanges() {
         this.recordIsEdited = false;
         this.clearIdentificationTab();
         this.clearCriteriaTab();
+        this.clearResultsTab();
     }
 
     checkEditStatusForAllTab() {
-        return this.isIdentificationTabEdited;
+        return this.isIdentificationTabEdited || this.isResultsTabEdited;
     }
 
     setRiSetup(riSetup) {
