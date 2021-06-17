@@ -1,4 +1,4 @@
-// LINT_TAG 9155772B9249F535DB23F685419904CACC019AE2B6D598F93DE19EE895EBCC8D
+// LINT_TAG B1E413394F66E9F878FE0AE9500B6E717B8985B71E6812EF77AD4FC2CFB67964
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1329,6 +1329,8 @@ class NonconformanceController extends ComponentController {
                 this.domain.selectedListRow && this.domain.selectedListRow.ncStatus ) {
             switch (this.domain.selectedListRow.ncStatus) {
                 case 'WD':
+                case 'WA':
+                case 'WCA':
                     result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
                     break;
                 case 'NEW':
@@ -1379,7 +1381,8 @@ class NonconformanceController extends ComponentController {
         this.canSplitByLot = false;
         this.canSplitByLetter = false;
         let nc = this.domain.getNcData();
-        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+        if (nc && nc.nclines && (nc.nclines.length > 1 || (nc.nclinesD && nc.nclinesD.length > 1))
+            && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
             this.canSplitByLetter = true;
         }
         if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
@@ -1473,6 +1476,7 @@ class NonconformanceController extends ComponentController {
 
     updateDisabled(letter, selecting) {
         let idx = this.letterValues.indexOf(letter);
+        if (idx > 1) {
         if (selecting) {
             idx--;
         }
@@ -1483,6 +1487,7 @@ class NonconformanceController extends ComponentController {
             idx = this.letterValues.length - 1;
         }
         this.disabledValues = this.letterValues.slice(0, idx);
+    }
     }
 
     ncTraceSplitClickOK() {
@@ -1587,34 +1592,34 @@ class NonconformanceController extends ComponentController {
         this.validateSplitByLetter(selected).then(newNcQty => {
         angular.element("#splitLetterChoose").modal('hide');
         // show NEW message
-        let warningMessage = this.vari[0].SPLIT_NC_REVERSED_TO_NEW;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        // params
-        let params = {};
-        params.ncsn = this.domain.selectedListRow.ncsn;
-        params.businessUnit = this.userData.businessUnit;
+            let warningMessage = this.getVariMessage("SPLIT_NC_REVERSED_TO_NEW");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                let params = {};
+                params.ncsn = this.domain.selectedListRow.ncsn;
+                params.businessUnit = this.userData.businessUnit;
             if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
-            params.splitFromDisposition = true;
-        } else {
-            params.splitFromDisposition = false;
-        }
-        params.splitList = selected;
+                    params.splitFromDisposition = true;
+                } else {
+                    params.splitFromDisposition = false;
+                }
+                params.splitList = selected;
             params.newNcQuantity = newNcQty;
-        let self = this;
-        this.splitNcLetter(params).then(data => {
-            $log.info("splitNcLetter result: ", data);
-            if (data.message) {
-                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.domain.setNcData(data.nonconformanceDTO);
-                self.setHeaderInfo(data.nonconformanceDTO.ncRecord, self.Scope);
-                self.clearSelectedLetterAndLine();
-                self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                let self = this;
+                this.splitNcLetter(params).then(data => {
+                    $log.info("splitNcLetter result: ", data);
+                    if (data.message) {
+                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        self.domain.setNcData(data.nonconformanceDTO);
+                        self.setHeaderInfo(data.nonconformanceDTO.ncRecord, self.Scope);
+                        self.clearSelectedLetterAndLine();
+                        self.ncscope.$broadcast('NC_RECORD_CHANGED');
                     self.navigateToIdentification(null, true);
-                self.splitByChoices();
-                self.letterLists = null;
-            }
-            this.unlockNc(this.domain.ncData.ncsn, false);
+                        self.splitByChoices();
+                        self.letterLists = null;
+                    }
+                    this.unlockNc(this.domain.ncData.ncsn, false);
+                });
         });
         });
     }
@@ -4748,13 +4753,15 @@ class NonconformanceController extends ComponentController {
         if (!failed && this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
             for (let i in this.domain.getNcData().nclinesD) {
                 let line = this.domain.getNcData().nclinesD[i];
-                let index = selectedLetters.findIndex(l => l.letterAndLine == line.letterAndLine);
+                let index = selectedLetters.findIndex(l => l.ncLetter == line.letterAndLine);
                 if (index == -1) {
                     failed = line.lineQty > newNcQty && line.lineQty != origNcQty;
                 }
             }
         }
         if (failed) {
+            let message = this.getVariMessage("CANNOT_SPLIT_NC_LETTER_WILL_LEAVE_PARTIAL_QTY");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.reject();
         } else {
             deferred.resolve(newNcQty);
