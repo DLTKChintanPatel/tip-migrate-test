@@ -5,16 +5,16 @@
                 ng-click="vm.massCompletionClicked()">
                 {{ vm.vari[0].MASS_COMPLETION }}
             </button>
-            <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()">
+            <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()" ng-disabled="!vm.allowPrev()">
                 <span class="glyphicon glyphicon-step-backward "></span>
             </button>
-            <button class="btn btn-default btn-sm" ng-click="vm.prevRecord()">
+            <button class="btn btn-default btn-sm" ng-click="vm.prevRecord()" ng-disabled="!vm.allowPrev()">
                 <span class="glyphicon glyphicon-backward "></span>
             </button>
-            <button class="btn btn-default btn-sm" ng-click="vm.nextRecord()">
+            <button class="btn btn-default btn-sm" ng-click="vm.nextRecord()" ng-disabled="!vm.allowNext()">
                 <span class="glyphicon glyphicon-forward "></span>
             </button>
-            <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()">
+            <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()" ng-disabled="!vm.allowNext()">
                 <span class="glyphicon glyphicon-step-forward "></span>
             </button>
             <button class="btn" title="Report" ng-disabled="!vm.allowPrintReport()"

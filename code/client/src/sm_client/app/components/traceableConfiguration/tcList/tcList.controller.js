@@ -1,10 +1,11 @@
-// LINT_TAG 932B1AF92526F96BC220F07265027F5F61B93FB1EEE5DBE66FA8717D94DACDE9
+// LINT_TAG 748349B2B5F2D418C4B74BD285A2CC68ADC5E63FF7FC9E6FA01F96A284B38DA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig,
+    initGridStateStoring, getAllSortOptions } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
@@ -128,6 +129,10 @@ class TcListController extends TraceableConfigurationController {
         this.getSnSetup();
         this.getSnPwadmin();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        if (this.domain.gridSettings == undefined || this.domain.gridSettings == null) {
+            this.domain.gridSettings = {};
+        }
+        this.firstLoad = true;
     }
 
     getReportTypeList() {
@@ -174,6 +179,16 @@ class TcListController extends TraceableConfigurationController {
         }
     }
 
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length > 1
+            && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length > 1
+            && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
+    }
+
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.domain.partNumberList = [];
@@ -187,8 +202,9 @@ class TcListController extends TraceableConfigurationController {
         });
         // getGridInstance(this.tcListGridContainer).selectRows(this.domain.tcSelectedRow, false);
         let dataGrid = getGridInstance(this.tcListGridContainer);
-        dataGrid.selectRows(this.domain.tcSelectedRow, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+        dataGrid.selectRows(this.domain.tcSelectedRow, false).then(()=>{
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+        });
     }
 
     getListGridConfig ( vari ) {
@@ -203,18 +219,29 @@ class TcListController extends TraceableConfigurationController {
             "mode": 'multiple'
         };
         gridConfig['paging'] = {
-            "enabled": false,
-            // "pageSize": 7
+            "enabled":  false,
+            "pageSize": 7
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             superOnContentReady( e, true );
             let filter = e.component.getCombinedFilter();
             $log.info('filter', filter);
-            let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+            let sortOptions = getAllSortOptions(e.component);
             this.domain.currentRecordIndex = this.domain.tcSelectedRow ? e.component.getRowIndexByKey(this.domain.tcSelectedRow) : -1;
+
+            if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad) {
+                self.firstLoad = false;
+                if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                }
+            }
+
             if (self.domain.allSelectedListRows.length == 0 && this.domain.currentRecordIndex == -1) {
                 e.component.selectRowsByIndexes(0);
                 this.domain.tcSelectedRow = e.component.getSelectedRowsData()[0];
@@ -242,8 +269,9 @@ class TcListController extends TraceableConfigurationController {
 
                 self.domain.currentGridResults = self.mapSource.store()._array.slice();
 
-                if (filter || sortOptions) {
-                    self.mapSource.load().done(function (items) {
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load().done( (items) => {
                         self.domain.currentGridResults = items;
                         self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
                         if (self.domain.currentRecordIndex == -1) {
@@ -259,6 +287,8 @@ class TcListController extends TraceableConfigurationController {
                     });
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -295,7 +325,7 @@ class TcListController extends TraceableConfigurationController {
 
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.tcListGridContainer, this.tcListConfigGenericName, this.gridConfigList, this.vari[0] );
+            getToolBarConfig( e, this, this.tcListGridContainer, this.tcListConfigGenericName, this.gridConfigList, this.vari[0], false, gridConfig.columns );
         };
         return gridConfig;
     }
@@ -353,17 +383,6 @@ class TcListController extends TraceableConfigurationController {
                         });
                     }
                 });
-            }
-        }
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
             }
         }
     }
