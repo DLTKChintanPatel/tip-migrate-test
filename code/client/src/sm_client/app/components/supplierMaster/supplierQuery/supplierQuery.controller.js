@@ -1,4 +1,4 @@
-// LINT_TAG 14317BE9049FE593A574817CBD818363F8E96DD05C5FB37968E356D88A45C1F7
+// LINT_TAG 44916353AD5ED61AAB0D14EB9964C47602688F1F3F2F8FC79D3C8F47837037D1
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -46,6 +46,10 @@ class SupplierQueryController extends SupplierMasterController {
         this.parent = SupplierMasterController;
         this.fromState = $stateParams.fromState;
         this.location = $location;
+        this.smListGridData = [];
+        this.loadPivotGrid = true;
+        this.pivotGridContainer = this.enums.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
 
         this.smDataLabels = {};
         this.counter = 1;
@@ -91,6 +95,10 @@ class SupplierQueryController extends SupplierMasterController {
             "store":    this.smListGridData,
             "paginate": false
         });
+
+        this.timeout(() => {
+            this.setPivotGridConfig();
+        }, 100);
     }
 
     getListGridConfig() {
@@ -184,10 +192,10 @@ class SupplierQueryController extends SupplierMasterController {
                 if (filter || sortOptions) {
                     self.mapSource.load().done(function (items) {
                         self.domain.currentGridResults = items;
-                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(this.domain.getCurrentSupplier());
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.getCurrentSupplier());
                     });
                 } else {
-                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(this.domain.getCurrentSupplier());
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.getCurrentSupplier());
                 }
             }
         };
@@ -230,65 +238,25 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.stateStoring = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.smListGridContainer, self.smListGenericName, self.gridConfigList, self.vari[0]);
+
+            let mr = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": () => {
+                        self.refreshList();
+                    }
+                }
+            };
+            e.toolbarOptions.items.push(mr);
+
             //Add pivot grid button
             self.findFormLoaded = {};
             activatePivotGrid(e, self.vari[0], self.findFormLoaded);
         };
         return gridConfig;
-    }
-
-    buildAdditionalGridColumns(self) {
-        let dataGrid = getGridInstance( self.smListGridContainer );
-
-        let addon;
-        if (self.domain.currentGridResults && self.domain.currentGridResults[0] && self.domain.currentGridResults[0].additionalFields) {
-            addon = self.domain.currentGridResults[0].additionalFields;
-        }
-        if (!addon) {
-            addon = [];
-        }
-
-        let columns = self.supplierQueryService.getSupplierQueryGridColumnsT(self.vari[0]);
-        let state = dataGrid.state();
-
-        dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        dataGrid.endUpdate();
-        return columns;
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
@@ -441,16 +409,13 @@ class SupplierQueryController extends SupplierMasterController {
                         angular.element( '#warningMess' ).modal( 'show' );
                         //this.$state.go('error', { data: data.message });
                     } else {
+                        self.pivotGridConfig = {};
+                        self.loadPivotGrid = false;
                         self.smListGridData = data.supplierListResponseDTO;
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    this.smListGridData,
                             "paginate": false
                         });
-                        var columns = self.buildAdditionalGridColumns(self);
-                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData, 'smListPivot', self, self.gridConfigList, 'smListPivotGeneric', columns);
-                        self.pivotGridConfig.pivotgridcontainer = "smListPivot";
-                        self.pivotGridConfig.stategenericname = 'smListPivotGeneric';
-                        self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'smListPivot', 'smListPivotGeneric');
                         // this.domain.currentRecordIndex = 0;
                         if (self.smListGridData) {
                             for (var i = 0; i < self.smListGridData.length; i++) {
@@ -472,6 +437,10 @@ class SupplierQueryController extends SupplierMasterController {
                             self.domain.setDomainData(self.smListGridData);
                         }
                         self.loadUILayout();
+                        self.timeout(() => {
+                            self.loadPivotGrid = true;
+                            self.setPivotGridConfig();
+                        }, 100);
                         $log.info('loadSupplierList RESULTS: ', self.smListGridData);
                     }
                 });
@@ -514,6 +483,8 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             };
         } else {
+            this.pivotGridConfig = {};
+            this.loadPivotGrid = false;
             if (this.domain.supplierList && this.domain.supplierList.length > 0) {
                 this.smListGridData = this.domain.supplierList;
             } else {
@@ -535,10 +506,6 @@ class SupplierQueryController extends SupplierMasterController {
                 }
                 //this.loadUILayout();
                 this.domain.setSupplierList(this.smListGridData);
-                this.pivotGridConfig = updatePivotGridConfig(this.smListGridData, 'smListPivot', this, this.gridConfigList, 'smListPivotGeneric');
-                this.pivotGridConfig.pivotgridcontainer = "smListPivot";
-                this.pivotGridConfig.stategenericname = 'smListPivotGeneric';
-                this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'smListPivot', 'smListPivotGeneric');
                 if (this.smListGridData.length) {
                     this.domain.setCurrentSupplier(this.domain.supplierList[0]);
                     this.domain.setSupplierSelected(true);
@@ -548,6 +515,10 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }
             this.loadUILayout();
+            this.timeout(() => {
+                this.loadPivotGrid = true;
+                this.setPivotGridConfig();
+            }, 100);
             $log.info('loadSupplierList RESULTS: ', this.smListGridData);
             if (this.domain.currentSupplier) {
                 let dataGrid = getGridInstance(this.smListGridContainer);
@@ -812,6 +783,29 @@ class SupplierQueryController extends SupplierMasterController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.smListGridContainer);
         dataGrid.selectRows(this.smRowData, false);
+    }
+
+    refreshList() {
+        let lastQuery = this.domain.getQuery();
+        if (lastQuery) {
+            this.loadSupplierList(lastQuery);
+        }
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.smListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.smListGridContainer);
+        let columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.currentGridResults, columns, []);
+        return additionalColumns;
     }
 }
 

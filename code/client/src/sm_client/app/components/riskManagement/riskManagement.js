@@ -1,4 +1,4 @@
-// LINT_TAG 88FEB229C7872468C43F513A7AA4025E047F6FD2A89246EBBC8E991C041EFE6
+// LINT_TAG 1BD3C8517BB4DED2687489B0EFE0D546753F4E17992A6B207AC26F6F55491D3A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -37,7 +37,7 @@ let riskManagement = angular.module('app.riskmanagement', [
     rskApprovals.name,
     rskTaskPlan.name,
     rskActionHistory.name
-  //  rskStatusPresentationModal.name
+    //  rskStatusPresentationModal.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

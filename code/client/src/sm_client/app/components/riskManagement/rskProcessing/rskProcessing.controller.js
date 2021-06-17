@@ -1,4 +1,4 @@
-// LINT_TAG 649A159AFE082C51FC2CADBFCAEF68D5C3E7F562E98BE24486A005C727C29C91
+// LINT_TAG 972AA58705E8E8958B8074EB16438DD2778AC84681D099421BAF2786BA1581D2
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -81,7 +81,7 @@ class RskProcessingController extends RiskManagementController {
                 this.initAttachmentBars();
                 this.initUISortingOptions();
                 this.assignUILayoutDataSources(this.adminDrawerView);
-                this.assignUILayoutDataSources(this.riskAssessmentView);
+                //this.assignUILayoutDataSources(this.riskAssessmentView);
                 this.assignUILayoutDataSources(this.standardView);
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
                 this.enableDisableField();
@@ -122,7 +122,8 @@ class RskProcessingController extends RiskManagementController {
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerView, this.standardView, this.riskAssessmentView ];
+        //return [ this.adminDrawerView, this.standardView, this.riskAssessmentView ];
+        return [ this.adminDrawerView, this.standardView ];
     }
 
     initAttachmentBars () {
@@ -225,9 +226,12 @@ class RskProcessingController extends RiskManagementController {
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView, uiLayoutObj.riskAssessmentView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView, this.riskAssessmentView ]);
-        let viewList = [ 'adminDrawerView', 'standardView', 'riskAssessmentView' ];
+        // let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView, uiLayoutObj.riskAssessmentView ]);
+        // let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView, this.riskAssessmentView ]);
+        // let viewList = [ 'adminDrawerView', 'standardView', 'riskAssessmentView' ];
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView ]);
+        let viewList = [ 'adminDrawerView', 'standardView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
@@ -244,8 +248,9 @@ class RskProcessingController extends RiskManagementController {
 
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
-        let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
-        let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
+        // let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
+        // let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
+        let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView };
         let uiLayoutString = angular.toJson(uiLayout);
 
         let params = {
@@ -301,15 +306,15 @@ class RskProcessingController extends RiskManagementController {
         this.sortableOptionsStandardView = {
             "disabled": true
         };
-        this.sortableOptionsRiskAssessmentView = {
-            "disabled": true
-        };
+        // this.sortableOptionsRiskAssessmentView = {
+        //     "disabled": true
+        // };
     }
 
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
+        //  this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableSortableOptions();
         }
@@ -425,7 +430,8 @@ class RskProcessingController extends RiskManagementController {
     }
 
     validateRequiredCustomFields() {
-        let viewList = [ 'standardView', 'riskAssessmentView' ];
+        //let viewList = [ 'standardView', 'riskAssessmentView' ];
+        let viewList = [ 'standardView' ];
         return super.validateRequiredCustomFields(viewList);
     }
 
@@ -528,26 +534,26 @@ class RskProcessingController extends RiskManagementController {
         return {
             'dueDate':             'standardView',
             'category':            'standardView',
-            'riskAssessmentLevel': 'riskAssessmentView'
+            //   'riskAssessmentLevel': 'riskAssessmentView'
         };
     }
 
-    setResetRiskAssessment () {
-        let shouldUpdateRiskCompletedFieldPromise = Promise.resolve(true);
-        if (this.rskRecord.riskCompleted == 'T') {
-            shouldUpdateRiskCompletedFieldPromise = this.isValidForRiskComplete();
-        }
-        shouldUpdateRiskCompletedFieldPromise
-            .then(updateAllowed => {
-                if (!updateAllowed) {
-                    this.rskRecord.riskCompleted = this.rskRecord.riskCompleted == "T" ? "F" : "T";
-                } else {
-                    this.rskRecord.riskCompletedBy = this.rskRecord.riskCompleted == 'T' ? this.userData.loginId : null;
-                    this.setDateRiskCompleted();
-                    this.dataModified();
-                }
-            });
-    }
+    // setResetRiskAssessment () {
+    //     let shouldUpdateRiskCompletedFieldPromise = Promise.resolve(true);
+    //     if (this.rskRecord.riskCompleted == 'T') {
+    //         shouldUpdateRiskCompletedFieldPromise = this.isValidForRiskComplete();
+    //     }
+    //     shouldUpdateRiskCompletedFieldPromise
+    //         .then(updateAllowed => {
+    //             if (!updateAllowed) {
+    //                 this.rskRecord.riskCompleted = this.rskRecord.riskCompleted == "T" ? "F" : "T";
+    //             } else {
+    //                 this.rskRecord.riskCompletedBy = this.rskRecord.riskCompleted == 'T' ? this.userData.loginId : null;
+    //                 this.setDateRiskCompleted();
+    //                 this.dataModified();
+    //             }
+    //         });
+    // }
 
     getRskTaskPlanList() {
         let params = {
@@ -560,45 +566,45 @@ class RskProcessingController extends RiskManagementController {
             });
     }
 
-    setDateRiskCompleted() {
-        if (this.rskRecord.riskCompleted == 'F') {
-            this.rskRecord.dateRiskCompleted = null;
-        } else {
-            this.dataService.getCurrentDBTime()
-                .then(result => result.data)
-                .then(data => {
-                    if (data.currentDate) {
-                        this.rskRecord.dateRiskCompleted = this.frmtDateToDate(data.currentDate);
-                    }
-                });
-        }
-    }
+    // setDateRiskCompleted() {
+    //     if (this.rskRecord.riskCompleted == 'F') {
+    //         this.rskRecord.dateRiskCompleted = null;
+    //     } else {
+    //         this.dataService.getCurrentDBTime()
+    //             .then(result => result.data)
+    //             .then(data => {
+    //                 if (data.currentDate) {
+    //                     this.rskRecord.dateRiskCompleted = this.frmtDateToDate(data.currentDate);
+    //                 }
+    //             });
+    //     }
+    // }
 
-    isValidForRiskComplete() {
-        let valid = true;
-        let errorMessage = '';
-        if (this.isNotCompletedTaskPlanExist(this.domain.rskTaskPlanGridData)) {
-            errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
-            this.focusId = 'riskCompleted';
-        }
-        if (!this.isNonHeaderTaskExist(this.domain.rskTaskPlanGridData)) {
-            errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
-            this.focusId = 'riskCompleted';
-        }
-        if (!this.isNullOrEmpty(errorMessage)) {
-            this.showErrorMessageForInvalidFields(errorMessage);
-            valid = false;
-        }
-        return valid;
-    }
+    // isValidForRiskComplete() {
+    //     let valid = true;
+    //     let errorMessage = '';
+    //     if (this.isNotCompletedTaskPlanExist(this.domain.rskTaskPlanGridData)) {
+    //         errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
+    //         this.focusId = 'riskCompleted';
+    //     }
+    //     if (!this.isNonHeaderTaskExist(this.domain.rskTaskPlanGridData)) {
+    //         errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
+    //         this.focusId = 'riskCompleted';
+    //     }
+    //     if (!this.isNullOrEmpty(errorMessage)) {
+    //         this.showErrorMessageForInvalidFields(errorMessage);
+    //         valid = false;
+    //     }
+    //     return valid;
+    // }
 
-    isNotCompletedTaskPlanExist(rskTaskPlanList) {
-        return rskTaskPlanList.filter(item => item.taskComplete != 'T' && item.isHeader != 'T').length > 0;
-    }
+    // isNotCompletedTaskPlanExist(rskTaskPlanList) {
+    //     return rskTaskPlanList.filter(item => item.taskComplete != 'T' && item.isHeader != 'T').length > 0;
+    // }
 
-    isNonHeaderTaskExist(rskTaskPlanList) {
-        return rskTaskPlanList.filter(item => item.isHeader != 'T').length > 0;
-    }
+    // isNonHeaderTaskExist(rskTaskPlanList) {
+    //     return rskTaskPlanList.filter(item => item.isHeader != 'T').length > 0;
+    // }
 
     defaultUiFields() {
         this.adminDrawerView = [];
@@ -754,104 +760,104 @@ class RskProcessingController extends RiskManagementController {
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
-        this.riskAssessmentView = [
-            {
-                "id":                      "riskAssessmentComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
-                "attachmentSettingsName":  "riskAssessmentAttachSettings",
-                "attachmentSaveEventName": "saveRiskAssessCommentAttachments",
-                "dataSourceName":          "rskRecord",
-                "bindValue":               "riskAssessmentComment",
-                "width":                   "col-md-12",
-                "ngChangeEventName":       "updateRiskAssessCommentText",
-                "zoomMemoEventName":       "openZoomMemoForm",
-                "disableResize":           this.isViewOnlyForNewStatus(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
-            },
-            {
-                "id":                      "riskCompletedBy",
-                "elementType":             "input",
-                "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0009.29
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
-                "bindValue":               "riskCompletedBy",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "COMPLETED_BY"
-            },
-            {
-                "id":                      "riskAssessmentLevel",
-                "elementType":             "dropdown",
-                "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
-                "isVisible":               true,
-                "isRequired":              this.isRskStatusWp(),
-                "isReadOnly":              !this.isRskStatusWp(),
-                "dataSourceName":          "rskRecord",
-                "bindValue":               "riskAssessmentLevel",
-                "dropdownselection":       "riskAssessmentLevelList",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
-            },
-            {
-                "id":                      "dateRiskCompleted",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0009.30
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
-                "bindValue":               "dateRiskCompleted",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_COMPLETED"
-            },
-            {
-                "id":                      "riskCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              !this.isRskStatusWp(),
-                "isRequired":              this.isRskStatusWp(),
-                "dataSourceName":          "rskRecord",
-                "bindValue":               "riskCompleted",
-                "ngChangeEventName":       "setResetRiskAssessment",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
-            },
+        // this.riskAssessmentView = [
+        //     {
+        //         "id":                      "riskAssessmentComment",
+        //         "elementType":             "attachmentbarWithTextarea",
+        //         "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
+        //         "isVisible":               true,
+        //         "isReadOnly":              this.isViewOnlyForNewStatus(),
+        //         "attachmentSettingsName":  "riskAssessmentAttachSettings",
+        //         "attachmentSaveEventName": "saveRiskAssessCommentAttachments",
+        //         "dataSourceName":          "rskRecord",
+        //         "bindValue":               "riskAssessmentComment",
+        //         "width":                   "col-md-12",
+        //         "ngChangeEventName":       "updateRiskAssessCommentText",
+        //         "zoomMemoEventName":       "openZoomMemoForm",
+        //         "disableResize":           this.isViewOnlyForNewStatus(),
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "COMMENTS_GLOBAL"
+        //     },
+        //     {
+        //         "id":                      "riskCompletedBy",
+        //         "elementType":             "input",
+        //         "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
+        //         "isVisible":               true,
+        //         "isReadOnly":              true, //WR-TWJ-783JMW0009.29
+        //         "isRequired":              false,
+        //         "drawRedBorder":           false,
+        //         "dataSourceName":          "rskRecord",
+        //         "bindValue":               "riskCompletedBy",
+        //         "ngChangeEventName":       "dataModified",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "COMPLETED_BY"
+        //     },
+        //     {
+        //         "id":                      "riskAssessmentLevel",
+        //         "elementType":             "dropdown",
+        //         "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
+        //         "isVisible":               true,
+        //         "isRequired":              this.isRskStatusWp(),
+        //         "isReadOnly":              !this.isRskStatusWp(),
+        //         "dataSourceName":          "rskRecord",
+        //         "bindValue":               "riskAssessmentLevel",
+        //         "dropdownselection":       "riskAssessmentLevelList",
+        //         "ngChangeEventName":       "dataModified",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
+        //     },
+        //     {
+        //         "id":                      "dateRiskCompleted",
+        //         "elementType":             "date",
+        //         "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
+        //         "isVisible":               true,
+        //         "isReadOnly":              true, //WR-TWJ-783JMW0009.30
+        //         "isRequired":              false,
+        //         "drawRedBorder":           false,
+        //         "dataSourceName":          "rskRecord",
+        //         "bindValue":               "dateRiskCompleted",
+        //         "ngChangeEventName":       "dataModified",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "DATE_COMPLETED"
+        //     },
+        //     {
+        //         "id":                      "riskCompleted",
+        //         "elementType":             "checkbox",
+        //         "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
+        //         "isVisible":               true,
+        //         "isReadOnly":              !this.isRskStatusWp(),
+        //         "isRequired":              this.isRskStatusWp(),
+        //         "dataSourceName":          "rskRecord",
+        //         "bindValue":               "riskCompleted",
+        //         "ngChangeEventName":       "setResetRiskAssessment",
+        //         "isLockIconVisible":       false,
+        //         "isRequiredIconVisible":   false,
+        //         "isLookupIconVisible":     false,
+        //         "isNullIconVisible":       false,
+        //         "isValidationIconVisible": false,
+        //         "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
+        //     },
 
-        ];
+        // ];
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.riskAssessmentView);
+            // this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);
         }
     }

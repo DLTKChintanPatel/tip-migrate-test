@@ -1,4 +1,4 @@
-// LINT_TAG 70EEA45241D67329F6CD3DDAEB619216FC9C2E4AEF34387A3DB222715376A88
+// LINT_TAG 5416E8257D0E2008E907612BB594414D30101591D6E0BC5584B4EA2336AB66F4
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -604,28 +604,29 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "operationCode": this.domain.workInstructions.specificInstructionsHeader.operationCode,
+            "planNumber":    this.domain.workInstructions.specificInstructionsHeader.planNumber,
+            "planRevision":  this.domain.workInstructions.specificInstructionsHeader.planRevision
         };
 
-        // get plan related op codes
-        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
-            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
-            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
-        }
-
-        return this.dataService.getRoutingOpCodes(params).then(data => {
+        return this.dataService.getSpecInstOperationInfo(params).then(data => {
             $log.info('routingList: ', data);
             let temp = [];
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element('#specificInstructionDetailsWarningModal').modal('show');
             } else {
-                temp = data.data.operationList.map(item => {
+                temp = data.data.routingOpList.map(item => {
                     item.operationCodeCollectionPk = item.goperationPk;
                     delete item.goperationPk;
                     return item;
                 });
+                if (data.data.specInstOperation) {
+                    this.currentInstOperation = data.data.specInstOperation;
+                } else {
+                    this.currentInstOperation = null;
+                }
             }
             return temp;
         });
@@ -665,26 +666,17 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
-                    if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
-                    || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-                        this.operationCodeCollections.push({
-                            "operationCodeCollectionPk": this.domain.workInstructions.selectedOperationStep.goperationPk,
-                            "operationCode":             this.domain.workInstructions.selectedOperationStep.operationCode
-                        });
+                    if (this.currentInstOperation) {
+                        this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation.goperationPk;
                     }
 
-                    let selectedOperationRecord = data.find(opRecord => opRecord.operationCode == this.domain.workInstructions.selectedOperationStep.operationCode);
-                    if (selectedOperationRecord) {
-                        this.domain.workInstructions.selectedOperationStep.goperationPk = selectedOperationRecord.operationCodeCollectionPk;
-                        this.domain.currentSpecInstOpPk = selectedOperationRecord.operationCodeCollectionPk;
-                        if (dataSegments.length > 1) {
-                            //TWJ-3121: Last time lapse row should have the current operation code
-                            dataSegments[dataSegments.length - 1].operationCodeCollectionPk = selectedOperationRecord.operationCodeCollectionPk;
-                        }
+                    if (dataSegments.length > 1) {
+                        //TWJ-5248: Last time lapse row should have the current operation code
+                        dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.domain.workInstructions.selectedOperationStep.goperationPk;
                     }
 
                     timeLapseEvent.attributes = dataSegments;
-
+                    timeLapseEvent.id = timeLapseEvent.elementId;
                     if ( isNew ) {
                         this.prepareElementToDisplay( timeLapseEvent );
                         this.createHtml(timeLapseEvent);

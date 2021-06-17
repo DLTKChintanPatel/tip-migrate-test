@@ -1,4 +1,4 @@
-// LINT_TAG 3F2C8D8909F6A6C93E15AD81A1537559DC7B2A90A822669FC3965C1799B036E
+// LINT_TAG A47F4A8F8268A2BFAD3C808797DA312F947479BCD355F3803AFFC47051B3670E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -204,6 +204,7 @@ import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/r
 import rskReports from './riskManagement/rskReports/rskReports';
 import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
+import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -406,6 +407,7 @@ export default angular.module('app.components', [
     rskEscalation.name,
     rskVoid.name,
     rskReports.name,
+    rskProcessReportType.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     lotCertificationLetter.name,

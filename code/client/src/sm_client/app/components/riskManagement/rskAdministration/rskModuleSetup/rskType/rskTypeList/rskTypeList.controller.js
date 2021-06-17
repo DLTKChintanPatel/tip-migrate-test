@@ -1,4 +1,4 @@
-// LINT_TAG 14710A02911C9D65658B5562B4AB3B8935CB62E4B7C7F70148D59019C1DA681D
+// LINT_TAG 7DF760FD5F78BE0595DAAE389D5EC08A631A6D17DBD1A19F0DC8F5E0971EF23
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -106,7 +106,7 @@ class RskTypeListController extends RskTypeController {
             let dataGrid = getGridInstance(self.rskTypeListGridContainer);
 
             if (this.domain.rskTypeGridData.length > 0) {
-             let filter = dataGrid.getCombinedFilter();
+                let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
