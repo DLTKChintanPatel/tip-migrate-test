@@ -474,7 +474,7 @@ public class InfoDrilldownService {
                 response.put("SUBTIER_TYPE", supplier.getSubtierType());
                 response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
             } else {
-                GVendorSites venderSites = gVenderSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getDrilldownValue2(), request.getDrilldownValue());
+                GVendorSites venderSites = gVenderSitesDAO.getVendorDetails(supplier.getBusinessUnit(), request.getDrilldownValue2(), request.getDrilldownValue());
                 if(venderSites == null) {
                     response.put("RECORD_NOT_FOUND", "");
                 } else {

@@ -1,4 +1,4 @@
-// LINT_TAG C8003A597C359B5AE88981150DE5C8456F0ED12712F6177665D30053471D7A81
+// LINT_TAG 3879B8F275B2ED23A3FDBA0BA7F2AA72EECED5697A0662C32B1E699BD1CE1252
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -329,6 +330,34 @@ public class SrSetupDAO extends BaseDAO{
                 + "  'ADDED', "
                 + "  'F' "
                 + "  )";
+        String auditTrailExtensionPNCertSQL
+                = "insert into SR_PN_CERT_AUDIT_EXT \n" +
+                " (SR_PN_CERT_PK, SR_PN_CERT_AUDIT_PK, SUPPLIER_REVISION)\n" +
+                " SELECT \n" +
+                " latest_audit.SR_PN_CERT_PK,\n" +
+                " latest_audit.SR_PN_CERT_AUDIT_PK,\n" +
+                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , 1) SUPPLIER_REVISION\n" +
+                " FROM (SELECT MAX(SR_PN_CERT_AUDIT_PK) SR_PN_CERT_AUDIT_PK, main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK FROM SR_PN_CERT_AUDIT audit_table\n" +
+                " INNER JOIN  SR_PN_CERT main_table ON main_table.SUPPLIER_NUMBER = audit_table.SUPPLIER_NUMBER \n" +
+                "          AND main_table.SITE_CODE = audit_table.SITE_CODE \n" +
+                "          AND main_table.BUSINESS_UNIT = audit_table.BUSINESS_UNIT\n" +
+                "          AND main_table.PART_NUMBER = audit_table.PART_NUMBER \n" +
+                "          AND (main_table.MFG_PART_NUMBER = audit_table.MFG_PART_NUMBER OR (main_table.MFG_PART_NUMBER IS NULL AND audit_table.MFG_PART_NUMBER IS NULL)) \n" +
+                "          AND (main_table.HOST_ORGANIZATION = audit_table.HOST_ORGANIZATION OR (main_table.HOST_ORGANIZATION IS NULL AND audit_table.HOST_ORGANIZATION IS NULL))\n" +
+                "  WHERE main_table.SITE_CODE = :SITE_CODE\n" +
+                "  AND main_table.SUPPLIER_NUMBER = :SUPPLIER\n" +
+                "  AND main_table.BUSINESS_UNIT = :BUSINESS_UNIT\n" +
+                "  AND main_table.PART_NUMBER = :PART_NUMBER\n" +
+                "  AND main_table.MFG_PART_NUMBER IS NULL \n" +
+                "  AND main_table.HOST_ORGANIZATION IS NULL\n" +
+                "  GROUP BY main_table.SUPPLIER_NUMBER, main_table.BUSINESS_UNIT, main_table.SR_PN_CERT_PK) latest_audit \n" +
+                " LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON latest_audit.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK\n" +
+                " LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT\n" +
+                "            FROM G_VENDOR_HIST\n" +
+                "            GROUP BY V_NUMBER , BUSINESS_UNIT) LATEST_HIST \n" +
+                "          ON LATEST_HIST.V_NUMBER = latest_audit.SUPPLIER_NUMBER\n" +
+                "          AND LATEST_HIST.BUSINESS_UNIT = latest_audit.BUSINESS_UNIT\n" +
+                " WHERE ext.SUPPLIER_REVISION IS NULL";
 
         Date date = dateUtils.getCurrentDBDate();
 
@@ -360,6 +389,14 @@ public class SrSetupDAO extends BaseDAO{
             auditTrailPNCert.setParameter("BUSINESS_UNIT", businessUnit);
             auditTrailPNCert.setParameter("DATE", date);
             auditTrailPNCert.executeUpdate();
+
+            //Write an audit trail for each insert
+            NativeQuery auditTrailExtensionPNCert = session.createNativeQuery(auditTrailExtensionPNCertSQL);
+            auditTrailExtensionPNCert.setParameter("SUPPLIER", supplier);
+            auditTrailExtensionPNCert.setParameter("PART_NUMBER", partNumber);
+            auditTrailExtensionPNCert.setParameter("SITE_CODE", siteCode);
+            auditTrailExtensionPNCert.setParameter("BUSINESS_UNIT", businessUnit);
+            auditTrailExtensionPNCert.executeUpdate();
         }
     }
     
@@ -378,10 +415,8 @@ public class SrSetupDAO extends BaseDAO{
         String setVendorSQL = "update G_VENDOR_SURVEY set SKIP_LOT_USE_SUPPLIER = 'T' "
                 + "where BUSINESS_UNIT = :BU and SUPPLIER in "
                 + "(select V_NUMBER from G_VENDOR where SR_CATEGORY = :SR_CAT and BUSINESS_UNIT = :BU)";
-        String getAllSkipLotVendorsSQL
-                = "select G.V_NUMBER, S.SITE_CODE from G_VENDOR G, G_VENDOR_SURVEY S"
-                + " where S.SUPPLIER = G.V_NUMBER and S.BUSINESS_UNIT = G.BUSINESS_UNIT and S.SKIP_LOT_USE_SUPPLIER = 'T' "
-                + " and G.SR_CATEGORY = :SR_CAT and G.BUSINESS_UNIT = :BU";
+        String getAllSkipLotVendorsSQL = getAllUpdatedVendorsSqlBasedOnSkipLot(true);
+
         String getPNCertRowsSQL
                 = "select SR_PN_CERT_PK from SR_PN_CERT"
                 + " where SKIP_LOT_APPROVED = 'F' "
@@ -393,10 +428,36 @@ public class SrSetupDAO extends BaseDAO{
         String insertPNCertAuditTrailSQL
                 = "insert into SR_PN_CERT_AUDIT "
                 + " (SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, "
-                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER)"
+                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION)"
                 + " select SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE,"
-                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, 'UPDATED', PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER"
+                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, 'UPDATED', PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION"
                 + " from SR_PN_CERT where SR_PN_CERT_PK = :PK";        
+        String insertPNCertAuditTrailExtSQL
+                = "insert into SR_PN_CERT_AUDIT_EXT \n" +
+                " (SR_PN_CERT_PK, SR_PN_CERT_AUDIT_PK, SUPPLIER_REVISION)\n" +
+                " SELECT \n" +
+                " :PK SR_PN_CERT_PK,\n" +
+                " audit_table.SR_PN_CERT_AUDIT_PK,\n" +
+                " COALESCE(LATEST_HIST.SUPPLIER_REVISION , 1) SUPPLIER_REVISION\n" +
+                " FROM SR_PN_CERT_AUDIT audit_table\n" +
+                " LEFT JOIN SR_PN_CERT_AUDIT_EXT ext ON audit_table.SR_PN_CERT_AUDIT_PK = ext.SR_PN_CERT_AUDIT_PK\n" +
+                " LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT\n" +
+                "            FROM G_VENDOR_HIST\n" +
+                "            GROUP BY V_NUMBER , BUSINESS_UNIT) LATEST_HIST \n" +
+                "          ON LATEST_HIST.V_NUMBER = audit_table.SUPPLIER_NUMBER\n" +
+                "          AND LATEST_HIST.BUSINESS_UNIT = audit_table.BUSINESS_UNIT\n" +
+                " WHERE audit_table.SR_PN_CERT_AUDIT_PK IN (\n" +
+                " SELECT MAX(SR_PN_CERT_AUDIT_PK) FROM SR_PN_CERT_AUDIT  latest_audit_table\n" +
+                " LEFT JOIN  SR_PN_CERT main_table ON main_table.SUPPLIER_NUMBER = latest_audit_table.SUPPLIER_NUMBER \n" +
+                "          AND main_table.SITE_CODE = latest_audit_table.SITE_CODE \n" +
+                "          AND main_table.BUSINESS_UNIT = latest_audit_table.BUSINESS_UNIT\n" +
+                "          AND main_table.PART_NUMBER = latest_audit_table.PART_NUMBER \n" +
+                "          AND (main_table.MFG_PART_NUMBER = latest_audit_table.MFG_PART_NUMBER OR (main_table.MFG_PART_NUMBER IS NULL AND latest_audit_table.MFG_PART_NUMBER IS NULL)) \n" +
+                "          AND (main_table.HOST_ORGANIZATION = latest_audit_table.HOST_ORGANIZATION OR (main_table.HOST_ORGANIZATION IS NULL AND latest_audit_table.HOST_ORGANIZATION IS NULL))\n" +
+                "  WHERE main_table.SR_PN_CERT_PK = :PK\n" +
+                "  )\n" +
+                "  AND ext.SUPPLIER_REVISION IS NULL";
+
         String getRIMastersSQL
                 = "select R.RI_MASTER_PK"
                 + "  from RI_MASTER R, G_VENDOR V, SR_PN_CERT P"
@@ -436,7 +497,9 @@ public class SrSetupDAO extends BaseDAO{
                 + " M.LOTS_SKIPPED, M.SKIP_FREQUENCY, M.OVERRIDE_DAYS, M.QUAL_LOTS_REQ,  M.QUAL_LOTS_COMPL, "
                 + " M.LAST_SKIP_DATE, M.LAST_SKIP_SN, M.LAST_INSPECTION, M.ALLOW_SKIP_LOT_TMPL, "
                 + " M.SKIP_CHNG_REASON "
-                + " from RI_MASTER M where M.RI_MASTER_PK = :PK";                
+                + " from RI_MASTER M where M.RI_MASTER_PK = :PK";
+
+        String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
 
         Date date = dateUtils.getCurrentDBDate();
         
@@ -448,10 +511,8 @@ public class SrSetupDAO extends BaseDAO{
         //There is no audit trail on G_VENDOR_SURVEY.
 
         //Next, updateRelation PN Certs set Use In Skip Lot to True. To do this start by getting all Vendors that are set for skip lot in the category.
-        NativeQuery getAllSkipLotVendors = session.createNativeQuery(getAllSkipLotVendorsSQL);
-        getAllSkipLotVendors.setParameter("SR_CAT", srCategory);
-        getAllSkipLotVendors.setParameter("BU", businessUnit);
-        List<Object[]> allSkipLotVendors = getAllSkipLotVendors.list();
+        List<Object[]> allSkipLotVendors = getAllUpdatedVendors(session, getAllSkipLotVendorsSQL, srCategory, businessUnit);
+        insertVendorSurveyHistBySurveyPks(session, allSkipLotVendors, insertGvendorSurveyHistSQL);
 
         //Using the vendor list generated above, for each row in that list set all PN in SR_PN_CERT for skip lot where skip lot was false.
         for (Object[] record : allSkipLotVendors) {
@@ -476,6 +537,11 @@ public class SrSetupDAO extends BaseDAO{
                 NativeQuery insertPNCertAuditTrail = session.createNativeQuery(insertPNCertAuditTrailSQL);
                 insertPNCertAuditTrail.setParameter("PK", pnCertPK);
                 insertPNCertAuditTrail.executeUpdate();
+
+                //Write Audit Trail Ext
+                NativeQuery insertPNCertAuditTrailExt = session.createNativeQuery(insertPNCertAuditTrailExtSQL);
+                insertPNCertAuditTrailExt.setParameter("PK", pnCertPK);
+                insertPNCertAuditTrailExt.executeUpdate();
             }
         }
         
@@ -558,6 +624,9 @@ public class SrSetupDAO extends BaseDAO{
                 + " M.SKIP_CHNG_REASON "
                 + " from RI_MASTER M where M.RI_MASTER_PK = :PK";
 
+        String getAllNotSkipLotVendorsSQL = getAllUpdatedVendorsSqlBasedOnSkipLot(false);
+        String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
+
         Date date = dateUtils.getCurrentDBDate();
 
         //First, each supplier in the Supplier Category shall have their Use in Skip Lot parameter set to False. 
@@ -565,7 +634,9 @@ public class SrSetupDAO extends BaseDAO{
         setVendor.setParameter("SR_CAT", srCategory);
         setVendor.setParameter("BU", businessUnit);
         setVendor.executeUpdate();
-        //There is no audit trail on G_VENDOR_SURVEY.
+
+        List<Object[]> getAllNotSkipLotVendors = getAllUpdatedVendors(session, getAllNotSkipLotVendorsSQL, srCategory, businessUnit);
+        insertVendorSurveyHistBySurveyPks(session, getAllNotSkipLotVendors, insertGvendorSurveyHistSQL);
 
         //Finally, the USE_FOR_SKIPLOT flag in RI_MASTER for each part shall also be set to False.  To do this start by finding all RI Master Relationships that are set for skip lot in the category.
         NativeQuery getRIMasters = session.createNativeQuery(getRIMastersSQL);
@@ -589,5 +660,51 @@ public class SrSetupDAO extends BaseDAO{
             insertRiMasterAuditTrail.executeUpdate();
         }
     }
-    
+
+    public String getAllUpdatedVendorsSqlBasedOnSkipLot(boolean setSkip) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("select G.V_NUMBER, S.SITE_CODE, S.G_VENDOR_SURVEY_PK from G_VENDOR G, G_VENDOR_SURVEY S \n");
+        sb.append("where S.SUPPLIER = G.V_NUMBER and S.BUSINESS_UNIT = G.BUSINESS_UNIT \n");
+        if (setSkip) {
+            sb.append("and S.SKIP_LOT_USE_SUPPLIER = 'T' \n");
+        } else {
+            sb.append("and S.SKIP_LOT_USE_SUPPLIER = 'F' \n");
+        }
+        sb.append("and G.SR_CATEGORY = :SR_CAT and G.BUSINESS_UNIT = :BU \n");
+        return sb.toString();
+    }
+
+    public String insertVendorSurveyHistSqlString() {
+        return "INSERT INTO G_VENDOR_SURVEY_HIST (SUPPLIER, SITE_CODE, BUSINESS_UNIT, SURVEY_LAST, SURVEY_NEXT, SURVEY_TYPE, SURVEY_REQ, SURVEY_BY, "
+                + "S_FOLLOW_DUE, S_FOLLOW_DONE, APP_CLASS, CERTIFICATION_FLAG, AMSN, PCNT_MAX_WEIGHTED, PCNT_PASSED, SURVEY_MTSN, ATTACHMENT_GRP, "
+                + "SKIP_LOT_USE_SUPPLIER, R_STATUS, G_VENDOR_SURVEY_PK, SUPPLIER_REVISION) "
+                + "SELECT SUPPLIER, SITE_CODE, gvs.BUSINESS_UNIT, SURVEY_LAST, SURVEY_NEXT, SURVEY_TYPE, SURVEY_REQ, SURVEY_BY, S_FOLLOW_DUE, S_FOLLOW_DONE,"
+                + " APP_CLASS, CERTIFICATION_FLAG, AMSN, PCNT_MAX_WEIGHTED, PCNT_PASSED, SURVEY_MTSN, ATTACHMENT_GRP, SKIP_LOT_USE_SUPPLIER, 'A', "
+                + "G_VENDOR_SURVEY_PK, COALESCE(LATEST_HIST.SUPPLIER_REVISION, 1) SUPPLIER_REVISION "
+                + "FROM G_VENDOR_SURVEY gvs "
+                + "LEFT JOIN (SELECT MAX(G_VENDOR_HIST.SUPPLIER_REVISION) SUPPLIER_REVISION, V_NUMBER, BUSINESS_UNIT "
+                + "       FROM G_VENDOR_HIST GROUP BY V_NUMBER , BUSINESS_UNIT) LATEST_HIST "
+                + "       ON gvs.SUPPLIER = LATEST_HIST.V_NUMBER AND gvs.BUSINESS_UNIT = LATEST_HIST.BUSINESS_UNIT "
+                + "WHERE gvs.G_VENDOR_SURVEY_PK IN (:PKs)";
+    }
+
+    public List<Object[]> getAllUpdatedVendors(Session session, String getUpdatedVendorsSQL, String srCategory, String businessUnit) {
+        NativeQuery getUpdatedVendors = session.createNativeQuery(getUpdatedVendorsSQL);
+        getUpdatedVendors.setParameter("SR_CAT", srCategory);
+        getUpdatedVendors.setParameter("BU", businessUnit);
+        List<Object[]> allUpdatedVendors = getUpdatedVendors.list();
+        return allUpdatedVendors;
+    }
+
+    public void insertVendorSurveyHistBySurveyPks(Session session, List<Object[]> allUpdatedVendors, String insertGvendorSurveyHistSQL) {
+        List<Long> vendorSurveyPks = new ArrayList<>();
+        allUpdatedVendors.forEach(item -> {
+            Long surveyPk = ((BigDecimal)item[2]).longValue();
+            vendorSurveyPks.add(surveyPk);
+        });
+
+        NativeQuery insertGvendorSurveyHistQuery = session.createNativeQuery(insertGvendorSurveyHistSQL);
+        insertGvendorSurveyHistQuery.setParameterList("PKs", vendorSurveyPks);
+        insertGvendorSurveyHistQuery.executeUpdate();
+    }
 }
