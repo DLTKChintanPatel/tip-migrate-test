@@ -114,7 +114,7 @@
             <column name="ROUTING_SEQUENCE_ID" precision="10" scale="0" not-null="true" default="1"/>
         </property>
         <property name="alternate" type="string">
-            <column name="ALTERNATE" length="10"/>
+            <column name="ALTERNATE" length="60"/>
         </property>
         
         <property name="hostLastImportDate" type="timestamp">
