@@ -1,4 +1,4 @@
-// LINT_TAG 54EC95CF126B6F5E2D3C19C165C647656704EFC6DDA79A00D6C2B141C4D040BC
+// LINT_TAG E2E0A53EF730D38C12AF2CEC6DCEB40798EDFD7B57A698E16EB9626CA7C81EF7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3091,8 +3091,12 @@ public class NonconformanceService {
         nonconformanceDAO.saveUpdateNcHoldRel(request);
         return req;
     }
-    
+
     public BaseDTO reverseNc(NcReverseRequestDTO req) throws Exception {
+        return reverseNc(req, null);
+    }
+    
+    public BaseDTO reverseNc(NcReverseRequestDTO req, Session session) throws Exception {
         BaseDTO response = new BaseDTO();
         String newNcStatus = req.getNewNcStatus();
         String businessUnit = req.getBusinessUnit();
@@ -3184,7 +3188,11 @@ public class NonconformanceService {
             fetched.setHoldStepOrderSub(req.getStepOrderSub());
         }
 
-        nonconformanceDAO.updateNonconformance(fetched);
+        if (!isNull(session)) {
+            nonconformanceDAO.writeNonconformance(session, fetched, false);
+        } else {
+            nonconformanceDAO.updateNonconformance(fetched);
+        }
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
         //mwi 6/6/2016 #31965 - updateRelation the NC Aging data
@@ -6116,7 +6124,7 @@ public class NonconformanceService {
         if(typeDisPopup != null && typeDisPopup == 67) {
             NcCostPopup ncCostPopupData = ncTracePopupDAO.getNcCostPopupData(ncsn,ncLetter, lineNumber, businessUnit);
             if(!isNull(ncCostPopupData)){
-                if(StringHelper.isNullorEmpty(disposition)) {
+                if(isNullorEmpty(disposition)) {
                     ncCostPopupData.setScrapRejectTotalUnits(BigDecimal.ZERO);
                 } else {
                     List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -8116,6 +8124,20 @@ public class NonconformanceService {
                                     }
                                 }
                             } else {
+                                SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistNonSerialized(
+                                        ncRec.getWorkOrder(),
+                                        ncRec.getOperationCode(),
+                                        ncRec.getStepOrder(),
+                                        ncRec.getStepOrderSub(),
+                                        ncRec.getBusinessUnit());
+
+                                if (!isNull(snTransHist)) {
+                                    snTransHist.setAccepted("T");
+                                    snTransHist.setRetestInsp("T");
+                                    snTransHist.setDefectQty(0L);
+                                    snProcService.writeSnTestInspectRecord(snTransHist);
+                                }
+
                                 ncrQty = ncrQty.subtract(lineD.getLineQty());
                                 accQty = accQty.add(lineD.getLineQty());
                             }
