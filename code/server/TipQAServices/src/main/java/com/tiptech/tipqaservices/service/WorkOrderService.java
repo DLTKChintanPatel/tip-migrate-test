@@ -2669,7 +2669,7 @@ public class WorkOrderService {
             List<DataSegmentTypeReportDTO> dataSegmentTypesList = new ArrayList<>();
             if(forSpecificInstruction) {
                 //Prepare custom elements of Specific Instruction
-                if (!isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty() && !isNullorEmpty(layoutObj)) {
+                if (!isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty()) {
                     try {
                         if (!isNull(customElementList.getElements())) {
                             for (int i = 0; i < customElementList.getElements().size(); i++) {
