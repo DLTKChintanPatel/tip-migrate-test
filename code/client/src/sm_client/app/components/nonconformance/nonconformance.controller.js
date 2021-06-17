@@ -1,4 +1,4 @@
-// LINT_TAG B1E413394F66E9F878FE0AE9500B6E717B8985B71E6812EF77AD4FC2CFB67964
+// LINT_TAG 3F30858782E9E15CF1ACE82A80DD184185C5F3EB5E82F749B63F0D9308EDFC1F
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1356,14 +1356,13 @@ class NonconformanceController extends ComponentController {
                     if (result && nc.receiverList && nc.receiverList.length > 1) {
                         result = false;
                     }
-                    //Mod linked NC
                     if (result) {
                         this.splitByChoices();
                         if ( !this.canSplitBySerial && !this.canSplitByLot && !this.canSplitByLetter) {
                             result = false;
                         }
                     }
-
+                    //Mod linked NC
                     if (result && !this.canSplitByLetter && nc.modLinkSn) {
                         result = false;
                     }
