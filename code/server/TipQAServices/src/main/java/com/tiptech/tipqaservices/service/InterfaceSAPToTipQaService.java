@@ -1,4 +1,4 @@
-// LINT_TAG B2F6C5544C5B026322D30BF05CB2179E6FBBEF8E5E4949558973E831C400048F
+// LINT_TAG 50F24F490ADD8086BDE8933229ADA7E0E68FC82417B95A777F81B811C5CBC425
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1582,13 +1582,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setLlOrder(new BigDecimal(lowerBomObject.get("Stlkn").asLong()));
         stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
         stgBomLower.setLlQuantity(lowerBomObject.get("Menge").decimalValue());
-        stgBomLower.setLlQtyType("A");
         stgBomLower.setLlEffectStartDate(parseDateFromJSON(lowerBomObject.get("Datuv").asText()));
         stgBomLower.setLlEffectEndDate(parseDateFromJSON(lowerBomObject.get("Datub").asText()));
         stgBomLower.setLlComponentReleaseDate(stgBomLower.getLlEffectStartDate());
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
         stgBomLower.setPhantomNextAssembly(lowerBomObject.get("Dumps").asText());
         stgBomLower.setEcpNumber(lowerBomObject.get("Aennr").asText());
+        stgBomLower.setTransType(getTransType(lowerBomObject.get("Lkenz").asText()));
 
         String llComments = getLowerBomComment(lowerBomObject);
         if (llComments != null) {
@@ -1600,7 +1600,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgBomLower;
     }
 
-    String getLowerBomComment(JsonNode lowerBomObject) {
+    private String getLowerBomComment(JsonNode lowerBomObject) {
         String llComments = lowerBomObject.get("Potx1").asText();
         String llCommentSecondPart = lowerBomObject.get("Potx2").asText();
         if(!isNullorEmpty(llCommentSecondPart)) {
@@ -1610,6 +1610,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private void setDefaultValuesForBomLowerLevel(StgBomLower stgBomLower, AgentInfoDTO agentInfo) {
+        stgBomLower.setLlQtyType("A");
         stgBomLower.setTraceBySerialNumber("F");
         stgBomLower.setTraceByLotCode("F");
         stgBomLower.setTraceByDateCode("F");
@@ -1633,7 +1634,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomUpper.setHostLastImportDate(hostLastImportDate);
         stgBomUpper.setUlPartNumber(lowerBomObject.get("Matnr").asText());
         stgBomUpper.setUlPartRev(lowerBomObject.get("Revlv").asText());
-        stgBomUpper.setTransType(getTransType(lowerBomObject.get("Lkenz").asText()));
+        stgBomUpper.setTransType(getTransType(lowerBomObject.get("Loekz").asText()));
         stgBomUpper.setWorkOrder("N/A");
         stgBomUpper.setUlBomMtsn(0L);
         stgBomUpper.setAttachmentGrp(0L);
@@ -1919,7 +1920,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         }
     }
 
-    private StgBomUpper populateBomUpperFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
+    private StgBomUpper populateWOBomUpperFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
         StgBomUpper stgBomUpper = new StgBomUpper();
         stgBomUpper.generateDefaultValues(agentInfo);
         stgBomUpper.setUlPartNumber(isNullorEmpty(hostWoBOM.get("Matnr40").asText()) ? "N/A" : hostWoBOM.get("Matnr40").asText());
@@ -1930,7 +1931,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgBomUpper;
     }
 
-    private StgBomLower populateBomLowerFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
+    private StgBomLower populateWOBomLowerFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
         stgBomLower.generateDefaultValues(agentInfo);
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
@@ -1980,7 +1981,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         StgBomUpper previouslyProcessedBomUpper = null;
                         for(JsonNode hostWoBOM : hostWorkOrdeBOMList) {
-                            StgBomUpper stgBomUpper = populateBomUpperFromJSON(hostWoBOM, logDTO.getAgentInfo());
+                            StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(hostWoBOM, logDTO.getAgentInfo());
                             stgBomUpper.setHostOrganization(plantCode);
                             stgBomUpper.setHostLastImportDate(hostLastImportDate);
                             stgBomUpper.setHostLastModifiedDate(hostRecordDate);
@@ -1989,7 +1990,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                                 response = stgBomDAO.saveBomUpper(stgBomUpper, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
                                 previouslyProcessedBomUpper = stgBomUpper;
                             }
-                            StgBomLower stgBomLower = populateBomLowerFromJSON(hostWoBOM, logDTO.getAgentInfo());
+                            StgBomLower stgBomLower = populateWOBomLowerFromJSON(hostWoBOM, logDTO.getAgentInfo());
                             stgBomLower.setBomUpperId(previouslyProcessedBomUpper.getBomUpperId());
                             stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
                         }
