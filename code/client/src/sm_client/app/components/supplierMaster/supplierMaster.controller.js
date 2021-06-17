@@ -1,9 +1,10 @@
-// LINT_TAG 6518A9316D1CB910C66148DF8323DFB5AC8797AFAFB32B2F5754CD3E0FDAEC77
+// LINT_TAG 4324D40992ECC1EA0DA50C110B4C130F742B888B583258AB0ADE43F36A366781
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openSupplierMasterAuditTrail } from './supplierMasterAuditTrail/supplierMasterAuditTrail.controller';
 
 class SupplierMasterController extends ComponentController {
     constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout) {
@@ -759,6 +760,19 @@ class SupplierMasterController extends ComponentController {
                 break;
         }
         return (accessMap != 'E' || isReadOnly);
+    }
+
+    isAuditHistoryDisabled() {
+        const supplier = this.domain.getCurrentSupplier()
+        return !supplier || !supplier.supplier || !this.domain.getCurrentSiteCode()
+    }
+
+    openAuditTrail() {
+        openSupplierMasterAuditTrail(this.domain.getCurrentSupplier().supplier,
+            this.domain.getCurrentSiteCode(),
+            this.userData.businessUnit,
+            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+            this.name);
     }
 }
 export default SupplierMasterController;

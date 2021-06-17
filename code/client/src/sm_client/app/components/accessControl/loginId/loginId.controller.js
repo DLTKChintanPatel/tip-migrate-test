@@ -1,4 +1,4 @@
-// LINT_TAG 60D63E40DBDBAD9100258452E7201CF495B60026344940B1A01A36BCDB2ABA58
+// LINT_TAG 22449E17DA6377B3BE71CEA083970A4CC255F86086448270B051B22CF8B472C5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -990,6 +990,33 @@ class LoginIdController extends ComponentController {
                 }
             });
         }
+    }
+
+    performQuery(params) {
+        let self = this;
+        this.loginIdService.getLoginIdQueryResult(params).then(data => {
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.loginIdList) {
+                    self.domain.loginIdGridData = data.loginIdList;
+                } else {
+                    self.domain.loginIdGridData = [];
+                }
+
+                self.domain.showingInactiveRecords = !self.domain.loginIdQuery.activeRecords;
+                self.domain.currentSelectedLoginIdRecord = {};
+                self.domain.currentSelectedLoginIdDetail = {};
+                self.clearPreserveRecords.call(self);
+                self.domain.currentRecordIndex = 0;
+                if (self.domain.gridRefreshClicked) {
+                    self.$state.go('app.accesscontrol.loginid.loginidlist', {}, { "reload": 'app.accesscontrol.loginid.loginidlist' });
+                } else {
+                    self.$state.go("app.accesscontrol.loginid.loginidlist");
+                }
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DECBE41908C30839C9B09FBA61C569D8A86F0A583D5D3D6BBC8D8510E3C86281
+// LINT_TAG ED5E9980982037E1EE88203ED6FA628972DBDA1605216209A7DFCC34AFD57D33
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3287,7 +3287,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "LOT_QUANTITY"
+            "helpdoc_key":             "LOT_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                0
         },
         {
             "id":                      "ncQtyInsp",
@@ -4005,7 +4007,9 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncFailChainLvl",
             "ngChangeEventName": "dataModified",
-            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL"
+            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL",
+            "integerLen":        10,
+            "floatLen":          0
         },
         {
             "id":                      "modLinkFrom",

@@ -1,4 +1,4 @@
-// LINT_TAG A7756953437A576F5DDA088984A6F96F2622688867B3AA92F1AC6EEA4F2F7D2A
+// LINT_TAG 44430917A87C830FAB2DB224FF6AEC28B341F8021585CAF8FEBFEAC61B3446DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,13 +82,13 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
-            this.getAttachmentSettings();
+            this.getRIResultAttachmentSettings();
             this.clearQuantities();
             this.domain.setFlagChange(false);
         });
 
         this.setAccess();
-        this.getAttachmentSettings();
+        this.getRIResultAttachmentSettings();
         //this.loadUILayout();
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
@@ -102,7 +102,7 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             //this.loadUILayout();
             this.loadResultRemarks();
-            this.getAttachmentSettings();
+            this.getRIResultAttachmentSettings();
             $timeout(() => {
                 this.clearQuantities();
             }, 300);
@@ -150,7 +150,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
-                this.getAttachmentSettings();
+                this.getRIResultAttachmentSettings();
                 this.clearQuantities();
                 this.loadRiCritRequiredToolsValidationData();
             }
@@ -187,6 +187,7 @@ class RIResultController extends ReceivingInspectionController {
         this.defaultUiFields();
         this.loadUiExisting().then(()=>{
             let uiView = this.getUILayoutView();
+            this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(uiView);
             this.initUISortingOptions();
             this.loadCustomElementsData();
             uiView.forEach(view => {
@@ -211,7 +212,7 @@ class RIResultController extends ReceivingInspectionController {
                     });
                 }
             });
-            this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(uiView);
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
 
@@ -281,7 +282,7 @@ class RIResultController extends ReceivingInspectionController {
         }
     }
 
-    getAttachmentSettings() {
+    getRIResultAttachmentSettings() {
         this.inspectorsRemarksSettings = {
             "isViewOnly":          this.fieldReadOnly,
             "moduleType":          "RI",
@@ -306,7 +307,7 @@ class RIResultController extends ReceivingInspectionController {
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.setupAttachBars(this.faiScopeSettings);
-        this.domain.allAttachmentBarSettings = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     loadResultRemarks() {
@@ -353,7 +354,9 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     inspectorsRemarksSaveEvent(attachmentGrp) {
-        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        }
         this.valueChanged();
     }
 
@@ -373,7 +376,9 @@ class RIResultController extends ReceivingInspectionController {
 
     // Fai Completion
     faiScopeAttachSaveEvent(attachmentGrp) {
-        this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
+        if (this.riFirstArticle) {
+            this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
+        }
     }
 
     defaultFaiRecord () {
@@ -1738,6 +1743,7 @@ class RIResultController extends ReceivingInspectionController {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
             super.lockRecord(this.domain.currentSelectedRI.risn);
         }
+        this.domain.isResultsTabEdited = true;
         super.valueChanged();
     }
 

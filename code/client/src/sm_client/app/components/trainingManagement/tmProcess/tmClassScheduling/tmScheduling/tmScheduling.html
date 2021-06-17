@@ -7,7 +7,7 @@
                 <lable >{{vm.vari[0].NUMBER_SCHEDULED}}</lable> <input type="text" validate-number ng-model="vm.numScheduled" readonly class="form-control" style="width: 60px;display: inline-block" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_SCHEDULED, 'Number_Scheduled', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:1')">
                 <button class="btn btn-primary" ng-disabled="vm.domain.recordEdited || !vm.isClassScheduleEditAllowed()" ng-click="vm.openExpiredSkillSearchFormModal()">{{ vm.vari[0].EXPIRED_SKILLS_SEARCH}}</button>
                 <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.isClassScheduleEditAllowed()  " ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.isClassScheduleEditAllowed() " ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited|| vm.domain.tmPwadmin.removePersonnelFromSchedule == 'F' || !vm.isClassScheduleEditAllowed() " ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || !vm.isClassScheduleEditAllowed() " ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || !vm.isClassScheduleEditAllowed()" ng-mousedown="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
