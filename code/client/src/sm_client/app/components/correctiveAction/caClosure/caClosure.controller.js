@@ -1,9 +1,10 @@
-// LINT_TAG 3CBD10EF15BE9B4B9B675E485E31B462A515E860BA1495303B7E3C1DE7AB45D
+// LINT_TAG D7A40B082EA518EB4AD3253706B6C9ABC34BDC97A9EEE0AE1B4189BDBCF0474B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaClosureController extends CorrectiveActionController {
     constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -526,6 +527,14 @@ class CaClosureController extends CorrectiveActionController {
         this.assignUILayoutDataSources( d7EffectivenessView);
     }
 
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.teamRecognitionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.d7EffectivenessView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
+    }
+
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen () {
         this.caData = this.domain.getCaData();
@@ -756,6 +765,7 @@ class CaClosureController extends CorrectiveActionController {
             }, 100);
         }
         this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     updateMemosTextForLetter () {
@@ -1360,12 +1370,14 @@ class CaClosureController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+                }
+            });
         }
     }
 

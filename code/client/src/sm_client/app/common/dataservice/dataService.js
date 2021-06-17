@@ -1,4 +1,4 @@
-// LINT_TAG 2A799F2AA21DD03B94BE317C90133983BFBAD1E614DCB514DAAF1EB7B7C58C0
+// LINT_TAG 1C6D644B99DB2E91C8F74405B25998D2C3DB2FE8F4DAF3422938D3B2B1E71FE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10088,6 +10088,17 @@ class DataService {
         return this.doPut('rsk/saveOrUpdateRskType', params);
     }
 
+    getRskAuxiliaryData(params) {
+        return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskTypesForReport(params) {
+        return this.doPut('rsk/getRskTypesForReport', params);
+    }
+    getRskTypeListforCurrentBu(params) {
+        return this.doPut('rsk/getRskTypeListForEscRsk', params);
+    }
+
     lookupLotCode (params, hideLoadPanel = false) {
         return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
     }
@@ -10178,6 +10189,54 @@ class DataService {
 
     downloadMenuItemAccessReport(params) {
         return this.doPut('ac/getMenuItemAccessReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getSupplierProcessCapabilitiesForHist(params) {
+        return this.doPut('sm/supplierProcessCapability/history', params);
+    }
+
+    getSupplierAuditList(params) {
+        return this.doPut('sm/supplierHistory', params);
+    }
+
+    getPartStatusBySupplierRevision(params) {
+        return this.doPut('sm/getPartStatusBySupplierRevision', params);
+    }
+
+    getSupplierAddressBySupplierRevision(params) {
+        return this.doPut('sm/supplierAddress/history', params);
+    }
+
+    getSupplierReportSetupBySupplierRevision(params) {
+        return this.doPut('sm/supplierReportSetup/history', params);
+    }
+
+    getSupplierStatusHistBySupplierRevision(params) {
+        return this.doPut('sm/supplierStatus/history', params);
+    }
+
+    getCommodityStatusBySupplierRevision(params) {
+        return this.doPut('sm/getCommodityStatusBySupplierRevision', params);
+    }
+
+    getSupplierCurrentRatingBySupplierRevision(params) {
+        return this.doPut('sm/currentRating/history', params);
+    }
+
+    getDocumentsForSupplierRevision(params) {
+        return this.doPut('sm/getDocumentsForSupplierRevision', params);
+    }
+
+    getSupplierSurveyResultsBySupplierRevision(params) {
+        return this.doPut('sm/surveyResults/history', params);
+    }
+
+    getSubtiersForSupplierRevision(params) {
+        return this.doPut('sm/getSubtiersForSupplierRevision', params);
+    }
+
+    getPartCertificationBySupplierRevision(params) {
+        return this.doPut('sm/getPartCertificationBySupplierRevision', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG A2FBBBF02AD5884A837E59EFD61AE7BD24E3DAC99D7939A3518A641EB9A2A2D1
+// LINT_TAG CEB0D524908FEF1CE480D1D8CCBBF6EDAFF90516ED306387260FC4646A93EC83
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -322,6 +322,7 @@ class TmClassController extends TmClassSchedulingController {
         if (selectedRowData) {
             this.skillLevelData = selectedRowData;
             this.record.skillLevel = selectedRowData.skillLevel;
+            this.record.skillDesc = selectedRowData.skillDesc;
             this.valChanged();
         }
     }
@@ -661,6 +662,26 @@ class TmClassController extends TmClassSchedulingController {
             this.timeout(() => {
                 showInfoDrilldown(this, caption, params);
             }, 0);
+        }
+    }
+
+    getSkillLevel() {
+        if (this.record.skillLevel) {
+            let params = {
+                'businessUnit': this.userData.businessUnit,
+                'moduleType':   'TM',
+                'skillLevel':   this.record.skillLevel
+            };
+            this.dataService.findSkillLevelList(params)
+                .then(data => {
+                    if (!data.data.message && data.data.skillLevelList.length > 0) {
+                        this.record.skillDesc = data.data.skillLevelList[0].skillDesc;
+                    } else {
+                        this.record.skillDesc = null;
+                    }
+                });
+        } else {
+            this.record.skillDesc = null;
         }
     }
 }

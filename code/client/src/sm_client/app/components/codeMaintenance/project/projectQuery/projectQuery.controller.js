@@ -1,4 +1,4 @@
-// LINT_TAG 695362DF6F1E0D071A12C0D45C31CDE0E772D7DB96F843942277F2ECCE7B3844
+// LINT_TAG 992DFD2DB6EEBC675406A8B27FAE1387B79114D66794410CE88EF8D273B9978D
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -23,6 +23,7 @@ class ProjectQueryController extends ProjectController {
         this.domain.queryData = {
             "contractType": ""
         };
+        this.domain.active = true;
     }
 
     queryData() {
