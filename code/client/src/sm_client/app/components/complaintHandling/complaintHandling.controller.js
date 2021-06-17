@@ -957,6 +957,7 @@ class ComplaintHandlingController extends ComponentController {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setChData(data.data);
                         this.setHeaderInfo(data.data.chRecord, scope);
+                        this.domain.setChType(data.data.chRecord.chType);
                         this.chscope.$broadcast('CH_RECORD_CHANGED');
                     }
                 });

@@ -1,4 +1,4 @@
-// LINT_TAG FF1261EB8EABFEC2575DE70CBDFAE023B6EA318BB0C8FCC8CA73D1053141875B
+// LINT_TAG 255F13A9E8AB621CCC7D70F778F75B28FD1F4F09FC883CCE5334F6DD587C1E79
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -266,6 +266,8 @@ class ReceivingInspectionController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.domain.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.domain.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -478,7 +480,7 @@ class ReceivingInspectionController extends ComponentController {
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3')) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById[key]) {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.domain.lookUpUIElementById[key].guiElementsPk;
