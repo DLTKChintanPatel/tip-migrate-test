@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 06/DD/2021
+       date: 06/17/2021
    versions: 10.0.0.16
       issue: TWJ-2119
        desc: New column SPLIT_FROM_NCNUMBER in Table NC_LINE and NC_LINE_HIST and Query builder
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm2106DDa'
+select @filename = 'm210617a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1
