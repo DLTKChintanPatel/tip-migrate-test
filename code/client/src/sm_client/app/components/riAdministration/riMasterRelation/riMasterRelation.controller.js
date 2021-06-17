@@ -464,7 +464,7 @@ class RiMasterRelationController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.dataChanged || (this.domain.recordCreationInProcess && (!super.getGoingToState().includes('rimasterrelation') || super.getGoingToState().includes('rimasterrelationlist') || super.getGoingToState().includes('rimasterrelationquery')))) {
+                if ( ((this.domain.dataChanged || this.domain.recordCreationInProcess) && (!super.getGoingToState().includes('rimasterrelation') || super.getGoingToState().includes('rimasterrelationlist') || super.getGoingToState().includes('rimasterrelationquery')))) {
                     event.preventDefault();
                     this.parentScope.riMasterRelationScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#riMasterRelationParentWarningModal' ).modal( 'show' );
