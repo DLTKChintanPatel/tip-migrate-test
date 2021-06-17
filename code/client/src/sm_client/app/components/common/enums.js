@@ -1637,6 +1637,13 @@ class Enums {
         //RSK Process Report Type
         this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "rskProcessReportTypeListGridContainer";
         this.RSK_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "rskProcessReportTypeListGridGenericName";
+
+        //RSK Task Plan Grid
+        this.RSK_TASK_PLAN_GRID_CONTAINER = "rskTaskPlanGridContainer";
+        this.RSK_TASK_PLAN_GRID_GENERIC_NAME = "rskTaskPlanGridGenericName";
+        this.RSK_TASK_CODE_GRID_CONTAINER = "rskTaskCodeGridContainer";
+        this.RSK_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "rskTaskPlanTemplateUpperGridContainer";
+        this.RSK_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "rskTaskPlanTemplateLowerGridContainer";
     }
 }
 
