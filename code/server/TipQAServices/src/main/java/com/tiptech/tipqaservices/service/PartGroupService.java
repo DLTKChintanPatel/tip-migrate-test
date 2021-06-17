@@ -1,4 +1,4 @@
-// LINT_TAG 665CB50B8AA87E40C251E3F783A170D3EB064B55DBFA0EAC639C20D78B3FCD4E
+// LINT_TAG 83683DC421E4DEC0EEDF92B7DFEA1634E57357661A720FAC7809446788F5AFDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
@@ -174,10 +175,11 @@ public class PartGroupService {
         }
         if(duplicate) {
             if(updateNeeded) {
-                response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS") + "PartialUpdate");
+                response.setMessage("DUPLICATE_CRITERIA_EXISTS");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
             }
             else {
-                response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                response.setMessage("DUPLICATE_CRITERIA_EXISTS");
                 return response;
             }
         }
