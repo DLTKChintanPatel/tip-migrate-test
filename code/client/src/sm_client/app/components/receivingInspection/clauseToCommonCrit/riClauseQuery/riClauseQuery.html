@@ -9,6 +9,9 @@
                 ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID, 'Clause_ID', '1ef04d8e67d918b84e817949c6f1b412626ce561cdd20b2d883182c975b2c8a1:0')" > <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
+                <label>
+                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+                </label>
                 <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
                 <button class="btn btn-primary" ng-click="vm.query()">{{ vm.vari[0].OK }}</button>  
             </div>   
