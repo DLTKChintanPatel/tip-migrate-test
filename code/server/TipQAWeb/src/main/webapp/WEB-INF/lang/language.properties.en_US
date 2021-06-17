@@ -10691,3 +10691,5 @@ SPECIFIED_RATIO = Specified Ratio
 REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_A_RSK_RECORD=Require All Linked CA to be Closed Before Completing a RSK Record
 REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_INDIVIDUAL_TASK_PLAN_RECORD = Require a linked CA to be Closed when Completing an individual Task Plan record
 RSK_DOCUMENT_COMPLETE = RSK Document Complete
+NC_QUANTITY = NC Quantity
+CANNOT_SPLIT_NC_LETTER_WILL_LEAVE_PARTIAL_QTY=Cannot split this Nonconformance as the Letter/Lines selected will leave a partial quantity on a Line/Letter that did not equal the total Quantity Nonconforming
