@@ -1,4 +1,4 @@
-// LINT_TAG 93D58145201761E7D0602B6C629C3C95B2F19EDFE583A0C189745E52E91F7894
+// LINT_TAG 59DDA7182127D21DCFB67186CFBC747CCE63B252B56EF53F86DA97B0CADD3DB
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -113,6 +113,11 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -258,6 +263,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
 
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {

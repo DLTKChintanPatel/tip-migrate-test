@@ -1,4 +1,4 @@
-// LINT_TAG 8C775ED5438C6A43630EC74E812041F0D5B302426A9C25A5491A5EE60A5B4669
+// LINT_TAG 35C4067DB269F766A26FBDE3128934AD794C3E92F3013550FA67FE46ABA43130
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -18,6 +18,7 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         this.initAttachmentBars();
         this.loadCommentData(this.domain.ncType);
         let self = this;
+        this.suppressSave = false;
         this.hasSavedAttachmentBars = false;
 
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -94,8 +95,10 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
 
     commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.ncType.attachmentGrp = attachmentGrp;
-        this.domain.ncType.isAttachmentModified = "T";
-        this.dataModified();
+        if (!this.suppressSave) {
+            this.domain.ncType.isAttachmentModified = "T";
+            this.dataModified();
+        }
     }
 
     commentChanged() {
@@ -118,11 +121,13 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
+                        this.suppressSave = true;
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.$state.go(super.getGoingToState());
                         });
                     } else {
+                        this.suppressSave = false;
                         this.hasSavedAttachmentBars = false;
                     }
                 }

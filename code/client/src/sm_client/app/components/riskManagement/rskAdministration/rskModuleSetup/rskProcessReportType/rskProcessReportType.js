@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import rskProcessReportTypeComponent from './rskProcessReportType.component';
 import rskProcessReportTypeService from './rskProcessReportType.svc';
-// import rskProcessReportTypeDomain from './rskProcessReportType.domain';
+import rskProcessReportTypeDomain from './rskProcessReportType.domain';
 import rskProcessReportTypeList from './rskProcessReportTypeList/rskProcessReportTypeList';
 import rskProcessReportTypeGeneral from './rskProcessReportTypeGeneral/rskProcessReportTypeGeneral';
 import rskProcessReportTypeIntroduction from './rskProcessReportTypeIntroduction/rskProcessReportTypeIntroduction';
@@ -37,7 +37,7 @@ let rskProcessReportType = angular.module('app.rskProcessReportType', [
             });
     })
     .directive('rskprocessreporttype', rskProcessReportTypeComponent)
-    .factory('rskProcessReportTypeService', rskProcessReportTypeService.factory);
-    // .factory('rskProcessReportTypeDomain', rskProcessReportTypeDomain.factory)
+    .factory('rskProcessReportTypeService', rskProcessReportTypeService.factory)
+    .factory('rskProcessReportTypeDomain', rskProcessReportTypeDomain.factory);
 
 export default rskProcessReportType;

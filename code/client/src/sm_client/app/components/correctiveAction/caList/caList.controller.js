@@ -1,4 +1,4 @@
-// LINT_TAG 88F9D35BD5C0CD64A97CDD519A0740E3EEB7D28A8CEAB1CCC233EAB8B5D133B7
+// LINT_TAG 7A43C4B289A9287C1C20BC204B34C961CED00358200E9F7964351AE55030A8E9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -55,6 +55,11 @@ class CaListController extends CorrectiveActionController {
         this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.caTypeListConfigGenericName = 'catypelist';
 
+        this.pivotGridContainer = this.enums.CA_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.CA_LIST_PIVOT_GENERIC_NAME;
+
+        this.loadPivotGrid = true;
+
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -99,14 +104,9 @@ class CaListController extends CorrectiveActionController {
                 "paginate": false,
                 "pageSize": 8
             } );
-            setTimeout(() => {
-                //add data segments in the grid columns
-                var columns = self.buildAdditionalGridColumns(self);
-                self.pivotGridConfig = updatePivotGridConfig(self.caListGridData, 'caListPivot', self, self.gridConfigList, 'caListPivotGeneric', columns);
-                self.pivotGridConfig.pivotgridcontainer = "caListPivot";
-                self.pivotGridConfig.stategenericname = 'caListPivotGeneric';
-                self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'caListPivot', 'caListPivotGeneric');
-            }, 0);
+            this.timeout(() => {
+                this.setPivotGridConfig();
+            }, 100);
         } else {
             this.refreshData();
         }
@@ -425,14 +425,11 @@ class CaListController extends CorrectiveActionController {
                     if (data.data.message) {
                         this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
+                    this.pivotGridConfig = {};
+                    this.loadPivotGrid = false;
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
                     this.caListGridData = data.data.caresponseDTO ? data.data.caresponseDTO : [];
-                    var columns = this.buildAdditionalGridColumns(this);
                     this.updateDateGridColumnsToMapSource();
-                    this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, 'caListPivot', this, this.gridConfigList, 'caListPivotGeneric', columns);
-                    this.pivotGridConfig.pivotgridcontainer = "caListPivot";
-                    this.pivotGridConfig.stategenericname = 'caListPivotGeneric';
-                    this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'caListPivot', 'caListPivotGeneric');
                     this.domain.setSelectedListRow( null );
                     this.caPwadmin = data.data.caPwadmin;
                     this.domain.setCaPwadmin( this.caPwadmin );
@@ -450,6 +447,11 @@ class CaListController extends CorrectiveActionController {
                         this.getDataAndGo(this.domain.getSelectedListRow());
                     }
                     this.updateColumns(params.showLine, this.vari);
+
+                    this.timeout(() => {
+                        this.loadPivotGrid = true;
+                        this.setPivotGridConfig();
+                    }, 100);
                     // this.setGridOptions();
                 }
             } );
@@ -464,58 +466,6 @@ class CaListController extends CorrectiveActionController {
     //     }
     //     datagrid.repaint();
     // }
-
-    buildAdditionalGridColumns(self) {
-        let dataGrid = getGridInstance( self.caListGridContainer );
-        let addon;
-        if (self.caListGridData && self.caListGridData[0] && self.caListGridData[0].additionalFields) {
-            addon = self.caListGridData[0].additionalFields;
-        }
-        if (!addon) {
-            addon = [];
-        }
-        let columns = self.caListService.getListGridColumns(this.vari[0]);
-        let state = dataGrid.state();
-
-        dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        dataGrid.endUpdate();
-        return columns;
-    }
 
     refreshData () {
         if ( this.domain.query ) {
@@ -842,6 +792,22 @@ class CaListController extends CorrectiveActionController {
             default:
                 return false;
         }
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.caListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.caListGridContainer);
+        let columns = this.caListService.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.caListGridData, columns, []);
+        return additionalColumns;
     }
 }
 

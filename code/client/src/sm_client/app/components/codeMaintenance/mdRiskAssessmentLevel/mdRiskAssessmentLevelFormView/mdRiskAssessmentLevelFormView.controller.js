@@ -1,4 +1,4 @@
-// LINT_TAG 25714B5D6EFC65EBF3D32213F28B2D56F5BAA4BC9FE77D4F27C18F5D55026411
+// LINT_TAG AB80093F0BDD0EECDD930337875CA8824BD80B159B9317D81A472B9807A628A9
 'use strict';
 import $log from 'hlog';
 import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
@@ -113,6 +113,7 @@ class MDRiskAssessmentLevelFormViewController extends MDRiskAssessmentLevelContr
             if (data.data.message) {
                 let warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                reject([]);
             } else {
                 let updatedRecord = angular.copy(data.data);
                 delete updatedRecord.message;
@@ -157,7 +158,7 @@ class MDRiskAssessmentLevelFormViewController extends MDRiskAssessmentLevelContr
     saveFormData() {
         if (this.segmentRecord.riskAssessmentLevel) {
             this.segmentRecord.dateRevised = this.dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
-            this.saveRecord(this.segmentRecord).then( () => {
+            this.saveRecord(this.segmentRecord).then(()  => {
                 this.loadData();
                 this.setUserAccess();
             });
