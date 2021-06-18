@@ -1,4 +1,4 @@
-// LINT_TAG 7926795C3B4A38084F744E7189903E5E5D7CB7B4D833473F66C85B77431C0EE
+// LINT_TAG 143BAD58A55B883203F2C9E9DE275FFD87AF829439ADC56E606278512A6E2B65
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -115,6 +115,11 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {

@@ -1,7 +1,8 @@
-// LINT_TAG E1A6DD70B7F54490438C0DB42874A69C51B5B52AF89A882F439DA5800B881446
+// LINT_TAG 93978734F818DFD3265F873463344314D2A0240B0C0EDEF2D7295E95A02F9196
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class AmTypeController extends ComponentController {
     constructor(name, amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -16,6 +17,8 @@ class AmTypeController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        this.domain.allAttachmentBarSettings = [];
 
         if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
             this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
@@ -80,46 +83,48 @@ class AmTypeController extends ComponentController {
     }
 
     updateSaveAmTypeRecord() {
-        const params = {
-            "amType":         this.domain.currentSelectedRecord,
-            "isDeleting":     false,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.memoText,
-            "memoTextEdited": this.domain.memoTextEdited
-        };
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            const params = {
+                "amType":         this.domain.currentSelectedRecord,
+                "isDeleting":     false,
+                "businessUnit":   this.userData.businessUnit,
+                "memoText":       this.domain.memoText,
+                "memoTextEdited": this.domain.memoTextEdited
+            };
 
-        return this.amTypeService
-            .updateSaveAmTypeRecord(params)
-            .then(data => {
-                if (data.message) {
-                    if (data.message === 'USE_AM_TYPE_HISTORY') {
-                        this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
-                        angular.element( '#amTypeYesNoParentWarningModal' ).modal( 'show' );
-                    } else {
-                        this.warningMessage = this.vari[0][data.message] || data.message;
-                        angular.element('#amTypeWarningModal').modal('show');
-                    }
-                } else {
-                    if (this.domain.newRecord) {
-                        this.domain.amTypeGridData = this.domain.amTypeGridData.filter(row => row.amTypePk > 0);
-                        this.domain.amTypeGridData.push(data.amType);
-                        this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
-                        this.domain.amTypeGridResults.push(data.amType);
-                        this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
-                        this.domain.currentSelectedRecord = data.amType;
-                    } else {
-                        let index = this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord);
-                        if (index != -1) {
-                            this.domain.amTypeGridData[index] = data.amType;
+            return this.amTypeService
+                .updateSaveAmTypeRecord(params)
+                .then(data => {
+                    if (data.message) {
+                        if (data.message === 'USE_AM_TYPE_HISTORY') {
+                            this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
+                            angular.element( '#amTypeYesNoParentWarningModal' ).modal( 'show' );
+                        } else {
+                            this.warningMessage = this.vari[0][data.message] || data.message;
+                            angular.element('#amTypeWarningModal').modal('show');
                         }
-                        this.domain.amTypeGridResults[this.domain.currentRecordIndex] = data.amType;
-                        this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
-                        this.domain.currentSelectedRecord = data.amType;
+                    } else {
+                        if (this.domain.newRecord) {
+                            this.domain.amTypeGridData = this.domain.amTypeGridData.filter(row => row.amTypePk > 0);
+                            this.domain.amTypeGridData.push(data.amType);
+                            this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                            this.domain.amTypeGridResults.push(data.amType);
+                            this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
+                            this.domain.currentSelectedRecord = data.amType;
+                        } else {
+                            let index = this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord);
+                            if (index != -1) {
+                                this.domain.amTypeGridData[index] = data.amType;
+                            }
+                            this.domain.amTypeGridResults[this.domain.currentRecordIndex] = data.amType;
+                            this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                            this.domain.currentSelectedRecord = data.amType;
+                        }
+                        this.Scope.$broadcast('SAVE_CONFIGURATION');
+                        this.domain.clearFlags();
                     }
-                    this.Scope.$broadcast('SAVE_CONFIGURATION');
-                    this.domain.clearFlags();
-                }
-            });
+                });
+        });
     }
 
     openDeleteConfirmModal() {
@@ -195,9 +200,11 @@ class AmTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.clearFlags();
-        this.domain.amTypeGridData = angular.copy(this.domain.amTypeGridOriginalData);
-        this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.clearFlags();
+            this.domain.amTypeGridData = angular.copy(this.domain.amTypeGridOriginalData);
+            this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
+        });
     }
 
     createNewAmType() {

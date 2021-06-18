@@ -1,4 +1,4 @@
-// LINT_TAG AB59CC210FCB52EBEB8FC9889B3E5BBF3CCF5D36930ED2D4013590AFF02D13D5
+// LINT_TAG FB1FEAA76584473D47F2F4331730D90894EA4FF37309F92A609A27696E4A2EAB
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -8,6 +8,7 @@ import GridController from '../../grid/grid.controller';
 import CorrectiveActionController from '../correctiveAction.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -411,6 +412,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.assignUILayoutDataSources( permanentView );
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( popupView );
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.subTierSupplierView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.causeDescriptionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.correctiveActionDescView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.preventiveActionDescView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.rootCauseView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.humanFactorView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.firstPassYieldView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.permanentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     dataModified () {
@@ -1248,6 +1264,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.loadMemoTextForLetter();
         this.activateTaskPlanning();
         this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     updateMemosTextForLetter () {
@@ -2156,12 +2173,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+                }
+            });
         }
     }
 
