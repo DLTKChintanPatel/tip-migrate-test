@@ -1,4 +1,4 @@
-// LINT_TAG C8825959B45AC7DA15997E3A20DB7083A3AE8823F7FE6215B27A567608F86B69
+// LINT_TAG C07D3CFBD2C107AD316451BF36BE8E03A15209EA8184B0A3DDD3FD2221920D0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -595,6 +595,7 @@ class NcListController extends NonconformanceController {
             self.changeSelectedRow();
             self.domain.setNcType({});
             this.domain.ncTypeObject = null;
+            this.domain.ncTypeHasEditAllowPermission = !rowData.isNcViewOnly;
             setTimeout(function () {
                 let request = {
                     "loginId":        self.userData.loginId,

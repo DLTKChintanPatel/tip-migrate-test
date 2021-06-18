@@ -1,4 +1,4 @@
-// LINT_TAG F6F1B746254A66AD18ABF4C14490C7BDB9F21CC4A74299B700B9244406F79A9F
+// LINT_TAG A4BBB4AA280777325B0EE5D86E5383290F77615128EE98F91BCA1C6B64C50519
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -123,7 +123,7 @@ class NonconformanceController extends ComponentController {
 
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
-            && !thisScope.isShopFloorNcViewOnly();
+            && !thisScope.isShopFloorNcViewOnly() && thisScope.domain.ncTypeHasEditAllowPermission;
     }
 
     getUserHasViewAccess(thisScope) {
@@ -871,6 +871,8 @@ class NonconformanceController extends ComponentController {
                 "supplierNumber": this.userData.restrictSupplier,
                 "isNcViewOnly":   record.isNcViewOnly
             };
+            this.domain.ncTypeHasEditAllowPermission = !record.isNcViewOnly;
+
             this.dataService.getNcRecord(request)
                 .then(data => {
                     if (!data.data.message || data.data.messageType === 'INFO') {
@@ -883,6 +885,8 @@ class NonconformanceController extends ComponentController {
                         this.letterLists = null;
                     }
                 });
+        } else {
+            this.domain.ncTypeHasEditAllowPermission = true;
         }
     }
 
