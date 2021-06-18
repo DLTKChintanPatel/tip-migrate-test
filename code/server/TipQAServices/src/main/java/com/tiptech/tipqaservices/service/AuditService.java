@@ -1,4 +1,4 @@
-// LINT_TAG A62AD6A2E2593EB9CB69F6E0588595028DE8173E6795109E4DA70A3BEC5ABA20
+// LINT_TAG 3E2915EF533E3EFF60F383978A14390ED3401C3A49CB029A02EE7A03865D1582
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,7 +110,6 @@ import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -688,7 +687,7 @@ public class AuditService {
         //update survey result tab
         if("A".equals(amType.getVUpdateResults())){
             GVendorSurvey smSurvey = gVendorSurveyDAO.getSurveyRecord( amRecord.getBusinessUnit(), smRecord.getVNumber(), smRecord.getSiteCode() );
-            if(isNull(smSurvey) || StringHelper.isNullorEmpty(smSurvey.getSupplier())){
+            if(isNull(smSurvey) || isNullorEmpty(smSurvey.getSupplier())){
                 smSurvey = new GVendorSurvey(smRecord.getVNumber(), smRecord.getSiteCode(), amRecord.getBusinessUnit(), "F", 0, "F");
             }
             smSurvey.setAmsn(amRecord.getAmsn());
@@ -704,7 +703,8 @@ public class AuditService {
             }
 
             smSurvey.setSurveyBy(amRecord.getAuditPerformedBy());
-            gVendorSurveyDAO.createOrUpdateVendorSurvey(smSurvey);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smSurvey.getSupplier(), smSurvey.getBusinessUnit());
+            gVendorSurveyDAO.createOrUpdateVendorSurvey(smSurvey, latestSupplierRevision);
         }
 
         //insert status update
@@ -722,7 +722,8 @@ public class AuditService {
                 return;
             }
             srStat.setNewStatus(validStatus.getStatusCode());
-            supplierStatusCodesDao.createOrUpdateSupplierStatus(srStat);
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(smRecord.getVNumber(), smRecord.getBusinessUnit());
+            supplierStatusCodesDao.createOrUpdateSupplierStatus(srStat, latestSupplierRevision);
 
             //child records
             GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(smRecord.getBusinessUnit());

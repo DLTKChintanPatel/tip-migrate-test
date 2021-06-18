@@ -1,0 +1,52 @@
+// LINT_TAG 2E7409B016AE35CB52D881A127405A62B2C5302D4484CCD77B70C3011C69AF90
+
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.util.Date;
+import java.util.List;
+
+public class RskListEscalationRequestDTO extends BaseRequestDTO{
+    private String rskNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date nextEscDate;
+    private List<String> selectedRSKStatus;
+    private List<String> selectedRSKType;
+
+    public String getRskNumber() {
+        return rskNumber;
+    }
+
+    public void setRskNumber(String rskNumber) {
+        this.rskNumber = rskNumber;
+    }
+
+    public Date getNextEscDate() {
+        return nextEscDate;
+    }
+
+    public void setNextEscDate(Date nextEscDate) {
+        this.nextEscDate = nextEscDate;
+    }
+
+    public List<String> getSelectedRSKStatus() {
+        return selectedRSKStatus;
+    }
+
+    public void setSelectedRSKStatus(List<String> selectedRSKStatus) {
+        this.selectedRSKStatus = selectedRSKStatus;
+    }
+
+    public List<String> getSelectedRSKType() {
+        return selectedRSKType;
+    }
+
+    public void setSelectedRSKType(List<String> selectedRSKType) {
+        this.selectedRSKType = selectedRSKType;
+    }
+}

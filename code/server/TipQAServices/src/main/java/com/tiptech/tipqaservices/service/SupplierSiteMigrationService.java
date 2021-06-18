@@ -1,4 +1,4 @@
-// LINT_TAG 17DF4E32514DB09E4C2716E5B706EAA24722AB4714E96190872324A9F9D7CCB3
+// LINT_TAG A4898D60DD49ABD61246E5046DBD0D8ED7D8DC564FA24B24B76A21A6F193120D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
@@ -85,6 +86,9 @@ public class SupplierSiteMigrationService {
     
     @Autowired
     private SupplierRecoveryDAO supplierRecoveryDAO;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
         
     @Autowired
     private SessionFactory sessionFactory;
@@ -131,6 +135,7 @@ public class SupplierSiteMigrationService {
         for (GVendor vendor : vendors) {
             String vendorNum = vendor.getVNumber();
             String srCategory = vendor.getSrCategory();
+            long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(vendor.getVNumber(), vendor.getBusinessUnit());
             //this will give the list of all non-default sites
             List<GVendorSites> vendorSites = gVendorSitesDAO.getVendorSiteList(vendorNum, businessUnit, "A", "T");
             for (GVendorSites vendorSite : vendorSites) {
@@ -218,7 +223,7 @@ public class SupplierSiteMigrationService {
                 });
                 ssdmDTO.setPopupIdList(popIdList);
                 
-                response = supplierMasterDAO.migrateSupplierSiteData(businessUnit, srCategory, defaultSiteCode, vendorNum, siteCode, ssdmDTO);
+                response = supplierMasterDAO.migrateSupplierSiteData(businessUnit, srCategory, defaultSiteCode, vendorNum, siteCode, ssdmDTO, latestSupplierRevision);
             }
         }
 

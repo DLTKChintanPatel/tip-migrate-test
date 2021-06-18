@@ -1,4 +1,4 @@
-// LINT_TAG C98CEBCC522C3689A1BCFE15CBC8252AF2811B3DD5B38682F65862A7FDD89490
+// LINT_TAG 702BB124E3427F4C141C2547871A851390E6B3C38844ACD9A6D1AD0C8E6B76A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3186,7 +3186,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
-        boolean lastSubStep = checkUpdateParentOperation(request);
+        boolean lastSubStep = checkUpdateParentOperation(request.getWorkOrderOperationStep());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F");
 
@@ -3272,9 +3272,9 @@ public class ShopFloorService {
         return response;
     }
 
-    private boolean checkUpdateParentOperation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+    public boolean checkUpdateParentOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getCurrentWoOperationStep().getStepOrder(), "F");
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getStepOrder(), "F");
         boolean stepComplete = true;
         boolean parentOperation = false;
         boolean lastSubStep = false;
@@ -3296,7 +3296,7 @@ public class ShopFloorService {
             int idx = operationList.size() - 1;
             WorkOrderOperationsResponseDTO lastToBeProcessedStep = operationList.get(idx);
             boolean canProcessParentStep = true;
-            while(request.getWorkOrderOperationStep().getStepOrderSub() != lastToBeProcessedStep.getStepOrderSub()) {
+            while(request.getStepOrderSub() != lastToBeProcessedStep.getStepOrderSub()) {
                 if("C".equals(lastToBeProcessedStep.getOperationStatus()) || lastToBeProcessedStep.getLaunchExternalType().equals("P")
                         || ("Y".equals(lastToBeProcessedStep.getAltOperation()) && (lastToBeProcessedStep.getAlternateGrp() == null || allSubStepsInAlternateGroupComplete(lastToBeProcessedStep, operationList)))) {
                     idx -= 1;
@@ -3307,8 +3307,9 @@ public class ShopFloorService {
                 }
             }
             if(canProcessParentStep) {
-                parentOperationObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
-                parentOperationObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
+                // TWJ-5419 either need to use mfg qty or subtract scrap from wo qty.
+                parentOperationObject.setMfgQty(request.getMfgQty());
+                parentOperationObject.setDateCodeQuantity(request.getMfgQty());
                 if(stepComplete) {
                     parentOperationObject.setOperationStatus("C");
                 } else {
@@ -3317,7 +3318,7 @@ public class ShopFloorService {
                 workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
             }
         }
-        if(operationList.size() == 1 || request.getWorkOrderOperationStep().getStepOrderSub() == operationList.get(operationList.size()-1).getStepOrderSub()) {
+        if(operationList.size() == 1 || request.getStepOrderSub() == operationList.get(operationList.size()-1).getStepOrderSub()) {
             lastSubStep = true;
         }
         return lastSubStep;

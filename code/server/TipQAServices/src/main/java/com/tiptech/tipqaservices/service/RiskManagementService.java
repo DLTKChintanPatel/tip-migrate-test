@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
+import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -90,6 +91,7 @@ import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -202,7 +204,7 @@ public class RiskManagementService extends BaseDAO {
     private ReportService reportService;
 
     @Autowired
-    private ApqEscalationDAO apqEscalationDAO;
+    private RskEscalationDAO rskEscalationDAO;
 
     @Autowired
     private NotificationTemplateService notificationTemplateService;
@@ -215,6 +217,27 @@ public class RiskManagementService extends BaseDAO {
 
     @Autowired
     private ApqTaskPlanDAO apqTaskPlanDAO;
+
+    public RskPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);;
+        RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
+        response.setRskPwadmin(rskPwAdmin);
+        return response;
+    }
+
+    public RiskManagementModuleResponseDTO saveOrUpdateRiskManagementModule(SaveRiskManagementModuleDTO saveRiskManagementModuleDTO) {
+        RiskManagementModuleResponseDTO response = new RiskManagementModuleResponseDTO();
+        if (securityDAO.saveOrUpdateRiskManagementModule(saveRiskManagementModuleDTO.getRskPwadmin())) {
+            response.setRskPwadmin(saveRiskManagementModuleDTO.getRskPwadmin());
+        }
+        return response;
+    }
+    public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
+        RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(buList));
+        return responseDTO;
+    }
 
 //    public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
 //        ApqListResponseDTO response = new ApqListResponseDTO();
@@ -1442,18 +1465,5 @@ public class RiskManagementService extends BaseDAO {
 //        return response;
 //    }
 //
-    public RskPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
-        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);;
-        RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
-        response.setRskPwadmin(rskPwAdmin);
-        return response;
-    }
 
-    public RiskManagementModuleResponseDTO saveOrUpdateRiskManagementModule(SaveRiskManagementModuleDTO saveRiskManagementModuleDTO) {
-        RiskManagementModuleResponseDTO response = new RiskManagementModuleResponseDTO();
-        if (securityDAO.saveOrUpdateRiskManagementModule(saveRiskManagementModuleDTO.getRskPwadmin())) {
-            response.setRskPwadmin(saveRiskManagementModuleDTO.getRskPwadmin());
-        }
-        return response;
-    }
 }
