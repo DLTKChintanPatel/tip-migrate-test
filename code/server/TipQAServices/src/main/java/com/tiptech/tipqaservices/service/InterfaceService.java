@@ -1,4 +1,4 @@
-// LINT_TAG 2B72B13360BD110EEA9ADD141E81A795122EE1B3D40213002188A88EFF030679
+// LINT_TAG 8054F676AC7A3E7BDB36BC5F5E8304CC175C582E84F7AD66470636C22608C2E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2884,6 +2884,12 @@ public class InterfaceService {
                 missingColumns = new String[]{"HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
                         "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE",
                         "INSP_ORIGIN", "STEP_ORDER", "ATTACHMENT_GRP" , "ATTACHMENT_ONLY_UPDATE"};
+                break;
+            case SAP:
+                missingColumns = new String[] {"MANUFACTURER", "DATE_COMPLETED", "DUE_DATE", "LOT_NUMBER", "WORK_ORDER",
+                        "WAREHOUSE", "PROJECT", "INSP_PRIORITY", "FACTORY_CODE", "HOST_ORDER_NUMBER", "INSP_ORIGIN", "RELEASE_NUM",
+                        "PART_BUYER", "SITE_CODE", "HOST_PO_KEY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER", "STEP_ORDER", "STEP_ORDER_DESC",
+                        "CUSTOMER_NUMBER", "RECEIPT_LINE"};
                 break;
             default:
                 break;
