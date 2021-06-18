@@ -5370,7 +5370,10 @@ public class NonconformanceService {
                 boolean phyAcct = isPhysicalAccountabilityOk(aNonconformance, ncTypeHistObj);
                 if ( clsOpen && (phyAcct || (!phyAcct && req.getUserAcceptedAllWarnings()))) {
                     insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
-                    this.updateGWorkOrderOperationsSteps(aNonconformance);
+                    //ip closure will update operation steps. having both update was causing over allocation issues.
+                    if(!"IP".equals(aNonconformance.getModLinkFrom())) {
+                        this.updateGWorkOrderOperationsSteps(aNonconformance);
+                    }
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
                     Date dbDate = dateUtils.getCurrentDBDate();
