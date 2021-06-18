@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 
+import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskType;
@@ -327,21 +328,29 @@ public class RskTypeDAO extends BaseDAO {
         return querySingle(RskTaskPlanTmplt.class, conditions);
     }
 
-    public List<RskType> getRskTypeList(String type, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria rsk = session.createCriteria(RskType.class);
-        rsk.add(Restrictions.in("businessUnit", businessUnitList));
-        rsk.addOrder(Order.asc("typeOrder"));
-        if(!isNullorEmpty(type)) {
-            rsk.add(Restrictions.like("type", type));
-        }
-        List<RskType> rskTypes = (List<RskType>)rsk.list();
-        List<RskType> response = new ArrayList<>();
-        if(rskTypes != null && !rskTypes.isEmpty()) {
-            response.addAll(rskTypes);
-        }
-        return response;
+    public List<RskType> getRskTypeList(List<String> rskTypes, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "type", rskTypes));
+        return queryList(RskType.class, conditions);
     }
+
+
+//    public List<RskType> getRskTypeList(String type, List<String> businessUnitList) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria rsk = session.createCriteria(RskType.class);
+//        rsk.add(Restrictions.in("businessUnit", businessUnitList));
+//        rsk.addOrder(Order.asc("typeOrder"));
+//        if(!isNullorEmpty(type)) {
+//            rsk.add(Restrictions.like("type", type));
+//        }
+//        List<RskType> rskTypes = (List<RskType>)rsk.list();
+//        List<RskType> response = new ArrayList<>();
+//        if(rskTypes != null && !rskTypes.isEmpty()) {
+//            response.addAll(rskTypes);
+//        }
+//        return response;
+//    }
 
     public List<RskType> getRskTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment) {
         Session session = sessionFactory.getCurrentSession();

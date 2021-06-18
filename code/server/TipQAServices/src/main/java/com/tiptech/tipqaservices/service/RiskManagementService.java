@@ -91,8 +91,12 @@ import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.RskAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
+import com.tiptech.tipqaservices.service.MemoService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -230,6 +234,19 @@ public class RiskManagementService extends BaseDAO {
         if (securityDAO.saveOrUpdateRiskManagementModule(saveRiskManagementModuleDTO.getRskPwadmin())) {
             response.setRskPwadmin(saveRiskManagementModuleDTO.getRskPwadmin());
         }
+        return response;
+    }
+    public RskAuxiliaryDataResponseDTO getRskAuxiliaryData(BaseRequestDTO request) throws Exception {
+        RskAuxiliaryDataResponseDTO response = new RskAuxiliaryDataResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
+        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
+                "A", null, "T", null), buList);
+        List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
+        response.setRskPwadmin(rskPwAdmin);
+        response.setCategoryList(categoryList);
+        response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;
     }
     public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
