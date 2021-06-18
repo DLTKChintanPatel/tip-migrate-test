@@ -1,8 +1,6 @@
-// LINT_TAG 8CC87DF1CE6D5835F4E56FC8108FE810D5FD5297C2C4248FBD08D3ECCB79D5D7
+// LINT_TAG 62BB86531E5DC2BECB54A72EF78277D8CD4CB2A5F260FE517FBE7C045B680AF0
 'use strict';
 import RiParametersController from './riParameters.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-
 class RiParametersStateController extends RiParametersController {
     constructor(dataService, riParametersDomain, riParametersService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('riParameters', riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout);
@@ -101,54 +99,50 @@ class RiParametersStateController extends RiParametersController {
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.cancelChanges();
-            this.domain.revisionHistoryData.splice(0, 1);
-            this.domain.currentRevisionHistoryIndex = 0;
-            this.domain.currentSelectedRevision = angular.copy(this.domain.riSetup);
-            this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
-            this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
-        });
+        this.domain.cancelChanges();
+        this.domain.revisionHistoryData.splice(0, 1);
+        this.domain.currentRevisionHistoryIndex = 0;
+        this.domain.currentSelectedRevision = angular.copy(this.domain.riSetup);
+        this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
+        this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
     }
 
     saveChanges(suppressEvent = false) {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            let params = {
-                "riSetup": this.domain.currentSelectedRevision,
-            };
-            if (this.domain.identificationUILayoutChanged) {
-                params.screenName = this.domain.identificationScreenName;
-                params.layoutObject = this.domain.identificationUILayout;
+        let params = {
+            "riSetup": this.domain.currentSelectedRevision,
+        };
+        if (this.domain.identificationUILayoutChanged) {
+            params.screenName = this.domain.identificationScreenName;
+            params.layoutObject = this.domain.identificationUILayout;
+        }
+        if (this.domain.commentsTextUpdated && this.domain.actualCommentsText != this.domain.currentSelectedRevision.commentsText) {
+            params.commentsText = this.domain.currentSelectedRevision.commentsText;
+            params.commentsChanged = true;
+        }
+        if (this.domain.pageHeaderTextUpdated && this.domain.actualPageHeaderText != this.domain.currentSelectedRevision.pageHeaderText) {
+            params.pageHeaderText = this.domain.currentSelectedRevision.pageHeaderText;
+            params.pageHeaderChanged = true;
+        }
+        if (this.domain.pageFooterTextUpdated && this.domain.actualPageFooterText != this.domain.currentSelectedRevision.pageFooterText) {
+            params.pageFooterText = this.domain.currentSelectedRevision.pageFooterText;
+            params.pageFooterChanged = true;
+        }
+        return this.riParametersService.createRevision(params).then(data => {
+            if (data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            } else {
+                this.domain.cancelChanges();
+                return this.getRiSetup().then(() => {
+                    this.domain.loadRevisionHistoryGrid();
+                    this.domain.loadRevisions = false;
+                    if (!suppressEvent) {
+                        this.segmentScope.$broadcast('RI_SETUP_LOADED', [ true ]);
+                    }
+                    return true;
+                });
             }
-            if (this.domain.commentsTextUpdated && this.domain.actualCommentsText != this.domain.currentSelectedRevision.commentsText) {
-                params.commentsText = this.domain.currentSelectedRevision.commentsText;
-                params.commentsChanged = true;
-            }
-            if (this.domain.pageHeaderTextUpdated && this.domain.actualPageHeaderText != this.domain.currentSelectedRevision.pageHeaderText) {
-                params.pageHeaderText = this.domain.currentSelectedRevision.pageHeaderText;
-                params.pageHeaderChanged = true;
-            }
-            if (this.domain.pageFooterTextUpdated && this.domain.actualPageFooterText != this.domain.currentSelectedRevision.pageFooterText) {
-                params.pageFooterText = this.domain.currentSelectedRevision.pageFooterText;
-                params.pageFooterChanged = true;
-            }
-            return this.riParametersService.createRevision(params).then(data => {
-                if (data.message) {
-                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                } else {
-                    this.domain.cancelChanges();
-                    return this.getRiSetup().then(() => {
-                        this.domain.loadRevisionHistoryGrid();
-                        this.domain.loadRevisions = false;
-                        if (!suppressEvent) {
-                            this.segmentScope.$broadcast('RI_SETUP_LOADED', [ true ]);
-                        }
-                        return true;
-                    });
-                }
-            });
         });
     }
 
