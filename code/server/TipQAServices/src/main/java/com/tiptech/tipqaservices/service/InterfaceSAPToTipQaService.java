@@ -1,4 +1,4 @@
-// LINT_TAG 50F24F490ADD8086BDE8933229ADA7E0E68FC82417B95A777F81B811C5CBC425
+// LINT_TAG C9865B9F4BB757EE193EA4334AB8EBF29573E560AB2FFB523432B58A4087D963
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -88,7 +88,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -264,6 +266,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgPersonnel populatePersonnelFromJSON(JsonNode personnelObject, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         populateDefaultValuesForPersonnel(personnel, agentInfo);
+        personnel.setTmAcRecord("B");
         personnel.setPersonnelId(personnelObject.get("Pernr").asText());
         personnel.setWorkCenter(personnelObject.get("Workcenter").asText());
         personnel.setFirstname(personnelObject.get("Vorna").asText());
@@ -293,7 +296,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private void populateDefaultValuesForPersonnel(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo) throws Exception {
-        stgPersonnel.setTmAcRecord("T");
         stgPersonnel.setValidDl("F");
         stgPersonnel.setDevPlanCreated("F");
         stgPersonnel.setShowStatus("F");
@@ -1362,7 +1364,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         populateDefaultValuesForRouting(stgRouting);
         stgRouting.setRouteCode(routingObject.get("Plnnr").asText());
         stgRouting.setOperationCode(routingObject.get("Ktsch").asText());
-        stgRouting.setOperationDesc(routingObject.get("Ltxa1").asText());
+        stgRouting.setStepOrderDesc(routingObject.get("Ltxa1").asText());
+        stgRouting.setOperationDesc(routingObject.get("Txt").asText());
         stgRouting.setWorkCenter(routingObject.get("Arbpl").asText());
         String stepOrder = routingObject.get("Vornr").asText();
         stgRouting.setStepOrder(StringUtils.isNumeric(stepOrder) ? Long.valueOf(stepOrder) : 0);
@@ -1406,6 +1409,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        Map<String, Boolean> operationMap = new HashMap<>();
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.routingAllowablePlants)) {
@@ -1444,7 +1448,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             }
                             response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logDTO.getLogs());
 
-                            response = populateOperationCodeForRouting(stgRouting, logDTO);
+                            response = populateOperationCodeForRouting(stgRouting, operationMap, logDTO);
                         }
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
@@ -1463,20 +1467,33 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private Boolean populateOperationCodeForRouting(StgRouting stgRouting, InterfaceAgentLogDTO logDTO) throws Exception{
+    private boolean shouldSkipOperation(StgOperation operation, Map<String, Boolean> operationMap) {
+
+        String operationKey = operation.getOperationCode() + "#" + operation.getOperationDesc();
+        if(operationMap.containsKey(operationKey)) {
+            return true;
+        }
+        operationMap.put(operationKey, true);
+        boolean isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
+                operation.getOperationDesc(), operation.getHostMrpType(), operation.getBusinessUnit());
+        if(isOperationAlreadyExist) {
+            return true;
+        }
+        return false;
+    }
+
+    private Boolean populateOperationCodeForRouting(StgRouting stgRouting, Map<String, Boolean> operationMap, InterfaceAgentLogDTO logDTO) throws Exception{
         Boolean response = false;
         StgOperation operation = new StgOperation();
         try {
             BeanUtils.copyProperties(stgRouting, operation);
-            boolean isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
-                    operation.getOperationDesc(), operation.getHostMrpType());
-            if(isOperationAlreadyExist) {
+            if(shouldSkipOperation(operation, operationMap)) {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Skipping Operation as it already Exist");
             } else {
                 response = stgOperationDAO.saveOperation(operation, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
             }
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.saveOperation", logDTO);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.populateOperationCodeForRouting", logDTO);
             throw ex;
         }
         return response;
@@ -1879,7 +1896,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_ROUTING, lastRan);
-            originalUrl = originalUrl.replace("%movementType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
@@ -1974,7 +1991,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_BOM, lastRan);
-            originalUrl = originalUrl.replace("%movementType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
@@ -2030,7 +2047,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_PICKLIST, lastRan);
-            originalUrl = originalUrl.replace("%movementType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
+            originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {
@@ -2075,6 +2092,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText());
         stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText());
         stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText()));
+        stgRepairOrder.setQuantity(hostRepairOrder.get("Gamng").decimalValue());
         stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText());
         stgRepairOrder.setHostLastModifiedDate(parseDateFromJSON(hostRepairOrder.get("Aedat").asText()));
         return stgRepairOrder;
