@@ -1,4 +1,4 @@
-// LINT_TAG 3F30858782E9E15CF1ACE82A80DD184185C5F3EB5E82F749B63F0D9308EDFC1F
+// LINT_TAG F6F1B746254A66AD18ABF4C14490C7BDB9F21CC4A74299B700B9244406F79A9F
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1450,14 +1450,24 @@ class NonconformanceController extends ComponentController {
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_SERIAL_TO_SPLIT;
             this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
-            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            if (!this.splitGridConfig) {
+                this.splitGridConfig = this.getTraceableSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitGridContainer);
+                datagrid.clearSelection();
+            }
             angular.element("#splitTraceChoose").modal('show');
         } else if (this.splitByLot) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_TRACEABLE_TO_SPLIT;
             this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
-            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            if (!this.splitGridConfig) {
+                this.splitGridConfig = this.getTraceableSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitGridContainer);
+                datagrid.clearSelection();
+            }
             angular.element("#splitTraceChoose").modal('show');
         } else if (this.splitByLetter) {
             // prep and open serial/lot split
@@ -4746,14 +4756,17 @@ class NonconformanceController extends ComponentController {
         let splitQty = selectedLetters.map(o=>o.lineQty).reduce((a, b)=>a + b);
         let origNcQty = this.domain.ncData.ncRecord.ncQtyNc;
         let newNcQty = origNcQty - splitQty;
-        let failed = false;
-        for (let i in this.domain.getNcData().nclines) {
-            let letter = this.domain.getNcData().nclines[i];
-            let index = selectedLetters.findIndex(l => l.onlyLetter == letter.ncLetter);
-            if (index == -1) {
-                failed = letter.lineQty > newNcQty && letter.lineQty != origNcQty;
-            } else {
-                failed = letter.lineQty - splitQty > newNcQty;
+        let failed = newNcQty < 1;
+
+        if (!failed) {
+            for (let i in this.domain.getNcData().nclines) {
+                let letter = this.domain.getNcData().nclines[i];
+                let index = selectedLetters.findIndex(l => l.onlyLetter == letter.ncLetter);
+                if ( (index == -1 && letter.lineQty > newNcQty && letter.lineQty != origNcQty)
+                    || (index > -1 && letter.lineQty - splitQty > newNcQty)) {
+                    failed = true;
+                    break;
+                }
             }
         }
 
@@ -4761,11 +4774,13 @@ class NonconformanceController extends ComponentController {
             for (let i in this.domain.getNcData().nclinesD) {
                 let line = this.domain.getNcData().nclinesD[i];
                 let index = selectedLetters.findIndex(l => l.ncLetter == line.letterAndLine);
-                if (index == -1) {
-                    failed = line.lineQty > newNcQty && line.lineQty != origNcQty;
+                if (index == -1 && line.lineQty > newNcQty && line.lineQty != origNcQty) {
+                    failed = true;
+                    break;
                 }
             }
         }
+
         if (failed) {
             let message = this.getVariMessage("CANNOT_SPLIT_NC_LETTER_WILL_LEAVE_PARTIAL_QTY");
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
