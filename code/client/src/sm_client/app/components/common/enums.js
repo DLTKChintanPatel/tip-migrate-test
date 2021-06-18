@@ -1667,6 +1667,10 @@ class Enums {
         this.RSK_TASK_CODE_GRID_CONTAINER = "rskTaskCodeGridContainer";
         this.RSK_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "rskTaskPlanTemplateUpperGridContainer";
         this.RSK_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "rskTaskPlanTemplateLowerGridContainer";
+
+        // RSK Type List
+        this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
+        this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
     }
 }
 
