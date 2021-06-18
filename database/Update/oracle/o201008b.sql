@@ -13,6 +13,7 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists NUMBER := 0;
 
   lastBu varchar2(3 CHAR);
   lastType varchar2(10 CHAR);
@@ -45,7 +46,13 @@ BEGIN
             END LOOP;
             
             cnt := cnt + 1;
-            INSERT INTO Z_GLOBAL_ID VALUES ('AM_TYPE_KEY', cnt);
+            
+            SELECT count(*) INTO v_rocord_exists FROM Z_GLOBAL_ID WHERE NAME = 'AM_TYPE_KEY';
+            IF (v_rocord_exists > 0) THEN
+              UPDATE Z_GLOBAL_ID SET NEXT_ID = cnt WHERE NAME = 'AM_TYPE_KEY';
+            ELSE 
+              INSERT INTO Z_GLOBAL_ID VALUES ('AM_TYPE_KEY', cnt);
+            END IF;
         END;
         
 		-- ----------------------------------------------------------------------

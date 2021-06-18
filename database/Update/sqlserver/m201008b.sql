@@ -36,7 +36,7 @@ Begin
 	-- ----------------------------------------------------------------------
 		  
 	BEGIN
-        set @cnt = (SELECT MAX(COALESCE(AM_TYPE_KEY, 0)) FROM AM_TYPE);
+        set @cnt = COALESCE((SELECT MAX(AM_TYPE_KEY) FROM AM_TYPE), 0);
         set @lastBu = '';
         set @lastType = '';
         
