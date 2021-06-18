@@ -1164,7 +1164,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             record.setToolNumRev(record.getToolNumRev()+1);
                             gtMasterDAO.saveOrUpdateGtMaster(record, false);
                         } else {
-                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, true);
+                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, false);
                         }
                         
                         agentLog.addAgentLogDetails(agentInfo, logId,
