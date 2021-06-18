@@ -912,6 +912,37 @@
                     </fieldset>
                 </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER_SUB_AGENTS}}">{{vm.vari[0].WORK_ORDER_SUB_AGENTS}}</legend>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_PICK_LIST}}">
+                                {{vm.vari[0].WO_PICK_LIST}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWorkOrderPickList">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_BOM}}">
+                                {{vm.vari[0].WO_BOM}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWOBOM">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
+                                {{vm.vari[0].WO_ROUTING}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWORouting">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}">
+                                {{vm.vari[0].WO_CUSTOMER}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWOCustomer">
+                            </label>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
         </div>
         <div ng-if="vm.queryData.agentType == 'Commodity'">
             <div class="row margin-btn-rows">
