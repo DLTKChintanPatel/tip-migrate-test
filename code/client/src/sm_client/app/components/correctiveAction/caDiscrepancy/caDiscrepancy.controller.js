@@ -1056,6 +1056,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         });
     }
 
+    allowPrevious() {
+        if (this.scope.currentNumber > 0) {
+            return true;
+        }
+        return false;
+    }
+
     clickPrevious () {
         $log.info( 'clickPrevious' );
         if ( this.scope.currentNumber <= 0 ) {
@@ -1069,6 +1076,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 self.updateViews();
             }
         } );
+    }
+
+    allowNext() {
+        if (this.scope.currentNumber < this.getNumberFromLetter( this.scope.letterHighest )) {
+            return true;
+        }
+        return false;
     }
 
     clickNext () {
@@ -1086,6 +1100,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         } );
     }
 
+    allowFirst() {
+        if (this.scope.currentNumber > 0) {
+            return true;
+        }
+        return false;
+    }
+
     clickFirst () {
         $log.info( 'clickFirst' );
         if ( this.scope.currentNumber <= 0 ) {
@@ -1099,6 +1120,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 self.updateViews();
             }
         } );
+    }
+
+    allowLast() {
+        if (this.scope.currentNumber < this.getNumberFromLetter( this.scope.letterHighest )) {
+            return true;
+        }
+        return false;
     }
 
     clickLast () {
