@@ -1,4 +1,4 @@
-// LINT_TAG B394C58858B0E98AA39FCDCA23930A476CF0C13BE5B3AEDD4D66971143013676
+// LINT_TAG BEE4398E04DCD5487AA9590C71730948EECB33E255107107E9E97E69BCB1BFBB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -11,6 +11,7 @@ import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessCon
 import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 import { openUidForm } from '../../common/uidForm/uidForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class IpInspectResultController extends IpInspectController {
     constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService, messageDialogBoxService, notificationService ) {
@@ -186,7 +187,9 @@ class IpInspectResultController extends IpInspectController {
         this.domain.setFlagChange( false );
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
-            this.$state.go( this.goingToStateWithoutSaving, {} );
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go( this.goingToStateWithoutSaving, {} );
+            });
         }
     }
 
@@ -812,6 +815,7 @@ class IpInspectResultController extends IpInspectController {
         };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
         this.setupAttachBars( this.traceHistoryAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.inspectorRemarksAttachSettings, this.traceHistoryAttachSettings ];
     }
 
     doFocus () {

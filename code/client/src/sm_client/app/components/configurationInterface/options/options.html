@@ -912,6 +912,37 @@
                     </fieldset>
                 </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER_SUB_AGENTS}}">{{vm.vari[0].WORK_ORDER_SUB_AGENTS}}</legend>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_PICK_LIST}}">
+                                {{vm.vari[0].WO_PICK_LIST}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWorkOrderPickList">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_BOM}}">
+                                {{vm.vari[0].WO_BOM}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWOBOM">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
+                                {{vm.vari[0].WO_ROUTING}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWORouting">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}">
+                                {{vm.vari[0].WO_CUSTOMER}}
+                                <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.activateWOCustomer">
+                            </label>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
         </div>
         <div ng-if="vm.queryData.agentType == 'Commodity'">
             <div class="row margin-btn-rows">
@@ -951,6 +982,33 @@
                             </div>
                         </div>
                         <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.queryData.agentType == 'RepairOrder'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.repairOrderAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_ORDER_TYPES}}">{{vm.vari[0].SAP_ALLOWABLE_ORDER_TYPES}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.repairOrderOrderTypes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
                     </fieldset>
                 </div>
             </div>
