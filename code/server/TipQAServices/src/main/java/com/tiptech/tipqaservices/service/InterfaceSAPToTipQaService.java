@@ -1,4 +1,4 @@
-// LINT_TAG 50F24F490ADD8086BDE8933229ADA7E0E68FC82417B95A777F81B811C5CBC425
+// LINT_TAG AA543E9EDBDCC2CA649773948AEBD384B425E7CBCDB1BDA0F173543EE39A756F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -88,7 +88,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -1406,6 +1408,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        Map<String, Boolean> operationMap = new HashMap<>();
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.routingAllowablePlants)) {
@@ -1444,7 +1447,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             }
                             response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logDTO.getLogs());
 
-                            response = populateOperationCodeForRouting(stgRouting, logDTO);
+                            response = populateOperationCodeForRouting(stgRouting, operationMap, logDTO);
                         }
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
@@ -1463,20 +1466,33 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private Boolean populateOperationCodeForRouting(StgRouting stgRouting, InterfaceAgentLogDTO logDTO) throws Exception{
+    private boolean shouldSkipOperation(StgOperation operation, Map<String, Boolean> operationMap) {
+
+        String operationKey = operation.getOperationCode() + "#" + operation.getOperationDesc();
+        if(operationMap.containsKey(operationKey)) {
+            return true;
+        }
+        boolean isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
+                operation.getOperationDesc(), operation.getHostMrpType(), operation.getBusinessUnit());
+        if(isOperationAlreadyExist) {
+            return true;
+        }
+        operationMap.put(operationKey, true);
+        return false;
+    }
+
+    private Boolean populateOperationCodeForRouting(StgRouting stgRouting, Map<String, Boolean> operationMap, InterfaceAgentLogDTO logDTO) throws Exception{
         Boolean response = false;
         StgOperation operation = new StgOperation();
         try {
             BeanUtils.copyProperties(stgRouting, operation);
-            boolean isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
-                    operation.getOperationDesc(), operation.getHostMrpType());
-            if(isOperationAlreadyExist) {
+            if(shouldSkipOperation(operation, operationMap)) {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Skipping Operation as it already Exist");
             } else {
                 response = stgOperationDAO.saveOperation(operation, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
             }
         } catch (Exception ex) {
-            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.saveOperation", logDTO);
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.populateOperationCodeForRouting", logDTO);
             throw ex;
         }
         return response;
