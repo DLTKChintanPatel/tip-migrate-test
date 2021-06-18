@@ -1080,11 +1080,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         hiddenField.setAttribute("value", aFile.dmsn);
         form.appendChild(hiddenField);
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "docRev");
-        hiddenField.setAttribute("value", aFile.docRev);
-        form.appendChild(hiddenField);
+        if (aFile.docRev != null) {
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "docRev");
+            hiddenField.setAttribute("value", aFile.docRev);
+            form.appendChild(hiddenField);
+        }
 
         hiddenField = document.createElement("input");
         hiddenField.setAttribute("type", "hidden");
