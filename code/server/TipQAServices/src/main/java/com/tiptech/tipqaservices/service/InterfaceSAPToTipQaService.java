@@ -1789,9 +1789,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                                 "Inventory record: " + stgWorkOrder.getWorkOrder() + "; Plant Code : " + plantCode);
 
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logDTO.getLogs());
-
-                        processSubAgentWorkOrderCustomer(workOrderObject, stgWorkOrder, logDTO);
-
+                        if(sapOptions.activateWOCustomer != null && sapOptions.activateWOCustomer) {
+                            processSubAgentWorkOrderCustomer(workOrderObject, stgWorkOrder, logDTO);
+                        }
                         Date hostRecordDate = stgWorkOrder.getHostLastModifiedDate();
                         if (hostRecordDate != null) {
                             maxDateForCurrentPlantCode = hostRecordDate;
@@ -1830,9 +1830,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private Boolean processWorkOrderSubAgents(InterfaceAgentLogDTO logDTO) throws  Exception{
-        processSubAgentWorkOrderBOM(logDTO);
-        processSubAgentWorkOrderPickList(logDTO);
-        processSubAgentWorkOrderROuting(logDTO);
+        SAPOptions sapOptions = logDTO.getAgentInfo().getInterfaceOptions().sapOptions;
+        if(sapOptions.activateWOBOM != null && sapOptions.activateWOBOM) {
+            processSubAgentWorkOrderBOM(logDTO);
+        }
+        if(sapOptions.activateWorkOrderPickList != null && sapOptions.activateWorkOrderPickList) {
+            processSubAgentWorkOrderPickList(logDTO);
+        }
+        if(sapOptions.activateWORouting !=null && sapOptions.activateWORouting) {
+            processSubAgentWorkOrderROuting(logDTO);
+        }
         return true;
     }
 
