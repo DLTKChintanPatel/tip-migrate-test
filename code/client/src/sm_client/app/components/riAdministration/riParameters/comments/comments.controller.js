@@ -72,14 +72,14 @@ class CommentsController extends RiParametersController {
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly": !this.domain.recordIsEdited,
+            "isViewOnly": this.isFieldDisabled(),
             "moduleType": "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
             "businessUnit": "",
-            "attachmentGrp": 0,
+            "attachmentGrp": this.domain.currentSelectedRevision.attachmentGrp,
             "viewingDoc": false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
@@ -87,6 +87,7 @@ class CommentsController extends RiParametersController {
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
+        this.domain.recordIsEdited = true;
     }
 
     getEditorConfig() {
