@@ -266,6 +266,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgPersonnel populatePersonnelFromJSON(JsonNode personnelObject, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         populateDefaultValuesForPersonnel(personnel, agentInfo);
+        personnel.setTmAcRecord("B");
         personnel.setPersonnelId(personnelObject.get("Pernr").asText());
         personnel.setWorkCenter(personnelObject.get("Workcenter").asText());
         personnel.setFirstname(personnelObject.get("Vorna").asText());
@@ -295,7 +296,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private void populateDefaultValuesForPersonnel(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo) throws Exception {
-        stgPersonnel.setTmAcRecord("T");
         stgPersonnel.setValidDl("F");
         stgPersonnel.setDevPlanCreated("F");
         stgPersonnel.setShowStatus("F");
