@@ -7635,6 +7635,12 @@ public class NonconformanceService {
                     temp.setQuantity(serial.getQuantity());
                     temp.setIpTransactSn(ipSerial.getIpTransactSn());
                     serialList.add(temp);
+                } else {
+                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
+                            ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
+                            ipSerial.getHeatCode(), ipSerial.getDateCode());
+                    serialList.add(temp);
+
                 }
             }
         }
