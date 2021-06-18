@@ -1,4 +1,4 @@
-// LINT_TAG 9C03E5D5455BCC2C7B85879AD8792C6809A39C396181E1D2ED3D340ACB44B52C
+// LINT_TAG 84D5226A5BF9BF1DB64855793E63F6983D5E8F423D6DC390F72CF8F5AFFC1B12
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -110,7 +110,6 @@ class CaTypeCommentsController extends CaTypeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                // if ( !this.checkShouldPreventStateChange()) {
                 if (!this.hasSavedAttachmentBars) {
                     event.preventDefault();
                     this.suppressSave = true;
@@ -122,7 +121,6 @@ class CaTypeCommentsController extends CaTypeController {
                     this.suppressSave = false;
                     this.hasSavedAttachmentBars = false;
                 }
-                // }
                 doLogout = false;
 
                 break;

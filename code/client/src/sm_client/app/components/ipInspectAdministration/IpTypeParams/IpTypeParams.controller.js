@@ -1,7 +1,8 @@
-// LINT_TAG E10F713E08DC24ABC94A4105CA2E62F469FBCBB64469EE900DC77D00C4BF1DDB
+// LINT_TAG 4A87D2E8C139494D21CD282F8F067F949E856A83568BA66EB398775D007E150
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class IpTypeParamsController extends ComponentController {
     constructor ( name, dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -15,6 +16,7 @@ class IpTypeParamsController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.ipTypeParamsService = iptypeparamsservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -470,6 +472,16 @@ class IpTypeParamsController extends ComponentController {
                     event.preventDefault();
                     this.parentScope.ipTypeParamsScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#ipTypeParamsParentWarningModal' ).modal( 'show' );
+                } else {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(super.getGoingToState());
+                        });
+                    } else {
+                        this.hasSavedAttachmentBars = false;
+                    }
                 }
                 doLogout = false;
 

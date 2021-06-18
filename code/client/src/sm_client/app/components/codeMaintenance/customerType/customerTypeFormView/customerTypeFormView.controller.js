@@ -1,4 +1,4 @@
-// LINT_TAG 665683937357E89400E9B63BF4C43F2C88E79BC0A9F98F754464FAADD014F4BC
+// LINT_TAG DD85D59AB8106384FB3BA6F47039C38E17235AD89CACBC5B2F9790397705751D
 'use strict';
 import $log from 'hlog';
 import CustomerTypeController from '../customerType.controller';
@@ -37,7 +37,7 @@ class CustomerTypeFormViewController extends CustomerTypeController {
     }
 
     isFieldReadOnly() {
-        return this.domain.screenReadOnly ||
+        return this.domain.isScreenReadOnly ||
             (this.domain.newRecord == false &&
                 (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
                     this.domain.currentSelectedRecord.rstatus != 'A' ||
@@ -98,6 +98,7 @@ class CustomerTypeFormViewController extends CustomerTypeController {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
                 }
                 this.domain.createMapSource();
                 this.changeRecordTo(this.domain.currentSelectedRecord);

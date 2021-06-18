@@ -1,4 +1,4 @@
-// LINT_TAG D676C87E7022A7CF0611EBF50835E66659DF52B9B1050B6AEF7472DCB2E0B6F1
+// LINT_TAG EDB36DC3B86352B38DC4CD0BF5148D1729BF423C033D022BEA10060021E748FE
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -798,10 +798,10 @@ class AuditResultController extends AuditProcessController {
         if (this.domain.getAmPwadmin().allowViewSupplierStatus != 'T' && this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' ) {
             result = false;
         }
-        if ( !this.domain.getSelectedListRow().supplier ) {
+        if ( !this.domain.getSelectedListRow() || !this.domain.getSelectedListRow().supplier ) {
             result = false;
         }
-        if ( this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.getSelectedListRow().siteCode ) {
+        if ( this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && (!this.domain.getSelectedListRow() || !this.domain.getSelectedListRow().siteCode) ) {
             result = false;
         }
         return result;
@@ -964,6 +964,7 @@ class AuditResultController extends AuditProcessController {
                         });
                     }
                 }
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
     }
@@ -972,6 +973,13 @@ class AuditResultController extends AuditProcessController {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView);
         this.assignUILayoutDataSources(adminDrawerView);
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criteriaSectionElements.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.resultSectionElements.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     saveResultAttachments(attachmentGrp) {

@@ -87,7 +87,7 @@
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
+            <input type="text" maxlength = "60" class="form-control" ng-model="vm.domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:6')" >
         </div>
         <div class="col-md-3">

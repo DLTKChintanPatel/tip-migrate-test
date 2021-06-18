@@ -1,4 +1,4 @@
-// LINT_TAG F2AFD8356C303B3E81FE2D1BEFB02CB922F523A947B343A0951FE8DFB4F1675B
+// LINT_TAG 7232236F76F99D16717D46E8DF7DFD46113B9589430A382F775D1CBF9CA0F033
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -193,6 +193,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
